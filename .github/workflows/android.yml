@@ -39,8 +39,15 @@ jobs:
           cp /tmp/escudo/settings.gradle.kts .
           cp /tmp/escudo/gradle.properties .
 
+          # Extrai o código atualizado de dentro do pacote de atualização.
+          UPDATE_ZIP="ESCUDO_DO_MESTRE_v1_39_IMAGENS_FLUTUANTES.zip"
+          test -f "$UPDATE_ZIP"
+          unzip -t "$UPDATE_ZIP"
+          unzip -Z1 "$UPDATE_ZIP" | grep -Fxq 'MainActivity_v1_39.kt'
+
           MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          cp MainActivity_v1_39.kt "$MAIN"
+          unzip -p "$UPDATE_ZIP" MainActivity_v1_39.kt > "$MAIN"
+          test -s "$MAIN"
 
           sed -i 's/versionCode = 39/versionCode = 40/' app/build.gradle.kts
           sed -i 's/versionName = "1.38"/versionName = "1.39"/' app/build.gradle.kts
