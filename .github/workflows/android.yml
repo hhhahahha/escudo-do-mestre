@@ -39,6 +39,12 @@ jobs:
           cp /tmp/escudo/settings.gradle.kts .
           cp /tmp/escudo/gradle.properties .
 
+          MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
+          cp MainActivity_v1_39.kt "$MAIN"
+
+          sed -i 's/versionCode = 39/versionCode = 40/' app/build.gradle.kts
+          sed -i 's/versionName = "1.38"/versionName = "1.39"/' app/build.gradle.kts
+
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
@@ -95,8 +101,8 @@ jobs:
 
           grep -q 'namespace = "br.com.escudodomestre"' app/build.gradle.kts
           grep -q 'applicationId = "br.com.escudodomestre"' app/build.gradle.kts
-          grep -q 'versionCode = 39' app/build.gradle.kts
-          grep -q 'versionName = "1.38"' app/build.gradle.kts
+          grep -q 'versionCode = 40' app/build.gradle.kts
+          grep -q 'versionName = "1.39"' app/build.gradle.kts
           grep -q 'com.google.firebase:firebase-auth' app/build.gradle.kts
           grep -q 'com.google.firebase:firebase-firestore' app/build.gradle.kts
 
@@ -111,6 +117,8 @@ jobs:
 
           grep -Fq 'requestInlineImageAsync' "$MAIN"
           grep -Fq 'refreshBoxThumbnailForPage' "$MAIN"
+          grep -Fq 'postInvalidateOnAnimation()' "$MAIN"
+          grep -Fq 'val refreshedLive = liveEditor?.refreshBoxThumbnail(imageSource, bitmap) ?: false' "$MAIN"
           grep -Fq 'editorPageId' "$MAIN"
           grep -Fq 'boxThumbnailExecutor = Executors.newFixedThreadPool(2)' "$MAIN"
           grep -Fq 'editable.removeSpan(span)' "$MAIN"
@@ -132,6 +140,15 @@ jobs:
           grep -Fq 'private class ImageFlowMarginSpan(' "$MAIN"
           grep -Fq 'private class NoteInlineBoxSpan(' "$MAIN"
           grep -Fq 'Preserve the periodic recovery checkpoint' "$MAIN"
+          grep -Fq 'imageFloating: Boolean = false' "$MAIN"
+          grep -Fq 'fun findFloatingImageAt' "$MAIN"
+          grep -Fq 'fun startFloatingImageDrag' "$MAIN"
+          grep -Fq 'fun updateFloatingImageDrag' "$MAIN"
+          grep -Fq 'fun finishFloatingImageDrag' "$MAIN"
+          grep -Fq 'fun prepareFloatingImage()' "$MAIN"
+          grep -Fq 'fun insertFloatingImage()' "$MAIN"
+          grep -Fq 'Adicionar imagem flutuante ao texto' "$MAIN"
+          grep -Fq 'valueRange = 0.15f..0.95f' "$MAIN"
 
       - name: Configurar Gradle e cache
         uses: gradle/actions/setup-gradle@v6
@@ -158,7 +175,7 @@ jobs:
       - name: Salvar APK
         uses: actions/upload-artifact@v7
         with:
-          name: ESCUDO-DO-MESTRE-APK-v1.38
+          name: ESCUDO-DO-MESTRE-APK-v1.39
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
           retention-days: 30
