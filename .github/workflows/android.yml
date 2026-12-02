@@ -1,3 +1,4 @@
+
 name: Build EDM2.0 APK
 
 on:
@@ -18,17 +19,19 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extrair EDM2.0 e validar projeto-base
+      - name: Extrair e validar EDM2.0
         env:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
-          if [ ! -s "$GITHUB_WORKSPACE/EDM2.0.zip" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
+          ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
+          test -s "$ZIP" || {
+            echo "::error::EDM2.0.zip nao encontrado."
             exit 1
-          fi
+          }
+
           mkdir -p "$PROJECT_DIR"
-          unzip -q "$GITHUB_WORKSPACE/EDM2.0.zip" -d "$PROJECT_DIR"
+          unzip -q "$ZIP" -d "$PROJECT_DIR"
 
           required_files=(
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
@@ -36,14 +39,18 @@ jobs:
             app/google-services.json
             app/src/main/AndroidManifest.xml
             app/src/main/res/xml/file_paths.xml
+            app/src/main/res/drawable-nodpi/paper_texture_watercolor.jpg
+            app/src/main/res/drawable-nodpi/paper_texture_smoke.jpg
+            app/src/main/res/drawable-nodpi/paper_texture_botanical.jpg
             build.gradle.kts
             settings.gradle.kts
             gradle.properties
-            MainActivity_v1_43.kt
+            MainActivity_EDM2.kt
           )
+
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio dentro de EDM2.0.zip: $file"
+              echo "::error::Arquivo ausente: $file"
               exit 1
             fi
             echo "OK: $file"
@@ -52,35 +59,25 @@ jobs:
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 
-          grep -q 'versionCode = 44' "$GRADLE" || {
-            echo "::error::A base nao corresponde ao versionCode 44."
+          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
+            echo "::error::Arquivos Kotlin divergentes."
             exit 1
           }
 
-          grep -q 'versionName = "1.43"' "$GRADLE" || {
-            echo "::error::A base nao corresponde a versao funcional 1.43."
-            exit 1
-          }
+          grep -q 'versionCode = 46' "$GRADLE"
+          grep -q 'versionName = "1.45"' "$GRADLE"
 
-          for texture in PaperDotsOverlay PaperGrungeOverlay PaperCloudOverlay PaperLeavesOverlay; do
-            grep -q "$texture" "$MAIN" || {
-              echo "::error::Textura ausente no Kotlin: $texture"
-              exit 1
-            }
-            echo "Textura confirmada: $texture"
-          done
+          grep -q 'PaperToneChoice("transparent", "Transparente", Color.Transparent)' "$MAIN"
+          grep -q 'PaperBackgroundEdgeRails' "$MAIN"
+          grep -q 'paper_texture_watercolor' "$MAIN"
+          grep -q 'paper_texture_smoke' "$MAIN"
+          grep -q 'paper_texture_botanical' "$MAIN"
+          grep -q 'Text("Excluir imagem"' "$MAIN"
 
-          grep -q 'com.google.firebase:firebase-auth' "$GRADLE" || {
-            echo "::error::Dependencia Firebase Auth ausente."
-            exit 1
-          }
+          grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
+          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE" || {
-            echo "::error::Dependencia Firebase Firestore ausente."
-            exit 1
-          }
-
-          echo "Base EDM2.0 validada. Versao interna preservada: 1.43 (versionCode 44)."
+          echo "EDM2.0 validado: versao 1.45."
 
       - name: Preparar assinatura permanente
         env:
@@ -88,7 +85,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
-            echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
+            echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
@@ -120,7 +117,7 @@ jobs:
           cd "$PROJECT_DIR"
           gradle assembleRelease
 
-      - name: Verificar assinatura do APK
+      - name: Verificar APK e assinatura
         env:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
@@ -129,7 +126,6 @@ jobs:
           test -s "$APK"
 
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
-
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
 
@@ -139,22 +135,21 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE.zip" \
-            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_43.kt \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.45.zip" \
+            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_EDM2.kt \
             -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.43
+          name: EDM2.0-APK-v1.45
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.43
-          path: EDM2.0-PROJETO-FONTE.zip
+          name: EDM2.0-PROJETO-FONTE-v1.45
+          path: EDM2.0-PROJETO-FONTE-v1.45.zip
           if-no-files-found: error
           
