@@ -25,10 +25,11 @@ jobs:
         run: |
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
-          test -s "$ZIP" || {
+
+          if [ ! -s "$ZIP" ]; then
             echo "::error::EDM2.0.zip nao encontrado."
             exit 1
-          }
+          fi
 
           mkdir -p "$PROJECT_DIR"
           unzip -q "$ZIP" -d "$PROJECT_DIR"
@@ -39,6 +40,7 @@ jobs:
             app/google-services.json
             app/src/main/AndroidManifest.xml
             app/src/main/res/xml/file_paths.xml
+            app/src/main/res/values/ids.xml
             app/src/main/res/drawable-nodpi/paper_texture_watercolor.jpg
             app/src/main/res/drawable-nodpi/paper_texture_smoke.jpg
             app/src/main/res/drawable-nodpi/paper_texture_botanical.jpg
@@ -58,14 +60,30 @@ jobs:
 
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
+          IDS="$PROJECT_DIR/app/src/main/res/values/ids.xml"
 
           cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
             echo "::error::Arquivos Kotlin divergentes."
             exit 1
           }
 
-          grep -q 'versionCode = 46' "$GRADLE"
-          grep -q 'versionName = "1.45"' "$GRADLE"
+          grep -q 'versionCode = 46' "$GRADLE" || {
+            echo "::error::versionCode 46 nao encontrado."
+            exit 1
+          }
+
+          grep -q 'versionName = "1.45"' "$GRADLE" || {
+            echo "::error::versionName 1.45 nao encontrado."
+            exit 1
+          }
+
+          for resource_id in cover_image_request cover_matrix_params cover_image_uri; do
+            grep -q "name=\"$resource_id\" type=\"id\"" "$IDS" || {
+              echo "::error::Recurso R.id.$resource_id ausente."
+              exit 1
+            }
+            echo "OK: R.id.$resource_id"
+          done
 
           grep -q 'PaperToneChoice("transparent", "Transparente", Color.Transparent)' "$MAIN"
           grep -q 'PaperBackgroundEdgeRails' "$MAIN"
@@ -77,13 +95,14 @@ jobs:
           grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          echo "EDM2.0 validado: versao 1.45."
+          echo "EDM2.0 validado."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
