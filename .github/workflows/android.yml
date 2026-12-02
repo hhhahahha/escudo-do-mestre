@@ -19,16 +19,16 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extrair projeto base e aplicar atualizacao 1.44
+      - name: Extrair projeto base e aplicar atualizacao 1.45
         run: |
           set -euo pipefail
           test -f escudo_mestre_v1_39.zip
-          test -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_44.zip
+          test -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45.zip
           mkdir -p /tmp/escudo-base /tmp/escudo-update
           unzip -q escudo_mestre_v1_39.zip -d /tmp/escudo-base
-          unzip -q ESCUDO_DO_MESTRE_ATUALIZACAO_v1_44.zip -d /tmp/escudo-update
+          unzip -q ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45.zip -d /tmp/escudo-update
 
-          test -f /tmp/escudo-update/MainActivity_v1_44.kt
+          test -f /tmp/escudo-update/MainActivity_v1_45.kt
           test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_mottled.png
           test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_clouds.png
           test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_leaves.png
@@ -38,15 +38,15 @@ jobs:
           cp /tmp/escudo-base/settings.gradle.kts .
           cp /tmp/escudo-base/gradle.properties .
 
-          cp /tmp/escudo-update/MainActivity_v1_44.kt app/src/main/java/br/com/escudodomestre/MainActivity.kt
-          cp /tmp/escudo-update/MainActivity_v1_44.kt .
+          cp /tmp/escudo-update/MainActivity_v1_45.kt app/src/main/java/br/com/escudodomestre/MainActivity.kt
+          cp /tmp/escudo-update/MainActivity_v1_45.kt .
           mkdir -p app/src/main/res/drawable-nodpi
           cp /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_*.png app/src/main/res/drawable-nodpi/
 
-          sed -i 's/versionCode = 40/versionCode = 45/' app/build.gradle.kts
-          sed -i 's/versionName = "1.39"/versionName = "1.44"/' app/build.gradle.kts
-          grep -q 'versionCode = 45' app/build.gradle.kts
-          grep -q 'versionName = "1.44"' app/build.gradle.kts
+          sed -i 's/versionCode = 40/versionCode = 46/' app/build.gradle.kts
+          sed -i 's/versionName = "1.39"/versionName = "1.45"/' app/build.gradle.kts
+          grep -q 'versionCode = 46' app/build.gradle.kts
+          grep -q 'versionName = "1.45"' app/build.gradle.kts
 
       - name: Preparar assinatura permanente
         env:
@@ -67,7 +67,7 @@ jobs:
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
           rm -f "$RUNNER_TEMP/escudo-signing.json"
 
-      - name: Verificar design, texturas e imagens flutuantes
+      - name: Verificar fundo nas bordas, transparência e exclusão
         run: |
           set -euo pipefail
           MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
@@ -81,19 +81,18 @@ jobs:
 
           grep -q 'com.google.firebase:firebase-auth' app/build.gradle.kts
           grep -q 'com.google.firebase:firebase-firestore' app/build.gradle.kts
-          grep -q 'versionCode = 45' app/build.gradle.kts
-          grep -q 'versionName = "1.44"' app/build.gradle.kts
+          grep -q 'versionCode = 46' app/build.gradle.kts
+          grep -q 'versionName = "1.45"' app/build.gradle.kts
 
           grep -q 'PaperToneChoice("transparent", "Transparente", Color.Transparent)' "$MAIN"
+          grep -q 'padding(if (hasPaperImage) 16.dp else 0.dp)' "$MAIN"
+          grep -q 'Modifier.fillMaxSize().padding(18.dp)' "$MAIN"
           grep -q '"dots" to "Bolinhas"' "$MAIN"
           grep -q '"mottled" to "Manchado"' "$MAIN"
           grep -q '"clouds" to "Nuvem"' "$MAIN"
           grep -q '"leaves" to "Folhas"' "$MAIN"
-          grep -q 'PaperTextureImageOverlay' "$MAIN"
-          grep -q 'PaperTransparentChecker' "$MAIN"
-          grep -q 'viewingFloatingImageBlockId' "$MAIN"
           grep -q 'Text("Excluir imagem"' "$MAIN"
-          grep -q 'Modifier.matchParentSize().padding(11.dp)' "$MAIN"
+          grep -q 'A imagem flutuante será excluída desta nota' "$MAIN"
 
           if grep -Eq 'createNotesSharePdf|PdfDocument|application/pdf' "$MAIN"; then
             echo "::error::O compartilhamento em PDF nao deve existir."
@@ -118,21 +117,21 @@ jobs:
       - name: Empacotar projeto-fonte separado
         run: |
           set -euo pipefail
-          zip -qr ESCUDO-DO-MESTRE-PROJETO-v1.44.zip \
-            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_44.kt \
+          zip -qr ESCUDO-DO-MESTRE-PROJETO-v1.45.zip \
+            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_45.kt \
             -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
 
       - name: Salvar somente o APK
         uses: actions/upload-artifact@v4
         with:
-          name: ESCUDO-DO-MESTRE-APK-v1.44
+          name: ESCUDO-DO-MESTRE-APK-v1.45
           path: app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte separado
         uses: actions/upload-artifact@v4
         with:
-          name: ESCUDO-DO-MESTRE-PROJETO-v1.44
-          path: ESCUDO-DO-MESTRE-PROJETO-v1.44.zip
+          name: ESCUDO-DO-MESTRE-PROJETO-v1.45
+          path: ESCUDO-DO-MESTRE-PROJETO-v1.45.zip
           if-no-files-found: error
           
