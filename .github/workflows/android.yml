@@ -1,5 +1,4 @@
-
-name: Build ESCUDO DO MESTRE APK
+name: Build EDM2.0 APK
 
 on:
   workflow_dispatch:
@@ -19,159 +18,94 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Extrair projeto base e aplicar atualizacao 1.45
+      - name: Extrair EDM2.0 e validar projeto-base
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
-          test -f escudo_mestre_v1_39.zip
-
-          if [ -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45_CORRIGIDO2.zip ]; then
-            UPDATE_ZIP="ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45_CORRIGIDO2.zip"
-          elif [ -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45.zip ]; then
-            UPDATE_ZIP="ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45.zip"
-          else
-            echo "::error::Arquivo ZIP de atualizacao v1.45 nao encontrado."
+          if [ ! -s "$GITHUB_WORKSPACE/EDM2.0.zip" ]; then
+            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
             exit 1
           fi
+          mkdir -p "$PROJECT_DIR"
+          unzip -q "$GITHUB_WORKSPACE/EDM2.0.zip" -d "$PROJECT_DIR"
 
-          mkdir -p /tmp/escudo-base /tmp/escudo-update
-          unzip -q escudo_mestre_v1_39.zip -d /tmp/escudo-base
-          unzip -q "$UPDATE_ZIP" -d /tmp/escudo-update
-          echo "Atualizacao utilizada: $UPDATE_ZIP"
+          required_files=(
+            app/src/main/java/br/com/escudodomestre/MainActivity.kt
+            app/build.gradle.kts
+            app/google-services.json
+            app/src/main/AndroidManifest.xml
+            app/src/main/res/xml/file_paths.xml
+            build.gradle.kts
+            settings.gradle.kts
+            gradle.properties
+            MainActivity_v1_43.kt
+          )
+          for file in "${required_files[@]}"; do
+            if [ ! -s "$PROJECT_DIR/$file" ]; then
+              echo "::error::Arquivo obrigatorio ausente ou vazio dentro de EDM2.0.zip: $file"
+              exit 1
+            fi
+            echo "OK: $file"
+          done
 
-          test -f /tmp/escudo-update/MainActivity_v1_45.kt
-          test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_mottled.png
-          test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_clouds.png
-          test -s /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_leaves.png
+          MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
+          GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 
-          cp -R /tmp/escudo-base/app .
-          cp /tmp/escudo-base/build.gradle.kts .
-          cp /tmp/escudo-base/settings.gradle.kts .
-          cp /tmp/escudo-base/gradle.properties .
+          grep -q 'versionCode = 44' "$GRADLE" || {
+            echo "::error::A base nao corresponde ao versionCode 44."
+            exit 1
+          }
 
-          cp /tmp/escudo-update/MainActivity_v1_45.kt app/src/main/java/br/com/escudodomestre/MainActivity.kt
-          cp /tmp/escudo-update/MainActivity_v1_45.kt MainActivity_v1_45.kt
+          grep -q 'versionName = "1.43"' "$GRADLE" || {
+            echo "::error::A base nao corresponde a versao funcional 1.43."
+            exit 1
+          }
 
-          mkdir -p app/src/main/res/drawable-nodpi
-          cp /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_*.png app/src/main/res/drawable-nodpi/
+          for texture in PaperDotsOverlay PaperGrungeOverlay PaperCloudOverlay PaperLeavesOverlay; do
+            grep -q "$texture" "$MAIN" || {
+              echo "::error::Textura ausente no Kotlin: $texture"
+              exit 1
+            }
+            echo "Textura confirmada: $texture"
+          done
 
-          sed -i 's/versionCode = 40/versionCode = 46/' app/build.gradle.kts
-          sed -i 's/versionName = "1.39"/versionName = "1.45"/' app/build.gradle.kts
+          grep -q 'com.google.firebase:firebase-auth' "$GRADLE" || {
+            echo "::error::Dependencia Firebase Auth ausente."
+            exit 1
+          }
 
-          grep -q 'versionCode = 46' app/build.gradle.kts
-          grep -q 'versionName = "1.45"' app/build.gradle.kts
+          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE" || {
+            echo "::error::Dependencia Firebase Firestore ausente."
+            exit 1
+          }
 
-      - name: Garantir anotacao Composable na amostra de textura
-        run: |
-          set -euo pipefail
-          MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-
-          python3 - "$MAIN" MainActivity_v1_45.kt <<'PY'
-          from pathlib import Path
-          import re
-          import sys
-
-          for filename in sys.argv[1:]:
-              path = Path(filename)
-              source = path.read_text(encoding="utf-8")
-
-              match = re.search(r"(?m)^private fun PaperTextureSample\s*\(", source)
-
-              if not match:
-                  raise SystemExit(
-                      f"ERRO: PaperTextureSample nao encontrada em {filename}"
-                  )
-
-              prefix = source[:match.start()].rstrip()
-
-              if not re.search(r"@Composable\s*$", prefix):
-                  source = (
-                      source[:match.start()]
-                      + "@Composable\n"
-                      + source[match.start():]
-                  )
-                  path.write_text(source, encoding="utf-8")
-
-              check = path.read_text(encoding="utf-8")
-
-              if not re.search(
-                  r"@Composable\s+private fun PaperTextureSample\s*\(",
-                  check
-              ):
-                  raise SystemExit(
-                      f"ERRO: anotacao @Composable nao aplicada em {filename}"
-                  )
-
-              print(f"OK: @Composable confirmado em {filename}")
-          PY
-
-          grep -n -B 1 -A 2 'private fun PaperTextureSample' "$MAIN"
+          echo "Base EDM2.0 validada. Versao interna preservada: 1.43 (versionCode 44)."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
-
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
-          printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/escudo-signing.json"
+          printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
 
-          jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/escudo-signing.json" > /dev/null
+          jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
 
-          jq -r '.keystoreBase64' "$RUNNER_TEMP/escudo-signing.json" | base64 --decode > "$RUNNER_TEMP/escudo-release.jks"
+          jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
 
-          test -s "$RUNNER_TEMP/escudo-release.jks"
+          test -s "$RUNNER_TEMP/edm-release.jks"
 
-          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/escudo-release.jks" >> "$GITHUB_ENV"
-          echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
 
-          rm -f "$RUNNER_TEMP/escudo-signing.json"
-
-      - name: Verificar projeto e recursos
-        run: |
-          set -euo pipefail
-
-          MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-
-          check_file() {
-            if [ ! -s "$1" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio: $1"
-              exit 1
-            fi
-            echo "OK: $1"
-          }
-
-          check_file "$MAIN"
-          check_file app/build.gradle.kts
-          check_file settings.gradle.kts
-          check_file gradle.properties
-          check_file app/google-services.json
-          check_file app/src/main/res/xml/file_paths.xml
-          check_file app/src/main/res/drawable-nodpi/paper_texture_mottled.png
-          check_file app/src/main/res/drawable-nodpi/paper_texture_clouds.png
-          check_file app/src/main/res/drawable-nodpi/paper_texture_leaves.png
-
-          grep -q 'versionCode = 46' app/build.gradle.kts || {
-            echo "::error::versionCode 46 nao encontrado"
-            exit 1
-          }
-
-          grep -q 'versionName = "1.45"' app/build.gradle.kts || {
-            echo "::error::versionName 1.45 nao encontrado"
-            exit 1
-          }
-
-          grep -Eq '@Composable[[:space:]]+private fun PaperTextureSample' "$MAIN" || {
-            echo "::error::PaperTextureSample nao esta marcada como Composable"
-            exit 1
-          }
-
-          echo "Verificacao concluida com sucesso."
+          rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
         uses: gradle/actions/setup-gradle@v4
@@ -179,37 +113,48 @@ jobs:
           gradle-version: "8.9"
 
       - name: Construir APK assinado
-        run: gradle assembleRelease
-
-      - name: Verificar assinatura do APK
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+          cd "$PROJECT_DIR"
+          gradle assembleRelease
+
+      - name: Verificar assinatura do APK
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
 
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
 
           test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
 
-          "$APKSIGNER" verify --verbose app/build/outputs/apk/release/app-release.apk
-
-      - name: Empacotar projeto-fonte separado
+      - name: Empacotar projeto-fonte
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+          cd "$PROJECT_DIR"
 
-          zip -qr ESCUDO-DO-MESTRE-PROJETO-v1.45.zip \
-            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_45.kt \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE.zip" \
+            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_43.kt \
             -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
 
-      - name: Salvar somente o APK
+      - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: ESCUDO-DO-MESTRE-APK-v1.45
-          path: app/build/outputs/apk/release/app-release.apk
+          name: EDM2.0-APK-v1.43
+          path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
-      - name: Salvar projeto-fonte separado
+      - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: ESCUDO-DO-MESTRE-PROJETO-v1.45
-          path: ESCUDO-DO-MESTRE-PROJETO-v1.45.zip
+          name: EDM2.0-PROJETO-FONTE-v1.43
+          path: EDM2.0-PROJETO-FONTE.zip
           if-no-files-found: error
           
