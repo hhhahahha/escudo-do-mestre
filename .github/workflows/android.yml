@@ -1,3 +1,4 @@
+
 name: Build ESCUDO DO MESTRE APK
 
 on:
@@ -22,6 +23,7 @@ jobs:
         run: |
           set -euo pipefail
           test -f escudo_mestre_v1_39.zip
+
           if [ -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45_CORRIGIDO2.zip ]; then
             UPDATE_ZIP="ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45_CORRIGIDO2.zip"
           elif [ -f ESCUDO_DO_MESTRE_ATUALIZACAO_v1_45.zip ]; then
@@ -30,6 +32,7 @@ jobs:
             echo "::error::Arquivo ZIP de atualizacao v1.45 nao encontrado."
             exit 1
           fi
+
           mkdir -p /tmp/escudo-base /tmp/escudo-update
           unzip -q escudo_mestre_v1_39.zip -d /tmp/escudo-base
           unzip -q "$UPDATE_ZIP" -d /tmp/escudo-update
@@ -47,11 +50,13 @@ jobs:
 
           cp /tmp/escudo-update/MainActivity_v1_45.kt app/src/main/java/br/com/escudodomestre/MainActivity.kt
           cp /tmp/escudo-update/MainActivity_v1_45.kt MainActivity_v1_45.kt
+
           mkdir -p app/src/main/res/drawable-nodpi
           cp /tmp/escudo-update/app/src/main/res/drawable-nodpi/paper_texture_*.png app/src/main/res/drawable-nodpi/
 
           sed -i 's/versionCode = 40/versionCode = 46/' app/build.gradle.kts
           sed -i 's/versionName = "1.39"/versionName = "1.45"/' app/build.gradle.kts
+
           grep -q 'versionCode = 46' app/build.gradle.kts
           grep -q 'versionName = "1.45"' app/build.gradle.kts
 
@@ -59,6 +64,7 @@ jobs:
         run: |
           set -euo pipefail
           MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
+
           python3 - "$MAIN" MainActivity_v1_45.kt <<'PY'
           from pathlib import Path
           import re
@@ -67,20 +73,37 @@ jobs:
           for filename in sys.argv[1:]:
               path = Path(filename)
               source = path.read_text(encoding="utf-8")
+
               match = re.search(r"(?m)^private fun PaperTextureSample\s*\(", source)
+
               if not match:
-                  raise SystemExit(f"ERRO: PaperTextureSample nao encontrada em {filename}")
+                  raise SystemExit(
+                      f"ERRO: PaperTextureSample nao encontrada em {filename}"
+                  )
 
               prefix = source[:match.start()].rstrip()
+
               if not re.search(r"@Composable\s*$", prefix):
-                  source = source[:match.start()] + "@Composable\n" + source[match.start():]
+                  source = (
+                      source[:match.start()]
+                      + "@Composable\n"
+                      + source[match.start():]
+                  )
                   path.write_text(source, encoding="utf-8")
 
               check = path.read_text(encoding="utf-8")
-              if not re.search(r"@Composable\s+private fun PaperTextureSample\s*\(", check):
-                  raise SystemExit(f"ERRO: anotacao @Composable nao aplicada em {filename}")
+
+              if not re.search(
+                  r"@Composable\s+private fun PaperTextureSample\s*\(",
+                  check
+              ):
+                  raise SystemExit(
+                      f"ERRO: anotacao @Composable nao aplicada em {filename}"
+                  )
+
               print(f"OK: @Composable confirmado em {filename}")
           PY
+
           grep -n -B 1 -A 2 'private fun PaperTextureSample' "$MAIN"
 
       - name: Preparar assinatura permanente
@@ -88,23 +111,31 @@ jobs:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
+
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/escudo-signing.json"
+
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/escudo-signing.json" > /dev/null
+
           jq -r '.keystoreBase64' "$RUNNER_TEMP/escudo-signing.json" | base64 --decode > "$RUNNER_TEMP/escudo-release.jks"
+
           test -s "$RUNNER_TEMP/escudo-release.jks"
+
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/escudo-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/escudo-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/escudo-signing.json"
 
       - name: Verificar projeto e recursos
         run: |
           set -euo pipefail
+
           MAIN="app/src/main/java/br/com/escudodomestre/MainActivity.kt"
 
           check_file() {
@@ -125,9 +156,21 @@ jobs:
           check_file app/src/main/res/drawable-nodpi/paper_texture_clouds.png
           check_file app/src/main/res/drawable-nodpi/paper_texture_leaves.png
 
-          grep -q 'versionCode = 46' app/build.gradle.kts || { echo "::error::versionCode 46 nao encontrado"; exit 1; }
-          grep -q 'versionName = "1.45"' app/build.gradle.kts || { echo "::error::versionName 1.45 nao encontrado"; exit 1; }
-          grep -Eq '@Composable[[:space:]]+private fun PaperTextureSample' "$MAIN" || { echo "::error::PaperTextureSample nao esta marcada como Composable"; exit 1; }
+          grep -q 'versionCode = 46' app/build.gradle.kts || {
+            echo "::error::versionCode 46 nao encontrado"
+            exit 1
+          }
+
+          grep -q 'versionName = "1.45"' app/build.gradle.kts || {
+            echo "::error::versionName 1.45 nao encontrado"
+            exit 1
+          }
+
+          grep -Eq '@Composable[[:space:]]+private fun PaperTextureSample' "$MAIN" || {
+            echo "::error::PaperTextureSample nao esta marcada como Composable"
+            exit 1
+          }
+
           echo "Verificacao concluida com sucesso."
 
       - name: Configurar Gradle
@@ -141,13 +184,17 @@ jobs:
       - name: Verificar assinatura do APK
         run: |
           set -euo pipefail
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+
           test -n "$APKSIGNER"
+
           "$APKSIGNER" verify --verbose app/build/outputs/apk/release/app-release.apk
 
       - name: Empacotar projeto-fonte separado
         run: |
           set -euo pipefail
+
           zip -qr ESCUDO-DO-MESTRE-PROJETO-v1.45.zip \
             app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_v1_45.kt \
             -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
