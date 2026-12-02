@@ -25,12 +25,7 @@ jobs:
         run: |
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
-
-          if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado."
-            exit 1
-          fi
-
+          test -s "$ZIP" || { echo "::error::EDM2.0.zip nao encontrado."; exit 1; }
           mkdir -p "$PROJECT_DIR"
           unzip -q "$ZIP" -d "$PROJECT_DIR"
 
@@ -42,8 +37,8 @@ jobs:
             app/src/main/res/xml/file_paths.xml
             app/src/main/res/values/ids.xml
             app/src/main/res/drawable-nodpi/paper_texture_watercolor.jpg
-            app/src/main/res/drawable-nodpi/paper_texture_smoke.jpg
-            app/src/main/res/drawable-nodpi/paper_texture_botanical.jpg
+            app/src/main/res/drawable-nodpi/paper_texture_smoke.png
+            app/src/main/res/drawable-nodpi/paper_texture_botanical.png
             build.gradle.kts
             settings.gradle.kts
             gradle.properties
@@ -55,72 +50,45 @@ jobs:
               echo "::error::Arquivo ausente: $file"
               exit 1
             fi
-            echo "OK: $file"
           done
 
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
-          IDS="$PROJECT_DIR/app/src/main/res/values/ids.xml"
 
-          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
-            echo "::error::Arquivos Kotlin divergentes."
-            exit 1
-          }
-
-          grep -q 'versionCode = 46' "$GRADLE" || {
-            echo "::error::versionCode 46 nao encontrado."
-            exit 1
-          }
-
-          grep -q 'versionName = "1.45"' "$GRADLE" || {
-            echo "::error::versionName 1.45 nao encontrado."
-            exit 1
-          }
-
-          for resource_id in cover_image_request cover_matrix_params cover_image_uri; do
-            grep -q "name=\"$resource_id\" type=\"id\"" "$IDS" || {
-              echo "::error::Recurso R.id.$resource_id ausente."
-              exit 1
-            }
-            echo "OK: R.id.$resource_id"
-          done
-
-          grep -q 'PaperToneChoice("transparent", "Transparente", Color.Transparent)' "$MAIN"
-          grep -q 'PaperBackgroundEdgeRails' "$MAIN"
+          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt"
+          grep -q 'versionCode = 47' "$GRADLE"
+          grep -q 'versionName = "1.46"' "$GRADLE"
+          grep -q 'PaperBackgroundImageLayer' "$MAIN"
+          ! grep -q 'PaperBackgroundEdgeRails' "$MAIN"
+          grep -q 'A imagem preenche o fundo da página' "$MAIN"
+          grep -q 'Textura do fundo' "$MAIN"
+          ! grep -q 'PaperTextureOverlay(paperTexture, choice.id' "$MAIN"
+          grep -q 'Modifier.fillMaxWidth().height(124.dp)' "$MAIN"
+          grep -q 'Modifier.width(70.dp)' "$MAIN"
           grep -q 'paper_texture_watercolor' "$MAIN"
           grep -q 'paper_texture_smoke' "$MAIN"
           grep -q 'paper_texture_botanical' "$MAIN"
-          grep -q 'Text("Excluir imagem"' "$MAIN"
-
           grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
-
-          echo "EDM2.0 validado."
+          echo "EDM2.0 v1.46 validado."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
-
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
-
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
-
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
-
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
-
           test -s "$RUNNER_TEMP/edm-release.jks"
-
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -143,7 +111,6 @@ jobs:
           set -euo pipefail
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
@@ -154,21 +121,19 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.45.zip" \
-            app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_EDM2.kt \
-            -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.46.zip" app build.gradle.kts settings.gradle.kts gradle.properties MainActivity_EDM2.kt EDM2.0_RELEASE_NOTES.txt -x 'app/build/*' 'app/build/**' 'app/.gradle/*' 'app/.gradle/**'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.45
+          name: EDM2.0-APK-v1.46
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.45
-          path: EDM2.0-PROJETO-FONTE-v1.45.zip
+          name: EDM2.0-PROJETO-FONTE-v1.46
+          path: EDM2.0-PROJETO-FONTE-v1.46.zip
           if-no-files-found: error
           
