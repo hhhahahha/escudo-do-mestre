@@ -1,4 +1,3 @@
-
 name: Build EDM2.0 APK
 
 on:
@@ -73,42 +72,53 @@ jobs:
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
 
-          grep -Fq 'versionCode = 60' "$GRADLE" || {
-            echo "::error::versionCode 60 nao encontrado."
+          grep -Fq 'versionCode = 61' "$GRADLE" || {
+            echo "::error::versionCode 61 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.59"' "$GRADLE" || {
-            echo "::error::versionName 1.59 nao encontrado."
+          grep -Fq 'versionName = "1.60"' "$GRADLE" || {
+            echo "::error::versionName 1.60 nao encontrado."
             exit 1
           }
 
-          # Editor de fitinhas.
-          grep -Fq 'private fun QuickRibbonEditorDialog' "$MAIN"
-          grep -Fq 'BorderStroke(1.dp, Accent.copy(alpha = 0.48f))' "$MAIN"
-          grep -Fq 'heightIn(min = 108.dp)' "$MAIN"
-          grep -Fq 'quick_ribbons_enabled_$ribbonsStorageKey' "$MAIN"
-          grep -Fq 'Switch(checked = ribbonsEnabled, onCheckedChange = onRibbonsEnabledChange)' "$MAIN"
-          grep -Fq 'ribbonsEnabled && quickRibbons.isNotEmpty()' "$MAIN"
+          # Painel lateral direito, aberto por gesto na borda direita.
+          grep -Fq 'var showDiceDrawer by remember { mutableStateOf(false) }' "$MAIN"
+          grep -Fq '.pointerInput(showDiceDrawer)' "$MAIN"
+          grep -Fq 'startedAtRightEdge = start.x >= size.width.toFloat() - 34.dp.toPx()' "$MAIN"
+          grep -Fq 'dragAmount < 0f && !showDiceDrawer' "$MAIN"
+          grep -Fq 'showDiceDrawer = true' "$MAIN"
+          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
+          grep -Fq 'onOpenDice = {' "$MAIN"
+          grep -Fq 'showDiceTray = true' "$MAIN"
 
-          # Sistema de dados.
+          # O atalho fixo da tela inicial deve ter sido removido.
+          if grep -Fq 'Modifier.size(56.dp).clickable { showDiceTray = true }' "$MAIN"; then
+            echo "::error::Botao flutuante de dados ainda esta na tela inicial."
+            exit 1
+          fi
+
+          # Mesa de dados inspirada na referencia, com presets, historico e arsenal.
+          grep -Fq 'private fun DiceTableTile' "$MAIN"
+          grep -Fq 'private fun DiceValueStepper' "$MAIN"
+          grep -Fq 'private fun RowScope.DiceBottomTab' "$MAIN"
           grep -Fq 'private fun DiceTrayDialog' "$MAIN"
-          grep -Fq 'private fun rollDiceExpression' "$MAIN"
-          grep -Fq 'private fun appendDiceTerm' "$MAIN"
-          grep -Fq 'val presets = listOf(100, 20, 12, 10, 8, 6, 4)' "$MAIN"
+          grep -Fq 'val presets = listOf(4, 6, 8, 10, 12, 20, 100)' "$MAIN"
           grep -Fq 'SecureRandom' "$MAIN"
-          grep -Fq '1d$sides' "$MAIN"
-          grep -Fq 'Modifier.size(56.dp).clickable { showDiceTray = true }' "$MAIN"
-          grep -Fq 'DiceTrayDialog(onDismiss = { showDiceTray = false })' "$MAIN"
+          grep -Fq 'rollDiceExpression(activeExpression, random)' "$MAIN"
           grep -Fq '2d20+1d12+6d6+8' "$MAIN"
+          grep -Fq 'custom_dice_sides' "$MAIN"
 
-          # Widget e Firebase preservados.
+          # Widget, fitinhas e Firebase preservados.
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -Fq 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -Fq 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
+          grep -Fq 'data class QuickRibbonNote' "$MAIN"
+          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
+          grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
           grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          # Validar XML e layouts RemoteViews.
+          # Validar XML e classes aceitas pelo RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -118,6 +128,7 @@ jobs:
           xml_files = list(base.rglob("*.xml"))
           if not xml_files:
               raise SystemExit("Nenhum XML encontrado.")
+
           for path in xml_files:
               ET.parse(path)
 
@@ -128,25 +139,27 @@ jobs:
               "Chronometer", "ProgressBar", "AnalogClock", "TextClock", "ViewStub",
               "CheckBox", "RadioButton", "RadioGroup", "Switch"
           }
-          layout_dir = base / "res" / "layout"
+
           for name in (
               "widget_note.xml",
               "widget_note_cover_item.xml",
               "widget_note_text_item.xml",
               "widget_note_loading.xml"
           ):
-              path = layout_dir / name
+              path = base / "res" / "layout" / name
               tree = ET.parse(path)
               for node in tree.iter():
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
-                      raise SystemExit(f"Classe RemoteViews nao suportada: {name}: <{tag}>")
+                      raise SystemExit(
+                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
+                      )
 
           print(f"{len(xml_files)} XMLs validos.")
-          print("Layouts do widget compativeis com RemoteViews.")
+          print("Layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.59 concluida."
+          echo "Auditoria EDM2.0 v1.60 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -199,20 +212,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.59.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.60.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.59
+          name: EDM2.0-APK-v1.60
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.59
-          path: EDM2.0-PROJETO-FONTE-v1.59.zip
+          name: EDM2.0-PROJETO-FONTE-v1.60
+          path: EDM2.0-PROJETO-FONTE-v1.60.zip
           if-no-files-found: error
           
