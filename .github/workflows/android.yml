@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz."
+            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
             exit 1
           fi
 
@@ -63,68 +63,54 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente: $file"
+              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
               exit 1
             fi
-            echo "OK: $file"
           done
 
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
+          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
+          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          grep -Fq 'versionCode = 65' "$GRADLE"
-          grep -Fq 'versionName = "1.64"' "$GRADLE"
-
-          python3 - "$MAIN" <<'PY'
-          from pathlib import Path
-          import sys
-
-          source = Path(sys.argv[1]).read_text(encoding="utf-8")
-
-          checks = {
-              "altura do painel esquerdo": "bottom = (top + excludedHeight).coerceAtMost(coordinates.size.height.toFloat())",
-              "largura do painel direito": "right = coordinates.size.width.toFloat(),",
+          grep -Fq 'versionCode = 66' "$GRADLE" || {
+            echo "::error::versionCode 66 nao encontrado."
+            exit 1
+          }
+          grep -Fq 'versionName = "1.65"' "$GRADLE" || {
+            echo "::error::versionName 1.65 nao encontrado."
+            exit 1
           }
 
-          for label, expression in checks.items():
-              if expression not in source:
-                  raise SystemExit(f"Conversao Float ausente: {label}")
+          # Rolagem direta a partir de expressoes dentro do texto da nota.
+          grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
+          grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
+          grep -Fq 'onDiceExpressionTap?.invoke(tappedExpression)' "$MAIN"
+          grep -Fq 'onDiceExpressionTap = ::rollInlineDice' "$MAIN"
+          grep -Fq 'private fun rollDiceExpression' "$MAIN"
+          grep -Fq 'if (modifierOnly) "1d20$compact" else rawExpression' "$MAIN"
+          grep -Fq 'Text("Rolagem rápida"' "$MAIN"
+          grep -Fq 'tappedRoll.second.breakdown' "$MAIN"
+          grep -Fq 'val isSimpleTap' "$MAIN"
 
-          if source.count(checks["altura do painel esquerdo"]) != 2:
-              raise SystemExit("As duas alturas precisam usar toFloat().")
+          # Garantir que o parser existente continua aceitando termos mistos.
+          grep -Fq 'val tokenRegex = Regex("[+-]?(?:\\d*d\\d+|\\d+)")' "$MAIN"
+          grep -Fq 'require(totalDice <= 200)' "$MAIN"
 
-          if source.count(checks["largura do painel direito"]) != 1:
-              raise SystemExit("A largura direita precisa usar toFloat().")
-
-          invalid = (
-              "bottom = (top + excludedHeight).coerceAtMost(coordinates.size.height)",
-              "right = coordinates.size.width,",
-          )
-
-          for expression in invalid:
-              if expression in source:
-                  raise SystemExit(f"Dimensao Int ainda presente: {expression}")
-
-          print("OK: tres conversoes Int para Float corrigidas.")
-          PY
-
-          grep -Fq 'awaitEachGesture' "$MAIN"
-          grep -Fq 'awaitFirstDown' "$MAIN"
-          grep -Fq 'PointerEventPass.Initial' "$MAIN"
-          grep -Fq 'val threshold = 64.dp.toPx()' "$MAIN"
-          grep -Fq 'totalX >= threshold' "$MAIN"
-          grep -Fq 'totalX <= -threshold' "$MAIN"
-          grep -Fq 'private fun DiceTrayDialog' "$MAIN"
-          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
-          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
-
+          # Widgets, fitinhas, paineis e Firebase preservados.
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -Fq 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -Fq 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
+          grep -Fq 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
+          grep -Fq 'RemoteViewsFactory' "$SERVICE"
+          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
+          grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
+          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
           grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
 
+          # Validar todos os XMLs e as classes aceitas por RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -132,10 +118,8 @@ jobs:
 
           base = Path(sys.argv[1])
           xml_files = list(base.rglob("*.xml"))
-
           if not xml_files:
               raise SystemExit("Nenhum XML encontrado.")
-
           for path in xml_files:
               ET.parse(path)
 
@@ -146,7 +130,6 @@ jobs:
               "Chronometer", "ProgressBar", "AnalogClock", "TextClock", "ViewStub",
               "CheckBox", "RadioButton", "RadioGroup", "Switch"
           }
-
           for name in (
               "widget_note.xml",
               "widget_note_cover_item.xml",
@@ -155,43 +138,35 @@ jobs:
           ):
               path = base / "res" / "layout" / name
               tree = ET.parse(path)
-
               for node in tree.iter():
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
-                      raise SystemExit(
-                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
-                      )
+                      raise SystemExit(f"Classe nao suportada por RemoteViews: {name}: <{tag}>")
 
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.64 concluida."
+          echo "Auditoria EDM2.0 v1.65 concluida."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
-
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
-
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
-
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
-
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -212,12 +187,9 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
-
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
-
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
 
@@ -227,21 +199,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.64.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.65.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.64
+          name: EDM2.0-APK-v1.65
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.64
-          path: EDM2.0-PROJETO-FONTE-v1.64.zip
+          name: EDM2.0-PROJETO-FONTE-v1.65
+          path: EDM2.0-PROJETO-FONTE-v1.65.zip
           if-no-files-found: error
           
