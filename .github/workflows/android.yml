@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
+            echo "::error::EDM2.0.zip nao encontrado."
             exit 1
           fi
 
@@ -37,8 +37,14 @@ jobs:
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt
+            app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt
             app/src/main/AndroidManifest.xml
             app/src/main/res/layout/widget_note.xml
+            app/src/main/res/layout/widget_note_cover_item.xml
+            app/src/main/res/layout/widget_note_page_header_item.xml
+            app/src/main/res/layout/widget_note_text_item.xml
+            app/src/main/res/layout/widget_note_image_item.xml
+            app/src/main/res/layout/widget_note_loading.xml
             app/src/main/res/drawable/widget_note_background.xml
             app/src/main/res/xml/note_widget_info.xml
             app/src/main/res/values/strings.xml
@@ -56,7 +62,7 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
+              echo "::error::Arquivo ausente: $file"
               exit 1
             fi
             echo "OK: $file"
@@ -65,36 +71,32 @@ jobs:
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
-          WIDGET="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
+          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
+          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
-            echo "::error::MainActivity_EDM2.kt esta diferente do codigo principal."
-            exit 1
-          }
+          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt"
 
-          grep -q 'versionCode = 48' "$GRADLE" || {
-            echo "::error::versionCode 48 nao encontrado."
-            exit 1
-          }
-
-          grep -q 'versionName = "1.47"' "$GRADLE" || {
-            echo "::error::versionName 1.47 nao encontrado."
-            exit 1
-          }
+          grep -q 'versionCode = 49' "$GRADLE"
+          grep -q 'versionName = "1.48"' "$GRADLE"
 
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
-          grep -q 'android:resource="@xml/note_widget_info"' "$MANIFEST"
-          grep -q 'android:configure="br.com.escudodomestre.NoteWidgetConfigureActivity"' "$PROJECT_DIR/app/src/main/res/xml/note_widget_info.xml"
-          grep -q 'fun refreshAll(context: Context)' "$WIDGET"
-          grep -q 'EXTRA_NOTE_ID' "$WIDGET"
-          grep -q 'widget_active_notes_key' "$MAIN"
-          grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
-          grep -q 'EscudoApp(openNoteId = widgetNoteId' "$MAIN"
-          grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
-          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
+          grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
+          grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
 
-          echo "EDM2.0 v1.47 validado: widget nativo e projeto-base presentes."
+          grep -q '<ListView' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"
+          grep -q 'setRemoteAdapter' "$PROVIDER"
+          grep -q 'setPendingIntentTemplate' "$PROVIDER"
+          grep -q 'notifyAppWidgetViewDataChanged' "$PROVIDER"
+
+          grep -q 'RemoteViewsFactory' "$SERVICE"
+          grep -q 'PÁGINA' "$SERVICE"
+          grep -q 'coverGallery' "$SERVICE"
+          grep -q 'paperBackgroundImage' "$SERVICE"
+          grep -q 'EXTRA_NOTE_PAGE_INDEX' "$SERVICE"
+          grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
+
+          echo "EDM2.0 v1.48 validado."
 
       - name: Preparar assinatura permanente
         env:
@@ -102,23 +104,19 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
-            echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
+            echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
-
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
-
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
-
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -141,7 +139,6 @@ jobs:
           set -euo pipefail
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
@@ -152,20 +149,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.47.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.48.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.47
+          name: EDM2.0-APK-v1.48
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.47
-          path: EDM2.0-PROJETO-FONTE-v1.47.zip
+          name: EDM2.0-PROJETO-FONTE-v1.48
+          path: EDM2.0-PROJETO-FONTE-v1.48.zip
           if-no-files-found: error
           
