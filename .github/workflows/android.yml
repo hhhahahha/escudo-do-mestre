@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v5
@@ -24,9 +25,11 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
+
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
+            echo "::error::EDM2.0.zip nao encontrado."
             exit 1
           fi
 
@@ -62,7 +65,7 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
+              echo "::error::Arquivo ausente: $file"
               exit 1
             fi
             echo "OK: $file"
@@ -75,36 +78,37 @@ jobs:
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
           TEXT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_text_item.xml"
 
-          grep -q 'android:breakStrategy="high_quality"' "$TEXT_LAYOUT" || {
-            echo "::error::breakStrategy deve usar high_quality em widget_note_text_item.xml."
+          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
+            echo "::error::MainActivity divergente."
             exit 1
           }
 
+          grep -q 'versionCode = 49' "$GRADLE"
+          grep -q 'versionName = "1.48"' "$GRADLE"
+
+          grep -q 'android:breakStrategy="high_quality"' "$TEXT_LAYOUT"
+
           if grep -q 'android:breakStrategy="highQuality"' "$TEXT_LAYOUT"; then
-            echo "::error::Valor XML invalido highQuality. Use high_quality."
+            echo "::error::breakStrategy invalido."
             exit 1
           fi
 
-          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
-            echo "::error::MainActivity_EDM2.kt esta diferente do codigo principal."
+          grep -q 'maxOf(bounds.outWidth, bounds.outHeight)' "$SERVICE" || {
+            echo "::error::Correcao maxOf ausente."
             exit 1
           }
 
-          grep -q 'versionCode = 49' "$GRADLE" || {
-            echo "::error::versionCode 49 nao encontrado."
+          if grep -q 'max(bounds.outWidth, bounds.outHeight)' "$SERVICE"; then
+            echo "::error::Expressao max antiga encontrada."
             exit 1
-          }
-
-          grep -q 'versionName = "1.48"' "$GRADLE" || {
-            echo "::error::versionName 1.48 nao encontrado."
-            exit 1
-          }
+          fi
 
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
           grep -q 'android:resource="@xml/note_widget_info"' "$MANIFEST"
+
           grep -q '<ListView' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"
           grep -q 'setRemoteAdapter' "$PROVIDER"
           grep -q 'setPendingIntentTemplate' "$PROVIDER"
@@ -114,29 +118,35 @@ jobs:
           grep -q 'coverGallery' "$SERVICE"
           grep -q 'paperBackgroundImage' "$SERVICE"
           grep -q 'EXTRA_NOTE_PAGE_INDEX' "$SERVICE"
+
           grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
 
-          echo "EDM2.0 v1.48 validado: widget vertical com capa, páginas, textos e imagens."
+          echo "EDM2.0 v1.48 validado."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
-            echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
+            echo "::error::Segredo ANDROID_SIGNING_BUNDLE ausente."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
+
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
+
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
+
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -157,9 +167,13 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
+
           test -s "$APK"
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
 
@@ -169,6 +183,7 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+
           zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.48.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
