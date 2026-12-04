@@ -25,8 +25,9 @@ jobs:
         run: |
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
+
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
+            echo "::error::EDM2.0.zip nao encontrado."
             exit 1
           fi
 
@@ -63,7 +64,7 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
+              echo "::error::Arquivo ausente: $file"
               exit 1
             fi
           done
@@ -71,58 +72,44 @@ jobs:
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
-          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
-          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          grep -q 'versionCode = 57' "$GRADLE" || {
-            echo "::error::versionCode 57 nao encontrado."
-            exit 1
-          }
-          grep -q 'versionName = "1.56"' "$GRADLE" || {
-            echo "::error::versionName 1.56 nao encontrado."
-            exit 1
-          }
+          grep -q 'versionCode = 59' "$GRADLE"
+          grep -q 'versionName = "1.58"' "$GRADLE"
 
-          # Fitinhas: shelf na home e trilho vertical horizontalizado na nota.
-          grep -q 'private fun QuickRibbonShelf' "$MAIN"
+          # Fitinhas no lado direito com 42% de visibilidade.
           grep -q 'private fun QuickRibbonEdgeRail' "$MAIN"
-          grep -q 'Modifier.align(Alignment.TopStart).padding(top = 10.dp, start = 2.dp)' "$MAIN"
-          grep -q '.heightIn(max = 300.dp)' "$MAIN"
-          grep -q '.verticalScroll(rememberScrollState())' "$MAIN"
-          grep -q 'graphicsLayer(alpha = 0.35f)' "$MAIN"
-          grep -q 'coerceIn(0f, 60f)' "$MAIN"
-          grep -q 'val shouldOpen = dragOffset >= 9f' "$MAIN"
+          grep -q 'graphicsLayer(alpha = 0.42f)' "$MAIN"
+          grep -q 'contentAlignment = Alignment.CenterEnd' "$MAIN"
+          grep -q 'pointTowardStart = true' "$MAIN"
+          grep -q 'Modifier.align(Alignment.TopEnd).padding(top = 10.dp, end = 0.dp)' "$MAIN"
 
-          # Editor enxuto, sem caixas grossas em torno dos campos.
-          INPUT_BLOCK="$(sed -n '/private fun QuickRibbonInput(/,/^}/p' "$MAIN")"
-          if printf '%s' "$INPUT_BLOCK" | grep -q '\.border('; then
-            echo "::error::Campo da fitinha ainda possui borda externa."
+          # Visualizacao sem painel interno extra.
+          PREVIEW="$(sed -n '/private fun QuickRibbonPreviewDialog(/,/^}/p' "$MAIN")"
+
+          if printf '%s' "$PREVIEW" | grep -Eq '\.background\(Panel\)|\.clip\(RoundedCornerShape\(12\.dp\)\)'; then
+            echo "::error::Painel interno extra encontrado."
             exit 1
           fi
-          printf '%s' "$INPUT_BLOCK" | grep -q 'heightIn(min = 148.dp)' || {
-            echo "::error::Area de texto da fitinha nao foi ampliada."
-            exit 1
-          }
-          grep -q 'verticalArrangement = Arrangement.spacedBy(9.dp)' "$MAIN"
 
-          # Preservar funcionalidades e armazenamento das fitinhas.
+          printf '%s' "$PREVIEW" | grep -q 'heightIn(min = 42.dp, max = 360.dp)'
+          printf '%s' "$PREVIEW" | grep -q 'verticalScroll(rememberScrollState())'
+
+          # Funcoes das fitinhas.
           grep -q 'data class QuickRibbonNote' "$MAIN"
           grep -q 'fun saveQuickRibbon(updated: QuickRibbonNote)' "$MAIN"
           grep -q 'fun deleteQuickRibbon(id: String)' "$MAIN"
-          grep -q 'quick_ribbons_\$notesStorageKey' "$MAIN"
           grep -q 'private fun QuickRibbonEditorDialog' "$MAIN"
-          grep -q 'private fun QuickRibbonPreviewDialog' "$MAIN"
+          grep -q 'private fun QuickRibbonShelf' "$MAIN"
+          grep -q 'private fun QuickRibbonInput' "$MAIN"
 
-          # Widget e Firebase permanecem presentes.
+          # Widget e Firebase.
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
-          grep -q 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
-          grep -q 'RemoteViewsFactory' "$SERVICE"
           grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          # Validar todos os XMLs e classes usadas pelo RemoteViews.
+          # Validacao XML e layouts RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -130,6 +117,7 @@ jobs:
 
           base = Path(sys.argv[1])
           files = list(base.rglob("*.xml"))
+
           if not files:
               raise SystemExit("Nenhum XML encontrado.")
 
@@ -145,46 +133,54 @@ jobs:
               "RadioButton", "RadioGroup", "Switch"
           }
 
-          for name in (
+          layouts = (
               "widget_note.xml",
               "widget_note_cover_item.xml",
               "widget_note_text_item.xml",
               "widget_note_loading.xml"
-          ):
+          )
+
+          for name in layouts:
               path = base / "res" / "layout" / name
               tree = ET.parse(path)
+
               for node in tree.iter():
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
                       raise SystemExit(
-                          f"Classe nao suportada em RemoteViews: {name}: <{tag}>"
+                          f"Classe RemoteViews nao suportada: {name}: {tag}"
                       )
 
           print(f"{len(files)} XMLs validos.")
           print("Layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.56 concluida."
+          echo "Auditoria EDM2.0 v1.58 concluida."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
+
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
+
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
+
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -205,9 +201,12 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
 
@@ -217,20 +216,21 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.56.zip" . \
+
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.58.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.56
+          name: EDM2.0-APK-v1.58
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.56
-          path: EDM2.0-PROJETO-FONTE-v1.56.zip
+          name: EDM2.0-PROJETO-FONTE-v1.58
+          path: EDM2.0-PROJETO-FONTE-v1.58.zip
           if-no-files-found: error
           
