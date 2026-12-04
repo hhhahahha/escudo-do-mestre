@@ -9,6 +9,7 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+
     steps:
       - name: Baixar projeto
         uses: actions/checkout@v5
@@ -24,6 +25,7 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
             echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
@@ -74,58 +76,81 @@ jobs:
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
-          PIN_RECEIVER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetPinReceiver.kt"
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
+          TEXT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_text_item.xml"
 
           cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
-            echo "::error::MainActivity_EDM2.kt divergente."
+            echo "::error::MainActivity_EDM2.kt diverge do MainActivity.kt."
             exit 1
           }
 
-          grep -q 'versionCode = 50' "$GRADLE"
-          grep -q 'versionName = "1.49"' "$GRADLE"
+          grep -q 'versionCode = 51' "$GRADLE" || {
+            echo "::error::versionCode 51 nao encontrado."
+            exit 1
+          }
+          grep -q 'versionName = "1.50"' "$GRADLE" || {
+            echo "::error::versionName 1.50 nao encontrado."
+            exit 1
+          }
+
+          # Seleção: pressão longa seleciona e o menu fica na barra superior.
+          grep -q 'onLongClick = onSelect' "$MAIN"
+          grep -q 'showSelectionOverflow' "$MAIN"
+          grep -q 'Adicionar widget' "$MAIN"
+          grep -q 'Compartilhar nota' "$MAIN"
+          grep -q 'Arquivar notas' "$MAIN"
+
+          # Widget direto no Android 12L+ e serviço de compatibilidade nos anteriores.
+          grep -q 'Build.VERSION.SDK_INT > Build.VERSION_CODES.S' "$PROVIDER"
+          grep -q 'setRemoteAdapter(R.id.widget_note_list, collectionItems)' "$PROVIDER"
+          grep -q 'setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
+          grep -q 'buildRemoteCollectionItems' "$SERVICE"
+          grep -q 'RemoteViews.RemoteCollectionItems.Builder' "$SERVICE"
+          grep -q 'MAX_DIRECT_WIDGET_BITMAPS' "$SERVICE"
+          grep -q 'RemoteViewsFactory' "$SERVICE"
+          grep -q 'EXTRA_NOTE_PAGE_INDEX' "$SERVICE"
 
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetPinReceiver"' "$MANIFEST"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
+          grep -q 'android:resource="@xml/note_widget_info"' "$MANIFEST"
 
-          if grep -q 'android:permission="android.permission.BIND_APPWIDGET"' "$MANIFEST"; then
-            echo "::error::BIND_APPWIDGET indevido no receiver."
-            exit 1
-          fi
-
-          for layout in widget_note_cover_item.xml widget_note_page_header_item.xml widget_note_text_item.xml widget_note_image_item.xml; do
-            FILE="$PROJECT_DIR/app/src/main/res/layout/$layout"
-            grep -q 'android:id="@+id/widget_item_root"' "$FILE"
-            grep -q 'android:clickable="true"' "$FILE"
-            grep -q 'android:focusable="true"' "$FILE"
-          done
-
-          grep -q 'requestPinAppWidget' "$PROVIDER"
-          grep -q 'ACTION_PIN_NOTE_WIDGET' "$PIN_RECEIVER"
-          grep -q 'setRemoteAdapter' "$PROVIDER"
-          grep -q 'setPendingIntentTemplate' "$PROVIDER"
-          grep -q 'notifyAppWidgetViewDataChanged' "$PROVIDER"
-          grep -q 'RemoteViewsFactory' "$SERVICE"
-          grep -q 'maxOf(bounds.outWidth, bounds.outHeight)' "$SERVICE"
-          grep -q 'EXTRA_NOTE_PAGE_INDEX' "$SERVICE"
-
-          grep -q 'Adicionar widget' "$MAIN"
-          grep -q 'Compartilhar nota' "$MAIN"
-          grep -q 'archiveActionLabel' "$MAIN"
+          # Menu de ações do visualizador de imagens.
           grep -q 'Compartilhar imagem' "$MAIN"
-          grep -q 'imageOverflowExpanded' "$MAIN"
-          grep -q 'NoteWidgetProvider.requestPin' "$MAIN"
+          grep -q 'Excluir imagem flutuante' "$MAIN"
 
-          echo "EDM2.0 v1.49 validado."
+          # Conferir todos os arquivos XML antes da compilação.
+          python3 - "$PROJECT_DIR/app/src/main" <<'PY'
+          from pathlib import Path
+          import sys
+          import xml.etree.ElementTree as ET
+
+          base = Path(sys.argv[1])
+          files = list(base.rglob("*.xml"))
+          if not files:
+              raise SystemExit("Nenhum XML encontrado.")
+
+          for path in files:
+              try:
+                  ET.parse(path)
+              except Exception as exc:
+                  raise SystemExit(
+                      f"XML invalido: {path.relative_to(base)}: {exc}"
+                  )
+
+          print(f"{len(files)} arquivos XML validos.")
+          PY
+
+          echo "EDM2.0 v1.50 validado."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
@@ -140,6 +165,7 @@ jobs:
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -173,20 +199,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.49.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.50.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.49
+          name: EDM2.0-APK-v1.50
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.49
-          path: EDM2.0-PROJETO-FONTE-v1.49.zip
+          name: EDM2.0-PROJETO-FONTE-v1.50
+          path: EDM2.0-PROJETO-FONTE-v1.50.zip
           if-no-files-found: error
           
