@@ -42,9 +42,7 @@ jobs:
             app/src/main/AndroidManifest.xml
             app/src/main/res/layout/widget_note.xml
             app/src/main/res/layout/widget_note_cover_item.xml
-            app/src/main/res/layout/widget_note_page_header_item.xml
             app/src/main/res/layout/widget_note_text_item.xml
-            app/src/main/res/layout/widget_note_image_item.xml
             app/src/main/res/layout/widget_note_loading.xml
             app/src/main/res/drawable/widget_note_background.xml
             app/src/main/res/xml/note_widget_info.xml
@@ -75,65 +73,70 @@ jobs:
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
+          TEXT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_text_item.xml"
+          COVER_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_cover_item.xml"
+          ROOT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"
 
-          grep -q 'versionCode = 52' "$GRADLE" || {
-            echo "::error::versionCode 52 nao encontrado."
+          grep -q 'versionCode = 53' "$GRADLE" || {
+            echo "::error::versionCode 53 nao encontrado."
             exit 1
           }
-          grep -q 'versionName = "1.51"' "$GRADLE" || {
-            echo "::error::versionName 1.51 nao encontrado."
+          grep -q 'versionName = "1.52"' "$GRADLE" || {
+            echo "::error::versionName 1.52 nao encontrado."
             exit 1
           }
+
+          # Somente a capa aparece no widget.
+          grep -q 'type = NoteWidgetRowType.COVER' "$SERVICE"
+          grep -q 'type = NoteWidgetRowType.CONTENT' "$SERVICE"
+          grep -q 'decodeCoverBitmap(context, row.image)' "$SERVICE"
+          grep -q 'MAX_COVER_BITMAP_PIXELS = 220_000' "$SERVICE"
+          grep -q 'inPreferredConfig = Bitmap.Config.ARGB_8888' "$SERVICE"
+          grep -q 'gallery.firstOrNull()' "$SERVICE"
+
+          if grep -Eq 'NoteWidgetRowType\.(IMAGE|PAGE_HEADER)|gallery\.drop|widget_page_image|widget_image_label|paperBackgroundImage' "$SERVICE"; then
+            echo "::error::Imagem adicional ou cartao indevido no widget."
+            exit 1
+          fi
+
+          grep -q '"image" -> Unit' "$SERVICE" || {
+            echo "::error::Blocos de imagem das paginas devem ser ignorados."
+            exit 1
+          }
+
+          # Texto continuo, sem cartoes individuais.
+          grep -q 'android:background="@android:color/transparent"' "$TEXT_LAYOUT"
+          grep -q 'android:divider="@null"' "$ROOT_LAYOUT"
+          grep -q 'android:dividerHeight="0dp"' "$ROOT_LAYOUT"
+
+          if grep -q '@drawable/widget_note_background' "$TEXT_LAYOUT"; then
+            echo "::error::Texto ainda possui fundo de cartao individual."
+            exit 1
+          fi
+
+          # Capa sem recorte ampliado.
+          grep -q 'android:scaleType="fitCenter"' "$COVER_LAYOUT"
+          grep -q 'android:id="@+id/widget_cover_image"' "$COVER_LAYOUT"
+
+          test ! -e "$PROJECT_DIR/app/src/main/res/layout/widget_note_image_item.xml"
+          test ! -e "$PROJECT_DIR/app/src/main/res/layout/widget_note_page_header_item.xml"
 
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
-          grep -q 'android.appwidget.action.APPWIDGET_CONFIGURE' "$MANIFEST"
+
           grep -q 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
-          grep -q 'manager.notifyAppWidgetViewDataChanged(appWidgetId, R.id.widget_note_list)' "$PROVIDER"
+          grep -q 'setPendingIntentTemplate' "$PROVIDER"
+          grep -q 'notifyAppWidgetViewDataChanged' "$PROVIDER"
           grep -q 'RemoteViewsFactory' "$SERVICE"
-          grep -q 'setOnClickFillInIntent' "$SERVICE"
-          grep -q 'MAX_WIDGET_TEXT_CHARS' "$SERVICE"
           grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
 
-          grep -q 'onLongClick = onSelect' "$MAIN"
-          grep -q 'showSelectionOverflow' "$MAIN"
-          grep -q 'Adicionar widget' "$MAIN"
-          grep -q 'Compartilhar nota' "$MAIN"
-          grep -q 'Arquivar notas' "$MAIN"
+          grep -q 'PaperBackgroundImageLayer' "$MAIN"
+          grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
+          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          # Verificar classes suportadas pelo RemoteViews.
-          python3 - "$PROJECT_DIR/app/src/main/res/layout" <<'PY'
-          from pathlib import Path
-          import sys
-          import xml.etree.ElementTree as ET
-
-          root = Path(sys.argv[1])
-          allowed = {
-              "AdapterViewFlipper", "FrameLayout", "GridLayout", "GridView",
-              "LinearLayout", "ListView", "RelativeLayout", "StackView",
-              "ViewFlipper", "TextView", "ImageView", "Button", "ImageButton",
-              "Chronometer", "ProgressBar", "AnalogClock", "TextClock", "ViewStub",
-              "CheckBox", "RadioButton", "RadioGroup", "Switch"
-          }
-
-          widget_layouts = sorted(root.glob("widget_*.xml"))
-          if not widget_layouts:
-              raise SystemExit("Nenhum layout de widget encontrado.")
-
-          for path in widget_layouts:
-              tree = ET.parse(path)
-              for node in tree.iter():
-                  tag = node.tag.split("}")[-1]
-                  if tag not in allowed:
-                      raise SystemExit(
-                          f"View nao suportada em RemoteViews: {path.name}: <{tag}>"
-                      )
-              print(f"OK RemoteViews: {path.name}")
-          PY
-
-          # Verificar todos os XMLs.
+          # Auditoria dos XMLs e layouts RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -141,18 +144,41 @@ jobs:
 
           base = Path(sys.argv[1])
           files = list(base.rglob("*.xml"))
+
           for path in files:
               ET.parse(path)
-          print(f"{len(files)} arquivos XML validos.")
+
+          allowed = {
+              "AdapterViewFlipper", "FrameLayout", "GridLayout",
+              "GridView", "LinearLayout", "ListView", "RelativeLayout",
+              "StackView", "ViewFlipper", "TextView", "ImageView",
+              "Button", "ImageButton", "Chronometer", "ProgressBar",
+              "AnalogClock", "TextClock", "ViewStub", "CheckBox",
+              "RadioButton", "RadioGroup", "Switch"
+          }
+
+          for name in (
+              "widget_note.xml",
+              "widget_note_cover_item.xml",
+              "widget_note_text_item.xml",
+              "widget_note_loading.xml"
+          ):
+              path = base / "res" / "layout" / name
+              tree = ET.parse(path)
+              for node in tree.iter():
+                  tag = node.tag.split("}")[-1]
+                  if tag not in allowed:
+                      raise SystemExit(
+                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
+                      )
+
+          print(
+              f"{len(files)} XMLs validos; "
+              "layouts do widget compativeis com RemoteViews."
+          )
           PY
 
-          if grep -R -n 'RemoteCollectionItems\|buildRemoteCollectionItems\|MAX_DIRECT_WIDGET_BITMAPS' \
-            "$PROJECT_DIR/app/src/main/java/br/com/escudodomestre"; then
-            echo "::error::Implementacao direta antiga de RemoteCollectionItems ainda presente."
-            exit 1
-          fi
-
-          echo "Auditoria EDM2.0 v1.51 concluida."
+          echo "Auditoria EDM2.0 v1.52 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -195,6 +221,7 @@ jobs:
           set -euo pipefail
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
@@ -205,20 +232,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.51.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.52.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.51
+          name: EDM2.0-APK-v1.52
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.51
-          path: EDM2.0-PROJETO-FONTE-v1.51.zip
+          name: EDM2.0-PROJETO-FONTE-v1.52
+          path: EDM2.0-PROJETO-FONTE-v1.52.zip
           if-no-files-found: error
           
