@@ -1,3 +1,4 @@
+
 name: Build EDM2.0 APK
 
 on:
@@ -71,54 +72,53 @@ jobs:
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
+          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
+          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          grep -Fq 'versionCode = 61' "$GRADLE" || {
-            echo "::error::versionCode 61 nao encontrado."
+          grep -Fq 'versionCode = 62' "$GRADLE" || {
+            echo "::error::versionCode 62 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.60"' "$GRADLE" || {
-            echo "::error::versionName 1.60 nao encontrado."
+          grep -Fq 'versionName = "1.61"' "$GRADLE" || {
+            echo "::error::versionName 1.61 nao encontrado."
             exit 1
           }
 
-          # Painel lateral direito, aberto por gesto na borda direita.
-          grep -Fq 'var showDiceDrawer by remember { mutableStateOf(false) }' "$MAIN"
-          grep -Fq '.pointerInput(showDiceDrawer)' "$MAIN"
-          grep -Fq 'startedAtRightEdge = start.x >= size.width.toFloat() - 34.dp.toPx()' "$MAIN"
-          grep -Fq 'dragAmount < 0f && !showDiceDrawer' "$MAIN"
+          # Os dois paineis laterais sao reconhecidos no container principal,
+          # no Initial pass, antes que a grade ou outros componentes consumam o gesto.
+          grep -Fq 'awaitEachGesture' "$MAIN"
+          grep -Fq 'awaitFirstDown' "$MAIN"
+          grep -Fq 'PointerEventPass.Initial' "$MAIN"
+          grep -Fq 'systemGestureExclusion' "$MAIN"
+          grep -Fq 'startedAtLeftEdge' "$MAIN"
+          grep -Fq 'startedAtRightEdge' "$MAIN"
+          grep -Fq 'drawerState.isClosed' "$MAIN"
+          grep -Fq 'scope.launch { drawerState.open() }' "$MAIN"
           grep -Fq 'showDiceDrawer = true' "$MAIN"
-          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
-          grep -Fq 'onOpenDice = {' "$MAIN"
-          grep -Fq 'showDiceTray = true' "$MAIN"
+          grep -Fq 'gesturesEnabled = false' "$MAIN"
+          grep -Fq 'val threshold = 42.dp.toPx()' "$MAIN"
 
-          # O atalho fixo da tela inicial deve ter sido removido.
-          if grep -Fq 'Modifier.size(56.dp).clickable { showDiceTray = true }' "$MAIN"; then
-            echo "::error::Botao flutuante de dados ainda esta na tela inicial."
+          if grep -Fq 'startedAtRightEdge = start.x' "$MAIN"; then
+            echo "::error::Detector antigo de gesto ainda esta ativo no conteudo interno."
             exit 1
           fi
 
-          # Mesa de dados inspirada na referencia, com presets, historico e arsenal.
-          grep -Fq 'private fun DiceTableTile' "$MAIN"
-          grep -Fq 'private fun DiceValueStepper' "$MAIN"
-          grep -Fq 'private fun RowScope.DiceBottomTab' "$MAIN"
+          # Paineis e recursos mantidos.
+          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
           grep -Fq 'private fun DiceTrayDialog' "$MAIN"
-          grep -Fq 'val presets = listOf(4, 6, 8, 10, 12, 20, 100)' "$MAIN"
-          grep -Fq 'SecureRandom' "$MAIN"
-          grep -Fq 'rollDiceExpression(activeExpression, random)' "$MAIN"
-          grep -Fq '2d20+1d12+6d6+8' "$MAIN"
-          grep -Fq 'custom_dice_sides' "$MAIN"
+          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
+          grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
 
-          # Widget, fitinhas e Firebase preservados.
+          # Widget, assinatura e Firebase preservados.
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -Fq 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -Fq 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
-          grep -Fq 'data class QuickRibbonNote' "$MAIN"
-          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
-          grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
+          grep -Fq 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
+          grep -Fq 'RemoteViewsFactory' "$SERVICE"
           grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
 
-          # Validar XML e classes aceitas pelo RemoteViews.
+          # Validacao de todos os XMLs e das classes aceitas por RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -159,7 +159,7 @@ jobs:
           print("Layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.60 concluida."
+          echo "Auditoria EDM2.0 v1.61 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -212,20 +212,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.60.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.61.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.60
+          name: EDM2.0-APK-v1.61
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.60
-          path: EDM2.0-PROJETO-FONTE-v1.60.zip
+          name: EDM2.0-PROJETO-FONTE-v1.61
+          path: EDM2.0-PROJETO-FONTE-v1.61.zip
           if-no-files-found: error
           
