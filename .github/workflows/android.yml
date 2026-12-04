@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado."
+            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
             exit 1
           fi
 
@@ -62,7 +62,7 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo ausente: $file"
+              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
               exit 1
             fi
             echo "OK: $file"
@@ -73,22 +73,42 @@ jobs:
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
+          TEXT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_text_item.xml"
 
-          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt"
+          grep -q 'android:breakStrategy="high_quality"' "$TEXT_LAYOUT" || {
+            echo "::error::breakStrategy deve usar high_quality em widget_note_text_item.xml."
+            exit 1
+          }
 
-          grep -q 'versionCode = 49' "$GRADLE"
-          grep -q 'versionName = "1.48"' "$GRADLE"
+          if grep -q 'android:breakStrategy="highQuality"' "$TEXT_LAYOUT"; then
+            echo "::error::Valor XML invalido highQuality. Use high_quality."
+            exit 1
+          fi
+
+          cmp -s "$MAIN" "$PROJECT_DIR/MainActivity_EDM2.kt" || {
+            echo "::error::MainActivity_EDM2.kt esta diferente do codigo principal."
+            exit 1
+          }
+
+          grep -q 'versionCode = 49' "$GRADLE" || {
+            echo "::error::versionCode 49 nao encontrado."
+            exit 1
+          }
+
+          grep -q 'versionName = "1.48"' "$GRADLE" || {
+            echo "::error::versionName 1.48 nao encontrado."
+            exit 1
+          }
 
           grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
           grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
-
+          grep -q 'android:resource="@xml/note_widget_info"' "$MANIFEST"
           grep -q '<ListView' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"
           grep -q 'setRemoteAdapter' "$PROVIDER"
           grep -q 'setPendingIntentTemplate' "$PROVIDER"
           grep -q 'notifyAppWidgetViewDataChanged' "$PROVIDER"
-
           grep -q 'RemoteViewsFactory' "$SERVICE"
           grep -q 'PÁGINA' "$SERVICE"
           grep -q 'coverGallery' "$SERVICE"
@@ -96,7 +116,7 @@ jobs:
           grep -q 'EXTRA_NOTE_PAGE_INDEX' "$SERVICE"
           grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
 
-          echo "EDM2.0 v1.48 validado."
+          echo "EDM2.0 v1.48 validado: widget vertical com capa, páginas, textos e imagens."
 
       - name: Preparar assinatura permanente
         env:
@@ -104,7 +124,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
-            echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
+            echo "::error::Falta cadastrar o segredo ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
