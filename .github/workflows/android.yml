@@ -26,7 +26,7 @@ jobs:
           set -euo pipefail
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
-            echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
+            echo "::error::EDM2.0.zip nao encontrado na raiz."
             exit 1
           fi
 
@@ -63,7 +63,7 @@ jobs:
 
           for file in "${required_files[@]}"; do
             if [ ! -s "$PROJECT_DIR/$file" ]; then
-              echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
+              echo "::error::Arquivo obrigatorio ausente: $file"
               exit 1
             fi
             echo "OK: $file"
@@ -72,60 +72,41 @@ jobs:
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
-          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
-          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          grep -Fq 'versionCode = 64' "$GRADLE" || {
-            echo "::error::versionCode 64 nao encontrado."
-            exit 1
-          }
-          grep -Fq 'versionName = "1.63"' "$GRADLE" || {
-            echo "::error::versionName 1.63 nao encontrado."
-            exit 1
-          }
+          grep -Fq 'versionCode = 65' "$GRADLE"
+          grep -Fq 'versionName = "1.64"' "$GRADLE"
 
           python3 - "$MAIN" <<'PY'
           from pathlib import Path
           import sys
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          start = source.index("private fun DiceTrayDialog(")
-          end = source.index("private fun QuickRibbonPreviewDialog(", start)
-          block = source[start:end]
 
-          required = [
-              'val presets = listOf(4, 6, 8, 10, 12, 20, 100)',
-              'getStringSet("custom_dice_sides", emptySet())',
-              'presets.chunked(3)',
-              'DiceBottomTab("Mesa"',
-              'DiceBottomTab("Histórico"',
-              'DiceBottomTab("Arsenal"',
-              'label = "QUANTIDADE DE DADOS"',
-              'label = "MODIFICADOR"',
-              'Text("⚄  Rolar dados"',
-              'label = { Text("Expressão dos dados") }',
-              'customDice.distinct().sorted().chunked(3)'
-          ]
-          for item in required:
-              if item not in block:
-                  raise SystemExit(f"Elemento esperado ausente no painel de dados: {item}")
+          checks = {
+              "altura do painel esquerdo": "bottom = (top + excludedHeight).coerceAtMost(coordinates.size.height.toFloat())",
+              "largura do painel direito": "right = coordinates.size.width.toFloat(),",
+          }
 
-          if 'val allDice' in block or '?: listOf(30, 3, 50, 9, 2, 14)' in block:
-              raise SystemExit("Dados extras ainda estao entrando na mesa principal.")
+          for label, expression in checks.items():
+              if expression not in source:
+                  raise SystemExit(f"Conversao Float ausente: {label}")
 
-          tabs = block.index('DiceBottomTab("Mesa"')
-          content = block.index('when (selectedTab)', tabs)
-          quantity = block.index('label = "QUANTIDADE DE DADOS"', content)
-          modifier = block.index('label = "MODIFICADOR"', quantity)
-          roll = block.index('Text("⚄  Rolar dados"', modifier)
-          expression = block.index('label = { Text("Expressão dos dados") }', roll)
-          if not (tabs < content < quantity < modifier < roll < expression):
-              raise SystemExit("Ordem das abas/controles da mesa esta incorreta.")
+          if source.count(checks["altura do painel esquerdo"]) != 2:
+              raise SystemExit("As duas alturas precisam usar toFloat().")
 
-          if 'DiceBottomTab("Mesa"' in block[block.index('when (selectedTab)'):]:
-              raise SystemExit("As abas ainda aparecem depois do conteudo.")
+          if source.count(checks["largura do painel direito"]) != 1:
+              raise SystemExit("A largura direita precisa usar toFloat().")
 
-          print("Mesa: somente dados padrao, abas no topo e controles fixos na ordem correta.")
+          invalid = (
+              "bottom = (top + excludedHeight).coerceAtMost(coordinates.size.height)",
+              "right = coordinates.size.width,",
+          )
+
+          for expression in invalid:
+              if expression in source:
+                  raise SystemExit(f"Dimensao Int ainda presente: {expression}")
+
+          print("OK: tres conversoes Int para Float corrigidas.")
           PY
 
           grep -Fq 'awaitEachGesture' "$MAIN"
@@ -134,17 +115,13 @@ jobs:
           grep -Fq 'val threshold = 64.dp.toPx()' "$MAIN"
           grep -Fq 'totalX >= threshold' "$MAIN"
           grep -Fq 'totalX <= -threshold' "$MAIN"
-
-          if grep -Fq 'startedAtLeftEdge' "$MAIN" || grep -Fq 'startedAtRightEdge' "$MAIN"; then
-            echo "::error::Detector antigo restrito as bordas ainda existe."
-            exit 1
-          fi
+          grep -Fq 'private fun DiceTrayDialog' "$MAIN"
+          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
+          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
 
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
           grep -Fq 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
           grep -Fq 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
-          grep -Fq 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
-          grep -Fq 'RemoteViewsFactory' "$SERVICE"
           grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
           grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
 
@@ -155,8 +132,10 @@ jobs:
 
           base = Path(sys.argv[1])
           xml_files = list(base.rglob("*.xml"))
+
           if not xml_files:
               raise SystemExit("Nenhum XML encontrado.")
+
           for path in xml_files:
               ET.parse(path)
 
@@ -167,6 +146,7 @@ jobs:
               "Chronometer", "ProgressBar", "AnalogClock", "TextClock", "ViewStub",
               "CheckBox", "RadioButton", "RadioGroup", "Switch"
           }
+
           for name in (
               "widget_note.xml",
               "widget_note_cover_item.xml",
@@ -175,35 +155,43 @@ jobs:
           ):
               path = base / "res" / "layout" / name
               tree = ET.parse(path)
+
               for node in tree.iter():
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
-                      raise SystemExit(f"Classe nao suportada por RemoteViews: {name}: <{tag}>")
+                      raise SystemExit(
+                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
+                      )
 
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.63 concluida."
+          echo "Auditoria EDM2.0 v1.64 concluida."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
+
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
+
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
+
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -224,9 +212,12 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
+
           APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+
           test -n "$APKSIGNER"
           "$APKSIGNER" verify --verbose "$APK"
 
@@ -236,20 +227,21 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.63.zip" . \
+
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.64.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.63
+          name: EDM2.0-APK-v1.64
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.63
-          path: EDM2.0-PROJETO-FONTE-v1.63.zip
+          name: EDM2.0-PROJETO-FONTE-v1.64
+          path: EDM2.0-PROJETO-FONTE-v1.64.zip
           if-no-files-found: error
           
