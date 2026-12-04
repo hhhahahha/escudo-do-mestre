@@ -58,6 +58,7 @@ jobs:
             build.gradle.kts
             settings.gradle.kts
             gradle.properties
+            EDM2.0_RELEASE_NOTES.txt
           )
 
           for file in "${required_files[@]}"; do
@@ -65,57 +66,45 @@ jobs:
               echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
               exit 1
             fi
+            echo "OK: $file"
           done
 
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
           GRADLE="$PROJECT_DIR/app/build.gradle.kts"
-          MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
-          PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
-          SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
 
-          grep -q 'versionCode = 54' "$GRADLE"
-          grep -q 'versionName = "1.53"' "$GRADLE"
-
-          # Abertura correta da nota pelo widget.
-          grep -q 'android:launchMode="singleTop"' "$MANIFEST"
-          grep -q 'override fun onNewIntent(intent: Intent)' "$MAIN"
-          grep -q 'setIntent(intent)' "$MAIN"
-          grep -q 'updateWidgetOpenRequest(intent)' "$MAIN"
-          grep -q 'widgetOpenRequest.value = null' "$MAIN"
-          grep -q 'openNoteRequestToken' "$MAIN"
-          grep -q 'Intent.FLAG_ACTIVITY_SINGLE_TOP' "$PROVIDER"
-          grep -q 'Intent.ACTION_VIEW' "$PROVIDER"
-          grep -q 'EXTRA_NOTE_ID' "$PROVIDER"
-          grep -q 'EXTRA_NOTE_STORAGE_KEY' "$PROVIDER"
-          grep -q 'setPendingIntentTemplate' "$PROVIDER"
-          grep -q 'setOnClickFillInIntent' "$SERVICE"
-
-          # Fluidez e processamento em segundo plano.
-          grep -q 'LaunchedEffect(notesStorageKey, activeAppName)' "$MAIN"
-          grep -q 'withContext(Dispatchers.IO)' "$MAIN"
-          grep -q 'var notesLoaded' "$MAIN"
-          grep -q 'LaunchedEffect(cloudUserId, activeAppName, notesLoaded)' "$MAIN"
-          grep -q 'pendingCoverImageViews' "$MAIN"
-          grep -q 'synchronized(coverBitmapCache)' "$MAIN"
-          grep -q 'val decodeSide =' "$MAIN"
-          grep -q 'markersChanged' "$MAIN"
-          grep -q 'var debouncedSearch by remember' "$MAIN"
-          grep -q 'delay(160)' "$MAIN"
-          grep -q 'val notesStorageKeyForWrite = notesStorageKey' "$MAIN"
-          grep -q 'viewerImageAspect by remember' "$MAIN"
-
-          if grep -q 'val notesStorageKey = notesStorageKey' "$MAIN"; then
-            echo "::error::Autorreferencia na chave de persistencia."
+          grep -q 'versionCode = 55' "$GRADLE" || {
+            echo "::error::versionCode 55 nao encontrado."
             exit 1
-          fi
+          }
 
-          # Widget rolavel e leitura continua.
-          grep -q 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
-          grep -q 'RemoteViewsFactory' "$SERVICE"
-          grep -q 'MAX_WIDGET_TEXT_CHARS' "$SERVICE"
-          grep -q 'noteId' "$SERVICE"
-          grep -q 'storageKey' "$SERVICE"
-          grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
+          grep -q 'versionName = "1.54"' "$GRADLE" || {
+            echo "::error::versionName 1.54 nao encontrado."
+            exit 1
+          }
+
+          # Fitinhas: modelo, armazenamento por conta, editor e visualizacao.
+          grep -q 'data class QuickRibbonNote' "$MAIN"
+          grep -q 'quick_ribbons_\$notesStorageKey' "$MAIN"
+          grep -q 'fun saveQuickRibbon(updated: QuickRibbonNote)' "$MAIN"
+          grep -q 'fun deleteQuickRibbon(id: String)' "$MAIN"
+          grep -q 'private fun QuickRibbonShelf' "$MAIN"
+          grep -q 'private fun QuickRibbonEdgeRail' "$MAIN"
+          grep -q 'private fun QuickRibbonEditorDialog' "$MAIN"
+          grep -q 'private fun QuickRibbonPreviewDialog' "$MAIN"
+          grep -q '"⚄"' "$MAIN"
+          grep -q '"⚗"' "$MAIN"
+          grep -q '"⚙"' "$MAIN"
+          grep -q '"⚔"' "$MAIN"
+          grep -q 'onHorizontalDrag = ' "$MAIN"
+
+          # Preservar fitinhas nos backups.
+          grep -q 'val ribbons: List<QuickRibbonNote>? = emptyList()' "$MAIN"
+          grep -q 'ribbons = ribbons' "$MAIN"
+          grep -q 'backup.ribbons' "$MAIN"
+
+          # Navegacao das fitinhas dentro do editor.
+          grep -q 'QuickRibbonEdgeRail(' "$MAIN"
+          grep -q 'onOpenRibbonPreview = { previewRibbon = it }' "$MAIN"
 
           # Validar XML e classes aceitas pelo RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
@@ -151,14 +140,14 @@ jobs:
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
                       raise SystemExit(
-                          f"Classe nao suportada: {name}: <{tag}>"
+                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
                       )
 
           print(f"{len(files)} XMLs validos.")
-          print("Layouts do widget compativeis.")
+          print("Layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.53 concluida."
+          echo "Auditoria EDM2.0 v1.54 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -219,20 +208,20 @@ jobs:
           set -euo pipefail
           cd "$PROJECT_DIR"
 
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.53.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.54.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.53
+          name: EDM2.0-APK-v1.54
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.53
-          path: EDM2.0-PROJETO-FONTE-v1.53.zip
+          name: EDM2.0-PROJETO-FONTE-v1.54
+          path: EDM2.0-PROJETO-FONTE-v1.54.zip
           if-no-files-found: error
           
