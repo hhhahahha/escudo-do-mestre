@@ -50,9 +50,9 @@ jobs:
             app/src/main/res/values/ids.xml
             app/src/main/res/values/strings.xml
             app/src/main/res/drawable/ic_d20.xml
-            app/src/main/res/drawable-nodpi/paper_texture_watercolor.jpg
-            app/src/main/res/drawable-nodpi/paper_texture_smoke.png
             app/src/main/res/drawable-nodpi/paper_texture_botanical.png
+            app/src/main/res/drawable-nodpi/paper_texture_smoke.png
+            app/src/main/res/drawable-nodpi/paper_texture_watercolor.jpg
             app/build.gradle.kts
             app/google-services.json
             build.gradle.kts
@@ -65,7 +65,6 @@ jobs:
               echo "::error::Arquivo obrigatorio ausente ou vazio: $file"
               exit 1
             fi
-            echo "OK: $file"
           done
 
           MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
@@ -73,70 +72,52 @@ jobs:
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
-          TEXT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_text_item.xml"
-          COVER_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note_cover_item.xml"
-          ROOT_LAYOUT="$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"
 
-          grep -q 'versionCode = 53' "$GRADLE" || {
-            echo "::error::versionCode 53 nao encontrado."
-            exit 1
-          }
-          grep -q 'versionName = "1.52"' "$GRADLE" || {
-            echo "::error::versionName 1.52 nao encontrado."
-            exit 1
-          }
+          grep -q 'versionCode = 54' "$GRADLE"
+          grep -q 'versionName = "1.53"' "$GRADLE"
 
-          # Somente a capa aparece no widget.
-          grep -q 'type = NoteWidgetRowType.COVER' "$SERVICE"
-          grep -q 'type = NoteWidgetRowType.CONTENT' "$SERVICE"
-          grep -q 'decodeCoverBitmap(context, row.image)' "$SERVICE"
-          grep -q 'MAX_COVER_BITMAP_PIXELS = 220_000' "$SERVICE"
-          grep -q 'inPreferredConfig = Bitmap.Config.ARGB_8888' "$SERVICE"
-          grep -q 'gallery.firstOrNull()' "$SERVICE"
+          # Abertura correta da nota pelo widget.
+          grep -q 'android:launchMode="singleTop"' "$MANIFEST"
+          grep -q 'override fun onNewIntent(intent: Intent)' "$MAIN"
+          grep -q 'setIntent(intent)' "$MAIN"
+          grep -q 'updateWidgetOpenRequest(intent)' "$MAIN"
+          grep -q 'widgetOpenRequest.value = null' "$MAIN"
+          grep -q 'openNoteRequestToken' "$MAIN"
+          grep -q 'Intent.FLAG_ACTIVITY_SINGLE_TOP' "$PROVIDER"
+          grep -q 'Intent.ACTION_VIEW' "$PROVIDER"
+          grep -q 'EXTRA_NOTE_ID' "$PROVIDER"
+          grep -q 'EXTRA_NOTE_STORAGE_KEY' "$PROVIDER"
+          grep -q 'setPendingIntentTemplate' "$PROVIDER"
+          grep -q 'setOnClickFillInIntent' "$SERVICE"
 
-          if grep -Eq 'NoteWidgetRowType\.(IMAGE|PAGE_HEADER)|gallery\.drop|widget_page_image|widget_image_label|paperBackgroundImage' "$SERVICE"; then
-            echo "::error::Imagem adicional ou cartao indevido no widget."
-            exit 1
-          fi
+          # Fluidez e processamento em segundo plano.
+          grep -q 'LaunchedEffect(notesStorageKey, activeAppName)' "$MAIN"
+          grep -q 'withContext(Dispatchers.IO)' "$MAIN"
+          grep -q 'var notesLoaded' "$MAIN"
+          grep -q 'LaunchedEffect(cloudUserId, activeAppName, notesLoaded)' "$MAIN"
+          grep -q 'pendingCoverImageViews' "$MAIN"
+          grep -q 'synchronized(coverBitmapCache)' "$MAIN"
+          grep -q 'val decodeSide =' "$MAIN"
+          grep -q 'markersChanged' "$MAIN"
+          grep -q 'var debouncedSearch by remember' "$MAIN"
+          grep -q 'delay(160)' "$MAIN"
+          grep -q 'val notesStorageKeyForWrite = notesStorageKey' "$MAIN"
+          grep -q 'viewerImageAspect by remember' "$MAIN"
 
-          grep -q '"image" -> Unit' "$SERVICE" || {
-            echo "::error::Blocos de imagem das paginas devem ser ignorados."
-            exit 1
-          }
-
-          # Texto continuo, sem cartoes individuais.
-          grep -q 'android:background="@android:color/transparent"' "$TEXT_LAYOUT"
-          grep -q 'android:divider="@null"' "$ROOT_LAYOUT"
-          grep -q 'android:dividerHeight="0dp"' "$ROOT_LAYOUT"
-
-          if grep -q '@drawable/widget_note_background' "$TEXT_LAYOUT"; then
-            echo "::error::Texto ainda possui fundo de cartao individual."
+          if grep -q 'val notesStorageKey = notesStorageKey' "$MAIN"; then
+            echo "::error::Autorreferencia na chave de persistencia."
             exit 1
           fi
 
-          # Capa sem recorte ampliado.
-          grep -q 'android:scaleType="fitCenter"' "$COVER_LAYOUT"
-          grep -q 'android:id="@+id/widget_cover_image"' "$COVER_LAYOUT"
-
-          test ! -e "$PROJECT_DIR/app/src/main/res/layout/widget_note_image_item.xml"
-          test ! -e "$PROJECT_DIR/app/src/main/res/layout/widget_note_page_header_item.xml"
-
-          grep -q 'android:name=".NoteWidgetProvider"' "$MANIFEST"
-          grep -q 'android:name=".NoteWidgetConfigureActivity"' "$MANIFEST"
-          grep -q 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
+          # Widget rolavel e leitura continua.
+          grep -q 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
+          grep -q 'RemoteViewsFactory' "$SERVICE"
+          grep -q 'MAX_WIDGET_TEXT_CHARS' "$SERVICE"
+          grep -q 'noteId' "$SERVICE"
+          grep -q 'storageKey' "$SERVICE"
           grep -q 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
 
-          grep -q 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
-          grep -q 'setPendingIntentTemplate' "$PROVIDER"
-          grep -q 'notifyAppWidgetViewDataChanged' "$PROVIDER"
-          grep -q 'RemoteViewsFactory' "$SERVICE"
-          grep -q 'NoteWidgetProvider.refreshAll(context)' "$MAIN"
-
-          grep -q 'PaperBackgroundImageLayer' "$MAIN"
-          grep -q 'com.google.firebase:firebase-auth' "$GRADLE"
-          grep -q 'com.google.firebase:firebase-firestore' "$GRADLE"
-
-          # Auditoria dos XMLs e layouts RemoteViews.
+          # Validar XML e classes aceitas pelo RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
           from pathlib import Path
           import sys
@@ -165,40 +146,44 @@ jobs:
           ):
               path = base / "res" / "layout" / name
               tree = ET.parse(path)
+
               for node in tree.iter():
                   tag = node.tag.split("}")[-1]
                   if tag not in allowed:
                       raise SystemExit(
-                          f"Classe nao suportada por RemoteViews: {name}: <{tag}>"
+                          f"Classe nao suportada: {name}: <{tag}>"
                       )
 
-          print(
-              f"{len(files)} XMLs validos; "
-              "layouts do widget compativeis com RemoteViews."
-          )
+          print(f"{len(files)} XMLs validos.")
+          print("Layouts do widget compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.52 concluida."
+          echo "Auditoria EDM2.0 v1.53 concluida."
 
       - name: Preparar assinatura permanente
         env:
           ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
         run: |
           set -euo pipefail
+
           if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
             echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
             exit 1
           fi
 
           printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
+
           jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
+
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
+
           test -s "$RUNNER_TEMP/edm-release.jks"
 
           echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
           echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
           echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -219,6 +204,7 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
 
@@ -232,20 +218,21 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.52.zip" . \
+
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.53.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.52
+          name: EDM2.0-APK-v1.53
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.52
-          path: EDM2.0-PROJETO-FONTE-v1.52.zip
+          name: EDM2.0-PROJETO-FONTE-v1.53
+          path: EDM2.0-PROJETO-FONTE-v1.53.zip
           if-no-files-found: error
           
