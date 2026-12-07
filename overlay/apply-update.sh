@@ -44,11 +44,13 @@ if ! grep -Fq 'versionCode = 69' "$GRADLE"; then
   sed -i \
     -e 's/versionCode = 68/versionCode = 69/' \
     -e 's/versionCode = 67/versionCode = 69/' \
+    -e 's/versionCode = 66/versionCode = 69/' \
     "$GRADLE"
 fi
 if ! grep -Fq 'versionName = "1.68"' "$GRADLE"; then
   sed -i \
     -e 's/versionName = "1.67"/versionName = "1.68"/' \
     -e 's/versionName = "1.66"/versionName = "1.68"/' \
+    -e 's/versionName = "1.65"/versionName = "1.68"/' \
     "$GRADLE"
 fi
