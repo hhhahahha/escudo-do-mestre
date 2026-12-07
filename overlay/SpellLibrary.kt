@@ -1423,6 +1423,111 @@ private fun nextSpellBatch5(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-formas-animais","Formas Animais",8,"Transmutação","1 ação","9 m","V, S","24 horas","Druida",
+            "Sua magia transforma criaturas voluntárias que você possa ver em Bestas.",
+            rules="Escolha qualquer número de criaturas voluntárias dentro do alcance. Cada alvo assume a forma de uma Besta Grande ou menor, com ND 4 ou inferior. A transformação não altera a personalidade do alvo; ele usa as estatísticas da forma escolhida, mantendo alinhamento e personalidade."),
+        s("55-involucro-antivida","Invólucro Antivida",5,"Abjuração","1 ação","Pessoal","V, S","Concentração, até 1 hora","Druida",
+            "Uma barreira móvel de energia impede a aproximação de criaturas vivas.",
+            area="Emanação de 3 m centrada em você.",
+            rules="Criaturas que não sejam Mortos-vivos ou Constructos não conseguem atravessar a barreira nem alcançar você através dela. A barreira se move com você; criaturas que já estejam dentro da área quando a magia é conjurada não são empurradas para fora."),
+        s("55-campo-antimagia","Campo Antimagia",8,"Abjuração","1 ação","Pessoal","V, S, M (uma pitada de ferro em pó ou limalha)","Concentração, até 1 hora","Clérigo, Mago",
+            "Uma esfera de antimagia suprime a energia mágica ao seu redor.",
+            area="Emanação de 3 m centrada em você.",
+            rules="Magias e efeitos mágicos são suprimidos dentro da área, assim como propriedades mágicas de itens. A área se move com você. Magias não podem atravessar a barreira, e criaturas invocadas ou criadas por magia desaparecem temporariamente enquanto estiverem nela."),
+        s("55-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (alume embebido em vinagre para antipatia ou uma gota de mel para simpatia)","10 dias","Bardo, Druida, Mago",
+            "A magia atrai ou repele criaturas de um tipo escolhido em relação a um alvo ou local.",
+            area="Criatura, objeto ou área cúbica de até 60 m.",
+            save="Sabedoria; sucesso: a criatura fica imune a esta conjuração por 1 minuto.",
+            rules="Simpatia: criaturas do tipo escolhido ficam Enfeitiçadas e devem se aproximar. Antipatia: ficam Amedrontadas e devem se afastar. Uma criatura afetada repete o teste a cada 24 horas e sempre que terminar seu turno a mais de 18 m do alvo."),
+        s("55-espada-arcana","Espada Arcana",7,"Evocação","1 ação","18 m","V, S, M (uma espada em miniatura de platina, no valor de 250 PO)","Concentração, até 1 minuto","Bardo, Mago",
+            "Você cria uma espada de força que flutua no ar e ataca criaturas à sua ordem.",
+            damage="3d10 de dano de força.",
+            attack="Ataque mágico corpo a corpo.",
+            rules="Como ação bônus, você pode mover a espada até 6 m e ordenar que ataque uma criatura a até 1,5 m dela."),
+        s("55-projecao-astral","Projeção Astral",9,"Necromancia","1 hora","3 m","V, S, M (jacintho de 1.000 PO e barra de prata entalhada de 100 PO por criatura)","Especial","Clérigo, Bruxo, Mago",
+            "Você e até oito criaturas voluntárias projetam suas formas astrais para o Plano Astral.",
+            rules="O corpo físico permanece inconsciente em estado de animação suspensa, enquanto a forma astral viaja. Um cordão prateado conecta cada forma ao corpo; se for cortado, a alma e o corpo morrem. Ao retornar ao corpo, a criatura desperta."),
+        s("55-despertar","Despertar",5,"Transmutação","8 horas","Toque","V, S, M (uma ágata de 1.000 PO, consumida)","Instantânea","Bardo, Druida",
+            "Você concede inteligência a uma Besta ou Planta que toca.",
+            rules="O alvo recebe Inteligência 10, a capacidade de falar um idioma que você conhece e pode compreender. Uma Besta fica Enfeitiçada por você por 30 dias ou até você ou seus aliados a ferirem."),
+        s("55-aura-magica-nystul","Aura Mágica de Nystul",2,"Ilusão","1 ação","Toque","V, S, M (um pequeno quadrado de seda)","24 horas","Mago",
+            "Você altera a aura mágica percebida de uma criatura ou objeto.",
+            rules="Você pode mascarar a aura para parecer não mágica, mudar sua escola ou alterar como efeitos que detectam tipos de criaturas ou alinhamentos percebem o alvo. Conjurar a magia diariamente por 30 dias no mesmo alvo torna o efeito permanente."),
+        s("55-maldicao","Maldição",3,"Necromancia","1 ação","Toque","V, S","Concentração, até 1 minuto","Bardo, Clérigo, Mago",
+            "Você toca uma criatura e a envolve com uma maldição debilitante.",
+            save="Sabedoria; falha: a criatura fica Amaldiçoada.",
+            rules="Escolha uma habilidade: o alvo tem Desvantagem em testes e testes de resistência feitos com ela; ou ataques contra ele têm Vantagem; ou o alvo tem Desvantagem em testes de resistência para manter Concentração; ou, em cada turno, você causa 1d8 de dano necrótico adicional ao acertá-lo com um ataque ou magia.",
+            up="Com espaço de 4º círculo, a duração passa a 10 minutos; 5º ou 6º, 8 horas; 7º ou 8º, 24 horas; 9º, até ser dissipada."),
+        s("55-cegueira-surdez","Cegueira/Surdez",2,"Transmutação","1 ação","9 m","V","1 minuto","Bardo, Clérigo, Feiticeiro, Mago",
+            "Você priva uma criatura que possa ver de um dos sentidos escolhidos.",
+            save="Constituição; falha: o alvo fica Cego ou Surdo, à sua escolha.",
+            rules="O alvo repete o teste de resistência no final de cada um dos seus turnos, encerrando a magia em sucesso.",
+            up="Você pode escolher uma criatura adicional por nível do espaço acima do 2º."),
+        s("55-clone","Clone",8,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 1.000 PO e recipiente de 2.000 PO)","Instantânea; o clone amadurece em 120 dias","Mago",
+            "Você cria uma duplicata inerte de uma criatura viva para servir como receptáculo para sua alma.",
+            rules="Após 120 dias, o clone amadurece. Se a criatura original morrer e sua alma estiver livre e disposta, ela se transfere para o clone, que desperta com as memórias e capacidades da criatura original, mas sem equipamento."),
+        s("55-conjurar-celestial","Conjurar Celestial",7,"Conjuração","1 ação","27 m","V, S","Concentração, até 10 minutos","Clérigo",
+            "Você invoca um espírito Celestial que assume uma forma luminosa e luta ao seu lado.",
+            rules="O espírito surge em um espaço desocupado dentro do alcance e usa o bloco de estatísticas de Espírito Celestial. Ele desaparece quando a magia termina ou quando seus pontos de vida chegam a 0.")
+    ) else listOf(
+        s("5e-mensageiro-animal","Mensageiro Animal",2,"Encantamento","1 ação ou ritual","9 m","V, S, M (um bocado de comida)","24 horas","Bardo, Druida, Patrulheiro",
+            "Você usa uma Besta Miúda para levar uma mensagem a um local ou pessoa que descreve.",
+            rules="A Besta percorre até 40 km em 24 horas se voar, ou 25 km se não puder voar. Ao encontrar o destinatário, transmite a mensagem com sua voz e retorna ao local em que você conjurou a magia."),
+        s("5e-formas-animais","Formas Animais",8,"Transmutação","1 ação","9 m","V, S","Concentração, até 24 horas","Druida",
+            "Sua magia transforma criaturas voluntárias que você possa ver em Bestas.",
+            rules="Escolha qualquer número de criaturas voluntárias dentro do alcance. Cada alvo assume a forma de uma Besta Grande ou menor, com ND 4 ou inferior. A transformação não altera a personalidade do alvo; ele usa as estatísticas da forma escolhida, mantendo alinhamento e personalidade."),
+        s("5e-involucro-antivida","Invólucro Antivida",5,"Abjuração","1 ação","Pessoal","V, S","Concentração, até 1 hora","Druida",
+            "Uma barreira móvel de energia impede a aproximação de criaturas vivas.",
+            area="Emanação de 3 m centrada em você.",
+            rules="Criaturas que não sejam Mortos-vivos ou Constructos não conseguem atravessar a barreira nem alcançar você através dela. A barreira se move com você; criaturas que já estejam dentro da área quando a magia é conjurada não são empurradas para fora."),
+        s("5e-campo-antimagia","Campo Antimagia",8,"Abjuração","1 ação","Pessoal","V, S, M (uma pitada de ferro em pó ou limalha)","Concentração, até 1 hora","Clérigo, Mago",
+            "Uma esfera de antimagia suprime a energia mágica ao seu redor.",
+            area="Emanação de 3 m centrada em você.",
+            rules="Magias e efeitos mágicos são suprimidos dentro da área, assim como propriedades mágicas de itens. A área se move com você. Magias não podem atravessar a barreira, e criaturas invocadas ou criadas por magia desaparecem temporariamente enquanto estiverem nela."),
+        s("5e-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (alume embebido em vinagre para antipatia ou uma gota de mel para simpatia)","10 dias","Bardo, Druida, Mago",
+            "A magia atrai ou repele criaturas de um tipo escolhido em relação a um alvo ou local.",
+            area="Criatura, objeto ou área cúbica de até 60 m.",
+            save="Sabedoria; sucesso: a criatura fica imune a esta conjuração por 1 minuto.",
+            rules="Simpatia: criaturas do tipo escolhido ficam Enfeitiçadas e devem se aproximar. Antipatia: ficam Amedrontadas e devem se afastar. Uma criatura afetada repete o teste a cada 24 horas e sempre que terminar seu turno a mais de 18 m do alvo."),
+        s("5e-olho-arcano","Olho Arcano",4,"Adivinhação","1 ação","9 m","V, S, M (um pouco de pelo de morcego)","Concentração, até 1 hora","Mago",
+            "Você cria um sensor mágico invisível que pode observar à distância.",
+            rules="O olho tem Visão no Escuro de 9 m e pode se mover até 9 m por rodada. Você recebe mentalmente informações visuais; ele pode atravessar aberturas de até 2,5 cm, mas não atravessa barreiras sólidas."),
+        s("5e-tranca-arcana","Tranca Arcana",2,"Abjuração","1 ação","Toque","V, S, M (pó de ouro no valor de 25 PO, consumido)","Até ser dissipada","Mago",
+            "Você toca uma porta, janela, portão, baú ou outra entrada e a tranca magicamente.",
+            rules="O objeto fica trancado. Você e criaturas designadas ao conjurar podem abri-lo normalmente. A magia também aumenta em 10 a CD para abrir a fechadura ou arrombar o objeto."),
+        s("5e-espada-arcana","Espada Arcana",7,"Evocação","1 ação","18 m","V, S, M (uma espada em miniatura de platina, no valor de 250 PO)","Concentração, até 1 minuto","Bardo, Mago",
+            "Você cria uma espada de força que flutua no ar e ataca criaturas à sua ordem.",
+            damage="3d10 de dano de força.",
+            attack="Ataque mágico corpo a corpo.",
+            rules="Como ação bônus, você pode mover a espada até 6 m e ordenar que ataque uma criatura a até 1,5 m dela."),
+        s("5e-projecao-astral","Projeção Astral",9,"Necromancia","1 hora","3 m","V, S, M (jacintho de 1.000 PO e barra de prata entalhada de 100 PO por criatura)","Especial","Clérigo, Bruxo, Mago",
+            "Você e até oito criaturas voluntárias projetam suas formas astrais para o Plano Astral.",
+            rules="O corpo físico permanece inconsciente em estado de animação suspensa, enquanto a forma astral viaja. Um cordão prateado conecta cada forma ao corpo; se for cortado, a alma e o corpo morrem. Ao retornar ao corpo, a criatura desperta."),
+        s("5e-despertar","Despertar",5,"Transmutação","8 horas","Toque","V, S, M (uma ágata de 1.000 PO, consumida)","Instantânea","Bardo, Druida",
+            "Você concede inteligência a uma Besta ou Planta que toca.",
+            rules="O alvo recebe Inteligência 10, a capacidade de falar um idioma que você conhece e pode compreender. Uma Besta fica Enfeitiçada por você por 30 dias ou até você ou seus aliados a ferirem."),
+        s("5e-mao-de-bigby","Mão de Bigby",5,"Evocação","1 ação","36 m","V, S, M (casca de ovo e luva de couro de cobra)","Concentração, até 1 minuto","Mago",
+            "Você cria uma mão grande e translúcida de força em um espaço desocupado que possa ver.",
+            damage="4d8 de dano de força com Punho Cerrado; 2d6 + seu modificador de habilidade de conjuração com Mão Esmagadora.",
+            rules="A mão pode bloquear, empurrar, agarrar, golpear e fornecer cobertura. Como ação bônus, você pode movê-la até 18 m e comandá-la a executar uma das opções."),
+        s("5e-augurio","Augúrio",2,"Adivinhação","1 minuto (ritual)","Pessoal","V, S, M (varetas, ossos, cartas ou objetos marcados no valor de 25 PO)","Instantânea","Clérigo, Druida, Mago",
+            "Você consulta entidades sobrenaturais sobre o resultado de um curso de ação específico que pretende realizar nas próximas 30 minutos.",
+            rules="Você recebe uma resposta de Bem, Mal, Bem e Mal ou Nada. A magia não leva em conta possíveis mudanças de circunstâncias. Conjurá-la mais de uma vez antes de terminar um Descanso Longo aumenta a chance de resposta aleatória."),
+        s("5e-conjurar-celestial","Conjurar Celestial",7,"Conjuração","1 ação","27 m","V, S","Concentração, até 1 hora","Clérigo",
+            "Você invoca um ser Celestial de ND 4 ou inferior, que aparece em um espaço desocupado dentro do alcance.",
+            rules="O Celestial desaparece quando seus pontos de vida chegam a 0 ou quando a magia termina. Ele é amigável a você e seus companheiros e obedece aos seus comandos verbais.")
+    )
+}
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -1450,7 +1555,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

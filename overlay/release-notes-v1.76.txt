@@ -1,0 +1,5 @@
+EDM2.0 v1.76 (versionCode 77)
+- Acrescenta 13 magias à biblioteca D&D 5e (2014): Mensageiro Animal, Formas Animais, Invólucro Antivida, Campo Antimagia, Antipatia/Simpatia, Olho Arcano, Tranca Arcana, Espada Arcana, Projeção Astral, Despertar, Mão de Bigby, Augúrio e Conjurar Celestial.
+- Acrescenta 12 magias à biblioteca D&D 5.5e (2024): Formas Animais, Invólucro Antivida, Campo Antimagia, Antipatia/Simpatia, Espada Arcana, Projeção Astral, Despertar, Aura Mágica de Nystul, Maldição, Cegueira/Surdez, Clone e Conjurar Celestial.
+- Fichas incluem círculo, escola, tempo, alcance, componentes, duração, classes, área, dano, testes e efeitos mecânicos relevantes.
+- Mantém catálogos separados por edição e magias personalizadas offline.
