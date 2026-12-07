@@ -1,0 +1,6 @@
+EDM2.0 v1.72 (versionCode 73)
+- Corrige a falha Kotlin da v1.71: as fichas agora passam o nome correto do parâmetro save.
+- Adiciona à biblioteca D&D 5.5e Bênção, Comando, Santuário, Passo Longo, Bom Fruto, Passar sem Deixar Rastros, Localizar Objeto, Proteção contra Veneno, Silêncio, Crescimento de Espinhos, Respiração Aquática, Caminhar sobre as Águas, Muralha de Vento, Liberdade de Movimento, Pele de Pedra, Vidência, Passagem, Vínculo Planar, Restauração Maior, Proteção contra a Morte, Muralha de Fogo, Proteção contra Energia, Falar com os Mortos, Círculo Mágico, Remover Maldição e Revivificar.
+- Adiciona 24 fichas à biblioteca 5e, sem repetir Bênção ou Comando que já existiam.
+- As fichas incluem, quando aplicável, área, dano/cura, resistência, duração, componentes, efeitos e escalonamento.
+- Mantém bibliotecas independentes e registros personalizados offline.

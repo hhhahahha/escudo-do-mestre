@@ -40,23 +40,25 @@ fi
 if ! grep -Fq 'EDM2.0 v1.68' "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v1.68.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionCode = 72' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 73' "$GRADLE"; then
   sed -i \
-    -e 's/versionCode = 71/versionCode = 72/' \
-    -e 's/versionCode = 70/versionCode = 72/' \
-    -e 's/versionCode = 69/versionCode = 72/' \
-    -e 's/versionCode = 68/versionCode = 72/' \
-    -e 's/versionCode = 67/versionCode = 72/' \
-    -e 's/versionCode = 66/versionCode = 72/' \
+    -e 's/versionCode = 72/versionCode = 73/' \
+    -e 's/versionCode = 71/versionCode = 73/' \
+    -e 's/versionCode = 70/versionCode = 73/' \
+    -e 's/versionCode = 69/versionCode = 73/' \
+    -e 's/versionCode = 68/versionCode = 73/' \
+    -e 's/versionCode = 67/versionCode = 73/' \
+    -e 's/versionCode = 66/versionCode = 73/' \
     "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "1.71"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "1.72"' "$GRADLE"; then
   sed -i \
-    -e 's/versionName = "1.70"/versionName = "1.71"/' \
-    -e 's/versionName = "1.69"/versionName = "1.71"/' \
-    -e 's/versionName = "1.68"/versionName = "1.71"/' \
-    -e 's/versionName = "1.67"/versionName = "1.71"/' \
-    -e 's/versionName = "1.66"/versionName = "1.71"/' \
-    -e 's/versionName = "1.65"/versionName = "1.71"/' \
+    -e 's/versionName = "1.71"/versionName = "1.72"/' \
+    -e 's/versionName = "1.70"/versionName = "1.72"/' \
+    -e 's/versionName = "1.69"/versionName = "1.72"/' \
+    -e 's/versionName = "1.68"/versionName = "1.72"/' \
+    -e 's/versionName = "1.67"/versionName = "1.72"/' \
+    -e 's/versionName = "1.66"/versionName = "1.72"/' \
+    -e 's/versionName = "1.65"/versionName = "1.72"/' \
     "$GRADLE"
 fi
