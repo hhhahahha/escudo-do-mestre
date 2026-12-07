@@ -1,0 +1,6 @@
+EDM2.0 v1.73 (versionCode 74)
+- Corrige o mapeamento Kotlin do campo savingThrow na função de cadastro das fichas; a propriedade do modelo é savingThrow.
+- Acrescenta à biblioteca D&D 5.5e: Proteção contra o Bem e o Mal, Detectar Veneno e Doença, Purificar Alimentos e Bebidas, Escudo da Fé, Arma Mágica, Arma Espiritual, Restauração Menor, Chama Contínua, Repouso Gentil, Prece de Cura, Sugestão, Zona da Verdade e Encontrar Montaria.
+- Acrescenta as mesmas 13 magias à biblioteca D&D 5e com regras e componentes próprios da edição.
+- Preserva as diferenças 2014/2024: concentração de Arma Espiritual e Arma Mágica, tempo de conjuração de Restauração Menor e Prece de Cura e regras de Encontrar Montaria.
+- Mantém magias personalizadas offline, pesquisa, filtros, dados mecânicos e navegação lateral.
