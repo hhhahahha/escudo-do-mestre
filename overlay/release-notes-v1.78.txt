@@ -1,0 +1,6 @@
+EDM2.0 v1.78 (versionCode 79)
+- Acrescenta 8 magias à biblioteca D&D 5e (2014): Escalada de Aranha, Nuvem de Adagas, Enviar Mensagem, Controlar Água, Escudo de Fogo, Localizar Criatura, Dominar Pessoa e Passo das Árvores.
+- Acrescenta 8 magias à biblioteca D&D 5.5e (2024): Escalada de Aranha, Nuvem de Adagas, Enviar Mensagem, Controlar Água, Escudo de Fogo, Localizar Criatura, Dominar Pessoa e Passo das Árvores.
+- Mantém fichas com círculo, escola, tempo, alcance, componentes, duração, classes e regras relevantes; inclui detalhes de concentração, testes, dano e escalonamento quando aplicáveis.
+- Corrige o script de atualização de versão que estava aplicando versionCode e versionName anteriores aos exigidos pela auditoria, bloqueando a compilação antes do Gradle.
+- Catálogos D&D 5e e 5.5e continuam separados, com armazenamento independente para magias personalizadas.
