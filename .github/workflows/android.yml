@@ -100,7 +100,7 @@ jobs:
           grep -Fq 'highCircleStarterSpells(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch2(edition)' "$SPELLS"
-          grep -Fq 'nextSpellBatch3(edition)
+          grep -Fq 'nextSpellBatch3(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch4(edition)' "$SPELLS"
           grep -Fq '55-orientacao' "$SPELLS"
           grep -Fq '5e-orientacao' "$SPELLS"
@@ -108,7 +108,7 @@ jobs:
           grep -Fq '55-aceleracao' "$SPELLS"
           grep -Fq '55-lentidao' "$SPELLS"
           grep -Fq '5e-vinculo-protetor' "$SPELLS"
-          grep -Fq '5e-encontrar-familiar' "$SPELLS"' "$SPELLS"
+          grep -Fq '5e-encontrar-familiar' "$SPELLS"
           grep -Fq '55-arma-espiritual' "$SPELLS"
           grep -Fq '55-zona-verdade' "$SPELLS"
           grep -Fq '55-encontrar-montaria' "$SPELLS"
