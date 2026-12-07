@@ -1,1 +1,0 @@
-Solicitação de nova execução do build v1.66 com o workflow e os scripts de atualização atuais.
