@@ -1,0 +1,6 @@
+EDM2.0 v1.74 (versionCode 75)
+- Acrescenta 13 magias à biblioteca D&D 5e (2014): Orientação, Chama Sagrada, Rajada Mística, Clava Mágica, Resistência, Produzir Chamas, Falar com Animais, Servo Invisível, Localizar Animais ou Plantas, Ver o Invisível, Vínculo Protetor, Emaranhar e Encontrar Familiar.
+- Acrescenta 14 magias à biblioteca D&D 5.5e (2024): Orientação, Chama Sagrada, Rajada Mística, Ataque Certeiro, Produzir Chamas, Amizade Animal, Luz, Salto, Auxílio, Ver o Invisível, Invisibilidade, Aceleração, Lentidão e Vínculo Protetor.
+- Preserva diferenças entre 2014 e 2024 em Ataque Certeiro, Produzir Chamas, Orientação, Salto, Aceleração e Lentidão.
+- Inclui áreas, dano, ataques, testes de resistência, duração, componentes, efeitos e escalonamento quando aplicável.
+- Mantém as bibliotecas separadas, pesquisa e magias personalizadas offline.

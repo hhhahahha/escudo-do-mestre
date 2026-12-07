@@ -1255,6 +1255,130 @@ private fun nextSpellBatch3(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private fun nextSpellBatch4(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(
+        id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+        area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null
+    )=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+
+    return if (edition == "5.5e") listOf(
+        s("55-orientacao","Orientação",0,"Adivinhação","1 ação","Toque","V, S","Concentração, até 1 minuto","Clérigo, Druida",
+            "Você toca uma criatura voluntária e escolhe uma perícia. Até a magia terminar, ela soma 1d4 a qualquer teste de atributo que use a perícia escolhida.",
+            rules="A criatura recebe o benefício durante toda a duração enquanto você mantiver a concentração."),
+        s("55-chama-sagrada","Chama Sagrada",0,"Evocação","1 ação","18 m","V, S","Instantânea","Clérigo",
+            "Uma radiância semelhante a uma chama desce sobre uma criatura que você possa ver.",
+            damage="1d8 de dano radiante; aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
+            save="Destreza; falha: dano total.",
+            rules="O alvo não recebe benefício de meia cobertura ou cobertura de três quartos contra este teste."),
+        s("55-rajada-mistica","Rajada Mística",0,"Evocação","1 ação","36 m","V, S","Instantânea","Bruxo",
+            "Você lança um feixe de energia crepitante contra uma criatura ou objeto dentro do alcance.",
+            damage="1d10 de dano de força por feixe.",
+            attack="Ataque mágico à distância.",
+            rules="Você cria dois feixes no nível 5, três no 11 e quatro no 17. Faça uma jogada de ataque separada para cada feixe e escolha o mesmo alvo ou alvos diferentes."),
+        s("55-ataque-certeiro","Ataque Certeiro",0,"Adivinhação","1 ação","Pessoal","S, M (uma arma com a qual você tenha proficiência e que valha ao menos 1 PC)","Instantânea","Bardo, Feiticeiro, Bruxo, Mago",
+            "Guiado por um lampejo de intuição mágica, você realiza um ataque com a arma usada na conjuração.",
+            damage="Dano normal da arma ou dano radiante, à sua escolha; +1d6 radiante no nível 5, +2d6 no 11 e +3d6 no 17.",
+            attack="Ataque com arma usando seu atributo de conjuração nas jogadas de ataque e dano.",
+            rules="O ataque usa seu atributo de conjuração em vez de Força ou Destreza."),
+        s("55-produzir-chamas","Produzir Chamas",0,"Conjuração","1 ação bônus","Pessoal","V, S","10 minutos","Druida",
+            "Uma chama bruxuleante aparece em sua mão, sem produzir calor nem incendiar objetos.",
+            damage="1d8 de dano de fogo; aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
+            attack="Ataque mágico à distância como ação Mágica, contra criatura ou objeto a até 18 m.",
+            rules="A chama ilumina intensamente 6 m e fornece penumbra por mais 6 m. Você pode arremessá-la sem encerrar a magia."),
+        s("55-amizade-animal","Amizade Animal",1,"Encantamento","1 ação","9 m","V, S, M (um bocado de comida)","24 horas","Bardo, Druida, Patrulheiro",
+            "Você tenta encantar uma Besta que possa ver dentro do alcance.",
+            save="Sabedoria; falha: a Besta recebe a condição Enfeitiçado.",
+            rules="A magia termina se você ou um aliado causar dano ao alvo.",
+            up="Você pode escolher uma Besta adicional por nível do espaço acima do 1º."),
+        s("55-luz","Luz",0,"Evocação","1 ação","Toque","V, M (um vaga-lume ou musgo fosforescente)","1 hora","Bardo, Clérigo, Feiticeiro, Mago",
+            "Você toca um objeto Grande ou menor que não esteja sendo vestido ou carregado por outra criatura, fazendo-o irradiar luz.",
+            area="Luz plena em raio de 6 m e penumbra por mais 6 m.",
+            rules="A luz pode ter a cor que você escolher. Cobrir o objeto com algo opaco bloqueia a luz. Conjurar esta magia novamente encerra a anterior."),
+        s("55-salto","Salto",1,"Transmutação","1 ação bônus","Toque","V, S, M (uma perna traseira de gafanhoto)","1 minuto","Druida, Patrulheiro, Feiticeiro, Mago",
+            "Você toca uma criatura voluntária e amplia sua capacidade de salto.",
+            rules="Uma vez em cada um dos turnos da criatura, ela pode saltar até 9 m gastando 3 m de deslocamento.",
+            up="Você pode escolher uma criatura adicional por nível do espaço acima do 1º."),
+        s("55-auxilio","Auxílio",2,"Abjuração","1 ação","9 m","V, S, M (uma tira de tecido branco)","8 horas","Bardo, Clérigo, Druida, Paladino, Patrulheiro",
+            "Você reforça a vitalidade de até três criaturas dentro do alcance.",
+            damage="Cada alvo aumenta seus PV atuais e seu máximo de PV em 5.",
+            rules="O aumento permanece durante 8 horas.",
+            up="O aumento de PV de cada alvo cresce em 5 por nível do espaço acima do 2º."),
+        s("55-ver-invisibilidade","Ver o Invisível",2,"Adivinhação","1 ação","Pessoal","V, S, M (uma pitada de talco)","1 hora","Bardo, Feiticeiro, Mago",
+            "Você passa a enxergar criaturas e objetos com a condição Invisível como se estivessem visíveis.",
+            rules="Você também enxerga o Plano Etéreo; criaturas e objetos nele aparecem fantasmagóricos."),
+        s("55-invisibilidade","Invisibilidade",2,"Ilusão","1 ação","Toque","V, S, M (um cílio em goma arábica)","Concentração, até 1 hora","Bardo, Feiticeiro, Bruxo, Mago",
+            "Uma criatura que você toca recebe a condição Invisível.",
+            rules="A magia termina imediatamente após o alvo realizar uma jogada de ataque, causar dano ou conjurar uma magia.",
+            up="Você pode escolher uma criatura adicional por nível do espaço acima do 2º."),
+        s("55-aceleracao","Aceleração",3,"Transmutação","1 ação","9 m","V, S, M (uma raspa de raiz de alcaçuz)","Concentração, até 1 minuto","Feiticeiro, Mago",
+            "Você concede velocidade sobrenatural a uma criatura voluntária que possa ver.",
+            rules="O deslocamento do alvo dobra, ele recebe +2 na CA, tem Vantagem em testes de resistência de Destreza e ganha uma ação adicional em cada turno. Essa ação só pode ser usada para Atacar (um ataque), Disparada, Desengajar, Esconder-se ou Utilizar. Quando a magia termina, o alvo fica Incapacitado até o fim do próximo turno."),
+        s("55-lentidao","Lentidão",3,"Transmutação","1 ação","36 m","V, S, M (uma gota de melaço)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago",
+            "Você altera o fluxo do tempo em torno de até seis criaturas escolhidas dentro de um Cubo de 12 m.",
+            area="Cubo de 12 m.",
+            save="Sabedoria; falha: o alvo sofre os efeitos da magia.",
+            rules="O deslocamento do alvo é reduzido à metade, ele sofre -2 na CA e nos testes de resistência de Destreza e não pode usar Reações. No turno, pode realizar uma ação ou uma ação bônus, não ambas, e só pode fazer um ataque. Magias com componente Somático têm 25% de chance de falhar."),
+        s("55-vinculo-protetor","Vínculo Protetor",2,"Abjuração","1 ação","Toque","V, S, M (dois anéis de platina de pelo menos 50 PO cada, usados por você e pelo alvo)","1 hora","Clérigo, Paladino",
+            "Você cria um vínculo místico com uma criatura voluntária que toca.",
+            rules="Enquanto o alvo estiver a até 18 m de você, recebe +1 na CA e nos testes de resistência e Resistência a todo dano. Sempre que sofrer dano, você sofre a mesma quantidade. A magia termina se você chegar a 0 PV ou se ficarem separados por mais de 18 m; conjurá-la novamente em qualquer um dos dois também a encerra.")
+    ) else listOf(
+        s("5e-orientacao","Orientação",0,"Adivinhação","1 ação","Toque","V, S","Concentração, até 1 minuto","Clérigo, Druida",
+            "Você toca uma criatura voluntária. Antes do fim da magia, ela pode rolar 1d4 e somar o resultado a um teste de atributo.",
+            rules="A criatura pode rolar o d4 antes ou depois de realizar o teste. Depois de usar o benefício, a magia termina."),
+        s("5e-chama-sagrada","Chama Sagrada",0,"Evocação","1 ação","18 m","V, S","Instantânea","Clérigo",
+            "Uma radiância semelhante a uma chama desce sobre uma criatura que você possa ver.",
+            damage="1d8 de dano radiante; aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
+            save="Destreza; falha: dano total.",
+            rules="O alvo não recebe benefício de cobertura contra este teste."),
+        s("5e-rajada-mistica","Rajada Mística",0,"Evocação","1 ação","36 m","V, S","Instantânea","Bruxo",
+            "Um feixe de energia crepitante atinge uma criatura dentro do alcance.",
+            damage="1d10 de dano de força.",
+            attack="Ataque mágico à distância.",
+            rules="Você cria feixes adicionais no nível 5, 11 e 17: dois, três e quatro feixes, respectivamente."),
+        s("5e-clava-magica","Clava Mágica",0,"Transmutação","1 ação bônus","Toque","V, S, M (visco, folha de trevo e uma clava ou bordão)","1 minuto","Druida",
+            "A madeira de uma clava ou bordão que você segura é imbuída pelo poder da natureza.",
+            damage="O dado de dano da arma passa a ser d8.",
+            rules="Você pode usar seu atributo de conjuração em vez de Força nas jogadas de ataque e dano com a arma. Ela se torna mágica se ainda não for. A magia termina se você soltar a arma ou conjurá-la novamente."),
+        s("5e-resistencia","Resistência",0,"Abjuração","1 ação","Toque","V, S, M (uma pequena capa)","Concentração, até 1 minuto","Clérigo, Druida",
+            "Você toca uma criatura voluntária e lhe concede proteção momentânea contra um perigo.",
+            rules="Uma vez antes do fim da magia, o alvo pode rolar 1d4 e somar o resultado a um teste de resistência. Pode rolar antes ou depois de realizar o teste; em seguida, a magia termina."),
+        s("5e-produzir-chamas","Produzir Chamas",0,"Conjuração","1 ação","Pessoal","V, S","10 minutos","Druida",
+            "Uma chama bruxuleante aparece em sua mão sem ferir você ou seu equipamento.",
+            damage="1d8 de dano de fogo; aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
+            attack="Ataque mágico à distância contra criatura a até 9 m.",
+            rules="A chama ilumina intensamente 3 m e fornece penumbra por mais 3 m. Você pode arremessá-la como uma ação; ao fazê-lo, a magia termina."),
+        s("5e-falar-com-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","Concentração, até 10 minutos","Bardo, Druida, Patrulheiro",
+            "Você ganha a capacidade de compreender e se comunicar verbalmente com Bestas durante a duração.",
+            rules="O conhecimento e a inteligência das Bestas limitam o que elas podem comunicar, mas podem fornecer informações sobre locais próximos e acontecimentos recentes. Você tem Vantagem em testes de Carisma para influenciá-las."),
+        s("5e-servo-invisivel","Servo Invisível",1,"Conjuração","1 ação ou ritual","18 m","V, S, M (um pedaço de barbante e um pouco de madeira)","1 hora","Bardo, Bruxo, Mago",
+            "Você cria uma força invisível, sem forma e sem mente, que executa tarefas simples sob suas ordens.",
+            rules="O servo tem CA 10, Força 2 e 1 PV; não pode atacar. Ele pode realizar tarefas simples, carregar objetos e se mover até 4,5 m por rodada. Se ficar a mais de 18 m de você, a magia termina."),
+        s("5e-localizar-animais-plantas","Localizar Animais ou Plantas",2,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (um pouco de pelo de cão de caça)","Instantânea","Bardo, Druida, Patrulheiro",
+            "Você descreve ou nomeia uma espécie específica de Besta, criatura Planta ou planta não mágica.",
+            rules="Você sente a direção e a distância até a criatura ou planta mais próxima daquele tipo em um raio de 8 km, se houver alguma."),
+        s("5e-ver-invisibilidade","Ver o Invisível",2,"Adivinhação","1 ação","Pessoal","V, S, M (uma pitada de talco)","1 hora","Bardo, Feiticeiro, Mago",
+            "Você enxerga criaturas e objetos invisíveis como se fossem visíveis.",
+            rules="Você também enxerga o Plano Etéreo; criaturas e objetos nele aparecem fantasmagóricos."),
+        s("5e-vinculo-protetor","Vínculo Protetor",2,"Abjuração","1 ação","Toque","V, S, M (dois anéis de platina de pelo menos 50 PO cada, usados por você e pelo alvo)","1 hora","Clérigo",
+            "Você protege uma criatura voluntária que toca e cria uma conexão mística entre vocês.",
+            rules="Enquanto o alvo estiver a até 18 m de você, recebe +1 na CA e nos testes de resistência e Resistência a todo dano. Sempre que sofrer dano, você sofre a mesma quantidade. A magia termina se você chegar a 0 PV, se ficarem separados por mais de 18 m ou se for conjurada novamente em qualquer um dos dois; você também pode encerrá-la com uma ação."),
+        s("5e-emaranhar","Emaranhar",1,"Conjuração","1 ação","27 m","V, S","Concentração, até 1 minuto","Druida, Patrulheiro",
+            "Plantas agarradoras brotam do chão em um quadrado e tentam prender as criaturas na área.",
+            area="Quadrado de 6 m; o solo torna-se Terreno Difícil.",
+            save="Força; falha: condição Contido.",
+            rules="Uma criatura Contida pode usar sua ação para fazer um teste de Força contra sua CD de magia. Em sucesso, liberta-se."),
+        s("5e-encontrar-familiar","Encontrar Familiar",1,"Conjuração","1 hora (ritual)","3 m","V, S, M (carvão, incenso e ervas no valor de 10 PO, consumidos)","Instantânea","Mago",
+            "Você invoca um espírito que assume a forma de um animal escolhido e passa a servi-lo como familiar.",
+            rules="O familiar age independentemente e obedece aos seus comandos. A até 30 m, vocês podem se comunicar telepaticamente. Com uma ação, você pode ver e ouvir pelos sentidos dele até o início do próximo turno. O familiar pode entregar magias de toque.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -1282,7 +1406,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&
