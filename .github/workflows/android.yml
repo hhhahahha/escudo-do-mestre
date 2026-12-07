@@ -104,6 +104,15 @@ jobs:
           grep -Fq 'nextSpellBatch4(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch5(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch6(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch7(edition)' "$SPELLS"
+          grep -Fq '5e-sentido-da-besta' "$SPELLS"
+          grep -Fq '55-sentido-da-besta' "$SPELLS"
+          grep -Fq '5e-farol-esperanca' "$SPELLS"
+          grep -Fq '55-farol-esperanca' "$SPELLS"
+          grep -Fq '5e-detectar-magia' "$SPELLS"
+          grep -Fq '55-detectar-magia' "$SPELLS"
+          grep -Fq '5e-lamina-flamejante' "$SPELLS"
+          grep -Fq '55-lamina-flamejante' "$SPELLS"
           grep -Fq '5e-formas-animais' "$SPELLS"
           grep -Fq '55-formas-animais' "$SPELLS"
           grep -Fq '5e-campo-antimagia' "$SPELLS"
@@ -157,11 +166,11 @@ jobs:
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 77' "$GRADLE" || {
+          grep -Fq 'versionCode = 78' "$GRADLE" || {
             echo "::error::versionCode 74 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.76"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.77"' "$GRADLE" || {
             echo "::error::versionName 1.73 nao encontrado."
             exit 1
           }
@@ -229,7 +238,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.76 concluida."
+          echo "Auditoria EDM2.0 v1.77 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -282,20 +291,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.76.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.77.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.76
+          name: EDM2.0-APK-v1.77
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.76
-          path: EDM2.0-PROJETO-FONTE-v1.76.zip
+          name: EDM2.0-PROJETO-FONTE-v1.77
+          path: EDM2.0-PROJETO-FONTE-v1.77.zip
           if-no-files-found: error
           

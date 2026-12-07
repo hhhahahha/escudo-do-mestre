@@ -1,0 +1,5 @@
+EDM2.0 v1.77 (versionCode 78)
+- Acrescenta 11 magias à biblioteca D&D 5e (2014): Sentido da Besta, Farol de Esperança, Duelo Compelido, Detectar Magia, Visão no Escuro, Luz do Dia, Aprimorar Habilidade, Ampliar/Reduzir, Detectar Armadilhas, Lâmina Flamejante e Golpe Marcador.
+- Acrescenta 11 magias à biblioteca D&D 5.5e (2024): Sentido da Besta, Farol de Esperança, Duelo Compelido, Detectar Magia, Visão no Escuro, Luz do Dia, Aprimorar Habilidade, Ampliar/Reduzir, Detectar Armadilhas, Lâmina Flamejante e Golpe Marcador.
+- Fichas com círculo, escola, tempo, alcance, componentes, duração, classes, área, dano, testes e mecânicas relevantes.
+- Catálogos 5e e 5.5e continuam separados; magias personalizadas permanecem offline.

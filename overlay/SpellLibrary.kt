@@ -1528,6 +1528,101 @@ private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private fun nextSpellBatch7(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-sentido-da-besta","Sentido da Besta",2,"Adivinhação","1 ação (ritual)","Toque","S","Concentração, até 1 hora","Druida, Patrulheiro",
+            "Você toca uma Besta voluntária e percebe o que ela percebe até a magia terminar.",
+            rules="Enquanto estiver no mesmo plano de existência, você pode usar sua ação para ver pelos olhos da Besta e ouvir pelo que ela ouve, recebendo os benefícios de quaisquer sentidos especiais que ela possua. Durante esse período, você fica Cego e Surdo em relação aos seus próprios sentidos."),
+        s("55-farol-esperanca","Farol de Esperança",3,"Abjuração","1 ação","9 m","V, S","Concentração, até 1 minuto","Clérigo",
+            "Sua magia concede esperança e vitalidade a criaturas escolhidas dentro do alcance.",
+            area="Até 3 criaturas que você possa ver.",
+            rules="Os alvos têm Vantagem em testes de resistência de Sabedoria e em testes de resistência contra a morte. Além disso, recuperam o número máximo possível de pontos de vida sempre que receberem cura."),
+        s("55-duelo-compelido","Duelo Compelido",1,"Encantamento","1 ação bônus","9 m","V","Concentração, até 1 minuto","Paladino",
+            "Você tenta compelir uma criatura a enfrentá-lo.",
+            save="Sabedoria; falha: o alvo fica marcado pelo desafio.",
+            rules="O alvo tem Desvantagem nas jogadas de ataque contra criaturas que não sejam você e deve realizar um teste de Sabedoria sempre que tentar se mover para um espaço a mais de 9 m de você. O efeito termina se você atacar outra criatura, conjurar uma magia hostil contra outra criatura ou se um aliado seu causar dano ao alvo."),
+        s("55-detectar-magia","Detectar Magia",1,"Adivinhação","1 ação (ritual)","Pessoal","V, S","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago",
+            "Você percebe a presença de magia a até 9 m de si.",
+            area="Emanação de 9 m centrada em você.",
+            rules="Você sente a presença de magia e pode usar sua ação para ver uma aura tênue ao redor de qualquer criatura ou objeto visível que contenha magia, além de aprender sua escola, se houver. A magia é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma folha fina de chumbo ou 90 cm de madeira ou terra."),
+        s("55-visao-noturna","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma pitada de cenoura seca ou ágata)","8 horas","Druida, Patrulheiro, Feiticeiro, Mago",
+            "Você toca uma criatura voluntária e concede a ela Visão no Escuro.",
+            rules="O alvo recebe Visão no Escuro com alcance de 45 m."),
+        s("55-luz-dia","Luz do Dia",3,"Evocação","1 ação","18 m","V, S","1 hora","Clérigo, Druida, Patrulheiro",
+            "Um objeto que você toca irradia luz solar em uma esfera brilhante.",
+            area="Esfera de 18 m de raio de luz plena e mais 18 m de penumbra.",
+            rules="A luz é considerada luz solar. Se o objeto estiver coberto, a luz é bloqueada. Se a área se sobrepuser a uma área de escuridão criada por magia de 3º círculo ou inferior, a magia que criou a escuridão é dissipada."),
+        s("55-aprimorar-habilidade","Aprimorar Habilidade",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de uma Besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Feiticeiro",
+            "Você concede aprimoramento mágico a uma criatura voluntária que toca.",
+            rules="Escolha Força, Destreza, Constituição, Inteligência, Sabedoria ou Carisma. O alvo tem Vantagem em testes de habilidade feitos com o atributo escolhido. Ao conjurar a magia, o alvo também recebe 2d6 pontos de vida temporários."),
+        s("55-ampliar-reduzir","Ampliar/Reduzir",2,"Transmutação","1 ação","9 m","V, S, M (uma pitada de ferro em pó)","Concentração, até 1 minuto","Feiticeiro, Mago",
+            "Você altera magicamente o tamanho de uma criatura ou objeto que possa ver dentro do alcance.",
+            save="Constituição; criatura voluntária pode escolher falhar.",
+            rules="Ampliar: o alvo dobra suas dimensões e tem Vantagem em testes de Força e testes de resistência de Força; seus ataques com armas causam 1d4 de dano adicional. Reduzir: o alvo tem metade das dimensões, Desvantagem em testes e testes de resistência de Força, e seus ataques com armas causam 1d4 de dano a menos."),
+        s("55-detectar-armadilhas","Detectar Armadilhas",2,"Adivinhação","1 ação","36 m","V, S","Instantânea","Clérigo, Druida, Patrulheiro",
+            "Você sente a presença de armadilhas dentro do alcance e na linha de visão.",
+            rules="A magia revela que existe uma armadilha em um objeto ou área visível, mas não revela a localização exata nem a natureza da armadilha."),
+        s("55-lamina-flamejante","Lâmina Flamejante",2,"Evocação","1 ação bônus","Pessoal","V, S, M (folha de sumagre)","Concentração, até 10 minutos","Druida, Feiticeiro",
+            "Você cria uma lâmina de fogo em sua mão livre.",
+            damage="3d6 de dano de fogo.",
+            attack="Ataque mágico corpo a corpo.",
+            rules="A lâmina emite luz plena em 3 m e penumbra por mais 3 m. Quando você usa a ação de Magia para atacar com ela, faz um ataque mágico corpo a corpo; ao acertar, causa 3d6 de dano de fogo. A lâmina pode ser solta ou empunhada, mas não é uma arma."),
+        s("55-marca-incandescente","Golpe Marcador",2,"Evocação","1 ação bônus","Pessoal","V","Concentração, até 1 minuto","Paladino",
+            "A próxima vez que você acertar uma criatura com um ataque com arma antes do fim da magia, o ataque causa dano radiante adicional e revela o alvo.",
+            damage="2d6 de dano radiante adicional.",
+            rules="O alvo emite luz plena em 1,5 m e penumbra por mais 3 m, não pode ficar Invisível e ataques contra ele não sofrem Desvantagem por estar invisível. A luz revela o alvo até a magia terminar.")
+    ) else listOf(
+        s("5e-sentido-da-besta","Sentido da Besta",2,"Adivinhação","1 ação (ritual)","Toque","S","Concentração, até 1 hora","Druida, Patrulheiro",
+            "Você toca uma Besta voluntária e percebe o que ela percebe até a magia terminar.",
+            rules="Enquanto estiver no mesmo plano de existência, você pode usar sua ação para ver pelos olhos da Besta e ouvir pelo que ela ouve, recebendo os benefícios de quaisquer sentidos especiais que ela possua. Durante esse período, você fica Cego e Surdo em relação aos seus próprios sentidos."),
+        s("5e-farol-esperanca","Farol de Esperança",3,"Abjuração","1 ação","9 m","V, S","Concentração, até 1 minuto","Clérigo",
+            "Sua magia concede esperança e vitalidade a criaturas escolhidas dentro do alcance.",
+            area="Até 3 criaturas que você possa ver.",
+            rules="Os alvos têm Vantagem em testes de resistência de Sabedoria e em testes de resistência contra a morte. Além disso, recuperam o número máximo possível de pontos de vida sempre que receberem cura."),
+        s("5e-duelo-compelido","Duelo Compelido",1,"Encantamento","1 ação bônus","9 m","V","Concentração, até 1 minuto","Paladino",
+            "Você tenta compelir uma criatura a enfrentá-lo.",
+            save="Sabedoria; falha: o alvo fica marcado pelo desafio.",
+            rules="O alvo tem Desvantagem nas jogadas de ataque contra criaturas que não sejam você e deve realizar um teste de Sabedoria sempre que tentar se mover para um espaço a mais de 9 m de você. O efeito termina se você atacar outra criatura, conjurar uma magia hostil contra outra criatura ou se um aliado seu causar dano ao alvo."),
+        s("5e-detectar-magia","Detectar Magia",1,"Adivinhação","1 ação (ritual)","Pessoal","V, S","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago",
+            "Você percebe a presença de magia a até 9 m de si.",
+            area="Emanação de 9 m centrada em você.",
+            rules="Você sente a presença de magia e pode usar sua ação para ver uma aura tênue ao redor de qualquer criatura ou objeto visível que contenha magia, além de aprender sua escola, se houver. A magia é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma folha fina de chumbo ou 90 cm de madeira ou terra."),
+        s("5e-visao-noturna","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma pitada de cenoura seca ou ágata)","8 horas","Druida, Patrulheiro, Feiticeiro, Mago",
+            "Você toca uma criatura voluntária e concede a ela Visão no Escuro.",
+            rules="O alvo recebe Visão no Escuro com alcance de 18 m."),
+        s("5e-luz-dia","Luz do Dia",3,"Evocação","1 ação","18 m","V, S","1 hora","Clérigo, Druida, Patrulheiro",
+            "Um objeto que você toca irradia luz solar em uma esfera brilhante.",
+            area="Esfera de 18 m de raio de luz plena e mais 18 m de penumbra.",
+            rules="A luz é considerada luz solar. Se o objeto estiver coberto, a luz é bloqueada. Se a área se sobrepuser a uma área de escuridão criada por magia de 3º círculo ou inferior, a magia que criou a escuridão é dissipada."),
+        s("5e-aprimorar-habilidade","Aprimorar Habilidade",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de uma Besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Feiticeiro",
+            "Você concede aprimoramento mágico a uma criatura voluntária que toca.",
+            rules="Escolha Força, Destreza, Constituição, Inteligência, Sabedoria ou Carisma. O alvo tem Vantagem em testes de habilidade feitos com o atributo escolhido."),
+        s("5e-ampliar-reduzir","Ampliar/Reduzir",2,"Transmutação","1 ação","9 m","V, S, M (uma pitada de ferro em pó)","Concentração, até 1 minuto","Feiticeiro, Mago",
+            "Você altera magicamente o tamanho de uma criatura ou objeto que possa ver dentro do alcance.",
+            save="Constituição; criatura voluntária pode escolher falhar.",
+            rules="Ampliar: o alvo dobra suas dimensões e tem Vantagem em testes de Força e testes de resistência de Força; seus ataques com armas causam 1d4 de dano adicional. Reduzir: o alvo tem metade das dimensões, Desvantagem em testes e testes de resistência de Força, e seus ataques com armas causam 1d4 de dano a menos."),
+        s("5e-detectar-armadilhas","Detectar Armadilhas",2,"Adivinhação","1 ação","36 m","V, S","Instantânea","Clérigo, Druida, Patrulheiro",
+            "Você sente a presença de armadilhas dentro do alcance e na linha de visão.",
+            rules="A magia revela que existe uma armadilha em um objeto ou área visível, mas não revela a localização exata nem a natureza da armadilha."),
+        s("5e-lamina-flamejante","Lâmina Flamejante",2,"Evocação","1 ação bônus","Pessoal","V, S, M (folha de sumagre)","Concentração, até 10 minutos","Druida, Feiticeiro",
+            "Você cria uma lâmina de fogo em sua mão livre.",
+            damage="3d6 de dano de fogo.",
+            attack="Ataque mágico corpo a corpo.",
+            rules="A lâmina emite luz plena em 3 m e penumbra por mais 3 m. Quando você usa a ação para atacar com ela, faz um ataque mágico corpo a corpo; ao acertar, causa 3d6 de dano de fogo. A lâmina pode ser solta ou empunhada, mas não é uma arma."),
+        s("5e-marca-incandescente","Golpe Marcador",2,"Evocação","1 ação bônus","Pessoal","V","Concentração, até 1 minuto","Paladino",
+            "A próxima vez que você acertar uma criatura com um ataque com arma antes do fim da magia, o ataque causa dano radiante adicional e revela o alvo.",
+            damage="2d6 de dano radiante adicional.",
+            rules="O alvo emite luz plena em 1,5 m e penumbra por mais 3 m, não pode ficar Invisível e ataques contra ele não sofrem Desvantagem por estar invisível. A luz revela o alvo até a magia terminar.")
+    )
+}
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -1555,7 +1650,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&
