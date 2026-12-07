@@ -1,0 +1,8 @@
+EDM2.0 v1.66 (versionCode 67)
+- Adiciona bibliotecas independentes para D&D 5e e D&D 5.5e no menu lateral.
+- Cada edição possui pesquisa por nome, escola, classe e descrição, além de filtro por círculo.
+- As fichas de magia se expandem para mostrar tempo de conjuração, alcance, componentes, duração e descrição.
+- Permite cadastrar e excluir magias personalizadas, com armazenamento offline separado por edição.
+- Inclui um catálogo demonstrativo inicial com resumos em português baseados nos SRDs 5.1 e 5.2.1.
+- Identifica as fontes de referência e não reproduz o conteúdo integral de livros não disponibilizados sob licença aberta.
+

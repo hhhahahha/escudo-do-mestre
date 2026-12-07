@@ -1,0 +1,67 @@
+--- a/app/src/main/java/br/com/escudodomestre/MainActivity.kt
++++ b/app/src/main/java/br/com/escudodomestre/MainActivity.kt
+@@ -3088,6 +3088,7 @@
+     var showSettingsDialog by remember { mutableStateOf(false) }
+     var showDiceTray by remember { mutableStateOf(false) }
+     var showDiceDrawer by remember { mutableStateOf(false) }
++    var spellLibraryEdition by remember { mutableStateOf<String?>(null) }
+     var listMode by remember { mutableStateOf(false) }
+     var accountInfoMessage by remember { mutableStateOf<String?>(null) }
+     var authEmailInput by remember(activeAppName, firebaseUser?.uid) { mutableStateOf(profilePrefs.getString("email", "").orEmpty()) }
+@@ -3395,8 +3396,33 @@
+                     NavigationDrawerItem(
+                         icon = { Icon(Icons.Outlined.Description, contentDescription = null, tint = Accent) },
+                         label = { Text("Notas") },
+-                        selected = !showingArchived && !showingTrash && activeMarker == null,
+-                        onClick = { selectedIds.clear(); onShowNotes(); scope.launch { drawerState.close() } },
++                        selected = spellLibraryEdition == null && !showingArchived && !showingTrash && activeMarker == null,
++                        onClick = { selectedIds.clear(); spellLibraryEdition = null; onShowNotes(); scope.launch { drawerState.close() } },
++                        colors = NavigationDrawerItemDefaults.colors(
++                            selectedContainerColor = CardRaised,
++                            selectedTextColor = Accent,
++                            unselectedTextColor = Ink
++                        )
++                    )
++                    Spacer(Modifier.height(12.dp))
++                    Text("BIBLIOTECAS DE MAGIA", color = Muted, fontSize = 11.sp, fontWeight = FontWeight.Bold)
++                    Spacer(Modifier.height(5.dp))
++                    NavigationDrawerItem(
++                        icon = { Icon(Icons.Outlined.Description, contentDescription = null, tint = Accent) },
++                        label = { Text("Magias D&D 5e") },
++                        selected = spellLibraryEdition == "5e",
++                        onClick = { selectedIds.clear(); spellLibraryEdition = "5e"; scope.launch { drawerState.close() } },
++                        colors = NavigationDrawerItemDefaults.colors(
++                            selectedContainerColor = CardRaised,
++                            selectedTextColor = Accent,
++                            unselectedTextColor = Ink
++                        )
++                    )
++                    NavigationDrawerItem(
++                        icon = { Icon(Icons.Outlined.Description, contentDescription = null, tint = Accent) },
++                        label = { Text("Magias D&D 5.5e") },
++                        selected = spellLibraryEdition == "5.5e",
++                        onClick = { selectedIds.clear(); spellLibraryEdition = "5.5e"; scope.launch { drawerState.close() } },
+                         colors = NavigationDrawerItemDefaults.colors(
+                             selectedContainerColor = CardRaised,
+                             selectedTextColor = Accent,
+@@ -3506,6 +3532,12 @@
+             }
+         }
+     ) {
++        if (spellLibraryEdition != null) {
++            SpellLibraryScreen(
++                edition = spellLibraryEdition!!,
++                onBack = { spellLibraryEdition = null }
++            )
++        } else {
+         val filtered by remember(notes, debouncedSearch, showingTrash, showingArchived, activeMarker) {
+             derivedStateOf {
+                 notes
+@@ -3905,6 +3937,7 @@
+                 )
+             }
+         }
++        }
+     }
+ 
+     BackHandler(enabled = showDiceDrawer) {

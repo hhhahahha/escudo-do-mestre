@@ -1,0 +1,9 @@
+CONTEÚDO DE REFERÊNCIA E LICENÇA
+
+D&D 5e: System Reference Document 5.1 (SRD 5.1), disponibilizado sob Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+D&D 5.5e: System Reference Document 5.2.1 (SRD 5.2.1), baseado nas regras atualizadas de 2024, disponibilizado sob Creative Commons Attribution 4.0 International (CC BY 4.0).
+
+Os textos de magias desta versão são resumos em português para consulta. Esta biblioteca inicial não corresponde à totalidade das magias publicadas em todos os livros oficiais de Dungeons & Dragons. Conteúdo fora dos SRDs exige autorização ou licença apropriada.
+
+Atribuição: Dungeons & Dragons, System Reference Document 5.1 e System Reference Document 5.2.1, Wizards of the Coast, Creative Commons Attribution 4.0 International.
