@@ -369,6 +369,407 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1, resumo mecânico em português"
+        else "SRD 5.1, resumo mecânico em português"
+
+    fun spell(
+        id: String, name: String, level: Int, school: String, castingTime: String,
+        range: String, components: String, duration: String, classes: String,
+        description: String, area: String? = null, damage: String? = null,
+        save: String? = null, attack: String? = null, rules: String? = null,
+        upcast: String? = null
+    ) = LibrarySpell(
+        id = id, name = name, level = level, school = school, castingTime = castingTime,
+        range = range, components = components, duration = duration, classes = classes,
+        description = description, source = source, areaOfEffect = area,
+        damageOrHealing = damage, savingThrow = save, attack = attack,
+        mechanics = rules, higherLevels = upcast
+    )
+
+    return if (edition == "5.5e") listOf(
+        spell(
+            "55-aura-da-vida", "Aura da Vida", 4, "Abjuração", "1 ação", "Pessoal",
+            "V", "Concentração, até 10 minutos", "Clérigo, Paladino",
+            "Uma aura protetora irradia de você e mantém aliados vivos diante de energia necrótica.",
+            area = "Emanação de 9 m centrada em você",
+            damage = "Você e aliados na aura recebem Resistência a dano necrótico; PV máximos não podem ser reduzidos. Aliado com 0 PV no início do turno recupera 1 PV.",
+            rules = "Os benefícios se aplicam enquanto a criatura estiver dentro da aura."
+        ),
+        spell(
+            "55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "27 m",
+            "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
+            "Você tenta encantar uma criatura que não seja humanoide e fazê-la considerar você um aliado.",
+            save = "Sabedoria; a criatura tem vantagem no teste se você ou seus aliados estiverem lutando contra ela.",
+            rules = "Em uma falha, o alvo fica Enfeitiçado por você durante a duração. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
+            upcast = "Você pode escolher uma criatura adicional por nível do espaço acima do 4º."
+        ),
+        spell(
+            "55-golpe-enredador", "Golpe Enredador", 1, "Conjuração",
+            "1 ação bônus, imediatamente após acertar uma criatura com uma arma", "Pessoal",
+            "V", "Concentração, até 1 minuto", "Patrulheiro",
+            "Vinhas agarradoras surgem no alvo atingido e tentam prendê-lo.",
+            damage = "1d6 de dano perfurante no início de cada turno do alvo enquanto estiver Enredado.",
+            save = "Força; criaturas Grandes ou maiores têm vantagem. Falha: condição Enredado.",
+            rules = "O alvo ou uma criatura ao alcance pode usar uma ação para fazer Atletismo (Força) contra sua CD de magia. Em sucesso, a magia termina.",
+            upcast = "+1d6 de dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-faca-de-gelo", "Faca de Gelo", 1, "Conjuração", "1 ação", "18 m",
+            "V, S, M (uma gota de água ou um pedaço de gelo)", "Instantânea",
+            "Druida, Feiticeiro, Mago", "Você lança um fragmento de gelo que explode em estilhaços congelantes.",
+            area = "Esfera de 1,5 m de raio centrada no ponto de impacto",
+            damage = "1d10 perfurante no acerto; explosão causa 2d6 de dano de frio",
+            save = "Destreza para evitar o dano de frio; metade em sucesso.",
+            attack = "Ataque mágico à distância contra uma criatura ou objeto.",
+            rules = "O fragmento explode após atingir o alvo ou errar, afetando criaturas próximas.",
+            upcast = "+1d6 de dano de frio por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-espinho-mental", "Espinho Mental", 2, "Adivinhação", "1 ação", "27 m",
+            "V, S", "Concentração, até 1 hora", "Feiticeiro, Bruxo, Mago",
+            "Você perfura a mente de uma criatura com energia psíquica e acompanha sua localização.",
+            damage = "3d8 de dano psíquico; metade em sucesso",
+            save = "Sabedoria; falha: dano total e você conhece a localização do alvo enquanto ambos estiverem no mesmo plano.",
+            rules = "O vínculo de localização permanece mesmo se o alvo ficar invisível, mas é bloqueado por cobertura total.",
+            upcast = "+1d8 de dano por nível do espaço acima do 2º."
+        ),
+        spell(
+            "55-forca-fantasmagorica", "Força Fantasmagórica", 2, "Ilusão", "1 ação", "18 m",
+            "V, S, M (um pouco de lã)", "Concentração, até 1 minuto", "Bardo, Feiticeiro, Mago",
+            "Você cria uma ilusão na mente de uma criatura que só ela consegue perceber.",
+            area = "Fenômeno ilusório de até 3 m cúbicos",
+            damage = "2d8 de dano psíquico por turno, quando a ilusão representa um perigo e o alvo está em sua área ou a até 1,5 m dela.",
+            save = "Inteligência; em falha, o alvo acredita na ilusão.",
+            rules = "A ilusão inclui som, temperatura e outros estímulos. O alvo pode usar a ação Estudar e passar em Investigação (Inteligência) contra sua CD de magia para reconhecer a ilusão e encerrar a magia."
+        ),
+        spell(
+            "55-palavra-de-poder-curar", "Palavra de Poder: Curar", 9, "Encantamento", "1 ação", "18 m",
+            "V", "Instantânea", "Bardo, Clérigo",
+            "Uma onda de energia curativa restaura completamente uma criatura que você possa ver.",
+            damage = "O alvo recupera todos os seus pontos de vida.",
+            rules = "Também encerra as condições Enfeitiçado, Amedrontado, Paralisado, Envenenado e Atordoado. Se estiver Caído, pode usar sua Reação para se levantar."
+        ),
+        spell(
+            "55-golpe-abrassador", "Golpe Abrasador", 1, "Evocação",
+            "1 ação bônus, imediatamente após acertar com arma corpo a corpo ou Golpe Desarmado",
+            "Pessoal", "V", "1 minuto", "Paladino",
+            "O golpe acerta com fogo mágico e deixa o alvo queimando.",
+            damage = "1d6 de dano de fogo adicional no acerto e 1d6 de fogo no início de cada turno do alvo até a magia terminar.",
+            save = "Constituição no final do dano contínuo; sucesso encerra a magia.",
+            rules = "A magia termina antes se o alvo obtiver sucesso no teste de resistência.",
+            upcast = "+1d6 em todo o dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-explosao-feiticeira", "Explosão Feiticeira", 0, "Evocação", "1 ação", "36 m",
+            "V, S", "Instantânea", "Feiticeiro",
+            "Você dispara energia arcana instável contra uma criatura ou objeto.",
+            damage = "1d8 de dano ácido, frio, fogo, elétrico, veneno, psíquico ou trovejante (à sua escolha).",
+            attack = "Ataque mágico à distância.",
+            rules = "Quando qualquer d8 mostrar 8, role outro d8 e some ao dano. O número máximo de dados adicionais é igual ao seu modificador de conjuração.",
+            upcast = "Truque: 2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17, antes dos dados extras por resultado 8."
+        ),
+        spell(
+            "55-fagulha-estelar", "Fagulha Estelar", 0, "Evocação", "1 ação", "18 m",
+            "V, S", "Instantânea", "Bardo, Druida",
+            "Você lança um ponto de luz estelar contra uma criatura ou objeto.",
+            damage = "1d8 de dano radiante.",
+            attack = "Ataque mágico à distância.",
+            rules = "Em um acerto, o alvo emite Luz Fraca em um raio de 3 m e não pode se beneficiar da condição Invisível até o fim do seu próximo turno.",
+            upcast = "O dano aumenta para 2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17."
+        ),
+        spell(
+            "55-invocar-dragao", "Invocar Dragão", 5, "Conjuração", "1 ação", "9 m",
+            "V, S, M (objeto com imagem de dragão valendo pelo menos 500 PO)", "Concentração, até 1 hora",
+            "Mago", "Você invoca um espírito dracônico que assume forma física e luta ao seu lado.",
+            damage = "O espírito causa dano do tipo escolhido entre ácido, frio, fogo, elétrico ou veneno, conforme seu bloco de estatísticas.",
+            rules = "O espírito aparece em um espaço desocupado dentro do alcance, obedece seus comandos verbais e age na iniciativa imediatamente depois de você. O poder do espírito melhora com o nível do espaço usado."
+        ),
+        spell(
+            "55-tsunami", "Tsunami", 8, "Conjuração", "1 minuto", "90 m",
+            "V, S, M (uma gota de água)", "Concentração, até 6 rodadas", "Druida",
+            "Você ergue uma muralha colossal de água que avança pelo campo de batalha.",
+            area = "Parede de até 90 m de comprimento, 90 m de altura e 15 m de espessura",
+            damage = "6d10 de dano de concussão no primeiro impacto; o dano diminui em 1d10 a cada rodada seguinte.",
+            save = "Força para resistir ao impacto e ser arrastado pela onda.",
+            rules = "A parede se move para longe de você no início dos seus turnos, carregando criaturas em seu interior. Criaturas que falham no teste são arrastadas; as regras de movimento e dano da parede se aplicam a cada rodada."
+        ),
+        spell(
+            "55-esfera-vitriol", "Esfera Vitriólica", 4, "Evocação", "1 ação", "45 m",
+            "V, S, M (uma gota de bile)", "Instantânea", "Feiticeiro, Mago",
+            "Uma esfera de ácido luminoso explode no ponto escolhido.",
+            area = "Esfera de 6 m de raio",
+            damage = "10d4 de dano ácido na falha e mais 5d4 no final do próximo turno do alvo.",
+            save = "Destreza; falha: dano total e dano posterior. Sucesso: metade do dano inicial.",
+            rules = "A explosão afeta todas as criaturas na área.",
+            upcast = "+2d4 de dano inicial por nível do espaço acima do 4º."
+        ),
+        spell(
+            "55-maos-flamejantes", "Mãos Flamejantes", 1, "Evocação", "1 ação", "Pessoal",
+            "V, S", "Instantânea", "Feiticeiro, Mago",
+            "Chamas irrompem de suas mãos em um cone diante de você.",
+            area = "Cone de 4,5 m",
+            damage = "3d6 de dano de fogo",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "Objetos inflamáveis na área que não estejam sendo vestidos ou carregados podem pegar fogo.",
+            upcast = "+1d6 de dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-enfeiticar-pessoa", "Enfeitiçar Pessoa", 1, "Encantamento", "1 ação", "9 m",
+            "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
+            "Você tenta encantar um humanoide que possa ver dentro do alcance.",
+            save = "Sabedoria; o alvo tem vantagem no teste se você ou seus aliados estiverem lutando contra ele.",
+            rules = "Em uma falha, o humanoide fica Enfeitiçado por você. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
+            upcast = "Você pode escolher um humanoide adicional por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-misseis-magicos", "Mísseis Mágicos", 1, "Evocação", "1 ação", "36 m",
+            "V, S", "Instantânea", "Feiticeiro, Mago",
+            "Você cria três dardos de força que atingem automaticamente criaturas escolhidas.",
+            damage = "Cada dardo causa 1d4 + 1 de dano de força; três dardos no espaço de 1º círculo.",
+            rules = "Os dardos atingem simultaneamente e podem ser divididos entre vários alvos. Não exigem jogada de ataque nem teste de resistência.",
+            upcast = "+1 dardo por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-onda-trovejante", "Onda Trovejante", 1, "Evocação", "1 ação", "Pessoal",
+            "V, S", "Instantânea", "Bardo, Druida, Feiticeiro, Mago",
+            "Uma onda de força trovejante explode ao seu redor.",
+            area = "Cubo de 4,5 m originado em você",
+            damage = "2d8 de dano trovejante",
+            save = "Constituição; falha: dano total e empurrão de 3 m. Sucesso: metade do dano sem empurrão.",
+            rules = "O estrondo pode ser ouvido a até 90 m.",
+            upcast = "+1d8 de dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "55-passo-nebuloso", "Passo Nebuloso", 2, "Conjuração", "1 ação bônus", "Pessoal",
+            "V", "Instantânea", "Feiticeiro, Bruxo, Mago",
+            "Você se envolve brevemente em névoa prateada e se teletransporta.",
+            area = "Teleporte de até 9 m para um espaço desocupado que você possa ver.",
+            rules = "O destino precisa estar visível e desocupado."
+        ),
+        spell(
+            "55-teia", "Teia", 2, "Conjuração", "1 ação", "18 m",
+            "V, S, M (um pedaço de teia de aranha)", "Concentração, até 1 hora", "Feiticeiro, Mago",
+            "Você cria uma massa de teias espessas e pegajosas que dificulta o movimento.",
+            area = "Cubo de 6 m",
+            save = "Destreza para evitar ficar Enredado; a criatura pode usar uma ação e teste de Força para escapar.",
+            rules = "A área é Terreno Difícil e levemente obscurecida. As teias precisam estar ancoradas ou empilhadas; são inflamáveis."
+        ),
+        spell(
+            "55-relampago", "Relâmpago", 3, "Evocação", "1 ação", "Pessoal",
+            "V, S, M (pele e um bastão de vidro)", "Instantânea", "Feiticeiro, Mago",
+            "Um raio elétrico percorre uma linha reta a partir de você.",
+            area = "Linha de 30 m de comprimento e 1,5 m de largura",
+            damage = "8d6 de dano elétrico",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "O raio incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados.",
+            upcast = "+1d6 de dano por nível do espaço acima do 3º."
+        ),
+        spell(
+            "55-voo", "Voo", 3, "Transmutação", "1 ação", "Toque",
+            "V, S, M (uma pena de asa)", "Concentração, até 10 minutos",
+            "Feiticeiro, Bruxo, Mago", "Você toca uma criatura voluntária e concede a ela deslocamento de voo.",
+            damage = "O alvo recebe deslocamento de voo de 18 m.",
+            rules = "Quando a magia termina, o alvo cai se ainda estiver no ar.",
+            upcast = "Você pode escolher uma criatura adicional por nível do espaço acima do 3º."
+        )
+    ) else listOf(
+        spell(
+            "5e-flecha-acida", "Flecha Ácida", 2, "Evocação", "1 ação", "27 m",
+            "V, S, M (folha de ruibarbo em pó e estômago de víbora)", "Instantânea",
+            "Druida, Mago", "Uma flecha verde de ácido atinge um alvo e respinga corrosão.",
+            damage = "4d4 de dano ácido imediato e 2d4 no final do próximo turno do alvo; em erro, metade do dano inicial.",
+            attack = "Ataque mágico à distância.",
+            rules = "Em um erro, não há dano posterior.",
+            upcast = "+1d4 no dano inicial e posterior por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-respingos-acidos", "Respingos Ácidos", 0, "Conjuração", "1 ação", "18 m",
+            "V, S", "Instantânea", "Feiticeiro, Mago",
+            "Você cria uma bolha de ácido que explode em uma pequena esfera.",
+            area = "Esfera de 1,5 m de raio; pode escolher duas criaturas a até 1,5 m uma da outra.",
+            damage = "1d6 de dano ácido",
+            save = "Destreza; falha: dano total.",
+            upcast = "Truque: 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17."
+        ),
+        spell(
+            "5e-desventura", "Desventura", 1, "Encantamento", "1 ação", "9 m",
+            "V, S, M (uma gota de sangue)", "Concentração, até 1 minuto", "Bardo, Clérigo",
+            "Você enfraquece a sorte de até três criaturas que possa ver.",
+            save = "Carisma; falha: o alvo subtrai 1d4 de suas jogadas de ataque e testes de resistência.",
+            rules = "A penalidade se aplica a cada jogada de ataque ou teste de resistência até a magia terminar.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-maos-flamejantes", "Mãos Flamejantes", 1, "Evocação", "1 ação", "Pessoal",
+            "V, S", "Instantânea", "Feiticeiro, Mago", "Chamas irrompem de suas mãos em um cone diante de você.",
+            area = "Cone de 4,5 m", damage = "3d6 de dano de fogo",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "Objetos inflamáveis na área que não estejam sendo vestidos ou carregados podem pegar fogo.",
+            upcast = "+1d6 de dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-enfeiticar-pessoa", "Enfeitiçar Pessoa", 1, "Encantamento", "1 ação", "9 m",
+            "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
+            "Você tenta encantar um humanoide que possa ver dentro do alcance.",
+            save = "Sabedoria; o alvo tem vantagem no teste se você ou seus aliados estiverem lutando contra ele.",
+            rules = "Em uma falha, o humanoide fica Enfeitiçado por você. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
+            upcast = "Afeta um humanoide adicional por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-comando", "Comando", 1, "Encantamento", "1 ação", "18 m",
+            "V", "1 rodada", "Clérigo, Paladino",
+            "Você profere uma palavra de comando a uma criatura que possa ver.",
+            save = "Sabedoria; em falha, o alvo cumpre a ordem em seu próximo turno.",
+            rules = "Ordens típicas incluem Aproximar-se, Largar, Fugir, Deitar ou Parar. A ordem não pode causar dano direto ao alvo.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-fogo-das-fadas", "Fogo das Fadas", 1, "Evocação", "1 ação", "18 m",
+            "V", "Concentração, até 1 minuto", "Bardo, Druida",
+            "Luz colorida envolve objetos e criaturas dentro de uma área.",
+            area = "Cubo de 6 m",
+            save = "Destreza; falha: o alvo fica delineado por luz e não se beneficia de Invisibilidade.",
+            rules = "Ataques contra uma criatura delineada têm vantagem se o atacante puder vê-la."
+        ),
+        spell(
+            "5e-palavra-curativa", "Palavra Curativa", 1, "Evocação", "1 ação bônus", "18 m",
+            "V", "Instantânea", "Bardo, Clérigo, Druida",
+            "Você profere uma palavra breve que restaura a vitalidade de uma criatura.",
+            damage = "Cura 1d4 + seu modificador de conjuração.",
+            rules = "Não afeta mortos-vivos nem constructos.",
+            upcast = "+1d4 de cura por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-heroismo", "Heroísmo", 1, "Encantamento", "1 ação", "Toque",
+            "V, S", "Concentração, até 1 minuto", "Bardo, Paladino",
+            "Você inspira coragem em uma criatura voluntária.",
+            damage = "Ganha pontos de vida temporários iguais ao seu modificador de conjuração no início de cada turno.",
+            rules = "O alvo fica imune à condição Amedrontado enquanto a magia durar.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-onda-trovejante", "Onda Trovejante", 1, "Evocação", "1 ação", "Pessoal",
+            "V, S", "Instantânea", "Bardo, Druida, Feiticeiro, Mago",
+            "Uma onda de força trovejante explode ao seu redor.",
+            area = "Cubo de 4,5 m originado em você", damage = "2d8 de dano trovejante",
+            save = "Constituição; falha: dano total e empurrão de 3 m. Sucesso: metade sem empurrão.",
+            rules = "O estrondo pode ser ouvido a até 90 m.",
+            upcast = "+1d8 de dano por nível do espaço acima do 1º."
+        ),
+        spell(
+            "5e-cegueira-surdez", "Cegueira/Surdez", 2, "Necromancia", "1 ação", "9 m",
+            "V", "1 minuto", "Bardo, Clérigo, Feiticeiro, Mago",
+            "Você priva uma criatura da visão ou da audição.",
+            save = "Constituição; falha: o alvo fica Cego ou Surdo (à sua escolha).",
+            rules = "O alvo repete o teste de resistência ao final de cada um de seus turnos.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-detectar-pensamentos", "Detectar Pensamentos", 2, "Adivinhação", "1 ação", "Pessoal",
+            "V, S, M (uma moeda de cobre)", "Concentração, até 1 minuto",
+            "Bardo, Feiticeiro, Mago", "Você percebe pensamentos superficiais de criaturas próximas e pode sondar mais profundamente.",
+            area = "Raio de 9 m centrado em você",
+            save = "Sabedoria para resistir à sondagem profunda.",
+            rules = "Pensamentos superficiais podem ser lidos sem teste. A sondagem revela raciocínio, estado emocional e algo que domine a mente do alvo; o alvo percebe a sondagem e pode encerrar o efeito."
+        ),
+        spell(
+            "5e-aquecer-metal", "Aquecer Metal", 2, "Transmutação", "1 ação", "18 m",
+            "V, S, M (um pedaço de ferro e uma chama)", "Concentração, até 1 minuto",
+            "Bardo, Druida", "Você aquece um objeto metálico manufaturado que possa ver.",
+            damage = "2d8 de dano de fogo ao alvo que esteja segurando ou vestindo o objeto.",
+            save = "Constituição para evitar desvantagem em jogadas de ataque e testes de habilidade até o início do próximo turno do conjurador.",
+            rules = "O alvo pode largar o objeto, se puder. Você pode usar uma ação bônus em turnos posteriores para causar o dano novamente.",
+            upcast = "+1d8 de dano por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-imobilizar-pessoa", "Imobilizar Pessoa", 2, "Encantamento", "1 ação", "18 m",
+            "V, S, M (uma pequena peça reta de ferro)", "Concentração, até 1 minuto",
+            "Bardo, Clérigo, Druida, Feiticeiro, Bruxo, Mago",
+            "Você tenta paralisar um humanoide que possa ver.",
+            save = "Sabedoria; falha: condição Paralisado.",
+            rules = "O alvo repete o teste de resistência ao final de cada um de seus turnos.",
+            upcast = "Afeta um humanoide adicional por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-passo-nebuloso", "Passo Nebuloso", 2, "Conjuração", "1 ação bônus", "Pessoal",
+            "V", "Instantânea", "Feiticeiro, Bruxo, Mago",
+            "Você se envolve brevemente em névoa prateada e se teletransporta.",
+            area = "Teleporte de até 9 m para um espaço desocupado que você possa ver.",
+            rules = "O destino precisa estar visível e desocupado."
+        ),
+        spell(
+            "5e-raios-escaldantes", "Raio Escaldante", 2, "Evocação", "1 ação", "36 m",
+            "V, S", "Instantânea", "Feiticeiro, Mago",
+            "Você dispara três raios de fogo contra alvos à sua escolha.",
+            damage = "Cada raio causa 2d6 de dano de fogo.",
+            attack = "Três ataques mágicos à distância, um por raio.",
+            rules = "Os raios podem atingir um mesmo alvo ou vários alvos.",
+            upcast = "+1 raio por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-estilhacar", "Estilhaçar", 2, "Evocação", "1 ação", "18 m",
+            "V, S, M (uma lasca de mica)", "Instantânea", "Bardo, Feiticeiro, Bruxo, Mago",
+            "Um ruído estridente explode em um ponto escolhido.",
+            area = "Esfera de 3 m de raio",
+            damage = "3d8 de dano trovejante",
+            save = "Constituição; metade do dano em sucesso.",
+            rules = "Criaturas feitas de material inorgânico têm desvantagem no teste. Objetos não mágicos na área também sofrem dano.",
+            upcast = "+1d8 de dano por nível do espaço acima do 2º."
+        ),
+        spell(
+            "5e-contramagica", "Contramágica", 3, "Abjuração", "1 reação, ao ver uma criatura conjurando magia", "18 m",
+            "S", "Instantânea", "Feiticeiro, Bruxo, Mago",
+            "Você tenta interromper uma magia no instante em que ela é conjurada.",
+            save = "Teste de habilidade usando seu modificador de conjuração contra CD 10 + o círculo da magia, se ela for de 4º círculo ou superior.",
+            rules = "Magias de 3º círculo ou inferior são interrompidas automaticamente. Em sucesso no teste, uma magia de círculo superior também é interrompida."
+        ),
+        spell(
+            "5e-dissipar-magia", "Dissipar Magia", 3, "Abjuração", "1 ação", "36 m",
+            "V, S", "Instantânea", "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago",
+            "Você encerra efeitos mágicos ativos em uma criatura, objeto ou efeito.",
+            rules = "Magias de 3º círculo ou inferior terminam automaticamente. Para cada magia de círculo superior, faça um teste de habilidade de conjuração contra CD 10 + o círculo da magia.",
+            upcast = "Magias em andamento de círculo igual ou inferior ao espaço usado terminam automaticamente."
+        ),
+        spell(
+            "5e-voo", "Voo", 3, "Transmutação", "1 ação", "Toque",
+            "V, S, M (uma pena de asa)", "Concentração, até 10 minutos",
+            "Feiticeiro, Bruxo, Mago", "Você toca uma criatura voluntária e concede a ela deslocamento de voo.",
+            damage = "O alvo recebe deslocamento de voo de 18 m.",
+            rules = "Quando a magia termina, o alvo cai se ainda estiver no ar.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 3º."
+        ),
+        spell(
+            "5e-aceleracao", "Aceleração", 3, "Transmutação", "1 ação", "9 m",
+            "V, S, M (uma lasca de raiz de alcaçuz)", "Concentração, até 1 minuto",
+            "Feiticeiro, Mago", "Você acelera uma criatura voluntária, tornando seus movimentos e reflexos sobre-humanos.",
+            rules = "O alvo recebe o dobro do deslocamento, +2 na CA, vantagem em testes de resistência de Destreza e uma ação adicional por turno, limitada a Ataque (um ataque com arma), Disparada, Desengajar, Esconder-se ou Usar Objeto. Quando a magia termina, o alvo não pode se mover nem realizar ações até o fim do próximo turno.",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 3º."
+        ),
+        spell(
+            "5e-relampago", "Relâmpago", 3, "Evocação", "1 ação", "Pessoal",
+            "V, S, M (pele e bastão de vidro)", "Instantânea", "Feiticeiro, Mago",
+            "Um raio elétrico percorre uma linha reta a partir de você.",
+            area = "Linha de 30 m de comprimento e 1,5 m de largura",
+            damage = "8d6 de dano elétrico",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "O raio incendeia objetos inflamáveis na área que não estejam sendo vestidos ou carregados.",
+            upcast = "+1d6 de dano por nível do espaço acima do 3º."
+        ),
+        spell(
+            "5e-cone-de-frio", "Cone de Frio", 5, "Evocação", "1 ação", "Pessoal",
+            "V, S, M (um pequeno cone de vidro ou cristal)", "Instantânea",
+            "Druida, Feiticeiro, Mago", "Uma explosão de ar congelante irrompe de suas mãos.",
+            area = "Cone de 18 m",
+            damage = "8d8 de dano de frio",
+            save = "Constituição; metade do dano em sucesso.",
+            rules = "Líquidos não mágicos na área que não estejam sendo carregados ou vestidos congelam.",
+            upcast = "+1d8 de dano por nível do espaço acima do 5º."
+        )
+    )
+}
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -396,7 +797,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

@@ -37,18 +37,18 @@ PYFIX
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
-if ! grep -Fq 'EDM2.0 v1.67' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.67.txt" >> "$NOTES"
+if ! grep -Fq 'EDM2.0 v1.68' "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v1.68.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionCode = 68' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 69' "$GRADLE"; then
   sed -i \
-    -e 's/versionCode = 67/versionCode = 68/' \
-    -e 's/versionCode = 66/versionCode = 68/' \
+    -e 's/versionCode = 68/versionCode = 69/' \
+    -e 's/versionCode = 67/versionCode = 69/' \
     "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "1.67"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "1.68"' "$GRADLE"; then
   sed -i \
-    -e 's/versionName = "1.66"/versionName = "1.67"/' \
-    -e 's/versionName = "1.65"/versionName = "1.67"/' \
+    -e 's/versionName = "1.67"/versionName = "1.68"/' \
+    -e 's/versionName = "1.66"/versionName = "1.68"/' \
     "$GRADLE"
 fi

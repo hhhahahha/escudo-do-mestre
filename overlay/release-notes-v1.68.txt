@@ -1,0 +1,6 @@
+EDM2.0 v1.68 (versionCode 69)
+- Amplia a biblioteca D&D 5.5e com as 13 magias novas do SRD 5.2.1 que faltavam: Aura da Vida, Enfeitiçar Monstro, Golpe Enredador, Faca de Gelo, Espinho Mental, Força Fantasmagórica, Palavra de Poder: Curar, Golpe Abrasador, Explosão Feiticeira, Fagulha Estelar, Invocar Dragão, Tsunami e Esfera Vitriólica.
+- Acrescenta outras magias-base da 5.5e: Mãos Flamejantes, Enfeitiçar Pessoa, Mísseis Mágicos, Onda Trovejante, Passo Nebuloso, Teia, Relâmpago e Voo.
+- Amplia a biblioteca D&D 5e com 23 magias do SRD 5.1: Flecha Ácida, Respingos Ácidos, Desventura, Mãos Flamejantes, Enfeitiçar Pessoa, Comando, Fogo das Fadas, Palavra Curativa, Heroísmo, Onda Trovejante, Cegueira/Surdez, Detectar Pensamentos, Aquecer Metal, Imobilizar Pessoa, Passo Nebuloso, Raio Escaldante, Estilhaçar, Contramágica, Dissipar Magia, Voo, Aceleração, Relâmpago e Cone de Frio.
+- Mantém separado o conteúdo de regras 2014 (SRD 5.1) e 2024 (SRD 5.2.1). Todas as novas fichas incluem metadados de nível, escola, conjuração, alcance, componentes, duração, classes e campos mecânicos pertinentes.
+- Preserva filtros, pesquisa por dados mecânicos e magias personalizadas offline das duas edições.
