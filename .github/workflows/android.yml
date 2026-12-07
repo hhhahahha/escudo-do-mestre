@@ -97,16 +97,22 @@ jobs:
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'nextBatchStarterSpells(edition)' "$SPELLS"
           grep -Fq 'additionalBatchStarterSpells(edition)' "$SPELLS"
+          grep -Fq 'highCircleStarterSpells(edition)' "$SPELLS"
+          grep -Fq '55-mao-de-bigby' "$SPELLS"
+          grep -Fq '55-chuva-de-meteoros' "$SPELLS"
+          grep -Fq '55-ressurreicao-verdadeira' "$SPELLS"
+          grep -Fq '5e-animar-objetos' "$SPELLS"
+          grep -Fq '5e-parar-tempo' "$SPELLS"
           grep -Fq '55-encontrar-familiar' "$SPELLS"
           grep -Fq '55-porta-dimensional' "$SPELLS"
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 70' "$GRADLE" || {
+          grep -Fq 'versionCode = 71' "$GRADLE" || {
             echo "::error::versionCode 67 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.69"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.70"' "$GRADLE" || {
             echo "::error::versionName 1.66 nao encontrado."
             exit 1
           }
@@ -174,7 +180,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.69 concluida."
+          echo "Auditoria EDM2.0 v1.70 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -227,20 +233,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.69.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.70.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.69
+          name: EDM2.0-APK-v1.70
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.69
-          path: EDM2.0-PROJETO-FONTE-v1.69.zip
+          name: EDM2.0-PROJETO-FONTE-v1.70
+          path: EDM2.0-PROJETO-FONTE-v1.70.zip
           if-no-files-found: error
           
