@@ -1,0 +1,7 @@
+EDM2.0 v1.67 (versionCode 68)
+- Corrige os gestos laterais dentro das bibliotecas: deslizar nos filtros de círculos não abre o menu, não sai da biblioteca e não abre a gaveta de dados.
+- Expande os dados das fichas de magia com área de efeito, dano/cura, ataque, resistência, regras e escalonamento em espaços superiores.
+- Completa os detalhes mecânicos das magias iniciais das bibliotecas D&D 5e e D&D 5.5e, incluindo Bola de Fogo e seus dados de área, dano e resistência.
+- Acrescenta à biblioteca D&D 5e as magias identificadas nas páginas de referência enviadas: Acalmar Emoções, Adivinhação, Ajuda, Alarme, Aliado Planar, Alterar Forma, Alterar-se, Amizade, Amizade Animal, Ampliar Plantas, Âncora Planar, Andar na Água, Animar Mortos, Banquete de Heróis, Barreira de Lâminas, Bênção, Boca Encantada, Aura Mágica de Nystul, Aljava Veloz e Bola de Fogo Controlável.
+- Adiciona à biblioteca D&D 5.5e Destruição Divina e Bola de Fogo; separa Favor Divino de Destruição Divina para não misturar seus efeitos.
+- Amplia o cadastro manual para aceitar os mesmos campos mecânicos; magias personalizadas antigas continuam carregando com os novos campos opcionais vazios.

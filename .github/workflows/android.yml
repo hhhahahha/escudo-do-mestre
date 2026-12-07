@@ -84,12 +84,18 @@ jobs:
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
           grep -Fq 'BIBLIOTECAS DE MAGIA' "$MAIN"
+          grep -Fq 'val areaOfEffect: String? = null' "$SPELLS"
+          grep -Fq 'val damageOrHealing: String? = null' "$SPELLS"
+          grep -Fq 'spellLibraryEdition == null && drawerState.isClosed && !showDiceDrawer' "$MAIN"
+          grep -Fq 'pointerInput(drawerState, showDiceDrawer, spellLibraryEdition)' "$MAIN"
+          grep -Fq '5e-bola-fogo-controlavel' "$SPELLS"
+          grep -Fq '55-destruicao-divina' "$SPELLS"
 
-          grep -Fq 'versionCode = 67' "$GRADLE" || {
+          grep -Fq 'versionCode = 68' "$GRADLE" || {
             echo "::error::versionCode 67 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.66"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.67"' "$GRADLE" || {
             echo "::error::versionName 1.66 nao encontrado."
             exit 1
           }
@@ -157,7 +163,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.66 concluida."
+          echo "Auditoria EDM2.0 v1.67 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -210,20 +216,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.66.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.67.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.66
+          name: EDM2.0-APK-v1.67
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.66
-          path: EDM2.0-PROJETO-FONTE-v1.66.zip
+          name: EDM2.0-PROJETO-FONTE-v1.67
+          path: EDM2.0-PROJETO-FONTE-v1.67.zip
           if-no-files-found: error
           

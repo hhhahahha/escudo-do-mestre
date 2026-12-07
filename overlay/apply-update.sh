@@ -11,18 +11,38 @@ if ! grep -Fq 'var spellLibraryEdition by remember' "$MAIN"; then
   patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch"
 fi
 mkdir -p "$(dirname "$SPELLS")"
-if ! grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS" 2>/dev/null; then
-  cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
-fi
+# Sempre substituir pela versão atual para incorporar os campos mecânicos.
+cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+
+# Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
+python3 - "$MAIN" <<'PYFIX'
+from pathlib import Path
+import sys
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+old_key = ".pointerInput(drawerState, showDiceDrawer) {"
+new_key = ".pointerInput(drawerState, showDiceDrawer, spellLibraryEdition) {"
+if old_key in source:
+    source = source.replace(old_key, new_key, 1)
+elif new_key not in source:
+    raise SystemExit("Gesto global da tela principal não encontrado.")
+old_guard = "if (drawerState.isClosed && !showDiceDrawer) {"
+new_guard = "if (spellLibraryEdition == null && drawerState.isClosed && !showDiceDrawer) {"
+if old_guard in source:
+    source = source.replace(old_guard, new_guard, 1)
+elif new_guard not in source:
+    raise SystemExit("Condição do gesto global não encontrada.")
+path.write_text(source, encoding="utf-8")
+PYFIX
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
-if ! grep -Fq 'EDM2.0 v1.66' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.66.txt" >> "$NOTES"
+if ! grep -Fq 'EDM2.0 v1.67' "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v1.67.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionCode = 67' "$GRADLE"; then
-  sed -i 's/versionCode = 66/versionCode = 67/' "$GRADLE"
+if ! grep -Fq 'versionCode = 68' "$GRADLE"; then
+  sed -i 's/versionCode = 68/versionCode = 68/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "1.66"' "$GRADLE"; then
-  sed -i 's/versionName = "1.65"/versionName = "1.66"/' "$GRADLE"
+if ! grep -Fq 'versionName = "1.67"' "$GRADLE"; then
+  sed -i 's/versionName = "1.67"/versionName = "1.67"/' "$GRADLE"
 fi
