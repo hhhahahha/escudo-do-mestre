@@ -1,0 +1,1 @@
+Build da versão 1.66 com bibliotecas separadas D&D 5e e 5.5e.
