@@ -1,0 +1,6 @@
+EDM2.0 v1.71 (versionCode 72)
+- Amplia a biblioteca D&D 5.5e: Respingos Ácidos, Olho Arcano, Tranca Arcana, Augúrio, Desventura, Banimento, Sinal de Esperança, Tentáculos Negros, Murchar, Piscar, Desfoque, Invocar Relâmpago, Clarividência, Leque de Cores, Comunhão, Comunhão com a Natureza, Conjurar Animais, Contramágica, Fogo das Fadas e Pressentir o Futuro.
+- Amplia a biblioteca D&D 5e: Banimento, Sinal de Esperança, Maldição, Tentáculos Negros, Murchar, Piscar, Desfoque, Invocar Relâmpago, Clarividência, Leque de Cores, Comunhão, Comunhão com a Natureza, Compulsão, Conjurar Animais, Conjurar Elemental, Conjurar Seres da Floresta, Contato com Outro Plano, Criar Comida e Água, Criar ou Destruir Água, Criar Mortos-Vivos, Detectar Bem e Mal e Sussurros Dissonantes.
+- As fichas novas incluem, quando aplicável, área, dano, resistência, concentração, efeitos e escalonamento.
+- Mantém as bibliotecas independentes por edição e preserva os registros personalizados offline.
+- A correção dos gestos laterais e os campos mecânicos anteriores permanecem ativos.
