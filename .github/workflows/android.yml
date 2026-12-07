@@ -106,6 +106,31 @@ jobs:
           grep -Fq 'nextSpellBatch6(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch7(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch8(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch9(edition)' "$SPELLS"
+          grep -Fq '5e-glifo-protecao' "$SPELLS"
+          grep -Fq '55-glifo-protecao' "$SPELLS"
+          grep -Fq '5e-nao-deteccao' "$SPELLS"
+          grep -Fq '55-nao-deteccao' "$SPELLS"
+          grep -Fq '5e-crescimento-plantas' "$SPELLS"
+          grep -Fq '55-crescimento-plantas' "$SPELLS"
+          grep -Fq '5e-nuvem-fetida' "$SPELLS"
+          grep -Fq '55-nuvem-fetida' "$SPELLS"
+          grep -Fq '5e-pequena-cabana' "$SPELLS"
+          grep -Fq '55-pequena-cabana' "$SPELLS"
+          grep -Fq '5e-idiomas' "$SPELLS"
+          grep -Fq '55-idiomas' "$SPELLS"
+          grep -Fq '5e-confusao' "$SPELLS"
+          grep -Fq '55-confusao' "$SPELLS"
+          grep -Fq '5e-geas' "$SPELLS"
+          grep -Fq '55-geas' "$SPELLS"
+          grep -Fq '5e-conhecimento-lendario' "$SPELLS"
+          grep -Fq '55-conhecimento-lendario' "$SPELLS"
+          grep -Fq '5e-enganar' "$SPELLS"
+          grep -Fq '55-enganar' "$SPELLS"
+          grep -Fq '5e-modificar-memoria' "$SPELLS"
+          grep -Fq '55-modificar-memoria' "$SPELLS"
+          grep -Fq '5e-vinculo-telepatico' "$SPELLS"
+          grep -Fq '55-vinculo-telepatico' "$SPELLS"
           grep -Fq '5e-escalada-aranha' "$SPELLS"
           grep -Fq '55-escalada-aranha' "$SPELLS"
           grep -Fq '5e-nuvem-adagas' "$SPELLS"
@@ -183,12 +208,12 @@ jobs:
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 79' "$GRADLE" || {
-            echo "::error::versionCode 79 nao encontrado."
+          grep -Fq 'versionCode = 80' "$GRADLE" || {
+            echo "::error::versionCode 80 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.78"' "$GRADLE" || {
-            echo "::error::versionName 1.78 nao encontrado."
+          grep -Fq 'versionName = "1.79"' "$GRADLE" || {
+            echo "::error::versionName 1.79 nao encontrado."
             exit 1
           }
 
@@ -255,7 +280,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.78 concluida."
+          echo "Auditoria EDM2.0 v1.79 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -308,20 +333,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.78.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.79.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.78
+          name: EDM2.0-APK-v1.79
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.78
-          path: EDM2.0-PROJETO-FONTE-v1.78.zip
+          name: EDM2.0-PROJETO-FONTE-v1.79
+          path: EDM2.0-PROJETO-FONTE-v1.79.zip
           if-no-files-found: error
           

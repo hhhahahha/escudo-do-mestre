@@ -1,0 +1,5 @@
+EDM2.0 v1.79 (versionCode 80)
+- Acrescenta 12 magias à biblioteca D&D 5e (2014): Glifo de Proteção, Não Detecção, Crescimento de Plantas, Nuvem Fétida, Pequena Cabana de Leomund, Idiomas, Confusão, Geas, Conhecimento Lendário, Enganar, Modificar Memória, Vínculo Telepático.
+- Acrescenta 12 magias à biblioteca D&D 5.5e (2024): Glifo de Proteção, Não Detecção, Crescimento de Plantas, Nuvem Fétida, Pequena Cabana de Leomund, Idiomas, Confusão, Geas, Conhecimento Lendário, Enganar, Modificar Memória, Vínculo Telepático.
+- Inclui magias de proteção, exploração, controle de área, comunicação telepática e manipulação de memória, com seus dados de conjuração e regras resumidas.
+- Mantém os catálogos separados e as magias personalizadas independentes por edição.
