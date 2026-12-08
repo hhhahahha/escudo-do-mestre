@@ -753,7 +753,7 @@ private val verifiedSupplementUpcasting = mapOf(
     "supp-frhof-elminsterseffulgentspheres" to "Você cria uma esfera cromática adicional por espaço acima do 6º.",
     "supp-frhof-laeralssilverlance" to "O dano de força aumenta em 1d10 por espaço acima do 3º.",
     "supp-frhof-sylunesviper" to "Os pontos de vida temporários aumentam em 5 e o dano da mordida aumenta em 1d6 por espaço acima do 3º.",
-    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo."
+    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo.",
 
     // Forgotten Realms: Heroes of Faerûn
     "supp-frhof-spellfireflare" to "Você dispara um clarão adicional por espaço acima do 1º; cada clarão exige uma jogada de ataque separada.",
