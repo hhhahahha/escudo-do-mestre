@@ -1,0 +1,5 @@
+EDM2.0 v1.96 (versionCode 97)
+- Completa a biblioteca D&D 5.5e com as magias ausentes do SRD 5.2.1: Ilusão Programada, Transporte via Plantas e Projetar Imagem.
+- Consolida nomes alternativos e registros repetidos nas bibliotecas 5e e 5.5e sem descartar campos mecânicos mais completos.
+- Mantém as duas edições separadas e preserva as magias adicionais já cadastradas.
+- A conferência de completude considera os catálogos SRD 5.1 (2014) e SRD 5.2.1 (2024), não todos os livros suplementares publicados.
