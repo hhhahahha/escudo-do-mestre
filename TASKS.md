@@ -2,8 +2,8 @@
 
 **Revisado em:** 8 de dezembro de 2026  
 **Versão-base:** EDM2.0 v1.96  
-**Último build em `main`:** workflow #288, sucesso  
-**Último commit documentado em `main`:** `c3259c33e77acf0812b2965bdf785128593dd2de`
+**Último build em `main`:** workflow #289, sucesso  
+**Último merge documentado em `main`:** `d91ac6cf4a5d8ffbe605259e0dd6ab1a5f68fa6e`
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -15,13 +15,17 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [x] Substituir 92 instruções genéricas de níveis superiores por progressões individualizadas.
 - [x] Completar os registros de *Ravenous Void*, *Life Transference*, *Galder's Tower* e *Galder's Speedy Courier*.
 - [x] Incorporar erratas de Xanathar para *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.
-- [x] Integrar as mudanças em `main` pelo PR #3.
+- [x] Integrar as correções iniciais em `main` pelo PR #3.
+- [x] Integrar o primeiro lote de regras e fontes de magias por meio do PR #4.
+- [x] Compilar o APK após o PR #4 no workflow #289.
 - [x] Compilar o APK assinado e verificar a assinatura no workflow #288.
 - [x] Gerar e salvar os artefatos APK e projeto-fonte.
 
 ## Em andamento — revisão editorial
 
-- Branch `spell-metadata-xge-rules-batch-01`: 17 magias de *Elemental Evil Player's Companion* (EEPC) receberam resumos mecânicos detalhados e correção de fonte; faltam 46 das 63 entradas inicialmente identificadas. O lote aguarda revisão/compilação antes de ser considerado validado.
+- Lote 1: 17 regras mecânicas detalhadas e fontes corrigidas para EEPC.
+- Lote 2: mais 11 regras mecânicas detalhadas; oito fontes corrigidas para EEPC.
+- A varredura atual encontra 34 entradas do subconjunto original ainda sem mecânicas detalhadas. Continuar por lotes pequenos, documentar fontes e compilar após cada integração.
 
 ## Próximas prioridades
 
