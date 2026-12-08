@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
+set -x
 PROJECT_DIR="$1"
 OVERLAY_DIR="$GITHUB_WORKSPACE/overlay"
 MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
@@ -9,10 +10,12 @@ NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
 if ! grep -Fq 'var spellLibraryEdition by remember' "$MAIN"; then
   patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch" || echo "::warning::Patch de interface parcialmente aplicado; as verificações seguintes confirmarão os componentes obrigatórios."
+  echo "MARCADOR: patch finalizado"
 fi
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+echo "MARCADOR: biblioteca copiada"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
@@ -34,6 +37,7 @@ elif new_guard not in source:
     raise SystemExit("Condição do gesto global não encontrada.")
 path.write_text(source, encoding="utf-8")
 PYFIX
+echo "MARCADOR: correção de gesto concluída"
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -80,6 +84,7 @@ fi
 if ! grep -Fq 'EDM2.0 v1.83' "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v1.83.txt" >> "$NOTES"
 fi
+echo "MARCADOR: notas atualizadas"
 
 if ! grep -Fq 'versionCode = 84' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 84/' "$GRADLE"
