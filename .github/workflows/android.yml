@@ -86,7 +86,7 @@ jobs:
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
-          grep -Fq 'EDM2.0 v1.96' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
+          grep -Fq 'EDM2.0 v1.97' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
           grep -Fq 'BIBLIOTECAS DE MAGIA' "$MAIN"
@@ -149,6 +149,38 @@ jobs:
           grep -Fq '"55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra")' "$SPELLS"
           grep -Fq '"5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas")' "$SPELLS"
           grep -Fq '"5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera")' "$SPELLS"
+          grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-porta-dimensional" to ("Dimension Door" to "Porta Dimensional")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-disfarcar-se" to ("Disguise Self" to "Disfarçar-se")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-emaranhar" to ("Entangle" to "Emaranhar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-medo" to ("Fear" to "Medo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-queda-suave" to ("Feather Fall" to "Queda Suave")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-nevoa" to ("Fog Cloud" to "Névoa Obscurecente")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-gordura" to ("Grease" to "Graxa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-guia" to ("Guiding Bolt" to "Raio Guia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-palavra-curativa" to ("Healing Word" to "Palavra Curativa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-retaliacao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq "\"55-marca-do-cacador\" to (\"Hunter's Mark\" to \"Marca do Caçador\")" "$SPELLS" || { echo "::error::Alias de Marca do Caçador ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-padrao-hipnotico" to ("Hypnotic Pattern" to "Padrão Hipnótico")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-infligir-ferimentos" to ("Inflict Wounds" to "Infligir Ferimentos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-levitacao" to ("Levitate" to "Levitação")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-relampago-linha" to ("Lightning Bolt" to "Relâmpago")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-lunar" to ("Moonbeam" to "Raio Lunar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-desfoque" to ("Blur" to "Turvar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-identificar" to ("Identify" to "Identificar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq 'Imunidades a dano de veneno e psíquico' "$SPELLS"
           grep -Fq 'O mensageiro pode sair do transe quando quiser' "$SPELLS"
           grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
           grep -Fq '"5e-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório")' "$SPELLS"
@@ -517,11 +549,11 @@ jobs:
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 97' "$GRADLE" || {
+          grep -Fq 'versionCode = 98' "$GRADLE" || {
             echo "::error::versionCode 96 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.96"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.97"' "$GRADLE" || {
             echo "::error::versionName 1.96 nao encontrado."
             exit 1
           }
@@ -616,7 +648,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.96 concluida."
+          echo "Auditoria EDM2.0 v1.97 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -671,19 +703,19 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.96.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.97.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.96
+          name: EDM2.0-APK-v1.97
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.96
-          path: EDM2.0-PROJETO-FONTE-v1.96.zip
+          name: EDM2.0-PROJETO-FONTE-v1.97
+          path: EDM2.0-PROJETO-FONTE-v1.97.zip
           if-no-files-found: error
           

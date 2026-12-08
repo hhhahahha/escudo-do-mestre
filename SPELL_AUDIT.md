@@ -2,7 +2,7 @@
 
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
+**Versão-base auditada:** EDM2.0 v1.96 / versionCode 97; próxima versão candidata: v1.97 / versionCode 98  
 **Integrações:** PRs #3 a #9; último merge em `main`: `b681b4dbabb953cfd64eca7536a0b1cc9252267f`.
 
 ## 1. Contagem após as alterações
@@ -510,3 +510,13 @@ A segunda varredura acrescentou mais 24 aliases canônicos, chegando a 160 regis
 
 O verbete de **Sonho** também passou a explicar a espera até o alvo dormir, a condição do mensageiro em transe, a conversa e a lembrança do sonho, o encerramento voluntário e o limite de dez palavras da mensagem aterrorizante.
 - A falha do build #299 apontou três chamadas a `s(...)` no lote inicial, apesar de o helper local naquele bloco se chamar `sp(...)`. As três chamadas foram ajustadas; a compilação CI após a revisão ainda precisa confirmar a correção.
+
+## Décima rodada — correção de compilação e aliases 5.5e
+
+A falha do workflow #301 foi rastreada até três registros da edição 2024: **Animar Objetos**, **Animar Mortos** e **Convocar Montaria**. Eles chamavam o helper local com os nomes de parâmetros `rules` e `up`, mas esse helper declara `mechanics` e `higher`. Os argumentos foram alinhados à assinatura Kotlin; não foi necessário alterar o workflow para contornar a compilação.
+
+A ficha de **Animar Objetos** agora explicita, além de CA, PV e ataque já estruturados, as imunidades a dano de veneno e psíquico, as cinco imunidades a condições, Percepção às Cegas de 9 m, Percepção passiva 6, idiomas compreendidos e os seis valores de atributo do Constructo Animado. Esses detalhes foram conferidos com o SRD 5.2.1 de 2024.
+
+Foram acrescentados 30 pares canônicos de nome inglês e nome PT-BR para registros 5.5e, preservando os IDs e habilitando a pesquisa pelos dois idiomas. Entre os títulos conferidos estão **Turvar** (Blur), **Identificar** (Identify), **Escudo Ardente** (Fire Shield), **Convocar Montaria** (Find Steed), **Animar Objetos** (Animate Objects) e **Animar Mortos** (Animate Dead). O total acumulado do mapa de nomes/aliases passou de 160 para **190**.
+
+O glossário do Pocket DM é uma referência editorial em português para os títulos do SRD, não uma alegação de que todas as escolhas sejam traduções oficialmente licenciadas. As mecânicas dos três registros foram comparadas com as descrições oficiais em inglês do SRD 5.2.1: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions. A compilação Android da nova versão ainda precisa ser confirmada pelo workflow após a integração.
