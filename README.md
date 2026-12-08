@@ -7,6 +7,7 @@ Aplicativo Android de apoio para mestres de RPG.
 Leia estes documentos antes de iniciar qualquer alteração:
 
 - [Estado atual do projeto](PROJECT_STATUS.md)
+- [Auditoria e contagem de magias](SPELL_AUDIT.md)
 - [Arquitetura e fluxo de atualização](ARCHITECTURE.md)
 - [Decisões técnicas e regras permanentes](DECISIONS.md)
 - [Instruções para assistentes de IA](AI_INSTRUCTIONS.md)

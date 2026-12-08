@@ -5,7 +5,7 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 ## Antes de começar
 
 1. Confirmar que o repositório é `hhhahahha/escudo-do-mestre` e que a branch usada parte do estado atual de `main`.
-2. Ler `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TASKS.md` e, se a tarefa envolver mudanças anteriores, `CHANGELOG.md`.
+2. Ler `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TASKS.md`, `SPELL_AUDIT.md` e, se a tarefa envolver mudanças anteriores, `CHANGELOG.md`.
 3. Conferir o último commit, os arquivos afetados e a execução mais recente de `.github/workflows/android.yml`.
 4. Não pedir ao usuário novamente informações que já constem nos documentos ou no histórico disponível.
 
@@ -14,6 +14,7 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 - Fazer primeiro uma leitura do código existente. Não inventar nomes de arquivos, classes, funções ou caminhos.
 - Localizar a origem persistente da mudança: projeto-base, overlay, workflow ou documentação.
 - Para a biblioteca de magias, tratar `overlay/SpellLibrary.kt` como a fonte canônica aplicada pelo script.
+- Usar `SPELL_AUDIT.md` como referência de contagens, duplicatas conhecidas e fontes oficiais pendentes; conferir novamente o código antes de cada alteração.
 - Preservar separação entre D&D 5e e D&D 5.5e.
 - Antes de inserir uma magia, conferir catálogo, aliases e registros personalizados da edição relevante.
 - Deduplicar por identidade da magia, não por correspondência simples de texto. Considerar nomes originais, traduções, aliases, acentos e diferenças entre edições.
@@ -37,7 +38,7 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 - Não misturar refatoração ampla com correções pontuais.
 - Não editar em paralelo os mesmos arquivos em conversas diferentes.
 - Informar os caminhos alterados, a justificativa, os testes executados e as pendências.
-- Atualizar `PROJECT_STATUS.md`, `TASKS.md` e `CHANGELOG.md` quando a tarefa alterar estado, pendências ou versão.
+- Atualizar `PROJECT_STATUS.md`, `TASKS.md` e `SPELL_AUDIT.md` quando a auditoria, as pendências ou os catálogos mudarem. Atualizar `CHANGELOG.md` quando houver nova versão.
 - Ao encerrar, deixar instruções objetivas para a próxima conversa continuar sem reconstruir todo o histórico.
 
 ## Divisão de responsabilidades entre conversas
