@@ -12,6 +12,12 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Integrado ao `main` pelo PR #3. Workflow #284: compilação do APK, verificação da assinatura, empacotamento e salvamento dos artefatos concluídos com sucesso.
 - Mantém a versão EDM2.0 v1.96 / versionCode 97; esta alteração de biblioteca não criou um novo número de versão.
 
+## Revisão editorial de Elemental Evil Player's Companion — lote 1 (em validação)
+
+- Acrescenta resumos mecânicos individualizados e corrige a fonte para 17 magias de *Elemental Evil Player's Companion* que não tinham regras detalhadas no campo próprio.
+- Complementa áreas, dano, testes, condições, limites e efeitos recorrentes com base nas páginas oficiais de magias do D&D Beyond.
+- A revisão do bloco de magias da Elemental Evil Player's Companion ainda tem 46 das 63 entradas identificadas para examinar. Esta rodada não altera o número da versão do aplicativo e aguarda compilação após integração.
+
 ## EDM2.0 v1.96 — versionCode 97
 
 - Completa o conjunto de magias ausentes do SRD 5.2.1 indicado nas notas: Ilusão Programada, Transporte via Plantas e Projetar Imagem.

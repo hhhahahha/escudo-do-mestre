@@ -59,7 +59,7 @@ A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros de *Xanathar's Guide to Everything* usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. A primeira revisão de fonte confirmou que 17 entradas desse grupo pertencem a *Elemental Evil Player's Companion* (EEPC), e o campo de fonte dessas entradas foi corrigido.
 
 As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
@@ -94,3 +94,28 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
+
+
+## 9. Revisão individual de Elemental Evil Player's Companion — lote 1
+
+A primeira rodada foi preparada na branch `spell-metadata-xge-rules-batch-01`. Foram acrescentados resumos mecânicos individualizados e corrigida a atribuição de fonte para 17 magias de *Elemental Evil Player's Companion* (EEPC) que antes não tinham conteúdo no campo `mechanics` e estavam agrupadas no código sob o prefixo legado `supp-xge-`. A revisão usa as páginas oficiais de magias do D&D Beyond como referência, com sínteses originais em português:
+
+- [Definhamento Horrendo de Abi-Dalzim](https://www.dndbeyond.com/spells/2367-abi-dalzims-horrid-wilting)
+- [Vínculo Bestial](https://www.dndbeyond.com/spells/2370-beast-bond)
+- [Controlar Chamas](https://www.dndbeyond.com/spells/2374-control-flames)
+- [Controlar Ventos](https://www.dndbeyond.com/spells/2375-control-winds)
+- [Prender à Terra](https://www.dndbeyond.com/spells/2377-earthbind)
+- [Investidura do Gelo](https://www.dndbeyond.com/spells/2387-investiture-of-ice)
+- [Investidura da Pedra](https://www.dndbeyond.com/spells/2388-investiture-of-stone)
+- [Investidura do Vento](https://www.dndbeyond.com/spells/2389-investiture-of-wind)
+- [Vórtice Aquático](https://www.dndbeyond.com/spells/2390-maelstrom)
+- [Pedra Mágica](https://www.dndbeyond.com/spells/2391-magic-stone)
+- [Moldar Terra](https://www.dndbeyond.com/spells/2394-mold-earth)
+- [Proteção Primordial](https://www.dndbeyond.com/spells/2395-primordial-ward)
+- [Pirotecnia](https://www.dndbeyond.com/spells/2396-pyrotechnics)
+- [Moldar Água](https://www.dndbeyond.com/spells/2397-shape-water)
+- [Vento Protetor](https://www.dndbeyond.com/spells/2407-warding-wind)
+- [Esfera Aquática](https://www.dndbeyond.com/spells/2408-watery-sphere)
+- [Redemoinho](https://www.dndbeyond.com/spells/2409-whirlwind)
+
+Os campos detalhados agora registram, quando aplicável, áreas, dados de dano, testes, condições, deslocamentos, limites de criaturas, opções de efeito e formas de encerrar ou escapar. **Restam 46 das 63 entradas** originalmente identificadas sem mecânicas detalhadas. A revisão editorial completa continua pendente, e este lote ainda depende de compilação após integração.
