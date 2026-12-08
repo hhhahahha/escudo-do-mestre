@@ -30,6 +30,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - A mesma branch detalha os quatro registros Portal/Portão e completa Esfera Vitriólica e Muralha de Luz, além de corrigir a lista de classes do registro 2014.
 - Um lote adicional, também restrito à 5.5e, detalha Marca do Caçador, Imagem Espelhada, Esfera Flamejante, Raio Lunar, Padrão Hipnótico e Medo conforme o SRD 5.2.1.
 - Um lote posterior, restrito a IDs `55-`, corrige ou amplia Flecha Ácida, Mensageiro Animal, Queda Suave, Convocar Familiar, Forma Gasosa, Respingos Ácidos e Círculo da Morte conforme o SRD 5.2.1.
+- Uma terceira rodada 5.5e corrige Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar conforme as regras de 2024.
 - A auditoria estática encontrou e tratou as três entradas 5.5e sem regras mecânicas explícitas no campo próprio. O restante da edição ainda precisa de revisão editorial; esta branch aguarda compilação CI e testes no aplicativo.
 
 ## Próximas prioridades
