@@ -482,7 +482,7 @@ Fontes consultadas:
 
 ## 21. Revisão de nomes em português e preenchimento de fichas incompletas
 
-Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência inglês–português do glossário de magias do Pocket DM. O glossário informa que usa a tradução licenciada em português quando disponível e registra o nome inglês para cada entrada. A biblioteca mantém 2014 e 2024 em registros separados; a padronização não funde regras entre edições.
+Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência inglês–português do glossário de magias do Pocket DM. O próprio glossário identifica a tradução e a curadoria como trabalho do Pocket DM; ele usa os títulos ingleses do SRD 5.1/5.2 sob CC BY 4.0. Portanto, os termos em português foram adotados como referência editorial consistente, não apresentados como tradução oficial da Wizards of the Coast. A biblioteca mantém 2014 e 2024 em registros separados; a padronização não funde regras entre edições.
 
 ### Correções de nomenclatura
 
@@ -503,3 +503,9 @@ Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência 
 - Regras 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
 - SRD e licença: https://www.dndbeyond.com/srd
 - As traduções dos 15 D&D Beyond Drops são editoriais, não oficiais; o original permanece pesquisável.
+
+### Ajustes nominais adicionais após conferência do glossário
+
+A segunda varredura acrescentou mais 24 aliases canônicos, chegando a 160 registros com nome PT-BR e título original em inglês. Foram corrigidos, entre outros: **Esquentar Metal**, **Tempestade Glacial**, **Lendas e Histórias**, **Identificar**, **Turvar**, **Remeter**, **Terreno Alucinatório**, **Aprimorar Atributo**, **Vínculo Telepático**, **De Carne para Pedra**, **Encontrar Armadilhas**, **Nevasca**, **Despedaçar**, **Suplício**, **Moléstia** e **Dominar Fera**.
+
+O verbete de **Sonho** também passou a explicar a espera até o alvo dormir, a condição do mensageiro em transe, a conversa e a lembrança do sonho, o encerramento voluntário e o limite de dez palavras da mensagem aterrorizante.

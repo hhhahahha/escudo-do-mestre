@@ -89,3 +89,4 @@ Foi iniciada uma revisão de nomes PT-BR baseada no glossário inglês–portugu
 As 15 magias D&D Beyond Drops receberam traduções editoriais e mantêm o título original pesquisável. Cinco fichas 2014 tiveram as regras contextuais completadas; cinco situações da 5.5e tiveram dano, salvaguarda ou ataque movidos para os campos estruturados apropriados.
 
 Esta rodada ainda exige compilação Android e revisão manual do diff antes de ser considerada validada.
+A segunda conferência de nomenclatura acrescenta 24 equivalências inglês–português do SRD; o catálogo mantém o inglês pesquisável. A regra de Sonho foi ampliada com o funcionamento do mensageiro e a condição do alvo adormecido.

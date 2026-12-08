@@ -61,3 +61,5 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar o campo `mechanics` das cinco fichas 2014 sem regras contextualizadas.
 - [x] Completar campos estruturados de dano, salvaguarda, ataque e progressão nas fichas 5.5e identificadas.
 - [ ] Continuar revisão nominal e editorial de magias de suplementos que não constam do glossário SRD.
+- [x] Segunda conferência do glossário: corrigir outros nomes de SRD que ainda usavam literalizações antigas, incluindo Turvar, Esquentar Metal, Tempestade Glacial, Lendas e Histórias, Identificar, Remeter, Terreno Alucinatório, Vínculo Telepático, De Carne para Pedra, Encontrar Armadilhas, Despedaçar, Suplício, Moléstia e Dominar Fera.
+- [x] Completar a regra contextual de Sonho, incluindo o alvo acordado, a espera pelo sono, o mensageiro em transe e o limite da mensagem.

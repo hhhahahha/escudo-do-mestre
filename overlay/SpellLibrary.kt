@@ -902,6 +902,30 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-ddb-bolsterfromdeath" to ("Bolster from Death" to "Fortalecimento pela Morte"),
     "supp-ddb-chillingfog" to ("Chilling Fog" to "Névoa Gélida"),
     "supp-ddb-conjurevermin" to ("Conjure Vermin" to "Invocar Pragas"),
+    "5e-aquecer-metal" to ("Heat Metal" to "Esquentar Metal"),
+    "55-aquecer-metal" to ("Heat Metal" to "Esquentar Metal"),
+    "5e-tempestade-gelo" to ("Ice Storm" to "Tempestade Glacial"),
+    "5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias"),
+    "55-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias"),
+    "5e-identificacao" to ("Identify" to "Identificar"),
+    "55-identificar" to ("Identify" to "Identificar"),
+    "5e-nublar" to ("Blur" to "Turvar"),
+    "55-nublar" to ("Blur" to "Turvar"),
+    "5e-enviar-mensagem" to ("Sending" to "Remeter"),
+    "5e-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório"),
+    "55-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório"),
+    "5e-aprimorar-habilidade" to ("Enhance Ability" to "Aprimorar Atributo"),
+    "55-aprimorar-habilidade" to ("Enhance Ability" to "Aprimorar Atributo"),
+    "5e-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático"),
+    "5e-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra"),
+    "55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra"),
+    "5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas"),
+    "55-estilhacar" to ("Shatter" to "Despedaçar"),
+    "55-embotamento" to ("Befuddlement" to "Suplício"),
+    "55-ferir" to ("Harm" to "Moléstia"),
+    "5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
+    "55-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
+    "5e-banquete-herois" to ("Heroes' Feast" to "Banquete de Heróis"),
 )
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
@@ -931,7 +955,8 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     )
     "55-sonho" -> copy(
         damageOrHealing = "3d6 de dano psíquico ao despertar, se falhar no teste de Sabedoria contra o mensageiro aterrorizante.",
-        savingThrow = "Sabedoria; falha: o alvo não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar."
+        savingThrow = "Sabedoria; falha: o alvo não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar.",
+        mechanics = "Escolha uma criatura que você conheça e que esteja no mesmo plano. Você ou uma criatura voluntária tocada entra em transe, fica Incapacitada e tem deslocamento 0 para agir como mensageiro dos sonhos. Se o alvo estiver dormindo, o mensageiro aparece no sonho e pode conversar e moldar o cenário durante a duração; o alvo recorda o sonho ao acordar. Se estiver acordado quando a magia for conjurada, o mensageiro sabe disso e pode encerrar o transe e a magia ou esperar até o alvo dormir. O mensageiro pode sair do transe quando quiser, encerrando a magia. Se você tornar o mensageiro aterrorizante, ele pode transmitir uma mensagem de até dez palavras; então o alvo faz o teste de Sabedoria. Em falha, não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar."
     )
     "55-maldicao" -> copy(
         damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
