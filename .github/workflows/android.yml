@@ -149,7 +149,7 @@ jobs:
           grep -Fq '"55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra")' "$SPELLS"
           grep -Fq '"5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas")' "$SPELLS"
           grep -Fq '"5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera")' "$SPELLS"
-          grep -Fq 'o mensageiro pode sair do transe quando quiser' "$SPELLS"
+          grep -Fq 'O mensageiro pode sair do transe quando quiser' "$SPELLS"
           grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
           grep -Fq '"5e-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório")' "$SPELLS"
           grep -Fq '"55-embotamento" to ("Befuddlement" to "Suplício")' "$SPELLS"
