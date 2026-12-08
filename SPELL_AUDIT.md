@@ -373,7 +373,7 @@ Fontes consultadas:
 Esta rodada alterou oito registros com IDs `55-`, sempre com base nas regras de 2024 do SRD 5.2.1. Nenhum registro 2014 foi modificado.
 
 - **Comando:** corrige a duração para Instantânea, inclui Bardo na lista de classes e detalha os cinco comandos e seus efeitos no próximo turno.
-- **Santuário:** remove condições de encerramento herdadas da versão 2014 que não constam na regra 2024. Agora informa que a proteção afeta jogadas de ataque e magias que causam dano, mas não protege contra áreas de efeito.
+- **Santuário:** atualiza o gatilho para jogadas de ataque e magias que causam dano, preserva a exceção para efeitos de área, explicita que cada atacante só faz um teste por turno e mantém a condição de término quando o protegido faz uma jogada de ataque, conjura uma magia ou causa dano.
 - **Passos Largos (*Longstrider*):** inclui Bardo na lista de classes e adiciona a progressão que permite atingir uma criatura adicional por nível do espaço acima do 1º.
 - **Passos sem Pegadas (*Pass without Trace*):** corrige o componente material para cinzas de visco queimado e descreve a Emanação de 9 m; o benefício de +10 em Furtividade e a ausência de rastros só se aplicam enquanto as criaturas escolhidas estiverem na aura. Remove a imunidade ampla a rastreamento não mágico, que não consta no texto 2024.
 - **Localizar Objeto:** inclui Paladino entre as classes; acrescenta a direção de movimento do objeto, as condições para localizar um objeto específico ou o mais próximo de um tipo e a regra de bloqueio por qualquer espessura de chumbo no caminho direto.
@@ -382,6 +382,42 @@ Esta rodada alterou oito registros com IDs `55-`, sempre com base nas regras de 
 - **Vínculo Planar:** completa a exigência de permanecer no alcance durante toda a conjuração, a duração estendida de magias de invocação/criação, o comportamento de criaturas hostis, o retorno após cumprir ordens e as durações de espaços de 6º a 9º círculo.
 
 A validação desta rodada é estática, por conferência dos oito registros e dos campos alterados. A compilação CI e os testes no aplicativo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 16. Quarta rodada de revisão exclusiva da 5.5e
+
+Esta rodada revisou seis registros com IDs 55- em comparação com as descrições de 2024 do SRD 5.2.1. Nenhuma ficha 2014 foi alterada.
+
+- **Escuridão:** inclui a opção de conjurar sobre um objeto que não esteja sendo vestido ou carregado, a Emanação de 4,5 m, o bloqueio ao cobrir o objeto com algo opaco e a interação com Luz Plena/Penumbra criadas por magias de 2º círculo ou inferior. Remove a regra herdada de espalhar-se ao redor de esquinas.
+- **Visão no Escuro:** corrige o componente material para cenoura seca e o alcance para 45 m.
+- **Luz do Dia:** acrescenta a opção de conjurar sobre objeto, a Emanação de 18 m e o bloqueio da luz ao cobrir o objeto com algo opaco; mantém a interação com Escuridão de 3º círculo ou inferior.
+- **Sugestão:** acrescenta o limite de 25 palavras e explicita que o alvo precisa ouvir e compreender a sugestão, que deve parecer possível e não causar dano óbvio ao alvo ou a seus aliados.
+- **Encontrar Montaria:** completa as regras de montaria controlada, iniciativa, desaparecimento, telepatia, Vínculo Vital, estatísticas do bloco, Pancada Sobrenatural e ações especiais conforme o tipo Celestial, Feérico ou Corruptor.
+- **Muralha de Fogo:** acrescenta o teste inicial quando a muralha aparece, a opacidade, os gatilhos completos de dano e a progressão de +1d8 por espaço acima do 4º.
+
+A validação foi estática, por conferência dos seis registros e de seus campos. Compilação CI e testes em dispositivo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 17. Quinta rodada de revisão exclusiva da 5.5e
+
+Esta rodada revisou cinco registros com IDs 55- e corrigiu Santuário após conferência final direta do texto 2024. Nenhuma ficha 2014 foi alterada.
+
+- **Contramágica:** completa o requisito de ver uma criatura a até 18 m conjurando magia com componente Verbal, Somático ou Material. Em falha no teste de Constituição, a magia se dissipa, a ação/ação bônus/Reação usada é desperdiçada, mas o espaço de magia não é gasto.
+- **Convocar Familiar:** acrescenta a regra de familiar único. Conjurar novamente enquanto já possui um familiar faz com que ele assuma outra forma elegível, em vez de criar um segundo familiar.
+- **Encontrar Montaria:** acrescenta telepatia de 1,6 km, Vínculo Vital, estatísticas, deslocamentos, ataque e traços/ações especiais do bloco Montaria Sobrenatural.
+- **Animar Mortos:** detalha o comando mental como ação bônus, alcance de 18 m, comando simultâneo de múltiplos mortos-vivos, comportamento quando não recebem ordens, controle de 24 horas e manutenção do controle sobre até quatro criaturas.
+- **Animar Objetos:** substitui a regra antiga de quantidade fixa por limite baseado no modificador de conjuração e no tamanho dos objetos; inclui requisitos de alvo, bloco de estatísticas, iniciativa, comando, comportamento sem ordem, reversão a objeto ao chegar a 0 PV e progressão do dano.
+- **Santuário:** a conferência direta do SRD 5.2.1 confirmou que a magia termina se o protegido fizer uma jogada de ataque, conjurar uma magia ou causar dano. A ficha também passa a explicitar que cada criatura só faz o teste de resistência uma vez por turno. A exceção para efeitos de área permanece.
+
+A validação estática conferiu os seis registros e confirmou que as alterações estão limitadas a IDs 55-. A compilação CI e os testes funcionais no aplicativo continuam pendentes.
 
 Fontes consultadas:
 - [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
