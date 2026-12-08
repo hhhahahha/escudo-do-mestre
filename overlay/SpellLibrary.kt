@@ -999,6 +999,51 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "1d6 radiante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
             mechanics = "Você profere uma palavra divina e libera luz ardente. Cada criatura à sua escolha que você possa ver a até 1,5 m faz um teste de resistência de Constituição; em falha, sofre 1d6 de dano radiante. O dano aumenta nos níveis de personagem 5, 11 e 17."
         )
+        "supp-xge-guardianofnature" -> result.copy(
+            areaOfEffect = "Transformação do conjurador",
+            damageOrHealing = "Forma da Fera Primitiva: +1d6 de energia em ataques corpo a corpo com arma; Grande Árvore: 10 PV temporários",
+            mechanics = "Escolha uma forma até a magia terminar. Fera Primitiva: seu deslocamento de caminhada aumenta em 3 m, você recebe Visão no Escuro de 36 m, tem Vantagem em jogadas de ataque baseadas em Força e seus ataques corpo a corpo com arma causam 1d6 adicional de dano de energia. Grande Árvore: recebe 10 PV temporários, tem Vantagem em testes de resistência de Constituição e em jogadas de ataque baseadas em Destreza e Sabedoria; enquanto estiver no chão, o terreno a até 4,5 m de você é difícil para seus inimigos."
+        )
+        "supp-xge-negativeenergyflood" -> result.copy(
+            damageOrHealing = "5d12 necrótico; criatura morta pela magia ergue-se como zumbi; morto-vivo recebe metade da rolagem como PV temporários",
+            mechanics = "Escolha uma criatura visível. Se não for morto-vivo, ela faz um teste de Constituição: sofre 5d12 de dano necrótico em falha ou metade em sucesso. Se morrer por esse dano, ergue-se como zumbi no início do seu próximo turno e persegue a criatura visível mais próxima. Se o alvo for morto-vivo, não faz teste; role 5d12 e ele recebe metade do total como PV temporários."
+        )
+        "supp-xge-psychicscream" -> result.copy(
+            areaOfEffect = "Até 10 criaturas escolhidas a até 27 m",
+            damageOrHealing = "14d6 psíquico; metade em sucesso",
+            mechanics = "Você libera uma explosão mental contra até dez criaturas que possa ver no alcance. Criaturas com Inteligência 2 ou menor não são afetadas. Cada alvo faz um teste de resistência de Inteligência; em falha, sofre 14d6 de dano psíquico e fica Atordoado; em sucesso, sofre metade do dano e não fica Atordoado. Se o dano matar uma criatura, sua cabeça explode, caso tenha uma. Uma criatura Atordoada repete o teste de Inteligência no fim de cada turno, encerrando a condição em sucesso."
+        )
+        "supp-xge-shadowofmoil" -> result.copy(
+            areaOfEffect = "Emanação de 3 m ao redor do conjurador",
+            damageOrHealing = "2d8 necrótico contra criatura que acertar você com ataque a até 3 m",
+            mechanics = "Sombras semelhantes a chamas envolvem seu corpo e deixam você Pesadamente Obscurecido para outras criaturas. As sombras transformam Penumbra a até 3 m em Escuridão e Luz Plena na mesma área em Penumbra. Você recebe Resistência a dano radiante. Sempre que uma criatura a até 3 m acertar você com um ataque, as sombras a atingem e causam 2d8 de dano necrótico."
+        )
+        "supp-xge-sickeningradiance" -> result.copy(
+            areaOfEffect = "Esfera de 9 m de raio centrada em um ponto no alcance",
+            damageOrHealing = "4d10 radiante e 1 nível de Exaustão em falha",
+            mechanics = "Uma luz verde e tênue preenche uma esfera de 9 m de raio e contorna esquinas. Quando uma criatura entra na área pela primeira vez em um turno ou começa seu turno nela, faz um teste de resistência de Constituição. Em falha, sofre 4d10 de dano radiante, recebe 1 nível de Exaustão e emite luz esverdeada tênue em um raio de 1,5 m. Essa luz impede que a criatura se beneficie da condição Invisível. A luz emitida e os níveis de Exaustão causados por esta magia desaparecem quando a magia termina."
+        )
+        "supp-xge-skillempowerment" -> result.copy(
+            mechanics = "Toque uma criatura voluntária e escolha uma perícia na qual ela seja proficiente. Enquanto a magia durar, o bônus de proficiência da criatura é dobrado em testes de atributo que usem essa perícia. A perícia escolhida não pode já estar recebendo um efeito que dobre o bônus de proficiência, como Especialização."
+        )
+        "supp-xge-snare" -> result.copy(
+            areaOfEffect = "Círculo de 1,5 m de raio no chão ou piso",
+            mechanics = "Durante a conjuração, você usa uma corda de 7,5 m para criar um círculo de 1,5 m de raio no chão ou piso. Ao terminar, a corda desaparece e o círculo se torna uma armadilha mágica quase invisível; encontrá-la exige um teste de Inteligência (Investigação) contra sua CD de magia. Quando uma criatura Pequena, Média ou Grande pisa na área, faz um teste de Destreza. Em falha, é suspensa magicamente de cabeça para baixo, a 0,9 m do chão, e fica Contida até o efeito terminar. No fim de cada turno, a criatura pode repetir o teste de Destreza, encerrando o efeito em sucesso. Outra criatura ao alcance pode usar uma ação para fazer um teste de Inteligência (Arcanismo) contra sua CD; em sucesso, encerra a condição Contido. Após ser ativada, a magia termina quando não houver criatura Contida pela armadilha."
+        )
+        "supp-xge-steelwindstrike" -> result.copy(
+            areaOfEffect = "Até cinco criaturas visíveis a até 9 m",
+            damageOrHealing = "6d10 de energia por acerto",
+            mechanics = "Você faz um floreio com a arma usada como componente e desaparece para atacar como o vento. Escolha até cinco criaturas visíveis no alcance e faça uma jogada de ataque mágico corpo a corpo contra cada alvo. Cada alvo atingido sofre 6d10 de dano de energia. Depois dos ataques, você pode se teleportar para um espaço desocupado que possa ver a até 1,5 m de uma das criaturas escolhidas, tenha ela sido atingida ou não."
+        )
+        "supp-xge-synapticstatic" -> result.copy(
+            areaOfEffect = "Esfera de 6 m de raio centrada em um ponto no alcance",
+            damageOrHealing = "8d6 psíquico; metade em sucesso",
+            mechanics = "Uma explosão de energia psíquica atinge cada criatura em uma esfera de 6 m de raio. Criaturas com Inteligência 2 ou menor não são afetadas. Cada alvo faz um teste de resistência de Inteligência; sofre 8d6 de dano psíquico em falha ou metade em sucesso. Quem falhar também fica com pensamentos confusos por 1 minuto: role 1d6 e subtraia o resultado de suas jogadas de ataque, testes de atributo e testes de Constituição para manter Concentração. No fim de cada turno, o alvo pode repetir o teste de Inteligência, encerrando o efeito em sucesso."
+        )
+        "supp-xge-zephyrstrike" -> result.copy(
+            damageOrHealing = "+1d8 de energia no próximo acerto com arma",
+            mechanics = "Até a magia terminar, seu movimento não provoca ataques de oportunidade. Uma vez antes de a magia acabar, você pode ter Vantagem em uma jogada de ataque com arma feita no seu turno. Se acertar, o ataque causa 1d8 adicional de dano de energia. Acerte ou erre, seu deslocamento de caminhada aumenta em 9 m até o fim desse turno."
+        )
         else -> result
     }
     return result

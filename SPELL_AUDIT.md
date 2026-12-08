@@ -3,7 +3,7 @@
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Integrações:** PRs #3, #4 e #5; último merge `ef0f76a7305d57ab594ec9135d5f6b39f6049d3d`
+**Integrações:** PRs #3, #4, #5 e #6; último merge `e816b4c8883819bf82be009387ed7f4a493cc846`
 
 ## 1. Contagem após as alterações
 
@@ -82,7 +82,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 ## 7. Validação técnica
 
 - PR #3 integrado à branch `main`.
-- Workflow **Build EDM2.0 APK #290**: **sucesso** após a integração do PR #5.
+- Workflow **Build EDM2.0 APK #290**: **sucesso** após o PR #5. O PR #6 foi integrado e seu workflow #291 está em execução.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 3 encontra 25 entradas restantes no subconjunto inicialmente identificado.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 4 encontra 15 entradas restantes no subconjunto inicialmente identificado.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -154,7 +154,7 @@ Fontes oficiais consultadas no D&D Beyond:
 Após este lote, a varredura encontra **35 entradas restantes** do subconjunto original que ainda precisam de regras mecânicas detalhadas. Uma entrada desse subconjunto já possuía uma regra individualizada antes dos dois lotes; por isso o saldo não é apenas 63 menos 17 menos 11. Absorver Elementos também recebeu um resumo mais detalhado neste lote, mas já tinha um campo mecânico inicial preenchido e não fazia parte das pendências detectadas. A revisão editorial continua em andamento.
 
 
-## 11. Revisão editorial de magias — lote 3 (em validação)
+## 11. Revisão editorial de magias — lote 3 (integrado)
 
 A terceira rodada acrescenta regras mecânicas a dez registros que antes não tinham conteúdo próprio no campo `mechanics`:
 
@@ -177,4 +177,22 @@ Fontes de referência consultadas:
 - [D&D Beyond — índice de magias com Toll the Dead e Word of Radiance](https://www.dndbeyond.com/spells?page=49)
 - [D&D Beyond — artigo sobre alterações e incorporação de magias](https://www.dndbeyond.com/posts/1762-4-key-changes-to-spells-in-the-2024-players)
 
-A mudança foi preparada na branch `spell-mechanics-batch-03` e ainda depende de revisão de PR e compilação automatizada. Não há teste em dispositivo físico registrado.
+A mudança foi integrada à branch `main` pelo PR #6 (`e816b4c8883819bf82be009387ed7f4a493cc846`). O workflow #291, que compila a versão após essa integração, está em execução. Não há teste em dispositivo físico registrado.
+
+
+## 12. Revisão editorial de magias — lote 4 (em validação)
+
+A quarta rodada acrescenta regras mecânicas individualizadas para dez registros adicionais:
+
+- Guardião da Natureza (*Guardian of Nature*): diferencia os benefícios de Fera Primitiva e Grande Árvore.
+- Inundação de Energia Negativa (*Negative Energy Flood*): detalha dano, teste de Constituição, criação de zumbi e PV temporários concedidos a mortos-vivos.
+- Grito Psíquico (*Psychic Scream*): registra alvos máximos, imunidade de criaturas com Inteligência baixa, dano, Atordoado e repetição do teste.
+- Sombra de Moil (*Shadow of Moil*): descreve obscurecimento, alteração de luz, resistência radiante e dano de retaliação.
+- Radiação Nauseante (*Sickening Radiance*): descreve área, dano recorrente, Exaustão e luz que impede Invisibilidade.
+- Aprimorar Perícia (*Skill Empowerment*): registra Expertise e a restrição contra duplicação de bônus de proficiência.
+- Armadilha (*Snare*): detalha preparação, ocultação, ativação, suspensão, condição Contido e formas de escapar.
+- Golpe do Vento de Aço (*Steel Wind Strike*): detalha ataques mágicos contra até cinco alvos e teleporte após os golpes.
+- Estática Sináptica (*Synaptic Static*): registra dano em área e penalidades aleatórias a ataques, testes de atributo e Concentração.
+- Golpe de Zéfiro (*Zephyr Strike*): registra movimento sem ataques de oportunidade e o ataque fortalecido de uso único.
+
+A validação estática confirma 94 registros no grupo com identificador legado `supp-xge-`, 51 casos individuais de regras no helper, nenhum caso duplicado e nenhum campo obrigatório literal vazio. A varredura encontra **15 entradas restantes** sem mecânicas detalhadas. O lote está na branch `spell-mechanics-batch-04` e aguarda revisão de PR e compilação após integração.
