@@ -108,8 +108,45 @@ jobs:
           grep -Fq 'nextSpellBatch8(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch9(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch10(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch11(edition)' "$SPELLS"
           grep -Fq '5e-riso-horrivel-tasha' "$SPELLS"
           grep -Fq '55-riso-horrivel-tasha' "$SPELLS"
+          grep -Fq '5e-favor-divino' "$SPELLS"
+          grep -Fq '5e-escrita-ilusoria' "$SPELLS"
+          grep -Fq '5e-cativar' "$SPELLS"
+          grep -Fq '5e-mesclar-pedra' "$SPELLS"
+          grep -Fq '5e-montaria-fantasmagorica' "$SPELLS"
+          grep -Fq '5e-medo' "$SPELLS"
+          grep -Fq '5e-palavra-curativa-massa' "$SPELLS"
+          grep -Fq '5e-dissipar-bem-mal' "$SPELLS"
+          grep -Fq '5e-praga-insetos' "$SPELLS"
+          grep -Fq '5e-visao-verdadeira' "$SPELLS"
+          grep -Fq '5e-proibicao' "$SPELLS"
+          grep -Fq '5e-guardioes-protecao' "$SPELLS"
+          grep -Fq '5e-aura-sagrada' "$SPELLS"
+          grep -Fq '5e-contingencia' "$SPELLS"
+          grep -Fq '5e-labirinto' "$SPELLS"
+          grep -Fq '5e-semiplano' "$SPELLS"
+          grep -Fq '5e-muralha-espinhos' "$SPELLS"
+          grep -Fq '5e-cura-massa' "$SPELLS"
+          grep -Fq '55-favor-divino' "$SPELLS"
+          grep -Fq '55-escrita-ilusoria' "$SPELLS"
+          grep -Fq '55-cativar' "$SPELLS"
+          grep -Fq '55-mesclar-pedra' "$SPELLS"
+          grep -Fq '55-montaria-fantasmagorica' "$SPELLS"
+          grep -Fq '55-palavra-curativa-massa' "$SPELLS"
+          grep -Fq '55-dissipar-bem-mal' "$SPELLS"
+          grep -Fq '55-praga-insetos' "$SPELLS"
+          grep -Fq '55-visao-verdadeira' "$SPELLS"
+          grep -Fq '55-proibicao' "$SPELLS"
+          grep -Fq '55-guardioes-protecao' "$SPELLS"
+          grep -Fq '55-aura-sagrada' "$SPELLS"
+          grep -Fq '55-contingencia' "$SPELLS"
+          grep -Fq '55-labirinto' "$SPELLS"
+          grep -Fq '55-semiplano' "$SPELLS"
+          grep -Fq '55-muralha-espinhos' "$SPELLS"
+          grep -Fq '55-cura-massa' "$SPELLS"
+          grep -Fq '55-enfraquecer-intelecto' "$SPELLS"
           grep -Fq '5e-arrombar' "$SPELLS"
           grep -Fq '55-arrombar' "$SPELLS"
           grep -Fq '5e-toque-vampirico' "$SPELLS"
@@ -233,11 +270,11 @@ jobs:
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 81' "$GRADLE" || {
+          grep -Fq 'versionCode = 82' "$GRADLE" || {
             echo "::error::versionCode 80 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.80"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.81"' "$GRADLE" || {
             echo "::error::versionName 1.80 nao encontrado."
             exit 1
           }
@@ -305,7 +342,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.80 concluida."
+          echo "Auditoria EDM2.0 v1.81 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -358,20 +395,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.80.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.81.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.80
+          name: EDM2.0-APK-v1.81
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.80
-          path: EDM2.0-PROJETO-FONTE-v1.80.zip
+          name: EDM2.0-PROJETO-FONTE-v1.81
+          path: EDM2.0-PROJETO-FONTE-v1.81.zip
           if-no-files-found: error
           
