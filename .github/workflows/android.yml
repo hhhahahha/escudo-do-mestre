@@ -86,7 +86,7 @@ jobs:
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
-          grep -Fq 'EDM2.0 v1.97' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
+          grep -Fq 'EDM2.0 v1.98' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
           grep -Fq 'BIBLIOTECAS DE MAGIA' "$MAIN"
@@ -180,6 +180,8 @@ jobs:
           grep -Fq '"55-raio-lunar" to ("Moonbeam" to "Raio Lunar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-desfoque" to ("Blur" to "Turvar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-identificar" to ("Identify" to "Identificar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq 's("55-identificar","Identificar",1,"Adivinhação","1 minuto ou ritual","Toque","V, S, M (pérola de 100 PO ou mais)"' "$SPELLS" || { echo "::error::Componente de Identificar 2024 incorreto"; exit 1; }
+          grep -Fq 'Se o objeto foi criado por uma magia, também descobre o nome dela.' "$SPELLS" || { echo "::error::Regra de Identificar 2024 incompleta"; exit 1; }
           grep -Fq 'Imunidades a dano de veneno e psíquico' "$SPELLS"
           grep -Fq 'O mensageiro pode sair do transe quando quiser' "$SPELLS"
           grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
@@ -549,11 +551,11 @@ jobs:
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 98' "$GRADLE" || {
+          grep -Fq 'versionCode = 99' "$GRADLE" || {
             echo "::error::versionCode 96 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.97"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.98"' "$GRADLE" || {
             echo "::error::versionName 1.96 nao encontrado."
             exit 1
           }
@@ -648,7 +650,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.97 concluida."
+          echo "Auditoria EDM2.0 v1.98 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -703,19 +705,19 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.97.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.98.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.97
+          name: EDM2.0-APK-v1.98
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.97
-          path: EDM2.0-PROJETO-FONTE-v1.97.zip
+          name: EDM2.0-PROJETO-FONTE-v1.98
+          path: EDM2.0-PROJETO-FONTE-v1.98.zip
           if-no-files-found: error
           
