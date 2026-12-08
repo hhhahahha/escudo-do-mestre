@@ -142,7 +142,8 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                 nextSpellBatch19(edition) +
                 nextSpellBatch20(edition) +
                 nextSpellBatch21(edition) +
-                nextSpellBatch22(edition))
+                nextSpellBatch22(edition) +
+                nextSpellBatch23(edition))
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -2914,6 +2915,60 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             "Você abre um portal para outro plano ou local, criando uma passagem circular no espaço.",
             area = "Abertura circular de até 1,5 m de diâmetro",
             rules = "O portal pode conectar ao plano de existência de uma criatura específica, permitindo sua travessia se ela estiver no outro plano.")
+    )
+}
+
+
+
+private fun nextSpellBatch23(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1, resumo mecânico em português" else "SRD 5.1, resumo mecânico em português"
+    fun s(
+        id: String, name: String, level: Int, school: String, time: String, range: String,
+        components: String, duration: String, classes: String, description: String,
+        area: String? = null, damage: String? = null, save: String? = null,
+        attack: String? = null, rules: String? = null, up: String? = null
+    ) = LibrarySpell(
+        id = id, name = name, level = level, school = school, castingTime = time,
+        range = range, components = components, duration = duration, classes = classes,
+        description = description, source = source, areaOfEffect = area,
+        damageOrHealing = damage, savingThrow = save, attack = attack,
+        mechanics = rules, higherLevels = up
+    )
+
+    return if (edition == "5.5e") listOf(
+        s("55-fogo-fadas", "Fogo das Fadas", 1, "Evocação", "1 ação", "18 m", "V", "Concentração, até 1 minuto", "Druida",
+            "Luzes coloridas envolvem objetos e criaturas em uma área, revelando alvos ocultos e facilitando ataques contra eles.",
+            area = "Cubo de 6 m", save = "Destreza; sucesso evita o efeito.",
+            rules = "Criaturas afetadas emitem luz fraca e não se beneficiam de Invisibilidade. Ataques contra elas têm Vantagem se o atacante puder vê-las."),
+        s("55-leque-cromatico", "Leque Cromático", 1, "Ilusão", "1 ação", "Pessoal", "V, S, M (uma pitada de areia colorida)", "Instantânea", "Feiticeiro, Mago",
+            "Uma explosão de cores intensas parte de você e ofusca criaturas próximas.",
+            area = "Cone de 4,5 m", rules = "A magia afeta criaturas conforme os pontos de vida atuais delas; alvos mais debilitados são os primeiros a ficar cegos."),
+        s("55-aliado-extraplanar", "Aliado Extraplanar", 6, "Conjuração", "10 minutos", "18 m", "V, S", "Instantânea", "Clérigo",
+            "Você solicita ajuda a uma entidade extraplanar, que pode enviar um celestial, elemental ou outro aliado para negociar uma tarefa.",
+            rules = "A entidade não é obrigada a servir gratuitamente. O serviço e a recompensa são negociados conforme a natureza da criatura."),
+        s("55-bola-fogo-adiavel", "Bola de Fogo Adiável", 7, "Evocação", "1 ação", "45 m", "V, S, M (uma pequena bola de guano de morcego e enxofre)", "Concentração, até 1 minuto", "Feiticeiro, Mago",
+            "Uma esfera flamejante permanece suspensa no ponto escolhido e acumula energia até explodir.",
+            area = "Esfera de 6 m de raio", damage = "12d6 de dano de fogo", save = "Destreza; sucesso reduz o dano à metade.",
+            rules = "A explosão pode ser adiada enquanto você mantiver a Concentração. O dano aumenta em 1d6 para cada rodada de espera, até o limite da magia."),
+        s("55-sexto-sentido", "Sexto Sentido", 9, "Adivinhação", "1 minuto", "Toque", "V, S, M (uma pena de beija-flor)", "8 horas", "Bardo, Druida, Bruxo, Mago",
+            "Você toca uma criatura e concede a ela uma percepção sobrenatural dos acontecimentos futuros.",
+            rules = "O alvo não pode ser surpreendido, tem Vantagem em jogadas de ataque, testes de habilidade e testes de resistência, e ataques contra ele têm Desvantagem."),
+        s("55-ressurreicao-verdadeira", "Ressurreição Verdadeira", 9, "Necromancia", "1 hora", "Toque", "V, S, M (água benta e diamantes no valor de 25.000 PO, consumidos)", "Instantânea", "Clérigo, Druida",
+            "Você restaura a vida de uma criatura que morreu há até duzentos anos, recriando seu corpo se necessário.",
+            rules = "A magia pode restaurar partes do corpo ausentes, encerrar venenos e doenças não mágicas e devolver a criatura à vida com todos os pontos de vida.")
+    ) else listOf(
+        s("5e-marca-cacador", "Marca do Caçador", 1, "Adivinhação", "1 ação bônus", "27 m", "V", "Concentração, até 1 hora", "Patrulheiro",
+            "Você marca uma criatura que possa ver como sua presa, mantendo sua atenção presa ao alvo.",
+            damage = "+1d6 de dano adicional quando você acerta o alvo com um ataque usando arma.",
+            rules = "Você também tem Vantagem em testes de Sabedoria (Percepção ou Sobrevivência) para encontrá-lo. Se o alvo chegar a 0 PV, você pode transferir a marca com uma ação bônus."),
+        s("5e-criar-comida-agua", "Criar Comida e Água", 3, "Conjuração", "1 ação", "9 m", "V, S", "Instantânea", "Clérigo, Druida, Paladino",
+            "Você cria alimento simples e água potável suficientes para sustentar um grupo por um dia.",
+            rules = "A comida é insípida, mas nutritiva. A água é limpa e não desaparece se armazenada em recipientes."),
+        s("5e-raio-solar", "Raio Solar", 6, "Evocação", "1 ação", "Pessoal", "V, S, M (uma lente de aumento)", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
+            "Um feixe de luz solar intensa sai de você e queima criaturas em uma linha, podendo cegá-las.",
+            area = "Linha de 18 m por 1,5 m", damage = "6d8 de dano radiante",
+            save = "Constituição; sucesso reduz o dano à metade e evita a cegueira.",
+            rules = "Enquanto mantiver a Concentração, você pode usar uma ação para criar outra linha de luz.")
     )
 }
 
