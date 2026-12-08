@@ -815,72 +815,89 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Você invoca um elemental do ar Pequeno, sem forma definida, quase transparente, imune a todo dano e incapaz de interagir com criaturas ou objetos. Ele carrega um baú aberto e vazio, com interior de 90 cm por lado. Você deposita nele os itens que couberem e indica uma criatura viva que já tenha visto pessoalmente ou da qual possua parte do corpo. Ao fechar a tampa, baú e elemental reaparecem ao lado do destinatário. Se ele estiver em outro plano ou protegido contra detecção/localização mágica, o conteúdo reaparece no chão aos seus pés. O destinatário sabe o conteúdo e pode retirar os itens; somente ele pode abrir o baú. Quando o efeito termina, todo item não retirado reaparece aos seus pés. O elemental também desaparece se o destinatário ordenar que devolva os itens."
         )
         "supp-xge-abidalzimshorridwilting" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cubo de 9 m de lado",
             damageOrHealing = "12d8 necrótico; metade do dano em sucesso",
             mechanics = "Todas as criaturas na área fazem um teste de Constituição. Construtos e mortos-vivos não são afetados; plantas e elementais da água fazem o teste com Desvantagem. Em falha, a criatura sofre 12d8 de dano necrótico; em sucesso, sofre metade. Plantas não mágicas comuns na área, como árvores e arbustos, murcham e morrem instantaneamente."
         )
         "supp-xge-beastbond" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             mechanics = "O alvo deve ser uma besta amigável a você ou enfeitiçada por você; a magia falha se a Inteligência da besta for 4 ou maior. O vínculo telepático permanece enquanto vocês puderem ver um ao outro: a besta compreende suas mensagens e transmite emoções e conceitos simples. Enquanto o vínculo estiver ativo, ela tem Vantagem nas jogadas de ataque contra criaturas que estejam a até 1,5 m de você e que você possa ver."
         )
         "supp-xge-controlflames" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Chama não mágica dentro de um cubo de 1,5 m",
             mechanics = "Escolha uma chama não mágica visível que caiba em um cubo de 1,5 m. Você pode estendê-la instantaneamente por 1,5 m em uma direção, desde que haja combustível no novo espaço; apagá-la; dobrar ou reduzir à metade as áreas de luz plena e penumbra; mudar sua cor; ou criar formas simples animadas dentro das chamas. Mudanças de luz e formas duram 1 hora. Você pode manter até três desses efeitos não instantâneos ativos ao mesmo tempo e encerrar qualquer um usando uma ação."
         )
         "supp-xge-controlwinds" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cubo de 30 m de lado",
             mechanics = "Você controla o ar em um cubo de 30 m e escolhe um efeito: Rajadas, Corrente Descendente ou Corrente Ascendente. Rajadas: escolha a direção e intensidade calma, moderada ou forte; ataques com armas à distância que cruzem a área têm Desvantagem com vento moderado ou forte, e atravessar contra vento forte custa movimento adicional igual à distância percorrida. Corrente Descendente: ataques à distância na área têm Desvantagem; criaturas voadoras que entrem nela pela primeira vez no turno ou iniciem o turno voando fazem teste de Força ou ficam Caídas. Corrente Ascendente: criaturas sofrem apenas metade do dano de quedas encerradas na área e saltam até 3 m mais alto em saltos verticais. Com uma ação, você pode trocar o efeito, interrompê-lo ou reiniciá-lo."
         )
         "supp-xge-earthbind" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             mechanics = "Escolha uma criatura que você possa ver. Em falha no teste de Força, a velocidade de voo do alvo é reduzida a 0 enquanto a magia durar. Uma criatura que esteja no ar desce com segurança até 18 m por rodada, até alcançar o chão ou a magia terminar."
         )
         "supp-xge-investitureofice" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cone de 4,5 m para o sopro congelante; aura de terreno gélido em 3 m",
             damageOrHealing = "4d6 de dano de frio; metade em sucesso",
             mechanics = "Você fica imune a dano de frio e resistente a dano de fogo, atravessa terreno difícil criado por gelo ou neve sem custo adicional e transforma o chão a até 3 m de você em terreno difícil para outras criaturas. Como ação, pode liberar um cone de vento congelante de 4,5 m. Criaturas na área fazem teste de Constituição; sofrem 4d6 de dano de frio em falha ou metade em sucesso. Quem falhar também tem o deslocamento reduzido à metade até o início do seu próximo turno."
         )
         "supp-xge-investitureofstone" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Raio de 4,5 m centrado em você para o tremor",
             mechanics = "Você recebe Resistência a dano contundente, cortante e perfurante de ataques não mágicos. Como ação, pode provocar um pequeno terremoto no chão em um raio de 4,5 m; outras criaturas sobre esse solo fazem teste de Destreza ou ficam Caídas. Você atravessa terreno difícil de terra ou pedra sem custo adicional e pode mover-se através de terra ou pedra sólida como se fosse ar, sem perturbá-la. Não pode terminar o movimento dentro da matéria: se isso ocorrer, é expelido para o espaço desocupado mais próximo, a magia termina e você fica Atordoado até o fim do seu próximo turno."
         )
         "supp-xge-investitureofwind" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cubo de 4,5 m criado em um ponto visível a até 18 m",
             damageOrHealing = "2d10 contundente; metade em sucesso",
             mechanics = "Ataques com armas à distância contra você têm Desvantagem e você recebe deslocamento de voo de 18 m. Como ação, pode criar um cubo de vento giratório de 4,5 m em um ponto visível a até 18 m. Cada criatura na área faz teste de Constituição; sofre 2d10 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhe também é empurrada até 3 m para longe do centro do cubo."
         )
         "supp-xge-maelstrom" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Raio de 9 m, com água de 1,5 m de profundidade",
             damageOrHealing = "6d6 contundente",
             mechanics = "Uma massa de água em redemoinho surge em uma área de raio de 9 m, centrada em um ponto visível no solo ou em um corpo d'água. A região torna-se terreno difícil. Toda criatura que iniciar seu turno na área faz um teste de Força; em falha, sofre 6d6 de dano contundente e é puxada 3 m em direção ao centro."
         )
         "supp-xge-magicstone" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             damageOrHealing = "1d6 + modificador de conjuração, contundente",
             attack = "Ataque mágico à distância",
             mechanics = "Você imbui de uma a três pedrinhas. Você ou outra criatura pode arremessar uma delas ou lançá-la com uma funda como ataque mágico à distância; uma pedra arremessada tem alcance de 18 m. Se outra pessoa fizer o ataque, ela usa seu modificador de atributo de conjuração no teste de ataque. Ao acertar, o alvo sofre 1d6 + esse modificador de dano contundente. A magia termina naquela pedra, acertando ou errando; conjurá-la novamente encerra os efeitos restantes."
         )
         "supp-xge-moldearth" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cubo de 1,5 m de terra ou pedra visível",
             mechanics = "Escolha terra ou pedra visível que caiba em um cubo de 1,5 m. Você pode escavar terra solta, movê-la pelo chão e depositá-la a até 1,5 m, sem força para causar dano; criar formas, cores, palavras ou imagens que duram 1 hora; ou tornar o solo terreno difícil ou normal, conforme o estado anterior, por 1 hora. Você pode manter no máximo dois efeitos não instantâneos ativos e encerrá-los com uma ação."
         )
         "supp-xge-primordialward" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             mechanics = "Você recebe Resistência a dano ácido, frio, ígneo, elétrico e trovejante. Quando sofrer dano de um desses tipos, pode usar sua reação para ganhar Imunidade ao tipo que desencadeou a reação, inclusive contra o dano recebido naquele momento. Ao fazer isso, as Resistências concedidas pela magia terminam; a Imunidade dura até o fim do seu próximo turno, quando a magia também termina."
         )
         "supp-xge-pyrotechnics" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Chama não mágica em cubo de 1,5 m; fogos em raio de 3 m ou fumaça em raio de 6 m",
             mechanics = "Escolha uma chama não mágica visível que caiba em um cubo de 1,5 m dentro do alcance e apague-a, criando um dos efeitos. Fogos: cada criatura a até 3 m da chama faz teste de Constituição ou fica Cega até o fim do seu próximo turno. Fumaça: uma nuvem negra e espessa ocupa um raio de 6 m, torna a área Pesadamente Obscurecida e dura 1 minuto ou até ser dispersada por vento forte."
         )
         "supp-xge-shapewater" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cubo de 1,5 m de água visível",
             mechanics = "Escolha água visível que caiba em um cubo de 1,5 m. Você pode movê-la ou alterar seu fluxo em até 1,5 m sem força para causar dano; formar e animar figuras simples por 1 hora; alterar uniformemente sua cor ou opacidade por 1 hora; ou congelá-la por 1 hora, desde que não haja criaturas nela. Você pode manter no máximo dois efeitos não instantâneos ativos e encerrá-los com uma ação."
         )
         "supp-xge-wardingwind" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Emanação de 3 m centrada em você",
             mechanics = "Um vento forte de cerca de 32 km/h sopra ao seu redor e acompanha você. Ele ensurdece as criaturas na área, apaga chamas desprotegidas do tamanho de uma tocha ou menores, dispersa vapor, gás e névoa que possam ser afastados por vento forte e torna a área terreno difícil para outras criaturas. Ataques com armas à distância que atravessem o vento, entrando ou saindo da área, têm Desvantagem."
         )
         "supp-xge-waterysphere" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Esfera de água de 1,5 m de raio; pode pairar até 3 m do chão",
             mechanics = "Criaturas no espaço da esfera fazem teste de Força. Em sucesso, são ejetadas para um espaço desocupado à sua escolha fora dela; criaturas Enormes ou maiores passam automaticamente, e criaturas Grandes ou menores podem escolher falhar. Em falha, ficam Contidas e submersas. A esfera pode conter até quatro criaturas Médias ou menores ou uma Grande; no fim de cada turno, uma criatura contida repete o teste para escapar. Como ação, você move a esfera até 9 m em linha reta, levando as criaturas contidas. Quando a magia termina, ela cai, apaga chamas comuns a até 9 m, derruba as criaturas contidas e a água desaparece."
         )
         "supp-xge-whirlwind" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura",
             damageOrHealing = "10d6 contundente; metade em sucesso",
             mechanics = "Um redemoinho forma um cilindro de 3 m de raio e 9 m de altura. Como ação, você o move até 9 m pelo solo; ele suga objetos Médios ou menores que estejam soltos e não sejam vestidos ou carregados. Uma criatura faz teste de Destreza na primeira vez em cada turno que entrar na área ou quando o redemoinho entrar no espaço dela; sofre 10d6 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhe também faz teste de Força ou fica Contida. No início de cada turno, criaturas contidas sobem 1,5 m dentro do redemoinho; acompanham seu movimento e caem quando a magia termina, salvo se puderem permanecer no ar. A criatura pode usar uma ação para fazer teste de Força ou Destreza contra sua CD; em sucesso, escapa e é arremessada 3d6 × 3 m em direção aleatória."
