@@ -1,0 +1,11 @@
+EDM2.0 v1.98
+
+Biblioteca de magias 5.5e / SRD 5.2.1:
+- Corrige o componente material de Identificar: uma pérola no valor de 100 PO ou mais; remove a pena de coruja que não pertence à descrição de 2024.
+- Explicita que o objeto ou criatura deve ser tocado durante toda a conjuração.
+- Completa as informações reveladas: propriedades, uso, Sintonização, cargas, magias em andamento e nome da magia que criou o objeto.
+- Mantém Identificar como nome PT-BR e Identify como título original pesquisável.
+
+Versão Android: versionCode 99 / versionName 1.98.
+
+Nota de validação: esta nota registra as alterações de código. A versão só deve ser considerada validada após o workflow Android concluir a compilação, verificar a assinatura e publicar os artefatos do APK e do projeto-fonte.

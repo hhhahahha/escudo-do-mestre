@@ -2,7 +2,7 @@
 
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão-base auditada:** EDM2.0 v1.96 / versionCode 97; próxima versão candidata: v1.97 / versionCode 98  
+**Versão-base auditada:** EDM2.0 v1.96 / versionCode 97; versão candidata anterior: v1.97 / versionCode 98; próxima versão candidata: v1.98 / versionCode 99  
 **Integrações:** PRs #3 a #9; último merge em `main`: `b681b4dbabb953cfd64eca7536a0b1cc9252267f`.
 
 ## 1. Contagem após as alterações
@@ -520,3 +520,10 @@ A ficha de **Animar Objetos** agora explicita, além de CA, PV e ataque já estr
 Foram acrescentados 30 pares canônicos de nome inglês e nome PT-BR para registros 5.5e, preservando os IDs e habilitando a pesquisa pelos dois idiomas. Entre os títulos conferidos estão **Turvar** (Blur), **Identificar** (Identify), **Escudo Ardente** (Fire Shield), **Convocar Montaria** (Find Steed), **Animar Objetos** (Animate Objects) e **Animar Mortos** (Animate Dead). O total acumulado do mapa de nomes/aliases passou de 160 para **190**.
 
 O glossário do Pocket DM é uma referência editorial em português para os títulos do SRD, não uma alegação de que todas as escolhas sejam traduções oficialmente licenciadas. As mecânicas dos três registros foram comparadas com as descrições oficiais em inglês do SRD 5.2.1: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions. A compilação Android da nova versão ainda precisa ser confirmada pelo workflow após a integração.
+
+
+## Décima primeira rodada — Identificar (2024)
+
+O registro **Identificar** da 5.5e foi cotejado com a descrição do SRD 5.2.1. O componente material foi corrigido para uma pérola que vale 100 PO ou mais; a pena de coruja pertence ao registro antigo e foi removida desta ficha 2024. A regra agora especifica que o objeto deve ser tocado durante toda a conjuração, revela propriedades, uso, necessidade de Sintonização, cargas, magias em andamento e o nome da magia que criou o item. Ao tocar uma criatura durante toda a conjuração, a magia revela quais magias a afetam.
+
+Fonte mecânica oficial (SRD 5.2.1, inglês): https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions. A forma PT-BR **Identificar** segue o glossário SRD do Pocket DM: https://pocketdm.com.br/magias.

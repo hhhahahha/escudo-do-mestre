@@ -74,3 +74,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir o título-base de Identify para **Identificar** e manter Blur como **Turvar** para a edição 2024.
 - [ ] Executar e validar o build assinado v1.97 / versionCode 98; confirmar geração e assinatura do APK.
 - [ ] Continuar o cotejo das demais magias 5.5e, priorizando campos de dano, salvaguarda, ataque, área, duração e progressão que ainda possam estar incompletos.
+
+
+## Rodada 11 — revisão de Identificar 2024
+
+- [x] Remover a pena de coruja do componente material; manter a pérola de 100 PO ou mais do SRD 5.2.1.
+- [x] Explicitar o toque durante toda a conjuração, o nome da magia criadora do objeto e os efeitos mágicos ativos em itens e criaturas.
+- [ ] Validar o build assinado v1.98 / versionCode 99 após a integração.
+- [ ] Prosseguir a comparação das fichas 5.5e restantes com o SRD 5.2.1.
