@@ -97,7 +97,7 @@ if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
 fi
 # Aplicar somente as notas incrementais ainda ausentes no projeto-base.
 # A nota v1.68 é mantida porque continua sendo uma dependência ativa do overlay.
-for version in 68 {74..98}; do
+for version in 68 {74..99}; do
   note="$OVERLAY_DIR/release-notes-v1.${version}.txt"
   marker="EDM2.0 v1.${version}"
   if [ ! -s "$note" ]; then
@@ -109,9 +109,9 @@ for version in 68 {74..98}; do
   fi
 done
 
-if ! grep -Fq 'versionCode = 99' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 99/' "$GRADLE"
+if ! grep -Fq 'versionCode = 100' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 100/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "1.98"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "1.98"/' "$GRADLE"
+if ! grep -Fq 'versionName = "1.99"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "1.99"/' "$GRADLE"
 fi
