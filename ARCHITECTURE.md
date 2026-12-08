@@ -10,7 +10,7 @@ A implementação observada utiliza Kotlin, Jetpack Compose e componentes Androi
 
 ### Raiz
 - `EDM2.0.zip`: pacote-fonte-base que o workflow descompacta para compilar.
-- Pacotes ZIP de versões anteriores: registros/entregas históricas. Não os tratar automaticamente como base atual.
+- `EDM2.0.zip` é o único pacote-fonte mantido na raiz. Pacotes ZIP de versões anteriores foram removidos da árvore atual por organização; permanecem recuperáveis no histórico do Git.
 - `README.md`: entrada da documentação.
 
 ### `overlay/`

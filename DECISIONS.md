@@ -14,7 +14,7 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - `EDM2.0.zip` é o projeto-base que o workflow extrai.
 - `overlay/SpellLibrary.kt`, `overlay/spell-libraries.patch` e `overlay/apply-update.sh` são partes fundamentais do processo de atualização.
 - Alterações precisam sobreviver a uma nova execução do workflow. Não implementar uma mudança apenas em um diretório temporário ou em um APK/ZIP de saída.
-- Não substituir, apagar ou renomear pacotes históricos sem uma tarefa explícita de organização e uma cópia segura.
+- Manter apenas `EDM2.0.zip` como pacote-fonte na raiz. Pacotes históricos de versões anteriores devem ser recuperados pelo histórico do Git quando necessário, em vez de permanecerem como cópias soltas no diretório ativo.
 
 ## Bibliotecas 5e e 5.5e
 
