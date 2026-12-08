@@ -1,0 +1,5 @@
+EDM2.0 v1.89 (versionCode 90)
+- Acrescenta Cura Ferimentos em Massa às duas bibliotecas: D&D 5e (2014), com 3d8 + modificador, e D&D 5.5e (2024), com 5d8 + modificador.
+- Acrescenta Raio Lunar à biblioteca D&D 5e (2014), com cilindro de luz, dano radiante, teste de Constituição, efeito contra metamorfos e escalonamento.
+- Diferencia Cura Ferimentos em Massa (5º círculo) de Cura em Massa / Mass Heal (9º círculo), evitando confusão entre as duas magias.
+- Contagem monitorada: D&D 5e 319/319; D&D 5.5e 338/339; total 657/658 (99,8%). Desejo continua intencionalmente fora da biblioteca.

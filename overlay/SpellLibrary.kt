@@ -2392,6 +2392,39 @@ private fun nextSpellBatch18(edition: String): List<LibrarySpell> {
 }
 
 
+
+private fun nextSpellBatch19(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Abjuração","1 ação","18 m","V, S","Instantânea","Bardo, Clérigo, Druida",
+            "Uma onda de energia restauradora se espalha a partir de um ponto visível e alcança várias criaturas.",
+            area="Esfera de 9 m de raio centrada em um ponto no alcance.",
+            damage="Cada alvo recupera 5d8 + seu modificador de habilidade de conjuração em pontos de vida.",
+            rules="Escolha até seis criaturas na esfera. Cada alvo recupera os pontos de vida indicados.",
+            up="+1d8 de cura por nível do espaço acima do 5º.")
+    ) else listOf(
+        s("5e-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Evocação","1 ação","18 m","V, S","Instantânea","Bardo, Clérigo, Druida",
+            "Uma onda de energia restauradora se espalha a partir de um ponto escolhido e alcança várias criaturas.",
+            area="Esfera de 9 m de raio centrada em um ponto no alcance.",
+            damage="Cada alvo recupera 3d8 + seu modificador de habilidade de conjuração em pontos de vida.",
+            rules="Escolha até seis criaturas na esfera. A magia não afeta Mortos-Vivos nem Constructos.",
+            up="+1d8 de cura por nível do espaço acima do 5º."),
+        s("5e-raio-lunar","Raio Lunar",2,"Evocação","1 ação","36 m","V, S, M (sementes de uma planta lunar e um fragmento de feldspato opalescente)","Concentração, até 1 minuto","Druida",
+            "Uma coluna de luz prateada desce sobre uma área e queima criaturas com energia radiante.",
+            area="Cilindro de 1,5 m de raio e 12 m de altura.",
+            damage="2d10 de dano radiante.",
+            save="Constituição; metade do dano em sucesso.",
+            rules="Uma criatura faz o teste quando entra na área pela primeira vez em um turno ou começa o turno nela. Metamorfos fazem o teste com Desvantagem; se falharem, retornam à forma original e não podem assumir outra forma até saírem da luz. Em turnos posteriores, você pode usar uma ação para mover o feixe até 18 m.",
+            up="+1d10 de dano por nível do espaço acima do 2º.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2419,7 +2452,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + nextSpellBatch18(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + nextSpellBatch18(edition) + nextSpellBatch19(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&
