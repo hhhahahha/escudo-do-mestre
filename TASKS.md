@@ -25,7 +25,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
 - Lote 1: 17 regras mecânicas detalhadas e fontes corrigidas para EEPC.
 - Lote 2: mais 11 regras mecânicas detalhadas; oito fontes corrigidas para EEPC.
-- A varredura atual encontra 34 entradas do subconjunto original ainda sem mecânicas detalhadas. Continuar por lotes pequenos, documentar fontes e compilar após cada integração.
+- A varredura atual encontra 35 entradas do subconjunto original ainda sem mecânicas detalhadas. Continuar por lotes pequenos, documentar fontes e compilar após cada integração.
 
 ## Próximas prioridades
 
