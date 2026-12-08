@@ -21,7 +21,7 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 - Em conflitos, preservar os dados mecânicos mais completos e não apagar informações específicas de uma edição.
 - Preservar os campos do modelo `LibrarySpell`, incluindo área de efeito, dano/cura, teste de resistência, ataque, mecânicas e efeitos em níveis superiores.
 - Não substituir catálogos completos por listas parciais nem remover magias adicionais ou personalizadas sem instrução explícita.
-- Para novas magias de suplementos, identificar a fonte e a edição, verificar a licença aplicável e registrar limites de cobertura. Não prometer que todos os suplementos foram cobertos sem auditoria.
+- Para novas magias de suplementos, identificar a fonte e a edição, verificar a licença aplicável e registrar limites de cobertura. Não prometer que todos os suplementos foram cobertos sem auditoria.\n- Ao manter `withVerifiedSupplementData()`, manter completos os mapeamentos de classes e de níveis superiores; não permitir que reapareçam textos genéricos como “conforme a lista oficial” ou “consulte a regra da fonte”.\n- Ao adicionar D&D Beyond Drops, manter as entradas em `ddbDrops2026SpellBatch()` e limitar as novas entradas ao ruleset 5.5e, salvo fonte oficial em contrário.\n- Tratar `higherLevels = null` como correto somente quando a fonte não trouxer escalonamento; sempre verificar a magia na fonte antes de remover ou preencher esse campo.
 - Preservar `overlay/SRD_ATTRIBUTION.txt`.
 
 ## Regras para o pipeline
