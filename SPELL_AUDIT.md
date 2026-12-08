@@ -487,7 +487,7 @@ Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência 
 ### Correções de nomenclatura
 
 - Corrigidos nomes que usavam uma tradução literal ou um rótulo antigo, incluindo **Escudo**, **Toque Necrótico**, **Luzes Dançantes**, **Prestidigitação Arcana**, **Retirada Acelerada**, **Vitalidade Vazia**, **Aprimorar Atributo**, **Passos Largos**, **Passo Sem Rastro**, **Pele-Casca**, **Escudo Ardente**, **Paralisar Pessoa**, **Paralisar Monstro**, **Reflexos**, **Nevasca**, **Destruição Divina**, **Destruição Radiante**, **Destruição Cauterizante**, **Mau Olhado**, **Palavra de Regresso**, **Dança Irresistível**, **Cárcere de Energia**, **Muralha de Energia**, **Moléstia**, **Reencarnar**, **Invocar Animais**, **Invocar Elemental** e **Invocar Feérico**.
-- Os 15 registros de D&D Beyond Drops receberam traduções editoriais em português. Como ainda não há uma tradução licenciada de referência para esses títulos no glossário SRD, o nome original em inglês foi preservado no campo `englishName`, aparece como subtítulo e continua pesquisável.
+- Os 15 registros de D&D Beyond Drops receberam traduções editoriais em português. Como esses títulos não constam do glossário SRD consultado, as versões PT-BR foram criadas editorialmente e não são apresentadas como traduções oficiais; o nome original em inglês foi preservado em `englishName`, aparece como subtítulo e continua pesquisável.
 - Os nomes em inglês dos registros padronizados também ficam guardados em `englishName`; a busca do aplicativo aceita português e inglês sem alterar o identificador persistente da magia.
 
 ### Fichas completadas
@@ -509,3 +509,4 @@ Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência 
 A segunda varredura acrescentou mais 24 aliases canônicos, chegando a 160 registros com nome PT-BR e título original em inglês. Foram corrigidos, entre outros: **Esquentar Metal**, **Tempestade Glacial**, **Lendas e Histórias**, **Identificar**, **Turvar**, **Remeter**, **Terreno Alucinatório**, **Aprimorar Atributo**, **Vínculo Telepático**, **De Carne para Pedra**, **Encontrar Armadilhas**, **Nevasca**, **Despedaçar**, **Suplício**, **Moléstia** e **Dominar Fera**.
 
 O verbete de **Sonho** também passou a explicar a espera até o alvo dormir, a condição do mensageiro em transe, a conversa e a lembrança do sonho, o encerramento voluntário e o limite de dez palavras da mensagem aterrorizante.
+- A falha do build #299 apontou três chamadas a `s(...)` no lote inicial, apesar de o helper local naquele bloco se chamar `sp(...)`. As três chamadas foram ajustadas; a compilação CI após a revisão ainda precisa confirmar a correção.

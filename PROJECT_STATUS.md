@@ -90,3 +90,4 @@ As 15 magias D&D Beyond Drops receberam traduções editoriais e mantêm o títu
 
 Esta rodada ainda exige compilação Android e revisão manual do diff antes de ser considerada validada.
 A segunda conferência de nomenclatura acrescenta 24 equivalências inglês–português do SRD; o catálogo mantém o inglês pesquisável. A regra de Sonho foi ampliada com o funcionamento do mensageiro e a condição do alvo adormecido.
+A rodada passa a totalizar 160 nomes/aliases normalizados. A documentação distingue explicitamente o glossário editorial do Pocket DM das traduções oficiais da Wizards e identifica os D&D Beyond Drops como traduções editoriais.
