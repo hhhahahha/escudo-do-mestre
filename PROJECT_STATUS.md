@@ -32,9 +32,11 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Seis lotes de revisão foram integrados à branch `main`, preenchendo 67 campos mecânicos originalmente ausentes e ampliando duas fichas com notas parciais. Os PRs #4 a #9 foram integrados; os builds #289 a #294 passaram. O lote 7, na branch `spell-mechanics-batch-07`, acrescenta regras a mais dez magias e corrige cinco fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 6, restam 22 na `main`; o lote 7 reduz o saldo projetado para **12 magias sem regras mecânicas individualizadas**.
+Os lotes editoriais anteriores foram integrados à branch `main` e seus builds CI documentados. A branch de trabalho `spell-contextual-rules-dec-2026`, baseada no lote 8, fecha o subconjunto de Xanathar acompanhado pela auditoria: uma verificação estática encontrou 94 identificadores `supp-xge-` e 94 casos correspondentes, todos atribuindo conteúdo ao campo `mechanics`.
 
-As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
+Essa branch também amplia as regras de Portal/Portão em ambas as edições, esclarece que a criatura nomeada não fica sob controle nem se torna aliada automaticamente, corrige a lista de classes do registro 2014 e completa Esfera Vitriólica e Muralha de Luz. O trabalho ainda não foi integrado à `main` e não tem build CI confirmado.
+
+As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam. A revisão editorial dos outros suplementos continua pendente.
 
 ## Artefatos gerados
 
@@ -56,4 +58,4 @@ Arquivos centrais:
 
 ## Próxima etapa
 
-Continuar a revisão editorial das fichas, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
+Revisar e integrar a branch `spell-contextual-rules-dec-2026`, executar o workflow Android e verificar o resultado real. Depois, continuar a revisão editorial das demais fontes, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
