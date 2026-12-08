@@ -3,7 +3,7 @@
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Integração:** PR #3, commit `bc1ac2b1b6018427b7404677f451d8b7df0a7e46`
+**Integrações:** PR #3 e PR #4; último merge `d91ac6cf4a5d8ffbe605259e0dd6ab1a5f68fa6e`
 
 ## 1. Contagem após as alterações
 
@@ -59,7 +59,7 @@ A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. A primeira revisão de fonte confirmou que 17 entradas desse grupo pertencem a *Elemental Evil Player's Companion* (EEPC), e o campo de fonte dessas entradas foi corrigido.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As duas primeiras rodadas confirmaram que 25 entradas desse grupo pertencem a *Elemental Evil Player's Companion* (EEPC), e corrigiram os respectivos campos de fonte.
 
 As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
@@ -82,7 +82,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 ## 7. Validação técnica
 
 - PR #3 integrado à branch `main`.
-- Workflow **Build EDM2.0 APK #284**: **sucesso**.
+- Workflow **Build EDM2.0 APK #289**: **sucesso** após a integração do PR #4.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Revisar individualmente classes, descrições e regras resumidas de cada magia contra as respectivas fontes.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 2 encontra 34 entradas restantes no subconjunto inicialmente identificado.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -119,3 +119,36 @@ A primeira rodada foi preparada na branch `spell-metadata-xge-rules-batch-01`. F
 - [Redemoinho](https://www.dndbeyond.com/spells/2409-whirlwind)
 
 Os campos detalhados agora registram, quando aplicável, áreas, dados de dano, testes, condições, deslocamentos, limites de criaturas, opções de efeito e formas de encerrar ou escapar. **Restam 46 das 63 entradas** originalmente identificadas sem mecânicas detalhadas. A revisão editorial completa continua pendente, e este lote ainda depende de compilação após integração.
+
+
+## 10. Revisão editorial de magias — lote 2
+
+A segunda rodada acrescenta resumos mecânicos a 11 registros adicionais e corrige a atribuição de fonte de oito deles para *Elemental Evil Player's Companion* (EEPC). As entradas cobertas são:
+
+- Absorver Elementos (*Absorb Elements*)
+- Criar Fogueira (*Create Bonfire*)
+- Mordida Gélida (*Frostbite*)
+- Rajada (*Gust*)
+- Onda de Maré (*Tidal Wave*)
+- Estouro Trovejante (*Thunderclap*)
+- Investidura das Chamas (*Investiture of Flame*)
+- Imolação (*Immolation*)
+- Aurora (*Dawn*)
+- Passo Distante (*Far Step*)
+- Inimigos por Toda Parte (*Enemies Abound*)
+
+As regras adicionadas detalham resistências reativas e dano no próximo ataque, gatilhos de dano em áreas persistentes, escalonamento de truques por nível de personagem, empurrões, quedas, propagação de água, efeitos de luz e cegueira, teleporte recorrente e confusão entre aliados e inimigos.
+
+Fontes oficiais consultadas no D&D Beyond:
+- [Absorb Elements](https://www.dndbeyond.com/spells/2368-absorb-elements)
+- [Create Bonfire](https://www.dndbeyond.com/spells/2373-create-bonfire)
+- [Frostbite](https://www.dndbeyond.com/spells/2382-frostbite)
+- [Gust](https://www.dndbeyond.com/spells/2383-gust)
+- [Tidal Wave](https://www.dndbeyond.com/spells/2402-tidal-wave)
+- [Thunderclap](https://www.dndbeyond.com/spells/2401-thunderclap)
+- [Investiture of Flame](https://www.dndbeyond.com/spells/2386-investiture-of-flame)
+- [Immolation](https://www.dndbeyond.com/spells/2385-immolation)
+- [D&D Beyond — Warlock 201, Far Step](https://www.dndbeyond.com/posts/1487-warlock-201-the-best-spells-for-warlocks)
+- [D&D Beyond — Basic Rules 2014, spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
+
+Após este lote, a varredura encontra **34 entradas restantes** do subconjunto original que ainda precisam de regras mecânicas detalhadas. Uma entrada desse subconjunto já possuía uma regra individualizada antes dos dois lotes; por isso o saldo não é apenas 63 menos 17 menos 11. A revisão editorial continua em andamento.
