@@ -1,0 +1,5 @@
+EDM2.0 v1.84 (versionCode 85)
+- Acrescenta 9 magias à biblioteca D&D 5e (2014): Clone, Controlar o Clima, Previsão, Muralha de Gelo, Muralha Prismática, Palavra Divina, Explosão Solar, Tsunami e Conjurar Fada.
+- Acrescenta 7 magias à biblioteca D&D 5.5e (2024): Alarme, Toque Arrepiante, Compreender Idiomas, Criar ou Destruir Água, Curar Ferimentos, Armadura de Agathys e Armas de Hadar.
+- Mantém os catálogos separados e detalha tempo, alcance, componentes, duração, classes, áreas, dano, testes de resistência, efeitos e escalonamento quando aplicável.
+- Contagem monitorada: D&D 5e 311/319; D&D 5.5e 282/339; total 593/658 (90,1%), restando 8 e 57, respectivamente.

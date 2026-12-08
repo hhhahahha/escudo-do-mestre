@@ -1981,6 +1981,90 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private fun nextSpellBatch14(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-alarme","Alarme",1,"Abjuração","1 minuto (ritual)","9 m","V, S, M (sino pequeno e fio de prata)","8 horas","Patrulheiro, Mago",
+            "Você protege uma porta, janela ou área contra intrusos, recebendo um aviso quando alguém a atravessa.",
+            area="Cubo de até 6 m de lado.",rules="Escolha um alarme audível ou mental e criaturas que não o ativarão. O alarme audível soa por 10 segundos e pode ser ouvido a até 18 m. O aviso mental chega se você estiver a até 1,6 km da área. A magia desperta você de um sono natural."),
+        s("55-toque-arrepiante","Toque Arrepiante",0,"Necromancia","1 ação","Toque","V, S","Instantânea","Feiticeiro, Bruxo, Mago",
+            "Uma mão espectral atinge uma criatura, ferindo-a com energia necrótica.",
+            damage="1d10 de dano necrótico.",attack="Ataque mágico corpo a corpo.",
+            rules="Em um acerto, o alvo não pode recuperar pontos de vida até o fim do seu próximo turno e a mão espectral se agarra a ele até lá.",
+            up="2d10 no nível 5, 3d10 no nível 11 e 4d10 no nível 17."),
+        s("55-compreender-idiomas","Compreender Idiomas",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (fuligem e sal)","1 hora","Bardo, Feiticeiro, Bruxo, Mago",
+            "Você compreende o significado literal de idiomas falados, sinalizados e escritos.",
+            rules="Você entende qualquer idioma falado ou sinalizado que ouvir. Ao tocar a superfície onde está escrito, lê cerca de uma página por minuto. A magia não decifra códigos, símbolos mágicos nem mensagens secretas que não façam parte direta de um idioma."),
+        s("55-criar-destruir-agua","Criar ou Destruir Água",1,"Transmutação","1 ação","9 m","V, S, M (uma gota de água e alguns grãos de areia)","Instantânea","Clérigo, Druida",
+            "Você cria água limpa ou remove água de um recipiente ou área.",
+            area="Recipiente ou cubo de até 3 m de lado.",
+            rules="Cria até 38 litros de água em um recipiente aberto ou faz chover em um cubo de 3 m de lado, apagando chamas expostas. Alternativamente, destrói até 38 litros de água em um recipiente aberto ou dissipa neblina em um cubo de 3 m de lado."),
+        s("55-curar-ferimentos","Curar Ferimentos",1,"Abjuração","1 ação","Toque","V, S","Instantânea","Bardo, Clérigo, Druida, Paladino, Patrulheiro",
+            "Você toca uma criatura e restaura sua vitalidade.",
+            damage="Cura 2d8 + seu modificador de habilidade de conjuração em pontos de vida.",
+            rules="A magia não tem efeito sobre Mortos-Vivos nem Constructos.",
+            up="A cura aumenta em 2d8 para cada nível do espaço acima do 1º."),
+        s("55-armadura-agathys","Armadura de Agathys",1,"Abjuração","1 ação","Pessoal","V, S, M (um copo de água)","1 hora","Bruxo",
+            "Uma proteção mágica envolve você com frio espectral e energia retaliatória.",
+            damage="5 de dano de frio ao agressor que acertar você com ataque corpo a corpo enquanto ainda tiver os PV temporários.",
+            rules="Você recebe 5 pontos de vida temporários. Enquanto possuir qualquer um deles, uma criatura que acertar você com ataque corpo a corpo sofre 5 de dano de frio.",
+            up="Os PV temporários e o dano de frio aumentam em 5 para cada nível do espaço acima do 1º."),
+        s("55-armas-hadar","Armas de Hadar",1,"Conjuração","1 ação","Pessoal","V, S","Instantânea","Bruxo",
+            "Tentáculos sombrios irrompem de você e atacam criaturas próximas.",
+            area="Esfera de 3 m de raio centrada em você.",damage="2d6 de dano necrótico.",
+            save="Força; metade do dano em sucesso.",
+            rules="Em falha, além do dano, a criatura não pode realizar Reações até o início do próximo turno dela.",
+            up="+1d6 de dano por nível do espaço acima do 1º.")
+    ) else listOf(
+        s("5e-clone","Clone",8,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 1.000 PO e recipiente selado de pelo menos 2.000 PO)","Instantânea","Mago",
+            "Você cria uma duplicata inerte de uma criatura viva para receber sua alma quando ela morrer.",
+            rules="O clone cresce e amadurece após 120 dias dentro do recipiente selado. Ele permanece inerte enquanto a criatura original viver. Quando a original morrer, sua alma pode transferir-se para o clone, desde que esteja livre e disposta; a nova forma desperta com os mesmos atributos, lembranças e personalidade, mas sem equipamento."),
+        s("5e-controlar-clima","Controlar o Clima",8,"Transmutação","10 minutos","Pessoal (raio de 8 km)","V, S, M (incenso, terra e água)","Concentração, até 8 horas","Clérigo, Druida, Mago",
+            "Você altera gradualmente as condições climáticas ao seu redor.",
+            area="Cilindro de 8 km de raio centrado em você.",
+            rules="Enquanto estiver ao ar livre, você modifica precipitação, temperatura e vento. Cada mudança leva 1d4 × 10 minutos para se completar. Quando a magia termina, o clima retorna gradualmente ao normal."),
+        s("5e-previsao","Previsão",9,"Adivinhação","1 minuto","Toque","V, S, M (uma pena de beija-flor)","8 horas","Bardo, Druida, Bruxo, Mago",
+            "Você concede a uma criatura uma percepção sobrenatural dos acontecimentos futuros.",
+            rules="O alvo não pode ser Surpreendido e tem Vantagem em jogadas de ataque, testes de habilidade e testes de resistência. Outras criaturas têm Desvantagem nas jogadas de ataque contra o alvo durante a duração."),
+        s("5e-muralha-gelo","Muralha de Gelo",6,"Evocação","1 ação","36 m","V, S, M (um pequeno fragmento de quartzo)","Concentração, até 10 minutos","Mago",
+            "Uma barreira de gelo sólido surge em uma forma escolhida.",
+            area="Parede de até dez painéis de 3 m × 3 m ou uma cúpula hemisférica de até 6 m de raio.",
+            damage="10d6 de dano de frio ao surgir; 5d6 de dano de frio ao atravessar uma seção de gelo.",
+            save="Destreza; metade do dano inicial em sucesso.",
+            rules="Criaturas na área da parede quando ela surge fazem o teste de resistência. A parede bloqueia a passagem e pode ser destruída por dano; quando uma seção é rompida, o ar gélido causa dano a criaturas que tentem atravessá-la."),
+        s("5e-muralha-prismatica","Muralha Prismática",9,"Abjuração","1 ação","18 m","V, S","10 minutos","Mago",
+            "Uma parede opaca de luz multicolorida forma sete camadas protetoras.",
+            area="Parede de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura, ou uma esfera de até 9 m de diâmetro.",
+            rules="As sete camadas possuem cores e efeitos próprios. Cada camada exige um método específico para ser destruída, como dano de um tipo determinado ou uma magia apropriada. Criaturas que tentem atravessá-la sofrem os efeitos das camadas ainda existentes, que podem causar dano elemental, cegueira, petrificação ou banimento."),
+        s("5e-palavra-divina","Palavra Divina",7,"Evocação","1 ação bônus","9 m","V","Instantânea","Clérigo",
+            "Você profere uma palavra sagrada que afeta criaturas à sua escolha dentro do alcance.",
+            area="Qualquer número de criaturas escolhidas no alcance.",save="Carisma; sucesso: a criatura não sofre os efeitos.",
+            rules="Em falha, o efeito depende dos PV atuais: até 50, Surda por 1 minuto; até 40, também Amedrontada por 1 minuto; até 30, também Atordoada por 1 rodada; até 20, morre. Celestiais, Elementais, Fadas e Corruptores que falhem com 20 PV ou menos são enviados ao plano de origem em vez de morrer."),
+        s("5e-explosao-solar","Explosão Solar",8,"Evocação","1 ação","45 m","V, S, M (fogo e um pedaço de pedra-do-sol)","Instantânea","Druida, Feiticeiro, Mago",
+            "Uma esfera de luz solar intensa explode no ponto escolhido.",
+            area="Esfera de 18 m de raio.",damage="12d6 de dano radiante.",
+            save="Constituição; metade do dano em sucesso.",
+            rules="Criaturas que falhem no teste também ficam Cegas por 1 minuto, podendo repetir o teste de resistência ao final de cada turno para encerrar a condição. A luz dissipa escuridão criada por magia na área."),
+        s("5e-tsunami","Tsunami",8,"Conjuração","1 minuto","1,6 km","V, S","Concentração, até 6 rodadas","Druida",
+            "Uma enorme muralha de água avança pelo campo de batalha.",
+            area="Parede de até 90 m de comprimento, 90 m de altura e 15 m de espessura.",
+            damage="6d10 de dano de concussão quando surge; 5d10 quando uma criatura é atingida pela parede em rodadas seguintes.",
+            save="Força; metade do dano em sucesso.",
+            rules="Quando surge, criaturas na área fazem o teste. A parede avança 15 m para longe de você no início de cada turno. Criaturas Enormes ou menores dentro dela ou em seu caminho repetem o teste, sofrendo dano e podendo ser arrastadas. Ao fim de cada rodada, sua altura diminui 15 m."),
+        s("5e-conjurar-fada","Conjurar Fada",6,"Conjuração","1 minuto","27 m","V, S","Concentração, até 1 hora","Druida, Bruxo",
+            "Você invoca uma criatura feérica para lutar ao seu lado.",
+            rules="A criatura surge em um espaço desocupado visível e obedece aos seus comandos verbais. O Mestre escolhe as estatísticas de uma criatura Feérica de ND 6 ou inferior. Se sua concentração terminar, a criatura não desaparece automaticamente e pode deixar de obedecer.",
+            up="Ao usar um espaço de 7º, 8º ou 9º círculo, o ND máximo da criatura aumenta para 7, 8 ou 9, respectivamente.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2008,7 +2092,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

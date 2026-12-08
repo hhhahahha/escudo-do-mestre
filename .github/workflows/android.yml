@@ -24,7 +24,6 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
-          set -x
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
             echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
@@ -340,14 +339,30 @@ jobs:
           grep -Fq '55-encontrar-familiar' "$SPELLS"
           grep -Fq '55-porta-dimensional' "$SPELLS"
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
+          grep -Fq '55-alarme' "$SPELLS"
+          grep -Fq '55-toque-arrepiante' "$SPELLS"
+          grep -Fq '55-compreender-idiomas' "$SPELLS"
+          grep -Fq '55-criar-destruir-agua' "$SPELLS"
+          grep -Fq '55-curar-ferimentos' "$SPELLS"
+          grep -Fq '55-armadura-agathys' "$SPELLS"
+          grep -Fq '55-armas-hadar' "$SPELLS"
+          grep -Fq '5e-clone' "$SPELLS"
+          grep -Fq '5e-controlar-clima' "$SPELLS"
+          grep -Fq '5e-previsao' "$SPELLS"
+          grep -Fq '5e-muralha-gelo' "$SPELLS"
+          grep -Fq '5e-muralha-prismatica' "$SPELLS"
+          grep -Fq '5e-palavra-divina' "$SPELLS"
+          grep -Fq '5e-explosao-solar' "$SPELLS"
+          grep -Fq '5e-tsunami' "$SPELLS"
+          grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 84' "$GRADLE" || {
-            echo "::error::versionCode 80 nao encontrado."
+          grep -Fq 'versionCode = 85' "$GRADLE" || {
+            echo "::error::versionCode 85 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.83"' "$GRADLE" || {
-            echo "::error::versionName 1.80 nao encontrado."
+          grep -Fq 'versionName = "1.84"' "$GRADLE" || {
+            echo "::error::versionName 1.84 nao encontrado."
             exit 1
           }
 
@@ -414,7 +429,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.83 concluida."
+          echo "Auditoria EDM2.0 v1.84 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -467,20 +482,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.83.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.84.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.83
+          name: EDM2.0-APK-v1.84
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.83
-          path: EDM2.0-PROJETO-FONTE-v1.83.zip
+          name: EDM2.0-PROJETO-FONTE-v1.84
+          path: EDM2.0-PROJETO-FONTE-v1.84.zip
           if-no-files-found: error
           
