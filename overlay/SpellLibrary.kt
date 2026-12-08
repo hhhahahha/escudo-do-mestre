@@ -951,7 +951,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Uma luz solar brilhante irrompe em um raio de 18 m. Cada criatura na área faz teste de Constituição; em falha, sofre 12d6 de dano radiante e fica Cega por 1 minuto; em sucesso, sofre metade do dano e não fica Cega. Mortos-vivos e gosmas fazem o teste com Desvantagem. Uma criatura Cega pela magia repete o teste no fim de cada turno, encerrando a cegueira em sucesso. A magia dissipa a escuridão mágica na área."
         )
         "supp-xge-farstep" -> result.copy(
-            mechanics = "Até a magia terminar, você pode usar uma ação bônus em cada um dos seus turnos para se teleportar até 18 m para um espaço desocupado que possa ver. O teleporte não exige que você atravesse o espaço entre a origem e o destino."
+            mechanics = "Até a magia terminar, você pode usar uma ação bônus em cada um dos seus turnos para se teleportar até 18 m para um espaço desocupado que possa ver."
         )
         "supp-xge-enemiesabound" -> result.copy(
             mechanics = "Uma criatura faz um teste de resistência de Inteligência. Em falha, ela perde a capacidade de distinguir amigos de inimigos e passa a considerar todas as criaturas como adversárias. Sempre que escolher outra criatura como alvo de um ataque, magia ou habilidade, deve selecionar aleatoriamente entre as criaturas que consegue ver dentro do alcance daquela ação. Se uma criatura provocar um ataque de oportunidade do alvo, ele deve realizá-lo se puder. No fim de cada turno do alvo, ele repete o teste de Inteligência, encerrando o efeito em sucesso."
