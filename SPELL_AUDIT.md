@@ -458,3 +458,23 @@ Fontes consultadas:
 - [D&D Beyond — Cloudkill](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — Dominate Monster e Dominate Person](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 
+
+
+## 20. Oitava rodada de revisão exclusiva da 5.5e — magias de alto círculo
+
+Esta rodada revisou seis registros de D&D 5.5e e comparou os resumos com o SRD 5.2.1. Nenhuma ficha da edição 2014 foi modificada.
+
+- **Globo de Invulnerabilidade:** especifica a Emanação imóvel de 3 m, que magias de 5º círculo ou inferior conjuradas de fora não afetam criaturas/objetos na área e que a região é excluída de áreas de efeito. Completa a progressão: cada nível do espaço acima do 6º bloqueia um círculo adicional.
+- **Desintegrar:** atualiza as duas declarações duplicadas. Detalha o teste de Destreza, o dano 10d6 + 40, a desintegração do alvo e de itens não mágicos quando reduzido a 0 PV, a possibilidade de retorno apenas por Ressurreição Verdadeira ou Desejo, a destruição automática de objetos Grandes ou menores e a destruição de uma porção de 3 m cúbicos de objetos Enormes ou maiores.
+- **Inverter a Gravidade:** atualiza as duas declarações duplicadas. Explica a queda para cima, o impacto em tetos/objetos ancorados, a suspensão no topo do cilindro e a queda de retorno ao fim da magia.
+- **Jaula de Força:** detalha a diferença entre jaula e caixa sólida, dimensões, barras, criaturas parcialmente dentro, bloqueio de matéria/magias na caixa, teste de Carisma para teleporte/viagem planar, bloqueio do Plano Etéreo e imunidade a Dissipar Magia.
+- **Tempestade de Fogo:** remove uma restrição antiga sobre estruturas que não consta na regra 2024. Mantém até dez cubos contíguos, teste de Destreza, dano de 7d10 e ignição de objetos inflamáveis que não estejam sendo vestidos ou carregados.
+- **Terremoto:** atualiza as duas declarações duplicadas. Completa os testes recorrentes no momento da conjuração e ao fim dos turnos, as fissuras 1d6, a queda nelas, o dano periódico a estruturas, o colapso e o teste para escapar de escombros.
+
+A conferência estática verificou os seis registros e as duplicatas de Desintegrar, Inverter a Gravidade e Terremoto. Não houve build CI nem teste dentro do Android nesta rodada.
+
+Fontes consultadas:
+- [D&D Beyond — Globe of Invulnerability e Disintegrate](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Reverse Gravity, Forcecage e Fire Storm](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Earthquake](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
