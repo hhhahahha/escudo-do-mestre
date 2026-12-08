@@ -1,53 +1,82 @@
-# Quadro de continuidade
+# Estado atual do projeto — Escudo do Mestre
 
-**Revisado em:** 8 de dezembro de 2026  
-**Versão-base:** EDM2.0 v1.96  
-**Último build confirmado em `main`:** workflow #294, sucesso  
-**Último merge documentado em `main`:** `b681b4dbabb953cfd64eca7536a0b1cc9252267f`
+**Última revisão:** 8 de dezembro de 2026  
+**Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
+**Branch principal:** `main`  
+**Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
+**Último merge em `main`:** `b681b4dbabb953cfd64eca7536a0b1cc9252267f`  
+**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9)
 
-A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
+## Situação
 
-## Concluído e validado
+A correção da biblioteca está integrada à branch `main`. Os workflows **#289 a #293** concluíram com sucesso após os PRs #4 a #8. O workflow #293, após o PR #8, concluiu com sucesso a compilação, assinatura e empacotamento.
 
-- [x] Identificar o repositório ativo, a branch principal, o projeto-base ZIP e o mecanismo de overlay.
-- [x] Adicionar 15 magias oficiais de D&D Beyond Drops somente à biblioteca 5.5e.
-- [x] Substituir 215 marcadores provisórios de classe por mapeamentos específicos de magia e suplemento.
-- [x] Substituir 92 instruções genéricas de níveis superiores por progressões individualizadas.
-- [x] Completar os registros de *Ravenous Void*, *Life Transference*, *Galder's Tower* e *Galder's Speedy Courier*.
-- [x] Incorporar erratas de Xanathar para *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.
-- [x] Integrar as correções iniciais em `main` pelo PR #3.
-- [x] Integrar o primeiro lote de regras e fontes de magias por meio do PR #4.
-- [x] Compilar o APK após o PR #4 no workflow #289.
-- [x] Integrar o segundo lote de regras por meio do PR #5.
-- [x] Confirmar o build #290 após o PR #5.
-- [x] Compilar o APK assinado e verificar a assinatura no workflow #288.
-- [x] Gerar e salvar os artefatos APK e projeto-fonte.
+Etapas confirmadas:
+- Extração e auditoria do projeto.
+- Configuração Gradle.
+- Compilação Kotlin e construção do APK assinado.
+- Verificação do APK e da assinatura.
+- Empacotamento e salvamento dos artefatos.
 
-## Em andamento — revisão editorial
+## Biblioteca de magias
 
-- A auditoria corrigida partiu de 89 pendências reais no subconjunto `supp-xge-`.
-- Os lotes seguintes completaram as fichas em etapas; a branch `spell-contextual-rules-dec-2026` registra o fechamento do subconjunto: 94 identificadores XGE têm casos próprios com conteúdo em `mechanics`.
-- A mesma branch detalha os quatro registros Portal/Portão e completa Esfera Vitriólica e Muralha de Luz, além de corrigir a lista de classes do registro 2014.
-- Um lote adicional, também restrito à 5.5e, detalha Marca do Caçador, Imagem Espelhada, Esfera Flamejante, Raio Lunar, Padrão Hipnótico e Medo conforme o SRD 5.2.1.
-- Um lote posterior, restrito a IDs `55-`, corrige ou amplia Flecha Ácida, Mensageiro Animal, Queda Suave, Convocar Familiar, Forma Gasosa, Respingos Ácidos e Círculo da Morte conforme o SRD 5.2.1.
-- Uma terceira rodada 5.5e corrige Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar conforme as regras de 2024.
-- Uma quarta rodada, limitada à 5.5e, corrige Escuridão, Visão no Escuro, Luz do Dia, Sugestão, Encontrar Montaria e Muralha de Fogo conforme o SRD 5.2.1.
-- Uma quinta rodada, também exclusiva da 5.5e, completa Contramágica, Convocar Familiar, Encontrar Montaria, Animar Mortos e Animar Objetos; uma conferência final corrige Santuário.
-- Uma sexta rodada, exclusiva da 5.5e, completa Conjurar Animais, Conjurar Elemental, Conjurar Elementais Menores e Conjurar Celestial; também adiciona Conjurar Feérico, ausente do catálogo.
-- Uma sétima rodada 5.5e corrige Compulsão, Tentáculos Negros, Névoa Mortal, Dominar Monstro e Dominar Pessoa, incluindo as duas declarações duplicadas de algumas magias.
-- A auditoria estática encontrou e tratou as três entradas 5.5e sem regras mecânicas explícitas no campo próprio. O restante da edição ainda precisa de revisão editorial; esta branch aguarda compilação CI e testes no aplicativo.
+Após a deduplicação atual:
+- D&D 5e (2014): **485 magias únicas**.
+- D&D 5.5e (2024): **566 magias únicas**.
 
-## Próximas prioridades
+A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e; substitui os 215 marcadores genéricos de classe por mapeamentos específicos; e dá regras individualizadas às 92 entradas que antes exibiam progressão genérica em níveis superiores.
 
-- [ ] Integrar/revisar a branch `spell-contextual-rules-dec-2026` e executar o workflow Android; confirmar build antes de declarar validação.
-- [ ] Continuar a revisão editorial da biblioteca 5.5e, confrontando classes, componentes, descrição, efeitos, exceções e progressões com as fontes de 2024.
-- [ ] Planejar e implementar a biblioteca oficial como pacote compacto opcional: download sob demanda, leitura offline, verificação de versão/hash, atualização atômica e remoção sem apagar magias personalizadas.
-- [ ] Separar os dados da biblioteca 5.5e do Kotlin/APK; validar tamanho real do pacote e testar download, falha de rede, atualização e remoção antes de publicar.
-- [ ] Remover 50 declarações redundantes na fonte 5e e 48 na fonte 5.5e, preservando dados completos e diferenças entre edições.
-- [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion*, separando o conteúdo crossover.
-- [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
-- [ ] Instalar e testar o APK em dispositivo ou emulador.
+Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
 
-## Regra de manutenção
+A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
 
-Marcar uma tarefa como concluída somente depois de validar o resultado. Não declarar a biblioteca completa enquanto houver fontes oficiais pendentes ou conteúdo não revisado.
+## Revisão editorial em andamento
+
+Os lotes editoriais anteriores foram integrados à branch `main` e seus builds CI documentados. A branch de trabalho `spell-contextual-rules-dec-2026`, baseada no lote 8, fecha o subconjunto de Xanathar acompanhado pela auditoria: uma verificação estática encontrou 94 identificadores `supp-xge-` e 94 casos correspondentes, todos atribuindo conteúdo ao campo `mechanics`.
+
+Essa branch também amplia as regras de Portal/Portão em ambas as edições, esclarece que a criatura nomeada não fica sob controle nem se torna aliada automaticamente, corrige a lista de classes do registro 2014 e completa Esfera Vitriólica e Muralha de Luz. O trabalho ainda não foi integrado à `main` e não tem build CI confirmado.
+
+O lote adicional desta revisão foi limitado à 5.5e e não alterou registros 2014. Corrige ou amplia Flecha Ácida, Mensageiro Animal, Queda Suave, Convocar Familiar, Forma Gasosa, Respingos Ácidos e Círculo da Morte com base no SRD 5.2.1. A auditoria identificou e tratou as três entradas 5.5e sem regra mecânica explícita no campo próprio; a revisão editorial dos demais registros continua pendente.
+
+Uma segunda rodada, também limitada à 5.5e e sem alterações na edição 2014, completa Marca do Caçador, Imagem Espelhada, Esfera Flamejante, Raio Lunar, Padrão Hipnótico e Medo conforme o SRD 5.2.1.
+
+Uma terceira rodada, também exclusiva da 5.5e, alinha Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar às regras de 2024. Foram corrigidas classes, duração, comandos, efeitos de área, detalhes de movimento, restrições e progressões.
+
+Uma quarta rodada, exclusiva da 5.5e, atualiza Escuridão, Visão no Escuro, Luz do Dia, Sugestão, Encontrar Montaria e Muralha de Fogo. Uma quinta rodada completa Contramágica, Convocar Familiar, Encontrar Montaria, Animar Mortos e Animar Objetos. A conferência final também corrigiu Santuário para manter o encerramento do efeito e limitar o teste de cada atacante a uma vez por turno.
+
+As alterações não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam. A branch ainda precisa de build CI e testes no aplicativo.
+
+## Artefatos gerados
+
+- Último conjunto totalmente confirmado: workflow #294, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
+- Workflow #293: APK assinado e projeto-fonte empacotado; encerramento do job ainda em andamento.
+
+Os artefatos confirmados estão na página do [workflow #294](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48149100473).
+
+## Arquitetura de atualização
+
+A raiz do repositório não é a árvore Android extraída. O workflow usa `EDM2.0.zip` como projeto-base e aplica as alterações persistentes de `overlay/`.
+
+Arquivos centrais:
+- `EDM2.0.zip`: projeto-base utilizado na compilação.
+- `overlay/SpellLibrary.kt`: fonte canônica da biblioteca.
+- `overlay/spell-libraries.patch`: integração da tela na `MainActivity.kt`.
+- `overlay/apply-update.sh`: aplica o patch e substitui os arquivos overlay.
+- `.github/workflows/android.yml`: validação, compilação, assinatura e geração dos artefatos.
+
+## Evolução arquitetural planejada
+
+A biblioteca oficial ainda está embutida em `overlay/SpellLibrary.kt`. Foi registrada a direção de migrá-la para pacotes de dados compactados e opcionais, baixáveis por edição, com consulta offline, atualização validada por versão/hash e remoção pelo usuário. As magias personalizadas deverão permanecer independentes. **Esse fluxo ainda não foi implementado** e não deve ser apresentado como recurso disponível.
+
+## Próxima etapa
+
+Revisar e integrar a branch `spell-contextual-rules-dec-2026`, executar o workflow Android e verificar o resultado real. Continuar a revisão editorial da biblioteca 5.5e, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
+
+
+Uma sexta rodada da auditoria 5.5e revisa Conjurar Animais, Conjurar Elemental, Conjurar Elementais Menores e Conjurar Celestial, além de adicionar Conjurar Feérico, que ainda não constava no catálogo. As duplicatas de Conjurar Animais e Conjurar Elemental também foram atualizadas.
+
+Uma sétima rodada revisa Compulsão, Tentáculos Negros, Névoa Mortal, Dominar Monstro e Dominar Pessoa, completando gatilhos de turno, testes de resistência, movimento, dano persistente, comandos e regras de Reação.
+
+Uma oitava rodada detalha Globo de Invulnerabilidade, Desintegrar, Inverter a Gravidade, Jaula de Força, Tempestade de Fogo e Terremoto. As correções incluem barreiras contra magia, regras de desintegração, fuga de prisões, ignição e efeitos de fissuras e colapso estrutural. Todos esses lotes permaneceram restritos aos registros `55-`; nenhum deles alterou fichas 2014.
+
+A branch `spell-contextual-rules-dec-2026` contém as atualizações editoriais adicionais e ainda aguarda compilação CI e testes funcionais. A biblioteca opcional compactada continua sendo uma proposta arquitetural, ainda não implementada.
