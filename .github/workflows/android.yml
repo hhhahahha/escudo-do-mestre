@@ -149,37 +149,37 @@ jobs:
           grep -Fq '"55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra")' "$SPELLS"
           grep -Fq '"5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas")' "$SPELLS"
           grep -Fq '"5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera")' "$SPELLS"
-          grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-animar-objetos" to ("Animate Objects" to "Animar Objetos")"; exit 1; }
-          grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-animar-mortos" to ("Animate Dead" to "Animar Mortos")"; exit 1; }
-          grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")"; exit 1; }
-          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")"; exit 1; }
-          grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")"; exit 1; }
-          grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-escuridao" to ("Darkness" to "Escuridão")"; exit 1; }
-          grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")"; exit 1; }
-          grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-luz-do-dia" to ("Daylight" to "Luz do Dia")"; exit 1; }
-          grep -Fq '"55-porta-dimensional" to ("Dimension Door" to "Porta Dimensional")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-porta-dimensional" to ("Dimension Door" to "Porta Dimensional")"; exit 1; }
-          grep -Fq '"55-disfarcar-se" to ("Disguise Self" to "Disfarçar-se")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-disfarcar-se" to ("Disguise Self" to "Disfarçar-se")"; exit 1; }
-          grep -Fq '"55-emaranhar" to ("Entangle" to "Emaranhar")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-emaranhar" to ("Entangle" to "Emaranhar")"; exit 1; }
-          grep -Fq '"55-medo" to ("Fear" to "Medo")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-medo" to ("Fear" to "Medo")"; exit 1; }
-          grep -Fq '"55-queda-suave" to ("Feather Fall" to "Queda Suave")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-queda-suave" to ("Feather Fall" to "Queda Suave")"; exit 1; }
-          grep -Fq '"55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")"; exit 1; }
-          grep -Fq '"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")"; exit 1; }
-          grep -Fq '"55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas")"; exit 1; }
-          grep -Fq '"55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante")"; exit 1; }
-          grep -Fq '"55-nevoa" to ("Fog Cloud" to "Névoa Obscurecente")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-nevoa" to ("Fog Cloud" to "Névoa Obscurecente")"; exit 1; }
-          grep -Fq '"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")"; exit 1; }
-          grep -Fq '"55-gordura" to ("Grease" to "Graxa")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-gordura" to ("Grease" to "Graxa")"; exit 1; }
-          grep -Fq '"55-raio-guia" to ("Guiding Bolt" to "Raio Guia")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-raio-guia" to ("Guiding Bolt" to "Raio Guia")"; exit 1; }
-          grep -Fq '"55-palavra-curativa" to ("Healing Word" to "Palavra Curativa")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-palavra-curativa" to ("Healing Word" to "Palavra Curativa")"; exit 1; }
-          grep -Fq '"55-retaliacao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-retaliacao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica")"; exit 1; }
-          grep -Fq '"55-marca-do-cacador" to ("Hunter's Mark" to "Marca do Caçador")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-marca-do-cacador" to ("Hunter's Mark" to "Marca do Caçador")"; exit 1; }
-          grep -Fq '"55-padrao-hipnotico" to ("Hypnotic Pattern" to "Padrão Hipnótico")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-padrao-hipnotico" to ("Hypnotic Pattern" to "Padrão Hipnótico")"; exit 1; }
-          grep -Fq '"55-infligir-ferimentos" to ("Inflict Wounds" to "Infligir Ferimentos")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-infligir-ferimentos" to ("Inflict Wounds" to "Infligir Ferimentos")"; exit 1; }
-          grep -Fq '"55-levitacao" to ("Levitate" to "Levitação")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-levitacao" to ("Levitate" to "Levitação")"; exit 1; }
-          grep -Fq '"55-relampago-linha" to ("Lightning Bolt" to "Relâmpago")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-relampago-linha" to ("Lightning Bolt" to "Relâmpago")"; exit 1; }
-          grep -Fq '"55-raio-lunar" to ("Moonbeam" to "Raio Lunar")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-raio-lunar" to ("Moonbeam" to "Raio Lunar")"; exit 1; }
-          grep -Fq '"55-desfoque" to ("Blur" to "Turvar")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-desfoque" to ("Blur" to "Turvar")"; exit 1; }
-          grep -Fq '"55-identificar" to ("Identify" to "Identificar")' "$SPELLS" || { echo "::error::Nome 5.5e ausente ou incorreto: "55-identificar" to ("Identify" to "Identificar")"; exit 1; }
+          grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-porta-dimensional" to ("Dimension Door" to "Porta Dimensional")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-disfarcar-se" to ("Disguise Self" to "Disfarçar-se")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-emaranhar" to ("Entangle" to "Emaranhar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-medo" to ("Fear" to "Medo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-queda-suave" to ("Feather Fall" to "Queda Suave")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-nevoa" to ("Fog Cloud" to "Névoa Obscurecente")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-gordura" to ("Grease" to "Graxa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-guia" to ("Guiding Bolt" to "Raio Guia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-palavra-curativa" to ("Healing Word" to "Palavra Curativa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-retaliacao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq "\"55-marca-do-cacador\" to (\"Hunter's Mark\" to \"Marca do Caçador\")" "$SPELLS" || { echo "::error::Alias de Marca do Caçador ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-padrao-hipnotico" to ("Hypnotic Pattern" to "Padrão Hipnótico")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-infligir-ferimentos" to ("Inflict Wounds" to "Infligir Ferimentos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-levitacao" to ("Levitate" to "Levitação")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-relampago-linha" to ("Lightning Bolt" to "Relâmpago")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-lunar" to ("Moonbeam" to "Raio Lunar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-desfoque" to ("Blur" to "Turvar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-identificar" to ("Identify" to "Identificar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq 'Imunidades a dano de veneno e psíquico' "$SPELLS"
           grep -Fq 'O mensageiro pode sair do transe quando quiser' "$SPELLS"
           grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
