@@ -2791,7 +2791,7 @@ private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
             damage="Luz Solarizante: 6d12 de dano radiante. Luz Curativa: cura 4d12 + seu modificador de conjuração.",
             save="Destreza; metade do dano radiante em sucesso.",
             rules="Para cada criatura que você possa ver no cilindro quando a magia surge, escolha Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 radiante, sucesso: metade). O cilindro emite Luz Plena. Quando você se move em seu turno, também pode mover o cilindro até 9 m. Sempre que o cilindro se move para o espaço de uma criatura visível ou uma criatura visível entra nele ou termina o turno ali, você pode banhá-la em uma das luzes. Uma criatura só pode ser afetada uma vez por turno.",
-            up="+1d12 para a cura e para o dano por nível do espaço acima do 7º.")
+            up="+1d12 para a cura e para o dano por nível do espaço acima do 7º."),
         s("55-conjurar-feerico","Conjurar Feérico",6,"Conjuração","1 ação","18 m","V, S","Concentração, até 10 minutos","Druida",
             "Você invoca um espírito Médio do Feywild em um espaço desocupado que possa ver dentro do alcance. Ele assume a aparência de uma criatura Feérica à sua escolha.",
             area="Espírito Médio em espaço desocupado dentro do alcance.",
