@@ -96,3 +96,8 @@ A rodada passa a totalizar 160 nomes/aliases normalizados. A documentação dist
 ## Décima rodada — branch em preparação
 
 A branch `fix/spell-library-kotlin-ptbr-197` corrige a falha de compilação Kotlin identificada no workflow #301, detalha o bloco de estatísticas de Animar Objetos e amplia para 190 o mapa acumulado de nomes/aliases PT-BR e inglês. A proposta prepara o app para EDM2.0 v1.97 / versionCode 98. Ela ainda depende de revisão, integração na `main` e resultado positivo do workflow; até essa confirmação, não há APK v1.97 validado.
+
+
+## Décima primeira rodada — correção de Identificar 2024
+
+A branch `fix/identify-2024-data-198` corrige o componente material e amplia o texto de regras de **Identificar**, conforme o SRD 5.2.1. A versão candidata passa a EDM2.0 v1.98 / versionCode 99. A compilação e a assinatura desta nova candidata permanecem pendentes da CI após a integração.
