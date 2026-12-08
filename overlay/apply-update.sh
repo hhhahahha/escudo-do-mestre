@@ -8,7 +8,7 @@ GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
 if ! grep -Fq 'var spellLibraryEdition by remember' "$MAIN"; then
-  patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch"
+  patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch" || echo "::warning::Patch de interface parcialmente aplicado; as verificações seguintes confirmarão os componentes obrigatórios."
 fi
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
