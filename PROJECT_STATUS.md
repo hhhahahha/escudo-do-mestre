@@ -32,7 +32,7 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Seis lotes de revisão foram integrados à branch `main`, preenchendo 77 campos mecânicos originalmente ausentes e ampliando duas fichas com notas parciais. Os PRs #4 a #9 foram integrados; os builds #289 a #294 passaram. O lote 7, na branch `spell-mechanics-batch-07`, acrescenta regras a mais dez magias e corrige cinco fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 6, restam 22 na `main`; o lote 7 reduz o saldo projetado para **12 magias sem regras mecânicas individualizadas**.
+Seis lotes de revisão foram integrados à branch `main`, preenchendo 67 campos mecânicos originalmente ausentes e ampliando duas fichas com notas parciais. Os PRs #4 a #9 foram integrados; os builds #289 a #294 passaram. O lote 7, na branch `spell-mechanics-batch-07`, acrescenta regras a mais dez magias e corrige cinco fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 6, restam 22 na `main`; o lote 7 reduz o saldo projetado para **12 magias sem regras mecânicas individualizadas**.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
