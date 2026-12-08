@@ -679,7 +679,7 @@ private val verifiedSupplementUpcasting = mapOf(
     "supp-xge-thunderstep" to "O dano trovejante aumenta em 1d10 por espaço acima do 3º.",
     "supp-xge-tinyservant" to "Você anima dois objetos adicionais por espaço acima do 3º.",
     "supp-xge-vitriolicsphere" to "O dano ácido inicial aumenta em 2d4 por espaço acima do 4º.",
-    "supp-xge-walloflight" to "O dano do feixe aumenta em 1d8 por espaço acima do 5º.",
+    "supp-xge-walloflight" to "O dano causado pela magia aumenta em 1d8 por espaço acima do 5º.",
 
     // Tasha's Cauldron of Everything
     "supp-tce-intellectfortress" to "Você pode afetar uma criatura adicional por espaço acima do 3º; os alvos devem ficar a até 9 m uns dos outros.",
@@ -1241,6 +1241,21 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-xge-tinyservant" -> result.copy(
             mechanics = "Toque um objeto não mágico Minúsculo que não esteja preso a outro objeto ou superfície nem sendo carregado por outra criatura. Ele ganha braços e pernas e se torna um construto sob seu controle até a magia terminar ou chegar a 0 PV. Como ação bônus, você pode comandá-lo mentalmente se estiver a até 36 m; pode comandar qualquer quantidade de servos criados por esta magia com a mesma ordem. Você escolhe a ação e o movimento do próximo turno ou dá uma instrução geral. Sem ordens, o servo apenas se defende de criaturas hostis; uma instrução continua até ser concluída. Quando chega a 0 PV, retorna à forma de objeto, e qualquer dano excedente passa para o objeto original."
+        )
+        "supp-xge-vitriolicsphere" -> result.copy(
+            components = "V, S, M (uma gota de bile de lesma gigante)",
+            areaOfEffect = "Esfera de 6 m de raio centrada no ponto escolhido",
+            damageOrHealing = "10d4 de dano ácido inicial + 5d4 no final do próximo turno do alvo; em sucesso: metade do dano inicial e nenhum dano posterior",
+            savingThrow = "Destreza; falha: dano inicial e dano posterior; sucesso: metade do dano inicial, sem dano posterior",
+            mechanics = "Você aponta para um local dentro do alcance; uma esfera luminosa de ácido voa até lá e explode. Cada criatura em uma esfera de 6 m de raio faz um teste de resistência de Destreza. Em falha, sofre 10d4 de dano ácido e sofre mais 5d4 no final do próprio próximo turno. Em sucesso, sofre apenas metade dos 10d4 iniciais e não sofre o dano posterior."
+        )
+        "supp-xge-walloflight" -> result.copy(
+            components = "V, S, M (um espelho de mão)",
+            areaOfEffect = "Parede de até 18 m de comprimento, 3 m de altura e 1,5 m de espessura; pode ser orientada livremente ou flutuar",
+            damageOrHealing = "4d8 de dano radiante ao surgir, ao terminar o turno na parede ou no acerto do feixe",
+            savingThrow = "Constituição; falha ao surgir: dano total e Cego por 1 minuto; sucesso: metade do dano e não fica Cego",
+            attack = "Ataque mágico à distância com o feixe; alvo visível a até 18 m da parede",
+            mechanics = "Uma parede cintilante de luz brilhante surge na orientação escolhida, podendo ficar suspensa ou apoiada em superfície sólida. Ela bloqueia a linha de visão, mas criaturas e objetos podem atravessá-la; emite Luz Plena em 36 m e Penumbra por mais 36 m. Quando surge, cada criatura em sua área faz um teste de Constituição: em falha, sofre 4d8 de dano radiante e fica Cega por 1 minuto; em sucesso, sofre metade do dano e não fica Cega. Uma criatura Cega pela magia pode repetir o teste ao final de cada turno, encerrando a condição em sucesso. Uma criatura que termine o turno na área da parede sofre 4d8 de dano radiante. Enquanto a magia durar, você pode usar uma ação para disparar um feixe contra uma criatura que possa ver a até 18 m da parede: faça um ataque mágico à distância; em acerto, causa 4d8 de dano radiante. Acerte ou erre, o comprimento da parede diminui em 3 m; quando chegar a 0 m, a magia termina."
         )
         else -> result
     }
