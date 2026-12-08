@@ -32,7 +32,7 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-A primeira rodada de revisão individual de Xanathar foi preparada na branch `spell-metadata-xge-rules-batch-01`. Foram acrescentadas regras mecânicas detalhadas a **17 das 63 magias** que antes não tinham um resumo próprio de efeitos e regras. Permanecem 46 entradas desse grupo para revisão. A rodada está em revisão de código; ainda não foi validada por uma nova compilação do APK.
+A primeira rodada de revisão individual de magias da Elemental Evil Player's Companion foi preparada na branch `spell-metadata-xge-rules-batch-01`. Foram acrescentadas regras mecânicas detalhadas a **17 das 63 entradas** que antes não tinham um resumo próprio de efeitos e regras. Permanecem 46 entradas desse grupo para revisão. A rodada está em revisão de código; ainda não foi validada por uma nova compilação do APK.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
