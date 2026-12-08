@@ -39,9 +39,9 @@ As alterações preservam a edição 5e/2014, não criam uma nova versão do apl
 ## Artefatos gerados
 
 - APK assinado: workflow #288, artefato `EDM2.0-APK-v1.96`.
-- Projeto-fonte: workflow #284, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
+- Projeto-fonte: workflow #288, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
 
-Os artefatos estão disponíveis na página do [workflow #284](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48142447858).
+Os artefatos estão disponíveis na página do [workflow #288](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48142447858).
 
 ## Arquitetura de atualização
 
