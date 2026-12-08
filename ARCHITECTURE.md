@@ -55,6 +55,25 @@ O arquivo também contém:
 
 A interface oferece bibliotecas distintas para D&D 5e e D&D 5.5e. Manter essa separação: nomes semelhantes não significam necessariamente que uma magia tenha regras idênticas nas duas edições.
 
+## Evolução prevista — biblioteca opcional e atualizável
+
+**Estado: proposta registrada; ainda não implementada no aplicativo.**
+
+A biblioteca oficial deverá deixar de fazer parte do código Kotlin empacotado no APK e passar a ser distribuída como pacote de dados versionado. A direção recomendada é:
+
+- Manter no APK o modelo, a interface, a pesquisa, os filtros e o leitor de catálogo, sem incorporar todas as fichas como código.
+- Publicar pacotes independentes por edição, começando pela 5.5e. O catálogo de 2014 permanece separado.
+- Armazenar o pacote compactado no armazenamento privado do aplicativo e lê-lo por fluxo, descompactando durante a leitura para evitar manter uma segunda cópia permanente.
+- Exibir ações claras para baixar, verificar atualização e remover a biblioteca. Depois do primeiro download, a consulta deve funcionar offline.
+- Publicar um manifesto pequeno com edição, versão do pacote, versão do esquema, tamanho, URL e hash SHA-256.
+- Validar o hash e o conteúdo antes de ativar uma atualização; substituir o arquivo de forma atômica e manter a versão anterior caso o download ou a validação falhe.
+- Manter as magias personalizadas em armazenamento separado, preservando-as durante download, atualização e remoção do catálogo oficial.
+- Ao remover o pacote oficial, limpar também o cache derivado daquela edição, sem apagar os registros personalizados.
+
+Para a primeira implementação, preferir download integral do pacote da edição (em vez de atualização diferencial), por ser mais simples de validar e recuperar. A hospedagem final — por exemplo, GitHub Releases ou Firebase Storage — deve ser escolhida após conferir o custo, a estabilidade e as permissões já disponíveis no projeto.
+
+A compactação reduz o espaço ocupado pelo catálogo baixado, mas não torna o pacote automaticamente atualizável: o leitor, o manifesto, a validação, a persistência, o fluxo de atualização e a recuperação de falhas também precisam ser implementados.
+ 
 ## Fluxo de atualização e compilação
 
 1. O GitHub Actions faz checkout da branch `main`.
