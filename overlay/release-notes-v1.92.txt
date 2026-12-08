@@ -1,0 +1,5 @@
+EDM2.0 v1.92 (versionCode 93)
+- Padroniza nomes de magias em português nas bibliotecas D&D 5e (2014) e D&D 5.5e (2024), mantendo os IDs internos e as regras das magias.
+- Corrige traduções e títulos imprecisos, incluindo Bordão Místico, Mãos Mágicas, Rajada de Veneno e Névoa Obscurecente.
+- Acrescenta Desejo, magia de 9º círculo, às duas edições, com opções de uso, efeitos especiais e consequências específicas de cada versão.
+- Mantém as bibliotecas de 2014 e 2024 separadas e preserva os dados das magias personalizadas.
