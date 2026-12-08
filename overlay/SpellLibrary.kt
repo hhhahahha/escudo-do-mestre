@@ -88,7 +88,8 @@ private data class LibrarySpell(
     val savingThrow: String? = null,
     val attack: String? = null,
     val mechanics: String? = null,
-    val higherLevels: String? = null
+    val higherLevels: String? = null,
+    val englishName: String? = null
 )
 
 private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
@@ -764,6 +765,212 @@ private val verifiedSupplementUpcasting = mapOf(
 private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
+private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
+    "5e-escudo" to ("Shield" to "Escudo"),
+    "5e-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
+    "5e-luzes-dancantes" to ("Dancing Lights" to "Luzes Dançantes"),
+    "5e-prestidigitacao" to ("Prestidigitation" to "Prestidigitação Arcana"),
+    "5e-retirada-expedita" to ("Expeditious Retreat" to "Retirada Acelerada"),
+    "5e-vida-falsa" to ("False Life" to "Vitalidade Vazia"),
+    "5e-aumentar-habilidade" to ("Enhance Ability" to "Aprimorar Atributo"),
+    "5e-passo-longo" to ("Longstrider" to "Passos Largos"),
+    "5e-sem-rastros" to ("Pass without Trace" to "Passo Sem Rastro"),
+    "5e-pele-de-pedra" to ("Stoneskin" to "Pele-Rocha"),
+    "5e-encontrar-montaria" to ("Find Steed" to "Convocar Montaria"),
+    "5e-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar"),
+    "5e-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
+    "5e-casca-arvore" to ("Barkskin" to "Pele-Casca"),
+    "5e-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
+    "5e-esfera-resiliente" to ("Otiluke's Resilient Sphere" to "Esfera Resiliente"),
+    "5e-escudo-fogo" to ("Fire Shield" to "Escudo Ardente"),
+    "5e-marca-incandescente" to ("Branding Smite" to "Marca da Punição"),
+    "5e-glifo-protecao" to ("Glyph of Warding" to "Glifo de Proteção"),
+    "5e-nao-deteccao" to ("Nondetection" to "Indetectável"),
+    "5e-pequena-cabana" to ("Tiny Hut" to "Pequeno Refúgio"),
+    "5e-idiomas" to ("Tongues" to "Línguas"),
+    "5e-riso-horrivel-tasha" to ("Tasha's Hideous Laughter" to "Risada Terrível"),
+    "5e-olhar-maligno" to ("Eyebite" to "Mau Olhado"),
+    "5e-palavra-recordacao" to ("Word of Recall" to "Palavra de Regresso"),
+    "5e-favor-divino" to ("Divine Favor" to "Favor Divino"),
+    "5e-guardioes-protecao" to ("Guards and Wards" to "Proteger Fortaleza"),
+    "5e-bau-secreto" to ("Secret Chest" to "Baú Secreto"),
+    "5e-danca-irresistivel" to ("Otto's Irresistible Dance" to "Dança Irresistível"),
+    "5e-reencarnacao" to ("Reincarnate" to "Reencarnar"),
+    "5e-cao-fiel" to ("Mordenkainen's Faithful Hound" to "Cão Fiel"),
+    "5e-guardiao-fe" to ("Guardian of Faith" to "Defensor da Fé"),
+    "5e-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos"),
+    "5e-druidismo" to ("Druidcraft" to "Arte Druídica"),
+    "5e-tempestade-granizo" to ("Sleet Storm" to "Nevasca"),
+    "5e-conjurar-celestial" to ("Conjure Celestial" to "Invocar Celestial"),
+    "5e-conjurar-elementais-menores" to ("Conjure Minor Elementals" to "Invocar Elementais Menores"),
+    "5e-conjurar-animais" to ("Conjure Animals" to "Invocar Animais"),
+    "5e-conjurar-elemental" to ("Conjure Elemental" to "Invocar Elemental"),
+    "5e-conjurar-fada" to ("Conjure Fey" to "Invocar Feérico"),
+    "5e-telecinese" to ("Telekinesis" to "Telecinese"),
+    "5e-transporte-plantas" to ("Transport via Plants" to "Transporte via Plantas"),
+    "5e-sequestro" to ("Sequester" to "Refugiar"),
+    "5e-ferir" to ("Harm" to "Moléstia"),
+    "5e-aparencia" to ("Seeming" to "Similaridade"),
+    "5e-teletransporte" to ("Teleport" to "Teleporte"),
+    "5e-caminhar-aguas" to ("Water Walk" to "Caminhar Sobre as Águas"),
+    "5e-vinculo-protetor" to ("Warding Bond" to "Vínculo de Proteção"),
+    "5e-falar-mortos" to ("Speak with Dead" to "Falar com Mortos"),
+    "5e-prece-cura" to ("Prayer of Healing" to "Oração de Cura"),
+    "5e-repreensao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica"),
+    "5e-circulo-morte" to ("Circle of Death" to "Círculo da Morte"),
+    "5e-tempestade-fogo" to ("Fire Storm" to "Tempestade de Fogo"),
+    "5e-nuvem-incendiaria" to ("Incendiary Cloud" to "Nuvem Incendiária"),
+    "5e-chuva-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "5e-muralha-gelo" to ("Wall of Ice" to "Muralha de Gelo"),
+    "5e-cura-massa" to ("Mass Heal" to "Cura Completa em Massa"),
+    "5e-labia" to ("Glibness" to "Loquacidade"),
+    "5e-medo" to ("Fear" to "Medo"),
+    "5e-mensagem" to ("Message" to "Mensagem"),
+    "5e-muralha-energia" to ("Wall of Force" to "Muralha de Energia"),
+    "5e-jaula-forca" to ("Forcecage" to "Cárcere de Energia"),
+    "5e-bordao-magico" to ("Shillelagh" to "Bordão Místico"),
+    "5e-passagem-parede" to ("Passwall" to "Criar Passagem"),
+    "5e-caminhar-vento" to ("Wind Walk" to "Caminhar no Vento"),
+    "5e-tempestade-vinganca" to ("Storm of Vengeance" to "Tempestade da Vingança"),
+    "55-sopro" to ("Dragon's Breath" to "Sopro de Dragão"),
+    "55-hex" to ("Hex" to "Danação"),
+    "55-golpe-divino" to ("Divine Smite" to "Destruição Divina"),
+    "55-escudo-de-fogo" to ("Fire Shield" to "Escudo Ardente"),
+    "55-escudo-fogo" to ("Fire Shield" to "Escudo Ardente"),
+    "55-imobilizar-pessoa" to ("Hold Person" to "Paralisar Pessoa"),
+    "55-imobilizar-monstro" to ("Hold Monster" to "Paralisar Monstro"),
+    "55-imagem-espelhada" to ("Mirror Image" to "Reflexos"),
+    "55-sem-rastros" to ("Pass without Trace" to "Passo Sem Rastro"),
+    "55-casca-arvore" to ("Barkskin" to "Pele-Casca"),
+    "55-tempestade-granizo" to ("Sleet Storm" to "Nevasca"),
+    "55-golpe-brilhante" to ("Shining Smite" to "Destruição Radiante"),
+    "55-conjurar-celestial" to ("Conjure Celestial" to "Invocar Celestial"),
+    "55-conjurar-feerico" to ("Conjure Fey" to "Invocar Feérico"),
+    "55-conjurar-fada" to ("Conjure Fey" to "Invocar Feérico"),
+    "55-conjurar-elemental" to ("Conjure Elemental" to "Invocar Elemental"),
+    "55-conjurar-seres-floresta" to ("Conjure Woodland Beings" to "Invocar Seres da Floresta"),
+    "55-conjurar-elementais-menores" to ("Conjure Minor Elementals" to "Invocar Elementais Menores"),
+    "55-conjurar-animais" to ("Conjure Animals" to "Invocar Animais"),
+    "55-marca-incandescente" to ("Searing Smite" to "Destruição Cauterizante"),
+    "55-olhar-maligno" to ("Eyebite" to "Mau Olhado"),
+    "55-palavra-recordacao" to ("Word of Recall" to "Palavra de Regresso"),
+    "55-danca-irresistivel" to ("Otto's Irresistible Dance" to "Dança Irresistível"),
+    "55-cao-fiel" to ("Mordenkainen's Faithful Hound" to "Cão Fiel"),
+    "55-raio-escaldante" to ("Scorching Ray" to "Raio Ardente"),
+    "55-santuario-privado" to ("Mordenkainen's Private Sanctum" to "Santuário Particular"),
+    "55-bau-secreto" to ("Secret Chest" to "Baú Secreto"),
+    "55-druidismo" to ("Druidcraft" to "Arte Druídica"),
+    "55-prece-cura" to ("Prayer of Healing" to "Oração de Cura"),
+    "55-vinculo-protetor" to ("Warding Bond" to "Vínculo de Proteção"),
+    "55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos"),
+    "55-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
+    "55-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
+    "55-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
+    "55-guardiao-fe" to ("Guardian of Faith" to "Defensor da Fé"),
+    "55-reencarnacao" to ("Reincarnate" to "Reencarnar"),
+    "55-retirada-expedita" to ("Expeditious Retreat" to "Retirada Acelerada"),
+    "55-vida-falsa" to ("False Life" to "Vitalidade Vazia"),
+    "55-ataque-certeiro" to ("True Strike" to "Golpe Certeiro"),
+    "55-sequestro" to ("Sequester" to "Refugiar"),
+    "55-maldicao" to ("Bestow Curse" to "Rogar Maldição"),
+    "55-guardioes-protecao" to ("Guards and Wards" to "Proteger Fortaleza"),
+    "55-telecinese" to ("Telekinesis" to "Telecinese"),
+    "55-caminhar-aguas" to ("Water Walk" to "Caminhar Sobre as Águas"),
+    "55-transporte-plantas" to ("Transport via Plants" to "Transporte via Plantas"),
+    "55-falar-mortos" to ("Speak with Dead" to "Falar com Mortos"),
+    "55-passo-arvores" to ("Tree Stride" to "Passo Arbóreo"),
+    "55-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas"),
+    "55-muralha-forca" to ("Wall of Force" to "Muralha de Energia"),
+    "55-jaula-forca" to ("Forcecage" to "Cárcere de Energia"),
+    "55-cone-frio" to ("Cone of Cold" to "Cone de Frio"),
+    "55-esfera-congelante" to ("Otiluke's Freezing Sphere" to "Esfera Congelante"),
+    "55-teletransporte" to ("Teleport" to "Teleporte"),
+    "55-arma-espiritual" to ("Spiritual Weapon" to "Arma Espiritual"),
+    "55-previsao" to ("Foresight" to "Sexto Sentido"),
+    "supp-ddb-astralflood" to ("Astral Flood" to "Inundação Astral"),
+    "supp-ddb-buzzingbee" to ("Buzzing Bee" to "Abelha Zumbidora"),
+    "supp-ddb-insidiousrhythm" to ("Insidious Rhythm" to "Ritmo Insidioso"),
+    "supp-ddb-leomundsbelaborment" to ("Leomund's Lamentable Belaborment" to "Lamentável Labuta de Leomund"),
+    "supp-ddb-stickstosnakes" to ("Sticks to Snakes" to "Galhos em Serpentes"),
+    "supp-ddb-searingorb" to ("Searing Orb" to "Orbe Incandescente"),
+    "supp-ddb-tortoiseshell" to ("Tortoise Shell" to "Casco de Tartaruga"),
+    "supp-ddb-voidstar" to ("Void Star" to "Estrela do Vazio"),
+    "supp-ddb-conjuretools" to ("Conjure Tools" to "Invocar Ferramentas"),
+    "supp-ddb-feigninterest" to ("Feign Interest" to "Fingir Interesse"),
+    "supp-ddb-pinkyswear" to ("Pinky Swear" to "Juramento de Mindinho"),
+    "supp-ddb-quickclothier" to ("Quick Clothier" to "Alfaiate Veloz"),
+    "supp-ddb-bolsterfromdeath" to ("Bolster from Death" to "Fortalecimento pela Morte"),
+    "supp-ddb-chillingfog" to ("Chilling Fog" to "Névoa Gélida"),
+    "supp-ddb-conjurevermin" to ("Conjure Vermin" to "Invocar Pragas"),
+    "5e-aquecer-metal" to ("Heat Metal" to "Esquentar Metal"),
+    "55-aquecer-metal" to ("Heat Metal" to "Esquentar Metal"),
+    "5e-tempestade-gelo" to ("Ice Storm" to "Tempestade Glacial"),
+    "5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias"),
+    "55-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias"),
+    "5e-identificacao" to ("Identify" to "Identificar"),
+    "55-identificar" to ("Identify" to "Identificar"),
+    "5e-nublar" to ("Blur" to "Turvar"),
+    "55-nublar" to ("Blur" to "Turvar"),
+    "5e-enviar-mensagem" to ("Sending" to "Remeter"),
+    "5e-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório"),
+    "55-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório"),
+    "5e-aprimorar-habilidade" to ("Enhance Ability" to "Aprimorar Atributo"),
+    "55-aprimorar-habilidade" to ("Enhance Ability" to "Aprimorar Atributo"),
+    "5e-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático"),
+    "5e-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra"),
+    "55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra"),
+    "5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas"),
+    "55-estilhacar" to ("Shatter" to "Despedaçar"),
+    "55-embotamento" to ("Befuddlement" to "Suplício"),
+    "55-ferir" to ("Harm" to "Moléstia"),
+    "5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
+    "55-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
+    "5e-banquete-herois" to ("Heroes' Feast" to "Banquete de Heróis"),
+)
+
+private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
+    val canonical = canonicalPtBrSpellNames[id] ?: return this
+    return copy(englishName = canonical.first, name = canonical.second)
+}
+
+private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
+    "5e-repreensao-infernal" -> copy(
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que você possa ver a até 18 m causa dano a você. A criatura que causou o dano faz um teste de Destreza; sofre 2d10 de dano de fogo em falha ou metade em sucesso."
+    )
+    "5e-circulo-morte" -> copy(
+        mechanics = "Uma esfera de energia negativa de 18 m de raio se expande a partir de um ponto dentro do alcance. Cada criatura na área faz o teste de Constituição; sofre 8d6 de dano necrótico em falha ou metade em sucesso. A progressão de níveis superiores já registrada aumenta o dano em 2d6 por nível de espaço acima do 6º."
+    )
+    "5e-tempestade-fogo" -> copy(
+        mechanics = "A área pode ser formada por até dez cubos de 3 m, organizados como você desejar, desde que cada cubo compartilhe ao menos uma face com outro. Cada criatura na área faz o teste de Destreza e sofre 7d10 de dano de fogo em falha ou metade em sucesso. A magia danifica objetos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados; você pode escolher deixar a vida vegetal ilesa.",
+        higherLevels = higherLevels ?: "+1d10 de dano por nível do espaço acima do 7º."
+    )
+    "5e-nuvem-incendiaria" -> copy(
+        mechanics = "A nuvem se espalha ao redor de esquinas e deixa a área Pesadamente Obscurecida. Quando aparece, cada criatura nela faz o teste de Destreza; também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela. Em falha, sofre 10d8 de dano de fogo; em sucesso, metade. Uma criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m em uma direção à sua escolha, afastando-se de você. Um vento moderado ou mais forte dispersa a nuvem."
+    )
+    "5e-chuva-meteoros" -> copy(
+        mechanics = "Escolha quatro pontos que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em qualquer um desses pontos faz o teste de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano de concussão em falha ou metade em sucesso. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. Objetos não mágicos na área também sofrem o dano, e objetos inflamáveis que não estejam sendo vestidos ou carregados pegam fogo."
+    )
+    "55-porta-dimensional" -> copy(
+        damageOrHealing = "4d6 de dano de força a cada criatura transportada se o destino estiver ocupado ou totalmente preenchido por objetos."
+    )
+    "55-sonho" -> copy(
+        damageOrHealing = "3d6 de dano psíquico ao despertar, se falhar no teste de Sabedoria contra o mensageiro aterrorizante.",
+        savingThrow = "Sabedoria; falha: o alvo não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar.",
+        mechanics = "Escolha uma criatura que você conheça e que esteja no mesmo plano. Você ou uma criatura voluntária tocada entra em transe, fica Incapacitada e tem deslocamento 0 para agir como mensageiro dos sonhos. Se o alvo estiver dormindo, o mensageiro aparece no sonho e pode conversar e moldar o cenário durante a duração; o alvo recorda o sonho ao acordar. Se estiver acordado quando a magia for conjurada, o mensageiro sabe disso e pode encerrar o transe e a magia ou esperar até o alvo dormir. O mensageiro pode sair do transe quando quiser, encerrando a magia. Se você tornar o mensageiro aterrorizante, ele pode transmitir uma mensagem de até dez palavras; então o alvo faz o teste de Sabedoria. Em falha, não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar."
+    )
+    "55-maldicao" -> copy(
+        damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
+    )
+    "55-jaula-forca" -> copy(
+        savingThrow = "Carisma para tentar sair por teletransporte ou viagem planar; sucesso permite escapar, falha desperdiça a magia ou efeito."
+    )
+    "55-encontrar-montaria" -> copy(
+        attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
+        damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
+    )
+    else -> this
+}
+
 private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
     val slug = id.removePrefix("supp-xge-")
     val verifiedClasses = when {
@@ -1401,7 +1608,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -2455,9 +2662,9 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Você manipula a água dentro do alcance, fazendo surgir água limpa em recipientes ou na forma de chuva, ou removendo a umidade de uma quantidade determinada. A magia é útil para abastecer uma expedição, apagar pequenas reservas de água ou alterar rapidamente as condições de um ambiente.",
             area = "Até 38 litros em recipiente aberto ou chuva/neblina em cubo de 9 m.",
             mechanics = "Ao criar, a água aparece no recipiente ou cai como chuva. Ao destruir, remove o mesmo volume ou dissipa neblina."),
-                s("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você anima objetos não mágicos e os transforma em Constructos aliados que agem sob seu comando.",area="Quantidade máxima igual ao seu modificador de conjuração: Médio ou menor conta como 1; Grande, 2; Enorme, 3. O objeto não pode ser usado, carregado, fixado a uma superfície ou Colossal.",damage="Esmagar: Pequeno/Médio ou menor 1d4 + 3; Grande 2d6 + 3 + modificador de conjuração; Enorme 2d12 + 3 + modificador de conjuração, dano de Força.",attack="Ataque corpo a corpo; bônus igual ao seu modificador de ataque mágico, alcance 1,5 m.",rules="Cada objeto cria pernas e usa o bloco de estatísticas Objeto Animado; CA 15, deslocamento 9 m, PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme), resistência/imunidade a condições e danos conforme o bloco. São aliados seus e de seus aliados, compartilham sua iniciativa e agem imediatamente depois de você. Com uma ação bônus, comande mentalmente qualquer quantidade deles a até 150 m, emitindo a mesma ordem para todos ou ordens específicas. Sem comando, usam Esquivar e só se movem para evitar dano. Ao chegar a 0 PV, cada um retorna à forma de objeto e o dano excedente é transferido ao objeto.",up="O dano de Pancada aumenta por nível acima do 5º: +1d4 para objeto Médio ou menor, +1d6 para Grande ou +1d12 para Enorme."),
-                s("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)","Instantânea","Clérigo, Mago","Você anima uma pilha de ossos ou cadáver de um Humanoide Médio ou Pequeno como morto-vivo.",rules="Ossos se tornam um Esqueleto; um cadáver se torna um Zumbi. Em cada um de seus turnos, você pode usar uma ação bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 18 m; pode comandar várias ao mesmo tempo, dando a mesma ordem. Você define a ação e o movimento do próximo turno ou dá uma ordem geral. Sem ordens, a criatura usa Esquivar e só se move para evitar dano; uma ordem continua sendo seguida até a tarefa terminar. A criatura obedece por 24 horas; depois disso, deixa de seguir comandos. Para manter o controle por mais 24 horas, conjure a magia nela novamente antes do fim do prazo; isso reafirma o controle de até quatro criaturas animadas por esta magia, em vez de criar uma nova.",up="Você anima ou reafirma o controle sobre duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente."),
-                s("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",rules="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.")
+                sp("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você anima objetos não mágicos e os transforma em Constructos aliados que agem sob seu comando.",area="Quantidade máxima igual ao seu modificador de conjuração: Médio ou menor conta como 1; Grande, 2; Enorme, 3. O objeto não pode ser usado, carregado, fixado a uma superfície ou Colossal.",damage="Esmagar: Pequeno/Médio ou menor 1d4 + 3; Grande 2d6 + 3 + modificador de conjuração; Enorme 2d12 + 3 + modificador de conjuração, dano de Força.",attack="Ataque corpo a corpo; bônus igual ao seu modificador de ataque mágico, alcance 1,5 m.",rules="Cada objeto cria pernas e usa o bloco de estatísticas Objeto Animado; CA 15, deslocamento 9 m, PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme), resistência/imunidade a condições e danos conforme o bloco. São aliados seus e de seus aliados, compartilham sua iniciativa e agem imediatamente depois de você. Com uma ação bônus, comande mentalmente qualquer quantidade deles a até 150 m, emitindo a mesma ordem para todos ou ordens específicas. Sem comando, usam Esquivar e só se movem para evitar dano. Ao chegar a 0 PV, cada um retorna à forma de objeto e o dano excedente é transferido ao objeto.",up="O dano de Pancada aumenta por nível acima do 5º: +1d4 para objeto Médio ou menor, +1d6 para Grande ou +1d12 para Enorme."),
+                sp("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)","Instantânea","Clérigo, Mago","Você anima uma pilha de ossos ou cadáver de um Humanoide Médio ou Pequeno como morto-vivo.",rules="Ossos se tornam um Esqueleto; um cadáver se torna um Zumbi. Em cada um de seus turnos, você pode usar uma ação bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 18 m; pode comandar várias ao mesmo tempo, dando a mesma ordem. Você define a ação e o movimento do próximo turno ou dá uma ordem geral. Sem ordens, a criatura usa Esquivar e só se move para evitar dano; uma ordem continua sendo seguida até a tarefa terminar. A criatura obedece por 24 horas; depois disso, deixa de seguir comandos. Para manter o controle por mais 24 horas, conjure a magia nela novamente antes do fim do prazo; isso reafirma o controle de até quatro criaturas animadas por esta magia, em vez de criar uma nova.",up="Você anima ou reafirma o controle sobre duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente."),
+                sp("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",rules="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.")
     )
 }
 
@@ -4590,6 +4797,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
         allSpells.filter { spell ->
             (selectedLevel == null || spell.level == selectedLevel) &&
                 (search.isBlank() || spell.name.contains(search, true) ||
+                    spell.englishName?.contains(search, true) == true ||
                     spell.school.contains(search, true) || spell.classes.contains(search, true) ||
                     spell.description.contains(search, true) ||
                     listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
@@ -4750,6 +4958,7 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
                     Text(spell.name, color = SpellInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
+                    spell.englishName?.let { Text(it, color = SpellMuted, fontSize = 9.sp) }
                     Text(
                         (if (spell.level == 0) "Truque" else "${spell.level}º círculo") + " • ${spell.school} • ${spell.classes}",
                         color = SpellMuted, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis

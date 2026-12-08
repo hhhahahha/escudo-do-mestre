@@ -478,3 +478,35 @@ Fontes consultadas:
 - [D&D Beyond — Reverse Gravity, Forcecage e Fire Storm](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — Earthquake](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 
+
+
+## 21. Revisão de nomes em português e preenchimento de fichas incompletas
+
+Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência inglês–português do glossário de magias do Pocket DM. O próprio glossário identifica a tradução e a curadoria como trabalho do Pocket DM; ele usa os títulos ingleses do SRD 5.1/5.2 sob CC BY 4.0. Portanto, os termos em português foram adotados como referência editorial consistente, não apresentados como tradução oficial da Wizards of the Coast. A biblioteca mantém 2014 e 2024 em registros separados; a padronização não funde regras entre edições.
+
+### Correções de nomenclatura
+
+- Corrigidos nomes que usavam uma tradução literal ou um rótulo antigo, incluindo **Escudo**, **Toque Necrótico**, **Luzes Dançantes**, **Prestidigitação Arcana**, **Retirada Acelerada**, **Vitalidade Vazia**, **Aprimorar Atributo**, **Passos Largos**, **Passo Sem Rastro**, **Pele-Casca**, **Escudo Ardente**, **Paralisar Pessoa**, **Paralisar Monstro**, **Reflexos**, **Nevasca**, **Destruição Divina**, **Destruição Radiante**, **Destruição Cauterizante**, **Mau Olhado**, **Palavra de Regresso**, **Dança Irresistível**, **Cárcere de Energia**, **Muralha de Energia**, **Moléstia**, **Reencarnar**, **Invocar Animais**, **Invocar Elemental** e **Invocar Feérico**.
+- Os 15 registros de D&D Beyond Drops receberam traduções editoriais em português. Como esses títulos não constam do glossário SRD consultado, as versões PT-BR foram criadas editorialmente e não são apresentadas como traduções oficiais; o nome original em inglês foi preservado em `englishName`, aparece como subtítulo e continua pesquisável.
+- Os nomes em inglês dos registros padronizados também ficam guardados em `englishName`; a busca do aplicativo aceita português e inglês sem alterar o identificador persistente da magia.
+
+### Fichas completadas
+
+- Cinco magias da biblioteca 2014 que tinham nível, alcance, área, dano e/ou salvaguarda, mas não tinham regras contextualizadas no campo `mechanics`, receberam a descrição de gatilhos, alvos, consequências, objetos afetados e progressões: **Repreensão Diabólica**, **Círculo da Morte**, **Tempestade de Fogo**, **Nuvem Incendiária** e **Chuva de Meteoros**.
+- Na 5.5e, **Porta Dimensional** passou a expor separadamente o dano de força por chegada em espaço ocupado; **Sonho** agora separa salvaguarda e dano psíquico; **Danação** expõe a opção de dano adicional; **Cárcere de Energia** informa a salvaguarda de Carisma para escapar por teleporte; e **Convocar Montaria** expõe o ataque e o dano da Montaria Sobrenatural em campos próprios.
+
+### Verificação e fontes
+
+- A biblioteca conserva os IDs e os registros duplicados para não alterar referências salvas; a normalização é aplicada antes da deduplicação de exibição.
+- Glossário inglês–português do SRD: https://pocketdm.com.br/glossario/magias
+- Regras 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- Regras 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- SRD e licença: https://www.dndbeyond.com/srd
+- As traduções dos 15 D&D Beyond Drops são editoriais, não oficiais; o original permanece pesquisável.
+
+### Ajustes nominais adicionais após conferência do glossário
+
+A segunda varredura acrescentou mais 24 aliases canônicos, chegando a 160 registros com nome PT-BR e título original em inglês. Foram corrigidos, entre outros: **Esquentar Metal**, **Tempestade Glacial**, **Lendas e Histórias**, **Identificar**, **Turvar**, **Remeter**, **Terreno Alucinatório**, **Aprimorar Atributo**, **Vínculo Telepático**, **De Carne para Pedra**, **Encontrar Armadilhas**, **Nevasca**, **Despedaçar**, **Suplício**, **Moléstia** e **Dominar Fera**.
+
+O verbete de **Sonho** também passou a explicar a espera até o alvo dormir, a condição do mensageiro em transe, a conversa e a lembrança do sonho, o encerramento voluntário e o limite de dez palavras da mensagem aterrorizante.
+- A falha do build #299 apontou três chamadas a `s(...)` no lote inicial, apesar de o helper local naquele bloco se chamar `sp(...)`. As três chamadas foram ajustadas; a compilação CI após a revisão ainda precisa confirmar a correção.
