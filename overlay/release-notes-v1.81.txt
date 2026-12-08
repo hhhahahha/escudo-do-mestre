@@ -1,0 +1,6 @@
+EDM2.0 v1.81 (versionCode 82)
+- Acrescenta 18 magias à biblioteca D&D 5e (2014): Favor Divino, Escrita Ilusória, Cativar, Mesclar-se à Pedra, Montaria Fantasmagórica, Medo, Palavra Curativa em Massa, Dissipar o Bem e o Mal, Praga de Insetos, Visão da Verdade, Proibição, Guardiões e Proteções, Aura Sagrada, Contingência, Labirinto, Semiplano, Muralha de Espinhos e Cura em Massa.
+- Acrescenta 18 magias à biblioteca D&D 5.5e (2024): Favor Divino, Escrita Ilusória, Cativar, Mesclar-se à Pedra, Montaria Fantasmagórica, Palavra Curativa em Massa, Dissipar o Bem e o Mal, Praga de Insetos, Visão da Verdade, Proibição, Guardiões e Proteções, Aura Sagrada, Contingência, Labirinto, Semiplano, Muralha de Espinhos, Cura em Massa e Enfraquecer Intelecto.
+- Preserva as diferenças das edições em escola, classes, concentração, tempo de conjuração, efeitos e testes de resistência.
+- Atualiza a auditoria do workflow para conferir o novo lote e publica com versionCode 82 / versionName 1.81.
+- Contagem da meta SRD monitorada: D&D 5e 268/319; D&D 5.5e 240/339; total 508/658 (77,2%), restando 51 e 99, respectivamente.
