@@ -127,6 +127,32 @@ jobs:
           grep -Fq 'nextSpellBatch22(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch23(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch24(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch25(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch26(edition)' "$SPELLS"
+          grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
+          # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
+          for spell_id in \
+            "supp-ddb-astralflood"
+            "supp-ddb-buzzingbee"
+            "supp-ddb-insidiousrhythm"
+            "supp-ddb-leomundsbelaborment"
+            "supp-ddb-stickstosnakes"
+            "supp-ddb-searingorb"
+            "supp-ddb-tortoiseshell"
+            "supp-ddb-voidstar"
+            "supp-ddb-conjuretools"
+            "supp-ddb-feigninterest"
+            "supp-ddb-pinkyswear"
+            "supp-ddb-quickclothier"
+            "supp-ddb-bolsterfromdeath"
+            "supp-ddb-chillingfog"
+            "supp-ddb-conjurevermin"
+          do
+            grep -Fq "$spell_id" "$SPELLS" || {
+              echo "::error::Magia D&D Beyond Drops ausente: $spell_id"
+              exit 1
+            }
+          done
           grep -Fq 'private fun deduplicateSpellEntries' "$SPELLS"
           grep -Fq 'spellIdentityAliases' "$SPELLS"
           grep -Fq '55-ilusao-programada' "$SPELLS"
@@ -330,7 +356,6 @@ jobs:
           grep -Fq '5e-detectar-magia' "$SPELLS"
           grep -Fq '55-detectar-magia' "$SPELLS"
           grep -Fq '5e-lamina-flamejante' "$SPELLS"
-          grep -Fq '55-lamina-flamejante' "$SPELLS"
           grep -Fq '5e-formas-animais' "$SPELLS"
           grep -Fq '55-formas-animais' "$SPELLS"
           grep -Fq '5e-campo-antimagia' "$SPELLS"

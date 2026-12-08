@@ -1,5 +1,0 @@
-EDM2.0 v1.69 (versionCode 70)
-- Adiciona 29 magias à biblioteca D&D 5.5e, incluindo Flecha Ácida, Mensageiro Animal, Escuridão, Visão no Escuro, Porta Dimensional, Encontrar Familiar, Forma Gasosa, Raio Guiador, Marca do Caçador, Padrão Hipnótico, Infligir Ferimentos, Levitação e Raio Lunar.
-- Adiciona 29 magias à biblioteca D&D 5e, incluindo Toque Arrepiante, Luzes Dançantes, Raio de Fogo, Luz, Mão Mágica, Consertar, Mensagem, Ilusão Menor, Jato Venenoso, Prestidigitação, Leque de Cores, Compreender Idiomas, Vida Falsa, Sono, Aprimorar Habilidade, Escuridão, Rajada de Vento, Reflexos e Esfera Flamejante.
-- As novas fichas incluem dados mecânicos próprios quando aplicáveis: área, dano/cura, ataque, resistência, efeitos e escalonamento.
-- Mantém os catálogos de 2014 (SRD 5.1) e 2024 (SRD 5.2.1) separados e preserva magias personalizadas offline.

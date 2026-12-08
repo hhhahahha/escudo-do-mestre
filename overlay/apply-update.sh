@@ -9,7 +9,7 @@ NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
 if ! grep -Fq 'var spellLibraryEdition by remember' "$MAIN"; then
   patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch" || echo "::warning::Patch de interface parcialmente aplicado; as verificações seguintes confirmarão os componentes obrigatórios."
-  fi
+fi
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
@@ -37,103 +37,19 @@ PYFIX
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
-if ! grep -Fq 'EDM2.0 v1.68' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.68.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.74' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.74.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.75' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.75.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.76' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.76.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.77' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.77.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.78' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.78.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.79' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.79.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.80' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.80.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.81' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.81.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.82' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.82.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.83' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.83.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.84' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.84.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.85' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.85.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.86' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.86.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.87' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.87.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.88' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.88.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.89' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.89.txt" >> "$NOTES"
-fi
-
-
-if ! grep -Fq 'EDM2.0 v1.90' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.90.txt" >> "$NOTES"
-fi
-
-
-if ! grep -Fq 'EDM2.0 v1.91' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.91.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.92' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.92.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.93' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.93.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.94' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.94.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.95' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.95.txt" >> "$NOTES"
-fi
-
-if ! grep -Fq 'EDM2.0 v1.96' "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v1.96.txt" >> "$NOTES"
-fi
+# Aplicar somente as notas incrementais ainda ausentes no projeto-base.
+# A nota v1.68 é mantida porque continua sendo uma dependência ativa do overlay.
+for version in 68 {74..96}; do
+  note="$OVERLAY_DIR/release-notes-v1.${version}.txt"
+  marker="EDM2.0 v1.${version}"
+  if [ ! -s "$note" ]; then
+    echo "::error::Nota de versão obrigatória ausente: $note"
+    exit 1
+  fi
+  if ! grep -Fq "$marker" "$NOTES"; then
+    cat "$note" >> "$NOTES"
+  fi
+done
 
 if ! grep -Fq 'versionCode = 97' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 97/' "$GRADLE"
