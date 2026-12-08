@@ -42,6 +42,8 @@ Uma segunda rodada, também limitada à 5.5e e sem alterações na edição 2014
 
 Uma terceira rodada, também exclusiva da 5.5e, alinha Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar às regras de 2024. Foram corrigidas classes, duração, comandos, efeitos de área, detalhes de movimento, restrições e progressões.
 
+Uma quarta rodada, exclusiva da 5.5e, atualiza Escuridão, Visão no Escuro, Luz do Dia, Sugestão, Encontrar Montaria e Muralha de Fogo. Uma quinta rodada completa Contramágica, Convocar Familiar, Encontrar Montaria, Animar Mortos e Animar Objetos. A conferência final também corrigiu Santuário para manter o encerramento do efeito e limitar o teste de cada atacante a uma vez por turno.
+
 As alterações não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam. A branch ainda precisa de build CI e testes no aplicativo.
 
 ## Artefatos gerados
