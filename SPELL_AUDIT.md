@@ -349,3 +349,20 @@ A revisão foi limitada às fichas identificadas nesta rodada. Ela não comprova
 Fonte principal consultada:
 - [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — SRD v5.2.1 e diferenças em relação ao SRD 5.1](https://www.dndbeyond.com/srd)
+
+## 14. Revisão adicional exclusiva de D&D 5.5e — regras contextuais
+
+Esta rodada alterou somente seis registros com IDs `55-`; não modificou fichas da edição 2014. Os resumos foram comparados com as descrições do SRD 5.2.1 / Basic Rules 2024.
+
+- **Marca do Caçador (*Hunter's Mark*):** corrige o dano adicional para 1d6 de Força sempre que o conjurador acerta o alvo com uma jogada de ataque, sem restringir a ataques com arma. Mantém a Vantagem em Percepção e Sobrevivência para encontrá-lo e o redirecionamento da marca após o alvo cair a 0 PV.
+- **Imagem Espelhada (*Mirror Image*):** substitui a regra vaga por três duplicatas e o procedimento de 1d6 por duplicata restante; resultado 3 ou maior desvia o acerto para uma cópia, que é destruída. Registra que as cópias ignoram outros danos e efeitos e que Cego, Percepção às Cegas e Visão Verdadeira anulam a proteção.
+- **Esfera Flamejante (*Flaming Sphere*):** corrige o componente material para uma bola de cera e a área para 1,5 m de diâmetro, não raio. Inclui o teste ao terminar o turno próximo, colisão com espaço ocupado, interrupção do movimento, transposição de barreiras/vãos, ignição de objetos não vestidos ou carregados e iluminação emitida.
+- **Raio Lunar (*Moonbeam*):** remove a Desvantagem indevida para metamorfos. Acrescenta o teste quando o cilindro aparece ou se move sobre uma criatura, o retorno de formas transformadas à forma verdadeira em falha, a restrição de transformação enquanto dentro da área e o limite de uma resistência por criatura por turno.
+- **Padrão Hipnótico (*Hypnotic Pattern*):** corrige o material para uma pitada de confete e explicita que somente criaturas na área capazes de ver o padrão fazem o teste; em falha ficam Enfeitiçadas e Incapacitadas, com deslocamento 0.
+- **Medo (*Fear*):** corrige o componente material para uma pena branca e explicita que a criatura usa Disparada e se afasta em cada turno, exceto quando não há para onde ir; a repetição do teste ocorre quando termina o turno sem linha de visão para o conjurador.
+
+Esta rodada não altera o catálogo 2014 e não cria ainda a distribuição opcional da biblioteca. A implementação de download, armazenamento offline, atualização e remoção do pacote permanece uma tarefa arquitetural separada.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
