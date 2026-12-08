@@ -422,3 +422,39 @@ A validação estática conferiu os seis registros e confirmou que as alteraçõ
 Fontes consultadas:
 - [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 18. Sexta rodada de revisão exclusiva da 5.5e — conjurações
+
+A revisão comparou cinco registros de conjuração com o SRD 5.2.1 e manteve todas as alterações em IDs `55-`.
+
+- **Conjurar Animais:** as duas declarações duplicadas recebem as regras de 2024: a matilha espectral pode mover-se até 9 m quando o conjurador se move; dano cortante de 3d10 com teste de Destreza nos gatilhos de proximidade e limite de uma resistência por criatura por turno.
+- **Conjurar Elemental:** as duas declarações duplicadas passam a usar o dano e a condição Contido no teste inicial, a repetição no início do turno da criatura e o dano adicional de 4d8 quando falha novamente. Um sucesso não causa dano nem aplica Contido. A progressão é +2d8 por nível de espaço acima do 5º.
+- **Conjurar Elementais Menores:** corrige a progressão para +2d8 por nível de espaço acima do 4º.
+- **Conjurar Celestial:** substitui a entrada resumida pela coluna de luz de 3 m de raio e 12 m de altura, com escolha entre cura de 4d12 + modificador ou dano radiante de 6d12, movimento da coluna e limite de uma aplicação por criatura por turno.
+- **Conjurar Feérico:** adiciona a magia 2024 que ainda não estava cadastrada: espírito Médio do Feywild, ataque mágico corpo a corpo, 3d12 + modificador de conjuração de dano psíquico, condição Amedrontado e teleporte com ataque como ação bônus; progressão de +2d12 por espaço acima do 6º.
+
+A conferência estática confirmou que as duas fichas duplicadas de Conjurar Animais e Conjurar Elemental foram atualizadas. Não foram alteradas fichas 2014. A compilação CI e o teste no Android continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Conjure Animals e Conjure Celestial](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Conjure Elemental, Conjure Fey e Conjure Minor Elementals](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
+
+
+## 19. Sétima rodada de revisão exclusiva da 5.5e — controle e áreas persistentes
+
+Esta rodada revisou seis registros com IDs `55-` em comparação com o SRD 5.2.1. Nenhuma ficha 2014 foi alterada.
+
+- **Compulsão:** detalha o encanto inicial, a escolha de direção horizontal como ação bônus, o movimento pelo trajeto mais seguro e o novo teste de Sabedoria após o deslocamento.
+- **Tentáculos Negros:** corrige o teste para Força, o dano de 3d6 contundente na falha e a condição Contido; detalha os gatilhos de entrada/início e término do turno, o limite de uma resistência por turno e a fuga com Força (Atletismo). As duas declarações duplicadas foram atualizadas.
+- **Névoa Mortal:** completa a esfera de 6 m de raio, o teste de Constituição com metade do dano em sucesso, a regra de apenas uma resistência por criatura por turno, o deslocamento de 3 m para longe do conjurador no início dos turnos e a dispersão por vento forte; inclui +1d8 por espaço acima do 5º.
+- **Dominar Monstro e Dominar Pessoa:** atualiza as duas declarações duplicadas de Dominar Monstro e a ficha de Dominar Pessoa com o comando para usar uma Reação, que também consome a Reação do conjurador. Dominar Monstro recebe ainda o aumento de duração para até 8 horas com espaço de 9º círculo.
+
+A checagem estática conferiu as dez declarações envolvidas, incluindo os duplicados. A validação ainda não equivale à compilação do projeto ou a teste funcional no dispositivo.
+
+Fontes consultadas:
+- [D&D Beyond — Compulsion e Evard's Black Tentacles](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Cloudkill](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Dominate Monster e Dominate Person](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
