@@ -82,8 +82,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 ## 7. Validação técnica
 
 - PRs #3 a #8 integrados à branch `main`.
-- Workflows **#289, #290, #291 e #292**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
-- Workflow **#293**, após o PR #8: compilação do APK, verificação da assinatura e empacotamento do projeto-fonte concluídos; encerramento do job ainda em andamento.
+- Workflows **#289 a #293**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -221,7 +220,7 @@ O lote corrige também a atribuição de fonte de cinco registros para *Elementa
 
 A recontagem da biblioteca-base confirmou 94 magias com o prefixo interno legado `supp-xge-`. Destas, 92 tinham o campo `mechanics` bruto vazio; três já recebiam regras específicas por meio do helper anterior à auditoria, portanto o saldo inicial real era **89 pendências**, não 63. Os lotes preencheram 57 desses campos originalmente vazios (17 + 11 + 9 + 10 + 10), além de expandir duas fichas que já tinham uma nota parcial (`Ceremony` e `Skywrite`). O saldo após o lote 5 é **32 registros sem regras mecânicas individualizadas**.
 
-A verificação estática do lote 5 confirmou 62 casos específicos no helper, sem duplicações e sem campos obrigatórios literais vazios. O PR #8 foi integrado à `main`; o build #293 concluiu as etapas de compilação, assinatura e empacotamento, com encerramento do job ainda em andamento. Não há teste em dispositivo físico registrado.
+A verificação estática do lote 5 confirmou 62 casos específicos no helper, sem duplicações e sem campos obrigatórios literais vazios. O PR #8 foi integrado à `main` e o workflow #293 concluiu com sucesso a compilação, assinatura e empacotamento do APK e do projeto-fonte. Não há teste em dispositivo físico registrado.
 
 
 ## 14. Revisão editorial de magias — lote 6 (em validação)
