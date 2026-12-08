@@ -673,7 +673,7 @@ private val verifiedSupplementUpcasting = mapOf(
     "supp-xge-mindspike" to "O dano psíquico aumenta em 1d8 por espaço acima do 2º.",
     "supp-xge-shadowblade" to "O dano da lâmina passa a 3d8 com espaços de 3º ou 4º círculo, 4d8 com 5º ou 6º, e 5d8 com 7º ou superior.",
     "supp-xge-snillocssnowballswarm" to "O dano de frio aumenta em 1d6 por espaço acima do 2º.",
-    "supp-xge-stormsphere" to "O dano do ataque de relâmpago aumenta em 1d6 por espaço acima do 4º.",
+    "supp-xge-stormsphere" to "O dano de ambos os efeitos (contundente e elétrico) aumenta em 1d6 por espaço acima do 4º.",
     "supp-xge-summongreaterdemon" to "O ND máximo do demônio convocado aumenta em 1 por espaço acima do 4º.",
     "supp-xge-summonlesserdemons" to "Com espaço de 6º ou 7º círculo, você convoca o dobro de demônios; com 8º ou 9º, o triplo.",
     "supp-xge-thunderstep" to "O dano trovejante aumenta em 1d10 por espaço acima do 3º.",
@@ -1192,6 +1192,55 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         "supp-xge-scatter" -> result.copy(
             areaOfEffect = "Até cinco criaturas visíveis a até 9 m; destinos visíveis a até 36 m",
             mechanics = "Escolha até cinco criaturas que possa ver no alcance. Uma criatura involuntária faz um teste de resistência de Sabedoria; em sucesso, não é teleportada. Cada alvo afetado é transportado para um espaço desocupado que você possa ver a até 36 m de você. O espaço de destino deve estar sobre uma superfície ou piso capaz de sustentá-lo; se não houver um local desocupado adequado que você possa ver, a criatura não é transportada."
+        )
+        "supp-xge-mightyfortress" -> result.copy(
+            components = "V, S, M (diamante no valor mínimo de 500 PO, consumido pela magia)",
+            areaOfEffect = "Fortaleza de pedra em quadrado de 36,6 m de lado",
+            mechanics = "Uma fortaleza de pedra emerge de um quadrado de terreno desocupado de 36,6 m de lado que você possa ver no alcance; não pode haver edifícios ou estruturas na área. Criaturas na área são erguidas sem sofrer dano enquanto a fortaleza sobe. A construção tem quatro torres de 6 m por 6 m e 9 m de altura, ligadas por muralhas de pedra de 24 m de comprimento, 0,3 m de espessura e 6 m de altura; você pode incluir até quatro portas de pedra. No interior há uma torre de menagem de 15 m por 15 m, com três andares e tetos de 3 m; você define a divisão dos cômodos, portas, decoração e mobília. O local contém alimentos para um banquete diário de nove pratos para até cem pessoas. Um séquito de cem servos invisíveis obedece às criaturas que você designar durante a conjuração. Mobília, alimentos e objetos criados pela magia viram poeira se forem retirados da fortaleza. Cada seção de pedra de 3 m por 3 m tem CA 15 e 30 PV por 2,5 cm de espessura, e é imune a dano venenoso e psíquico. A fortaleza dura sete dias ou até você conjurar esta magia em outro lugar; então afunda sem ferir quem estiver dentro. Conjurá-la no mesmo local a cada sete dias durante um ano torna-a permanente."
+        )
+        "supp-xge-powerwordpain" -> result.copy(
+            mechanics = "Escolha uma criatura visível no alcance. Se ela tiver 100 PV ou menos, sofre dor debilitante; caso tenha mais de 100 PV ou seja imune à condição Enfeitiçado, a magia não produz efeito. Enquanto estiver sob a dor, seu deslocamento não pode exceder 3 m, ela tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, exceto testes de Constituição. Sempre que tentar conjurar uma magia, deve primeiro passar em um teste de resistência de Constituição contra sua CD de magia; em falha, a conjuração falha e o espaço é desperdiçado. No fim de cada turno, o alvo pode repetir o teste de Constituição, encerrando a dor em sucesso."
+        )
+        "supp-xge-shadowblade" -> result.copy(
+            damageOrHealing = "2d8 psíquico; aumenta conforme o espaço de magia usado",
+            attack = "Ataque corpo a corpo com arma mágica; propriedades acuidade, leve e arremesso (6/18 m)",
+            mechanics = "Você cria uma espada de sombras em uma das mãos. Ela é uma arma corpo a corpo simples com a qual você tem proficiência e causa 2d8 de dano psíquico em um acerto; possui Acuidade, Leve e Arremesso (6/18 m). Ao atacar com ela uma criatura que esteja em Penumbra ou Escuridão, você tem Vantagem na jogada de ataque. Se largar ou arremessar a espada, ela se dissipa no fim do turno; enquanto a magia durar, você pode usar uma ação bônus para fazê-la reaparecer em sua mão."
+        )
+        "supp-xge-snillocssnowballswarm" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            components = "V, S, M (pedaço de gelo ou pequena lasca de pedra branca)",
+            areaOfEffect = "Esfera de 1,5 m de raio centrada em um ponto no alcance",
+            damageOrHealing = "3d6 de frio; metade em sucesso",
+            mechanics = "Uma saraivada de bolas de neve mágicas explode em um ponto que você escolha no alcance. Cada criatura em uma esfera de 1,5 m de raio centrada nesse ponto faz um teste de resistência de Destreza; sofre 3d6 de dano de frio em falha ou metade em sucesso."
+        )
+        "supp-xge-stormsphere" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            areaOfEffect = "Esfera de 6 m de raio centrada em um ponto no alcance",
+            damageOrHealing = "2d6 contundente ao surgir ou ao terminar o turno na esfera; 4d6 elétrico no acerto do relâmpago",
+            attack = "Ataque mágico à distância como ação bônus; Vantagem se o alvo estiver na esfera",
+            mechanics = "Uma esfera de ventos violentos de 6 m de raio surge em um ponto que você escolha. A área é terreno difícil. Cada criatura que esteja nela quando aparece ou termine o turno nela faz um teste de resistência de Força; em falha, sofre 2d6 de dano contundente. Como ação bônus em cada turno, você pode fazer um raio partir do centro da esfera e atingir uma criatura à sua escolha a até 18 m do centro. Faça um ataque mágico à distância; você tem Vantagem se o alvo estiver dentro da esfera. Em acerto, causa 4d6 de dano elétrico. Criaturas a até 9 m da esfera têm Desvantagem em testes de Sabedoria (Percepção) feitos para ouvir."
+        )
+        "supp-xge-summongreaterdemon" -> result.copy(
+            components = "V, S, M (frasco de sangue de um humanoide morto nas últimas 24 horas)",
+            mechanics = "Você invoca um demônio da espécie escolhida, com ND 5 ou inferior, para um espaço desocupado visível no alcance. Ele tem iniciativa e turnos próprios. Quando o invoca e em cada um dos seus turnos, você pode dar-lhe uma ordem verbal sem gastar ação. Sem ordem, ele ataca uma criatura ao alcance que o tenha atacado. No fim de cada turno do demônio, ele faz um teste de resistência de Carisma; tem Desvantagem se você disser seu verdadeiro nome. Em falha, continua obedecendo; em sucesso, você perde o controle pelo restante da magia e ele passa a perseguir e atacar o não demônio mais próximo. Como parte da conjuração, você pode usar o sangue para desenhar um círculo que englobe seu espaço; enquanto a magia durar, o demônio não pode atravessá-lo, danificá-lo nem escolher criaturas dentro dele como alvos. Usar o sangue para desenhar o círculo o consome quando a magia termina."
+        )
+        "supp-xge-summonlesserdemons" -> result.copy(
+            components = "V, S, M (frasco de sangue de um humanoide morto nas últimas 24 horas)",
+            areaOfEffect = "Espaços desocupados visíveis a até 18 m",
+            mechanics = "Role 1d6 para determinar os demônios invocados: 1–2: dois demônios de ND 1 ou inferior; 3–4: quatro de ND 1/2 ou inferior; 5–6: oito de ND 1/4 ou inferior. O Mestre escolhe os tipos, como manes ou dretches, e você escolhe espaços desocupados visíveis no alcance onde aparecem. Os demônios desaparecem quando chegam a 0 PV ou quando a magia termina. Eles são hostis a todas as criaturas, inclusive você; rolam iniciativa em grupo e atacam o não demônio mais próximo. Como parte da conjuração, você pode usar o sangue para desenhar um círculo que englobe seu espaço. Enquanto a magia durar, os demônios não podem atravessar ou danificar o círculo nem escolher como alvo quem estiver dentro dele. Se usar o sangue dessa forma, ele é consumido quando a magia termina."
+        )
+        "supp-xge-templeofthegods" -> result.copy(
+            components = "V, S, M (símbolo sagrado no valor mínimo de 5 PO)",
+            areaOfEffect = "Templo em cubo desocupado de até 36,6 m de lado",
+            mechanics = "Um templo dedicado à divindade, panteão ou filosofia representada pelo símbolo sagrado surge em terreno visível no alcance, ocupando um cubo desocupado de até 36,6 m de lado. Você define sua aparência, portas, janelas, altar e iluminação; apenas você e as criaturas designadas durante a conjuração podem abrir ou fechar a porta. O interior tem temperatura amena e cheiro de incenso. Escolha um ou mais tipos que o templo se opõe: Celestiais, Elementais, Feéricos, Ínferos ou Mortos-vivos. Uma criatura desses tipos que tente entrar faz um teste de resistência de Carisma; em falha, não pode entrar por 24 horas. Mesmo se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e testes de resistência dentro do templo. Sensores de Adivinhação não podem surgir no interior, e criaturas dentro dele não podem ser alvos de magias de Adivinhação. Quando uma criatura dentro do templo recuperar PV por uma magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). O templo é feito de força mágica opaca que se estende ao Plano Etéreo; nada atravessa fisicamente o exterior, e viagens etéreas para dentro são bloqueadas. Dissipar Magia e Campo Antimagia não o afetam; Desintegrar destrói o templo instantaneamente. Conjurá-lo no mesmo local diariamente durante um ano torna o efeito permanente."
+        )
+        "supp-xge-thunderstep" -> result.copy(
+            areaOfEffect = "Emanação de 3 m centrada no espaço de partida",
+            damageOrHealing = "3d10 trovejante; metade em sucesso",
+            mechanics = "Você se teleporta para um espaço desocupado que possa ver dentro do alcance. Imediatamente após desaparecer, um estrondo trovejante ecoa. Cada criatura a até 3 m do espaço que você deixou faz um teste de resistência de Constituição; sofre 3d10 de dano trovejante em falha ou metade em sucesso. O estrondo pode ser ouvido a até 90 m. Você pode levar objetos cujo peso não exceda sua capacidade de carga. Também pode levar uma criatura voluntária do seu tamanho ou menor, carregando equipamento dentro de sua capacidade; ela deve estar a até 1,5 m de você ao conjurar, e deve haver um espaço desocupado a até 1,5 m do destino para ela aparecer, caso contrário fica para trás."
+        )
+        "supp-xge-tinyservant" -> result.copy(
+            mechanics = "Toque um objeto não mágico Minúsculo que não esteja preso a outro objeto ou superfície nem sendo carregado por outra criatura. Ele ganha braços e pernas e se torna um construto sob seu controle até a magia terminar ou chegar a 0 PV. Como ação bônus, você pode comandá-lo mentalmente se estiver a até 36 m; pode comandar qualquer quantidade de servos criados por esta magia com a mesma ordem. Você escolhe a ação e o movimento do próximo turno ou dá uma instrução geral. Sem ordens, o servo apenas se defende de criaturas hostis; uma instrução continua até ser concluída. Quando chega a 0 PV, retorna à forma de objeto, e qualquer dano excedente passa para o objeto original."
         )
         else -> result
     }
