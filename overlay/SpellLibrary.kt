@@ -2246,6 +2246,90 @@ private fun nextSpellBatch16(edition: String): List<LibrarySpell> {
 }
 
 
+
+private fun nextSpellBatch17(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    val source = "SRD 5.2.1 (2024), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return listOf(
+        s("55-conjurar-elemental","Conjurar Elemental",5,"Conjuração","1 ação","18 m","V, S","Concentração, até 10 minutos","Druida, Mago",
+            "Você conjura um espírito Grande e intangível dos Planos Elementais em um espaço desocupado no alcance.",
+            damage="8d8 de dano do tipo escolhido; 4d8 em falhas nos testes repetidos.",
+            save="Destreza; falha: dano e condição Contido; sucesso: metade do dano e não fica Contido.",
+            rules="Escolha ar (elétrico), terra (trovejante), fogo (fogo) ou água (frio). Quando uma criatura que você possa ver entra no espaço do espírito ou começa o turno a até 1,5 m dele, você pode forçá-la a fazer o teste, desde que o espírito não esteja contendo outra criatura. Uma criatura Contida repete o teste no início de cada turno; em falha sofre 4d8 adicionais, em sucesso deixa de ficar Contida.",
+            up="+1d8 de dano por nível do espaço acima do 5º."),
+        s("55-conjurar-seres-floresta","Conjurar Seres da Floresta",4,"Conjuração","1 ação","Pessoal","V, S","Concentração, até 10 minutos","Druida, Patrulheiro",
+            "Espíritos da natureza dançam ao seu redor em uma emanação protetora e ofensiva.",
+            area="Emanação de 3 m centrada em você.",
+            damage="5d8 de dano de força; metade em sucesso.",
+            save="Sabedoria; falha: dano total. Sucesso: metade do dano.",
+            rules="Quando a emanação entra no espaço de uma criatura que você possa ver, quando uma criatura visível entra nela ou termina o turno nela, você pode forçá-la a fazer o teste. Cada criatura só faz esse teste uma vez por turno. Enquanto a magia durar, você também pode realizar Desengajar como ação bônus.",
+            up="+1d8 de dano por nível do espaço acima do 4º."),
+        s("55-contagio","Contágio",5,"Necromancia","1 ação","Toque","V, S","7 dias","Clérigo, Druida",
+            "Seu toque transmite uma contaminação mágica devastadora.",
+            damage="11d8 de dano necrótico.",
+            save="Constituição; sucesso: nenhum dano e evita a condição Envenenado.",
+            rules="Em falha, o alvo sofre o dano e fica Envenenado. Escolha um atributo ao conjurar; enquanto Envenenado, o alvo tem Desvantagem nos testes de resistência desse atributo. Ao fim de cada turno, repete o teste até obter três sucessos ou três falhas. Três sucessos encerram a magia; três falhas fazem a condição durar 7 dias. Efeitos que removeriam Envenenado exigem novo teste de Constituição ou não encerram a condição."),
+        s("55-eterealidade","Eterealidade",7,"Conjuração","1 ação","Pessoal","V, S","Até 8 horas","Bardo, Clérigo, Feiticeiro, Bruxo, Mago",
+            "Você atravessa para a Fronteira Etérea, onde o Plano Etéreo se sobrepõe ao seu plano atual.",
+            rules="Você permanece na Fronteira Etérea pela duração e pode mover-se em qualquer direção; mover-se verticalmente custa o dobro do deslocamento. Você percebe o plano de origem em tons de cinza e não enxerga além de 18 m. Só pode afetar e ser afetado por criaturas, objetos e efeitos no Plano Etéreo. Ao terminar, retorna ao espaço correspondente; se estiver ocupado, surge no espaço desocupado mais próximo e sofre dano de força igual ao dobro da distância percorrida. A magia termina imediatamente se conjurada no Plano Etéreo ou em um plano que não faça fronteira com ele.",
+            up="Para cada nível do espaço acima do 7º, escolha até três criaturas voluntárias adicionais, que devem estar a até 3 m de você ao conjurar."),
+        s("55-esfera-congelante","Esfera Congelante de Otiluke",6,"Evocação","1 ação","90 m","V, S, M (pequena esfera de cristal)","Instantânea","Feiticeiro, Mago",
+            "Um globo de frio extremo dispara até o ponto escolhido e explode em uma esfera congelante.",
+            area="Esfera de 18 m de raio.",
+            damage="10d6 de dano de frio.",
+            save="Constituição; metade do dano em sucesso.",
+            rules="Se atingir um corpo de água, congela uma camada de 15 cm em uma área quadrada de 9 m de lado por 1 minuto; criaturas nadando na superfície ficam Contidas no gelo e podem usar uma ação e Atletismo (Força) contra sua CD para se libertar. Você pode reter o globo ao concluir a conjuração; ele pode ser lançado ou arremessado com funda, explodindo ao atingir algo ou após 1 minuto.",
+            up="+1d6 de dano por nível do espaço acima do 6º."),
+        s("55-rajada-vento","Rajada de Vento",2,"Evocação","1 ação","Pessoal","V, S, M (uma semente de leguminosa)","Concentração, até 1 minuto","Druida, Patrulheiro, Feiticeiro, Mago",
+            "Uma corrente de vento forte sopra de você em uma direção escolhida.",
+            area="Linha de 18 m de comprimento e 3 m de largura.",
+            save="Força; falha: empurrado 4,5 m para longe de você.",
+            rules="Uma criatura na linha faz o teste quando a linha surge e novamente se terminar o turno nela. Mover-se em direção a você pela linha custa o dobro do deslocamento. O vento dispersa gases e vapores, apaga chamas desprotegidas e pode extinguir chamas protegidas; como ação bônus em turnos posteriores, você pode mudar a direção da linha."),
+        s("55-raio-solar","Raio Solar",6,"Evocação","1 ação","Pessoal","V, S, M (lente de aumento)","Concentração, até 1 minuto","Clérigo, Druida, Feiticeiro, Mago",
+            "Um feixe de luz solar irrompe de você em uma linha que queima e cega criaturas.",
+            area="Linha de 18 m de comprimento e 1,5 m de largura.",
+            damage="6d8 de dano radiante.",
+            save="Constituição; falha: dano total e condição Cego até o início do seu próximo turno. Sucesso: metade do dano.",
+            rules="Enquanto a magia durar, você pode usar uma ação Mágica para criar outra linha radiante. Um ponto de luz acima de você emite Luz Plena em um raio de 9 m e Penumbra por mais 9 m; essa luz é considerada luz solar."),
+        s("55-telecinese","Telecinese",5,"Transmutação","1 ação","18 m","V, S","Concentração, até 10 minutos","Feiticeiro, Mago",
+            "Você move ou manipula criaturas e objetos por força mental.",
+            save="Força; criaturas ou objetos vestidos/carregados podem resistir.",
+            rules="Ao conjurar e como ação Mágica em turnos posteriores, escolha uma criatura ou objeto Enorme ou menor visível no alcance. Criatura: em falha no teste de Força, mova-a até 9 m em qualquer direção; ela fica Contida até o fim do seu próximo turno e, se suspensa no ar, cai ao fim desse turno salvo se falhar novamente. Objeto não vestido nem carregado move-se automaticamente até 9 m; objeto vestido ou carregado exige teste de Força do portador. Ao trocar de alvo, o efeito anterior termina."),
+        s("55-muralha-forca","Muralha de Força",5,"Evocação","1 ação","36 m","V, S, M (fragmento de vidro)","Concentração, até 10 minutos","Mago",
+            "Uma parede invisível de força surge em uma orientação escolhida.",
+            area="Domo ou esfera de até 3 m de raio, ou superfície plana com dez painéis contíguos de 3 m × 3 m.",
+            rules="A parede tem 6 mm de espessura. Se surgir atravessando o espaço de uma criatura, ela é empurrada para um dos lados, à sua escolha. Nada atravessa fisicamente a parede; ela é imune a dano e não pode ser dissipada por Dissipar Magia. Desintegrar destrói a parede instantaneamente. Ela também se estende ao Plano Etéreo e bloqueia passagem etérea."),
+        s("55-muralha-pedra","Muralha de Pedra",5,"Evocação","1 ação","36 m","V, S, M (cubo de granito)","Concentração, até 10 minutos","Druida, Feiticeiro, Mago",
+            "Uma muralha não mágica de pedra sólida surge em uma forma escolhida.",
+            area="Dez painéis contíguos de 3 m × 3 m e 15 cm de espessura; alternativamente, painéis de 3 m × 6 m com 7,5 cm de espessura.",
+            save="Destreza; sucesso: a criatura cercada pode usar a Reação para mover-se até seu deslocamento e escapar do fechamento.",
+            rules="A parede deve fundir-se a pedra existente para receber suporte, mas pode formar pontes e rampas. Criaturas no espaço da parede são empurradas para um dos lados, à sua escolha. Cada painel tem CA 15, 30 PV por 2,5 cm de espessura e Imunidade a dano de veneno e psíquico. Mantida a Concentração por toda a duração, a parede torna-se permanente e não pode ser dissipada."),
+        s("55-mudanca-plano","Mudança de Plano",7,"Conjuração","1 ação","Toque","V, S, M (haste metálica bifurcada de pelo menos 250 PO, sintonizada a um plano)","Instantânea","Clérigo, Druida, Feiticeiro, Bruxo, Mago",
+            "Você e um grupo voluntário atravessam para outro plano de existência.",
+            area="Você e até oito criaturas voluntárias que deem as mãos em círculo.",
+            rules="Escolha um destino em outro plano em termos gerais; o Mestre determina o ponto exato de chegada. Alternativamente, se conhecer a sequência de símbolos de um Círculo de Teletransporte em outro plano, pode chegar a ele. Se o círculo não comportar todas as criaturas, elas aparecem nos espaços desocupados mais próximos."),
+        s("55-criar-comida-agua","Criar Comida e Água",3,"Conjuração","1 ação","9 m","V, S","Instantânea","Clérigo, Paladino",
+            "Você cria alimento nutritivo e água potável no chão ou em recipientes dentro do alcance.",
+            damage="Cria 20 kg de comida e 114 litros de água fresca.",
+            rules="A comida é sem sabor, mas nutritiva, e pode ter a aparência de qualquer alimento escolhido. A comida estraga após 24 horas se não for consumida; a água é limpa e própria para beber."),
+        s("55-detectar-pensamentos","Detectar Pensamentos",2,"Adivinhação","1 ação","Pessoal","V, S, M (uma moeda de cobre)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago",
+            "Você percebe a presença de mentes próximas e pode sondar os pensamentos de uma criatura.",
+            area="Raio de 9 m centrado em você.",
+            save="Sabedoria; sucesso ao sondar profundamente: a magia termina.",
+            rules="Sentir Pensamentos: detecta a presença de criaturas que conheçam idiomas ou sejam telepáticas, sem ler seus pensamentos. Ler Pensamentos: escolha uma criatura visível ou detectada no raio e descubra o que ocupa sua mente no momento. Em uma ação Mágica posterior, você pode sondar mais fundo; a criatura faz teste de Sabedoria. Em falha, você descobre seu raciocínio, emoções e algo importante para ela; em sucesso, a magia termina. A magia é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo."),
+        s("55-polimorfia","Polimorfia",4,"Transmutação","1 ação","18 m","V, S, M (casulo de lagarta)","Concentração, até 1 hora","Bardo, Druida, Feiticeiro, Mago",
+            "Você transforma uma criatura visível em uma Besta cuja categoria de desafio não ultrapasse a dela.",
+            save="Sabedoria; sucesso: a criatura não é transformada.",
+            rules="Em falha, o alvo assume a forma de uma Besta escolhida por você com ND igual ou inferior ao ND do alvo (ou ao nível, se não tiver ND). As estatísticas são substituídas pelo bloco da Besta, mas o alvo mantém alinhamento, personalidade, tipo de criatura, PV e Dados de Vida. Recebe PV temporários iguais aos PV da forma da Besta; se esses PV temporários chegarem a 0, a magia termina antecipadamente. O alvo não pode falar nem conjurar magias, e seu equipamento se funde à nova forma.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2273,7 +2357,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

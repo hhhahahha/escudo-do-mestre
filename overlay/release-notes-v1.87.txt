@@ -1,0 +1,4 @@
+EDM2.0 v1.87 (versionCode 88)
+- Acrescenta 14 magias à biblioteca D&D 5.5e (2024): Conjurar Elemental, Conjurar Seres da Floresta, Contágio, Eterealidade, Esfera Congelante de Otiluke, Rajada de Vento, Raio Solar, Telecinese, Muralha de Força, Muralha de Pedra, Mudança de Plano, Criar Comida e Água, Detectar Pensamentos e Polimorfia.
+- Os novos registros usam os efeitos atualizados do SRD 5.2.1, incluindo dano, testes de resistência, condições, áreas, componentes, duração e escalonamento quando aplicável.
+- Contagem monitorada: D&D 5e 317/319; D&D 5.5e 328/339; total 645/658 (98,0%). A magia Desejo continua intencionalmente fora da biblioteca.
