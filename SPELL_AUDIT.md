@@ -366,3 +366,23 @@ Esta rodada não altera o catálogo 2014 e não cria ainda a distribuição opci
 Fontes consultadas:
 - [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 15. Terceira rodada de revisão exclusiva da 5.5e
+
+Esta rodada alterou oito registros com IDs `55-`, sempre com base nas regras de 2024 do SRD 5.2.1. Nenhum registro 2014 foi modificado.
+
+- **Comando:** corrige a duração para Instantânea, inclui Bardo na lista de classes e detalha os cinco comandos e seus efeitos no próximo turno.
+- **Santuário:** remove condições de encerramento herdadas da versão 2014 que não constam na regra 2024. Agora informa que a proteção afeta jogadas de ataque e magias que causam dano, mas não protege contra áreas de efeito.
+- **Passos Largos (*Longstrider*):** inclui Bardo na lista de classes e adiciona a progressão que permite atingir uma criatura adicional por nível do espaço acima do 1º.
+- **Passos sem Pegadas (*Pass without Trace*):** corrige o componente material para cinzas de visco queimado e descreve a Emanação de 9 m; o benefício de +10 em Furtividade e a ausência de rastros só se aplicam enquanto as criaturas escolhidas estiverem na aura. Remove a imunidade ampla a rastreamento não mágico, que não consta no texto 2024.
+- **Localizar Objeto:** inclui Paladino entre as classes; acrescenta a direção de movimento do objeto, as condições para localizar um objeto específico ou o mais próximo de um tipo e a regra de bloqueio por qualquer espessura de chumbo no caminho direto.
+- **Muralha de Vento:** substitui a versão reduzida por suas regras 2024: parede em trajeto contínuo pelo solo, teste de Força e 4d8 de dano contundente quando surge, além das regras para gases, criaturas voadoras, objetos, materiais leves, projéteis comuns e criaturas em forma gasosa.
+- **Caminhar Sobre as Águas:** remove o efeito legado que elevava automaticamente criaturas submersas. Explicita o movimento sobre superfícies líquidas, o dano de calor ao atravessar lava, a ação bônus para entrar no líquido ou retornar à superfície e a interação quando o alvo cai.
+- **Vínculo Planar:** completa a exigência de permanecer no alcance durante toda a conjuração, a duração estendida de magias de invocação/criação, o comportamento de criaturas hostis, o retorno após cumprir ordens e as durações de espaços de 6º a 9º círculo.
+
+A validação desta rodada é estática, por conferência dos oito registros e dos campos alterados. A compilação CI e os testes no aplicativo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
