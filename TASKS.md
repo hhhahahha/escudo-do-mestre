@@ -1,9 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 8 de dezembro de 2026  
-**Versão-base:** EDM2.0 v1.96  
-**Último build confirmado em `main`:** workflow #294, sucesso  
-**Último merge documentado em `main`:** `b681b4dbabb953cfd64eca7536a0b1cc9252267f`
+**Versão-base em `main`:** EDM2.0 v1.98 / versionCode 99  
+**Candidata em revisão:** EDM2.0 v1.99 / versionCode 100  
+**Último build confirmado em `main`:** workflow #303, sucesso (v1.98)  
+**Último merge documentado em `main`:** `45dd64aacbaaeff52ed0e9152164c4509a4ba37c` (PR #18)
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -72,7 +73,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar os dados do bloco de estatísticas de Animar Objetos com imunidades, sentidos, idiomas e atributos.
 - [x] Acrescentar 30 aliases PT-BR/EN da 5.5e, incluindo os nomes da lista SRD consultada.
 - [x] Corrigir o título-base de Identify para **Identificar** e manter Blur como **Turvar** para a edição 2024.
-- [ ] Executar e validar o build assinado v1.97 / versionCode 98; confirmar geração e assinatura do APK.
+- [x] Executar e validar o build assinado v1.97 / versionCode 98; os commits posteriores de v1.98 também foram compilados.
 - [ ] Continuar o cotejo das demais magias 5.5e, priorizando campos de dano, salvaguarda, ataque, área, duração e progressão que ainda possam estar incompletos.
 
 
@@ -80,5 +81,16 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 - [x] Remover a pena de coruja do componente material; manter a pérola de 100 PO ou mais do SRD 5.2.1.
 - [x] Explicitar o toque durante toda a conjuração, o nome da magia criadora do objeto e os efeitos mágicos ativos em itens e criaturas.
-- [ ] Validar o build assinado v1.98 / versionCode 99 após a integração.
+- [x] Validar o build assinado v1.98 / versionCode 99 após a integração (workflow #303).
 - [ ] Prosseguir a comparação das fichas 5.5e restantes com o SRD 5.2.1.
+
+
+## Rodada 12 — correções mecânicas 5.5e
+
+- [x] Corrigir **Aprimorar Atributo**: cinco atributos elegíveis, sem Constituição e sem PV temporários; incluir Patrulheiro e Mago e progressão por espaço superior.
+- [x] Completar **Aumentar/Reduzir**: lista de classes 2024, salvaguarda, mudança de categoria, itens redimensionados, Ataques Desarmados e campos estruturados de dano.
+- [x] Atualizar **Banquete de Heróis** conforme 2024: Bardo/Clérigo/Druida, alcance Pessoal, cubo de 3 m, Resistência a veneno, imunidades a condições e PV máximos/atuais.
+- [x] Padronizar aliases em inglês e PT-BR, preservando os IDs internos e a biblioteca 2014.
+- [x] Atualizar overlay, nota de versão, assertions do CI e versionCode/versionName para v1.99 / 100.
+- [ ] Integrar a atualização e validar o APK assinado e o pacote de projeto-fonte no workflow Android.
+- [ ] Prosseguir a revisão editorial das demais magias 5.5e após a validação.
