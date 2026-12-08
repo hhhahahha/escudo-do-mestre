@@ -1,6 +1,7 @@
 package br.com.escudodomestre
 
 import android.content.Context
+import java.text.Normalizer
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -92,8 +93,122 @@ private data class LibrarySpell(
 
 private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
 
-private fun deduplicateSpellEntries(spells: List<LibrarySpell>): List<LibrarySpell> =
-    spells.groupBy { it.name.trim().lowercase() }.values.map { group ->
+private fun normalizedSpellName(name: String): String =
+    Normalizer.normalize(name.trim().lowercase(), Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .replace(Regex("[^a-z0-9]"), "")
+
+private val spellIdentityAliases = mapOf(
+    "boladefogoretardada" to "delayedblastfireball",
+    "boladefogocontrolavel" to "delayedblastfireball",
+    "esguichoprismatico" to "prismaticspray",
+    "portao" to "gate",
+    "eterealidade" to "etherealness",
+    "form aeterea" to "etherealness",
+    "muralhadeforca" to "wallofforce",
+    "enxamedemeteoros" to "meteorswarm",
+    "telecinesia" to "telekinesis",
+    "gaioladeforca" to "forcecage",
+    "jauladeforca" to "forcecage",
+    "carceredeenergia" to "forcecage",
+    "invertergravidade" to "reversegravity",
+    "lequedecores" to "colorspray",
+    "lequecolorido" to "colorspray",
+    "pequenacabana" to "tinyhut",
+    "dificultardeteccao" to "nondetection",
+    "enviarmensagem" to "sending",
+    "nuvemmortifera" to "cloudkill",
+    "erguerosmortos" to "raisedead",
+    "pressenti r ofuturo" to "foresight",
+    "respingosacidos" to "acidsplash",
+    "borrifodeacido" to "acidsplash",
+    "desfoque" to "blur",
+    "turvar" to "blur",
+    "invocarrelampago" to "calllightning",
+    "murchar" to "blight",
+    "guardiaodafe" to "guardianoffaith",
+    "defensordafe" to "guardianoffaith",
+    "caofieldemordenkainen" to "faithfulhound",
+    "maodebigby" to "arcanehand",
+    "maearcana" to "arcanehand",
+    "peledearvore" to "barkskin",
+    "pelecasca" to "barkskin",
+    "paralisarpessoa" to "holdperson",
+    "paralisarmonstro" to "holdmonster",
+    "destruicaoradiante" to "shiningsmite",
+    "golpebrilhante" to "shiningsmite",
+    "destruicaocauterizante" to "searingsmite",
+    "golpeabrasador" to "searingsmite",
+    "aprimor habilidade" to "enhanceability",
+    "aprimorarat ributo" to "enhanceability",
+    "convocarmontaria" to "findsteed",
+    "similaridade" to "seeming",
+    "raioguiador" to "guidingbolt",
+    "raioardente" to "scorchingray",
+    "despedacar" to "shatter",
+    "reencarnar" to "reincarnate",
+    "circulodeteletransporte" to "teleportationcircle",
+    "andarnaagua" to "waterwalk",
+    "caminharsobreasaguas" to "waterwalk",
+    "celeridade" to "haste",
+    "velocidade" to "haste",
+    "doencaplena" to "harm",
+    "metamorfoseverdadeira" to "truepolymorph",
+    "polimorfiaverdadeira" to "truepolymorph",
+    "polimorfiatotal" to "truepolymorph",
+    "teletransporte porarvores" to "transportviaplants",
+    "transportevia plantas" to "transportviaplants",
+    "transportevia plantas" to "transportviaplants",
+    "golpeconstritor" to "ensnaringstrike",
+    "oracaocurativa" to "prayerofhealing",
+    "esferacongelantedeotiluke" to "freezingsphere",
+    "pelederocha" to "stoneskin",
+    "tempestadeglacial" to "icestorm",
+    "tempestadedegelo" to "icestorm",
+    "idiomas" to "tongues",
+    "vitalidadevazia" to "falselife",
+    "vitalidadefalsa" to "falselife",
+    "toquearrepiante" to "chilltouch",
+    "toquenecrotico" to "chilltouch",
+    "zombariaviciosa" to "viciousmockery",
+    "estabilizar" to "sparethedying",
+    "acudirosmoribundos" to "sparethedying",
+    "poupar osmoribundos" to "sparethedying",
+    "maosmagicas" to "magehand",
+    "maomagica" to "magehand",
+    "ampliarplantas" to "plantgrowth",
+    "crescimentodeplantas" to "plantgrowth",
+    "criaralimentos" to "createfoodandwater",
+    "criara limentoseagua" to "createfoodandwater",
+    "mal dicao" to "bestowcurse",
+    "maldicao" to "bestowcurse",
+    "rogarmaldicao" to "bestowcurse",
+    "raionauseante" to "rayofsickness",
+    "raiodeenjoo" to "rayofsickness",
+    "raioesc al dante" to "scorchingray",
+    "raioescaldante" to "scorchingray",
+    "tempestadedegel o" to "icestorm",
+    "esferacongelante" to "freezingsphere",
+    "muralhadeenergia" to "wallofforce",
+    "muralhadeforca" to "wallofforce",
+    "boladefogoadiavel" to "delayedblastfireball",
+    "rajadaprismatica" to "prismaticspray",
+    "formaeterea" to "etherealness",
+    "caminharsobreasaguas" to "waterwalk",
+    "pal avradepoderatordoar" to "powerwordstun",
+    "pal avradepoderatordoar" to "powerwordstun"
+)
+
+private fun spellIdentityKey(spell: LibrarySpell): String {
+    val normalized = normalizedSpellName(spell.name)
+    return spellIdentityAliases[normalized] ?: normalized
+}
+
+private fun deduplicateSpellEntries(
+    spells: List<LibrarySpell>,
+    edition: String
+): List<LibrarySpell> =
+    spells.groupBy { spellIdentityKey(it) }.values.map { group ->
         val ranked = group.sortedByDescending { spell ->
             listOf(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
                 spell.attack, spell.mechanics, spell.higherLevels)
@@ -143,7 +258,9 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                 nextSpellBatch20(edition) +
                 nextSpellBatch21(edition) +
                 nextSpellBatch22(edition) +
-                nextSpellBatch23(edition))
+                nextSpellBatch23(edition) +
+                nextSpellBatch24(edition),
+                edition)
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -2969,6 +3086,48 @@ private fun nextSpellBatch23(edition: String): List<LibrarySpell> {
             area = "Linha de 18 m por 1,5 m", damage = "6d8 de dano radiante",
             save = "Constituição; sucesso reduz o dano à metade e evita a cegueira.",
             rules = "Enquanto mantiver a Concentração, você pode usar uma ação para criar outra linha de luz.")
+    )
+}
+
+
+
+private fun nextSpellBatch24(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    val source = "SRD 5.2.1 (2024), resumo mecânico em português"
+    fun s(
+        id: String, name: String, level: Int, school: String, time: String, range: String,
+        components: String, duration: String, classes: String, description: String,
+        area: String? = null, damage: String? = null, save: String? = null,
+        attack: String? = null, rules: String? = null, up: String? = null
+    ) = LibrarySpell(
+        id = id, name = name, level = level, school = school, castingTime = time,
+        range = range, components = components, duration = duration, classes = classes,
+        description = description, source = source, areaOfEffect = area,
+        damageOrHealing = damage, savingThrow = save, attack = attack,
+        mechanics = rules, higherLevels = up
+    )
+
+    return listOf(
+        s(
+            "55-ilusao-programada", "Ilusão Programada", 6, "Ilusão", "1 ação", "36 m",
+            "V, S, M (lã e pó de jade no valor de 25 PO)", "Até ser dissipada", "Bardo, Mago",
+            "Você cria uma ilusão de uma cena, objeto ou criatura que permanece inativa até que uma condição específica ocorra.",
+            area = "Cubo de até 9 m",
+            rules = "A ilusão pode incluir sons e outros efeitos sensoriais. Ao definir a condição de ativação, você estabelece o que a ilusão fará e por quanto tempo ela se manifestará; depois de ativada, a cena se repete conforme o roteiro programado."
+        ),
+        s(
+            "55-transporte-plantas", "Transporte via Plantas", 6, "Conjuração", "1 ação", "3 m",
+            "V, S", "1 rodada", "Druida",
+            "Você cria um elo mágico entre duas plantas Grandes ou maiores, permitindo a passagem instantânea entre elas.",
+            rules = "Escolha uma planta dentro do alcance e outra que você tenha visto ou tocado no mesmo plano. Uma criatura pode entrar em uma planta e sair pela outra gastando 1,5 m de deslocamento. A passagem permanece aberta até o início do seu próximo turno."
+        ),
+        s(
+            "55-projetar-imagem", "Projetar Imagem", 7, "Ilusão", "1 ação", "800 km",
+            "V, S, M (uma pequena réplica sua feita de materiais no valor de 5 PO)", "Concentração, até 1 dia",
+            "Bardo, Mago",
+            "Você cria uma cópia ilusória de si mesmo em um local dentro do alcance, que pode falar e agir conforme suas instruções.",
+            rules = "A imagem não tem substância e não pode causar dano nem manipular objetos. Você pode ver e ouvir através dela, alternar seus sentidos com os dela e movê-la com uma ação. Se sofrer dano, a ilusão desaparece."
+        )
     )
 }
 
