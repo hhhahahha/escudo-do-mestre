@@ -32,7 +32,7 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A varredura encontra agora **34 entradas restantes** do subconjunto original de 63 que ainda precisam de regras próprias. O PR #4 e o build #289 foram concluídos com sucesso.
+Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A varredura encontra agora **35 entradas restantes** do subconjunto original de 63 que ainda precisam de regras próprias. O PR #4 e o build #289 foram concluídos com sucesso.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
