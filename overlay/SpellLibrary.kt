@@ -231,7 +231,20 @@ private val spellIdentityAliases = mapOf(
     "tempestadedegranizo" to "sleetstorm",
     "palavradepoderatordoar" to "powerwordstun",
     "muralhadefogo" to "walloffire",
-    "parededefogo" to "walloffire"
+    "parededefogo" to "walloffire",
+    // Traduções alternativas reconhecidas na biblioteca.
+    "aumentarhabilidade" to "enhanceability",
+    "bocaencantada" to "magicmouth",
+    "bocamagica" to "magicmouth",
+    "clavamagica" to "shillelagh",
+    "bordaomagico" to "shillelagh",
+    "bordaomistico" to "shillelagh",
+    "desventura" to "bane",
+    "perdicao" to "bane",
+    "faroldeesperanca" to "beaconofhope",
+    "sinaldeesperanca" to "beaconofhope",
+    "visaonoescuro" to "darkvision",
+    "visaonoturna" to "darkvision"
 )
 
 private fun spellIdentityKey(spell: LibrarySpell): String {
@@ -3180,19 +3193,26 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     var deleteTarget by remember(edition) { mutableStateOf<LibrarySpell?>(null) }
 
     LaunchedEffect(edition) {
-        val loaded = runCatching {
+        val stored = runCatching {
             gson.fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]"), listType)
         }.getOrNull().orEmpty().filter { it.custom }
+        val loaded = deduplicateSpellEntries(stored)
         customSpells.clear()
         customSpells.addAll(loaded)
+        if (loaded.size != stored.size) {
+            prefs.edit().putString(customKey, gson.toJson(loaded)).apply()
+        }
     }
 
     fun persistCustom() {
-        prefs.edit().putString(customKey, gson.toJson(customSpells.toList())).apply()
+        val uniqueCustom = deduplicateSpellEntries(customSpells.toList())
+        customSpells.clear()
+        customSpells.addAll(uniqueCustom)
+        prefs.edit().putString(customKey, gson.toJson(uniqueCustom)).apply()
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (baseSpellCatalog(edition) + customSpells)
+        deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
             .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = remember(allSpells, selectedLevel, search) {
@@ -3311,7 +3331,8 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 showAddDialog = false
                 search = ""
                 selectedLevel = null
-                expandedId = spell.id
+                expandedId = deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+                    .firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id
             }
         )
     }
