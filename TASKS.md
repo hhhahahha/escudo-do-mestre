@@ -26,12 +26,14 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 ## Em andamento — revisão editorial
 
 - A auditoria corrigida partiu de 89 pendências reais no subconjunto `supp-xge-`.
-- Lotes 1 a 6 integrados preencheram 67 campos mecânicos que estavam vazios e ampliaram duas fichas com nota parcial; restam 22 na `main`.
-- Branch `spell-mechanics-batch-07`: dez novas regras individualizadas e cinco correções de fonte EEPC; a verificação projeta 12 pendências restantes. Aguardar PR e compilação.
+- Os lotes seguintes completaram as fichas em etapas; a branch `spell-contextual-rules-dec-2026` registra o fechamento do subconjunto: 94 identificadores XGE têm casos próprios com conteúdo em `mechanics`.
+- A mesma branch detalha os quatro registros Portal/Portão e completa Esfera Vitriólica e Muralha de Luz, além de corrigir a lista de classes do registro 2014.
+- A verificação foi estática. Esta branch ainda aguarda PR/integração e compilação CI; não tratar como release validada.
 
 ## Próximas prioridades
 
-- [ ] Revisar individualmente classes, descrições e regras resumidas de cada magia contra as fontes oficiais.
+- [ ] Integrar/revisar a branch `spell-contextual-rules-dec-2026` e executar o workflow Android; confirmar build antes de declarar validação.
+- [ ] Continuar a revisão individual de classes, descrições e regras das magias de outras fontes contra os livros oficiais.
 - [ ] Remover 50 declarações redundantes na fonte 5e e 48 na fonte 5.5e, preservando dados completos e diferenças entre edições.
 - [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion*, separando o conteúdo crossover.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
