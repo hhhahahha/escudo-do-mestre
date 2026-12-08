@@ -4,8 +4,8 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Último merge em `main`:** `18ac4ecfdaa6ed54c0c27c59c49c31cd95c9eb09`  
-**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8)
+**Último merge em `main`:** `b681b4dbabb953cfd64eca7536a0b1cc9252267f`  
+**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9)
 
 ## Situação
 
@@ -32,16 +32,16 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Cinco lotes de revisão foram integrados à branch `main`: 17, 11, 9, 10 e 10 campos mecânicos novos, respectivamente. Os lotes 3 e 5 também ampliaram duas fichas que já tinham uma nota parcial. Os PRs #4 a #8 foram integrados; os builds #289 a #292 passaram. O lote 6, na branch `spell-mechanics-batch-06`, acrescenta regras a mais dez magias e corrige três fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 5, restam 32 na `main`; o lote 6 reduz o saldo projetado para **22 magias sem regras mecânicas individualizadas**.
+Seis lotes de revisão foram integrados à branch `main`, preenchendo 77 campos mecânicos originalmente ausentes e ampliando duas fichas com notas parciais. Os PRs #4 a #9 foram integrados; os builds #289 a #294 passaram. O lote 7, na branch `spell-mechanics-batch-07`, acrescenta regras a mais dez magias e corrige cinco fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 6, restam 22 na `main`; o lote 7 reduz o saldo projetado para **12 magias sem regras mecânicas individualizadas**.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
 ## Artefatos gerados
 
-- Último conjunto totalmente confirmado: workflow #293, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
+- Último conjunto totalmente confirmado: workflow #294, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
 - Workflow #293: APK assinado e projeto-fonte empacotado; encerramento do job ainda em andamento.
 
-Os artefatos confirmados estão na página do [workflow #293](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48148414593).
+Os artefatos confirmados estão na página do [workflow #294](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48149100473).
 
 ## Arquitetura de atualização
 
