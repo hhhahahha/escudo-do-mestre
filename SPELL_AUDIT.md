@@ -28,7 +28,7 @@ Os grupos incluem repetições literais, aliases em português e diferenças de 
 
 **Importante:** a limpeza definitiva deve preservar a versão correta de cada edição e os campos mecânicos mais completos. Não basta apagar a entrada com o nome menos comum. Em particular, versões 2014 e 2024 com regras diferentes não podem ser fundidas entre si.
 
-## 3. Conteúdo oficial de D&D Beyond Drops ainda ausente
+## 3. Conteúdo oficial de D&D Beyond Drops incorporado
 
 A comparação por nome e identificador não encontrou nenhuma destas 15 magias em `SpellLibrary.kt`. São conteúdo oficial de D&D Beyond Drops, destinado ao conjunto de regras 2024/5.5e.
 
@@ -55,7 +55,7 @@ A comparação por nome e identificador não encontrou nenhuma destas 15 magias 
 - Chilling Fog
 - Conjure Vermin
 
-**Lacuna confirmada nesta auditoria: 15 entradas de DDB Drops**, todas ausentes do catálogo 5.5e. Se forem incorporadas como magias distintas, sem colisões após a conferência mecânica, a contagem projetada da 5.5e passa de 551 para 566.
+**As 15 magias de DDB Drops foram incorporadas ao código** em `ddbDrops2026SpellBatch("5.5e")`. Cada uma recebeu nível, escola, tempo, alcance, componentes, duração, classes, resumo em português e os campos mecânicos aplicáveis. A versão de 5e 2014 não recebe essas entradas. A contagem do catálogo 5.5e passa de 551 para 566 após deduplicação.
 
 Fontes:
 - [Lançamento oficial de D&D Beyond Drops (maio de 2026)](https://www.dndbeyond.com/posts/2156-introducing-d-d-beyond-drops-a-growing-content)
