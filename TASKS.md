@@ -2,8 +2,8 @@
 
 **Revisado em:** 8 de dezembro de 2026  
 **Versão-base:** EDM2.0 v1.96  
-**Último build confirmado em `main`:** workflow #290, sucesso; workflow #291 em execução  
-**Último merge documentado em `main`:** `e816b4c8883819bf82be009387ed7f4a493cc846`
+**Último build confirmado em `main`:** workflow #292, sucesso  
+**Último merge documentado em `main`:** `9a39e93dc86696707e7c93c3e4c68266db65af98`
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -27,8 +27,9 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
 - Lote 1: 17 regras mecânicas detalhadas e fontes corrigidas para EEPC.
 - Lote 2: mais 11 regras mecânicas detalhadas; oito fontes corrigidas para EEPC.
-- A varredura após o terceiro lote encontra 25 entradas do subconjunto original ainda sem mecânicas detalhadas.
-- Branch `spell-mechanics-batch-04`: dez novas regras individuais; a varredura passa a 15 pendências. Aguardar PR e compilação.
+- A auditoria corrigida partiu de 89 pendências reais no subconjunto `supp-xge-`.
+- Lotes 1 a 4 preencheram 47 campos mecânicos que estavam vazios; lotes 3 e 5 também ampliaram dois registros com nota parcial.
+- Branch `spell-mechanics-batch-05`: dez novas fichas com mecânicas detalhadas e ampliação de Escrita Celeste; a varredura atual identifica 32 pendências restantes. Aguardar PR e compilação.
 
 ## Próximas prioridades
 
