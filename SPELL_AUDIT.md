@@ -3,7 +3,7 @@
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Integrações:** PRs #3 a #8; último merge em `main`: `18ac4ecfdaa6ed54c0c27c59c49c31cd95c9eb09`.
+**Integrações:** PRs #3 a #9; último merge em `main`: `b681b4dbabb953cfd64eca7536a0b1cc9252267f`.
 
 ## 1. Contagem após as alterações
 
@@ -59,7 +59,7 @@ A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As seis rodadas preparadas até aqui corrigem a atribuição de fonte de 34 entradas para *Elemental Evil Player's Companion* (EEPC), incluindo magias reimpressas em *Xanathar's Guide to Everything*.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As sete rodadas preparadas até aqui corrigem a atribuição de fonte de 39 entradas para *Elemental Evil Player's Companion* (EEPC), incluindo magias reimpressas em *Xanathar's Guide to Everything*.
 
 As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
@@ -81,8 +81,8 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 7. Validação técnica
 
-- PRs #3 a #8 integrados à branch `main`.
-- Workflows **#289 a #293**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
+- PRs #3 a #9 integrados à branch `main`.
+- Workflows **#289 a #294**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; na `main`, após o lote 5, restam 32 das 89 pendências originais. O lote 6 em branch separada reduz o saldo projetado para 22.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; na `main`, após o lote 6, restam 22 das 89 pendências originais. O lote 7 em branch separada reduz o saldo projetado para 12.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -240,7 +240,7 @@ A sexta rodada, preparada na branch `spell-mechanics-batch-06`, acrescenta regra
 
 A fonte de Chama Escaldante de Aganazzar, Ossos da Terra e Demônio da Poeira foi corrigida para *Elemental Evil Player's Companion* (EEPC).
 
-A verificação estática confirma 94 registros no conjunto legado `supp-xge-`, 72 casos específicos no helper, nenhum caso duplicado e nenhum campo obrigatório literal vazio. Após este lote, restam **22 entradas** das 89 pendências reais. O lote ainda depende de PR e compilação após integração.
+A verificação estática confirma 94 registros no conjunto legado `supp-xge-`, 72 casos específicos no helper, nenhum caso duplicado e nenhum campo obrigatório literal vazio. Após o lote 6, restavam **22 entradas** das 89 pendências reais. O PR #9 foi integrado e o workflow #294 concluiu com sucesso.
 
 Fontes consultadas:
 - [Aganazzar's Scorcher — D&D Beyond](https://www.dndbeyond.com/spells/2369-aganazzars-scorcher)
@@ -251,3 +251,36 @@ Fontes consultadas:
 - [Cause Fear — referência de regras](https://dnd5e.wikidot.com/spell:cause-fear)
 - [Danse Macabre — referência de regras](https://dnd-5e.fandom.com/wiki/Danse_Macabre)
 - [Crown of Stars — referência de regras](https://dnd-5e.wikidot.com/spell:crown-of-stars)
+
+
+## 15. Revisão editorial de magias — lote 7 (em validação)
+
+A sétima rodada, preparada na branch `spell-mechanics-batch-07`, acrescenta regras mecânicas individualizadas a dez magias:
+
+- Tremor Terrestre (*Earth Tremor*): área, teste de Destreza, dano, queda e terreno difícil.
+- Flagelo Elemental (*Elemental Bane*): tipo de dano escolhido, dano adicional por turno e perda de Resistência.
+- Drenar Vitalidade (*Enervation*): dano inicial, drenagem sustentada, recuperação de PV e condições de encerramento.
+- Terra em Erupção (*Erupting Earth*): cubo de terreno, dano, teste de Destreza e terreno difícil.
+- Flechas Flamejantes (*Flame Arrows*): aljava, limite de 12 munições, dano extra e encerramento do efeito por munição após acerto ou erro.
+- Faca de Gelo (*Ice Knife*): ataque à distância, dano perfurante e explosão de frio mesmo quando o ataque erra.
+- Convocação Infernal (*Infernal Calling*): rubi material, invocação de diabo, iniciativa própria e tentativa de controle.
+- Invulnerabilidade (*Invulnerability*): componente de adamantina consumido e imunidade a todo dano enquanto houver Concentração.
+- Espinho Mental (*Mind Spike*): alcance correto de 18 m, dano psíquico e rastreamento do alvo.
+- Dispersar (*Scatter*): até cinco alvos, resistência de Sabedoria e teleporte para espaços desocupados no chão ou em piso dentro de 36 m do conjurador.
+
+Foram corrigidas as fontes de cinco registros para *Elemental Evil Player's Companion* (EEPC): Tremor Terrestre, Flagelo Elemental, Terra em Erupção, Flechas Flamejantes e Faca de Gelo. As cinco também aparecem em *Xanathar's Guide to Everything*.
+
+A revisão mecânica também corrigiu condições importantes: Drenar Vitalidade termina se o conjurador usar sua ação para outra coisa; Flechas Flamejantes perde a magia em cada munição quando ela acerta ou erra; o componente de Invulnerabilidade é consumido; e Dispersar usa o conjurador como referência para a distância dos destinos.
+
+A verificação estática confirma 94 registros no conjunto legado `supp-xge-`, 82 casos específicos no helper, sem duplicações e sem campos obrigatórios literais vazios ou marcadores TODO/TBD. Após este lote, restam **12 entradas** das 89 pendências reais. O build #294, após o PR #9, concluiu com sucesso; o lote 7 ainda depende de revisão de PR e compilação após integração.
+
+Fontes consultadas:
+- [Earth Tremor — D&D Beyond](https://www.dndbeyond.com/spells/2378-earth-tremor)
+- [Elemental Bane — D&D Beyond](https://www.dndbeyond.com/spells/2379-elemental-bane)
+- [Erupting Earth — D&D Beyond](https://www.dndbeyond.com/spells/2380-erupting-earth)
+- [Flame Arrows — D&D Beyond](https://www.dndbeyond.com/spells/2381-flame-arrows)
+- [Ice Knife — D&D Beyond](https://www.dndbeyond.com/spells/2384-ice-knife)
+- [Mind Spike — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:mind-spike)
+- [Enervation — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:enervation)
+- [Scatter — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:scatter)
+- [Invulnerability — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:invulnerability)

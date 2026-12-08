@@ -1145,6 +1145,54 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "1d8 contundente; metade em sucesso",
             mechanics = "Escolha um cubo de ar desocupado de 1,5 m visível no alcance. Um redemoinho elemental de poeira aparece nele. Criaturas que terminem o turno a até 1,5 m dele fazem teste de Força; sofrem 1d8 de dano contundente e são empurradas 3 m em falha, ou sofrem metade do dano e não são empurradas em sucesso. Como ação bônus, você pode mover o redemoinho até 9 m em qualquer direção. Se ele passar por areia, poeira, terra solta ou cascalho pequeno, levanta uma nuvem de detritos em raio de 3 m que Pesadamente Obscurece a área até o início do seu próximo turno."
         )
+        "supp-xge-earthtremor" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            areaOfEffect = "Esfera de 3 m de raio centrada em você",
+            damageOrHealing = "1d6 contundente; metade em sucesso",
+            mechanics = "Você provoca um tremor no chão em uma esfera de 3 m de raio centrada em você. Cada criatura, exceto você, que esteja no chão na área faz um teste de resistência de Destreza; em falha, sofre 1d6 de dano contundente e fica Caída. Se o solo da área for terra ou pedra solta, torna-se terreno difícil até ser limpo. Cada porção de 1,5 m de diâmetro exige pelo menos 1 minuto de trabalho manual para ser liberada."
+        )
+        "supp-xge-elementalbane" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            mechanics = "Escolha uma criatura visível no alcance e um tipo de dano: ácido, frio, fogo, elétrico ou trovejante. O alvo faz um teste de resistência de Constituição; em falha, fica afetado enquanto você mantiver a Concentração. A primeira vez em cada turno em que sofrer dano do tipo escolhido, recebe 2d6 de dano adicional desse tipo. Além disso, perde qualquer Resistência a esse tipo de dano enquanto a magia durar."
+        )
+        "supp-xge-enervation" -> result.copy(
+            damageOrHealing = "2d8 necrótico em sucesso; 4d8 em falha e em cada drenagem posterior",
+            mechanics = "Um tentáculo de trevas alcança uma criatura visível no alcance. O alvo faz um teste de resistência de Destreza. Em sucesso, sofre 2d8 de dano necrótico e a magia termina. Em falha, sofre 4d8 de dano necrótico e, até a magia terminar, você pode usar sua ação em cada um dos seus turnos para causar automaticamente mais 4d8 de dano necrótico ao alvo. Sempre que esta magia causar dano, você recupera pontos de vida iguais à metade do dano necrótico causado. A magia também termina se você usar sua ação para fazer qualquer outra coisa, se o alvo sair do alcance ou se obtiver Cobertura Total em relação a você."
+        )
+        "supp-xge-eruptingearth" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            areaOfEffect = "Cubo de 6 m de lado centrado em um ponto no chão",
+            damageOrHealing = "3d12 contundente; metade em sucesso",
+            mechanics = "Escolha um ponto visível no chão dentro do alcance. Terra e pedra revolvidas explodem em um cubo de 6 m centrado no ponto. Cada criatura na área faz um teste de resistência de Destreza; sofre 3d12 de dano contundente em falha ou metade em sucesso. O solo da área torna-se terreno difícil até ser limpo. Cada quadrado de 1,5 m exige pelo menos 1 minuto de trabalho manual para ser liberado."
+        )
+        "supp-xge-flamearrows" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            damageOrHealing = "1d6 de fogo adicional por munição atingida",
+            mechanics = "Você toca uma aljava contendo flechas ou virotes. Enquanto mantiver a Concentração, até 12 munições retiradas dessa aljava ficam envolvidas em magia. Quando uma criatura é atingida por um ataque com arma à distância usando uma dessas munições, sofre 1d6 de dano de fogo adicional; a magia naquela munição termina quando o ataque acerta ou erra. A magia termina quando 12 munições forem retiradas da aljava ou quando sua duração acabar."
+        )
+        "supp-xge-iceknife" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
+            areaOfEffect = "Explosão de raio de 1,5 m centrada no alvo",
+            damageOrHealing = "1d10 perfurante no acerto; 2d6 frio na explosão; metade em sucesso",
+            attack = "Ataque mágico à distância",
+            mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m dele fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso."
+        )
+        "supp-xge-infernalcalling" -> result.copy(
+            components = "V, S, M (rubi no valor mínimo de 999 PO)",
+            mechanics = "Você invoca um diabo de ND 6 ou inferior para um espaço desocupado que possa ver no alcance. O diabo desaparece se chegar a 0 PV ou quando a magia terminar. Ele é hostil ou desconfiado, age em iniciativa própria sob controle do Mestre e pode atacar ou tentar barganhar. Em cada turno, você pode tentar dar uma ordem verbal sem gastar ação. Se a ordem for compatível com a natureza do diabo, ele a obedece; caso contrário, faça um teste de Carisma (Enganação, Intimidação ou Persuasão) oposto a Sabedoria (Intuição) do diabo, com Vantagem se usar seu verdadeiro nome. Em falha, ele fica imune às suas ordens verbais, embora ainda possa executá-las por vontade própria. Se a Concentração terminar antes da duração máxima e o diabo estiver imune, ele permanece por 3d6 minutos e então desaparece. Um talismã individual de diabo pode permitir convocar esse diabo específico, respeitado o limite de ND."
+        )
+        "supp-xge-invulnerability" -> result.copy(
+            components = "V, S, M (pequeno fragmento de adamantina no valor mínimo de 500 PO, consumido pela magia)",
+            mechanics = "Enquanto mantiver a Concentração, você fica Imune a todo dano. A Imunidade termina imediatamente quando a magia acaba, seja ao atingir o limite de duração, perder a Concentração ou encerrá-la voluntariamente."
+        )
+        "supp-xge-mindspike" -> result.copy(
+            damageOrHealing = "3d8 psíquico; metade em sucesso",
+            mechanics = "Escolha uma criatura visível no alcance. O alvo faz um teste de resistência de Sabedoria; sofre 3d8 de dano psíquico em falha ou metade em sucesso. Em falha, você também sabe sempre a localização do alvo até a magia terminar, desde que ambos estejam no mesmo plano de existência. Enquanto souber sua localização, o alvo não pode se esconder de você e não recebe benefícios da condição Invisível contra você."
+        )
+        "supp-xge-scatter" -> result.copy(
+            areaOfEffect = "Até cinco criaturas visíveis a até 9 m; destinos visíveis a até 36 m",
+            mechanics = "Escolha até cinco criaturas que possa ver no alcance. Uma criatura involuntária faz um teste de resistência de Sabedoria; em sucesso, não é teleportada. Cada alvo afetado é transportado para um espaço desocupado que você possa ver a até 36 m de você. O espaço de destino deve estar sobre uma superfície ou piso capaz de sustentá-lo; se não houver um local desocupado adequado que você possa ver, a criatura não é transportada."
+        )
         else -> result
     }
     return result
