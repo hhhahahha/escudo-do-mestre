@@ -1,0 +1,5 @@
+EDM2.0 v1.90 (versionCode 91)
+- Acrescenta Aquecer Metal e Heroísmo à biblioteca D&D 5.5e, com as regras atualizadas do SRD 5.2.1 (2024), componentes, duração, testes, dano, efeitos e escalonamento.
+- Amplia as descrições de Escuridão, Emaranhar, Medo, Luz do Dia, Graxa, Imobilizar Pessoa, Nuvem de Adagas, Infligir Ferimentos, Levitação e Névoa na biblioteca 5.5e.
+- Amplia as descrições e esclarece os efeitos de Jato Venenoso e Vida Falsa na biblioteca D&D 5e.
+- Mantém as edições 5e e 5.5e separadas e não adiciona a magia Desejo.
