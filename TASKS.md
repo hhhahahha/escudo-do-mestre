@@ -2,7 +2,7 @@
 
 **Revisado em:** 8 de dezembro de 2026  
 **Versão-base:** EDM2.0 v1.96  
-**Último build confirmado em `main`:** workflow #289, sucesso; workflow #290 em execução  
+**Último build confirmado em `main`:** workflow #290, sucesso  
 **Último merge documentado em `main`:** `ef0f76a7305d57ab594ec9135d5f6b39f6049d3d`
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
@@ -19,7 +19,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [x] Integrar o primeiro lote de regras e fontes de magias por meio do PR #4.
 - [x] Compilar o APK após o PR #4 no workflow #289.
 - [x] Integrar o segundo lote de regras por meio do PR #5.
-- [ ] Confirmar o build #290 após o PR #5.
+- [x] Confirmar o build #290 após o PR #5.
 - [x] Compilar o APK assinado e verificar a assinatura no workflow #288.
 - [x] Gerar e salvar os artefatos APK e projeto-fonte.
 
