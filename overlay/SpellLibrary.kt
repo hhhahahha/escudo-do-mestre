@@ -2065,6 +2065,85 @@ private fun nextSpellBatch14(edition: String): List<LibrarySpell> {
 }
 
 
+
+private fun nextSpellBatch15(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-druidismo","Druidismo",0,"Transmutação","1 ação","9 m","V, S","Instantânea","Druida",
+            "Você manifesta um pequeno sinal da natureza ou um efeito elemental inofensivo.",
+            rules="Escolha um efeito: prever o clima das próximas 24 horas; fazer uma flor desabrochar, uma semente germinar ou uma folha brotar; criar um efeito sensorial inofensivo, como uma brisa, cheiro ou som natural; ou acender ou apagar uma vela, tocha ou pequena fogueira."),
+        s("55-mao-magica","Mão Mágica",0,"Conjuração","1 ação","9 m","V, S","1 minuto","Bardo, Feiticeiro, Bruxo, Mago",
+            "Uma mão espectral flutuante aparece em um ponto escolhido e manipula objetos à distância.",
+            rules="A mão pode carregar até 4,5 kg, abrir recipientes destrancados, pegar ou guardar objetos e despejar líquidos. Ela não pode atacar, ativar itens mágicos nem carregar mais do que seu limite. Você pode movê-la até 9 m por turno."),
+        s("55-ilusao-menor","Ilusão Menor",0,"Ilusão","1 ação","9 m","S, M (um pouco de lã)","1 minuto","Bardo, Feiticeiro, Bruxo, Mago",
+            "Você cria um som ou uma imagem ilusória simples em um ponto dentro do alcance.",
+            area="Imagem contida em um cubo de 1,5 m de lado; ou som audível a até 18 m.",
+            rules="A imagem não produz som, cheiro, luz nem qualquer efeito sensorial. Uma criatura pode usar uma ação para examinar a ilusão e fazer Investigação contra sua CD de magia; em sucesso, percebe que ela é falsa. Interagir fisicamente com a imagem também revela a ilusão."),
+        s("55-prestidigitacao","Prestidigitação",0,"Transmutação","1 ação","3 m","V, S","Até 1 hora","Bardo, Feiticeiro, Bruxo, Mago",
+            "Você executa pequenos truques mágicos e efeitos sensoriais inofensivos.",
+            rules="Crie um efeito sensorial breve, acenda ou apague uma chama pequena, limpe ou suje um objeto, aqueça ou resfrie material inanimado, produza uma marca ou símbolo por 1 hora ou crie um pequeno objeto não mágico que caiba na mão e desapareça no fim da duração. Você pode manter até três efeitos não instantâneos ativos ao mesmo tempo."),
+        s("55-raio-gelo","Raio de Gelo",0,"Evocação","1 ação","18 m","V, S","Instantânea","Feiticeiro, Mago",
+            "Um raio gelado atinge uma criatura e reduz sua velocidade.",
+            damage="1d8 de dano de frio.",attack="Ataque mágico à distância.",
+            rules="Em um acerto, a velocidade do alvo é reduzida em 3 m até o início do seu próximo turno.",
+            up="2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17."),
+        s("55-toque-chocante","Toque Chocante",0,"Evocação","1 ação","Toque","V, S","Instantânea","Feiticeiro, Mago",
+            "Um choque elétrico percorre sua mão e atinge uma criatura.",
+            damage="1d8 de dano elétrico.",attack="Ataque mágico corpo a corpo.",
+            rules="O alvo não pode realizar Reações até o início do próximo turno dele. Você tem Vantagem no ataque se o alvo estiver usando armadura de metal.",
+            up="2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17."),
+        s("55-resistencia","Resistência",0,"Abjuração","1 ação","Toque","V, S, M (uma miniatura de capa)","Concentração, até 1 minuto","Clérigo, Druida",
+            "Você envolve uma criatura em proteção mágica contra perigos repentinos.",
+            rules="Uma vez antes do fim da magia, quando o alvo fizer um teste de resistência, ele pode rolar 1d4 e somar o resultado ao teste. A criatura decide usar o benefício depois de rolar o d20, mas antes de saber se teve sucesso ou falha."),
+        s("55-jato-venenoso","Jato Venenoso",0,"Necromancia","1 ação","9 m","V, S","Instantânea","Druida, Feiticeiro, Bruxo, Mago",
+            "Você lança um jato de veneno concentrado contra uma criatura.",
+            damage="1d12 de dano de veneno.",save="Constituição; sucesso: nenhum dano.",
+            rules="O veneno não afeta criaturas que não precisem respirar.",
+            up="2d12 no nível 5, 3d12 no nível 11 e 4d12 no nível 17."),
+        s("55-luzes-dancantes","Luzes Dançantes",0,"Ilusão","1 ação","36 m","V, S, M (um pouco de fósforo)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago",
+            "Você cria até quatro luzes flutuantes que iluminam a área.",
+            area="Até quatro luzes em uma área que caiba em um cubo de 9 m.",
+            rules="As luzes podem parecer tochas, lanternas ou orbes brilhantes. Você também pode combiná-las em uma forma humanoide de tamanho Médio. Como ação bônus, mova as luzes até 18 m para um novo ponto dentro do alcance."),
+        s("55-mensagem","Mensagem",0,"Transmutação","1 ação","36 m","V, S, M (um pequeno fio de cobre)","1 rodada","Bardo, Feiticeiro, Mago",
+            "Você sussurra uma mensagem que apenas uma criatura escolhida pode ouvir.",
+            rules="O alvo ouve a mensagem e pode responder imediatamente em um sussurro que só você escuta. A magia pode contornar obstáculos, mas é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma fina folha de chumbo ou 90 cm de madeira."),
+        s("55-consertar","Consertar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea","Bardo, Clérigo, Druida, Feiticeiro, Mago",
+            "Você repara uma quebra ou rasgo em um objeto que tocar.",
+            rules="Repare uma única ruptura ou rasgo de até 30 cm em um objeto. A magia pode consertar um objeto mágico ou um constructo físico, mas não restaura funções mágicas perdidas e não pode reconstruir um objeto destruído em várias partes."),
+        s("55-falar-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro",
+            "Você ganha a capacidade de compreender e se comunicar verbalmente com Bestas.",
+            rules="Bestas podem compartilhar informações sobre lugares próximos e acontecimentos que tenham percebido nos últimos dias. A inteligência delas limita o que conseguem transmitir; a magia não as torna amigáveis nem obriga que cooperem.")
+    ) else listOf(
+        s("5e-criacao","Criação",5,"Ilusão","1 ação","9 m","V, S, M (um pequeno pedaço de matéria do mesmo tipo do material criado)","Especial","Mago",
+            "Você transforma sombras em objetos não vivos feitos de matéria vegetal ou mineral.",
+            rules="Crie até 1,5 m³ de material vegetal ou 30 cm³ de material mineral. O objeto deve aparecer em um espaço desocupado e não pode ser usado como criatura, alimento nutritivo ou item mágico. A duração depende do material: matéria vegetal dura 1 dia; pedra ou cristal, 12 horas; metais preciosos, 1 hora; gemas, 10 minutos; adamante ou mithral, 1 minuto. O material desaparece ao fim do prazo."),
+        s("5e-conjurar-elementais-menores","Conjurar Elementais Menores",4,"Conjuração","1 ação","27 m","V, S, M (uma pequena quantidade de um dos elementos)","Concentração, até 1 minuto","Druida, Mago",
+            "Você convoca elementais menores que surgem em um espaço desocupado dentro do alcance.",
+            area="Cubo de 3 m de lado.",
+            rules="Escolha ar, terra, fogo ou água. Role 2d4 para determinar a quantidade de elementais de ND 1/2 ou inferior, 1d4 para ND 1 ou convoque um elemental de ND 2 ou inferior. O Mestre escolhe as criaturas. Elas desaparecem quando chegam a 0 PV ou quando a magia termina e obedecem a seus comandos verbais."),
+        s("5e-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (diamantes no valor mínimo de 25.000 PO, consumidos)","Instantânea","Clérigo, Druida",
+            "Você restaura à vida uma criatura morta há no máximo 200 anos, desde que ela não tenha morrido de velhice.",
+            damage="O alvo retorna com todos os pontos de vida.",
+            rules="A alma precisa estar livre e disposta. A magia fecha ferimentos, neutraliza venenos, cura doenças e maldições não mágicas que afetavam a criatura ao morrer e restaura partes do corpo perdidas. Se não houver corpo, você pode criar um novo."),
+        s("5e-santuario-privado","Santuário Particular",4,"Abjuração","10 minutos","36 m","V, S, M (folha fina de chumbo, vidro opaco, algodão ou tecido e pó de crisólita)","24 horas","Mago",
+            "Você protege uma área contra espionagem mágica e determinadas formas de percepção.",
+            area="Cubo de até 30 m de lado.",
+            rules="Dentro da área, magias de Adivinhação não podem localizar criaturas ou objetos, sensores mágicos não podem surgir e criaturas não podem se comunicar telepaticamente com outras fora da área. Você pode bloquear som, visão, teleporte e viagem planar, além de impedir que criaturas entrem ou saiam por esses meios. Conjurações repetidas no mesmo local por um ano tornam o efeito permanente."),
+        s("5e-druidismo","Druidismo",0,"Transmutação","1 ação","9 m","V, S","Instantânea","Druida",
+            "Você manifesta pequenos sinais da natureza e efeitos elementais inofensivos.",
+            rules="Preveja o clima das próximas 24 horas; faça uma flor desabrochar, uma semente germinar ou uma folha brotar; crie um efeito sensorial natural inofensivo; ou acenda ou apague uma vela, tocha ou pequena fogueira."),
+        s("5e-poupar-moribundos","Poupar os Moribundos",0,"Necromancia","1 ação","Toque","V, S","Instantânea","Clérigo",
+            "Você toca uma criatura viva com 0 pontos de vida e estabiliza seus ferimentos.",
+            rules="O alvo fica Estável e não precisa mais realizar testes contra a morte, mas não recupera pontos de vida. A magia não afeta Mortos-Vivos nem Constructos.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2092,7 +2171,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

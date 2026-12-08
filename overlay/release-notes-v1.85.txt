@@ -1,0 +1,5 @@
+EDM2.0 v1.85 (versionCode 86)
+- Acrescenta 6 magias à biblioteca D&D 5e (2014): Criação, Conjurar Elementais Menores, Ressurreição Verdadeira, Santuário Particular, Druidismo e Poupar os Moribundos.
+- Acrescenta 12 magias à biblioteca D&D 5.5e (2024): Druidismo, Mão Mágica, Ilusão Menor, Prestidigitação, Raio de Gelo, Toque Chocante, Resistência, Jato Venenoso, Luzes Dançantes, Mensagem, Consertar e Falar com Animais.
+- Cada registro inclui nível, escola, conjuração, alcance, componentes, duração, classes e resumo das regras; truques ofensivos incluem ataque, dano, resistência e progressão por nível quando aplicável.
+- Contagem monitorada: D&D 5e 317/319; D&D 5.5e 294/339; total 611/658. A magia Desejo permanece intencionalmente fora da biblioteca.
