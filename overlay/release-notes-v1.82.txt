@@ -1,0 +1,6 @@
+EDM2.0 v1.82 (versionCode 83)
+- Acrescenta 17 magias à biblioteca D&D 5e (2014): Disco Flutuante de Tenser, Boca Mágica, Jarro Mágico, Baú Secreto, Invocação Instantânea, Dança Irresistível de Otto, Consagrar, Coluna de Chamas, Ressurreição, Reencarnação, Sequestro, Simulacro, Símbolo, Miragem Arcana, Estranheza, Caminhar no Vento e Tempestade da Vingança.
+- Acrescenta 17 magias à biblioteca D&D 5.5e (2024): as mesmas 17 magias, com os níveis, escolas, classes, componentes, duração e efeitos específicos da edição.
+- Preserva mudanças importantes entre as edições: Consagrar muda de Evocação para Abjuração; Coluna de Chamas causa 4d6 + 4d6 em 2014 e 5d6 + 5d6 em 2024; Dança Irresistível ganha teste inicial em 2024; Reencarnação usa tabela racial d100 em 2014 e tabela de espécies d10 em 2024; Símbolo e Tempestade da Vingança também mantêm seus efeitos e etapas próprios.
+- Mantém os catálogos independentes e os resumos mecânicos em português.
+- Contagem da meta SRD monitorada: D&D 5e 285/319; D&D 5.5e 257/339; total 542/658 (82,4%), restando 34 e 82, respectivamente.
