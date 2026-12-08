@@ -1,0 +1,49 @@
+# Decisões técnicas e regras permanentes
+
+Estas decisões preservam a continuidade entre conversas e sessões de desenvolvimento. Uma mudança nelas deve ser deliberada e documentada.
+
+## Fonte oficial do projeto
+
+- Repositório canônico: `hhhahahha/escudo-do-mestre`.
+- Branch de referência: `main`.
+- O repositório privado `hhhahahha/Escudo-do-mestre-` contém um pacote antigo v1.45 corrigido e não é a fonte ativa identificada nesta revisão.
+- Consultar sempre o estado atual do repositório antes de editar arquivos; não assumir que uma cópia local ou um ZIP antigo é a versão mais recente.
+
+## Projeto-base e overlay
+
+- `EDM2.0.zip` é o projeto-base que o workflow extrai.
+- `overlay/SpellLibrary.kt`, `overlay/spell-libraries.patch` e `overlay/apply-update.sh` são partes fundamentais do processo de atualização.
+- Alterações precisam sobreviver a uma nova execução do workflow. Não implementar uma mudança apenas em um diretório temporário ou em um APK/ZIP de saída.
+- Não substituir, apagar ou renomear pacotes históricos sem uma tarefa explícita de organização e uma cópia segura.
+
+## Bibliotecas 5e e 5.5e
+
+- Manter os catálogos D&D 5e e D&D 5.5e separados.
+- Não considerar duas magias duplicadas apenas por terem nomes iguais ou parecidos; comparar identidade, edição e regras.
+- Ao deduplicar, considerar nomes em português, nomes originais, grafias alternativas e aliases já mapeados.
+- Preservar a entrada com os dados mecânicos mais completos. Não descartar alcance, componentes, duração, classes, descrição, área, dano/cura, teste, ataque, mecânicas ou efeitos em níveis superiores.
+- Preservar as magias adicionais e entradas personalizadas; não substituir o catálogo inteiro por uma lista menor.
+- Manter o armazenamento personalizado de cada edição independente.
+- Antes de adicionar uma magia, pesquisar primeiro no catálogo da edição, nos aliases e nas entradas personalizadas para evitar duplicação.
+
+## Fontes, direitos e atribuição
+
+- A atribuição SRD está em `overlay/SRD_ATTRIBUTION.txt` e deve ser preservada.
+- As notas da v1.96 delimitam a auditoria de completude aos SRDs 5.1 e 5.2.1.
+- Magias ou material de suplementos fora dos SRDs exigem verificação da origem, da licença e do que pode ser reproduzido. Não copiar texto protegido integralmente sem autorização/licença adequada; preferir resumos originais e registrar a fonte.
+- Não declarar que todo o conteúdo oficial foi coberto sem uma auditoria documentada que sustente essa conclusão.
+
+## Versionamento e compilação
+
+- A versão Android precisa manter coerência entre as notas, `apply-update.sh`, `versionCode`, `versionName` e as verificações do workflow.
+- O pipeline oficial é `.github/workflows/android.yml`.
+- O segredo de assinatura `ANDROID_SIGNING_BUNDLE` deve permanecer apenas nos GitHub Actions Secrets. Nunca solicitar, imprimir, registrar ou incluir senhas/keystores nos documentos ou commits.
+- Uma compilação CI bem-sucedida confirma o processo automatizado daquela revisão, mas não substitui testes de uso em dispositivo.
+
+## Processo de desenvolvimento
+
+- Preferir alterações pequenas, isoladas e fáceis de revisar.
+- Para mudanças de código, preferir branch de trabalho e Pull Request quando isso não atrapalhar o fluxo combinado.
+- Não executar duas tarefas simultâneas que alterem os mesmos arquivos.
+- Não apagar ou reformatar arquivos grandes como `SpellLibrary.kt` sem necessidade concreta.
+- Atualizar documentação e notas na mesma entrega quando houver mudança de versão, comportamento ou estrutura.
