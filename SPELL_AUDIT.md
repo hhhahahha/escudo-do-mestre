@@ -324,3 +324,28 @@ Fontes de consulta para esta rodada:
 - [D&D Beyond — Gate, regras de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — Vitriolic Sphere](https://www.dndbeyond.com/spells/2404-vitriolic-sphere)
 - [Xanathar's Guide to Everything — Wall of Light, referência da magia](https://dnd5e.wikidot.com/spell:wall-of-light)
+
+
+## 13. Revisão adicional exclusiva de D&D 5.5e — regras de 2024
+
+Esta rodada alterou somente registros da biblioteca 5.5e (identificadores `55-`). Nenhum registro da edição 5e/2014 foi modificado neste lote. A conferência comparou os resumos existentes com as descrições de magia do SRD 5.2.1 / Basic Rules 2024 do D&D Beyond.
+
+### Registros corrigidos ou ampliados
+
+- **Flecha Ácida (*Melf's Acid Arrow*):** remove o estômago de víbora dos componentes materiais, mantendo o pó de folha de ruibarbo. O resumo agora distingue acerto, dano posterior e erro, em que só ocorre metade do dano inicial.
+- **Mensageiro Animal:** explicita a Besta Miúda visível, o teste de Carisma e a regra de que uma Besta com ND diferente de 0 é automaticamente bem-sucedida. O conjurador informa um local que já visitou, descreve o destinatário de modo geral e transmite até 25 palavras. Corrige a distância diária para cerca de 40 km a pé ou 80 km voando; a Besta só retorna ao ponto de conjuração quando não consegue chegar antes do fim da magia.
+- **Queda Suave:** explicita o gatilho de reação quando você ou uma criatura visível a até 18 m cai e o limite de até cinco criaturas protegidas.
+- **Convocar Familiar (*Find Familiar*):** corrige o componente para incenso aceso no valor de 10 PO ou mais, consumido. Completa tipos de criatura, formas possíveis, iniciativa própria, condição de aliado, proibição de ataques, conexão telepática, uso dos sentidos, entrega de magias de toque com Reação e regras de dispensar/reaparecer.
+- **Forma Gasosa:** corrige o componente para gaze; substitui a descrição antiga de Resistência a dano não mágico por Resistência a dano Contundente, Perfurante e Cortante; registra Imunidade à condição Caído, Vantagem em testes de resistência (não testes de atributo), pairar, ocupar o espaço de outra criatura, interação com líquidos, limitações de fala/objetos/ataques/magias e encerramento ao chegar a 0 PV ou usar ação Mágica. Inclui a progressão que permite uma criatura adicional por nível do espaço acima do 3º.
+- **Respingos Ácidos (*Acid Splash*):** substitui a seleção antiga de uma ou duas criaturas por uma esfera de 1,5 m de raio centrada em um ponto no alcance. Todas as criaturas na esfera fazem seu próprio teste de Destreza.
+- **Círculo da Morte:** mantém o dano 2024 de 8d8 necrótico e progressão de +2d8 por espaço acima do 6º nos dois registros duplicados 5.5e; remove o valor legado de 8d6 que ainda aparecia em uma dessas entradas e explicita a resistência de Constituição.
+
+### Resultado da varredura
+
+A varredura estática anterior havia encontrado três entradas 5.5e sem conteúdo mecânico explícito no campo próprio: Respingos Ácidos e duas declarações redundantes de Círculo da Morte. As três receberam regras explícitas ou correção de regra nesta rodada. Outros registros desta rodada tinham campo mecânico preenchido, mas continham detalhes de 2014 incompletos ou incorretos para a edição 2024; esses também foram corrigidos.
+
+A revisão foi limitada às fichas identificadas nesta rodada. Ela não comprova que todas as 566 magias únicas da 5.5e estejam editorialmente perfeitas, nem substitui a validação CI e testes na aplicação.
+
+Fonte principal consultada:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1 e diferenças em relação ao SRD 5.1](https://www.dndbeyond.com/srd)
