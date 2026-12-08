@@ -5,13 +5,13 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 ## Antes de começar
 
 1. Confirmar que o repositório é `hhhahahha/escudo-do-mestre` e que a branch usada parte do estado atual de `main`.
-2. Ler `PROJECT_STATUS.md`, `ARCHITECTURE.md`, `DECISIONS.md`, `TASKS.md`, `SPELL_AUDIT.md` e, quando relevante, `CHANGELOG.md`.
+2. Ler sempre apenas `PROJECT_STATUS.md` e `TASKS.md` para conhecer o estado e as pendências atuais. Consultar os demais documentos somente conforme a tarefa: `ARCHITECTURE.md` para estrutura/fluxos; `DECISIONS.md` para regras técnicas permanentes ou conflitos; `SPELL_AUDIT.md` para trabalho na biblioteca de magias; `CHANGELOG.md` para histórico ou novas versões. Não reler todos os documentos por rotina.
 3. Conferir o último commit, os arquivos afetados e a execução mais recente de `.github/workflows/android.yml`.
 4. Não pedir novamente informações já registradas nos documentos ou no histórico disponível.
 
 ## Regras para alterar o código
 
-- Ler o código existente antes de editar; não inventar nomes, classes, funções ou caminhos.
+- Ler o trecho de código afetado e rastrear suas referências em todo o repositório antes de editar ou excluir. Evitar carregar arquivos grandes e históricos completos quando uma busca direcionada basta; não inventar nomes, classes, funções ou caminhos.
 - Localizar a origem persistente da mudança: projeto-base, overlay, workflow ou documentação.
 - Para a biblioteca de magias, tratar `overlay/SpellLibrary.kt` como fonte canônica aplicada pelo script.
 - Usar `SPELL_AUDIT.md` como referência inicial de contagens e pendências; conferir novamente o código antes de cada alteração.
@@ -36,6 +36,7 @@ Este arquivo é o ponto de entrada para qualquer conversa ou agente que trabalhe
 
 ## Forma de trabalhar
 
+- Antes de apagar um arquivo, conferir referências no código, workflow, scripts e documentação. Preservar dependências ativas; arquivos históricos podem ser removidos da árvore quando forem recuperáveis pelo histórico do Git.
 - Preferir mudanças pequenas e focadas.
 - Não misturar refatoração ampla com correções pontuais.
 - Não editar em paralelo os mesmos arquivos em conversas diferentes.

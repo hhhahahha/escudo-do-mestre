@@ -71,7 +71,7 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 
 ## Histórico anterior
 
-As notas incrementais das versões 1.66 a 1.94 estão em `overlay/release-notes-v1.66.txt` até `overlay/release-notes-v1.94.txt`. Consultar esses arquivos antes de reconstruir detalhes históricos.
+As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa do script) e seguem pelas versões v1.71 a v1.96. Notas antigas não usadas foram removidas da árvore atual; versões anteriores podem ser recuperadas pelo histórico do Git.
 
 ## Regra para próximas versões
 
