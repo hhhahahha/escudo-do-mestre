@@ -32,16 +32,16 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A terceira rodada, em uma branch separada, acrescenta mecânicas detalhadas a mais dez magias e corrige a fonte de Aperto Terrestre de Maximilian. A varredura encontra agora **25 entradas restantes** do subconjunto original de 63. O PR #4 e o build #289 passaram; o build #290, após o PR #5, está sendo executado.
+Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A terceira rodada, em uma branch separada, acrescenta mecânicas detalhadas a mais dez magias e corrige a fonte de Aperto Terrestre de Maximilian. A varredura encontra agora **25 entradas restantes** do subconjunto original de 63. Os PRs #4 e #5 e os builds #289 e #290 foram concluídos com sucesso.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
 ## Artefatos gerados
 
-- APK assinado: workflow #289, artefato `EDM2.0-APK-v1.96`.
-- Projeto-fonte: workflow #289, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
+- APK assinado: workflow #290, artefato `EDM2.0-APK-v1.96`.
+- Projeto-fonte: workflow #290, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
 
-Os artefatos estão disponíveis na página do [workflow #289](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48144096342).
+Os artefatos estão disponíveis na página do [workflow #290](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48145818728).
 
 ## Arquitetura de atualização
 
