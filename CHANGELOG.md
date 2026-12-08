@@ -41,7 +41,7 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Acrescenta regras completas a Dragão Ilusório, Metamorfose em Massa, Meteoros Minúsculos de Melf, Selvageria Primitiva, Cárcere da Alma, Transformação de Tenser, Transmutar Rocha, Muralha de Areia, Muralha de Água e Ira da Natureza.
 - Expande a descrição mecânica de Escrita Celeste e corrige sua atribuição para EEPC/XGE.
 - Corrige as fontes de Meteoros Minúsculos de Melf, Transmutar Rocha, Muralha de Areia e Muralha de Água para EEPC.
-- A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR #8 foi integrado; no workflow #293, as etapas de compilação, assinatura e empacotamento terminaram, e o job ainda está encerrando.
+- A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR #8 foi integrado e o workflow #293 concluiu com sucesso.
 
 ## Revisão editorial de magias — lote 6 (em validação)
 
