@@ -18,6 +18,13 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Complementa áreas, dano, testes, condições, limites e efeitos recorrentes com base nas páginas oficiais de magias do D&D Beyond.
 - A revisão do bloco de magias da Elemental Evil Player's Companion ainda tem 46 das 63 entradas identificadas para examinar. Esta rodada não altera o número da versão do aplicativo e aguarda compilação após integração.
 
+## Revisão editorial de Elemental Evil Player's Companion e Xanathar — lote 2 (integrado)
+
+- Acrescenta regras mecânicas individualizadas a 11 magias: Absorver Elementos, Criar Fogueira, Mordida Gélida, Rajada, Onda de Maré, Estouro Trovejante, Investidura das Chamas, Imolação, Aurora, Passo Distante e Inimigos por Toda Parte.
+- Corrige a fonte de oito entradas para *Elemental Evil Player's Companion* e registra detalhes de áreas, dano, resistências, condições, teleporte e escalonamento de truques.
+- Mantém EDM2.0 v1.96 / versionCode 97. O PR #4 foi integrado e o workflow #289 compilou o APK com sucesso.
+- A revisão do subconjunto inicialmente identificado ainda tem 34 entradas sem regras próprias detalhadas.
+
 ## EDM2.0 v1.96 — versionCode 97
 
 - Completa o conjunto de magias ausentes do SRD 5.2.1 indicado nas notas: Ilusão Programada, Transporte via Plantas e Projetar Imagem.
