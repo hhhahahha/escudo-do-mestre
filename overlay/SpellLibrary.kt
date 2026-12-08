@@ -594,7 +594,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
             upcast = "Truque: 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17."
         ),
         spell(
-            "5e-desventura", "Desventura", 1, "Encantamento", "1 ação", "9 m",
+            "5e-desventura", "Perdição", 1, "Encantamento", "1 ação", "9 m",
             "V, S, M (uma gota de sangue)", "Concentração, até 1 minuto", "Bardo, Clérigo",
             "Você enfraquece a sorte de até três criaturas que possa ver.",
             save = "Carisma; falha: o alvo subtrai 1d4 de suas jogadas de ataque e testes de resistência.",
@@ -942,7 +942,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Clérigo, Druida, Mago",
             "Você recebe um presságio sobre uma ação que pretende realizar em até 30 minutos.",
             mechanics = "A resposta indica Weal (bom resultado), Woe (mau resultado), Weal and Woe (ambos) ou Nothing (sem resultado especialmente bom ou ruim). Conjurações repetidas antes de um descanso longo podem produzir leituras aleatórias."),
-        sp("55-desventura", "Desventura", 1, "Encantamento", "1 ação", "9 m",
+        sp("55-desventura", "Perdição", 1, "Encantamento", "1 ação", "9 m",
             "V, S, M (uma gota de sangue)", "Concentração, até 1 minuto", "Bardo, Clérigo, Bruxo",
             "Até três criaturas que você possa ver ficam marcadas por azar.",
             save = "Carisma; falha: o alvo subtrai 1d4 de jogadas de ataque e testes de resistência.",
@@ -2479,7 +2479,7 @@ private fun nextSpellBatch21(edition: String): List<LibrarySpell> {
     )
     return if (edition == "5.5e") listOf(
         wish("55-desejo",
-            "Você pode reproduzir qualquer magia de 8º círculo ou inferior, sem cumprir seus requisitos ou fornecer componentes. Como alternativa, escolha um destes efeitos: criar um objeto não mágico de até 25.000 PO, com dimensão máxima de 91,5 m; restaurar todos os PV de até 20 criaturas visíveis e encerrar nelas os efeitos tratados por Restauração Maior; conceder resistência permanente a um tipo de dano a até 10 criaturas; conceder a até 10 criaturas imunidade a uma magia ou efeito mágico por 8 horas; substituir um Talento seu por outro para o qual seja elegível, desde que o Talento antigo não seja pré-requisito de outra característica; ou forçar a repetição de uma rolagem feita na última rodada, escolhendo Vantagem ou Desvantagem e decidindo se mantém o resultado novo ou o original. Um desejo diferente desses efeitos fica a critério do Mestre e pode falhar, ser parcial ou produzir consequências imprevistas. Alterações que afetem divindades podem provocar intervenção divina. Se o desejo não apenas reproduzir outra magia, você sofre estresse: até concluir um Descanso Longo, cada magia que conjurar causa a você 1d10 de dano necrótico por círculo, sem possibilidade de reduzir ou evitar esse dano. Sua Força cai para 3 por 2d4 dias; cada dia em que descansar e realizar somente atividade leve reduz o tempo restante em 2 dias. Há 33% de chance de você nunca mais conseguir conjurar Desejo."
+            "Você pode reproduzir qualquer magia de 8º círculo ou inferior, sem cumprir seus requisitos ou fornecer componentes. Como alternativa, escolha um destes efeitos: criar um objeto não mágico de até 25.000 PO, com dimensão máxima de 91,5 m; restaurar todos os seus PV e os de até 20 criaturas visíveis, encerrando nelas os efeitos tratados por Restauração Maior; conceder resistência permanente a um tipo de dano a até 10 criaturas; conceder a até 10 criaturas imunidade a uma magia ou efeito mágico por 8 horas; substituir um Talento seu por outro para o qual seja elegível, desde que o Talento antigo não seja pré-requisito de outra característica; ou forçar a repetição de uma rolagem feita na última rodada, escolhendo Vantagem ou Desvantagem e decidindo se mantém o resultado novo ou o original. Um desejo diferente desses efeitos fica a critério do Mestre e pode falhar, ser parcial ou produzir consequências imprevistas. Desejos com consequências amplas podem atrair inimigos poderosos; tentativas de afetar Sigil ou a Senhora da Dor falham, e alterações que atinjam divindades podem provocar intervenção divina. Se o desejo não apenas reproduzir outra magia, você sofre estresse: até concluir um Descanso Longo, cada magia que conjurar causa a você 1d10 de dano necrótico por círculo, sem possibilidade de reduzir ou evitar esse dano. Sua Força cai para 3 por 2d4 dias; cada dia em que descansar e realizar somente atividade leve reduz o tempo restante em 2 dias. Há 33% de chance de você nunca mais conseguir conjurar Desejo."
         )
     ) else listOf(
         wish("5e-desejo",
