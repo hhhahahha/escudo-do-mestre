@@ -1,0 +1,5 @@
+EDM2.0 v1.94 (versionCode 95)
+- Amplia mais 85 descrições de magias nas bibliotecas D&D 5e e D&D 5.5e.
+- Textos explicam melhor funcionamento, utilidade e efeitos narrativos sem substituir os campos mecânicos.
+- Mantém alcance, componentes, duração, dano, cura, testes e aprimoramentos nos campos próprios.
+- Preserva a separação entre as edições e o conteúdo já existente.
