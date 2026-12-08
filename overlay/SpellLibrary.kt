@@ -758,6 +758,16 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
     }
 
     result = when (id) {
+        "supp-xge-healingspirit" -> result.copy(
+            areaOfEffect = "Espaço do espírito; cubo de 1,5 m",
+            damageOrHealing = "1d6 pontos de vida por ativação",
+            mechanics = "Uma criatura que entre no espaço do espírito pela primeira vez em um turno ou comece o turno nele pode recuperar 1d6 PV (sem ação). O espírito pode curar um número de vezes igual a 1 + seu modificador de habilidade de conjuração (mínimo 2); depois desaparece. Como ação bônus, você pode mover o espírito até 9 m."
+        )
+        "supp-xge-holyweapon" -> result.copy(
+            damageOrHealing = "Ataques com a arma: +2d8 radiante; explosão final: 4d8 radiante",
+            savingThrow = "Constituição; sucesso reduz o dano da explosão à metade e evita a cegueira",
+            mechanics = "A arma emite luz plena em um raio de 9 m e penumbra por mais 9 m, torna-se mágica se ainda não for e causa +2d8 radiante nos acertos. Como ação bônus, você pode encerrar a magia e fazer a arma emitir uma explosão: criaturas escolhidas que você veja a até 9 m da arma fazem teste de Constituição; falha causa 4d8 radiante e cegueira por 1 minuto. Uma criatura cega pode repetir o teste ao final de cada turno, encerrando a cegueira em sucesso."
+        )
         "supp-egw-ravenousvoid" -> result.copy(
             areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
             damageOrHealing = "5d10 de dano de energia (força)",
@@ -777,7 +787,9 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-llk-galdersspeedycourier" -> result.copy(
             classes = "Bruxo, Mago",
-            mechanics = "Você invoca um elemental do ar invisível e invulnerável, que transporta uma caixa ou carga pequena até uma criatura nomeada ou um destino observado pelo conjurador. O destinatário pode devolver objetos usando o mensageiro. O elemental não pode transportar criaturas."
+            range = "3 m",
+            components = "V, S, M (25 PO em moedas ou minerais equivalentes, consumidos)",
+            mechanics = "Você invoca um elemental do ar Pequeno, sem forma definida, quase transparente, imune a todo dano e incapaz de interagir com criaturas ou objetos. Ele carrega um baú aberto e vazio, com interior de 90 cm por lado. Você deposita nele os itens que couberem e indica uma criatura viva que já tenha visto pessoalmente ou da qual possua parte do corpo. Ao fechar a tampa, baú e elemental reaparecem ao lado do destinatário. Se ele estiver em outro plano ou protegido contra detecção/localização mágica, o conteúdo reaparece no chão aos seus pés. O destinatário sabe o conteúdo e pode retirar os itens; somente ele pode abrir o baú. Quando o efeito termina, todo item não retirado reaparece aos seus pés. O elemental também desaparece se o destinatário ordenar que devolva os itens."
         )
         else -> result
     }
@@ -3967,7 +3979,7 @@ private fun nextSpellBatch25(edition: String): List<LibrarySpell> {
         s("supp-idrotf-createmagen", "Criar Magen", 7, "Transmutação", "1 hora", "Toque", "V, S, M", "Instantânea", "Conforme a lista de classes da fonte oficial", "Você anima um corpo artificial e cria um magen obediente.", "Icewind Dale: Rime of the Frostmaiden (IDRotF)", null, null, null, null, null),
         s("supp-idrotf-frostfingers", "Dedos Gélidos", 1, "Evocação", "1 ação", "Cone de 4.5 m", "V, S", "Instantânea", "Conforme a lista de classes da fonte oficial", "Um cone de frio gélido atinge criaturas à sua frente.", "Icewind Dale: Rime of the Frostmaiden (IDRotF)", "Cone de 4.5 m", "Frio", "Constituição", null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-llk-flockoffamiliars", "Bando de Familiares", 2, "Conjuração", "1 minuto", "Toque", "V, S", "Concentração, até 1 hora", "Conforme a lista de classes da fonte oficial", "Você invoca temporariamente três familiares espirituais em formas animais.", "Lost Laboratory of Kwalish (LLK)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
-        s("supp-llk-galdersspeedycourier", "Mensageiro Veloz de Galder", 4, "Conjuração", "1 ação", "3 m", "V, S, M", "Até 10 minutos", "Conforme a lista de classes da fonte oficial", "Você invoca um elemental do ar que transporta rapidamente uma mensagem, objeto ou carga pequena.", "Lost Laboratory of Kwalish (LLK)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
+        s("supp-llk-galdersspeedycourier", "Mensageiro Veloz de Galder", 4, "Conjuração", "1 ação", "3 m", "V, S, M (25 PO em moedas ou minerais equivalentes, consumidos)", "Até 10 minutos", "Conforme a lista de classes da fonte oficial", "Você invoca um elemental do ar que transporta rapidamente uma mensagem, objeto ou carga pequena.", "Lost Laboratory of Kwalish (LLK)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-llk-galderstower", "Torre de Galder", 3, "Conjuração", "10 minutos", "9 m", "V, S, M", "Até 24 horas", "Conforme a lista de classes da fonte oficial", "Você conjura uma torre de vários andares com espaço protegido para descanso e abrigo.", "Lost Laboratory of Kwalish (LLK)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-sato-gateseal", "Selo de Portal", 4, "Abjuração", "1 minuto", "18 m", "V, S, M", "Até 24 horas", "Conforme a lista de classes da fonte oficial", "Você fortalece os limites planares de uma área, fechando portais e impedindo sua abertura.", "Planescape: Sigil and the Outlands (SatO)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-sato-warpsense", "Sentir Portais", 2, "Adivinhação", "1 ação", "Pessoal", "V, S, M", "Concentração, até 1 minuto", "Conforme a lista de classes da fonte oficial", "Você detecta a presença e a localização aproximada de portais próximos, mesmo que estejam inativos.", "Planescape: Sigil and the Outlands (SatO)", null, null, null, null, null)
