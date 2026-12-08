@@ -64,3 +64,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Segunda conferência do glossário: corrigir outros nomes de SRD que ainda usavam literalizações antigas, incluindo Turvar, Esquentar Metal, Tempestade Glacial, Lendas e Histórias, Identificar, Remeter, Terreno Alucinatório, Vínculo Telepático, De Carne para Pedra, Encontrar Armadilhas, Despedaçar, Suplício, Moléstia e Dominar Fera.
 - [x] Completar a regra contextual de Sonho, incluindo o alvo acordado, a espera pelo sono, o mensageiro em transe e o limite da mensagem.
 - [x] Ampliar a normalização para 160 nomes/aliases PT-BR e registrar que traduções D&D Beyond Drops são editoriais.
+
+
+## Rodada 10 — correção do build e nomenclatura 5.5e
+
+- [x] Corrigir os argumentos Kotlin incompatíveis em Animar Objetos, Animar Mortos e Convocar Montaria (`rules/up` para `mechanics/higher`).
+- [x] Completar os dados do bloco de estatísticas de Animar Objetos com imunidades, sentidos, idiomas e atributos.
+- [x] Acrescentar 30 aliases PT-BR/EN da 5.5e, incluindo os nomes da lista SRD consultada.
+- [x] Corrigir o título-base de Identify para **Identificar** e manter Blur como **Turvar** para a edição 2024.
+- [ ] Executar e validar o build assinado v1.97 / versionCode 98; confirmar geração e assinatura do APK.
+- [ ] Continuar o cotejo das demais magias 5.5e, priorizando campos de dano, salvaguarda, ataque, área, duração e progressão que ainda possam estar incompletos.
