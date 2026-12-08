@@ -16,7 +16,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [x] Completar os registros de *Ravenous Void*, *Life Transference*, *Galder's Tower* e *Galder's Speedy Courier*.
 - [x] Incorporar erratas de Xanathar para *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.
 - [x] Integrar as mudanças em `main` pelo PR #3.
-- [x] Compilar o APK assinado e verificar a assinatura no workflow #284.
+- [x] Compilar o APK assinado e verificar a assinatura no workflow #288.
 - [x] Gerar e salvar os artefatos APK e projeto-fonte.
 
 ## Em andamento — revisão editorial
