@@ -2,14 +2,15 @@
 
 Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits consultados. Para detalhes incrementais, consultar `overlay/release-notes-vX.YY.txt`.
 
-## Correção de dados da biblioteca de magias — em validação
+## Correção de dados da biblioteca de magias — integrada e compilada
 
 - Adiciona 15 magias oficiais de D&D Beyond Drops à edição 5.5e, sem inseri-las automaticamente na 5e 2014.
 - Substitui 215 marcadores provisórios de classe por mapeamentos específicos de magia e suplemento.
 - Substitui 92 instruções genéricas de níveis superiores por progressões individualizadas.
 - Completa os registros de Vazio Voraz (*Ravenous Void*), Transferência de Vida (*Life Transference*) e Torre de Galder (*Galder's Tower*).
 - Completa os detalhes de *Galder's Speedy Courier* e aplica erratas de Xanathar a quatro magias.
-- **Status:** aguardando compilação CI e revisão editorial; ainda não é uma release Android numerada.
+- Integrado ao `main` pelo PR #3. Workflow #284: compilação do APK, verificação da assinatura, empacotamento e salvamento dos artefatos concluídos com sucesso.
+- Mantém a versão EDM2.0 v1.96 / versionCode 97; esta alteração de biblioteca não criou um novo número de versão.
 
 ## EDM2.0 v1.96 — versionCode 97
 
@@ -17,13 +18,6 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Consolida nomes alternativos e registros repetidos nas bibliotecas 5e e 5.5e, preservando os campos mecânicos mais completos.
 - Mantém as duas edições separadas e preserva magias adicionais já cadastradas.
 - O escopo de auditoria declarado nas notas é SRD 5.1 e SRD 5.2.1; não equivale a auditoria de todos os suplementos oficiais.
-
-Commits relevantes em 8 de dezembro de 2026:
-- `319e69e507`: completa SRD 5.2.1 e consolida magias por identidade.
-- `429bf59e3e`: corrige aliases e nomes alternativos.
-- `0039a65d0e`: ajusta a consolidação de magias duplicadas.
-- `0ad7e8fed8`: deduplica a biblioteca entre nomes localizados e entradas personalizadas.
-- `589922639b`: adiciona magias de suplementos oficiais às bibliotecas 5e e 5.5e.
 
 ## EDM2.0 v1.95 — versionCode 96
 
