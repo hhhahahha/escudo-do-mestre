@@ -1,0 +1,12 @@
+EDM2.0 v1.97
+
+Biblioteca de magias 5.5e / SRD 5.2.1:
+- Corrige argumentos Kotlin incompatíveis nas fichas de Animar Objetos, Animar Mortos e Convocar Montaria, eliminando a causa da falha de compilação do workflow #301.
+- Completa o bloco de estatísticas do Constructo Animado em Animar Objetos: atributos, imunidades a danos e condições, sentidos, idiomas e bônus de proficiência.
+- Acrescenta 30 pares de nomes PT-BR e nomes originais em inglês ao mapa canônico, para pesquisa nos dois idiomas.
+- Padroniza o nome da magia Identify como Identificar e o nome 2024 de Blur como Turvar.
+- Preserva os IDs internos das magias e mantém separadas as entradas 2014 e 2024.
+
+Versão Android: versionCode 98 / versionName 1.97.
+
+Nota de validação: esta nota registra as alterações de código. A versão só deve ser considerada validada após o workflow Android concluir a compilação, verificar a assinatura e publicar os artefatos do APK e do projeto-fonte.
