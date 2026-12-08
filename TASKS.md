@@ -2,7 +2,7 @@
 
 **Revisado em:** 8 de dezembro de 2026  
 **Versão-base:** EDM2.0 v1.96  
-**Último build confirmado em `main`:** workflow #292, sucesso; workflow #293 com etapas de build concluídas e job em encerramento  
+**Último build confirmado em `main`:** workflow #293, sucesso  
 **Último merge documentado em `main`:** `18ac4ecfdaa6ed54c0c27c59c49c31cd95c9eb09`
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
