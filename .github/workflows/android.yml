@@ -107,6 +107,31 @@ jobs:
           grep -Fq 'nextSpellBatch7(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch8(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch9(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch10(edition)' "$SPELLS"
+          grep -Fq '5e-riso-horrivel-tasha' "$SPELLS"
+          grep -Fq '55-riso-horrivel-tasha' "$SPELLS"
+          grep -Fq '5e-arrombar' "$SPELLS"
+          grep -Fq '55-arrombar' "$SPELLS"
+          grep -Fq '5e-toque-vampirico' "$SPELLS"
+          grep -Fq '55-toque-vampirico' "$SPELLS"
+          grep -Fq '5e-olhar-maligno' "$SPELLS"
+          grep -Fq '55-olhar-maligno' "$SPELLS"
+          grep -Fq '5e-transformar-em-pedra' "$SPELLS"
+          grep -Fq '55-transformar-em-pedra' "$SPELLS"
+          grep -Fq '5e-labia' "$SPELLS"
+          grep -Fq '55-labia' "$SPELLS"
+          grep -Fq '5e-sugestao-em-massa' "$SPELLS"
+          grep -Fq '55-sugestao-em-massa' "$SPELLS"
+          grep -Fq '5e-regeneracao' "$SPELLS"
+          grep -Fq '55-regeneracao' "$SPELLS"
+          grep -Fq '5e-polimorfia-verdadeira' "$SPELLS"
+          grep -Fq '55-polimorfia-verdadeira' "$SPELLS"
+          grep -Fq '5e-teletransporte' "$SPELLS"
+          grep -Fq '55-teletransporte' "$SPELLS"
+          grep -Fq '5e-aparencia' "$SPELLS"
+          grep -Fq '55-aparencia' "$SPELLS"
+          grep -Fq '5e-palavra-recordacao' "$SPELLS"
+          grep -Fq '55-palavra-recordacao' "$SPELLS"
           grep -Fq '5e-glifo-protecao' "$SPELLS"
           grep -Fq '55-glifo-protecao' "$SPELLS"
           grep -Fq '5e-nao-deteccao' "$SPELLS"
@@ -208,12 +233,12 @@ jobs:
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 80' "$GRADLE" || {
+          grep -Fq 'versionCode = 81' "$GRADLE" || {
             echo "::error::versionCode 80 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.79"' "$GRADLE" || {
-            echo "::error::versionName 1.79 nao encontrado."
+          grep -Fq 'versionName = "1.80"' "$GRADLE" || {
+            echo "::error::versionName 1.80 nao encontrado."
             exit 1
           }
 
@@ -280,7 +305,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.79 concluida."
+          echo "Auditoria EDM2.0 v1.80 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -333,20 +358,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.79.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.80.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.79
+          name: EDM2.0-APK-v1.80
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.79
-          path: EDM2.0-PROJETO-FONTE-v1.79.zip
+          name: EDM2.0-PROJETO-FONTE-v1.80
+          path: EDM2.0-PROJETO-FONTE-v1.80.zip
           if-no-files-found: error
           

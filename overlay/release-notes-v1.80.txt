@@ -1,0 +1,5 @@
+EDM2.0 v1.80 (versionCode 81)
+- Acrescenta 12 magias à biblioteca D&D 5e (2014): Riso Horrível de Tasha, Arrombar, Toque Vampírico, Olhar Maligno, Carne em Pedra, Lábia, Sugestão em Massa, Regeneração, Polimorfia Verdadeira, Teletransporte, Aparência, Palavra de Recordação.
+- Acrescenta 12 magias à biblioteca D&D 5.5e (2024): Riso Horrível de Tasha, Arrombar, Toque Vampírico, Olhar Maligno, Carne em Pedra, Lábia, Sugestão em Massa, Regeneração, Polimorfia Verdadeira, Teletransporte, Aparência, Palavra de Recordação.
+- Mantém versões específicas das edições: Riso Horrível de Tasha é magia de 1º círculo em 2014 e truque em 2024; Glibness/Lábia e outras magias seguem as escolas, classes e regras de cada SRD.
+- Catálogos separados, fichas com dados mecânicos e magias personalizadas independentes por edição.
