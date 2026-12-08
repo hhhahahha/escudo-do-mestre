@@ -9,7 +9,7 @@
 
 ## Situação
 
-A correção da biblioteca está integrada à branch `main`. Os workflows **#289, #290, #291 e #292** concluíram com sucesso após os PRs #4 a #7. No workflow #293, após o PR #8, compilação, assinatura e empacotamento foram concluídos; o encerramento do job segue em andamento.
+A correção da biblioteca está integrada à branch `main`. Os workflows **#289 a #293** concluíram com sucesso após os PRs #4 a #8. O workflow #293, após o PR #8, concluiu com sucesso a compilação, assinatura e empacotamento.
 
 Etapas confirmadas:
 - Extração e auditoria do projeto.
@@ -32,16 +32,16 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Cinco lotes de revisão foram integrados à branch `main`: 17, 11, 9, 10 e 10 campos mecânicos novos, respectivamente. Os lotes 3 e 5 também ampliaram duas fichas que já tinham uma nota parcial. Os PRs #4 a #8 foram integrados; os builds #289 a #292 passaram. O lote 6, na branch `spell-mechanics-batch-06`, acrescenta regras a mais dez magias. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 5, restam 32 na `main`; o lote 6 reduz o saldo projetado para **22 magias sem regras mecânicas individualizadas**.
+Cinco lotes de revisão foram integrados à branch `main`: 17, 11, 9, 10 e 10 campos mecânicos novos, respectivamente. Os lotes 3 e 5 também ampliaram duas fichas que já tinham uma nota parcial. Os PRs #4 a #8 foram integrados; os builds #289 a #292 passaram. O lote 6, na branch `spell-mechanics-batch-06`, acrescenta regras a mais dez magias e corrige três fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 5, restam 32 na `main`; o lote 6 reduz o saldo projetado para **22 magias sem regras mecânicas individualizadas**.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
 ## Artefatos gerados
 
-- Último conjunto totalmente confirmado: workflow #292, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
+- Último conjunto totalmente confirmado: workflow #293, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
 - Workflow #293: APK assinado e projeto-fonte empacotado; encerramento do job ainda em andamento.
 
-Os artefatos confirmados estão na página do [workflow #292](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48146995520).
+Os artefatos confirmados estão na página do [workflow #293](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48148414593).
 
 ## Arquitetura de atualização
 
