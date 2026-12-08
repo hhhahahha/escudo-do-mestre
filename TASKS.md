@@ -33,6 +33,8 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - Uma terceira rodada 5.5e corrige Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar conforme as regras de 2024.
 - Uma quarta rodada, limitada à 5.5e, corrige Escuridão, Visão no Escuro, Luz do Dia, Sugestão, Encontrar Montaria e Muralha de Fogo conforme o SRD 5.2.1.
 - Uma quinta rodada, também exclusiva da 5.5e, completa Contramágica, Convocar Familiar, Encontrar Montaria, Animar Mortos e Animar Objetos; uma conferência final corrige Santuário.
+- Uma sexta rodada, exclusiva da 5.5e, completa Conjurar Animais, Conjurar Elemental, Conjurar Elementais Menores e Conjurar Celestial; também adiciona Conjurar Feérico, ausente do catálogo.
+- Uma sétima rodada 5.5e corrige Compulsão, Tentáculos Negros, Névoa Mortal, Dominar Monstro e Dominar Pessoa, incluindo as duas declarações duplicadas de algumas magias.
 - A auditoria estática encontrou e tratou as três entradas 5.5e sem regras mecânicas explícitas no campo próprio. O restante da edição ainda precisa de revisão editorial; esta branch aguarda compilação CI e testes no aplicativo.
 
 ## Próximas prioridades
