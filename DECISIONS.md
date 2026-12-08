@@ -47,3 +47,11 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - Não executar duas tarefas simultâneas que alterem os mesmos arquivos.
 - Não apagar ou reformatar arquivos grandes como `SpellLibrary.kt` sem necessidade concreta.
 - Atualizar documentação e notas na mesma entrega quando houver mudança de versão, comportamento ou estrutura.
+
+## Distribuição futura da biblioteca oficial
+
+- A biblioteca oficial deverá ser um pacote de dados independente do APK, compactado e baixável sob demanda, começando pela edição 5.5e.
+- O usuário deve poder baixar, atualizar e remover o pacote; depois do download, a consulta deve funcionar offline.
+- A remoção do pacote oficial não pode apagar magias personalizadas, que permanecem em armazenamento separado.
+- O pacote deve ter versão e hash SHA-256 verificável, e uma atualização só pode substituir a versão ativa depois de validada.
+- Até a implementação e os testes dessa migração, o catálogo continua embutido no Kotlin; a proposta não deve ser descrita como funcionalidade já disponível.

@@ -32,9 +32,19 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Seis lotes de revisão foram integrados à branch `main`, preenchendo 67 campos mecânicos originalmente ausentes e ampliando duas fichas com notas parciais. Os PRs #4 a #9 foram integrados; os builds #289 a #294 passaram. O lote 7, na branch `spell-mechanics-batch-07`, acrescenta regras a mais dez magias e corrige cinco fontes para EEPC. A recontagem corrigida partiu de 89 pendências reais no grupo de 94 registros: após os lotes 1 a 6, restam 22 na `main`; o lote 7 reduz o saldo projetado para **12 magias sem regras mecânicas individualizadas**.
+Os lotes editoriais anteriores foram integrados à branch `main` e seus builds CI documentados. A branch de trabalho `spell-contextual-rules-dec-2026`, baseada no lote 8, fecha o subconjunto de Xanathar acompanhado pela auditoria: uma verificação estática encontrou 94 identificadores `supp-xge-` e 94 casos correspondentes, todos atribuindo conteúdo ao campo `mechanics`.
 
-As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
+Essa branch também amplia as regras de Portal/Portão em ambas as edições, esclarece que a criatura nomeada não fica sob controle nem se torna aliada automaticamente, corrige a lista de classes do registro 2014 e completa Esfera Vitriólica e Muralha de Luz. O trabalho ainda não foi integrado à `main` e não tem build CI confirmado.
+
+O lote adicional desta revisão foi limitado à 5.5e e não alterou registros 2014. Corrige ou amplia Flecha Ácida, Mensageiro Animal, Queda Suave, Convocar Familiar, Forma Gasosa, Respingos Ácidos e Círculo da Morte com base no SRD 5.2.1. A auditoria identificou e tratou as três entradas 5.5e sem regra mecânica explícita no campo próprio; a revisão editorial dos demais registros continua pendente.
+
+Uma segunda rodada, também limitada à 5.5e e sem alterações na edição 2014, completa Marca do Caçador, Imagem Espelhada, Esfera Flamejante, Raio Lunar, Padrão Hipnótico e Medo conforme o SRD 5.2.1.
+
+Uma terceira rodada, também exclusiva da 5.5e, alinha Comando, Santuário, Passos Largos, Passos sem Pegadas, Localizar Objeto, Muralha de Vento, Caminhar Sobre as Águas e Vínculo Planar às regras de 2024. Foram corrigidas classes, duração, comandos, efeitos de área, detalhes de movimento, restrições e progressões.
+
+Uma quarta rodada, exclusiva da 5.5e, atualiza Escuridão, Visão no Escuro, Luz do Dia, Sugestão, Encontrar Montaria e Muralha de Fogo. Uma quinta rodada completa Contramágica, Convocar Familiar, Encontrar Montaria, Animar Mortos e Animar Objetos. A conferência final também corrigiu Santuário para manter o encerramento do efeito e limitar o teste de cada atacante a uma vez por turno.
+
+As alterações não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam. A branch ainda precisa de build CI e testes no aplicativo.
 
 ## Artefatos gerados
 
@@ -54,6 +64,19 @@ Arquivos centrais:
 - `overlay/apply-update.sh`: aplica o patch e substitui os arquivos overlay.
 - `.github/workflows/android.yml`: validação, compilação, assinatura e geração dos artefatos.
 
+## Evolução arquitetural planejada
+
+A biblioteca oficial ainda está embutida em `overlay/SpellLibrary.kt`. Foi registrada a direção de migrá-la para pacotes de dados compactados e opcionais, baixáveis por edição, com consulta offline, atualização validada por versão/hash e remoção pelo usuário. As magias personalizadas deverão permanecer independentes. **Esse fluxo ainda não foi implementado** e não deve ser apresentado como recurso disponível.
+
 ## Próxima etapa
 
-Continuar a revisão editorial das fichas, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
+Revisar e integrar a branch `spell-contextual-rules-dec-2026`, executar o workflow Android e verificar o resultado real. Continuar a revisão editorial da biblioteca 5.5e, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
+
+
+Uma sexta rodada da auditoria 5.5e revisa Conjurar Animais, Conjurar Elemental, Conjurar Elementais Menores e Conjurar Celestial, além de adicionar Conjurar Feérico, que ainda não constava no catálogo. As duplicatas de Conjurar Animais e Conjurar Elemental também foram atualizadas.
+
+Uma sétima rodada revisa Compulsão, Tentáculos Negros, Névoa Mortal, Dominar Monstro e Dominar Pessoa, completando gatilhos de turno, testes de resistência, movimento, dano persistente, comandos e regras de Reação.
+
+Uma oitava rodada detalha Globo de Invulnerabilidade, Desintegrar, Inverter a Gravidade, Jaula de Força, Tempestade de Fogo e Terremoto. As correções incluem barreiras contra magia, regras de desintegração, fuga de prisões, ignição e efeitos de fissuras e colapso estrutural. Todos esses lotes permaneceram restritos aos registros `55-`; nenhum deles alterou fichas 2014.
+
+A branch `spell-contextual-rules-dec-2026` contém as atualizações editoriais adicionais e ainda aguarda compilação CI e testes funcionais. A biblioteca opcional compactada continua sendo uma proposta arquitetural, ainda não implementada.

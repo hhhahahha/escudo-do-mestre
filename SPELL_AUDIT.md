@@ -284,3 +284,197 @@ Fontes consultadas:
 - [Enervation — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:enervation)
 - [Scatter — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:scatter)
 - [Invulnerability — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:invulnerability)
+
+
+## 12. Revisão de regras contextuais e fechamento do subconjunto Xanathar — branch de trabalho
+
+A branch `spell-contextual-rules-dec-2026`, baseada no lote 8, acrescenta uma revisão de consequências e limitações que não ficam claras em resumos curtos, além de completar os dois últimos registros XGE que ainda não tinham regras mecânicas individualizadas.
+
+### Portão / Portal
+
+Os quatro registros equivalentes (nomes localizados e aliases nas bibliotecas 5e/2014 e 5.5e/2024) agora esclarecem:
+
+- A abertura tem frente e verso em cada plano, mas só pode ser atravessada pela frente; quem atravessa aparece no espaço desocupado mais próximo do outro lado.
+- O portal pode ser orientado em qualquer direção e tem de 1,5 m a 6 m de diâmetro.
+- Divindades e governantes planares podem impedir a abertura em sua presença ou domínio.
+- Para trazer uma criatura, o conjurador precisa pronunciar seu nome exato; pseudônimo, título ou apelido não basta. Se ela estiver em outro plano, é trazida/transportada para o lado do conjurador.
+- A criatura não fica sob controle do conjurador, não vira sua aliada automaticamente e não é obrigada a cooperar. Pode ir embora, atacar ou ajudar, conforme o Mestre decidir.
+
+Também foi corrigida a lista de classes no registro legado de 2014: Bruxo foi removido, mantendo Clérigo, Feiticeiro e Mago.
+
+### Esfera Vitriólica
+
+O registro agora informa a esfera de 6 m de raio, o dano ácido inicial de 10d4 e o dano posterior de 5d4 no final do próximo turno da criatura que falhar no teste de Destreza. Em sucesso, a criatura sofre apenas metade do dano inicial e não recebe o dano posterior. A progressão em espaços superiores aumenta o dano inicial em 2d4 por nível acima do 4º.
+
+### Muralha de Luz
+
+O registro agora especifica dimensões e orientação da parede, bloqueio de linha de visão, passagem de criaturas e objetos, iluminação emitida, teste de Constituição e cegueira, dano por permanecer na área e o feixe disparado com uma ação. Cada disparo reduz o comprimento da parede em 3 m, mesmo que erre; quando o comprimento chega a zero, a magia termina. A progressão de níveis superiores foi ajustada para refletir o dano da magia, não apenas o feixe.
+
+### Verificação estática desta branch
+
+- 94 identificadores `supp-xge-` encontrados no catálogo.
+- 94 casos correspondentes em `withVerifiedSupplementData()`.
+- Todos os 94 casos atribuem uma regra própria ao campo `mechanics`.
+- Nenhum identificador desse subconjunto ficou sem caso mecânico individualizado.
+
+Esta verificação é estática e limitada ao subconjunto identificado por `supp-xge-`. Não comprova a cobertura integral dos demais suplementos, não substitui a revisão editorial de todas as fichas e não equivale a compilação ou teste no Android. A branch ainda aguarda validação CI.
+
+Fontes de consulta para esta rodada:
+- [D&D Beyond — Gate, regras de 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
+- [D&D Beyond — Gate, regras de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Vitriolic Sphere](https://www.dndbeyond.com/spells/2404-vitriolic-sphere)
+- [Xanathar's Guide to Everything — Wall of Light, referência da magia](https://dnd5e.wikidot.com/spell:wall-of-light)
+
+
+## 13. Revisão adicional exclusiva de D&D 5.5e — regras de 2024
+
+Esta rodada alterou somente registros da biblioteca 5.5e (identificadores `55-`). Nenhum registro da edição 5e/2014 foi modificado neste lote. A conferência comparou os resumos existentes com as descrições de magia do SRD 5.2.1 / Basic Rules 2024 do D&D Beyond.
+
+### Registros corrigidos ou ampliados
+
+- **Flecha Ácida (*Melf's Acid Arrow*):** remove o estômago de víbora dos componentes materiais, mantendo o pó de folha de ruibarbo. O resumo agora distingue acerto, dano posterior e erro, em que só ocorre metade do dano inicial.
+- **Mensageiro Animal:** explicita a Besta Miúda visível, o teste de Carisma e a regra de que uma Besta com ND diferente de 0 é automaticamente bem-sucedida. O conjurador informa um local que já visitou, descreve o destinatário de modo geral e transmite até 25 palavras. Corrige a distância diária para cerca de 40 km a pé ou 80 km voando; a Besta só retorna ao ponto de conjuração quando não consegue chegar antes do fim da magia.
+- **Queda Suave:** explicita o gatilho de reação quando você ou uma criatura visível a até 18 m cai e o limite de até cinco criaturas protegidas.
+- **Convocar Familiar (*Find Familiar*):** corrige o componente para incenso aceso no valor de 10 PO ou mais, consumido. Completa tipos de criatura, formas possíveis, iniciativa própria, condição de aliado, proibição de ataques, conexão telepática, uso dos sentidos, entrega de magias de toque com Reação e regras de dispensar/reaparecer.
+- **Forma Gasosa:** corrige o componente para gaze; substitui a descrição antiga de Resistência a dano não mágico por Resistência a dano Contundente, Perfurante e Cortante; registra Imunidade à condição Caído, Vantagem em testes de resistência (não testes de atributo), pairar, ocupar o espaço de outra criatura, interação com líquidos, limitações de fala/objetos/ataques/magias e encerramento ao chegar a 0 PV ou usar ação Mágica. Inclui a progressão que permite uma criatura adicional por nível do espaço acima do 3º.
+- **Respingos Ácidos (*Acid Splash*):** substitui a seleção antiga de uma ou duas criaturas por uma esfera de 1,5 m de raio centrada em um ponto no alcance. Todas as criaturas na esfera fazem seu próprio teste de Destreza.
+- **Círculo da Morte:** mantém o dano 2024 de 8d8 necrótico e progressão de +2d8 por espaço acima do 6º nos dois registros duplicados 5.5e; remove o valor legado de 8d6 que ainda aparecia em uma dessas entradas e explicita a resistência de Constituição.
+
+### Resultado da varredura
+
+A varredura estática anterior havia encontrado três entradas 5.5e sem conteúdo mecânico explícito no campo próprio: Respingos Ácidos e duas declarações redundantes de Círculo da Morte. As três receberam regras explícitas ou correção de regra nesta rodada. Outros registros desta rodada tinham campo mecânico preenchido, mas continham detalhes de 2014 incompletos ou incorretos para a edição 2024; esses também foram corrigidos.
+
+A revisão foi limitada às fichas identificadas nesta rodada. Ela não comprova que todas as 566 magias únicas da 5.5e estejam editorialmente perfeitas, nem substitui a validação CI e testes na aplicação.
+
+Fonte principal consultada:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1 e diferenças em relação ao SRD 5.1](https://www.dndbeyond.com/srd)
+
+## 14. Revisão adicional exclusiva de D&D 5.5e — regras contextuais
+
+Esta rodada alterou somente seis registros com IDs `55-`; não modificou fichas da edição 2014. Os resumos foram comparados com as descrições do SRD 5.2.1 / Basic Rules 2024.
+
+- **Marca do Caçador (*Hunter's Mark*):** corrige o dano adicional para 1d6 de Força sempre que o conjurador acerta o alvo com uma jogada de ataque, sem restringir a ataques com arma. Mantém a Vantagem em Percepção e Sobrevivência para encontrá-lo e o redirecionamento da marca após o alvo cair a 0 PV.
+- **Imagem Espelhada (*Mirror Image*):** substitui a regra vaga por três duplicatas e o procedimento de 1d6 por duplicata restante; resultado 3 ou maior desvia o acerto para uma cópia, que é destruída. Registra que as cópias ignoram outros danos e efeitos e que Cego, Percepção às Cegas e Visão Verdadeira anulam a proteção.
+- **Esfera Flamejante (*Flaming Sphere*):** corrige o componente material para uma bola de cera e a área para 1,5 m de diâmetro, não raio. Inclui o teste ao terminar o turno próximo, colisão com espaço ocupado, interrupção do movimento, transposição de barreiras/vãos, ignição de objetos não vestidos ou carregados e iluminação emitida.
+- **Raio Lunar (*Moonbeam*):** remove a Desvantagem indevida para metamorfos. Acrescenta o teste quando o cilindro aparece ou se move sobre uma criatura, o retorno de formas transformadas à forma verdadeira em falha, a restrição de transformação enquanto dentro da área e o limite de uma resistência por criatura por turno.
+- **Padrão Hipnótico (*Hypnotic Pattern*):** corrige o material para uma pitada de confete e explicita que somente criaturas na área capazes de ver o padrão fazem o teste; em falha ficam Enfeitiçadas e Incapacitadas, com deslocamento 0.
+- **Medo (*Fear*):** corrige o componente material para uma pena branca e explicita que a criatura usa Disparada e se afasta em cada turno, exceto quando não há para onde ir; a repetição do teste ocorre quando termina o turno sem linha de visão para o conjurador.
+
+Esta rodada não altera o catálogo 2014 e não cria ainda a distribuição opcional da biblioteca. A implementação de download, armazenamento offline, atualização e remoção do pacote permanece uma tarefa arquitetural separada.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 15. Terceira rodada de revisão exclusiva da 5.5e
+
+Esta rodada alterou oito registros com IDs `55-`, sempre com base nas regras de 2024 do SRD 5.2.1. Nenhum registro 2014 foi modificado.
+
+- **Comando:** corrige a duração para Instantânea, inclui Bardo na lista de classes e detalha os cinco comandos e seus efeitos no próximo turno.
+- **Santuário:** atualiza o gatilho para jogadas de ataque e magias que causam dano, preserva a exceção para efeitos de área, explicita que cada atacante só faz um teste por turno e mantém a condição de término quando o protegido faz uma jogada de ataque, conjura uma magia ou causa dano.
+- **Passos Largos (*Longstrider*):** inclui Bardo na lista de classes e adiciona a progressão que permite atingir uma criatura adicional por nível do espaço acima do 1º.
+- **Passos sem Pegadas (*Pass without Trace*):** corrige o componente material para cinzas de visco queimado e descreve a Emanação de 9 m; o benefício de +10 em Furtividade e a ausência de rastros só se aplicam enquanto as criaturas escolhidas estiverem na aura. Remove a imunidade ampla a rastreamento não mágico, que não consta no texto 2024.
+- **Localizar Objeto:** inclui Paladino entre as classes; acrescenta a direção de movimento do objeto, as condições para localizar um objeto específico ou o mais próximo de um tipo e a regra de bloqueio por qualquer espessura de chumbo no caminho direto.
+- **Muralha de Vento:** substitui a versão reduzida por suas regras 2024: parede em trajeto contínuo pelo solo, teste de Força e 4d8 de dano contundente quando surge, além das regras para gases, criaturas voadoras, objetos, materiais leves, projéteis comuns e criaturas em forma gasosa.
+- **Caminhar Sobre as Águas:** remove o efeito legado que elevava automaticamente criaturas submersas. Explicita o movimento sobre superfícies líquidas, o dano de calor ao atravessar lava, a ação bônus para entrar no líquido ou retornar à superfície e a interação quando o alvo cai.
+- **Vínculo Planar:** completa a exigência de permanecer no alcance durante toda a conjuração, a duração estendida de magias de invocação/criação, o comportamento de criaturas hostis, o retorno após cumprir ordens e as durações de espaços de 6º a 9º círculo.
+
+A validação desta rodada é estática, por conferência dos oito registros e dos campos alterados. A compilação CI e os testes no aplicativo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 16. Quarta rodada de revisão exclusiva da 5.5e
+
+Esta rodada revisou seis registros com IDs 55- em comparação com as descrições de 2024 do SRD 5.2.1. Nenhuma ficha 2014 foi alterada.
+
+- **Escuridão:** inclui a opção de conjurar sobre um objeto que não esteja sendo vestido ou carregado, a Emanação de 4,5 m, o bloqueio ao cobrir o objeto com algo opaco e a interação com Luz Plena/Penumbra criadas por magias de 2º círculo ou inferior. Remove a regra herdada de espalhar-se ao redor de esquinas.
+- **Visão no Escuro:** corrige o componente material para cenoura seca e o alcance para 45 m.
+- **Luz do Dia:** acrescenta a opção de conjurar sobre objeto, a Emanação de 18 m e o bloqueio da luz ao cobrir o objeto com algo opaco; mantém a interação com Escuridão de 3º círculo ou inferior.
+- **Sugestão:** acrescenta o limite de 25 palavras e explicita que o alvo precisa ouvir e compreender a sugestão, que deve parecer possível e não causar dano óbvio ao alvo ou a seus aliados.
+- **Encontrar Montaria:** completa as regras de montaria controlada, iniciativa, desaparecimento, telepatia, Vínculo Vital, estatísticas do bloco, Pancada Sobrenatural e ações especiais conforme o tipo Celestial, Feérico ou Corruptor.
+- **Muralha de Fogo:** acrescenta o teste inicial quando a muralha aparece, a opacidade, os gatilhos completos de dano e a progressão de +1d8 por espaço acima do 4º.
+
+A validação foi estática, por conferência dos seis registros e de seus campos. Compilação CI e testes em dispositivo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 17. Quinta rodada de revisão exclusiva da 5.5e
+
+Esta rodada revisou cinco registros com IDs 55- e corrigiu Santuário após conferência final direta do texto 2024. Nenhuma ficha 2014 foi alterada.
+
+- **Contramágica:** completa o requisito de ver uma criatura a até 18 m conjurando magia com componente Verbal, Somático ou Material. Em falha no teste de Constituição, a magia se dissipa, a ação/ação bônus/Reação usada é desperdiçada, mas o espaço de magia não é gasto.
+- **Convocar Familiar:** acrescenta a regra de familiar único. Conjurar novamente enquanto já possui um familiar faz com que ele assuma outra forma elegível, em vez de criar um segundo familiar.
+- **Encontrar Montaria:** acrescenta telepatia de 1,6 km, Vínculo Vital, estatísticas, deslocamentos, ataque e traços/ações especiais do bloco Montaria Sobrenatural.
+- **Animar Mortos:** detalha o comando mental como ação bônus, alcance de 18 m, comando simultâneo de múltiplos mortos-vivos, comportamento quando não recebem ordens, controle de 24 horas e manutenção do controle sobre até quatro criaturas.
+- **Animar Objetos:** substitui a regra antiga de quantidade fixa por limite baseado no modificador de conjuração e no tamanho dos objetos; inclui requisitos de alvo, bloco de estatísticas, iniciativa, comando, comportamento sem ordem, reversão a objeto ao chegar a 0 PV e progressão do dano.
+- **Santuário:** a conferência direta do SRD 5.2.1 confirmou que a magia termina se o protegido fizer uma jogada de ataque, conjurar uma magia ou causar dano. A ficha também passa a explicitar que cada criatura só faz o teste de resistência uma vez por turno. A exceção para efeitos de área permanece.
+
+A validação estática conferiu os seis registros e confirmou que as alterações estão limitadas a IDs 55-. A compilação CI e os testes funcionais no aplicativo continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions (SRD 5.2.1)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — SRD v5.2.1](https://www.dndbeyond.com/srd)
+
+
+## 18. Sexta rodada de revisão exclusiva da 5.5e — conjurações
+
+A revisão comparou cinco registros de conjuração com o SRD 5.2.1 e manteve todas as alterações em IDs `55-`.
+
+- **Conjurar Animais:** as duas declarações duplicadas recebem as regras de 2024: a matilha espectral pode mover-se até 9 m quando o conjurador se move; dano cortante de 3d10 com teste de Destreza nos gatilhos de proximidade e limite de uma resistência por criatura por turno.
+- **Conjurar Elemental:** as duas declarações duplicadas passam a usar o dano e a condição Contido no teste inicial, a repetição no início do turno da criatura e o dano adicional de 4d8 quando falha novamente. Um sucesso não causa dano nem aplica Contido. A progressão é +2d8 por nível de espaço acima do 5º.
+- **Conjurar Elementais Menores:** corrige a progressão para +2d8 por nível de espaço acima do 4º.
+- **Conjurar Celestial:** substitui a entrada resumida pela coluna de luz de 3 m de raio e 12 m de altura, com escolha entre cura de 4d12 + modificador ou dano radiante de 6d12, movimento da coluna e limite de uma aplicação por criatura por turno.
+- **Conjurar Feérico:** adiciona a magia 2024 que ainda não estava cadastrada: espírito Médio do Feywild, ataque mágico corpo a corpo, 3d12 + modificador de conjuração de dano psíquico, condição Amedrontado e teleporte com ataque como ação bônus; progressão de +2d12 por espaço acima do 6º.
+
+A conferência estática confirmou que as duas fichas duplicadas de Conjurar Animais e Conjurar Elemental foram atualizadas. Não foram alteradas fichas 2014. A compilação CI e o teste no Android continuam pendentes.
+
+Fontes consultadas:
+- [D&D Beyond — Conjure Animals e Conjure Celestial](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Conjure Elemental, Conjure Fey e Conjure Minor Elementals](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
+
+
+## 19. Sétima rodada de revisão exclusiva da 5.5e — controle e áreas persistentes
+
+Esta rodada revisou seis registros com IDs `55-` em comparação com o SRD 5.2.1. Nenhuma ficha 2014 foi alterada.
+
+- **Compulsão:** detalha o encanto inicial, a escolha de direção horizontal como ação bônus, o movimento pelo trajeto mais seguro e o novo teste de Sabedoria após o deslocamento.
+- **Tentáculos Negros:** corrige o teste para Força, o dano de 3d6 contundente na falha e a condição Contido; detalha os gatilhos de entrada/início e término do turno, o limite de uma resistência por turno e a fuga com Força (Atletismo). As duas declarações duplicadas foram atualizadas.
+- **Névoa Mortal:** completa a esfera de 6 m de raio, o teste de Constituição com metade do dano em sucesso, a regra de apenas uma resistência por criatura por turno, o deslocamento de 3 m para longe do conjurador no início dos turnos e a dispersão por vento forte; inclui +1d8 por espaço acima do 5º.
+- **Dominar Monstro e Dominar Pessoa:** atualiza as duas declarações duplicadas de Dominar Monstro e a ficha de Dominar Pessoa com o comando para usar uma Reação, que também consome a Reação do conjurador. Dominar Monstro recebe ainda o aumento de duração para até 8 horas com espaço de 9º círculo.
+
+A checagem estática conferiu as dez declarações envolvidas, incluindo os duplicados. A validação ainda não equivale à compilação do projeto ou a teste funcional no dispositivo.
+
+Fontes consultadas:
+- [D&D Beyond — Compulsion e Evard's Black Tentacles](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Cloudkill](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Dominate Monster e Dominate Person](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
+
+
+## 20. Oitava rodada de revisão exclusiva da 5.5e — magias de alto círculo
+
+Esta rodada revisou seis registros de D&D 5.5e e comparou os resumos com o SRD 5.2.1. Nenhuma ficha da edição 2014 foi modificada.
+
+- **Globo de Invulnerabilidade:** especifica a Emanação imóvel de 3 m, que magias de 5º círculo ou inferior conjuradas de fora não afetam criaturas/objetos na área e que a região é excluída de áreas de efeito. Completa a progressão: cada nível do espaço acima do 6º bloqueia um círculo adicional.
+- **Desintegrar:** atualiza as duas declarações duplicadas. Detalha o teste de Destreza, o dano 10d6 + 40, a desintegração do alvo e de itens não mágicos quando reduzido a 0 PV, a possibilidade de retorno apenas por Ressurreição Verdadeira ou Desejo, a destruição automática de objetos Grandes ou menores e a destruição de uma porção de 3 m cúbicos de objetos Enormes ou maiores.
+- **Inverter a Gravidade:** atualiza as duas declarações duplicadas. Explica a queda para cima, o impacto em tetos/objetos ancorados, a suspensão no topo do cilindro e a queda de retorno ao fim da magia.
+- **Jaula de Força:** detalha a diferença entre jaula e caixa sólida, dimensões, barras, criaturas parcialmente dentro, bloqueio de matéria/magias na caixa, teste de Carisma para teleporte/viagem planar, bloqueio do Plano Etéreo e imunidade a Dissipar Magia.
+- **Tempestade de Fogo:** remove uma restrição antiga sobre estruturas que não consta na regra 2024. Mantém até dez cubos contíguos, teste de Destreza, dano de 7d10 e ignição de objetos inflamáveis que não estejam sendo vestidos ou carregados.
+- **Terremoto:** atualiza as duas declarações duplicadas. Completa os testes recorrentes no momento da conjuração e ao fim dos turnos, as fissuras 1d6, a queda nelas, o dano periódico a estruturas, o colapso e o teste para escapar de escombros.
+
+A conferência estática verificou os seis registros e as duplicatas de Desintegrar, Inverter a Gravidade e Terremoto. Não houve build CI nem teste dentro do Android nesta rodada.
+
+Fontes consultadas:
+- [D&D Beyond — Globe of Invulnerability e Disintegrate](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Reverse Gravity, Forcecage e Fire Storm](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Earthquake](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+
