@@ -21,7 +21,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
 ## Em andamento — revisão editorial
 
-- Branch `spell-metadata-xge-rules-batch-01`: 17 magias de Xanathar receberam resumos mecânicos detalhados; faltam 46 das 63 entradas inicialmente identificadas. O lote aguarda revisão/compilação antes de ser considerado validado.
+- Branch `spell-metadata-xge-rules-batch-01`: 17 magias de *Elemental Evil Player's Companion* (EEPC) receberam resumos mecânicos detalhados e correção de fonte; faltam 46 das 63 entradas inicialmente identificadas. O lote aguarda revisão/compilação antes de ser considerado validado.
 
 ## Próximas prioridades
 
