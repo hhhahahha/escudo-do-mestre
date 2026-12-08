@@ -240,8 +240,7 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
 }
 
 private fun deduplicateSpellEntries(
-    spells: List<LibrarySpell>,
-    edition: String
+    spells: List<LibrarySpell>
 ): List<LibrarySpell> =
     spells.groupBy { spellIdentityKey(it) }.values.map { group ->
         val ranked = group.sortedByDescending { spell ->
@@ -295,7 +294,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                 nextSpellBatch22(edition) +
                 nextSpellBatch23(edition) +
                 nextSpellBatch24(edition),
-                edition)
+                )
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
