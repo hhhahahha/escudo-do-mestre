@@ -5,7 +5,9 @@
 **Branch principal:** `main`  
 **Versão identificada:** EDM2.0 v1.96  
 **versionCode:** 97  
-**Último commit verificado:** `589922639b` — “Add official supplement spells to 5e and 5.5e libraries”
+**Último commit funcional analisado:** `589922639b` — “Add official supplement spells to 5e and 5.5e libraries”
+
+**HEAD atual após a documentação:** `82aad712c9` — “Link project continuity documentation from README”. Os commits entre esses dois pontos adicionaram somente documentação; não alteraram o código Android, o overlay, o pacote-base ou o workflow.
 
 ## Situação
 
