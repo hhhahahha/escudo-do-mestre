@@ -1149,7 +1149,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
             areaOfEffect = "Esfera de 3 m de raio centrada em você",
             damageOrHealing = "1d6 contundente; metade em sucesso",
-            mechanics = "Você provoca um tremor no chão em uma esfera de 3 m de raio centrada em você. Cada criatura, exceto você, que esteja no chão na área faz um teste de resistência de Destreza; em falha, sofre 1d6 de dano contundente e fica Caída. Se o solo da área for terra ou pedra solta, torna-se terreno difícil até ser limpo. Cada quadrado de 1,5 m exige pelo menos 1 minuto de trabalho manual para ser liberado."
+            mechanics = "Você provoca um tremor no chão em uma esfera de 3 m de raio centrada em você. Cada criatura, exceto você, que esteja no chão na área faz um teste de resistência de Destreza; em falha, sofre 1d6 de dano contundente e fica Caída. Se o solo da área for terra ou pedra solta, torna-se terreno difícil até ser limpo. Cada porção de 1,5 m de diâmetro exige pelo menos 1 minuto de trabalho manual para ser liberada."
         )
         "supp-xge-elementalbane" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
