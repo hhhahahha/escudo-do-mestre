@@ -725,12 +725,35 @@ private val verifiedSupplementUpcasting = mapOf(
 
     // Strixhaven, Icewind Dale, Lost Laboratory of Kwalish, Planescape
     "supp-scc-vortexwarp" to "O alcance aumenta em 9 m por espaço acima do 2º.",
-    "supp-scc-witherandbloom" to "A cura aumenta em 1d6 por espaço acima do 2º.",
+    "supp-scc-witherandbloom" to "O dano necrótico aumenta em 1d6 por espaço acima do 2º, e a quantidade de Dados de Vida que o alvo pode gastar para a cura aumenta em um por espaço acima do 2º.",
     "supp-idrotf-frostfingers" to "O dano de frio aumenta em 1d8 por espaço acima do 1º.",
     "supp-llk-flockoffamiliars" to "Você convoca um familiar adicional por espaço acima do 2º.",
     "supp-llk-galdersspeedycourier" to "Com um espaço de 8º círculo, o mensageiro pode entregar a carga a um destino em outro plano.",
     "supp-llk-galderstower" to "A torre recebe um andar adicional por espaço acima do 3º.",
     "supp-sato-gateseal" to "Com um espaço de 6º círculo ou superior, a proteção permanece até ser dissipada.",
+
+    // Corrections/additions confirmed against spell-specific rules entries (2024).
+    "supp-egw-temporalshunt" to "Você pode escolher uma criatura adicional por espaço acima do 5º; todas as criaturas escolhidas devem estar a até 9 m umas das outras.",
+    "supp-ai-distortvalue" to "O tamanho máximo do objeto aumenta em 30 cm por espaço acima do 1º.",
+    "supp-au-battlefamiliar" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do familiar; os pontos de vida aumentam em 5 por nível acima do 2º.",
+    "supp-au-catnap" to "Você pode escolher uma criatura voluntária adicional por espaço acima do 3º.",
+    "supp-au-duelingground" to "Você pode designar uma criatura voluntária adicional por espaço acima do 2º.",
+    "supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º.",
+    "supp-au-festeringblast" to "O dano necrótico inicial aumenta em 1d10 por espaço acima do 4º; o dano recorrente de veneno não aumenta.",
+    "supp-au-graveground" to "O dano necrótico aumenta em 1d6 por espaço acima do 5º.",
+    "supp-au-mordenkainenslucubration" to "Com espaço de 6º ou 7º círculo, você pode recuperar espaços de até 3º círculo; com espaço de 8º ou 9º, até 4º círculo. A magia continua recuperando no máximo dois espaços.",
+    "supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam.",
+    "supp-au-summondinosaur" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do espírito dinossauro.",
+    "supp-au-summonplant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do espírito vegetal.",
+    "supp-au-transfix" to "O dano psíquico aumenta em 1d8 por espaço acima do 7º.",
+    "supp-au-witherandbloom" to "O dano necrótico aumenta em 1d6 por espaço acima do 2º, e a quantidade de Dados de Vida que o alvo pode gastar para a cura aumenta em um por espaço acima do 2º.",
+    "supp-frhof-backlash" to "A redução de dano e o dano de energia aumentam, cada um, em 1d6 por espaço acima do 4º.",
+    "supp-frhof-cacophonicshield" to "O dano trovejante aumenta em 1d6 por espaço acima do 3º.",
+    "supp-frhof-conjureconstructs" to "O dano de força e os pontos de vida temporários concedidos aumentam, cada um, em 1d6 por espaço acima do 3º.",
+    "supp-frhof-elminsterseffulgentspheres" to "Você cria uma esfera cromática adicional por espaço acima do 6º.",
+    "supp-frhof-laeralssilverlance" to "O dano de força aumenta em 1d10 por espaço acima do 3º.",
+    "supp-frhof-sylunesviper" to "Os pontos de vida temporários aumentam em 5 e o dano da mordida aumenta em 1d6 por espaço acima do 3º.",
+    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo."
 
     // Forgotten Realms: Heroes of Faerûn
     "supp-frhof-spellfireflare" to "Você dispara um clarão adicional por espaço acima do 1º; cada clarão exige uma jogada de ataque separada.",
