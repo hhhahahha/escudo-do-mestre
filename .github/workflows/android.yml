@@ -24,6 +24,7 @@ jobs:
           PROJECT_DIR: ${{ runner.temp }}/edm20
         run: |
           set -euo pipefail
+          set -x
           ZIP="$GITHUB_WORKSPACE/EDM2.0.zip"
           if [ ! -s "$ZIP" ]; then
             echo "::error::EDM2.0.zip nao encontrado na raiz do repositorio."
