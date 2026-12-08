@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 2 encontra 34 entradas restantes no subconjunto inicialmente identificado.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 2 encontra 35 entradas restantes no subconjunto inicialmente identificado.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -151,4 +151,4 @@ Fontes oficiais consultadas no D&D Beyond:
 - [D&D Beyond — Warlock 201, Far Step](https://www.dndbeyond.com/posts/1487-warlock-201-the-best-spells-for-warlocks)
 - [D&D Beyond — Basic Rules 2014, spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
 
-Após este lote, a varredura encontra **34 entradas restantes** do subconjunto original que ainda precisam de regras mecânicas detalhadas. Uma entrada desse subconjunto já possuía uma regra individualizada antes dos dois lotes; por isso o saldo não é apenas 63 menos 17 menos 11. A revisão editorial continua em andamento.
+Após este lote, a varredura encontra **35 entradas restantes** do subconjunto original que ainda precisam de regras mecânicas detalhadas. Uma entrada desse subconjunto já possuía uma regra individualizada antes dos dois lotes; por isso o saldo não é apenas 63 menos 17 menos 11. Absorver Elementos também recebeu um resumo mais detalhado neste lote, mas já tinha um campo mecânico inicial preenchido e não fazia parte das pendências detectadas. A revisão editorial continua em andamento.
