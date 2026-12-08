@@ -18,6 +18,8 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -87,6 +89,41 @@ private data class LibrarySpell(
     val mechanics: String? = null,
     val higherLevels: String? = null
 )
+
+private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
+
+private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
+    synchronized(spellCatalogCache) {
+        spellCatalogCache.getOrPut(edition) {
+            (starterSpells(edition).map { it.withCompleteRules() } +
+                extraStarterSpells(edition) +
+                nextBatchStarterSpells(edition) +
+                additionalBatchStarterSpells(edition) +
+                highCircleStarterSpells(edition) +
+                nextSpellBatch(edition) +
+                nextSpellBatch2(edition) +
+                nextSpellBatch3(edition) +
+                nextSpellBatch4(edition) +
+                nextSpellBatch5(edition) +
+                nextSpellBatch6(edition) +
+                nextSpellBatch7(edition) +
+                nextSpellBatch8(edition) +
+                nextSpellBatch9(edition) +
+                nextSpellBatch10(edition) +
+                nextSpellBatch11(edition) +
+                nextSpellBatch12(edition) +
+                nextSpellBatch13(edition) +
+                nextSpellBatch14(edition) +
+                nextSpellBatch15(edition) +
+                nextSpellBatch16(edition) +
+                nextSpellBatch17(edition) +
+                nextSpellBatch18(edition) +
+                nextSpellBatch19(edition) +
+                nextSpellBatch20(edition) +
+                nextSpellBatch21(edition))
+                .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        }
+    }
 
 private fun starterSpells(edition: String): List<LibrarySpell> {
     val source = if (edition == "5.5e") "SRD 5.2.1, resumo em português" else "SRD 5.1, resumo em português"
@@ -2515,15 +2552,18 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + nextSpellBatch18(edition) + nextSpellBatch19(edition) + nextSpellBatch20(edition) + nextSpellBatch21(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (baseSpellCatalog(edition) + customSpells)
+            .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
-    val filteredSpells = allSpells.filter { spell ->
-        (selectedLevel == null || spell.level == selectedLevel) &&
-            (search.isBlank() || spell.name.contains(search, true) ||
-                spell.school.contains(search, true) || spell.classes.contains(search, true) ||
-                spell.description.contains(search, true) ||
-                listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
-                    spell.attack, spell.mechanics, spell.higherLevels).any { it.contains(search, true) })
+    val filteredSpells = remember(allSpells, selectedLevel, search) {
+        allSpells.filter { spell ->
+            (selectedLevel == null || spell.level == selectedLevel) &&
+                (search.isBlank() || spell.name.contains(search, true) ||
+                    spell.school.contains(search, true) || spell.classes.contains(search, true) ||
+                    spell.description.contains(search, true) ||
+                    listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
+                        spell.attack, spell.mechanics, spell.higherLevels).any { it.contains(search, true) })
+        }
     }
 
     BackHandler { onBack() }
@@ -2589,11 +2629,11 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 }
             }
         } else {
-            Column(
-                Modifier.weight(1f).fillMaxWidth().verticalScroll(rememberScrollState()),
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth(),
                 verticalArrangement = Arrangement.spacedBy(9.dp)
             ) {
-                filteredSpells.forEach { spell ->
+                items(filteredSpells, key = { it.id }) { spell ->
                     SpellEntryCard(
                         spell = spell,
                         expanded = expandedId == spell.id,
@@ -2601,18 +2641,22 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                         onDelete = if (spell.custom) ({ deleteTarget = spell }) else null
                     )
                 }
-                Spacer(Modifier.height(12.dp))
-                Text(
-                    "Catálogo inicial de referência. Use + para cadastrar magias adicionais; os registros personalizados ficam separados por edição e disponíveis offline.",
-                    color = SpellMuted, fontSize = 10.sp, lineHeight = 14.sp,
-                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 6.dp)
-                )
-                Text(
-                    "Referências: SRD 5.1 (5e) e SRD 5.2.1 (base 5.5e), Creative Commons BY 4.0. Textos apresentados como resumos em português.",
-                    color = SpellMuted, fontSize = 9.sp, lineHeight = 13.sp,
-                    modifier = Modifier.padding(horizontal = 3.dp, vertical = 4.dp)
-                )
-                Spacer(Modifier.height(16.dp))
+                item(key = "spell-library-footer") {
+                    Column {
+                        Spacer(Modifier.height(12.dp))
+                        Text(
+                            "Catálogo inicial de referência. Use + para cadastrar magias adicionais; os registros personalizados ficam separados por edição e disponíveis offline.",
+                            color = SpellMuted, fontSize = 10.sp, lineHeight = 14.sp,
+                            modifier = Modifier.padding(horizontal = 3.dp, vertical = 6.dp)
+                        )
+                        Text(
+                            "Referências: SRD 5.1 (5e) e SRD 5.2.1 (base 5.5e), Creative Commons BY 4.0. Textos apresentados como resumos em português.",
+                            color = SpellMuted, fontSize = 9.sp, lineHeight = 13.sp,
+                            modifier = Modifier.padding(horizontal = 3.dp, vertical = 4.dp)
+                        )
+                        Spacer(Modifier.height(16.dp))
+                    }
+                }
             }
         }
     }
