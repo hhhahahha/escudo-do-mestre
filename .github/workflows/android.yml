@@ -110,6 +110,42 @@ jobs:
           grep -Fq 'nextSpellBatch10(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch11(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch12(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch13(edition)' "$SPELLS"
+          grep -Fq '5e-cao-fiel' "$SPELLS"
+          grep -Fq '5e-fabricar' "$SPELLS"
+          grep -Fq '5e-encontrar-caminho' "$SPELLS"
+          grep -Fq '5e-esfera-congelante' "$SPELLS"
+          grep -Fq '5e-inseto-gigante' "$SPELLS"
+          grep -Fq '5e-guardiao-fe' "$SPELLS"
+          grep -Fq '5e-ferir' "$SPELLS"
+          grep -Fq '5e-curar-total' "$SPELLS"
+          grep -Fq '5e-aprisionamento' "$SPELLS"
+          grep -Fq '5e-mansao-magnifica' "$SPELLS"
+          grep -Fq '5e-mente-em-branco' "$SPELLS"
+          grep -Fq '5e-mover-terra' "$SPELLS"
+          grep -Fq '5e-assassino-fantasmagorico' "$SPELLS"
+          grep -Fq '5e-jato-prismatico' "$SPELLS"
+          grep -Fq '5e-ilusao-programada' "$SPELLS"
+          grep -Fq '5e-projetar-imagem' "$SPELLS"
+          grep -Fq '5e-transporte-plantas' "$SPELLS"
+          grep -Fq '55-embotamento' "$SPELLS"
+          grep -Fq '55-criar-mortos-vivos' "$SPELLS"
+          grep -Fq '55-encontrar-caminho' "$SPELLS"
+          grep -Fq '55-animar-mortos' "$SPELLS"
+          grep -Fq '55-animar-objetos' "$SPELLS"
+          grep -Fq '55-barreira-laminas' "$SPELLS"
+          grep -Fq '55-acalmar-emocoes' "$SPELLS"
+          grep -Fq '55-cone-frio' "$SPELLS"
+          grep -Fq '55-dominar-besta' "$SPELLS"
+          grep -Fq '55-guardiao-fe' "$SPELLS"
+          grep -Fq '55-ferir' "$SPELLS"
+          grep -Fq '55-curar' "$SPELLS"
+          grep -Fq '55-banquete-herois' "$SPELLS"
+          grep -Fq '55-aprisionamento' "$SPELLS"
+          grep -Fq '55-nuvem-incendiaria' "$SPELLS"
+          grep -Fq '55-mansao-magnifica' "$SPELLS"
+          grep -Fq '55-mente-em-branco' "$SPELLS"
+          grep -Fq '55-mover-terra' "$SPELLS"
           grep -Fq '5e-disco-flutuante' "$SPELLS"
           grep -Fq '5e-boca-magica' "$SPELLS"
           grep -Fq '5e-jarro-magico' "$SPELLS"
@@ -305,11 +341,11 @@ jobs:
           grep -Fq '5e-toque-arrepiante' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 83' "$GRADLE" || {
+          grep -Fq 'versionCode = 84' "$GRADLE" || {
             echo "::error::versionCode 80 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.82"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.83"' "$GRADLE" || {
             echo "::error::versionName 1.80 nao encontrado."
             exit 1
           }
@@ -377,7 +413,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.82 concluida."
+          echo "Auditoria EDM2.0 v1.83 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -430,20 +466,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.82.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.83.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.82
+          name: EDM2.0-APK-v1.83
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.82
-          path: EDM2.0-PROJETO-FONTE-v1.82.zip
+          name: EDM2.0-PROJETO-FONTE-v1.83
+          path: EDM2.0-PROJETO-FONTE-v1.83.zip
           if-no-files-found: error
           
