@@ -22,8 +22,14 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 
 - Acrescenta regras mecânicas individualizadas a 11 magias: Absorver Elementos, Criar Fogueira, Mordida Gélida, Rajada, Onda de Maré, Estouro Trovejante, Investidura das Chamas, Imolação, Aurora, Passo Distante e Inimigos por Toda Parte.
 - Corrige a fonte de oito entradas para *Elemental Evil Player's Companion* e registra detalhes de áreas, dano, resistências, condições, teleporte e escalonamento de truques.
-- Mantém EDM2.0 v1.96 / versionCode 97. O PR #4 foi integrado e o workflow #289 compilou o APK com sucesso.
+- Mantém EDM2.0 v1.96 / versionCode 97. Os PRs #4 e #5 foram integrados; os workflows #289 e #290 compilaram o APK com sucesso.
 - A revisão do subconjunto inicialmente identificado ainda tem 35 entradas sem regras próprias detalhadas.
+
+## Revisão editorial de magias — lote 3 (em validação)
+
+- Acrescenta regras detalhadas a Cerimônia, Criar Homúnculo, Bosque Druídico, Encontrar Montaria Superior, Infestação, Escuridão Enlouquecedora, Aperto Terrestre de Maximilian, Prisão Mental, Toque dos Mortos e Palavra Radiante.
+- Corrige a fonte de Aperto Terrestre de Maximilian para *Elemental Evil Player's Companion*.
+- A varredura encontra 25 entradas restantes sem regras mecânicas próprias no subconjunto acompanhado. Este lote aguarda revisão de PR e compilação.
 
 ## EDM2.0 v1.96 — versionCode 97
 

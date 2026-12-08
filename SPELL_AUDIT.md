@@ -3,7 +3,7 @@
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Integrações:** PR #3 e PR #4; último merge `d91ac6cf4a5d8ffbe605259e0dd6ab1a5f68fa6e`
+**Integrações:** PRs #3, #4 e #5; último merge `ef0f76a7305d57ab594ec9135d5f6b39f6049d3d`
 
 ## 1. Contagem após as alterações
 
@@ -59,7 +59,7 @@ A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As duas primeiras rodadas confirmaram que 25 entradas desse grupo pertencem a *Elemental Evil Player's Companion* (EEPC), e corrigiram os respectivos campos de fonte.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As três primeiras rodadas confirmaram que 26 entradas desse grupo pertencem a *Elemental Evil Player's Companion* (EEPC), e corrigiram os respectivos campos de fonte.
 
 As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
@@ -82,7 +82,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 ## 7. Validação técnica
 
 - PR #3 integrado à branch `main`.
-- Workflow **Build EDM2.0 APK #289**: **sucesso** após a integração do PR #4.
+- Workflow **Build EDM2.0 APK #290**: **sucesso** após a integração do PR #5.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 2 encontra 35 entradas restantes no subconjunto inicialmente identificado.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a varredura após o lote 3 encontra 25 entradas restantes no subconjunto inicialmente identificado.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -152,3 +152,29 @@ Fontes oficiais consultadas no D&D Beyond:
 - [D&D Beyond — Basic Rules 2014, spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
 
 Após este lote, a varredura encontra **35 entradas restantes** do subconjunto original que ainda precisam de regras mecânicas detalhadas. Uma entrada desse subconjunto já possuía uma regra individualizada antes dos dois lotes; por isso o saldo não é apenas 63 menos 17 menos 11. Absorver Elementos também recebeu um resumo mais detalhado neste lote, mas já tinha um campo mecânico inicial preenchido e não fazia parte das pendências detectadas. A revisão editorial continua em andamento.
+
+
+## 11. Revisão editorial de magias — lote 3 (em validação)
+
+A terceira rodada acrescenta regras mecânicas a dez registros que antes não tinham conteúdo próprio no campo `mechanics`:
+
+- Cerimônia (*Ceremony*): detalha os ritos de expiação, água benta, maioridade, dedicação, rito fúnebre e casamento.
+- Criar Homúnculo (*Create Homunculus*): registra o custo de PV do conjurador, a criação do construto e a transferência temporária de Dados de Vida para seus PV.
+- Bosque Druídico (*Druid Grove*): descreve névoa sólida, vegetação agarradora, guardiões arbóreos, efeito adicional e dissipação por partes.
+- Encontrar Montaria Superior (*Find Greater Steed*): detalha formas disponíveis, tipo de criatura, vínculo, telepatia, partilha de magias e recuperação.
+- Infestação (*Infestation*): registra dano venenoso, deslocamento aleatório, bloqueio de rota e escalonamento de truque.
+- Escuridão Enlouquecedora (*Maddening Darkness*): detalha a esfera de escuridão, limites de visão/luz e dano psíquico por turno.
+- Aperto Terrestre de Maximilian (*Maximilian's Earthen Grasp*): corrige a fonte para EEPC e detalha captura, dano, condição Contido, escape e reposicionamento da mão.
+- Prisão Mental (*Mental Prison*): registra o teste de Inteligência, resistência a Enfeitiçado, contenção ilusória e dano ao romper a prisão.
+- Toque dos Mortos (*Toll the Dead*): distingue o dado de dano conforme os PV atuais do alvo e registra o escalonamento por nível de personagem.
+- Palavra Radiante (*Word of Radiance*): registra o alvo selecionável em curta emanação, teste de Constituição e escalonamento do truque.
+
+A auditoria estática confirma 94 registros no conjunto com identificador legado `supp-xge-`, 41 casos de regras individuais no helper e **25 entradas restantes** sem campo mecânico próprio. Não há casos duplicados entre as regras adicionadas e não foram encontrados campos obrigatórios literais vazios.
+
+Fontes de referência consultadas:
+- [Maximilian's Earthen Grasp — D&D Beyond](https://www.dndbeyond.com/spells/2392-maximilians-earthen-grasp)
+- [Xanathar's Guide to Everything — D&D Beyond, artigo sobre magias](https://www.dndbeyond.com/posts/107-new-spells-appearing-in-d-ds-xanathars-guide-to-everything)
+- [D&D Beyond — índice de magias com Toll the Dead e Word of Radiance](https://www.dndbeyond.com/spells?page=49)
+- [D&D Beyond — artigo sobre alterações e incorporação de magias](https://www.dndbeyond.com/posts/1762-4-key-changes-to-spells-in-the-2024-players)
+
+A mudança foi preparada na branch `spell-mechanics-batch-03` e ainda depende de revisão de PR e compilação automatizada. Não há teste em dispositivo físico registrado.
