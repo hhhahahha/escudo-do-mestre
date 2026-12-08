@@ -284,3 +284,43 @@ Fontes consultadas:
 - [Enervation — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:enervation)
 - [Scatter — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:scatter)
 - [Invulnerability — Xanathar's Guide to Everything, referência 2014](https://www.dnd5e.wikidot.com/spell:invulnerability)
+
+
+## 12. Revisão de regras contextuais e fechamento do subconjunto Xanathar — branch de trabalho
+
+A branch `spell-contextual-rules-dec-2026`, baseada no lote 8, acrescenta uma revisão de consequências e limitações que não ficam claras em resumos curtos, além de completar os dois últimos registros XGE que ainda não tinham regras mecânicas individualizadas.
+
+### Portão / Portal
+
+Os quatro registros equivalentes (nomes localizados e aliases nas bibliotecas 5e/2014 e 5.5e/2024) agora esclarecem:
+
+- A abertura tem frente e verso em cada plano, mas só pode ser atravessada pela frente; quem atravessa aparece no espaço desocupado mais próximo do outro lado.
+- O portal pode ser orientado em qualquer direção e tem de 1,5 m a 6 m de diâmetro.
+- Divindades e governantes planares podem impedir a abertura em sua presença ou domínio.
+- Para trazer uma criatura, o conjurador precisa pronunciar seu nome exato; pseudônimo, título ou apelido não basta. Se ela estiver em outro plano, é trazida/transportada para o lado do conjurador.
+- A criatura não fica sob controle do conjurador, não vira sua aliada automaticamente e não é obrigada a cooperar. Pode ir embora, atacar ou ajudar, conforme o Mestre decidir.
+
+Também foi corrigida a lista de classes no registro legado de 2014: Bruxo foi removido, mantendo Clérigo, Feiticeiro e Mago.
+
+### Esfera Vitriólica
+
+O registro agora informa a esfera de 6 m de raio, o dano ácido inicial de 10d4 e o dano posterior de 5d4 no final do próximo turno da criatura que falhar no teste de Destreza. Em sucesso, a criatura sofre apenas metade do dano inicial e não recebe o dano posterior. A progressão em espaços superiores aumenta o dano inicial em 2d4 por nível acima do 4º.
+
+### Muralha de Luz
+
+O registro agora especifica dimensões e orientação da parede, bloqueio de linha de visão, passagem de criaturas e objetos, iluminação emitida, teste de Constituição e cegueira, dano por permanecer na área e o feixe disparado com uma ação. Cada disparo reduz o comprimento da parede em 3 m, mesmo que erre; quando o comprimento chega a zero, a magia termina. A progressão de níveis superiores foi ajustada para refletir o dano da magia, não apenas o feixe.
+
+### Verificação estática desta branch
+
+- 94 identificadores `supp-xge-` encontrados no catálogo.
+- 94 casos correspondentes em `withVerifiedSupplementData()`.
+- Todos os 94 casos atribuem uma regra própria ao campo `mechanics`.
+- Nenhum identificador desse subconjunto ficou sem caso mecânico individualizado.
+
+Esta verificação é estática e limitada ao subconjunto identificado por `supp-xge-`. Não comprova a cobertura integral dos demais suplementos, não substitui a revisão editorial de todas as fichas e não equivale a compilação ou teste no Android. A branch ainda aguarda validação CI.
+
+Fontes de consulta para esta rodada:
+- [D&D Beyond — Gate, regras de 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
+- [D&D Beyond — Gate, regras de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Vitriolic Sphere](https://www.dndbeyond.com/spells/2404-vitriolic-sphere)
+- [Xanathar's Guide to Everything — Wall of Light, referência da magia](https://dnd5e.wikidot.com/spell:wall-of-light)
