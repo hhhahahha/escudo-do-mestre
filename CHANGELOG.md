@@ -25,6 +25,12 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Mantém EDM2.0 v1.96 / versionCode 97. O PR #4 foi integrado e o workflow #289 compilou o APK com sucesso.
 - A revisão do subconjunto inicialmente identificado ainda tem 35 entradas sem regras próprias detalhadas.
 
+## Revisão editorial de magias — lote 3 (em validação)
+
+- Acrescenta regras detalhadas a Cerimônia, Criar Homúnculo, Bosque Druídico, Encontrar Montaria Superior, Infestação, Escuridão Enlouquecedora, Aperto Terrestre de Maximilian, Prisão Mental, Toque dos Mortos e Palavra Radiante.
+- Corrige a fonte de Aperto Terrestre de Maximilian para *Elemental Evil Player's Companion*.
+- A varredura encontra 25 entradas restantes sem regras mecânicas próprias no subconjunto acompanhado. Este lote aguarda revisão de PR e compilação.
+
 ## EDM2.0 v1.96 — versionCode 97
 
 - Completa o conjunto de magias ausentes do SRD 5.2.1 indicado nas notas: Ilusão Programada, Transporte via Plantas e Projetar Imagem.
