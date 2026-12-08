@@ -1,0 +1,4 @@
+EDM2.0 v1.86 (versionCode 87)
+- Acrescenta 20 magias à biblioteca D&D 5.5e (2024): Poupar os Moribundos, Taumaturgia, Zombaria Viciosa, Detectar o Bem e o Mal, Retirada Expedita, Vida Falsa, Armadura Arcana, Escudo, Imagem Silenciosa, Servo Invisível, Localizar Animais ou Plantas, Tempestade de Granizo, Guardiões Espirituais, Moldar Pedra, Muralha de Gelo, Santuário Particular de Mordenkainen, Controlar o Clima, Palavra Divina, Muralha Prismática e Conjurar Fada.
+- Os novos registros incluem círculo, escola, conjuração, alcance, componentes, duração, classes, área, dano, resistências, efeitos e escalonamento conforme aplicável.
+- Contagem monitorada: D&D 5e 317/319; D&D 5.5e 314/339; total 631/658 (95,9%), restando 2 e 25, respectivamente. A magia Desejo continua fora da biblioteca.

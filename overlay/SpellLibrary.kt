@@ -2144,6 +2144,108 @@ private fun nextSpellBatch15(edition: String): List<LibrarySpell> {
 }
 
 
+
+private fun nextSpellBatch16(edition: String): List<LibrarySpell> {
+    val source = if (edition == "5.5e") "SRD 5.2.1 (2024), resumo mecânico em português" else "SRD 5.1 (2014), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return if (edition == "5.5e") listOf(
+        s("55-poupar-moribundos","Poupar os Moribundos",0,"Necromancia","1 ação","4,5 m","V, S","Instantânea","Clérigo, Druida",
+            "Você estabiliza uma criatura viva que está à beira da morte.",
+            rules="Escolha uma criatura no alcance que tenha 0 PV e ainda esteja viva. Ela fica Estável, sem recuperar pontos de vida.",
+            up="O alcance dobra nos níveis 5 (9 m), 11 (18 m) e 17 (36 m)."),
+        s("55-taumaturgia","Taumaturgia",0,"Transmutação","1 ação","9 m","V","Até 1 minuto","Clérigo",
+            "Você manifesta um pequeno sinal de poder sobrenatural.",
+            rules="Escolha um efeito: sua voz ressoa até três vezes mais alto por 1 minuto; chamas tremulam, brilham, diminuem ou mudam de cor; o chão treme inofensivamente; você cria um som instantâneo em um ponto; uma porta ou janela destrancada se abre ou fecha; ou seus olhos mudam de aparência por 1 minuto. Você pode manter até três efeitos de 1 minuto ativos simultaneamente."),
+        s("55-zombaria-viciosa","Zombaria Viciosa",0,"Encantamento","1 ação","18 m","V","Instantânea","Bardo",
+            "Você lança insultos encantados que ferem a mente de uma criatura.",
+            damage="1d6 de dano psíquico.",
+            save="Sabedoria; falha: sofre o dano e tem Desvantagem na próxima jogada de ataque antes do fim do próximo turno; sucesso: nenhum dano.",
+            rules="A magia afeta uma criatura que você possa ver ou ouvir dentro do alcance.",
+            up="O dano aumenta para 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17."),
+        s("55-detectar-bem-mal","Detectar o Bem e o Mal",1,"Adivinhação","1 ação","Pessoal","V, S","Concentração, até 10 minutos","Clérigo, Paladino",
+            "Você percebe a presença e a localização de criaturas sobrenaturais próximas.",
+            area="Raio de 9 m centrado em você.",
+            rules="Você sente a localização de Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos na área. Também percebe se a magia Consagrar está ativa no local e onde. A detecção é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo."),
+        s("55-retirada-expedita","Retirada Expedita",1,"Transmutação","1 ação bônus","Pessoal","V, S","Concentração, até 10 minutos","Feiticeiro, Bruxo, Mago",
+            "Você se move com velocidade sobrenatural para escapar do perigo.",
+            rules="Até a magia terminar, você pode realizar a ação Disparada como uma ação bônus em cada um dos seus turnos."),
+        s("55-vida-falsa","Vida Falsa",1,"Necromancia","1 ação","Pessoal","V, S, M (uma pequena quantidade de álcool)","1 hora","Mago",
+            "Você recebe uma reserva temporária de vitalidade alimentada por energia necrótica.",
+            damage="Recebe 2d4 + 4 pontos de vida temporários.",
+            rules="Os pontos de vida temporários permanecem até serem perdidos ou a magia terminar; não se acumulam com outros PV temporários.",
+            up="Recebe 5 PV temporários adicionais por nível do espaço acima do 1º."),
+        s("55-armadura-arcana","Armadura Arcana",1,"Abjuração","1 ação","Toque","V, S, M (um pedaço de couro curtido)","8 horas","Feiticeiro, Mago",
+            "Uma força mágica envolve uma criatura voluntária que não esteja usando armadura.",
+            rules="A CA base do alvo passa a ser 13 + o modificador de Destreza. A magia termina antecipadamente se o alvo vestir uma armadura."),
+        s("55-escudo","Escudo",1,"Abjuração","1 reação, quando você é atingido por um ataque ou escolhido por Mísseis Mágicos","Pessoal","V, S","1 rodada","Feiticeiro, Mago",
+            "Uma barreira invisível de força protege você contra ataques e projéteis mágicos.",
+            rules="Você recebe +5 de bônus na CA, inclusive contra o ataque que acionou a reação, até o início do seu próximo turno. Durante a duração, você não sofre dano de Mísseis Mágicos."),
+        s("55-imagem-silenciosa","Imagem Silenciosa",1,"Ilusão","1 ação","18 m","V, S, M (um pouco de lã)","Concentração, até 10 minutos","Bardo, Feiticeiro, Mago",
+            "Você cria a imagem visual de um objeto, criatura ou fenômeno.",
+            area="Cubo de até 4,5 m de lado.",
+            rules="A imagem é puramente visual e não produz som, cheiro ou outros efeitos sensoriais. Com uma ação, você pode movê-la para outro ponto dentro do alcance e alterar sua aparência para que o movimento pareça natural. Interação física revela a ilusão; uma criatura também pode usar uma ação e um teste de Investigação contra sua CD de magia para discerni-la."),
+        s("55-servo-invisivel","Servo Invisível",1,"Conjuração","1 ação ou ritual","18 m","V, S, M (um pedaço de barbante e madeira)","1 hora","Bardo, Bruxo, Mago",
+            "Uma força invisível e sem mente surge para executar tarefas simples sob seu comando.",
+            rules="O servo tem CA 10, 1 PV e Força 2; não pode atacar. Uma vez por turno, como ação bônus, você pode comandá-lo mentalmente a mover-se até 4,5 m e interagir com um objeto. Ele pode buscar, limpar, consertar, dobrar roupas, acender fogo, servir comida e executar tarefas semelhantes. Se for reduzido a 0 PV ou receber ordem para se afastar mais de 18 m de você, a magia termina."),
+        s("55-localizar-animais-plantas","Localizar Animais ou Plantas",2,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (pelo de cão de caça)","Instantânea","Bardo, Druida, Patrulheiro",
+            "Você sente a direção e a distância até o exemplar mais próximo de uma espécie escolhida.",
+            rules="Descreva ou nomeie uma espécie específica de Besta, criatura Planta ou planta não mágica. Você descobre a direção e a distância até a criatura ou planta mais próxima desse tipo em um raio de 8 km, se houver alguma."),
+        s("55-tempestade-granizo","Tempestade de Granizo",3,"Conjuração","1 ação","45 m","V, S, M (um guarda-chuva em miniatura)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago",
+            "Granizo e chuva congelante tomam a área, obscurecendo a visão e derrubando criaturas.",
+            area="Cilindro de 6 m de raio e 12 m de altura.",
+            save="Destreza; falha: Caído e perde a Concentração.",
+            rules="A área fica Pesadamente Obscurecida, o solo torna-se Terreno Difícil e chamas expostas se apagam. Uma criatura que entre na área pela primeira vez em um turno ou comece seu turno nela faz o teste de resistência; em falha, fica Caída e perde a Concentração."),
+        s("55-guardioes-espirituais","Guardiões Espirituais",3,"Conjuração","1 ação","Pessoal","V, S, M (um pergaminho de oração)","Concentração, até 10 minutos","Clérigo",
+            "Espíritos protetores giram ao seu redor e ferem criaturas hostis que se aproximam.",
+            area="Emanação de 4,5 m centrada em você.",
+            damage="3d8 radiante se você for Bom ou Neutro; 3d8 necrótico se for Mau.",
+            save="Sabedoria; metade do dano em sucesso.",
+            rules="Você pode designar criaturas que não serão afetadas. A velocidade das demais criaturas na área é reduzida à metade. Uma criatura faz o teste quando a emanação entra em seu espaço, quando entra nela ou quando termina o turno nela; cada criatura só faz esse teste uma vez por turno.",
+            up="+1d8 de dano por nível do espaço acima do 3º."),
+        s("55-moldar-pedra","Moldar Pedra",4,"Transmutação","1 ação","Toque","V, S, M (argila macia)","Instantânea","Clérigo, Druida, Mago",
+            "Você remodela uma peça de pedra e lhe dá uma nova forma.",
+            area="Objeto de pedra Médio ou menor, ou seção de pedra com até 1,5 m em cada dimensão.",
+            rules="Você pode transformar uma rocha em arma, estátua ou cofre, abrir uma passagem em uma parede de até 1,5 m de espessura ou moldar uma porta para fechá-la. O objeto criado pode ter até duas dobradiças e um trinco, mas não pode conter detalhes mecânicos finos."),
+        s("55-muralha-gelo","Muralha de Gelo",6,"Evocação","1 ação","36 m","V, S, M (um pequeno fragmento de quartzo)","Concentração, até 10 minutos","Mago",
+            "Uma parede de gelo sólido surge e bloqueia a passagem.",
+            area="Parede de até dez painéis contíguos de 3 m × 3 m; pode assumir a forma de uma cúpula ou esfera.",
+            damage="10d6 de dano de frio quando surge; 5d6 de dano de frio quando uma seção se rompe.",
+            save="Destreza; metade do dano inicial em sucesso.",
+            rules="Criaturas no espaço da parede quando ela surge fazem o teste de resistência. A parede é sólida e pode ser destruída; uma seção rompida libera ar gélido que causa dano de frio a criaturas próximas."),
+        s("55-santuario-privado","Santuário Particular de Mordenkainen",4,"Abjuração","10 minutos","36 m","V, S, M (uma fina folha de chumbo)","24 horas","Mago",
+            "Você protege uma área contra espionagem, comunicação e deslocamento mágicos.",
+            area="Cubo de 1,5 m a 30 m de lado.",
+            rules="Ao conjurar, escolha quais proteções serão aplicadas: som não atravessa a barreira; a área parece escura e enevoada pelo lado de fora; sensores de Adivinhação não entram nem atravessam a barreira; criaturas na área não podem ser alvos de magias de Adivinhação; teletransporte não entra nem sai; ou viagem planar é bloqueada. Conjurar no mesmo local diariamente por 365 dias torna a proteção permanente.",
+            up="O lado do cubo aumenta em 30 m por nível do espaço acima do 4º."),
+        s("55-controlar-clima","Controlar o Clima",8,"Transmutação","10 minutos","Pessoal (raio de 8 km)","V, S, M (incenso aceso)","Concentração, até 8 horas","Clérigo, Druida, Mago",
+            "Você assume o controle gradual das condições climáticas ao seu redor.",
+            area="Raio de 8 km centrado em você.",
+            rules="Você precisa estar ao ar livre para conjurar a magia e ela termina se entrar em um recinto fechado. Pode alterar precipitação, temperatura e vento, mudando cada condição um estágio por vez. Cada alteração leva 1d4 × 10 minutos para se completar; quando a magia termina, o clima retorna gradualmente ao normal."),
+        s("55-palavra-divina","Palavra Divina",7,"Evocação","1 ação bônus","9 m","V","Instantânea","Clérigo",
+            "Você pronuncia uma palavra sagrada que sobrecarrega criaturas escolhidas.",
+            area="Qualquer número de criaturas escolhidas no alcance.",
+            save="Carisma; sucesso: nenhum efeito.",
+            rules="Em falha, um alvo com 41–50 PV fica Surdo por 1 minuto; com 31–40 PV, fica Cego e Surdo por 10 minutos; com 21–30 PV, fica Cego, Surdo e Atordoado por 1 hora; com 20 PV ou menos, morre. Celestiais, Elementais, Fadas e Corruptores que falhem são enviados ao plano de origem e não podem retornar por 24 horas, salvo por Desejo."),
+        s("55-muralha-prismatica","Muralha Prismática",9,"Abjuração","1 ação","18 m","V, S","10 minutos","Bardo, Mago",
+            "Uma parede opaca de luz multicolorida surge com sete camadas de proteção.",
+            area="Parede de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura; alternativamente, globo de até 9 m de diâmetro.",
+            damage="As cinco primeiras camadas causam 12d6 de dano, respectivamente fogo, ácido, elétrico, veneno e frio.",
+            save="Destreza para as camadas coloridas de dano; Constituição e Sabedoria para os efeitos das demais camadas.",
+            rules="As sete camadas são vermelha, laranja, amarela, verde, azul, anil e violeta. Cada uma exige uma condição específica para ser destruída. A camada anil pode restringir e petrificar; a violeta pode cegar e banir para outro plano. Criaturas que tentem atravessar são afetadas sucessivamente pelas camadas que ainda existirem."),
+        s("55-conjurar-fada","Conjurar Fada",6,"Conjuração","1 ação","18 m","V, S","Concentração, até 10 minutos","Druida",
+            "Você invoca um espírito Médio do Reino das Fadas para atacar seus inimigos.",
+            damage="3d12 + seu modificador de habilidade de conjuração de dano psíquico.",
+            attack="Ataque mágico corpo a corpo do espírito.",
+            rules="O espírito surge em um espaço desocupado que você possa ver. Ao aparecer, pode atacar uma criatura a até 1,5 m; em acerto, causa o dano e deixa o alvo Amedrontado até o início do seu próximo turno. Nos turnos seguintes, como ação bônus, você pode teletransportá-lo até 9 m para um espaço desocupado visível e repetir o ataque.",
+            up="+2d12 de dano por nível do espaço acima do 6º.")
+    ) else emptyList()
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2171,7 +2273,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

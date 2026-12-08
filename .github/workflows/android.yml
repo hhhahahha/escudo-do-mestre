@@ -113,6 +113,7 @@ jobs:
           grep -Fq 'nextSpellBatch13(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch14(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch15(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch16(edition)' "$SPELLS"
           grep -Fq '5e-cao-fiel' "$SPELLS"
           grep -Fq '5e-fabricar' "$SPELLS"
           grep -Fq '5e-encontrar-caminho' "$SPELLS"
@@ -365,6 +366,26 @@ jobs:
           grep -Fq '55-mensagem' "$SPELLS"
           grep -Fq '55-consertar' "$SPELLS"
           grep -Fq '55-falar-animais' "$SPELLS"
+          grep -Fq '55-poupar-moribundos' "$SPELLS"
+          grep -Fq '55-taumaturgia' "$SPELLS"
+          grep -Fq '55-zombaria-viciosa' "$SPELLS"
+          grep -Fq '55-detectar-bem-mal' "$SPELLS"
+          grep -Fq '55-retirada-expedita' "$SPELLS"
+          grep -Fq '55-vida-falsa' "$SPELLS"
+          grep -Fq '55-armadura-arcana' "$SPELLS"
+          grep -Fq '55-escudo' "$SPELLS"
+          grep -Fq '55-imagem-silenciosa' "$SPELLS"
+          grep -Fq '55-servo-invisivel' "$SPELLS"
+          grep -Fq '55-localizar-animais-plantas' "$SPELLS"
+          grep -Fq '55-tempestade-granizo' "$SPELLS"
+          grep -Fq '55-guardioes-espirituais' "$SPELLS"
+          grep -Fq '55-moldar-pedra' "$SPELLS"
+          grep -Fq '55-muralha-gelo' "$SPELLS"
+          grep -Fq '55-santuario-privado' "$SPELLS"
+          grep -Fq '55-controlar-clima' "$SPELLS"
+          grep -Fq '55-palavra-divina' "$SPELLS"
+          grep -Fq '55-muralha-prismatica' "$SPELLS"
+          grep -Fq '55-conjurar-fada' "$SPELLS"
           grep -Fq '55-armas-hadar' "$SPELLS"
           grep -Fq '5e-clone' "$SPELLS"
           grep -Fq '5e-controlar-clima' "$SPELLS"
@@ -377,11 +398,11 @@ jobs:
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 86' "$GRADLE" || {
+          grep -Fq 'versionCode = 87' "$GRADLE" || {
             echo "::error::versionCode 85 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.85"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.86"' "$GRADLE" || {
             echo "::error::versionName 1.84 nao encontrado."
             exit 1
           }
@@ -449,7 +470,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.85 concluida."
+          echo "Auditoria EDM2.0 v1.86 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -502,20 +523,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.85.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.86.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.85
+          name: EDM2.0-APK-v1.86
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.85
-          path: EDM2.0-PROJETO-FONTE-v1.85.zip
+          name: EDM2.0-PROJETO-FONTE-v1.86
+          path: EDM2.0-PROJETO-FONTE-v1.86.zip
           if-no-files-found: error
           
