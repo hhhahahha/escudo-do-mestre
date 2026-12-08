@@ -3,13 +3,14 @@
 **Última revisão:** 8 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Último merge em `main`:** `b681b4dbabb953cfd64eca7536a0b1cc9252267f`  
-**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9)
+**Versão-base em `main`:** EDM2.0 v1.98 / versionCode 99  
+**Candidata em revisão:** EDM2.0 v1.99 / versionCode 100  
+**Último merge em `main`:** `45dd64aacbaaeff52ed0e9152164c4509a4ba37c` (PR #18)  
+**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18)
 
 ## Situação
 
-A correção da biblioteca está integrada à branch `main`. Os workflows **#289 a #293** concluíram com sucesso após os PRs #4 a #8. O workflow #293, após o PR #8, concluiu com sucesso a compilação, assinatura e empacotamento.
+A correção da biblioteca está integrada à branch `main`. O PR #18 (Identificar 2024) foi integrado e o workflow **#303** concluiu com sucesso a compilação, assinatura e empacotamento da versão v1.98. A candidata v1.99 está sendo preparada nesta rodada.
 
 Etapas confirmadas:
 - Extração e auditoria do projeto.
@@ -48,10 +49,9 @@ As alterações não criam uma nova versão do aplicativo e mantêm os campos op
 
 ## Artefatos gerados
 
-- Último conjunto totalmente confirmado: workflow #294, artefatos `EDM2.0-APK-v1.96` e `EDM2.0-PROJETO-FONTE-v1.96`.
-- Workflow #293: APK assinado e projeto-fonte empacotado; encerramento do job ainda em andamento.
+- Último conjunto totalmente confirmado: workflow #303, artefatos `EDM2.0-APK-v1.98` e `EDM2.0-PROJETO-FONTE-v1.98`.
 
-Os artefatos confirmados estão na página do [workflow #294](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48149100473).
+Os artefatos confirmados estão na página do [workflow #303](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48173953966). A candidata v1.99 ainda aguarda integração e build.
 
 ## Arquitetura de atualização
 
@@ -101,3 +101,8 @@ A branch `fix/spell-library-kotlin-ptbr-197` corrige a falha de compilação Kot
 ## Décima primeira rodada — correção de Identificar 2024
 
 A branch `fix/identify-2024-data-198` corrige o componente material e amplia o texto de regras de **Identificar**, conforme o SRD 5.2.1. A versão candidata passa a EDM2.0 v1.98 / versionCode 99. A compilação e a assinatura desta nova candidata permanecem pendentes da CI após a integração.
+
+
+## Décima segunda rodada — revisão de regras da 5.5e
+
+A branch `fix/spell-review-1.99` corrige três registros comparados ao SRD 5.2.1: **Aprimorar Atributo**, **Aumentar/Reduzir** e **Banquete de Heróis**. A edição 2014 não foi modificada. O overlay, as notas incrementais e o workflow foram preparados para EDM2.0 v1.99 / versionCode 100; a validação Android desta candidata depende da integração e do workflow da `main`.
