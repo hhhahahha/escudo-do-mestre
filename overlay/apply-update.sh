@@ -123,9 +123,13 @@ if ! grep -Fq 'EDM2.0 v1.93' "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v1.93.txt" >> "$NOTES"
 fi
 
-if ! grep -Fq 'versionCode = 94' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 94/' "$GRADLE"
+if ! grep -Fq 'EDM2.0 v1.94' "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v1.94.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionName = "1.93"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "1.93"/' "$GRADLE"
+
+if ! grep -Fq 'versionCode = 95' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 95/' "$GRADLE"
+fi
+if ! grep -Fq 'versionName = "1.94"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "1.94"/' "$GRADLE"
 fi
