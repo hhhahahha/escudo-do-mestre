@@ -12,29 +12,36 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Integrado ao `main` pelo PR #3. Workflow #284: compilação do APK, verificação da assinatura, empacotamento e salvamento dos artefatos concluídos com sucesso.
 - Mantém a versão EDM2.0 v1.96 / versionCode 97; esta alteração de biblioteca não criou um novo número de versão.
 
-## Revisão editorial de Elemental Evil Player's Companion — lote 1 (em validação)
+## Revisão editorial de Elemental Evil Player's Companion — lote 1 (integrado)
 
 - Acrescenta resumos mecânicos individualizados e corrige a fonte para 17 magias de *Elemental Evil Player's Companion* que não tinham regras detalhadas no campo próprio.
 - Complementa áreas, dano, testes, condições, limites e efeitos recorrentes com base nas páginas oficiais de magias do D&D Beyond.
-- A revisão do bloco de magias da Elemental Evil Player's Companion ainda tem 46 das 63 entradas identificadas para examinar. Esta rodada não altera o número da versão do aplicativo e aguarda compilação após integração.
+- A auditoria corrigida identifica 89 pendências reais no subconjunto de 94 registros; após este lote restaram 72. Esta rodada não altera o número da versão do aplicativo.
 
 ## Revisão editorial de Elemental Evil Player's Companion e Xanathar — lote 2 (integrado)
 
 - Acrescenta regras mecânicas individualizadas a 11 magias: Absorver Elementos, Criar Fogueira, Mordida Gélida, Rajada, Onda de Maré, Estouro Trovejante, Investidura das Chamas, Imolação, Aurora, Passo Distante e Inimigos por Toda Parte.
 - Corrige a fonte de oito entradas para *Elemental Evil Player's Companion* e registra detalhes de áreas, dano, resistências, condições, teleporte e escalonamento de truques.
 - Mantém EDM2.0 v1.96 / versionCode 97. Os PRs #4 e #5 foram integrados; os workflows #289 e #290 compilaram o APK com sucesso.
-- A revisão do subconjunto inicialmente identificado ainda tem 35 entradas sem regras próprias detalhadas.
+- Após o lote 2, restaram 61 entradas das 89 pendências reais.
 
 ## Revisão editorial de magias — lote 3 (integrado)
 
 - Acrescenta regras detalhadas a Cerimônia, Criar Homúnculo, Bosque Druídico, Encontrar Montaria Superior, Infestação, Escuridão Enlouquecedora, Aperto Terrestre de Maximilian, Prisão Mental, Toque dos Mortos e Palavra Radiante.
 - Corrige a fonte de Aperto Terrestre de Maximilian para *Elemental Evil Player's Companion*.
-- A varredura encontra 25 entradas restantes sem regras mecânicas próprias no subconjunto acompanhado. O PR #6 foi integrado à branch principal e o workflow #291 está em execução.
+- Após o lote 3, restaram 52 entradas das 89 pendências reais. O PR #6 foi integrado e o workflow #291 concluiu com sucesso.
 
-## Revisão editorial de magias — lote 4 (em validação)
+## Revisão editorial de magias — lote 4 (integrado)
 
 - Acrescenta regras a Guardião da Natureza, Inundação de Energia Negativa, Grito Psíquico, Sombra de Moil, Radiação Nauseante, Aprimorar Perícia, Armadilha, Golpe do Vento de Aço, Estática Sináptica e Golpe de Zéfiro.
-- A varredura encontra 15 entradas restantes sem mecânicas próprias no subconjunto acompanhado. O PR e a compilação deste lote ainda estão pendentes.
+- Após o lote 4, restaram 42 entradas das 89 pendências reais. O PR #7 foi integrado e o workflow #292 concluiu com sucesso.
+
+## Revisão editorial de magias — lote 5 (em validação)
+
+- Acrescenta regras completas a Dragão Ilusório, Metamorfose em Massa, Meteoros Minúsculos de Melf, Selvageria Primitiva, Cárcere da Alma, Transformação de Tenser, Transmutar Rocha, Muralha de Areia, Muralha de Água e Ira da Natureza.
+- Expande a descrição mecânica de Escrita Celeste e corrige sua atribuição para EEPC/XGE.
+- Corrige as fontes de Meteoros Minúsculos de Melf, Transmutar Rocha, Muralha de Areia e Muralha de Água para EEPC.
+- A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR e a compilação deste lote ainda estão pendentes.
 
 ## EDM2.0 v1.96 — versionCode 97
 
