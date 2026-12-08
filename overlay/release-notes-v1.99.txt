@@ -1,0 +1,11 @@
+EDM2.0 v1.99
+
+Biblioteca de magias 5.5e / SRD 5.2.1:
+- Corrige Aprimorar Atributo: remove Constituição e os 2d6 PV temporários que não pertencem à magia de 2024; completa classes e progressão para espaços superiores.
+- Completa Aumentar/Reduzir: atualiza a lista de classes, a salvaguarda, a mudança de categoria, os itens redimensionados e o efeito em armas e Ataques Desarmados. O modificador de dano (+1d4 ou -1d4, mínimo 1) também passa a constar no campo estruturado.
+- Corrige Banquete de Heróis: atualiza classes, alcance, área, componente material e efeitos de 2024; registra Resistência a dano de veneno, imunidades a Amedrontado/Envenenado e os 2d10 adicionais de PV máximos e atuais.
+- Preserva os IDs internos e mantém as regras da edição 2014 separadas. Acrescenta aliases em inglês para pesquisa e testes de regressão para as três fichas.
+
+Versão Android: versionCode 100 / versionName 1.99.
+
+Nota de validação: esta nota registra as alterações de código. A versão só deve ser considerada validada após o workflow Android concluir a compilação, verificar a assinatura e publicar os artefatos do APK e do projeto-fonte.
