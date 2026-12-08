@@ -3,7 +3,7 @@
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Integrações:** PRs #3 a #7; último merge em `main`: `9a39e93dc86696707e7c93c3e4c68266db65af98`.
+**Integrações:** PRs #3 a #8; último merge em `main`: `18ac4ecfdaa6ed54c0c27c59c49c31cd95c9eb09`.
 
 ## 1. Contagem após as alterações
 
@@ -59,7 +59,7 @@ A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As cinco rodadas preparadas até aqui corrigem a atribuição de fonte de 31 entradas para *Elemental Evil Player's Companion* (EEPC), incluindo magias reimpressas em *Xanathar's Guide to Everything*.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros com o prefixo interno `supp-xge-` usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento. O prefixo é um identificador legado do catálogo, não uma prova isolada do livro de origem. As seis rodadas preparadas até aqui corrigem a atribuição de fonte de 34 entradas para *Elemental Evil Player's Companion* (EEPC), incluindo magias reimpressas em *Xanathar's Guide to Everything*.
 
 As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
@@ -81,8 +81,8 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 7. Validação técnica
 
-- PRs #3 a #7 integrados à branch `main`.
-- Workflows **#289, #290, #291 e #292**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
+- PRs #3 a #8 integrados à branch `main`.
+- Workflows **#289 a #293**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
@@ -90,7 +90,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; a auditoria inicial encontrou 89 pendências reais e a verificação após o lote 5 encontra 32 restantes.
+1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; na `main`, após o lote 5, restam 32 das 89 pendências originais. O lote 6 em branch separada reduz o saldo projetado para 22.
 2. Remover as declarações redundantes no código Kotlin sem fundir edições.
 3. Auditar as magias de *D&D: World of Warcraft* separadamente.
 4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
@@ -198,7 +198,7 @@ A quarta rodada acrescenta regras mecânicas individualizadas para dez registros
 A validação estática confirma 94 registros no grupo com identificador legado `supp-xge-`, 51 casos individuais de regras no helper, nenhum caso duplicado e nenhum campo obrigatório literal vazio. Após o lote 4, restavam **42 entradas** das 89 pendências iniciais. O PR #7 foi integrado e o workflow #292 concluiu com sucesso.
 
 
-## 13. Revisão editorial de magias — lote 5 (em preparação)
+## 13. Revisão editorial de magias — lote 5 (integrado)
 
 O quinto lote, preparado na branch `spell-mechanics-batch-05`, acrescenta regras mecânicas detalhadas a dez registros que estavam sem conteúdo no campo `mechanics` e amplia um registro que já continha apenas a observação de conjuração ritual:
 
@@ -220,4 +220,34 @@ O lote corrige também a atribuição de fonte de cinco registros para *Elementa
 
 A recontagem da biblioteca-base confirmou 94 magias com o prefixo interno legado `supp-xge-`. Destas, 92 tinham o campo `mechanics` bruto vazio; três já recebiam regras específicas por meio do helper anterior à auditoria, portanto o saldo inicial real era **89 pendências**, não 63. Os lotes preencheram 57 desses campos originalmente vazios (17 + 11 + 9 + 10 + 10), além de expandir duas fichas que já tinham uma nota parcial (`Ceremony` e `Skywrite`). O saldo após o lote 5 é **32 registros sem regras mecânicas individualizadas**.
 
-A verificação estática do lote 5 confirma 62 casos específicos no helper, sem duplicações e sem campos obrigatórios literais vazios. O lote ainda depende de revisão de PR e compilação. Não há teste em dispositivo físico registrado.
+A verificação estática do lote 5 confirmou 62 casos específicos no helper, sem duplicações e sem campos obrigatórios literais vazios. O PR #8 foi integrado à `main` e o workflow #293 concluiu com sucesso a compilação, assinatura e empacotamento do APK e do projeto-fonte. Não há teste em dispositivo físico registrado.
+
+
+## 14. Revisão editorial de magias — lote 6 (em validação)
+
+A sexta rodada, preparada na branch `spell-mechanics-batch-06`, acrescenta regras mecânicas detalhadas a dez magias que ainda estavam sem conteúdo no campo `mechanics`:
+
+- Chama Escaldante de Aganazzar (*Aganazzar's Scorcher*): linha de fogo, teste de Destreza e dano.
+- Ossos da Terra (*Bones of the Earth*): criação de pilares, interação com criaturas, resistência dos pilares, escombros e aprisionamento sob obstáculos.
+- Catapulta (*Catapult*): objeto lançado, trajetória, teste de Destreza e dano ao objeto e ao impacto.
+- Sesta Mágica (*Catnap*): criaturas voluntárias, inconsciência, interrupção do efeito e benefício de Descanso Curto.
+- Causar Medo (*Cause Fear*): imunidades, teste de Sabedoria, condição Amedrontado e repetição do teste.
+- Raio do Caos (*Chaos Bolt*): ataque mágico, tabela de tipos de dano e ricochete entre alvos.
+- Enfeitiçar Monstro (*Charm Monster*): teste de Sabedoria, condição Enfeitiçado, duração e encerramento por dano.
+- Coroa Estelar (*Crown of Stars*): sete orbes, ataques como ação bônus, dano radiante e emissão de luz.
+- Dança Macabra (*Danse Macabre*): animação de cadáveres, bônus de ataque/dano e comando mental.
+- Demônio da Poeira (*Dust Devil*): redemoinho, dano e empurrão, movimento como ação bônus e nuvem de detritos.
+
+A fonte de Chama Escaldante de Aganazzar, Ossos da Terra e Demônio da Poeira foi corrigida para *Elemental Evil Player's Companion* (EEPC).
+
+A verificação estática confirma 94 registros no conjunto legado `supp-xge-`, 72 casos específicos no helper, nenhum caso duplicado e nenhum campo obrigatório literal vazio. Após este lote, restam **22 entradas** das 89 pendências reais. O lote ainda depende de PR e compilação após integração.
+
+Fontes consultadas:
+- [Aganazzar's Scorcher — D&D Beyond](https://www.dndbeyond.com/spells/2369-aganazzars-scorcher)
+- [Bones of the Earth — D&D Beyond](https://www.dndbeyond.com/spells/2371-bones-of-the-earth)
+- [Catapult — D&D Beyond](https://www.dndbeyond.com/spells/2372-catapult)
+- [Dust Devil — D&D Beyond](https://www.dndbeyond.com/spells/2376-dust-devil)
+- [Catnap — referência de regras](https://dnd5e.wikidot.com/spell:catnap)
+- [Cause Fear — referência de regras](https://dnd5e.wikidot.com/spell:cause-fear)
+- [Danse Macabre — referência de regras](https://dnd-5e.fandom.com/wiki/Danse_Macabre)
+- [Crown of Stars — referência de regras](https://dnd-5e.wikidot.com/spell:crown-of-stars)

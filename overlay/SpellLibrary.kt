@@ -1098,6 +1098,53 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "Árvores: 4d6 cortante; rochas arremessadas: 3d8 contundente",
             mechanics = "Espíritos da natureza animam árvores, rochas e gramíneas no cubo. Grama e vegetação tornam o solo terreno difícil para inimigos. No início de cada um dos seus turnos, seus inimigos a até 3 m de qualquer árvore na área fazem teste de Destreza ou sofrem 4d6 de dano cortante. No fim de cada um dos seus turnos, escolha uma criatura no chão dentro da área: ela faz teste de Força ou fica Contida até a magia terminar; pode usar uma ação para tentar escapar com Força (Atletismo) contra sua CD de magia. Como ação bônus no seu turno, arremesse uma pedra solta em uma criatura visível na área; faça um ataque mágico à distância. Em acerto, causa 3d8 de dano contundente não mágico e o alvo faz teste de Força ou fica Caído."
         )
+        "supp-xge-aganazzarsscorcher" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Linha de 9 m de comprimento por 1,5 m de largura",
+            damageOrHealing = "3d8 de fogo; metade em sucesso",
+            mechanics = "Uma linha de chamas rugidoras parte de você em uma direção escolhida. Cada criatura na linha faz um teste de resistência de Destreza; sofre 3d8 de dano de fogo em falha ou metade em sucesso."
+        )
+        "supp-xge-bonesoftheearth" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Até seis pilares cilíndricos de pedra, diâmetro de 1,5 m e altura de até 9 m",
+            damageOrHealing = "6d6 contundente se um pilar for impedido de alcançar a altura total",
+            mechanics = "Você faz até seis pilares de pedra irromperem de pontos no chão que possa ver. Cada pilar ocupa um cilindro de 1,5 m de diâmetro e pode alcançar 9 m de altura; o chão deve ter espaço para o diâmetro. Você pode escolher o solo sob uma criatura Média ou menor. Cada pilar tem CA 5 e 30 PV; ao ser destruído, desmorona em escombros que criam terreno difícil em um raio de 3 m. Uma criatura sob o pilar faz teste de Destreza ou é erguida por ele; pode escolher falhar. Se teto ou obstáculo impedir o pilar de atingir altura total, a criatura sobre ele sofre 6d6 de dano contundente e fica Contida entre o pilar e o obstáculo. Ela pode usar uma ação para fazer um teste de Força ou Destreza contra sua CD de magia; em sucesso, deixa de ficar Contida e deve sair do pilar ou cair."
+        )
+        "supp-xge-catapult" -> result.copy(
+            damageOrHealing = "3d8 contundente ao objeto e à criatura atingida",
+            mechanics = "Escolha um objeto que pese entre 0,45 kg e 2,27 kg, esteja dentro do alcance e não esteja sendo vestido ou carregado. O objeto voa em linha reta por até 27 m na direção escolhida e cai no chão; para antes se atingir uma superfície sólida. Se atingir a trajetória de uma criatura, ela faz um teste de Destreza. Em falha, o objeto a atinge e para; em sucesso, continua voando. Quando o objeto atinge algo, tanto ele quanto aquilo que atingiu sofrem 3d8 de dano contundente."
+        )
+        "supp-xge-catnap" -> result.copy(
+            areaOfEffect = "Até três criaturas voluntárias visíveis a até 9 m",
+            mechanics = "Até três criaturas voluntárias que você possa ver no alcance ficam Inconscientes por 10 minutos. O efeito termina antes para um alvo que sofra dano ou seja acordado por outra criatura que use uma ação para sacudi-lo ou dar-lhe um tapa. Se permanecer Inconsciente durante toda a duração, o alvo recebe o benefício de um Descanso Curto e não pode ser afetado novamente por esta magia até concluir um Descanso Longo."
+        )
+        "supp-xge-causefear" -> result.copy(
+            mechanics = "Escolha uma criatura que possa ver no alcance. Construtos e mortos-vivos são imunes. O alvo faz um teste de resistência de Sabedoria; em falha, fica Amedrontado por você enquanto mantiver a Concentração. No fim de cada um dos turnos do alvo, ele pode repetir o teste, encerrando o efeito em sucesso."
+        )
+        "supp-xge-chaosbolt" -> result.copy(
+            damageOrHealing = "2d8 + 1d6; o tipo de dano é determinado pelo resultado de um dos d8",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura no alcance. Em acerto, o alvo sofre 2d8 + 1d6 de dano. Escolha um dos d8; o número determina o tipo de dano: 1 ácido, 2 frio, 3 fogo, 4 energia, 5 elétrico, 6 veneno, 7 psíquico ou 8 trovejante. Se os dois d8 mostrarem o mesmo número, a energia salta para outra criatura à sua escolha a até 9 m do alvo anterior. Faça uma nova jogada de ataque contra esse alvo e uma nova rolagem de dano; a energia pode saltar novamente se os d8 coincidirem. Uma mesma criatura só pode ser atingida uma vez por esta conjuração."
+        )
+        "supp-xge-charmmonster" -> result.copy(
+            mechanics = "Escolha uma criatura que possa ver no alcance. Ela faz um teste de resistência de Sabedoria com Vantagem se você ou seus companheiros estiverem lutando contra ela. Em falha, fica Enfeitiçada por você até a magia terminar ou até você ou seus aliados causarem dano a ela. Enquanto estiver Enfeitiçada, considera você amigável. Quando o efeito termina, a criatura sabe que foi Enfeitiçada por você."
+        )
+        "supp-xge-crownofstars" -> result.copy(
+            areaOfEffect = "Sete orbes luminosos que orbitam sua cabeça; ataque a até 36 m",
+            damageOrHealing = "4d12 radiante por orbe que acerta",
+            attack = "Ataque mágico à distância como ação bônus",
+            mechanics = "Sete orbes semelhantes a estrelas aparecem e orbitam sua cabeça. Como ação bônus, você pode enviar um deles contra uma criatura ou objeto a até 36 m; faça um ataque mágico à distância e, em acerto, cause 4d12 de dano radiante. O orbe é consumido mesmo se errar. Com quatro ou mais orbes restantes, eles emitem Luz Plena em 9 m e Penumbra por mais 9 m; com um a três restantes, emitem Penumbra em 9 m. A magia termina antes se você gastar o último orbe."
+        )
+        "supp-xge-dansemacabre" -> result.copy(
+            areaOfEffect = "Até cinco cadáveres Pequenos ou Médios de humanoides visíveis a até 18 m",
+            mechanics = "Fios de energia sombria atravessam até cinco cadáveres Pequenos ou Médios que você possa ver no alcance. Cada corpo se ergue como um morto-vivo; escolha para cada um as estatísticas de um Zumbi ou Esqueleto. Cada morto-vivo recebe bônus nas jogadas de ataque e dano iguais ao seu modificador de habilidade de conjuração. Como ação bônus, você pode comandar mentalmente todos os mortos-vivos criados pela magia com a mesma ordem; para receber a ordem, cada um deve estar a até 18 m de você. Você determina a ação e o movimento no próximo turno, ou fornece uma ordem geral. Sem ordens, eles apenas se defendem de criaturas hostis. Uma ordem continua até a tarefa ser concluída. Quando a magia termina, os corpos tornam-se inanimados novamente."
+        )
+        "supp-xge-dustdevil" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Cubo de 1,5 m de ar desocupado; nuvem de detritos em raio de 3 m",
+            damageOrHealing = "1d8 contundente; metade em sucesso",
+            mechanics = "Escolha um cubo de ar desocupado de 1,5 m visível no alcance. Um redemoinho elemental de poeira aparece nele. Criaturas que terminem o turno a até 1,5 m dele fazem teste de Força; sofrem 1d8 de dano contundente e são empurradas 3 m em falha, ou sofrem metade do dano e não são empurradas em sucesso. Como ação bônus, você pode mover o redemoinho até 9 m em qualquer direção. Se ele passar por areia, poeira, terra solta ou cascalho pequeno, levanta uma nuvem de detritos em raio de 3 m que Pesadamente Obscurece a área até o início do seu próximo turno."
+        )
         else -> result
     }
     return result
