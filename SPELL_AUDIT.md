@@ -82,7 +82,7 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 ## 7. Validação técnica
 
 - PR #3 integrado à branch `main`.
-- Workflow **Build EDM2.0 APK #289**: **sucesso** após a integração do PR #4.
+- Workflow **Build EDM2.0 APK #290**: **sucesso** após a integração do PR #5.
 - Compilação Kotlin e construção do APK assinado: sucesso.
 - Verificação do APK e da assinatura: sucesso.
 - Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
