@@ -43,11 +43,17 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Corrige as fontes de Meteoros Minúsculos de Melf, Transmutar Rocha, Muralha de Areia e Muralha de Água para EEPC.
 - A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR #8 foi integrado e o workflow #293 concluiu com sucesso.
 
-## Revisão editorial de magias — lote 6 (em validação)
+## Revisão editorial de magias — lote 6 (integrado)
 
 - Acrescenta regras a Chama Escaldante de Aganazzar, Ossos da Terra, Catapulta, Sesta Mágica, Causar Medo, Raio do Caos, Enfeitiçar Monstro, Coroa Estelar, Dança Macabra e Demônio da Poeira.
 - Corrige a fonte de Aganazzar, Ossos da Terra e Demônio da Poeira para *Elemental Evil Player's Companion*.
 - A verificação reduz o saldo do subconjunto acompanhado para 22 registros sem regras próprias. Este lote aguarda PR e compilação.
+
+## Revisão editorial de magias — lote 7 (em validação)
+
+- Acrescenta regras a Tremor Terrestre, Flagelo Elemental, Drenar Vitalidade, Terra em Erupção, Flechas Flamejantes, Faca de Gelo, Convocação Infernal, Invulnerabilidade, Espinho Mental e Dispersar.
+- Corrige cinco fontes para *Elemental Evil Player's Companion* e detalhes de encerramento de Drenar Vitalidade, munição de Flechas Flamejantes, componente consumido de Invulnerabilidade e distância de Dispersar.
+- Após o lote 7, a auditoria projeta 12 entradas restantes das 89 pendências reais. Este lote aguarda PR e compilação.
 
 ## EDM2.0 v1.96 — versionCode 97
 
