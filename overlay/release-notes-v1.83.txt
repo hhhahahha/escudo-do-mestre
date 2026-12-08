@@ -1,5 +1,5 @@
 EDM2.0 v1.83 (versionCode 84)
 - Acrescenta 17 magias à biblioteca D&D 5e (2014): Cão Fiel de Mordenkainen, Fabricar, Encontrar o Caminho, Esfera Congelante de Otiluke, Inseto Gigante, Guardião da Fé, Ferir, Curar, Aprisionamento, Mansão Magnífica de Mordenkainen, Mente em Branco, Mover Terra, Assassino Fantasmagórico, Esguicho Prismático, Ilusão Programada, Projetar Imagem e Transporte via Plantas.
-- Acrescenta 17 magias à biblioteca D&D 5.5e (2024): Embotamento, Criar Mortos-Vivos, Encontrar o Caminho, Animar Mortos, Animar Objetos, Barreira de Lâminas, Acalmar Emoções, Cone de Frio, Dominar Besta, Guardião da Fé, Ferir, Curar, Banquete dos Heróis, Aprisionamento, Nuvem Incendiária, Mansão Magnífica de Mordenkainen e Mente em Branco.
+- Acrescenta 17 magias à biblioteca D&D 5.5e (2024): Embotamento, Criar Mortos-Vivos, Encontrar o Caminho, Animar Mortos, Animar Objetos, Barreira de Lâminas, Acalmar Emoções, Cone de Frio, Dominar Besta, Guardião da Fé, Ferir, Curar, Banquete dos Heróis, Aprisionamento, Nuvem Incendiária, Mansão Magnífica de Mordenkainen, Mente em Branco e Mover Terra.
 - Mantém listas separadas por edição e inclui nível, escola, tempo, alcance, componentes, duração, classes e resumo das regras, com áreas, dano, testes e escalonamento quando aplicável.
-- Contagem monitorada: D&D 5e 302/319; D&D 5.5e 274/339; total 576/658 (87,5%), restando 17 e 65, respectivamente.
+- Contagem monitorada: D&D 5e 302/319; D&D 5.5e 275/339; total 577/658 (87,7%), restando 17 e 64, respectivamente.
