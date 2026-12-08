@@ -1,0 +1,5 @@
+EDM2.0 v1.95 (versionCode 96)
+- Deixa as bibliotecas de magias mais leves durante a rolagem.
+- Exibe somente as cartas próximas da área visível, em vez de desenhar o catálogo inteiro.
+- Mantém o catálogo base em cache por edição e evita refazer o filtro ao abrir ou fechar uma magia.
+- Preserva as magias, descrições, regras e registros personalizados de D&D 5e e D&D 5.5e.
