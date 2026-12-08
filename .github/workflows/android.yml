@@ -117,6 +117,9 @@ jobs:
           grep -Fq 'nextSpellBatch17(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch18(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch19(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch20(edition)' "$SPELLS"
+          grep -Fq '55-aquecer-metal' "$SPELLS"
+          grep -Fq '55-heroismo' "$SPELLS"
           grep -Fq '5e-cao-fiel' "$SPELLS"
           grep -Fq '5e-fabricar' "$SPELLS"
           grep -Fq '5e-encontrar-caminho' "$SPELLS"
@@ -427,11 +430,11 @@ jobs:
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
-          grep -Fq 'versionCode = 90' "$GRADLE" || {
+          grep -Fq 'versionCode = 91' "$GRADLE" || {
             echo "::error::versionCode 85 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.89"' "$GRADLE" || {
+          grep -Fq 'versionName = "1.90"' "$GRADLE" || {
             echo "::error::versionName 1.84 nao encontrado."
             exit 1
           }
@@ -499,7 +502,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.89 concluida."
+          echo "Auditoria EDM2.0 v1.90 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -552,20 +555,20 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.89.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.90.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
 
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.89
+          name: EDM2.0-APK-v1.90
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.89
-          path: EDM2.0-PROJETO-FONTE-v1.89.zip
+          name: EDM2.0-PROJETO-FONTE-v1.90
+          path: EDM2.0-PROJETO-FONTE-v1.90.zip
           if-no-files-found: error
           
