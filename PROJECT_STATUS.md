@@ -3,24 +3,39 @@
 **Última revisão:** 8 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base:** EDM2.0 v1.96 / versionCode 97  
-**Branch com correções:** `audit/spell-data-completion-dec-2026`
+**Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
+**Commit atual da atualização:** `bc1ac2b1b6018427b7404677f451d8b7df0a7e46`  
+**PR integrado:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3)
 
 ## Situação
 
-A versão-base v1.96 teve compilação CI bem-sucedida antes desta atualização. As alterações atuais estão isoladas em uma branch para revisão e ainda não têm resultado de compilação confirmado.
+A correção da biblioteca está integrada à branch `main`. O workflow **Build EDM2.0 APK #284** concluiu com sucesso em 8 de dezembro de 2026.
 
-## Biblioteca de magias nesta branch
+Etapas confirmadas:
+- Extração e auditoria do projeto.
+- Configuração Gradle.
+- Compilação Kotlin e construção do APK assinado.
+- Verificação do APK e da assinatura.
+- Empacotamento e salvamento dos artefatos.
+
+## Biblioteca de magias
 
 Após a deduplicação atual:
 - D&D 5e (2014): **485 magias únicas**.
 - D&D 5.5e (2024): **566 magias únicas**.
 
-A branch adiciona 15 magias oficiais de D&D Beyond Drops à 5.5e; substitui 215 marcadores genéricos de classe por mapeamentos específicos; e substitui 92 instruções genéricas de níveis superiores por regras individualizadas.
+A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e; substitui os 215 marcadores genéricos de classe por mapeamentos específicos; e dá regras individualizadas às 92 entradas que antes exibiam progressão genérica em níveis superiores.
 
-Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas a quatro magias de Xanathar.
+Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
 
-A contagem ainda não significa que todos os suplementos foram integralmente auditados. Permanecem a revisão editorial magia por magia, a limpeza das declarações redundantes no código e a análise separada de *D&D: World of Warcraft Gameplay Expansion*.
+A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
+
+## Artefatos gerados
+
+- APK assinado: workflow #284, artefato `EDM2.0-APK-v1.96`.
+- Projeto-fonte: workflow #284, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
+
+Os artefatos estão disponíveis na página do [workflow #284](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48141777064).
 
 ## Arquitetura de atualização
 
@@ -33,8 +48,6 @@ Arquivos centrais:
 - `overlay/apply-update.sh`: aplica o patch e substitui os arquivos overlay.
 - `.github/workflows/android.yml`: validação, compilação, assinatura e geração dos artefatos.
 
-O workflow dispara por push em `main` ou manualmente. Push somente na branch de auditoria não aciona o build.
-
 ## Próxima etapa
 
-Abrir PR da branch de correção para `main`, integrar após revisão, e acompanhar a compilação CI real. Não declarar APK validado antes de o workflow concluir com sucesso. Não declarar teste em dispositivo físico quando apenas CI tiver sido executado.
+Continuar a revisão editorial das fichas, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
