@@ -3,26 +3,27 @@
 **Revisado em:** 8 de dezembro de 2026  
 **Versão-base documentada:** EDM2.0 v1.96
 
-Este quadro separa verificações já concluídas de melhorias ainda recomendadas. Não representa um issue tracker externo.
+Este quadro separa verificações concluídas de trabalho ainda pendente. A auditoria detalhada das magias está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
 ## Concluído e confirmado
 
-- [x] Identificar o repositório ativo e a branch principal.
-- [x] Identificar o projeto-base ZIP e o mecanismo de overlay.
-- [x] Registrar a arquitetura observada da biblioteca de magias e do workflow Android.
-- [x] Conferir o commit atual `589922639b`.
-- [x] Confirmar que a execução do workflow associada ao commit atual terminou com sucesso.
-- [x] Registrar o estado da versão 1.96 / versionCode 97.
+- [x] Identificar o repositório ativo, a branch principal, o projeto-base ZIP e o mecanismo de overlay.
+- [x] Registrar a arquitetura, o workflow Android e as regras permanentes para assistentes de IA.
+- [x] Confirmar que o último commit funcional v1.96 concluiu a compilação com sucesso.
+- [x] Contar o catálogo estático após a deduplicação atual: 485 magias 5e e 551 magias 5.5e.
+- [x] Identificar os grupos de duplicatas ocultados em tempo de execução: 50 grupos na 5e e 47 na 5.5e.
+- [x] Identificar 15 magias oficiais de D&D Beyond Drops ausentes do catálogo 5.5e.
 
-## Próximas verificações recomendadas
+## Próximas prioridades
 
-- [ ] Fazer uma auditoria específica das magias de suplementos oficiais adicionadas recentemente, registrando livro/fonte, edição aplicável e situação de licença para cada grupo.
-- [ ] Confirmar, em testes funcionais no aplicativo, pesquisa, filtros, abertura de detalhes, rolagem e persistência de magias personalizadas nas duas edições.
-- [ ] Testar a deduplicação com aliases em português/inglês, nomes alternativos, acentos, pontuação e entradas personalizadas, garantindo que diferenças reais de regras entre edições não sejam apagadas.
-- [ ] Verificar o APK e o ZIP do projeto-fonte produzidos pela execução CI mais recente em dispositivo/emulador.
-- [ ] Planejar uma organização futura dos muitos ZIPs históricos na raiz, sem remover arquivos até confirmar qual pacote cada um representa.
-- [ ] Avaliar testes automatizados de unidade para normalização, aliases e deduplicação.
+- [ ] Adicionar as 15 magias de D&D Beyond Drops à biblioteca 5.5e, com resumo mecânico original em português e fonte rastreável.
+- [ ] Remover as declarações redundantes na fonte Kotlin: 50 declarações excedentes na 5e e 48 na 5.5e, preservando os dados mecânicos mais completos e as diferenças entre edições.
+- [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion* e decidir a separação do catálogo crossover antes de incorporá-las.
+- [ ] Verificar aliases, acentos, títulos em português/inglês e diferenças de regras entre 2014 e 2024 com testes automatizados.
+- [ ] Testar pesquisa, filtros, abertura de detalhes, rolagem e persistência de magias personalizadas nas duas edições.
+- [ ] Verificar o APK e o ZIP do projeto-fonte em dispositivo ou emulador após as mudanças.
+- [ ] Planejar a organização dos ZIPs históricos sem removê-los até confirmar a função de cada pacote.
 
 ## Regra de manutenção
 
-Ao iniciar uma tarefa nova, selecionar apenas os itens relacionados. Marcar um item como concluído somente depois de verificar o resultado. Adicionar novos itens quando surgirem pendências reais e remover itens apenas quando deixarem de ser necessários, preservando o histórico importante.
+Selecionar apenas tarefas relacionadas à próxima mudança. Marcar como concluído somente após validar o resultado. Atualizar este quadro e `SPELL_AUDIT.md` quando a auditoria ou os catálogos mudarem. Não declarar a biblioteca completa enquanto ainda houver fontes oficiais pendentes.
