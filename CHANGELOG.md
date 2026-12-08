@@ -16,7 +16,7 @@ Commits relevantes em 8 de dezembro de 2026:
 - `0ad7e8fed8`: deduplica a biblioteca entre nomes localizados e entradas personalizadas.
 - `589922639b`: adiciona magias de suplementos oficiais às bibliotecas 5e e 5.5e.
 
-## EDM2.0 v1.95 — versionCode 96
+## Correção de dados da biblioteca de magias — em validação\n\n- Adiciona 15 magias oficiais de D&D Beyond Drops à edição 5.5e, mantendo-as fora da 5e 2014.\n- Substitui 215 placeholders de classes por listas específicas de cada suplemento.\n- Substitui 92 instruções genéricas de níveis superiores por regras verificadas e individualizadas.\n- Completa as fichas de Vazio Voraz (*Ravenous Void*), Transferência de Vida (*Life Transference*) e Torre de Galder (*Galder's Tower*).\n- Completa os detalhes de Mensageiro Veloz de Galder e aplica erratas oficiais do *Xanathar's Guide to Everything* a *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.\n- Aguardando compilação e verificação CI; ainda não é uma release Android numerada.\n\n## EDM2.0 v1.95 — versionCode 96
 
 - Otimiza a rolagem das bibliotecas.
 - Renderiza apenas os cartões próximos da área visível.
