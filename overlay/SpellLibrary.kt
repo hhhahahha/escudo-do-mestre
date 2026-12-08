@@ -482,41 +482,446 @@ private fun deduplicateSpellEntries(
         )
     }
 
+
+private fun librarySpellSlugSet(value: String): Set<String> =
+    value.trim().split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
+
+private val xgeClassSpellSlugs = linkedMapOf(
+    "Bardo" to librarySpellSlugSet("thunderclap earthtremor pyrotechnics skywrite wardingwind catnap enemiesabound charmmonster skillempowerment synapticstatic masspolymorph psychicscream"),
+    "Clérigo" to librarySpellSlugSet("tollthedead wordofradiance ceremony lifetransference dawn holyweapon templeofthegods"),
+    "Druida" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation magicstone moldearth primalsavagery shapewater thunderclap absorbelements beastbond earthtremor iceknife snare dustdevil earthbind healingspirit skywrite wardingwind eruptingearth flamearrows tidalwave wallofwater charmmonster elementalbane guardianofnature waterysphere controlwinds maelstrom transmuterock wrathofnature bonesoftheearth druidgrove investitureofflame investitureofice investitureofstone investitureofwind primordialward whirlwind"),
+    "Paladino" to librarySpellSlugSet("ceremony findgreatersteed holyweapon"),
+    "Patrulheiro" to librarySpellSlugSet("absorbelements beastbond snare zephyrstrike healingspirit flamearrows guardianofnature steelwindstrike wrathofnature"),
+    "Feiticeiro" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation moldearth shapewater thunderclap absorbelements catapult chaosbolt earthtremor iceknife aganazzarsscorcher dustdevil earthbind maximiliansearthengrasp mindspike pyrotechnics shadowblade snillocssnowballswarm wardingwind catnap enemiesabound eruptingearth flamearrows melfsminutemeteors thunderstep tidalwave wallofwater charmmonster sickeningradiance stormsphere vitriolicsphere waterysphere controlwinds enervation farstep immolation skillempowerment synapticstatic walloflight investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter crownofstars powerwordpain whirlwind abidalzimshorridwilting masspolymorph psychicscream"),
+    "Bruxo" to librarySpellSlugSet("createbonfire frostbite infestation magicstone thunderclap tollthedead causefear earthbind mindspike shadowblade enemiesabound thunderstep summonlesserdemons charmmonster elementalbane shadowofmoil sickeningradiance summongreaterdemon dansemacabre enervation farstep infernalcalling negativeenergyflood synapticstatic walloflight investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter soulcage crownofstars powerwordpain maddeningdarkness psychicscream"),
+    "Mago" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation moldearth shapewater thunderclap tollthedead absorbelements catapult causefear earthtremor iceknife snare aganazzarsscorcher dustdevil earthbind maximiliansearthengrasp mindspike pyrotechnics shadowblade skywrite snillocssnowballswarm wardingwind catnap enemiesabound eruptingearth flamearrows lifetransference melfsminutemeteors summonlesserdemons thunderstep tidalwave tinyservant wallofsand wallofwater charmmonster elementalbane sickeningradiance stormsphere summongreaterdemon vitriolicsphere waterysphere controlwinds dansemacabre dawn enervation farstep immolation infernalcalling negativeenergyflood skillempowerment steelwindstrike synapticstatic createhomunculus investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter soulcage tenserstransformation crownofstars powerwordpain whirlwind abidalzimshorridwilting illusorydragon maddeningdarkness mightyfortress invulnerability masspolymorph psychicscream")
+)
+
+private val supplementClassOverrides = mapOf(
+    // Tasha's Cauldron of Everything
+    "supp-tce-bladeofdisaster" to "Feiticeiro, Bruxo, Mago",
+    "supp-tce-boomingblade" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-dreamoftheblueveil" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-tce-greenflameblade" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-intellectfortress" to "Artífice, Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-tce-lightninglure" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-mindsliver" to "Feiticeiro, Bruxo, Mago",
+    "supp-tce-spiritshroud" to "Clérigo, Paladino, Bruxo, Mago",
+    "supp-tce-summonaberration" to "Bruxo, Mago",
+    "supp-tce-summonbeast" to "Druida, Patrulheiro",
+    "supp-tce-summoncelestial" to "Clérigo, Paladino",
+    "supp-tce-summonconstruct" to "Artífice, Mago",
+    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago",
+    "supp-tce-summonfey" to "Druida, Patrulheiro, Bruxo, Mago",
+    "supp-tce-summonfiend" to "Bruxo, Mago",
+    "supp-tce-summonshadowspawn" to "Bruxo, Mago",
+    "supp-tce-summonundead" to "Bruxo, Mago",
+    "supp-tce-swordburst" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-tashascausticbrew" to "Artífice, Feiticeiro, Mago",
+    "supp-tce-tashasmindwhip" to "Feiticeiro, Mago",
+    "supp-tce-tashasotherworldlyguise" to "Feiticeiro, Bruxo, Mago",
+
+    // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
+    // access for other spellcasters requires the DM's approval.
+    "supp-egw-darkstar" to "Mago (Graviturga; outras classes com aprovação do Mestre)",
+    "supp-egw-fortunesfavor" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-giftofalacrity" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-gravityfissure" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-gravitysinkhole" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-immovableobject" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-magnifygravity" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-pulsewave" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-ravenousvoid" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-sappingsting" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-temporalshunt" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-tetheressence" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-timeravage" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-wristpocket" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+
+    // Fizban's Treasury of Dragons
+    "supp-ftd-ashardalonsstride" to "Artífice, Patrulheiro, Feiticeiro, Mago",
+    "supp-ftd-draconictransformation" to "Druida, Feiticeiro, Mago",
+    "supp-ftd-fizbansplatinumshield" to "Feiticeiro, Mago",
+    "supp-ftd-nathairsmischief" to "Bardo, Feiticeiro, Mago",
+    "supp-ftd-raulothimspsychiclance" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-ftd-rimesbindingice" to "Feiticeiro, Mago",
+    "supp-ftd-summondraconicspirit" to "Druida, Feiticeiro, Mago",
+
+    // Guildmasters' Guide to Ravnica. The source gives this to the Dimir Operative background.
+    "supp-ggr-encodethoughts" to "Antecedente Agente Dimir (com característica de Conjuração ou Magia de Pacto)",
+
+    // Acquisitions Incorporated
+    "supp-ai-distortvalue" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-ai-fastfriends" to "Bardo, Clérigo, Mago",
+    "supp-ai-giftofgab" to "Bardo, Mago",
+    "supp-ai-incitegreed" to "Clérigo, Feiticeiro, Bruxo, Mago",
+    "supp-ai-jimsglowingcoin" to "Mago",
+    "supp-ai-jimsmagicmissile" to "Mago",
+    "supp-ai-motivationalspeech" to "Bardo, Clérigo",
+
+    // Astral Adventurer's Guide
+    "supp-aag-airbubble" to "Artífice, Druida, Patrulheiro, Feiticeiro, Mago",
+    "supp-aag-createspelljamminghelm" to "Artífice, Mago",
+
+    // The Book of Many Things
+    "supp-bmt-antagonize" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-bmt-spiritofdeath" to "Feiticeiro, Bruxo, Mago",
+    "supp-bmt-sprayofcards" to "Bardo, Feiticeiro, Bruxo, Mago",
+
+    // Strixhaven: A Curriculum of Chaos
+    "supp-scc-borrowedknowledge" to "Bardo, Clérigo, Bruxo, Mago",
+    "supp-scc-kineticjaunt" to "Artífice, Bardo, Feiticeiro, Mago",
+    "supp-scc-silverybarbs" to "Bardo, Feiticeiro, Mago",
+    "supp-scc-vortexwarp" to "Artífice, Feiticeiro, Mago",
+    "supp-scc-witherandbloom" to "Druida, Feiticeiro, Mago",
+
+    // Icewind Dale: Rime of the Frostmaiden and Lost Laboratory of Kwalish
+    "supp-idrotf-createmagen" to "Mago",
+    "supp-idrotf-frostfingers" to "Mago",
+    "supp-llk-flockoffamiliars" to "Bruxo, Mago",
+    "supp-llk-galdersspeedycourier" to "Bruxo, Mago",
+    "supp-llk-galderstower" to "Mago",
+
+    // Planescape: Adventures in the Multiverse
+    "supp-sato-gateseal" to "Feiticeiro, Bruxo, Mago",
+    "supp-sato-warpsense" to "Feiticeiro, Bruxo, Mago",
+
+    // Arcana Unleashed (2026)
+    "supp-au-auraofevasion" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-battlefamiliar" to "Druida, Bruxo, Mago",
+    "supp-au-catnap" to "Artífice, Bardo, Feiticeiro, Mago",
+    "supp-au-detonate" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-disruptivetune" to "Bardo, Feiticeiro, Mago",
+    "supp-au-distorteddistance" to "Artífice, Bardo, Bruxo, Mago",
+    "supp-au-duelingground" to "Artífice, Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago",
+    "supp-au-enervation" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-entrancingmirrors" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-festeringblast" to "Druida, Feiticeiro, Bruxo, Mago",
+    "supp-au-fracturedawareness" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-graveground" to "Clérigo, Bruxo, Mago",
+    "supp-au-hindsight" to "Mago",
+    "supp-au-illusorydragon" to "Mago",
+    "supp-au-inflictdoubt" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-invulnerability" to "Mago",
+    "supp-au-ironbody" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-lightningring" to "Druida, Feiticeiro, Bruxo, Mago",
+    "supp-au-momentofprescience" to "Mago",
+    "supp-au-mordenkainenslucubration" to "Mago",
+    "supp-au-negativeenergyflood" to "Bruxo, Mago",
+    "supp-au-powerwordpain" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-reweavefate" to "Bardo, Clérigo, Bruxo, Mago",
+    "supp-au-spiritlantern" to "Artífice, Clérigo, Bruxo, Mago",
+    "supp-au-summondinosaur" to "Druida",
+    "supp-au-summonplant" to "Druida, Patrulheiro",
+    "supp-au-transfix" to "Bardo, Bruxo, Mago",
+    "supp-au-uncertainfooting" to "Artífice, Bardo, Bruxo, Mago",
+    "supp-au-visionofelapsingeons" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-wailofthebanshee" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-wavesofexhaustion" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-witherandbloom" to "Druida, Feiticeiro, Mago",
+    "supp-au-zoneofamicability" to "Bardo, Bruxo",
+
+    // Forgotten Realms: Heroes of Faerûn (2025)
+    "supp-frhof-alustrielsmooncloak" to "Bardo, Druida, Patrulheiro, Mago",
+    "supp-frhof-backlash" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-frhof-bladeofdisaster" to "Feiticeiro, Bruxo, Mago",
+    "supp-frhof-cacophonicshield" to "Bardo, Feiticeiro, Mago",
+    "supp-frhof-conjureconstructs" to "Mago",
+    "supp-frhof-deatharmor" to "Feiticeiro, Mago",
+    "supp-frhof-deryanshelpfulhomunculi" to "Clérigo, Mago",
+    "supp-frhof-dirge" to "Bardo, Clérigo",
+    "supp-frhof-doomtide" to "Bardo, Clérigo, Bruxo",
+    "supp-frhof-elminsterseffulgentspheres" to "Druida, Feiticeiro, Mago",
+    "supp-frhof-elminsterselusion" to "Mago",
+    "supp-frhof-holystarofmystra" to "Clérigo, Mago",
+    "supp-frhof-laeralssilverlance" to "Clérigo, Feiticeiro, Mago",
+    "supp-frhof-simbulssynostodweomer" to "Feiticeiro, Mago",
+    "supp-frhof-songalselementalsuffusion" to "Druida, Feiticeiro, Mago",
+    "supp-frhof-spellfireflare" to "Feiticeiro, Mago",
+    "supp-frhof-spellfirestorm" to "Feiticeiro, Mago",
+    "supp-frhof-sylunesviper" to "Druida, Mago",
+    "supp-frhof-wardaway" to "Bardo, Clérigo, Paladino, Mago",
+
+    // Eberron: Forge of the Artificer (2025)
+    "supp-efa-homunculusservant" to "Artífice"
+)
+
+private val verifiedSupplementUpcasting = mapOf(
+    // Xanathar's Guide to Everything
+    "supp-xge-absorbelements" to "O dano adicional do próximo ataque corpo a corpo aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-aganazzarsscorcher" to "O dano de fogo aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-bonesoftheearth" to "A magia cria dois pilares adicionais por espaço acima do 6º.",
+    "supp-xge-catapult" to "O peso máximo do objeto aumenta em 2,3 kg e o dano em 1d8 por espaço acima do 1º.",
+    "supp-xge-catnap" to "Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.",
+    "supp-xge-causefear" to "Você pode escolher uma criatura adicional por espaço acima do 1º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-chaosbolt" to "Cada alvo sofre 1d6 de dano adicional do tipo rolado por espaço acima do 1º.",
+    "supp-xge-charmmonster" to "Você pode escolher uma criatura adicional por espaço acima do 4º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-crownofstars" to "Você cria dois orbes adicionais por espaço acima do 7º.",
+    "supp-xge-dansemacabre" to "Você anima dois cadáveres adicionais por espaço acima do 5º.",
+    "supp-xge-dustdevil" to "O dano aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-earthtremor" to "O dano aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-elementalbane" to "Você pode escolher uma criatura adicional por espaço acima do 4º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-enervation" to "O dano necrótico aumenta em 1d8 por espaço acima do 5º.",
+    "supp-xge-eruptingearth" to "O dano contundente aumenta em 1d12 por espaço acima do 3º.",
+    "supp-xge-flamearrows" to "Você afeta duas munições adicionais por espaço acima do 3º.",
+    "supp-xge-healingspirit" to "A cura aumenta em 1d6 por espaço acima do 2º.",
+    "supp-xge-iceknife" to "O dano de frio aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-infernalcalling" to "O ND máximo do diabo convocado aumenta em 1 por espaço acima do 5º.",
+    "supp-xge-lifetransference" to "O dano necrótico sofrido pelo conjurador aumenta em 1d8 por espaço acima do 3º; a cura continua sendo o dobro do dano sofrido.",
+    "supp-xge-melfsminutemeteors" to "Você cria dois meteoros adicionais por espaço acima do 3º.",
+    "supp-xge-mindspike" to "O dano psíquico aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-shadowblade" to "O dano da lâmina passa a 3d8 com espaços de 3º ou 4º círculo, 4d8 com 5º ou 6º, e 5d8 com 7º ou superior.",
+    "supp-xge-snillocssnowballswarm" to "O dano de frio aumenta em 1d6 por espaço acima do 2º.",
+    "supp-xge-stormsphere" to "O dano do ataque de relâmpago aumenta em 1d6 por espaço acima do 4º.",
+    "supp-xge-summongreaterdemon" to "O ND máximo do demônio convocado aumenta em 1 por espaço acima do 4º.",
+    "supp-xge-summonlesserdemons" to "Com espaço de 6º ou 7º círculo, você convoca o dobro de demônios; com 8º ou 9º, o triplo.",
+    "supp-xge-thunderstep" to "O dano trovejante aumenta em 1d10 por espaço acima do 3º.",
+    "supp-xge-tinyservant" to "Você anima dois objetos adicionais por espaço acima do 3º.",
+    "supp-xge-vitriolicsphere" to "O dano ácido inicial aumenta em 2d4 por espaço acima do 4º.",
+    "supp-xge-walloflight" to "O dano do feixe aumenta em 1d8 por espaço acima do 5º.",
+
+    // Tasha's Cauldron of Everything
+    "supp-tce-intellectfortress" to "Você pode afetar uma criatura adicional por espaço acima do 3º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-tce-spiritshroud" to "O dano adicional aumenta em 1d8 com espaços de 5º ou 6º círculo e em 2d8 com espaços de 7º círculo ou superior.",
+    "supp-tce-summonaberration" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da aberração.",
+    "supp-tce-summonbeast" to "Ao usar um espaço de 3º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da fera.",
+    "supp-tce-summoncelestial" to "Ao usar um espaço de 6º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do celestial.",
+    "supp-tce-summonconstruct" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do construto.",
+    "supp-tce-summonelemental" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do elemental.",
+    "supp-tce-summonfey" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do feérico.",
+    "supp-tce-summonfiend" to "Ao usar um espaço de 7º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do ínfero.",
+    "supp-tce-summonshadowspawn" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da criatura das sombras.",
+    "supp-tce-summonundead" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do morto-vivo.",
+    "supp-tce-tashascausticbrew" to "O dano ácido aumenta em 2d4 por espaço acima do 1º.",
+    "supp-tce-tashasmindwhip" to "Você pode escolher uma criatura adicional por espaço acima do 2º; os alvos devem ficar a até 9 m uns dos outros.",
+
+    // Explorer's Guide to Wildemount
+    "supp-egw-fortunesfavor" to "Você pode escolher uma criatura adicional por espaço acima do 2º.",
+    "supp-egw-gravityfissure" to "O dano de força aumenta em 1d8 por espaço acima do 6º.",
+    "supp-egw-gravitysinkhole" to "O dano de força aumenta em 1d10 por espaço acima do 4º.",
+    "supp-egw-immovableobject" to "Com espaço de 4º ou 5º círculo, a CD para mover o objeto aumenta em 5, a capacidade chega a 3.629 kg e a duração a 24 horas. Com espaço de 6º ou superior, a CD aumenta em 10, a capacidade chega a 9.072 kg e o efeito torna-se permanente até ser dissipado.",
+    "supp-egw-magnifygravity" to "O dano de força aumenta em 1d8 por espaço acima do 1º.",
+    "supp-egw-pulsewave" to "O dano aumenta em 1d6 e a distância de empurrão ou atração em 1,5 m por espaço acima do 3º.",
+
+    // Fizban's Treasury of Dragons
+    "supp-ftd-ashardalonsstride" to "A velocidade aumenta em 1,5 m e o dano de fogo em 1d6 por espaço acima do 3º.",
+    "supp-ftd-raulothimspsychiclance" to "O dano psíquico aumenta em 1d6 por espaço acima do 4º.",
+    "supp-ftd-rimesbindingice" to "O dano de frio aumenta em 1d8 por espaço acima do 2º.",
+    "supp-ftd-summondraconicspirit" to "Ao usar um espaço de 6º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do espírito dracônico.",
+
+    // Acquisitions Incorporated
+    "supp-ai-fastfriends" to "Você pode escolher uma criatura adicional por espaço acima do 3º.",
+    "supp-ai-jimsmagicmissile" to "Você cria um dardo adicional e paga 1 PO adicional de taxa por espaço acima do 1º.",
+    "supp-ai-motivationalspeech" to "A quantidade de pontos de vida temporários concedidos aumenta em 5 por espaço acima do 3º.",
+
+    // Astral Adventurer's Guide
+    "supp-aag-airbubble" to "Você cria dois globos adicionais de ar fresco por espaço acima do 2º.",
+
+    // The Book of Many Things
+    "supp-bmt-antagonize" to "O dano psíquico aumenta em 1d4 por espaço acima do 3º.",
+    "supp-bmt-spiritofdeath" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do espírito ceifador.",
+    "supp-bmt-sprayofcards" to "O dano das cartas cortantes aumenta em 1d10 para cada dois níveis de espaço acima do 2º.",
+
+    // Strixhaven, Icewind Dale, Lost Laboratory of Kwalish, Planescape
+    "supp-scc-vortexwarp" to "O alcance aumenta em 9 m por espaço acima do 2º.",
+    "supp-scc-witherandbloom" to "A cura aumenta em 1d6 por espaço acima do 2º.",
+    "supp-idrotf-frostfingers" to "O dano de frio aumenta em 1d8 por espaço acima do 1º.",
+    "supp-llk-flockoffamiliars" to "Você convoca um familiar adicional por espaço acima do 2º.",
+    "supp-llk-galdersspeedycourier" to "Com um espaço de 8º círculo, o mensageiro pode entregar a carga a um destino em outro plano.",
+    "supp-llk-galderstower" to "A torre recebe um andar adicional por espaço acima do 3º.",
+    "supp-sato-gateseal" to "Com um espaço de 6º círculo ou superior, a proteção permanece até ser dissipada.",
+
+    // Forgotten Realms: Heroes of Faerûn
+    "supp-frhof-spellfireflare" to "Você dispara um clarão adicional por espaço acima do 1º; cada clarão exige uma jogada de ataque separada.",
+    "supp-frhof-spellfirestorm" to "O dano radiante aumenta em 1d10 por espaço acima do 4º.",
+    "supp-frhof-wardaway" to "O dano de energia aumenta em 2d4 por espaço acima do 1º."
+)
+
+private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
+    "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
+
+private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
+    val slug = id.removePrefix("supp-xge-")
+    val verifiedClasses = when {
+        id.startsWith("supp-xge-") -> xgeClassSpellSlugs
+            .filterValues { slug in it }
+            .keys
+            .joinToString(", ")
+            .ifBlank { classes }
+        else -> supplementClassOverrides[id] ?: classes
+    }
+
+    var result = copy(classes = verifiedClasses)
+    if (higherLevels == GENERIC_HIGHER_LEVELS_PLACEHOLDER) {
+        result = result.copy(higherLevels = verifiedSupplementUpcasting[id])
+    }
+
+    result = when (id) {
+        "supp-egw-ravenousvoid" -> result.copy(
+            areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
+            damageOrHealing = "5d10 de dano de energia (força)",
+            savingThrow = "Força",
+            mechanics = "Criaturas que começam o turno a até 30 m da esfera fazem teste de Força ou são puxadas em linha reta para o centro. Criaturas que entram na esfera pela primeira vez no turno ou começam o turno nela sofrem o dano e ficam impedidas. Uma criatura impedida pode gastar uma ação para tentar escapar com um teste de Força contra a CD da magia. Objetos não mágicos soltos são puxados para o centro; objetos não mágicos desprotegidos totalmente dentro da esfera são destruídos. Uma criatura reduzida a 0 PV pela magia é aniquilada, junto com seus itens não mágicos."
+        )
+        "supp-xge-lifetransference" -> result.copy(
+            classes = "Clérigo, Mago",
+            description = "Você sofre 4d8 de dano necrótico, que não pode ser reduzido. Uma criatura que você possa ver no alcance recupera pontos de vida iguais ao dobro do dano necrótico que você sofreu.",
+            damageOrHealing = "4d8 de dano necrótico ao conjurador; o alvo recupera o dobro do dano sofrido",
+            mechanics = "O dano sofrido pelo conjurador não pode ser reduzido por nenhum meio."
+        )
+        "supp-llk-galderstower" -> result.copy(
+            classes = "Mago",
+            areaOfEffect = "Torre de dois andares; cada piso tem cerca de 9 m² e 3 m de altura",
+            mechanics = "A torre é firme, seca e protegida das condições externas. O conjurador escolhe a disposição dos cômodos. Móveis e objetos criados pela magia desaparecem se forem retirados. Quando a magia termina, criaturas e objetos que não foram criados pela magia aparecem no espaço livre mais próximo. Se conjurada no mesmo local e com a mesma configuração diariamente por um ano, a torre torna-se permanente."
+        )
+        "supp-llk-galdersspeedycourier" -> result.copy(
+            classes = "Bruxo, Mago",
+            mechanics = "Você invoca um elemental do ar invisível e invulnerável, que transporta uma caixa ou carga pequena até uma criatura nomeada ou um destino observado pelo conjurador. O destinatário pode devolver objetos usando o mensageiro. O elemental não pode transportar criaturas."
+        )
+        else -> result
+    }
+    return result
+}
+
+private fun ddbDrops2026SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    fun s(
+        id: String, name: String, level: Int, school: String, time: String, range: String,
+        components: String, duration: String, classes: String, description: String, source: String,
+        area: String? = null, damage: String? = null, save: String? = null,
+        attack: String? = null, mechanics: String? = null, higher: String? = null
+    ) = LibrarySpell(
+        id = id, name = name, level = level, school = school, castingTime = time,
+        range = range, components = components, duration = duration, classes = classes,
+        description = description, source = source, areaOfEffect = area,
+        damageOrHealing = damage, savingThrow = save, attack = attack,
+        mechanics = mechanics, higherLevels = higher
+    )
+    return listOf(
+        s("supp-ddb-astralflood", "Astral Flood", 3, "Evocação", "1 ação", "Pessoal", "V, S, M (água e prata em pó)", "Instantânea",
+            "Bardo, Clérigo, Feiticeiro, Bruxo, Mago",
+            "Você libera uma torrente de energia astral em um cone de 9 m. Escolha dano de frio ou radiante. Cada criatura na área faz um teste de Destreza; em falha sofre 4d10 do tipo escolhido e o efeito adicional correspondente. Em sucesso sofre metade do dano, sem o efeito adicional.",
+            "D&D Beyond Drops (maio de 2026)", "Cone de 9 m", "4d10 de frio ou radiante", "Destreza", null,
+            "Frio: o alvo tem desvantagem no próximo teste de d20 antes do fim do próximo turno. Radiante: o alvo fica cego até o fim do próximo turno.",
+            "O dano aumenta em 1d10 por espaço acima do 3º."),
+        s("supp-ddb-buzzingbee", "Buzzing Bee", 1, "Conjuração", "1 ação", "36 m", "V, S, M (mel)", "Concentração, até 1 minuto",
+            "Druida, Patrulheiro, Feiticeiro, Mago",
+            "Uma abelha espectral persegue uma criatura que você possa ver no alcance, atrapalhando sua atenção e seus movimentos furtivos.",
+            "D&D Beyond Drops (maio de 2026)", null, null, null, null,
+            "Enquanto a abelha acompanha o alvo a até 1 m, ele tem desvantagem em testes de Sabedoria (Percepção), Destreza (Furtividade) e testes de Constituição para manter concentração, e não pode se beneficiar da condição Invisível. A abelha desaparece se o alvo sair do alcance da magia."),
+        s("supp-ddb-insidiousrhythm", "Insidious Rhythm", 1, "Encantamento", "1 ação", "36 m", "V, S", "Concentração, até 1 minuto",
+            "Bardo",
+            "Um ritmo insidioso invade a mente de uma criatura que você possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; em falha, seu foco mental fica perturbado.",
+            "D&D Beyond Drops (maio de 2026)", null, null, "Sabedoria", null,
+            "Enquanto afetado, o alvo tem desvantagem em testes de Inteligência e em testes de Constituição para manter concentração. Ele repete o teste de resistência ao final de cada um de seus turnos, encerrando o efeito em um sucesso.",
+            "Você pode escolher um alvo adicional por espaço acima do 1º."),
+        s("supp-ddb-leomundsbelaborment", "Leomund's Lamentable Belaborment", 6, "Encantamento", "1 ação", "9 m", "V", "Até 1 minuto",
+            "Bardo, Feiticeiro, Mago",
+            "Você profere uma afirmação provocadora. Criaturas em uma esfera de 3 m de raio no ponto escolhido fazem um teste de Inteligência; em falha, ficam enfeitiçadas e passam a dedicar seus turnos a discutir a afirmação.",
+            "D&D Beyond Drops (maio de 2026)", "Esfera de 3 m de raio", null, "Inteligência", null,
+            "Uma criatura que não compreenda um idioma seu ou tenha Inteligência inferior a 3 é automaticamente bem-sucedida. Enquanto enfeitiçado, o alvo tem deslocamento 0 e fica cego e surdo em relação a todos, exceto você e outras criaturas afetadas. Repete o teste ao final de cada turno, encerrando o efeito em um sucesso."),
+        s("supp-ddb-stickstosnakes", "Sticks to Snakes", 4, "Transmutação", "1 ação", "27 m", "V, S, M (casca de árvore e escamas de serpente)", "Concentração, até 1 minuto",
+            "Clérigo, Druida, Patrulheiro",
+            "Até quatro gravetos ou pedaços de madeira não mágicos de tamanho semelhante a um bordão que você veja no alcance transformam-se em cobras venenosas.",
+            "D&D Beyond Drops (maio de 2026)", null, null, "Carisma (opcional para quem segura o objeto)", null,
+            "Uma criatura que esteja segurando um objeto escolhido pode fazer um teste de Carisma para impedir sua transformação. As cobras são aliadas e agem logo após seu turno na iniciativa. Como ação bônus, você pode comandá-las mentalmente se estiverem a até 150 m; sem ordens, esquivam-se e evitam perigo. Ao chegar a 0 PV, uma cobra volta a ser o objeto, transferindo o dano restante ao objeto."),
+        s("supp-ddb-searingorb", "Searing Orb", 2, "Evocação", "1 ação", "18 m", "S, M (enxofre e fósforo)", "Instantânea",
+            "Clérigo, Paladino",
+            "Você lança um orbe incandescente. Faça um ataque mágico à distância contra uma criatura no alcance; em acerto, ela sofre 3d4 de dano radiante e a luz explode ao redor.",
+            "D&D Beyond Drops (junho de 2026)", "Explosão de 3 m de raio", "3d4 de dano radiante", null, "Ataque mágico à distância",
+            "Após o impacto, o alvo e cada criatura a até 3 m dele fazem um teste de Constituição. Em falha, ficam cegos até o fim do próximo turno. A explosão também ocorre se o ataque errar."),
+        s("supp-ddb-tortoiseshell", "Tortoise Shell", 2, "Abjuração", "1 ação", "Toque", "V, S", "Concentração, até 1 minuto",
+            "Artífice, Druida, Patrulheiro",
+            "Você envolve uma criatura voluntária em uma proteção rígida, fortalecendo sua defesa enquanto ela permanece imóvel.",
+            "D&D Beyond Drops (junho de 2026)", null, null, null, null,
+            "Enquanto o alvo não se mover, recebe +3 na CA. Depois que se mover usando deslocamento, ação, ação bônus ou reação, o bônus cai para +1 até o início do próximo turno dele."),
+        s("supp-ddb-voidstar", "Void Star", 7, "Necromancia", "1 ação", "36 m", "V, S, M (fragmento de meteoro)", "Instantânea",
+            "Bruxo, Mago",
+            "Você dispara um fragmento de estrela sombria contra uma criatura. Faça um ataque mágico à distância; em acerto, o alvo sofre 6d12 de dano necrótico. Acerte ou erre, a energia residual o atinge no fim do próximo turno.",
+            "D&D Beyond Drops (junho de 2026)", null, "6d12 necrótico no acerto; 3d12 necrótico retardado e cura ao conjurador", null, "Ataque mágico à distância",
+            "No fim do próximo turno do alvo, ele sofre 3d12 de dano necrótico e você recupera pontos de vida iguais ao dano causado.",
+            "Os dois valores de dano aumentam em 1d12 por espaço acima do 7º."),
+        s("supp-ddb-conjuretools", "Conjure Tools", 2, "Conjuração", "1 ação", "9 m", "V, S", "8 horas",
+            "Artífice, Bardo, Patrulheiro, Mago",
+            "Você conjura um conjunto de ferramentas de artesão à sua escolha em um espaço desocupado no alcance e recebe proficiência com elas enquanto a magia durar.",
+            "D&D Beyond Drops (setembro de 2026)", null, null, null, null,
+            "Os itens produzidos com as ferramentas permanecem após o fim da magia. As ferramentas desaparecem se você conjurar a magia novamente, se ficarem a mais de 3 m de você ou quando a duração terminar.",
+            "Se usar um espaço de 3º círculo ou superior, o ritmo de fabricação equivale ao trabalho de dois artesãos."),
+        s("supp-ddb-feigninterest", "Feign Interest", 1, "Ilusão", "1 ação", "Pessoal", "V", "1 hora",
+            "Mago",
+            "Você cria uma aparência convincente de atenção e interesse, ocultando sua verdadeira falta de envolvimento.",
+            "D&D Beyond Drops (setembro de 2026)", null, null, null, null,
+            "Uma criatura que use a ação Buscar para examinar seu comportamento pode perceber o disfarce com um teste de Sabedoria (Intuição) contra a CD de suas magias."),
+        s("supp-ddb-pinkyswear", "Pinky Swear", 2, "Abjuração", "1 ação", "Toque", "V, S", "24 horas",
+            "Bardo, Paladino, Mago",
+            "Você sela com uma criatura voluntária um juramento mágico de até 25 palavras, vinculando-a à promessa durante a duração.",
+            "D&D Beyond Drops (setembro de 2026)", null, null, null, null,
+            "Se o alvo quebrar conscientemente o juramento, fica ciente da quebra e você é alertado magicamente; no início de seus turnos, você sofre 1 ponto de dano de fogo enquanto a promessa permanecer violada."),
+        s("supp-ddb-quickclothier", "Quick Clothier", 1, "Transmutação", "1 ação", "Toque", "V, S, M (ferramentas de alfaiate)", "24 horas",
+            "Artífice, Bardo, Mago",
+            "Você altera a aparência de um conjunto de roupas não mágicas que não esteja sendo vestido, criando um novo corte, estilo e acabamento.",
+            "D&D Beyond Drops (setembro de 2026)", null, null, null, null,
+            "A magia não altera armaduras, roupas mágicas ou peças com valor superior a 15 PO; a roupa retorna à aparência original quando a duração termina."),
+        s("supp-ddb-bolsterfromdeath", "Bolster from Death", 3, "Necromancia", "1 ação bônus", "Toque", "V, S, M (2 PO, consumidas)", "10 minutos",
+            "Clérigo, Druida, Feiticeiro, Bruxo",
+            "Você toca o cadáver recente de uma criatura que não seja constructo nem morto-vivo e absorve sua energia vital, recebendo 15 PV temporários.",
+            "D&D Beyond Drops (dezembro de 2026)", null, "15 PV temporários; ataques causam +2d6 necrótico uma vez por rodada", null, null,
+            "Sua velocidade aumenta em 4,5 m e você tem vantagem em testes de resistência de Força, Destreza e Constituição. Uma vez por rodada, quando acerta um ataque, causa 2d6 de dano necrótico adicional. A magia termina se você ficar sem os PV temporários concedidos.",
+            "Por espaço acima do 3º, os PV temporários aumentam em 5 e o dano adicional aumenta em 1d6."),
+        s("supp-ddb-chillingfog", "Chilling Fog", 3, "Conjuração", "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos",
+            "Clérigo, Druida, Patrulheiro",
+            "Uma emanação de névoa fria com raio de 6 m acompanha você, obscurecendo a visão de criaturas não designadas.",
+            "D&D Beyond Drops (dezembro de 2026)", "Emanação de 6 m", null, null, null,
+            "Ao conjurar, você escolhe criaturas que podem enxergar normalmente dentro da névoa. Para todas as demais, a área é fortemente obscurecida. Todas as criaturas dentro da área recebem resistência a dano de fogo.",
+            "O raio da emanação aumenta em 3 m por espaço acima do 3º."),
+        s("supp-ddb-conjurevermin", "Conjure Vermin", 4, "Conjuração", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos",
+            "Druida, Patrulheiro",
+            "Você convoca espíritos pestilentos que formam um enxame Grande de insetos, roedores ou morcegos em um espaço desocupado que possa ver.",
+            "D&D Beyond Drops (dezembro de 2026)", "Enxame Grande; gatilho a até 1,5 m", "3d10 perfurante", "Destreza", null,
+            "Você recebe meia cobertura enquanto estiver a até 1,5 m do enxame e pode movê-lo até 4,5 m quando se desloca no seu turno. Quando uma criatura que você veja entra no espaço do enxame ou começa o turno a até 1,5 m dele, pode ser forçada a fazer um teste de Destreza. Em falha sofre o dano e fica envenenada até o início do próximo turno; em sucesso sofre metade do dano. Cada criatura só faz esse teste uma vez por turno.",
+            "O dano aumenta em 1d10 por espaço acima do 4º.")
+    )
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
-            deduplicateSpellEntries(starterSpells(edition).map { it.withCompleteRules() } +
-                extraStarterSpells(edition) +
-                nextBatchStarterSpells(edition) +
-                additionalBatchStarterSpells(edition) +
-                highCircleStarterSpells(edition) +
-                nextSpellBatch(edition) +
-                nextSpellBatch2(edition) +
-                nextSpellBatch3(edition) +
-                nextSpellBatch4(edition) +
-                nextSpellBatch5(edition) +
-                nextSpellBatch6(edition) +
-                nextSpellBatch7(edition) +
-                nextSpellBatch8(edition) +
-                nextSpellBatch9(edition) +
-                nextSpellBatch10(edition) +
-                nextSpellBatch11(edition) +
-                nextSpellBatch12(edition) +
-                nextSpellBatch13(edition) +
-                nextSpellBatch14(edition) +
-                nextSpellBatch15(edition) +
-                nextSpellBatch16(edition) +
-                nextSpellBatch17(edition) +
-                nextSpellBatch18(edition) +
-                nextSpellBatch19(edition) +
-                nextSpellBatch20(edition) +
-                nextSpellBatch21(edition) +
-                nextSpellBatch22(edition) +
-                nextSpellBatch23(edition) +
-                nextSpellBatch24(edition) +
-                nextSpellBatch25(edition) +
-                nextSpellBatch26(edition),
-                )
+            val allEntries =
+                starterSpells(edition).map { it.withCompleteRules() } +
+                    extraStarterSpells(edition) +
+                    nextBatchStarterSpells(edition) +
+                    additionalBatchStarterSpells(edition) +
+                    highCircleStarterSpells(edition) +
+                    nextSpellBatch(edition) +
+                    nextSpellBatch2(edition) +
+                    nextSpellBatch3(edition) +
+                    nextSpellBatch4(edition) +
+                    nextSpellBatch5(edition) +
+                    nextSpellBatch6(edition) +
+                    nextSpellBatch7(edition) +
+                    nextSpellBatch8(edition) +
+                    nextSpellBatch9(edition) +
+                    nextSpellBatch10(edition) +
+                    nextSpellBatch11(edition) +
+                    nextSpellBatch12(edition) +
+                    nextSpellBatch13(edition) +
+                    nextSpellBatch14(edition) +
+                    nextSpellBatch15(edition) +
+                    nextSpellBatch16(edition) +
+                    nextSpellBatch17(edition) +
+                    nextSpellBatch18(edition) +
+                    nextSpellBatch19(edition) +
+                    nextSpellBatch20(edition) +
+                    nextSpellBatch21(edition) +
+                    nextSpellBatch22(edition) +
+                    nextSpellBatch23(edition) +
+                    nextSpellBatch24(edition) +
+                    nextSpellBatch25(edition) +
+                    nextSpellBatch26(edition) +
+                    ddbDrops2026SpellBatch(edition)
+
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
