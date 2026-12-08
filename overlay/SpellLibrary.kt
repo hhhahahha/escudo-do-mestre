@@ -1157,7 +1157,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-xge-enervation" -> result.copy(
             damageOrHealing = "2d8 necrótico em sucesso; 4d8 em falha e em cada drenagem posterior",
-            mechanics = "Um tentáculo de trevas alcança uma criatura visível no alcance. O alvo faz um teste de resistência de Destreza. Em sucesso, sofre 2d8 de dano necrótico e a magia termina. Em falha, sofre 4d8 de dano necrótico e, até a magia terminar, você pode usar sua ação em cada um dos seus turnos para causar automaticamente mais 4d8 de dano necrótico ao alvo. Sempre que esta magia causar dano, você recupera pontos de vida iguais à metade do dano necrótico causado. A magia termina se o alvo sair do alcance ou obtiver Cobertura Total em relação a você."
+            mechanics = "Um tentáculo de trevas alcança uma criatura visível no alcance. O alvo faz um teste de resistência de Destreza. Em sucesso, sofre 2d8 de dano necrótico e a magia termina. Em falha, sofre 4d8 de dano necrótico e, até a magia terminar, você pode usar sua ação em cada um dos seus turnos para causar automaticamente mais 4d8 de dano necrótico ao alvo. Sempre que esta magia causar dano, você recupera pontos de vida iguais à metade do dano necrótico causado. A magia também termina se você usar sua ação para fazer qualquer outra coisa, se o alvo sair do alcance ou se obtiver Cobertura Total em relação a você."
         )
         "supp-xge-eruptingearth" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
@@ -1168,7 +1168,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         "supp-xge-flamearrows" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
             damageOrHealing = "1d6 de fogo adicional por munição atingida",
-            mechanics = "Você toca uma aljava contendo flechas ou virotes. Enquanto mantiver a Concentração, até 12 munições retiradas dessa aljava ficam envolvidas em magia. Quando uma criatura é atingida por um ataque com arma à distância usando uma dessas munições, sofre 1d6 de dano de fogo adicional. A magia termina quando 12 munições forem retiradas da aljava ou quando sua duração acabar."
+            mechanics = "Você toca uma aljava contendo flechas ou virotes. Enquanto mantiver a Concentração, até 12 munições retiradas dessa aljava ficam envolvidas em magia. Quando uma criatura é atingida por um ataque com arma à distância usando uma dessas munições, sofre 1d6 de dano de fogo adicional; a magia naquela munição termina quando o ataque acerta ou erra. A magia termina quando 12 munições forem retiradas da aljava ou quando sua duração acabar."
         )
         "supp-xge-iceknife" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
@@ -1182,7 +1182,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Você invoca um diabo de ND 6 ou inferior para um espaço desocupado que possa ver no alcance. O diabo desaparece se chegar a 0 PV ou quando a magia terminar. Ele é hostil ou desconfiado, age em iniciativa própria sob controle do Mestre e pode atacar ou tentar barganhar. Em cada turno, você pode tentar dar uma ordem verbal sem gastar ação. Se a ordem for compatível com a natureza do diabo, ele a obedece; caso contrário, faça um teste de Carisma (Enganação, Intimidação ou Persuasão) oposto a Sabedoria (Intuição) do diabo, com Vantagem se usar seu verdadeiro nome. Em falha, ele fica imune às suas ordens verbais, embora ainda possa executá-las por vontade própria. Se a Concentração terminar antes da duração máxima e o diabo estiver imune, ele permanece por 3d6 minutos e então desaparece. Um talismã individual de diabo pode permitir convocar esse diabo específico, respeitado o limite de ND."
         )
         "supp-xge-invulnerability" -> result.copy(
-            components = "V, S, M (pequeno fragmento de adamantina no valor mínimo de 500 PO)",
+            components = "V, S, M (pequeno fragmento de adamantina no valor mínimo de 500 PO, consumido pela magia)",
             mechanics = "Enquanto mantiver a Concentração, você fica Imune a todo dano. A Imunidade termina imediatamente quando a magia acaba, seja ao atingir o limite de duração, perder a Concentração ou encerrá-la voluntariamente."
         )
         "supp-xge-mindspike" -> result.copy(
@@ -1191,7 +1191,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-xge-scatter" -> result.copy(
             areaOfEffect = "Até cinco criaturas visíveis a até 9 m; destinos visíveis a até 36 m",
-            mechanics = "Escolha até cinco criaturas que possa ver no alcance. Uma criatura involuntária faz um teste de resistência de Sabedoria; em sucesso, não é teleportada. Cada alvo afetado é transportado para um espaço desocupado que você possa ver a até 36 m do ponto de origem. O espaço de destino deve estar sobre uma superfície ou piso capaz de sustentá-lo; se não houver um local desocupado adequado que você possa ver, a criatura não é transportada."
+            mechanics = "Escolha até cinco criaturas que possa ver no alcance. Uma criatura involuntária faz um teste de resistência de Sabedoria; em sucesso, não é teleportada. Cada alvo afetado é transportado para um espaço desocupado que você possa ver a até 36 m de você. O espaço de destino deve estar sobre uma superfície ou piso capaz de sustentá-lo; se não houver um local desocupado adequado que você possa ver, a criatura não é transportada."
         )
         else -> result
     }
