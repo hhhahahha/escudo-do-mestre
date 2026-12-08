@@ -902,6 +902,60 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "10d6 contundente; metade em sucesso",
             mechanics = "Um redemoinho forma um cilindro de 3 m de raio e 9 m de altura. Como ação, você o move até 9 m pelo solo; ele suga objetos Médios ou menores que estejam soltos e não sejam vestidos ou carregados. Uma criatura faz teste de Destreza na primeira vez em cada turno que entrar na área ou quando o redemoinho entrar no espaço dela; sofre 10d6 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhe também faz teste de Força ou fica Contida. No início de cada turno, criaturas contidas sobem 1,5 m dentro do redemoinho; acompanham seu movimento e caem quando a magia termina, salvo se puderem permanecer no ar. A criatura pode usar uma ação para fazer teste de Força ou Destreza contra sua CD; em sucesso, escapa e é arremessada 3d6 × 3 m em direção aleatória."
         )
+        "supp-xge-absorbelements" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            damageOrHealing = "O próximo ataque corpo a corpo causa 1d6 adicional do tipo elemental absorvido",
+            mechanics = "Use sua reação quando sofrer dano ácido, frio, ígneo, elétrico ou trovejante. Você recebe Resistência ao tipo de dano que desencadeou a reação até o início do seu próximo turno. Na primeira vez em que acertar um ataque corpo a corpo nesse próximo turno, o alvo sofre 1d6 de dano adicional do tipo absorvido e a magia termina."
+        )
+        "supp-xge-createbonfire" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Cubo de 1,5 m em um espaço no chão",
+            damageOrHealing = "1d8 de fogo; 2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17",
+            mechanics = "Você cria uma fogueira mágica no chão, ocupando um cubo de 1,5 m. Uma criatura no espaço quando a magia é conjurada faz um teste de Destreza; em falha, sofre 1d8 de dano de fogo. A criatura também repete o teste quando entra no espaço pela primeira vez em um turno ou termina o turno nele. A fogueira incendeia objetos inflamáveis na área que não estejam sendo vestidos ou carregados. O dano aumenta nos níveis de personagem 5, 11 e 17."
+        )
+        "supp-xge-frostbite" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            damageOrHealing = "1d6 de frio; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
+            mechanics = "Uma criatura visível faz um teste de resistência de Constituição. Em falha, sofre 1d6 de dano de frio e tem Desvantagem na próxima jogada de ataque com arma que realizar antes do fim do próximo turno dela. O dano aumenta nos níveis de personagem 5, 11 e 17."
+        )
+        "supp-xge-gust" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            mechanics = "Escolha um dos efeitos em um ponto visível dentro do alcance: uma criatura Média ou menor escolhida faz teste de Força ou é empurrada até 1,5 m para longe de você; um objeto solto que não esteja sendo segurado ou carregado e pese até 2,3 kg é empurrado até 3 m para longe de você, sem força para causar dano; ou você cria um efeito sensorial inofensivo com o ar, como farfalhar folhas, bater uma veneziana ou agitar roupas."
+        )
+        "supp-xge-tidalwave" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Área de até 9,14 m de comprimento, 3,05 m de largura e 3,05 m de altura",
+            damageOrHealing = "4d8 contundente; metade em sucesso",
+            mechanics = "Uma onda de água desaba sobre a área escolhida. Cada criatura nela faz teste de Destreza; em falha, sofre 4d8 de dano contundente e fica Caída; em sucesso, sofre metade do dano e não fica Caída. Depois, a água se espalha pelo chão em todas as direções, apagando chamas desprotegidas na área e a até 9 m dela, e desaparece."
+        )
+        "supp-xge-thunderclap" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Criaturas a até 1,5 m de você",
+            damageOrHealing = "1d6 trovejante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
+            mechanics = "Você cria uma explosão de som trovejante, audível a até 30 m. Cada criatura dentro do alcance, exceto você, faz um teste de resistência de Constituição; em falha, sofre 1d6 de dano trovejante. O dano aumenta nos níveis de personagem 5, 11 e 17."
+        )
+        "supp-xge-investitureofflame" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Emanação de luz de 9 m; linha de fogo de 4,57 m por 1,52 m",
+            damageOrHealing = "1d10 de fogo por aproximação; linha de fogo causa 4d8",
+            mechanics = "Chamas cobrem seu corpo sem feri-lo, emitindo Luz Plena em 9 m e Penumbra por mais 9 m. Você fica imune a dano de fogo e resistente a dano de frio. Uma criatura que se aproxime a até 1,5 m de você pela primeira vez em um turno ou termine o turno nessa distância sofre 1d10 de dano de fogo. Como ação, você pode projetar uma linha de fogo de 4,57 m de comprimento e 1,52 m de largura; criaturas nela fazem teste de Destreza, sofrendo 4d8 de dano de fogo em falha ou metade em sucesso."
+        )
+        "supp-xge-immolation" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            damageOrHealing = "8d6 de fogo inicial; 4d6 no fim dos turnos em que o alvo falhar no teste",
+            mechanics = "Uma criatura visível faz teste de Destreza. Em falha, sofre 8d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m. No fim de cada turno dela, repete o teste: em falha, sofre 4d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia matar o alvo, ele é reduzido a cinzas."
+        )
+        "supp-xge-dawn" -> result.copy(
+            areaOfEffect = "Raio de 18 m centrado em um ponto dentro do alcance",
+            damageOrHealing = "12d6 radiante; metade em sucesso",
+            mechanics = "Uma luz solar brilhante irrompe em um raio de 18 m. Cada criatura na área faz teste de Constituição; em falha, sofre 12d6 de dano radiante e fica Cega por 1 minuto; em sucesso, sofre metade do dano e não fica Cega. Mortos-vivos e gosmas fazem o teste com Desvantagem. Uma criatura Cega pela magia repete o teste no fim de cada turno, encerrando a cegueira em sucesso. A magia dissipa a escuridão mágica na área."
+        )
+        "supp-xge-farstep" -> result.copy(
+            mechanics = "Até a magia terminar, você pode usar uma ação bônus em cada um dos seus turnos para se teleportar até 18 m para um espaço desocupado que possa ver. O teleporte não exige que você atravesse o espaço entre a origem e o destino."
+        )
+        "supp-xge-enemiesabound" -> result.copy(
+            mechanics = "Uma criatura faz um teste de resistência de Inteligência. Em falha, ela perde a capacidade de distinguir amigos de inimigos e passa a considerar todas as criaturas como adversárias. Sempre que escolher outra criatura como alvo de um ataque, magia ou habilidade, deve selecionar aleatoriamente entre as criaturas que consegue ver dentro do alcance daquela ação. Se uma criatura provocar um ataque de oportunidade do alvo, ele deve realizá-lo se puder. No fim de cada turno do alvo, ele repete o teste de Inteligência, encerrando o efeito em sucesso."
+        )
         else -> result
     }
     return result
