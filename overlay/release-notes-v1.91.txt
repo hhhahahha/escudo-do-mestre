@@ -1,0 +1,5 @@
+EDM2.0 v1.91 (versionCode 92)
+- Amplia 40 descrições de magias nas bibliotecas D&D 5e (2014) e D&D 5.5e (2024), acrescentando contexto, finalidade e explicação de seus efeitos em linguagem original.
+- Mantém os campos mecânicos separados para alcance, componentes, duração, área, dano ou cura, testes de resistência, regras e aprimoramento.
+- Mantém as magias Aquecer Metal e Heroísmo na biblioteca 5.5e, adicionadas na versão anterior.
+- Preserva as bibliotecas de cada edição separadas e mantém Desejo fora do catálogo.
