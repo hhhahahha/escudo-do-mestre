@@ -2,10 +2,10 @@
 
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão-base do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Branch da atualização de dados:** `audit/spell-data-completion-dec-2026`
+**Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
+**Integração:** PR #3, commit `bc1ac2b1b6018427b7404677f451d8b7df0a7e46`
 
-## 1. Contagem após as alterações da branch
+## 1. Contagem após as alterações
 
 | Edição | Declarações no código | Únicas após deduplicação |
 |---|---:|---:|
@@ -13,22 +13,20 @@
 | D&D 5.5e (2024) | 614 | **566** |
 | Total por edição | 1.149 | **1.051** |
 
-A contagem total mantém as versões de 2014 e 2024 separadas. As 15 magias de D&D Beyond Drops foram adicionadas somente à 5.5e. Magias personalizadas salvas localmente não fazem parte desses números.
+O total mantém as versões de 2014 e 2024 separadas. As 15 magias de D&D Beyond Drops foram adicionadas somente à 5.5e. Magias personalizadas salvas localmente não estão incluídas.
 
 ## 2. Duplicatas ainda presentes no código-fonte
 
-A deduplicação de execução impede que as cópias apareçam repetidas na interface, mas as declarações redundantes ainda não foram apagadas do Kotlin.
+A deduplicação de execução impede que as cópias apareçam repetidas na interface, mas as declarações redundantes ainda não foram removidas do Kotlin.
 
 - D&D 5e: 50 grupos de duplicatas e 50 declarações excedentes.
 - D&D 5.5e: 47 grupos de duplicatas e 48 declarações excedentes.
 
-Os grupos incluem nomes alternativos, traduções e grafias diferentes, como *Portão/Portal*, *Eterealidade/Forma Etérea*, *Nuvem Mortífera/Névoa Mortal*, *Bola de Fogo Retardada/Bola de Fogo Adiável* e *Visão no Escuro/Visão Noturna*.
-
-A limpeza continua pendente. Não se deve fundir versões 2014 e 2024 quando as regras forem diferentes, nem remover cópias antes de preservar a descrição e os campos mecânicos mais completos.
+A limpeza continua pendente. Não fundir versões 2014 e 2024 quando as regras forem diferentes, nem apagar cópias sem preservar os campos mecânicos mais completos.
 
 ## 3. D&D Beyond Drops incorporadas à 5.5e
 
-As 15 magias abaixo foram adicionadas em `ddbDrops2026SpellBatch("5.5e")`. Cada entrada contém seus dados básicos de cadastro e os campos mecânicos aplicáveis.
+As 15 magias abaixo foram adicionadas em `ddbDrops2026SpellBatch("5.5e")`:
 
 ### Maio de 2026
 - Astral Flood
@@ -53,65 +51,46 @@ As 15 magias abaixo foram adicionadas em `ddbDrops2026SpellBatch("5.5e")`. Cada 
 - Chilling Fog
 - Conjure Vermin
 
-Fontes de anúncio oficiais:
-- [D&D Beyond Drops: anúncio e primeiros conteúdos](https://www.dndbeyond.com/posts/2156-introducing-d-d-beyond-drops-a-growing-content)
-- [Drop de junho de 2026](https://www.dndbeyond.com/posts/2188-d-d-beyonds-june-drop-new-monsters-spells-magic)
-- [Drop de setembro de 2026](https://www.dndbeyond.com/posts/2242-d-d-beyonds-september-drop-magic-expanded-and)
-- [Drop de dezembro de 2026](https://www.dndbeyond.com/posts/2288-d-d-beyonds-december-drop-treasures-of-baldurs)
-- [Lista de magias de D&D Beyond Drops](https://dnd2024.wikidot.com/spell:drops)
+Cada entrada recebeu nível, escola, tempo, alcance, componentes, duração, classes, resumo em português e os campos mecânicos aplicáveis. As entradas são exclusivas da biblioteca 5.5e.
 
-## 4. Campos de classe e níveis superiores
+## 4. Correções de campos genéricos
 
-A varredura inicial encontrou:
-
+A varredura identificou:
 - **215 entradas** com o texto provisório “Conforme a lista de classes da fonte oficial”.
 - **92 entradas** com a instrução genérica “O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte”.
 
-A branch adiciona `withVerifiedSupplementData()` para substituir os 215 marcadores de classe por mapeamentos específicos: 94 registros de Xanathar's Guide to Everything usam listas por classe; os outros 121 IDs recebem mapeamentos explícitos por suplemento. Esses mapeamentos precisam continuar vinculados ao identificador da magia, e não a comparações aproximadas do nome.
+O helper `withVerifiedSupplementData()` substitui as 215 frases de classe por mapeamentos específicos: 94 registros de *Xanathar's Guide to Everything* usam listas por classe; os outros 121 IDs recebem mapeamentos específicos de suplemento.
 
-As 92 instruções genéricas de níveis superiores também recebem regras individualizadas no mapa `verifiedSupplementUpcasting`. As progressões cobrem aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outros efeitos definidos pelas magias. Quando uma magia não tem progressão, o campo permanece ausente em vez de exibir uma instrução vazia.
+As 92 instruções vagas de níveis superiores agora têm regras individualizadas no mapa `verifiedSupplementUpcasting`, incluindo aumentos de dano, alvos adicionais, alcance, capacidade de invocações e outras progressões.
 
-Esta correção remove os marcadores genéricos do resultado exibido, mas não substitui uma revisão editorial de cada parágrafo e de cada mapeamento de classe contra o livro original.
+Esses mapeamentos removem os placeholders exibidos, mas ainda precisam de revisão editorial individual contra as fontes originais. Campos opcionais como jogada de ataque, teste de resistência, área ou dano devem ficar ausentes quando realmente não se aplicarem à magia.
 
-## 5. Magias destacadas nas capturas e correções relacionadas
+## 5. Magias das capturas
 
-- **Vazio Voraz** corresponde a *Ravenous Void*, de *Explorer's Guide to Wildemount*. Não é *Void Star*, que é uma magia diferente de D&D Beyond Drops.
-- **Transferência de Vida** corresponde a *Life Transference*, de *Xanathar's Guide to Everything*: o conjurador sofre 4d8 de dano necrótico não redutível e o alvo recupera o dobro do dano sofrido. O dano ao conjurador aumenta em 1d8 por espaço acima do 3º.
-- **Torre de Galder** corresponde a *Galder's Tower*, de *Lost Laboratory of Kwalish*. O resumo foi ampliado com estrutura, espaços, encerramento e condição de permanência.
-- *Galder's Speedy Courier* recebeu informações sobre o componente material consumido e as condições de entrega.
-- Foram adicionadas correções de errata de *Xanathar's Guide to Everything* para *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.
+- **Vazio Voraz** é *Ravenous Void*, de *Explorer's Guide to Wildemount*. Não é *Void Star*, que é uma magia diferente do D&D Beyond Drops.
+- **Transferência de Vida** é *Life Transference*, de *Xanathar's Guide to Everything*: o conjurador sofre 4d8 de dano necrótico não redutível e o alvo recupera o dobro do dano sofrido. O dano ao conjurador aumenta em 1d8 por espaço acima do 3º.
+- **Torre de Galder** é *Galder's Tower*, de *Lost Laboratory of Kwalish*. O registro inclui estrutura, espaços, encerramento e condição de permanência.
+- *Galder's Speedy Courier* recebeu detalhes de componente material consumido e condições de entrega.
+- Também foram aplicadas erratas de Xanathar a *Healing Spirit*, *Holy Weapon*, *Life Transference* e *Mind Spike*.
 
-## 6. Outras fontes oficiais e limite da cobertura
+## 6. Cobertura de fontes e pendências
 
-O código contém magias de:
-- *Xanathar's Guide to Everything*
-- *Tasha's Cauldron of Everything*
-- *Explorer's Guide to Wildemount*
-- *Fizban's Treasury of Dragons*
-- *Guildmasters' Guide to Ravnica*
-- *Acquisitions Incorporated*
-- *Astral Adventurer's Guide*
-- *The Book of Many Things*
-- *Strixhaven: A Curriculum of Chaos*
-- *Icewind Dale: Rime of the Frostmaiden*
-- *Lost Laboratory of Kwalish*
-- *Planescape: Sigil and the Outlands*
-- *Arcana Unleashed* (2026)
-- *Forgotten Realms: Heroes of Faerûn* (2025)
-- *Eberron: Forge of the Artificer* (2025)
+O código contém magias de Xanathar, Tasha, Wildemount, Fizban, Ravnica, Acquisitions Incorporated, Spelljammer, Book of Many Things, Strixhaven, Icewind Dale, Lost Laboratory of Kwalish, Planescape, *Arcana Unleashed*, *Forgotten Realms: Heroes of Faerûn* e *Eberron: Forge of the Artificer*.
 
-A presença de registros por fonte não prova que a cobertura do livro esteja completa nem que todos os resumos estejam editorialmente perfeitos.
+A presença de registros por fonte não prova cobertura integral nem precisão editorial completa. *D&D: World of Warcraft Gameplay Expansion* anuncia 60+ magias e continua exigindo auditoria separada.
 
-A expansão crossover *D&D: World of Warcraft Gameplay Expansion* anuncia 60+ magias. Essa lista precisa ser obtida e comparada separadamente antes de adicionar conteúdo ao catálogo, para evitar duplicatas e preservar a identidade do material crossover.
+## 7. Validação técnica
 
-## 7. Próximas ações
+- PR #3 integrado à branch `main`.
+- Workflow **Build EDM2.0 APK #284**: **sucesso**.
+- Compilação Kotlin e construção do APK assinado: sucesso.
+- Verificação do APK e da assinatura: sucesso.
+- Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
+- Não foi executado teste em dispositivo físico.
 
-1. Remover as declarações redundantes na fonte Kotlin: 50 excedentes na 5e e 48 na 5.5e, preservando dados mais completos e diferenças de edição.
-2. Revisar individualmente classes e regras resumidas dos suplementos contra as fontes originais, inclusive os 15 Drops adicionados.
-3. Auditar separadamente as magias de *D&D: World of Warcraft*.
-4. Testar aliases, acentos, nomes localizados e diferenças 2014/2024.
-5. Compilar, testar a interface e conferir APK/ZIP em dispositivo ou emulador.
+## 8. Próximas ações
 
-## 8. Limites
-
-A contagem 485/566 descreve o catálogo estático após a deduplicação atual. Não prova que todos os suplementos oficiais tenham sido cobertos. Os textos em português são resumos mecânicos próprios, não transcrições integrais dos livros. A atualização desta branch ainda precisa passar pela compilação CI e revisão editorial antes de ser tratada como release pronta.
+1. Revisar individualmente classes, descrições e regras resumidas de cada magia contra as respectivas fontes.
+2. Remover as declarações redundantes no código Kotlin sem fundir edições.
+3. Auditar as magias de *D&D: World of Warcraft* separadamente.
+4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
