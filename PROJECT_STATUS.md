@@ -4,12 +4,12 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Commit atual da atualização:** `bc1ac2b1b6018427b7404677f451d8b7df0a7e46`  
+**Último commit documentado em `main`:** `c3259c33e77acf0812b2965bdf785128593dd2de`  
 **PR integrado:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3)
 
 ## Situação
 
-A correção da biblioteca está integrada à branch `main`. O workflow **Build EDM2.0 APK #284** concluiu com sucesso em 8 de dezembro de 2026.
+A correção da biblioteca está integrada à branch `main`. O workflow **Build EDM2.0 APK #288** concluiu com sucesso em 8 de dezembro de 2026.
 
 Etapas confirmadas:
 - Extração e auditoria do projeto.
@@ -30,12 +30,18 @@ Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transferen
 
 A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
 
+## Revisão editorial em andamento
+
+A primeira rodada de revisão individual de Xanathar foi preparada na branch `spell-metadata-xge-rules-batch-01`. Foram acrescentadas regras mecânicas detalhadas a **17 das 63 magias** que antes não tinham um resumo próprio de efeitos e regras. Permanecem 46 entradas desse grupo para revisão. A rodada está em revisão de código; ainda não foi validada por uma nova compilação do APK.
+
+As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
+
 ## Artefatos gerados
 
-- APK assinado: workflow #284, artefato `EDM2.0-APK-v1.96`.
+- APK assinado: workflow #288, artefato `EDM2.0-APK-v1.96`.
 - Projeto-fonte: workflow #284, artefato `EDM2.0-PROJETO-FONTE-v1.96`.
 
-Os artefatos estão disponíveis na página do [workflow #284](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48141777064).
+Os artefatos estão disponíveis na página do [workflow #284](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48142447858).
 
 ## Arquitetura de atualização
 
