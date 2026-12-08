@@ -2330,6 +2330,68 @@ private fun nextSpellBatch17(edition: String): List<LibrarySpell> {
 }
 
 
+
+private fun nextSpellBatch18(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    val source = "SRD 5.2.1 (2024), resumo mecânico em português"
+    fun s(id:String,n:String,l:Int,school:String,time:String,range:String,comp:String,dur:String,classes:String,desc:String,
+          area:String?=null,damage:String?=null,save:String?=null,attack:String?=null,rules:String?=null,up:String?=null)=LibrarySpell(
+        id=id,name=n,level=l,school=school,castingTime=time,range=range,components=comp,duration=dur,classes=classes,
+        description=desc,source=source,areaOfEffect=area,damageOrHealing=damage,savingThrow=save,attack=attack,mechanics=rules,higherLevels=up
+    )
+    return listOf(
+        s("55-conjurar-elementais-menores","Conjurar Elementais Menores",4,"Conjuração","1 ação","Pessoal","V, S","Concentração, até 10 minutos","Druida, Mago",
+            "Espíritos dos Planos Elementais circulam ao seu redor, fortalecendo seus ataques.",
+            area="Emanação de 4,5 m centrada em você.",
+            damage="+2d8 de dano ácido, frio, fogo ou elétrico em cada ataque que acerte uma criatura dentro da emanação.",
+            rules="Escolha o tipo de dano a cada acerto. O solo dentro da emanação torna-se Terreno Difícil para seus inimigos.",
+            up="+1d8 de dano adicional por nível do espaço acima do 4º."),
+        s("55-adivinhacao","Adivinhação",4,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (incenso no valor mínimo de 25 PO, consumido)","Instantânea","Clérigo, Druida, Mago",
+            "Você consulta uma divindade ou seus servos sobre um acontecimento futuro específico.",
+            rules="Faça uma pergunta sobre um objetivo, evento ou atividade que ocorrerá nos próximos 7 dias. O Mestre responde com verdade, normalmente em uma frase curta ou rima enigmática. A resposta não considera circunstâncias que possam mudar, como a conjuração de outras magias. Cada conjuração adicional antes de concluir um Descanso Longo tem chance cumulativa de 25% de não receber resposta."),
+        s("55-cao-fiel","Cão Fiel de Mordenkainen",4,"Conjuração","1 ação","9 m","V, S, M (apito de prata)","8 horas","Mago",
+            "Você conjura um cão de guarda fantasmagórico em um espaço desocupado visível.",
+            area="O cão alerta criaturas Pequenas ou maiores que se aproximem a até 9 m sem dizer a senha definida.",
+            damage="4d8 de dano de força.",
+            save="Destreza; falha: sofre 4d8 de dano de força.",
+            rules="Somente você vê o cão; ele é intangível e invulnerável. Possui Visão Verdadeira a até 9 m. No início de cada um de seus turnos, tenta morder um inimigo a até 1,5 m. A magia termina após 8 horas ou se você e o cão ficarem separados por mais de 91 m. Em turnos posteriores, você pode usar uma ação Mágica para movê-lo até 9 m."),
+        s("55-assassino-fantasmagorico","Assassino Fantasmagórico",4,"Ilusão","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Mago",
+            "Você invade os pesadelos de uma criatura e cria a imagem de seus maiores medos, visível apenas para ela.",
+            damage="4d10 de dano psíquico por falha no teste de resistência.",
+            save="Sabedoria; falha: sofre 4d10 de dano psíquico e tem Desvantagem em testes de habilidade e jogadas de ataque pela duração. Sucesso: metade do dano e a magia termina.",
+            rules="Ao final de cada turno do alvo, ele repete o teste de Sabedoria. Em falha, sofre novamente o dano psíquico; em sucesso, a magia termina.",
+            up="+1d10 de dano por nível do espaço acima do 4º."),
+        s("55-esguicho-prismatico","Esguicho Prismático",7,"Evocação","1 ação","Pessoal","V, S","Instantânea","Bardo, Feiticeiro, Mago",
+            "Oito raios coloridos irrompem de você em um cone devastador.",
+            area="Cone de 18 m.",
+            damage="Raios vermelho, laranja, amarelo, verde e azul causam 12d6 de fogo, ácido, elétrico, veneno e frio, respectivamente.",
+            save="Destreza para determinar se o raio atinge; raios de dano causam metade em sucesso. Os efeitos índigo e violeta exigem, respectivamente, testes de Constituição e Sabedoria adicionais.",
+            rules="Para cada criatura na área, role 1d8. 1–5: dano elemental indicado, metade em sucesso. 6 Índigo: em falha, fica Contida e repete teste de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas a deixam Petrificada até ser libertada por efeito como Restauração Maior. 7 Violeta: em falha, fica Cega e faz teste de Sabedoria no início do seu próximo turno; sucesso encerra a condição, falha encerra a condição e a teletransporta para outro plano escolhido pelo Mestre. 8 Especial: sofre dois raios; role duas vezes novamente, repetindo qualquer resultado 8."),
+        s("55-raio-escaldante","Raio Escaldante",2,"Evocação","1 ação","36 m","V, S","Instantânea","Feiticeiro, Mago",
+            "Você dispara três raios flamejantes que podem atingir um ou vários alvos.",
+            damage="2d6 de dano de fogo por raio que acerte.",
+            attack="Três ataques mágicos à distância, um para cada raio.",
+            rules="Você pode direcionar os raios a um único alvo ou distribuí-los entre criaturas visíveis no alcance. Cada raio exige sua própria jogada de ataque.",
+            up="+1 raio por nível do espaço acima do 2º."),
+        s("55-alterar-forma","Alterar Forma",9,"Transmutação","1 ação","Pessoal","V, S, M (diadema de jade no valor mínimo de 1.500 PO)","Concentração, até 1 hora","Druida, Mago",
+            "Você assume a forma de outra criatura elegível e pode mudar de forma durante a duração.",
+            rules="A criatura escolhida deve ter ND não superior ao seu nível ou ND, deve ser um tipo que você já tenha visto e não pode ser Constructo nem Morto-Vivo. Ao conjurar, recebe PV temporários iguais aos PV da primeira forma assumida; os restantes desaparecem quando a magia termina. Suas estatísticas são substituídas pelo bloco da forma, mas você mantém tipo de criatura, tendência, personalidade, Inteligência, Sabedoria, Carisma, PV, Dados de Vida, proficiências, capacidade de comunicação e Conjuração, se possuir. Com uma ação Mágica, pode assumir outra forma elegível. Escolha se o equipamento cai no chão ou muda para se ajustar ao novo corpo."),
+        s("55-estilhacar","Estilhaçar",2,"Evocação","1 ação","18 m","V, S, M (fragmento de mica)","Instantânea","Bardo, Feiticeiro, Mago",
+            "Um estrondo explosivo reverbera em um ponto escolhido e fere criaturas e objetos próximos.",
+            area="Esfera de 3 m de raio.",
+            damage="3d8 de dano trovejante.",
+            save="Constituição; metade do dano em sucesso. Constructos fazem o teste com Desvantagem.",
+            rules="Objetos não mágicos na área que não estejam sendo vestidos ou carregados também sofrem o dano.",
+            up="+1d8 de dano por nível do espaço acima do 2º."),
+        s("55-sono","Sono",1,"Encantamento","1 ação","18 m","V, S, M (uma pitada de areia ou pétalas de rosa)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago",
+            "Você envolve criaturas próximas a um ponto escolhido em um encanto que as conduz ao sono.",
+            area="Esfera de 1,5 m de raio centrada em um ponto no alcance.",
+            save="Sabedoria; falha no primeiro teste: Incapacitado até o fim do próximo turno; falha no segundo: Inconsciente pela duração.",
+            rules="Cada criatura escolhida na área faz o teste de Sabedoria. Quem falhar fica Incapacitado até o fim do próximo turno e então repete o teste. Quem falhar novamente fica Inconsciente até a magia terminar. O efeito termina para uma criatura se ela sofrer dano ou se alguém a até 1,5 m usar uma ação para sacudi-la. Criaturas que não dormem, como Elfos, ou que sejam imunes à condição Exaustão passam automaticamente nos testes.")
+    )
+}
+
+
 @Composable
 fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     val context = LocalContext.current
@@ -2357,7 +2419,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+        (starterSpells(edition).map { it.withCompleteRules() } + extraStarterSpells(edition) + nextBatchStarterSpells(edition) + additionalBatchStarterSpells(edition) + highCircleStarterSpells(edition) + nextSpellBatch(edition) + nextSpellBatch2(edition) + nextSpellBatch3(edition) + nextSpellBatch4(edition) + nextSpellBatch5(edition) + nextSpellBatch6(edition) + nextSpellBatch7(edition) + nextSpellBatch8(edition) + nextSpellBatch9(edition) + nextSpellBatch10(edition) + nextSpellBatch11(edition) + nextSpellBatch12(edition) + nextSpellBatch13(edition) + nextSpellBatch14(edition) + nextSpellBatch15(edition) + nextSpellBatch16(edition) + nextSpellBatch17(edition) + nextSpellBatch18(edition) + customSpells).sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = allSpells.filter { spell ->
         (selectedLevel == null || spell.level == selectedLevel) &&

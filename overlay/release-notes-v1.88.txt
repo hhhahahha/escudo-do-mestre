@@ -1,0 +1,4 @@
+EDM2.0 v1.88 (versionCode 89)
+- Acrescenta 9 magias à biblioteca D&D 5.5e (2024): Conjurar Elementais Menores, Adivinhação, Cão Fiel de Mordenkainen, Assassino Fantasmagórico, Esguicho Prismático, Raio Escaldante, Alterar Forma, Estilhaçar e Sono.
+- Registros resumidos a partir do SRD 5.2.1, com níveis, escolas, tempos, alcances, componentes, durações, classes, áreas, dano, resistências, efeitos e escalonamento quando aplicável.
+- Contagem monitorada: D&D 5e 317/319; D&D 5.5e 337/339; total 654/658 (99,4%). Desejo permanece intencionalmente fora da biblioteca.
