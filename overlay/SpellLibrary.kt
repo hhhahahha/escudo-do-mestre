@@ -1044,6 +1044,60 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "+1d8 de energia no próximo acerto com arma",
             mechanics = "Até a magia terminar, seu movimento não provoca ataques de oportunidade. Uma vez antes de a magia acabar, você pode ter Vantagem em uma jogada de ataque com arma feita no seu turno. Se acertar, o ataque causa 1d8 adicional de dano de energia. Acerte ou erre, seu deslocamento de caminhada aumenta em 9 m até o fim desse turno."
         )
+        "supp-xge-illusorydragon" -> result.copy(
+            areaOfEffect = "Cone de 18 m projetado pelo dragão ilusório",
+            damageOrHealing = "7d6 de ácido, frio, fogo, elétrico, necrótico ou veneno; metade em sucesso",
+            mechanics = "Você cria um dragão sombrio Enorme em um espaço desocupado visível. Inimigos que o vejam quando ele aparece fazem um teste de Sabedoria ou ficam Amedrontados por 1 minuto; ao terminar o turno sem linha de visão do dragão, podem repetir o teste. Como ação bônus, mova o dragão até 18 m; durante o movimento, ele pode exalar energia em um cone de 18 m. Escolha o tipo de dano ao conjurar; cada criatura no cone faz teste de Inteligência, sofrendo 7d6 do tipo escolhido em falha ou metade em sucesso. O dragão ocupa espaço como uma criatura, mas ataques erram automaticamente; ele passa em todos os testes de resistência e é imune a dano e condições. Uma criatura pode usar uma ação para examinar a ilusão e fazer Inteligência (Investigação) contra sua CD; quem a identificar enxerga através dela e tem Vantagem contra o sopro."
+        )
+        "supp-xge-masspolymorph" -> result.copy(
+            areaOfEffect = "Até 10 criaturas visíveis a até 36 m",
+            mechanics = "Escolha até dez criaturas que possa ver no alcance. Um alvo involuntário faz teste de Sabedoria; metamorfos involuntários passam automaticamente. Cada alvo assume a forma de uma Besta que você já tenha visto, com ND igual ou inferior ao do alvo (ou metade do nível do alvo se não possuir ND). As estatísticas da criatura, inclusive atributos mentais, são substituídas pelas da forma escolhida, mas ela mantém seus PV, tendência e personalidade. Cada alvo recebe PV temporários iguais aos PV da nova forma; esses PV temporários não podem ser substituídos por outra fonte. O alvo retorna à forma normal quando perde todos esses PV temporários, morre ou a magia termina. Na nova forma, não pode falar, conjurar magias nem executar ações que exijam mãos ou fala; o equipamento funde-se à forma e não pode ser usado nem ativado."
+        )
+        "supp-xge-melfsminutemeteors" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Explosão de raio de 1,5 m em cada ponto escolhido",
+            damageOrHealing = "2d6 de fogo por meteoro; seis meteoros iniciais",
+            mechanics = "Seis pequenos meteoros orbitam você enquanto mantiver a Concentração. Ao conjurar e, depois, como ação bônus em cada turno, você pode gastar um ou dois meteoros e enviá-los a um ou dois pontos visíveis a até 36 m. Quando um meteoro chega ao destino ou atinge uma superfície sólida, explode. Cada criatura a até 1,5 m do ponto da explosão faz teste de Destreza, sofrendo 2d6 de dano de fogo em falha ou metade em sucesso. Cada meteoro é resolvido separadamente; meteoros usados são consumidos."
+        )
+        "supp-xge-primalsavagery" -> result.copy(
+            damageOrHealing = "1d10 de ácido; 2d10 no nível 5, 3d10 no nível 11 e 4d10 no nível 17",
+            attack = "Ataque mágico corpo a corpo",
+            mechanics = "Seus dentes ou unhas se tornam temporariamente uma arma corrosiva. Faça um ataque mágico corpo a corpo contra uma criatura a até 1,5 m. Em um acerto, o alvo sofre 1d10 de dano ácido; depois do ataque, seus dentes ou unhas voltam ao normal. O dano aumenta para 2d10 no nível de personagem 5, 3d10 no nível 11 e 4d10 no nível 17."
+        )
+        "supp-xge-soulcage" -> result.copy(
+            components = "V, S, M (gaiola minúscula de prata no valor de 100 PO)",
+            damageOrHealing = "Roubar Vida: recupera 2d8 PV",
+            mechanics = "Use sua reação quando um humanoide que você possa ver a até 18 m morrer. A alma é aprisionada na gaiola de prata por até 8 horas; enquanto estiver presa, o humanoide não pode ser revivido. Você pode explorar a alma até seis vezes; após o sexto uso, ela é libertada e a magia termina. Roubar Vida: como ação bônus, recupere 2d8 PV. Consultar Alma: sem ação, faça uma pergunta e receba resposta telepática breve e verdadeira, limitada ao que a alma sabia em vida. Tomar Experiência: como ação bônus, obtenha Vantagem no próximo ataque, teste de atributo ou teste de resistência antes do início do seu próximo turno. Olhos dos Mortos: como ação, nomeie um local que o humanoide tenha visto em vida; se estiver no mesmo plano, cria-se um sensor invisível pelo qual você recebe visão e audição enquanto mantiver Concentração, até 10 minutos. Criaturas com visão verdadeira ou capacidade semelhante podem ver no sensor uma imagem translúcida do humanoide."
+        )
+        "supp-xge-skywrite" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC); também reimpresso em Xanathar's Guide to Everything (XGE)",
+            mechanics = "Pode ser conjurada como ritual. Você faz até dez palavras aparecerem em uma parte do céu que possa ver. As palavras parecem formadas por nuvens e permanecem no lugar enquanto durar a Concentração, por até 1 hora. Quando a magia termina, as palavras se dissipam; vento forte também pode dispersar as nuvens e encerrar o efeito antes."
+        )
+        "supp-xge-tenserstransformation" -> result.copy(
+            damageOrHealing = "50 PV temporários; +2d12 de energia em cada acerto com arma",
+            mechanics = "Você recebe 50 PV temporários, Vantagem em jogadas de ataque com armas simples e marciais, e cada acerto com arma causa 2d12 de dano de energia adicional. Ganha proficiência em todas as armaduras, escudos e armas simples e marciais, além de testes de resistência de Força e Constituição. Ao realizar a ação Atacar, pode atacar duas vezes; ignore este benefício se já possuir uma característica como Ataque Extra. Você não pode conjurar magias enquanto a transformação durar. Quando a magia termina, faça um teste de Constituição CD 15 ou receba um nível de Exaustão; PV temporários restantes desaparecem."
+        )
+        "supp-xge-transmuterock" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Cubo de até 12 m de lado de pedra ou lama",
+            damageOrHealing = "Queda de lama do teto: 4d8 contundente; metade em sucesso",
+            mechanics = "Escolha um cubo de até 12 m de lado que contenha pedra ou lama não mágicas e escolha um modo. Pedra em Lama: a pedra vira lama espessa; o terreno custa 4 vezes o movimento. Criaturas no chão ao conjurar, que entrem pela primeira vez no turno ou terminem o turno na área fazem teste de Força; em falha, afundam e ficam Contidas, podendo usar uma ação para se libertar. Se a lama vier de um teto, criaturas abaixo fazem teste de Destreza, sofrendo 4d8 de dano contundente em falha ou metade em sucesso. Lama em Pedra: lama ou areia movediça não mágicas de até 3 m de profundidade viram pedra macia. Criaturas na área fazem teste de Destreza; em sucesso, são levadas à superfície para um espaço desocupado; em falha, ficam Contidas. Para libertar a criatura, ela ou outra criatura ao alcance usa uma ação e passa em teste de Força CD 20 ou causa 25 pontos de dano à pedra; a pedra tem CA 15 e é imune a dano venenoso e psíquico."
+        )
+        "supp-xge-wallofsand" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Muralha de até 9 m de comprimento, 3 m de altura e 3 m de espessura",
+            mechanics = "Você ergue no chão uma muralha de areia giratória em um ponto visível no alcance. Ela bloqueia a linha de visão, mas não impede a passagem. Uma criatura fica Cega enquanto estiver no espaço da muralha e gasta 3 m de deslocamento para cada 1 m que percorrer dentro dela. A muralha desaparece quando a magia termina."
+        )
+        "supp-xge-wallofwater" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Muralha de até 9 m de comprimento, 3 m de altura e 0,3 m de espessura; ou anel de 6 m de diâmetro, 6 m de altura e 0,3 m de espessura",
+            mechanics = "Você ergue uma muralha de água no chão em um ponto visível no alcance; o espaço dela é terreno difícil. Ataques com armas à distância que atravessem a muralha são feitos com Desvantagem. Dano de fogo é reduzido à metade se o efeito atravessar a muralha para alcançar o alvo. Magias que causem dano de frio e atravessem a parede congelam a seção atravessada, em blocos de pelo menos 1,5 m quadrado. Cada seção congelada tem CA 5 e 15 PV; ao chegar a 0 PV, é destruída, e a água não preenche o espaço vazio."
+        )
+        "supp-xge-wrathofnature" -> result.copy(
+            areaOfEffect = "Cubo de 18 m de lado centrado em um ponto visível",
+            damageOrHealing = "Árvores: 4d6 cortante; rochas arremessadas: 3d8 contundente",
+            mechanics = "Espíritos da natureza animam árvores, rochas e gramíneas no cubo. Grama e vegetação tornam o solo terreno difícil para inimigos. No início de cada um dos seus turnos, seus inimigos a até 3 m de qualquer árvore na área fazem teste de Destreza ou sofrem 4d6 de dano cortante. No fim de cada um dos seus turnos, escolha uma criatura no chão dentro da área: ela faz teste de Força ou fica Contida até a magia terminar; pode usar uma ação para tentar escapar com Força (Atletismo) contra sua CD de magia. Como ação bônus no seu turno, arremesse uma pedra solta em uma criatura visível na área; faça um ataque mágico à distância. Em acerto, causa 3d8 de dano contundente não mágico e o alvo faz teste de Força ou fica Caído."
+        )
         else -> result
     }
     return result
