@@ -36,12 +36,18 @@ Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits
 - Acrescenta regras a Guardião da Natureza, Inundação de Energia Negativa, Grito Psíquico, Sombra de Moil, Radiação Nauseante, Aprimorar Perícia, Armadilha, Golpe do Vento de Aço, Estática Sináptica e Golpe de Zéfiro.
 - Após o lote 4, restaram 42 entradas das 89 pendências reais. O PR #7 foi integrado e o workflow #292 concluiu com sucesso.
 
-## Revisão editorial de magias — lote 5 (em validação)
+## Revisão editorial de magias — lote 5 (integrado)
 
 - Acrescenta regras completas a Dragão Ilusório, Metamorfose em Massa, Meteoros Minúsculos de Melf, Selvageria Primitiva, Cárcere da Alma, Transformação de Tenser, Transmutar Rocha, Muralha de Areia, Muralha de Água e Ira da Natureza.
 - Expande a descrição mecânica de Escrita Celeste e corrige sua atribuição para EEPC/XGE.
 - Corrige as fontes de Meteoros Minúsculos de Melf, Transmutar Rocha, Muralha de Areia e Muralha de Água para EEPC.
-- A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR e a compilação deste lote ainda estão pendentes.
+- A auditoria corrigida indica 32 registros restantes sem mecânicas detalhadas, a partir de 89 pendências reais no início da série. O PR #8 foi integrado; no workflow #293, as etapas de compilação, assinatura e empacotamento terminaram, e o job ainda está encerrando.
+
+## Revisão editorial de magias — lote 6 (em validação)
+
+- Acrescenta regras a Chama Escaldante de Aganazzar, Ossos da Terra, Catapulta, Sesta Mágica, Causar Medo, Raio do Caos, Enfeitiçar Monstro, Coroa Estelar, Dança Macabra e Demônio da Poeira.
+- Corrige a fonte de Aganazzar, Ossos da Terra e Demônio da Poeira para *Elemental Evil Player's Companion*.
+- A verificação reduz o saldo do subconjunto acompanhado para 22 registros sem regras próprias. Este lote aguarda PR e compilação.
 
 ## EDM2.0 v1.96 — versionCode 97
 
