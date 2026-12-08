@@ -531,6 +531,15 @@ jobs:
             exit 1
           fi
           test ! -e "$PROJECT_DIR/android.yml"
+          for obsolete_import in \
+            'import androidx.compose.ui.graphics.StrokeCap' \
+            'import androidx.compose.ui.graphics.drawscope.rotate'
+          do
+            if grep -Fq "$obsolete_import" "$MAIN"; then
+              echo "::error::Import sem uso permaneceu na tela principal: $obsolete_import"
+              exit 1
+            fi
+          done
 
           # Widgets, fitinhas, paineis e Firebase preservados.
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
