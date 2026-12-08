@@ -2,8 +2,8 @@
 
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão-base auditada:** EDM2.0 v1.96 / versionCode 97; versão candidata anterior: v1.97 / versionCode 98; próxima versão candidata: v1.98 / versionCode 99  
-**Integrações:** PRs #3 a #9; último merge em `main`: `b681b4dbabb953cfd64eca7536a0b1cc9252267f`.
+**Versão-base auditada:** EDM2.0 v1.98 / versionCode 99; próxima versão candidata: v1.99 / versionCode 100  
+**Integrações:** PRs #3 a #9 e #18; último merge em `main`: `45dd64aacbaaeff52ed0e9152164c4509a4ba37c`.
 
 ## 1. Contagem após as alterações
 
@@ -527,3 +527,17 @@ O glossário do Pocket DM é uma referência editorial em português para os tí
 O registro **Identificar** da 5.5e foi cotejado com a descrição do SRD 5.2.1. O componente material foi corrigido para uma pérola que vale 100 PO ou mais; a pena de coruja pertence ao registro antigo e foi removida desta ficha 2024. A regra agora especifica que o objeto deve ser tocado durante toda a conjuração, revela propriedades, uso, necessidade de Sintonização, cargas, magias em andamento e o nome da magia que criou o item. Ao tocar uma criatura durante toda a conjuração, a magia revela quais magias a afetam.
 
 Fonte mecânica oficial (SRD 5.2.1, inglês): https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions. A forma PT-BR **Identificar** segue o glossário SRD do Pocket DM: https://pocketdm.com.br/magias.
+
+
+## 22. Décima segunda rodada — revisão de regras e campos estruturados 5.5e
+
+Esta rodada corrige três fichas de D&D 5.5e após comparação com o SRD 5.2.1. Nenhum registro 2014 foi alterado.
+
+- **Aprimorar Atributo (*Enhance Ability*):** remove Constituição da lista de atributos elegíveis e remove os 2d6 PV temporários, que não fazem parte da magia de 2024. A lista de classes passa a incluir Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro e Mago. A progressão agora permite atingir uma criatura adicional por nível do espaço acima do 2º, podendo escolher um atributo diferente para cada alvo.
+- **Aumentar/Reduzir (*Enlarge/Reduce*):** corrige as classes para Bardo, Druida, Feiticeiro e Mago. A ficha esclarece que o objeto alvo não pode estar sendo vestido ou carregado, que itens carregados acompanham a mudança de tamanho, e que itens soltos, armas arremessadas e munições retornam ao tamanho normal nos gatilhos descritos. Aumentar e Reduzir mudam o alvo em uma categoria de tamanho; a magia afeta ataques com armas e Ataques Desarmados, com +1d4 ou -1d4 (mínimo 1). O dano agora também aparece no campo estruturado.
+- **Banquete de Heróis (*Heroes' Feast*):** corrige a lista de classes para Bardo, Clérigo e Druida, o alcance para Pessoal e a área para um cubo desocupado de 3 m adjacente ao conjurador. Substitui os benefícios herdados de 2014 pelos efeitos 2024: Resistência a dano de veneno, Imunidade às condições Amedrontado e Envenenado, aumento de 2d10 no máximo de PV e recuperação dos mesmos PV. O campo estruturado de PV foi preenchido.
+- Os três registros mantêm os identificadores internos; **Banquete de Heróis** e **Aumentar/Reduzir** passam a ter pares inglês/PT-BR pesquisáveis.
+
+Fontes mecânicas oficiais (SRD 5.2.1): [Enhance Ability e Enlarge/Reduce](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Heroes' Feast](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). Referência editorial para os títulos em português: [Pocket DM](https://pocketdm.com.br/magias).
+
+A conferência estática confirma que as fichas mantêm os IDs e se limitam à 5.5e. A compilação Android, assinatura e geração dos artefatos da v1.99 ainda dependem da integração e execução do workflow.
