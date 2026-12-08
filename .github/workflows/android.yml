@@ -136,7 +136,7 @@ jobs:
           grep -Fq 'Você cria uma pequena manifestação ilusória' "$SPELLS"
           grep -Fq 'Você inscreve um aviso mágico' "$SPELLS"
           grep -Fq 'Você fortalece até três criaturas com energia divina' "$SPELLS"
-          grep -Fq 'Uma muralha colossal de água' "$SPELLS"
+          grep -Fq 'Você ergue uma muralha colossal de água' "$SPELLS"
 
           grep -Fq '5e-cao-fiel' "$SPELLS"
           grep -Fq '5e-fabricar' "$SPELLS"
