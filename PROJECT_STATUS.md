@@ -4,12 +4,12 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão do aplicativo:** EDM2.0 v1.96 / versionCode 97  
-**Último merge em `main`:** `d91ac6cf4a5d8ffbe605259e0dd6ab1a5f68fa6e`  
-**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4)
+**Último merge em `main`:** `ef0f76a7305d57ab594ec9135d5f6b39f6049d3d`  
+**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5)
 
 ## Situação
 
-A correção da biblioteca está integrada à branch `main`. O workflow **Build EDM2.0 APK #289** concluiu com sucesso em 8 de dezembro de 2026.
+A correção da biblioteca está integrada à branch `main`. O workflow **Build EDM2.0 APK #290** concluiu com sucesso em 8 de dezembro de 2026.
 
 Etapas confirmadas:
 - Extração e auditoria do projeto.
@@ -32,7 +32,7 @@ A compilação passou, mas isso não equivale a teste de jogabilidade em disposi
 
 ## Revisão editorial em andamento
 
-Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A varredura encontra agora **35 entradas restantes** do subconjunto original de 63 que ainda precisam de regras próprias. O PR #4 e o build #289 foram concluídos com sucesso.
+Duas rodadas de revisão foram integradas à branch `main`: lote 1 acrescentou regras detalhadas a 17 magias de *Elemental Evil Player's Companion*; lote 2 acrescentou outras 11 regras e corrigiu mais oito fontes para EEPC. A terceira rodada, em uma branch separada, acrescenta mecânicas detalhadas a mais dez magias e corrige a fonte de Aperto Terrestre de Maximilian. A varredura encontra agora **25 entradas restantes** do subconjunto original de 63. O PR #4 e o build #289 passaram; o build #290, após o PR #5, está sendo executado.
 
 As alterações preservam a edição 5e/2014, não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam.
 
