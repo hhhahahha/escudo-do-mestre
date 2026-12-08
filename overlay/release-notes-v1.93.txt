@@ -1,0 +1,4 @@
+EDM2.0 v1.93 (versionCode 94)
+- Amplia mais 95 descrições de magias nas bibliotecas D&D 5e (2014) e D&D 5.5e (2024), com textos mais completos em português.
+- Mantém regras, alcance, componentes, duração, dano, cura, testes e aprimoramentos nos campos mecânicos próprios.
+- Preserva os nomes corrigidos da biblioteca e as entradas de Desejo das duas edições.
