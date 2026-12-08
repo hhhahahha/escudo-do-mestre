@@ -34,6 +34,64 @@ elif new_guard not in source:
     raise SystemExit("Condição do gesto global não encontrada.")
 path.write_text(source, encoding="utf-8")
 PYFIX
+python3 - "$MAIN" "$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt" "$PROJECT_DIR/android.yml" <<'PYPRUNE'
+from pathlib import Path
+import sys
+
+main_path, config_path, stale_workflow_path = map(Path, sys.argv[1:])
+source = main_path.read_text(encoding="utf-8")
+
+def remove_between(text, start_marker, end_marker, label):
+    count = text.count(start_marker)
+    if count == 0:
+        return text, False
+    if count != 1:
+        raise SystemExit(f"{label}: marcador inicial ambíguo ({count}).")
+    start = text.index(start_marker)
+    end = text.find(end_marker, start)
+    if end < 0:
+        raise SystemExit(f"{label}: marcador final não encontrado.")
+    return text[:start] + text[end:], True
+
+source, removed_dice_helper = remove_between(
+    source,
+    "private fun appendDiceTerm(current: String, sides: Int): String {",
+    "/** Returns the full dice expression under a tapped character",
+    "appendDiceTerm"
+)
+source, removed_legacy_textures = remove_between(
+    source,
+    "/** Fine grain and irregular dark/light stains, inspired by the distressed-paper reference. */",
+    "@Composable\nprivate fun PaperTextureSample(",
+    "texturas antigas"
+)
+
+for import_line in (
+    "import androidx.compose.ui.graphics.StrokeCap\n",
+    "import androidx.compose.ui.graphics.drawscope.rotate\n",
+):
+    if source.count(import_line) > 1:
+        raise SystemExit(f"Import duplicado inesperado: {import_line.strip()}")
+    source = source.replace(import_line, "")
+main_path.write_text(source, encoding="utf-8")
+
+config = config_path.read_text(encoding="utf-8")
+unused_gravity = "import android.view.Gravity\n"
+if config.count(unused_gravity) > 1:
+    raise SystemExit("Import Gravity duplicado na tela de configuração do widget.")
+config_path.write_text(config.replace(unused_gravity, ""), encoding="utf-8")
+
+removed_stale_workflow = stale_workflow_path.exists()
+if removed_stale_workflow:
+    stale_workflow_path.unlink()
+
+print(
+    "Limpeza do código: "
+    f"appendDiceTerm={removed_dice_helper}; "
+    f"texturas antigas={removed_legacy_textures}; "
+    f"android.yml obsoleto={removed_stale_workflow}"
+)
+PYPRUNE
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
