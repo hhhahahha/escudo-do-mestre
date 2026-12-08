@@ -38,6 +38,8 @@ Essa branch também amplia as regras de Portal/Portão em ambas as edições, es
 
 O lote adicional desta revisão foi limitado à 5.5e e não alterou registros 2014. Corrige ou amplia Flecha Ácida, Mensageiro Animal, Queda Suave, Convocar Familiar, Forma Gasosa, Respingos Ácidos e Círculo da Morte com base no SRD 5.2.1. A auditoria identificou e tratou as três entradas 5.5e sem regra mecânica explícita no campo próprio; a revisão editorial dos demais registros continua pendente.
 
+Uma segunda rodada, também limitada à 5.5e e sem alterações na edição 2014, completa Marca do Caçador, Imagem Espelhada, Esfera Flamejante, Raio Lunar, Padrão Hipnótico e Medo conforme o SRD 5.2.1.
+
 As alterações não criam uma nova versão do aplicativo e mantêm os campos opcionais ausentes quando não se aplicam. A branch ainda precisa de build CI e testes no aplicativo.
 
 ## Artefatos gerados
@@ -57,6 +59,10 @@ Arquivos centrais:
 - `overlay/spell-libraries.patch`: integração da tela na `MainActivity.kt`.
 - `overlay/apply-update.sh`: aplica o patch e substitui os arquivos overlay.
 - `.github/workflows/android.yml`: validação, compilação, assinatura e geração dos artefatos.
+
+## Evolução arquitetural planejada
+
+A biblioteca oficial ainda está embutida em `overlay/SpellLibrary.kt`. Foi registrada a direção de migrá-la para pacotes de dados compactados e opcionais, baixáveis por edição, com consulta offline, atualização validada por versão/hash e remoção pelo usuário. As magias personalizadas deverão permanecer independentes. **Esse fluxo ainda não foi implementado** e não deve ser apresentado como recurso disponível.
 
 ## Próxima etapa
 
