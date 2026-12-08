@@ -7,7 +7,7 @@
 **versionCode:** 97  
 **Último commit funcional analisado:** `589922639b` — “Add official supplement spells to 5e and 5.5e libraries”
 
-**HEAD após a documentação de continuidade:** `11d9fa0cba`. Os commits documentais não alteraram o código Android, o overlay, o pacote-base ou o workflow.
+**Branch de correção de dados:** `audit/spell-data-completion-dec-2026`. As mudanças de catálogo estão em revisão nessa branch; ainda aguardam compilação CI antes de serem consideradas validadas.
 
 ## Situação
 
