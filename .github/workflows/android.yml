@@ -78,6 +78,7 @@ jobs:
           MANIFEST="$PROJECT_DIR/app/src/main/AndroidManifest.xml"
           PROVIDER="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt"
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
+          CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
 
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
@@ -512,6 +513,33 @@ jobs:
           # Garantir que o parser existente continua aceitando termos mistos.
           grep -Fq 'val tokenRegex = Regex("[+-]?(?:\\d*d\\d+|\\d+)")' "$MAIN"
           grep -Fq 'require(totalDice <= 200)' "$MAIN"
+          # Garantir que código morto e cópias antigas não voltem ao projeto extraído.
+          for obsolete in \
+            'private fun appendDiceTerm(' \
+            'private fun PaperGrungeOverlay(' \
+            'private fun PaperCloudOverlay(' \
+            'private data class PaperLeafMark(' \
+            'private fun PaperLeavesOverlay('
+          do
+            if grep -Fq "$obsolete" "$MAIN"; then
+              echo "::error::Código obsoleto permaneceu no projeto: $obsolete"
+              exit 1
+            fi
+          done
+          if grep -Fq 'import android.view.Gravity' "$CONFIG"; then
+            echo "::error::Import Gravity sem uso permaneceu na configuração do widget."
+            exit 1
+          fi
+          test ! -e "$PROJECT_DIR/android.yml"
+          for obsolete_import in \
+            'import androidx.compose.ui.graphics.StrokeCap' \
+            'import androidx.compose.ui.graphics.drawscope.rotate'
+          do
+            if grep -Fq "$obsolete_import" "$MAIN"; then
+              echo "::error::Import sem uso permaneceu na tela principal: $obsolete_import"
+              exit 1
+            fi
+          done
 
           # Widgets, fitinhas, paineis e Firebase preservados.
           grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
@@ -614,9 +642,10 @@ jobs:
         run: |
           set -euo pipefail
           cd "$PROJECT_DIR"
+          rm -rf .kotlin
+          rm -f android.yml
           zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.96.zip" . \
-            -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' 'local.properties'
-
+            -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
