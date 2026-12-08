@@ -26,7 +26,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 ## Em andamento — revisão editorial
 
 - A auditoria corrigida partiu de 89 pendências reais no subconjunto `supp-xge-`.
-- Lotes 1 a 6 integrados preencheram 77 campos mecânicos que estavam vazios e ampliaram duas fichas com nota parcial; restam 22 na `main`.
+- Lotes 1 a 6 integrados preencheram 67 campos mecânicos que estavam vazios e ampliaram duas fichas com nota parcial; restam 22 na `main`.
 - Branch `spell-mechanics-batch-07`: dez novas regras individualizadas e cinco correções de fonte EEPC; a verificação projeta 12 pendências restantes. Aguardar PR e compilação.
 
 ## Próximas prioridades
