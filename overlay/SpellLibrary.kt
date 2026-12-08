@@ -97,15 +97,15 @@ private fun starterSpells(edition: String): List<LibrarySpell> {
         LibrarySpell("55-sopro", "Sopro Dracônico", 2, "Transmutação", "1 ação bônus", "Toque", "V, S, M", "Concentração, até 1 minuto", "Feiticeiro, Mago", "A criatura tocada recebe a capacidade de expelir energia elemental em uma área curta, causando dano do tipo escolhido.", source),
         LibrarySpell("55-hex", "Hex", 1, "Necromancia", "1 ação bônus", "27 m", "V, S, M", "Concentração, até 1 hora", "Bruxo", "Você amaldiçoa uma criatura. Seus ataques causam dano necrótico adicional, e uma característica é escolhida para prejudicar testes do alvo.", source),
         LibrarySpell("55-golpe-divino", "Golpe Divino", 1, "Abjuração", "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto", "Paladino", "A próxima vez que você acertar uma criatura com um ataque corpo a corpo, o golpe recebe dano radiante adicional.", source),
-        LibrarySpell("55-raio-nauseante", "Raio Nauseante", 1, "Necromancia", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Um raio esverdeado atinge uma criatura, causando dano de veneno e podendo deixá-la debilitada pela náusea.", source)
+        LibrarySpell("55-raio-nauseante", "Raio Nauseante", 1, "Necromancia", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Um feixe esverdeado de energia tóxica parte de você e alcança uma criatura à distância. O veneno afeta o corpo do alvo e, caso sua resistência falhe, a náusea pode comprometer seus movimentos e sua capacidade de agir.", source)
     ) else listOf(
         LibrarySpell("5e-armadura", "Armadura Arcana", 1, "Abjuração", "1 ação", "Toque", "V, S, M", "8 horas", "Mago", "Você protege uma criatura voluntária que não esteja usando armadura. Sua Classe de Armadura passa a ser 13 + modificador de Destreza.", source),
         LibrarySpell("5e-bola-fogo", "Bola de Fogo", 3, "Evocação", "1 ação", "45 m", "V, S, M", "Instantânea", "Feiticeiro, Mago", "Uma explosão flamejante irrompe em um ponto escolhido, atingindo criaturas na área e causando dano de fogo. Um teste de Destreza reduz o dano.", source),
         LibrarySpell("5e-escudo", "Escudo Arcano", 1, "Abjuração", "1 reação", "Pessoal", "V, S", "1 rodada", "Feiticeiro, Mago", "Uma barreira invisível protege você, aumenta sua Classe de Armadura e bloqueia Mísseis Mágicos até o início do seu próximo turno.", source),
         LibrarySpell("5e-misseis", "Mísseis Mágicos", 1, "Evocação", "1 ação", "36 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Você cria três dardos de energia que atingem criaturas à sua escolha. Cada dardo causa dano de energia e acerta automaticamente.", source),
-        LibrarySpell("5e-invisibilidade", "Invisibilidade", 2, "Ilusão", "1 ação", "Toque", "V, S, M", "Concentração, até 1 hora", "Bardo, Feiticeiro, Mago, Bruxo", "Uma criatura tocada fica invisível até a magia terminar ou até realizar uma ação que revele sua posição.", source),
+        LibrarySpell("5e-invisibilidade", "Invisibilidade", 2, "Ilusão", "1 ação", "Toque", "V, S, M", "Concentração, até 1 hora", "Bardo, Feiticeiro, Mago, Bruxo", "Você envolve uma criatura tocada, junto com o que ela veste e carrega, em um véu que a remove da visão comum. O alvo pode atravessar áreas vigiadas sem ser percebido visualmente, mas ações agressivas ou a conjuração de outra magia podem romper o efeito.", source),
         LibrarySpell("5e-curar", "Curar Ferimentos", 1, "Evocação", "1 ação", "Toque", "V, S", "Instantânea", "Bardo, Clérigo, Druida, Paladino, Patrulheiro", "Uma criatura tocada recupera pontos de vida. A cura aumenta quando a magia é conjurada usando um espaço de círculo superior.", source),
-        LibrarySpell("5e-detectar", "Detectar Magia", 1, "Adivinhação", "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos", "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago", "Você percebe a presença de magia nas proximidades e pode identificar uma aura mágica visível e sua escola.", source)
+        LibrarySpell("5e-detectar", "Detectar Magia", 1, "Adivinhação", "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos", "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago", "Você amplia sua percepção para reconhecer sinais de magia ao seu redor. A presença de energia arcana se torna perceptível e, ao observar uma criatura ou objeto que carregue magia, você pode identificar uma aura e reconhecer a escola associada a ela.", source)
     )
 }
 
@@ -230,7 +230,7 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-acalmar-emocoes", "Acalmar Emoções", 2, "Encantamento", "1 ação", "18 m",
             "V, S", "Concentração, até 1 minuto", "Bardo, Clérigo",
-            "Você tenta suprimir emoções intensas em humanoides dentro da área.",
+            "Você espalha uma influência tranquilizadora sobre humanoides próximos, reduzindo a intensidade de sentimentos que alimentam conflitos. A magia pode conter temporariamente efeitos de medo ou encanto e também tornar criaturas hostis menos inclinadas à violência.",
             area = "Esfera de 6 m de raio",
             save = "Carisma; a criatura pode resistir ao efeito.",
             rules = "Escolha suprimir as condições Amedrontado e Enfeitiçado ou tornar os alvos indiferentes a criaturas hostis. A indiferença termina quando o alvo é atacado ou ferido, ou quando presencia seus aliados sendo feridos."
@@ -265,20 +265,20 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-aljava-veloz", "Aljava Veloz", 5, "Transmutação", "1 ação bônus", "Toque",
             "V, S, M (aljava com munição)", "Concentração, até 1 minuto", "Patrulheiro",
-            "Você transforma uma aljava para produzir munição mágica durante a conjuração.",
+            "Você transforma uma aljava em um foco mágico capaz de fornecer munição durante a duração. O encantamento facilita uma sequência de disparos, permitindo que um arqueiro mantenha a pressão sobre os inimigos sem depender apenas das flechas comuns que carregava inicialmente.",
             rules = "Em cada um dos seus turnos, você pode usar uma ação bônus para realizar dois ataques com uma arma que use munição da aljava. A munição criada desaparece quando a magia termina. A magia termina se a aljava deixar sua posse.",
             source = "Livro de referência enviado pelo usuário, resumo mecânico em português"
         ),
         spell(
             "5e-alterar-forma", "Alterar Forma", 9, "Transmutação", "1 ação", "Pessoal",
             "V, S, M (argola de jade valendo pelo menos 1.500 PO)", "Concentração, até 1 hora", "Druida, Mago",
-            "Você assume a forma de outra criatura que já tenha visto, respeitando o limite de nível de desafio da magia.",
+            "Você remodela seu corpo para assumir a forma de outra criatura que já tenha observado, respeitando os limites de poder e transformação da magia. A nova aparência permite se misturar a outros seres e aproveitar características físicas adequadas à situação.",
             rules = "A forma escolhida não pode ser constructo nem morto-vivo. Você conserva tendência, valores de Inteligência, Sabedoria e Carisma e as proficiências indicadas pela magia; as estatísticas físicas passam a ser as da nova forma. Ao chegar a 0 PV, você retorna à forma normal e aplica as regras de dano excedente da magia."
         ),
         spell(
             "5e-alterar-se", "Alterar-se", 2, "Transmutação", "1 ação", "Pessoal",
             "V, S", "Concentração, até 1 hora", "Feiticeiro, Mago",
-            "Você transforma seu corpo e escolhe uma adaptação física enquanto a magia durar.",
+            "Você remodela temporariamente o próprio corpo e escolhe uma adaptação apropriada à situação. Pode desenvolver características para respirar e se mover na água, alterar a aparência externa ou manifestar armas naturais, mudando a forma de usar o corpo.",
             rules = "Escolha uma opção: Adaptação Aquática (respirar debaixo d'água e deslocamento de natação igual ao terrestre); Mudar Aparência (alterar aparência, voz e características físicas sem mudar tamanho); ou Armas Naturais (ataques desarmados mágicos que causam 1d6 + modificador de Força, com +1 nas jogadas de ataque e dano)."
         ),
         spell(
@@ -298,7 +298,7 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-ampliar-plantas", "Ampliar Plantas", 3, "Transmutação", "1 ação ou 8 horas", "45 m",
             "V, S", "Instantânea", "Bardo, Druida, Patrulheiro",
-            "Você canaliza vitalidade nas plantas de uma região, tornando o terreno difícil ou enriquecendo a terra.",
+            "Você canaliza energia vital sobre a vegetação de uma região. As plantas podem crescer de maneira exuberante e dificultar a passagem, ou receber um impulso de fertilidade que melhora a produção agrícola, conforme a forma de conjuração escolhida.",
             area = "Uso de 1 ação: plantas em um raio de 30 m. Uso de 8 horas: região de até 800 m de raio.",
             rules = "Com 1 ação, plantas tornam a área difícil de atravessar: cada 1,5 m de deslocamento custa 6 m. Você pode excluir áreas. Com 8 horas, as plantas da região ficam enriquecidas por 1 ano e produzem o dobro da colheita normal."
         ),
@@ -326,7 +326,7 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-banquete-herois", "Banquete de Heróis", 6, "Conjuração", "10 minutos", "9 m",
             "V, S, M (tigela adornada com gemas de pelo menos 1.000 PO, consumida)", "Instantânea", "Clérigo, Druida",
-            "Você cria um banquete mágico para até doze criaturas; os efeitos começam após a refeição.",
+            "Você faz surgir um banquete encantado cuja refeição concede benefícios extraordinários a quem dela participa. O alimento purifica o corpo e fortalece os convidados, preparando um grupo inteiro para enfrentar perigos físicos, mentais ou sobrenaturais.",
             rules = "Após comer, os participantes são curados de doenças e venenos, ficam imunes a veneno e à condição Amedrontado, têm vantagem em testes de resistência de Sabedoria e aumentam seus PV máximos em 2d10; recuperam a mesma quantidade de PV. Os benefícios duram 24 horas."
         ),
         spell(
@@ -354,7 +354,7 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-boca-encantada", "Boca Encantada", 2, "Ilusão", "1 minuto (ou ritual)", "9 m",
             "V, S, M (favo de mel e pó de jade de pelo menos 10 PO, consumidos)", "Até ser dissipada", "Bardo, Mago",
-            "Você implanta uma mensagem em um objeto para ser pronunciada quando uma condição de ativação ocorrer.",
+            "Você grava uma mensagem em um objeto e determina uma condição para que ela seja pronunciada. Quando o gatilho acontece, o objeto reproduz a fala e pode transmitir avisos, instruções ou uma mensagem preparada mesmo quando você não está presente.",
             rules = "A mensagem pode ter até 25 palavras, ser reproduzida em até 10 minutos e ser ouvida a até 9 m. Uma boca mágica aparece no objeto e fala com o mesmo volume da sua voz."
         ),
         spell(
@@ -392,7 +392,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-aura-da-vida", "Aura da Vida", 4, "Abjuração", "1 ação", "Pessoal",
             "V", "Concentração, até 10 minutos", "Clérigo, Paladino",
-            "Uma aura protetora irradia de você e mantém aliados vivos diante de energia necrótica.",
+            "Uma aura restauradora se expande a partir de você e envolve os aliados próximos em proteção contra energia necrótica. A presença dessa força dificulta que seus corpos sejam enfraquecidos por efeitos mortais e pode devolver um mínimo de vitalidade a quem chega ao limite da vida.",
             area = "Emanação de 9 m centrada em você",
             damage = "Você e aliados na aura recebem Resistência a dano necrótico; PV máximos não podem ser reduzidos. Aliado com 0 PV no início do turno recupera 1 PV.",
             rules = "Os benefícios se aplicam enquanto a criatura estiver dentro da aura."
@@ -400,7 +400,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "27 m",
             "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
-            "Você tenta encantar uma criatura que não seja humanoide e fazê-la considerar você um aliado.",
+            "Você tenta envolver uma criatura que não seja humanoide em um encanto que altera sua disposição em relação a você. Caso não resista, ela passa a considerar você uma presença amistosa, abrindo espaço para diálogo ou para evitar um confronto.",
             save = "Sabedoria; a criatura tem vantagem no teste se você ou seus aliados estiverem lutando contra ela.",
             rules = "Em uma falha, o alvo fica Enfeitiçado por você durante a duração. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
             upcast = "Você pode escolher uma criatura adicional por nível do espaço acima do 4º."
@@ -464,7 +464,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-explosao-feiticeira", "Explosão Feiticeira", 0, "Evocação", "1 ação", "36 m",
             "V, S", "Instantânea", "Feiticeiro",
-            "Você dispara energia arcana instável contra uma criatura ou objeto.",
+            "Você concentra energia arcana instável e a dispara contra uma criatura ou objeto dentro do alcance. A descarga transforma o poder mágico reunido em um impacto ofensivo direto, permitindo que o conjurador atinja um alvo sem se aproximar dele.",
             damage = "1d8 de dano ácido, frio, fogo, elétrico, veneno, psíquico ou trovejante (à sua escolha).",
             attack = "Ataque mágico à distância.",
             rules = "Quando qualquer d8 mostrar 8, role outro d8 e some ao dano. O número máximo de dados adicionais é igual ao seu modificador de conjuração.",
@@ -473,7 +473,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-fagulha-estelar", "Fagulha Estelar", 0, "Evocação", "1 ação", "18 m",
             "V, S", "Instantânea", "Bardo, Druida",
-            "Você lança um ponto de luz estelar contra uma criatura ou objeto.",
+            "Você cria uma centelha de energia estelar e a lança contra uma criatura ou objeto. A luz concentrada percorre o espaço até o alvo e libera sua força no impacto, manifestando uma pequena fração do poder celeste.",
             damage = "1d8 de dano radiante.",
             attack = "Ataque mágico à distância.",
             rules = "Em um acerto, o alvo emite Luz Fraca em um raio de 3 m e não pode se beneficiar da condição Invisível até o fim do seu próximo turno.",
@@ -508,7 +508,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-maos-flamejantes", "Mãos Flamejantes", 1, "Evocação", "1 ação", "Pessoal",
             "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Chamas irrompem de suas mãos em um cone diante de você.",
+            "Você une as mãos e libera uma onda de chamas em formato de cone diante de si. O fogo se espalha rapidamente e atinge várias criaturas na trajetória, podendo também incendiar materiais combustíveis que estejam expostos.",
             area = "Cone de 4,5 m",
             damage = "3d6 de dano de fogo",
             save = "Destreza; metade do dano em sucesso.",
@@ -518,7 +518,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-enfeiticar-pessoa", "Enfeitiçar Pessoa", 1, "Encantamento", "1 ação", "9 m",
             "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
-            "Você tenta encantar um humanoide que possa ver dentro do alcance.",
+            "Você direciona um encanto a um humanoide que possa ver e tenta alterar a forma como ele percebe você. Caso não resista, o alvo passa a tratar o conjurador de maneira amistosa, facilitando conversas e aproximações sem apagar sua personalidade.",
             save = "Sabedoria; o alvo tem vantagem no teste se você ou seus aliados estiverem lutando contra ele.",
             rules = "Em uma falha, o humanoide fica Enfeitiçado por você. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
             upcast = "Você pode escolher um humanoide adicional por nível do espaço acima do 1º."
@@ -559,7 +559,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "55-relampago", "Relâmpago", 3, "Evocação", "1 ação", "Pessoal",
             "V, S, M (pele e um bastão de vidro)", "Instantânea", "Feiticeiro, Mago",
-            "Um raio elétrico percorre uma linha reta a partir de você.",
+            "Você reúne eletricidade em seu corpo e a libera em uma linha reta de energia que corta o espaço à sua frente. O raio atravessa a trajetória escolhida, atingindo criaturas alinhadas e podendo incendiar objetos combustíveis expostos à descarga.",
             area = "Linha de 30 m de comprimento e 1,5 m de largura",
             damage = "8d6 de dano elétrico",
             save = "Destreza; metade do dano em sucesso.",
@@ -578,7 +578,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-flecha-acida", "Flecha Ácida", 2, "Evocação", "1 ação", "27 m",
             "V, S, M (folha de ruibarbo em pó e estômago de víbora)", "Instantânea",
-            "Druida, Mago", "Uma flecha verde de ácido atinge um alvo e respinga corrosão.",
+            "Druida, Mago", "Você conjura uma flecha de ácido esverdeado e a dispara contra um inimigo distante. O projétil corrói o alvo no impacto e deixa uma substância corrosiva que continua agindo depois do disparo inicial, prolongando o perigo da magia.",
             damage = "4d4 de dano ácido imediato e 2d4 no final do próximo turno do alvo; em erro, metade do dano inicial.",
             attack = "Ataque mágico à distância.",
             rules = "Em um erro, não há dano posterior.",
@@ -587,7 +587,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-respingos-acidos", "Borrifo Ácido", 0, "Conjuração", "1 ação", "18 m",
             "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Você cria uma bolha de ácido que explode em uma pequena esfera.",
+            "Você arremessa uma bolha de ácido que explode ao alcançar o ponto escolhido. A substância se espalha em uma pequena área e pode atingir várias criaturas próximas, sendo útil para pressionar inimigos agrupados sem entrar em combate corpo a corpo.",
             area = "Esfera de 1,5 m de raio; pode escolher duas criaturas a até 1,5 m uma da outra.",
             damage = "1d6 de dano ácido",
             save = "Destreza; falha: dano total.",
@@ -596,14 +596,14 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-desventura", "Perdição", 1, "Encantamento", "1 ação", "9 m",
             "V, S, M (uma gota de sangue)", "Concentração, até 1 minuto", "Bardo, Clérigo",
-            "Você enfraquece a sorte de até três criaturas que possa ver.",
+            "Você marca até três criaturas com uma influência de azar. A magia perturba a sorte dos alvos e dificulta seus ataques e resistências, fazendo com que decisões simples se tornem menos confiáveis enquanto a maldição permanecer ativa.",
             save = "Carisma; falha: o alvo subtrai 1d4 de suas jogadas de ataque e testes de resistência.",
             rules = "A penalidade se aplica a cada jogada de ataque ou teste de resistência até a magia terminar.",
             upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
         ),
         spell(
             "5e-maos-flamejantes", "Mãos Flamejantes", 1, "Evocação", "1 ação", "Pessoal",
-            "V, S", "Instantânea", "Feiticeiro, Mago", "Chamas irrompem de suas mãos em um cone diante de você.",
+            "V, S", "Instantânea", "Feiticeiro, Mago", "Você une as mãos e libera uma explosão de chamas em formato de cone. O fogo avança diante de você e atinge criaturas próximas, podendo incendiar objetos combustíveis que não estejam protegidos ou sendo carregados.",
             area = "Cone de 4,5 m", damage = "3d6 de dano de fogo",
             save = "Destreza; metade do dano em sucesso.",
             rules = "Objetos inflamáveis na área que não estejam sendo vestidos ou carregados podem pegar fogo.",
@@ -612,7 +612,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-enfeiticar-pessoa", "Enfeitiçar Pessoa", 1, "Encantamento", "1 ação", "9 m",
             "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
-            "Você tenta encantar um humanoide que possa ver dentro do alcance.",
+            "Você lança um encanto sobre um humanoide que possa ver, tentando fazê-lo enxergar você como alguém confiável. Se a criatura falhar em resistir, sua atitude se torna temporariamente amistosa, embora a magia não apague memórias nem crie lealdade verdadeira.",
             save = "Sabedoria; o alvo tem vantagem no teste se você ou seus aliados estiverem lutando contra ele.",
             rules = "Em uma falha, o humanoide fica Enfeitiçado por você. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
             upcast = "Afeta um humanoide adicional por nível do espaço acima do 1º."
@@ -620,7 +620,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-comando", "Comando", 1, "Encantamento", "1 ação", "18 m",
             "V", "1 rodada", "Clérigo, Paladino",
-            "Você profere uma palavra de comando a uma criatura que possa ver.",
+            "Você pronuncia uma ordem curta e investe nela poder mágico, tentando obrigar uma criatura a obedecer imediatamente. A palavra precisa ser compreendida pelo alvo e indicar uma ação que ele possa executar, permitindo interromper uma ameaça ou criar uma abertura.",
             save = "Sabedoria; em falha, o alvo cumpre a ordem em seu próximo turno.",
             rules = "Ordens típicas incluem Aproximar-se, Largar, Fugir, Deitar ou Parar. A ordem não pode causar dano direto ao alvo.",
             upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
@@ -628,7 +628,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-fogo-das-fadas", "Fogo das Fadas", 1, "Evocação", "1 ação", "18 m",
             "V", "Concentração, até 1 minuto", "Bardo, Druida",
-            "Luz colorida envolve objetos e criaturas dentro de uma área.",
+            "Você cobre a área escolhida com luzes coloridas que delineiam criaturas e objetos. Os alvos que não resistirem passam a emitir brilho, tornando mais difícil esconder sua posição e permitindo que aliados os localizem e ataquem com maior precisão.",
             area = "Cubo de 6 m",
             save = "Destreza; falha: o alvo fica delineado por luz e não se beneficia de Invisibilidade.",
             rules = "Ataques contra uma criatura delineada têm vantagem se o atacante puder vê-la."
@@ -636,7 +636,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-palavra-curativa", "Palavra Curativa", 1, "Evocação", "1 ação bônus", "18 m",
             "V", "Instantânea", "Bardo, Clérigo, Druida",
-            "Você profere uma palavra breve que restaura a vitalidade de uma criatura.",
+            "Você profere uma palavra de poder restaurador e alcança uma criatura ferida à distância. A energia devolve parte de sua vitalidade sem exigir contato físico, permitindo socorrer um aliado enquanto você permanece em movimento ou mantém distância do perigo.",
             damage = "Cura 1d4 + seu modificador de conjuração.",
             rules = "Não afeta mortos-vivos nem constructos.",
             upcast = "+1d4 de cura por nível do espaço acima do 1º."
@@ -652,7 +652,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-onda-trovejante", "Onda Trovejante", 1, "Evocação", "1 ação", "Pessoal",
             "V, S", "Instantânea", "Bardo, Druida, Feiticeiro, Mago",
-            "Uma onda de força trovejante explode ao seu redor.",
+            "Você libera uma explosão de energia trovejante que parte de seu corpo e se espalha ao redor. O estrondo atinge criaturas próximas e pode afastá-las, abrindo espaço quando você está cercado ou precisa romper uma linha de adversários.",
             area = "Cubo de 4,5 m originado em você", damage = "2d8 de dano trovejante",
             save = "Constituição; falha: dano total e empurrão de 3 m. Sucesso: metade sem empurrão.",
             rules = "O estrondo pode ser ouvido a até 90 m.",
@@ -669,7 +669,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-detectar-pensamentos", "Detectar Pensamentos", 2, "Adivinhação", "1 ação", "Pessoal",
             "V, S, M (uma moeda de cobre)", "Concentração, até 1 minuto",
-            "Bardo, Feiticeiro, Mago", "Você percebe pensamentos superficiais de criaturas próximas e pode sondar mais profundamente.",
+            "Bardo, Feiticeiro, Mago", "Você abre sua percepção para captar os pensamentos superficiais das criaturas próximas. Ao concentrar a magia em uma mente específica, pode sondar mais profundamente e descobrir informações que talvez não fossem reveladas em uma conversa comum.",
             area = "Raio de 9 m centrado em você",
             save = "Sabedoria para resistir à sondagem profunda.",
             rules = "Pensamentos superficiais podem ser lidos sem teste. A sondagem revela raciocínio, estado emocional e algo que domine a mente do alvo; o alvo percebe a sondagem e pode encerrar o efeito."
@@ -677,7 +677,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-aquecer-metal", "Aquecer Metal", 2, "Transmutação", "1 ação", "18 m",
             "V, S, M (um pedaço de ferro e uma chama)", "Concentração, até 1 minuto",
-            "Bardo, Druida", "Você aquece um objeto metálico manufaturado que possa ver.",
+            "Bardo, Druida", "Você escolhe um objeto metálico manufaturado que possa ver e faz o metal atingir uma temperatura incandescente. A magia é especialmente perigosa contra criaturas que vestem armaduras ou seguram armas metálicas, pois o calor pode obrigá-las a largar o objeto.",
             damage = "2d8 de dano de fogo ao alvo que esteja segurando ou vestindo o objeto.",
             save = "Constituição para evitar desvantagem em jogadas de ataque e testes de habilidade até o início do próximo turno do conjurador.",
             rules = "O alvo pode largar o objeto, se puder. Você pode usar uma ação bônus em turnos posteriores para causar o dano novamente.",
@@ -695,14 +695,14 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-passo-nebuloso", "Passo Nebuloso", 2, "Conjuração", "1 ação bônus", "Pessoal",
             "V", "Instantânea", "Feiticeiro, Bruxo, Mago",
-            "Você se envolve brevemente em névoa prateada e se teletransporta.",
+            "Você se envolve em uma nuvem breve de névoa prateada e desaparece do local onde estava. No mesmo instante, reaparece em outro ponto visível, usando uma dobra curta do espaço para escapar de ameaças ou alcançar uma posição estratégica.",
             area = "Teleporte de até 9 m para um espaço desocupado que você possa ver.",
             rules = "O destino precisa estar visível e desocupado."
         ),
         spell(
             "5e-raios-escaldantes", "Raio Escaldante", 2, "Evocação", "1 ação", "36 m",
             "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Você dispara três raios de fogo contra alvos à sua escolha.",
+            "Você dispara vários raios flamejantes e distribui os disparos entre um ou mais alvos dentro do alcance. Pode concentrar todos os feixes em um único inimigo ou dividir a ofensiva entre adversários diferentes conforme a situação do combate.",
             damage = "Cada raio causa 2d6 de dano de fogo.",
             attack = "Três ataques mágicos à distância, um por raio.",
             rules = "Os raios podem atingir um mesmo alvo ou vários alvos.",
@@ -711,7 +711,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-estilhacar", "Estilhaçar", 2, "Evocação", "1 ação", "18 m",
             "V, S, M (uma lasca de mica)", "Instantânea", "Bardo, Feiticeiro, Bruxo, Mago",
-            "Um ruído estridente explode em um ponto escolhido.",
+            "Você produz um ruído estridente que se transforma em uma explosão de energia sonora no ponto escolhido. O impacto reverbera pela área, ferindo criaturas e podendo danificar objetos feitos de materiais frágeis ou submetidos a vibrações intensas.",
             area = "Esfera de 3 m de raio",
             damage = "3d8 de dano trovejante",
             save = "Constituição; metade do dano em sucesso.",
@@ -735,7 +735,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-voo", "Voo", 3, "Transmutação", "1 ação", "Toque",
             "V, S, M (uma pena de asa)", "Concentração, até 10 minutos",
-            "Feiticeiro, Bruxo, Mago", "Você toca uma criatura voluntária e concede a ela deslocamento de voo.",
+            "Feiticeiro, Bruxo, Mago", "Você toca uma criatura voluntária e concede a ela a capacidade de voar durante a duração. O alvo pode atravessar obstáculos terrestres, alcançar posições elevadas e escapar de ameaças pelo ar, desde que consiga manter o efeito ativo.",
             damage = "O alvo recebe deslocamento de voo de 18 m.",
             rules = "Quando a magia termina, o alvo cai se ainda estiver no ar.",
             upcast = "Afeta uma criatura adicional por nível do espaço acima do 3º."
@@ -743,14 +743,14 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-aceleracao", "Aceleração", 3, "Transmutação", "1 ação", "9 m",
             "V, S, M (uma lasca de raiz de alcaçuz)", "Concentração, até 1 minuto",
-            "Feiticeiro, Mago", "Você acelera uma criatura voluntária, tornando seus movimentos e reflexos sobre-humanos.",
+            "Feiticeiro, Mago", "Você envolve uma criatura voluntária em energia temporal que acelera seus movimentos e reflexos. O alvo se desloca com velocidade extraordinária e recebe novas possibilidades de ação, mas sofre um período de lentidão quando a magia termina.",
             rules = "O alvo recebe o dobro do deslocamento, +2 na CA, vantagem em testes de resistência de Destreza e uma ação adicional por turno, limitada a Ataque (um ataque com arma), Disparada, Desengajar, Esconder-se ou Usar Objeto. Quando a magia termina, o alvo não pode se mover nem realizar ações até o fim do próximo turno.",
             upcast = "Afeta uma criatura adicional por nível do espaço acima do 3º."
         ),
         spell(
             "5e-relampago", "Relâmpago", 3, "Evocação", "1 ação", "Pessoal",
             "V, S, M (pele e bastão de vidro)", "Instantânea", "Feiticeiro, Mago",
-            "Um raio elétrico percorre uma linha reta a partir de você.",
+            "Você reúne eletricidade e a libera em uma linha reta de energia que corta o espaço à sua frente. O raio percorre toda a trajetória escolhida, atingindo criaturas alinhadas e podendo incendiar objetos combustíveis expostos à descarga.",
             area = "Linha de 30 m de comprimento e 1,5 m de largura",
             damage = "8d6 de dano elétrico",
             save = "Destreza; metade do dano em sucesso.",
@@ -760,7 +760,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-cone-de-frio", "Cone de Frio", 5, "Evocação", "1 ação", "Pessoal",
             "V, S, M (um pequeno cone de vidro ou cristal)", "Instantânea",
-            "Druida, Feiticeiro, Mago", "Uma explosão de ar congelante irrompe de suas mãos.",
+            "Druida, Feiticeiro, Mago", "Você reúne frio sobrenatural e o libera em uma explosão cônica diante de si. O ar congela ao avançar, envolvendo as criaturas na trajetória em uma onda de gelo intenso e podendo deixar superfícies cobertas por uma camada congelada.",
             area = "Cone de 18 m",
             damage = "8d8 de dano de frio",
             save = "Constituição; metade do dano em sucesso.",
