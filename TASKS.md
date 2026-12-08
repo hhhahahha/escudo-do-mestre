@@ -12,7 +12,7 @@ Este quadro separa verificações concluídas de trabalho ainda pendente. A audi
 - [x] Confirmar que o último commit funcional v1.96 concluiu a compilação com sucesso.
 - [x] Contar o catálogo estático após a deduplicação atual: 485 magias 5e e 551 magias 5.5e.
 - [x] Identificar os grupos de duplicatas ocultados em tempo de execução: 50 grupos na 5e e 47 na 5.5e.
-- [x] Identificar 15 magias oficiais de D&D Beyond Drops ausentes do catálogo 5.5e.
+- [x] Identificar e incorporar as 15 magias oficiais de D&D Beyond Drops à biblioteca 5.5e.\n- [x] Substituir 215 placeholders de classes por listas específicas por suplemento.\n- [x] Substituir 92 instruções genéricas de níveis superiores por progressões verificadas.
 
 ## Próximas prioridades
 
