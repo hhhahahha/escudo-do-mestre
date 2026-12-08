@@ -80,3 +80,12 @@ Uma sétima rodada revisa Compulsão, Tentáculos Negros, Névoa Mortal, Dominar
 Uma oitava rodada detalha Globo de Invulnerabilidade, Desintegrar, Inverter a Gravidade, Jaula de Força, Tempestade de Fogo e Terremoto. As correções incluem barreiras contra magia, regras de desintegração, fuga de prisões, ignição e efeitos de fissuras e colapso estrutural. Todos esses lotes permaneceram restritos aos registros `55-`; nenhum deles alterou fichas 2014.
 
 A branch `spell-contextual-rules-dec-2026` contém as atualizações editoriais adicionais e ainda aguarda compilação CI e testes funcionais. A biblioteca opcional compactada continua sendo uma proposta arquitetural, ainda não implementada.
+
+
+## Nona rodada — padronização de nomes e dados de magias
+
+Foi iniciada uma revisão de nomes PT-BR baseada no glossário inglês–português do SRD 5.1/5.2.1. Corrigidos nomes desatualizados ou literais em registros 2014 e 2024 sem fundir as edições. O nome original em inglês foi incluído como alias pesquisável nos registros ajustados.
+
+As 15 magias D&D Beyond Drops receberam traduções editoriais e mantêm o título original pesquisável. Cinco fichas 2014 tiveram as regras contextuais completadas; cinco situações da 5.5e tiveram dano, salvaguarda ou ataque movidos para os campos estruturados apropriados.
+
+Esta rodada ainda exige compilação Android e revisão manual do diff antes de ser considerada validada.

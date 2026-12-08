@@ -478,3 +478,28 @@ Fontes consultadas:
 - [D&D Beyond — Reverse Gravity, Forcecage e Fire Storm](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 - [D&D Beyond — Earthquake](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
 
+
+
+## 21. Revisão de nomes em português e preenchimento de fichas incompletas
+
+Esta rodada padroniza os nomes de magias do SRD 5.1/5.2.1 pela correspondência inglês–português do glossário de magias do Pocket DM. O glossário informa que usa a tradução licenciada em português quando disponível e registra o nome inglês para cada entrada. A biblioteca mantém 2014 e 2024 em registros separados; a padronização não funde regras entre edições.
+
+### Correções de nomenclatura
+
+- Corrigidos nomes que usavam uma tradução literal ou um rótulo antigo, incluindo **Escudo**, **Toque Necrótico**, **Luzes Dançantes**, **Prestidigitação Arcana**, **Retirada Acelerada**, **Vitalidade Vazia**, **Aprimorar Atributo**, **Passos Largos**, **Passo Sem Rastro**, **Pele-Casca**, **Escudo Ardente**, **Paralisar Pessoa**, **Paralisar Monstro**, **Reflexos**, **Nevasca**, **Destruição Divina**, **Destruição Radiante**, **Destruição Cauterizante**, **Mau Olhado**, **Palavra de Regresso**, **Dança Irresistível**, **Cárcere de Energia**, **Muralha de Energia**, **Moléstia**, **Reencarnar**, **Invocar Animais**, **Invocar Elemental** e **Invocar Feérico**.
+- Os 15 registros de D&D Beyond Drops receberam traduções editoriais em português. Como ainda não há uma tradução licenciada de referência para esses títulos no glossário SRD, o nome original em inglês foi preservado no campo `englishName`, aparece como subtítulo e continua pesquisável.
+- Os nomes em inglês dos registros padronizados também ficam guardados em `englishName`; a busca do aplicativo aceita português e inglês sem alterar o identificador persistente da magia.
+
+### Fichas completadas
+
+- Cinco magias da biblioteca 2014 que tinham nível, alcance, área, dano e/ou salvaguarda, mas não tinham regras contextualizadas no campo `mechanics`, receberam a descrição de gatilhos, alvos, consequências, objetos afetados e progressões: **Repreensão Diabólica**, **Círculo da Morte**, **Tempestade de Fogo**, **Nuvem Incendiária** e **Chuva de Meteoros**.
+- Na 5.5e, **Porta Dimensional** passou a expor separadamente o dano de força por chegada em espaço ocupado; **Sonho** agora separa salvaguarda e dano psíquico; **Danação** expõe a opção de dano adicional; **Cárcere de Energia** informa a salvaguarda de Carisma para escapar por teleporte; e **Convocar Montaria** expõe o ataque e o dano da Montaria Sobrenatural em campos próprios.
+
+### Verificação e fontes
+
+- A biblioteca conserva os IDs e os registros duplicados para não alterar referências salvas; a normalização é aplicada antes da deduplicação de exibição.
+- Glossário inglês–português do SRD: https://pocketdm.com.br/glossario/magias
+- Regras 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- Regras 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- SRD e licença: https://www.dndbeyond.com/srd
+- As traduções dos 15 D&D Beyond Drops são editoriais, não oficiais; o original permanece pesquisável.

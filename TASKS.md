@@ -52,3 +52,12 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 ## Regra de manutenção
 
 Marcar uma tarefa como concluída somente depois de validar o resultado. Não declarar a biblioteca completa enquanto houver fontes oficiais pendentes ou conteúdo não revisado.
+
+## Rodada 9 — nomes e fichas
+
+- [x] Padronizar nomes de magias identificadas da 5e/2014 e 5.5e/2024 pelo glossário inglês–português do SRD.
+- [x] Manter nome original em inglês pesquisável para os registros normalizados.
+- [x] Traduzir editorialmente as 15 magias D&D Beyond Drops e preservar o original em inglês.
+- [x] Completar o campo `mechanics` das cinco fichas 2014 sem regras contextualizadas.
+- [x] Completar campos estruturados de dano, salvaguarda, ataque e progressão nas fichas 5.5e identificadas.
+- [ ] Continuar revisão nominal e editorial de magias de suplementos que não constam do glossário SRD.

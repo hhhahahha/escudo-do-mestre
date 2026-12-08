@@ -130,6 +130,15 @@ jobs:
           grep -Fq 'nextSpellBatch24(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch25(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch26(edition)' "$SPELLS"
+          grep -Fq 'withCanonicalPtBrName' "$SPELLS"
+          grep -Fq 'englishName: String? = null' "$SPELLS"
+          grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
+          grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
+          grep -Fq '"supp-ddb-astralflood" to ("Astral Flood" to "Inundação Astral")' "$SPELLS"
+          grep -Fq '"5e-repreensao-infernal" -> copy(' "$SPELLS"
+          grep -Fq '"5e-chuva-meteoros" -> copy(' "$SPELLS"
+          grep -Fq '"55-sonho" -> copy(' "$SPELLS"
+          grep -Fq 'spell.englishName?.contains(search, true) == true' "$SPELLS"
           grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
           # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
           for spell_id in \
