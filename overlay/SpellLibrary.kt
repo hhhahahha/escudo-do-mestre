@@ -956,6 +956,49 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         "supp-xge-enemiesabound" -> result.copy(
             mechanics = "Uma criatura faz um teste de resistência de Inteligência. Em falha, ela perde a capacidade de distinguir amigos de inimigos e passa a considerar todas as criaturas como adversárias. Sempre que escolher outra criatura como alvo de um ataque, magia ou habilidade, deve selecionar aleatoriamente entre as criaturas que consegue ver dentro do alcance daquela ação. Se uma criatura provocar um ataque de oportunidade do alvo, ele deve realizá-lo se puder. No fim de cada turno do alvo, ele repete o teste de Inteligência, encerrando o efeito em sucesso."
         )
+        "supp-xge-ceremony" -> result.copy(
+            mechanics = "Ao conjurar, escolha um rito; o alvo deve permanecer a até 3 m de você durante toda a conjuração. Expiação: toque uma criatura voluntária cuja tendência mudou e faça um teste de Sabedoria (Intuição) CD 20; em sucesso, restaure a tendência original. Abençoar Água: transforme um frasco de água em água benta. Passagem à Maioridade: um humanoide jovem adulto recebe 1d4 para adicionar a um teste de atributo à escolha nas próximas 24 horas; só pode receber este benefício uma vez. Dedicação: um humanoide dedicado ao serviço de sua divindade recebe 1d4 para adicionar a um teste de resistência nas próximas 24 horas; só pode receber este benefício uma vez. Rito Fúnebre: um cadáver não pode tornar-se morto-vivo por 7 dias, exceto por Desejo. Casamento: os humanoides adultos unidos recebem +2 na CA por 7 dias enquanto estiverem a até 9 m um do outro; só podem receber o benefício novamente se ficarem viúvos."
+        )
+        "supp-xge-createhomunculus" -> result.copy(
+            damageOrHealing = "O conjurador sofre 2d4 de dano perfurante que não pode ser reduzido; o homúnculo recebe PV adicionais conforme os Dados de Vida sacrificados",
+            mechanics = "Durante a conjuração, você se corta com a adaga cravejada de joias e sofre 2d4 de dano perfurante que não pode ser reduzido por nenhum meio. Seu sangue transforma argila, cinzas e raiz de mandrágora em um homúnculo, usando as estatísticas do Livro dos Monstros. Ele é seu companheiro fiel e morre se você morrer. Ao terminar um Descanso Longo, se estiver no mesmo plano que o homúnculo, você pode gastar até metade de seus Dados de Vida: role cada dado e some seu modificador de Constituição. Seu máximo de PV é reduzido pelo total e o máximo e os PV atuais do homúnculo aumentam pelo mesmo total. Você não pode ser reduzido a menos de 1 PV. Essas alterações terminam no próximo Descanso Longo; a redução do seu máximo de PV só pode ser removida antes disso se o homúnculo morrer. Você só pode ter um homúnculo por vez; conjurar novamente enquanto ele viver falha."
+        )
+        "supp-xge-druidgrove" -> result.copy(
+            areaOfEffect = "Cubo de 9 m a 27 m de lado em área externa ou subterrânea",
+            mechanics = "A área não inclui edifícios ou outras estruturas. Você escolhe criaturas amigas e uma senha que as tornam imunes aos efeitos; a área inteira emana magia. Dissipar Magia remove apenas um efeito escolhido, e a magia termina quando todos forem removidos. Névoa Sólida: preencha qualquer número de quadrados de 1,5 m no chão com névoa que deixa a área Pesadamente Obscurecida; cada 1,5 m de movimento custa 4,5 m. Vegetação Agarradora: preencha quadrados livres de névoa com vinhas que funcionam como a magia Emaranhar. Guardiões do Bosque: anime até quatro árvores com as estatísticas de árvore desperta, sem fala; elas defendem a área, obedecem seus comandos e não podem sair dela. Efeito Adicional: escolha Rajada de Vento constante em dois locais, Crescimento de Espinhos em um local ou Muralha de Vento em dois locais. Conjurada na mesma área todos os dias por um ano, torna-se permanente até ser dissipada."
+        )
+        "supp-xge-findgreatersteed" -> result.copy(
+            areaOfEffect = "Uma montaria Grande em espaço desocupado a até 9 m",
+            mechanics = "Você invoca um espírito que assume a forma de grifo, pégaso, peryton, lobo atroz, rinoceronte ou tigre-dentes-de-sabre, usando as estatísticas da criatura escolhida. Escolha se o tipo do espírito será Celestial, Feérico ou Ínfero. Se a Inteligência da forma escolhida for 5 ou menor, ela passa a 6 e entende um idioma que você fala. Você controla a montaria em combate e pode comunicar-se telepaticamente com ela a até 1,6 km. Enquanto estiver montado, magias que tenham você como único alvo também podem afetá-la. Ela desaparece temporariamente se cair a 0 PV ou se você a dispensar com uma ação; conjurar a magia novamente a restaura com todos os PV e remove suas condições. Você não pode manter simultaneamente mais de uma montaria vinculada por esta magia ou Encontrar Montaria. Com uma ação, pode encerrar o vínculo permanentemente; quando desaparecer, a montaria deixa para trás o que estiver vestindo ou carregando."
+        )
+        "supp-xge-infestation" -> result.copy(
+            damageOrHealing = "1d6 de veneno; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
+            mechanics = "Parasitas surgem momentaneamente sobre uma criatura visível, que faz um teste de resistência de Constituição. Em falha, sofre 1d6 de dano venenoso e, se puder se mover e tiver deslocamento de pelo menos 1,5 m, move-se 1,5 m em uma direção aleatória. Role 1d4 para determinar norte, sul, leste ou oeste. Esse movimento não provoca ataques de oportunidade; se a direção estiver bloqueada, a criatura não se move. O dano aumenta nos níveis de personagem 5, 11 e 17."
+        )
+        "supp-xge-maddeningdarkness" -> result.copy(
+            areaOfEffect = "Esfera de escuridão mágica com raio de 18 m",
+            damageOrHealing = "8d8 psíquico; metade em sucesso",
+            mechanics = "A escuridão mágica se espalha de um ponto escolhido e contorna esquinas. Criaturas com Visão no Escuro não conseguem enxergar através dela; luz não mágica e luz de magias de 8º círculo ou inferior não iluminam a área. Gritos, balbucios e risadas enlouquecidas são ouvidos dentro da esfera. Sempre que uma criatura começar seu turno na área, faz um teste de Sabedoria: sofre 8d8 de dano psíquico em falha ou metade em sucesso."
+        )
+        "supp-xge-maximiliansearthengrasp" -> result.copy(
+            source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Mão de terra Média que ocupa um quadrado de 1,5 m",
+            damageOrHealing = "2d6 contundente na captura e 2d6 ao esmagar; metade do dano de esmagamento em sucesso",
+            mechanics = "Escolha um espaço desocupado no chão que possa ver dentro do alcance. Uma mão Média de terra compactada ergue-se e tenta agarrar uma criatura que esteja a até 1,5 m dela. O alvo faz um teste de Força; em falha, sofre 2d6 de dano contundente e fica Contido. Como ação, você pode esmagar a criatura contida: ela faz outro teste de Força, sofrendo 2d6 de dano em falha ou metade em sucesso. A criatura pode usar uma ação para fazer um teste de Força contra sua CD de magia e escapar. Como ação, você também pode mover a mão para outro espaço desocupado dentro do alcance ou fazê-la agarrar outra criatura; qualquer uma dessas opções libera o alvo anterior."
+        )
+        "supp-xge-mentalprison" -> result.copy(
+            damageOrHealing = "5d10 psíquico ao conjurar; 10d10 se o alvo romper a prisão ilusória",
+            mechanics = "Uma criatura visível faz um teste de resistência de Inteligência; uma criatura imune à condição Enfeitiçado é bem-sucedida automaticamente. Em sucesso, sofre 5d10 de dano psíquico e a magia termina. Em falha, sofre 5d10 e percebe uma cela ilusória perigosa ao seu redor; não consegue ver nem ouvir além dela e fica Contida. Se for retirada da ilusão, tentar realizar um ataque corpo a corpo através dela ou estender qualquer parte do corpo para fora, sofre 10d10 de dano psíquico e a magia termina."
+        )
+        "supp-xge-tollthedead" -> result.copy(
+            damageOrHealing = "1d8 necrótico; 1d12 se o alvo já estiver com PV abaixo do máximo; escala para 2, 3 e 4 dados nos níveis 5, 11 e 17",
+            mechanics = "Você aponta para uma criatura visível no alcance e o som de um sino fúnebre ecoa ao redor dela. O alvo faz um teste de resistência de Sabedoria; em falha, sofre 1d8 de dano necrótico. Se estiver com qualquer quantidade de PV abaixo do máximo, sofre 1d12 em vez disso. O dano aumenta para 2 dados no nível de personagem 5, 3 dados no nível 11 e 4 dados no nível 17, mantendo o tipo de dado determinado pela condição do alvo."
+        )
+        "supp-xge-wordofradiance" -> result.copy(
+            areaOfEffect = "Criaturas escolhidas que você possa ver a até 1,5 m",
+            damageOrHealing = "1d6 radiante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
+            mechanics = "Você profere uma palavra divina e libera luz ardente. Cada criatura à sua escolha que você possa ver a até 1,5 m faz um teste de resistência de Constituição; em falha, sofre 1d6 de dano radiante. O dano aumenta nos níveis de personagem 5, 11 e 17."
+        )
         else -> result
     }
     return result
