@@ -269,3 +269,14 @@ Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Co
 A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
 
 A PR #29 continua aberta e mergeável. A validação final depende da execução do workflow Android no commit atualizado, incluindo compilação, verificação de assinatura e empacotamento dos artefatos. Ainda permanecem pendentes testes funcionais no aplicativo e cotejo editorial literal com os livros licenciados e erratas.
+
+
+## Estado corrente — 9 de dezembro de 2026 (branch de validação)
+
+A varredura global da fonte `overlay/SpellLibrary.kt`, usando a mesma expressão do workflow Android, encontrou **872 declarações de catálogo (`s(...)` e `sp(...)`) e 872 IDs únicos**: não há declaração de magia repetida entre as bibliotecas 2014, 2024 e os registros suplementares.
+
+A limpeza preservou a separação entre 2014 e 2024. Foram consolidados os 20 pares locais identificados na biblioteca 5.5e e as 17 fichas 2014 auditadas (5+5+12), com regras corrigidas e assertions específicas. As fichas de Tasha, os três Magen e as demais criaturas invocadas também estão na branch.
+
+O argumento Kotlin de progressão da ficha 2014 de Banimento foi alinhado à assinatura `higher` do helper. A execução de PR anterior (#48373828854) falhou num commit anterior à correção; as tentativas de `push` posteriores no branch de validação não criaram jobs. Portanto, **o build/assinatura/empacotamento do head final ainda não está confirmado**. A PR #30 está aberta e sem conflitos: https://github.com/hhhahahha/escudo-do-mestre/pull/30.
+
+Ainda faltam teste funcional em dispositivo/emulador e cotejo editorial literal com livros licenciados e erratas.
