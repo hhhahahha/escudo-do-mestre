@@ -272,3 +272,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar verificações estáticas no workflow Android para proteger a separação entre as duas origens.
 - [ ] Aguardar a nova execução do workflow Android na PR #29 e confirmar APK/assinatura/artefatos.
 - [ ] Testar no aplicativo a criação, pesquisa, expansão, edição e exclusão de uma magia personalizada que tenha o mesmo nome de uma magia oficial.
+
+
+## Rodada 31 — segunda leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+- [x] Consolidar as declarações repetidas de Desintegrar, Inverter a Gravidade, Dominar Monstro, Terremoto e Tentáculos Negros.
+- [x] Comparar os campos estruturados de dano, salvaguarda, área, regras e progressão antes de remover as cópias.
+- [x] Manter uma única declaração por ID sem alterar a mecânica compartilhada entre as duas cópias.
+- [x] Ampliar as assertions para exigir uma declaração canônica e ausência da declaração secundária para cada ID.
+- [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
+- [ ] Continuar a revisão de outras duplicatas 5.5e e 5e/2014 sem misturar edições.
