@@ -224,3 +224,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Executar e validar o build Android, assinatura e artefatos desta branch.
 - [ ] Integrar a branch de auditoria à branch-base após CI bem-sucedida.
 - [ ] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
+
+
+## Rodada 28 — blocos de estatísticas das nove invocações de Tasha (9 de dezembro de 2026)
+
+- [x] Adicionar o campo opcional `statBlock` ao modelo de magia, preservando a compatibilidade com dados personalizados já salvos.
+- [x] Exibir os blocos em seção própria na ficha expandida e incluí-los na pesquisa da biblioteca.
+- [x] Completar Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
+- [x] Incluir escalonamento de CA/PV/dano, atributos, sentidos, resistências, imunidades, traços, ações e variantes de cada invocação.
+- [x] Adicionar assertions do workflow para os nove IDs, os nove títulos e a integração do novo campo.
+- [ ] Confirmar o novo build Android, assinatura e empacotamento após estes commits.
+- [ ] Integrar a PR #27 à branch-base depois da CI bem-sucedida.
+- [ ] Fazer cotejo editorial final com o exemplar licenciado de Tasha's Cauldron of Everything.
