@@ -649,3 +649,44 @@ Referências de consulta: [D&D Beyond — Spell Spotlight: New Summoning Spells]
 - [x] Assertions do workflow adicionadas para impedir remoção acidental dos 21 overrides e de metadados críticos.
 - [ ] Executar CI Android depois que esta branch for integrada à sua branch-base.
 - [ ] Resolver a precedência entre as duas versões de Lâmina do Desastre e integrar os nove blocos de estatísticas de invocação.
+
+
+## 25. Revisão individual de Explorer's Guide to Wildemount — 9 de dezembro de 2026
+
+Esta rodada cobre as **15 entradas EGW** existentes no catálogo. Todas receberam uma regra mecânica individual e foram conferidos os metadados de classe e os aliases de busca em português/inglês.
+
+### Magias cotejadas
+
+- **Estrela Negra** (*Dark Star*): esfera de até 12 m de raio, escuridão mágica, silêncio, terreno difícil, dano de força, desintegração e imunidades específicas.
+- **Favor da Fortuna** (*Fortune's Favor*): alvo voluntário, escolha entre d20s, interação com Vantagem/Desvantagem, pérola consumida e alvos adicionais por espaço.
+- **Dádiva da Alacridade** (*Gift of Alacrity*): toque, duração de 8 horas e +1d8 em iniciativa.
+- **Fissura Gravitacional** (*Gravity Fissure*): linha de 30 m, faixa lateral de 3 m, salvaguardas separadas para criaturas dentro e fora da linha, dano e progressão.
+- **Sumidouro Gravitacional** (*Gravity Sinkhole*): esfera de 6 m de raio, dano de força, atração ao centro e progressão.
+- **Objeto Imóvel** (*Immovable Object*): limite de massa, senha, supressão temporária, teste de Força, capacidade de carga e três patamares de aprimoramento.
+- **Ampliar Gravidade** (*Magnify Gravity*): esfera de 3 m, dano de força, redução de deslocamento, interação com objetos e progressão.
+- **Onda Pulsante** (*Pulse Wave*): cone de 9 m, escolha entre puxar/empurrar, dano, objetos soltos e progressão de dano/distância.
+- **Vazio Voraz** (*Ravenous Void*): esfera, área de terreno difícil, atração, salvaguarda de Força, dano e condição Contido sem salvaguarda, destruição de objetos e aniquilação.
+- **Ruptura da Realidade** (*Reality Break*): salvaguarda inicial, bloqueio de Reações, repetição por turno e os quatro resultados da tabela d10.
+- **Ferroada Debilitante** (*Sapping Sting*): salvaguarda de Constituição, dano necrótico, condição Caído e progressão do truque.
+- **Desvio Temporal** (*Temporal Shunt*): gatilho de Reação, salvaguarda de Sabedoria, interrupção de ataque/conjuração e alvos adicionais.
+- **Vínculo Essencial** (*Tether Essence*): duas salvaguardas, Desvantagem conforme a distância, cordão consumido e compartilhamento de dano/cura.
+- **Devastação Temporal** (*Time Ravage*): ampulheta consumida, dano necrótico, envelhecimento, penalidades e reversão por restauração de 9º círculo.
+- **Bolso Dimensional** (*Wristpocket*): ritual, objeto mantido na mão, limite de peso, ações para retirar/devolver e reaparecimento ao fim.
+
+### Metadados e nomes
+
+As 15 entradas já possuíam aliases PT-BR/inglês e mapeamentos de classe. Foram corrigidas as descrições de acesso aos feitiços de Dunamancia, incluindo a associação com Cronurgia ou Graviturgia conforme a magia. Os componentes materiais consumidos foram explicitados em Favor da Fortuna, Objeto Imóvel, Vínculo Essencial, Devastação Temporal e Estrela Negra.
+
+### Limites que permanecem
+
+As referências individuais consultadas são transcrições secundárias públicas. Elas permitem cotejar os campos e efeitos, mas não substituem uma revisão literal do livro licenciado. Os resumos foram redigidos de forma própria e permanecem sujeitos a cotejo editorial final com a publicação original.
+
+Referências de consulta: [Estrela Negra](https://dnd5e.wikidot.com/spell:dark-star); [Favor da Fortuna](https://dnd5e.wikidot.com/spell:fortunes-favor); [Dádiva da Alacridade](https://dnd5e.wikidot.com/spell:gift-of-alacrity); [Fissura Gravitacional](https://dnd5e.wikidot.com/spell:gravity-fissure); [Sumidouro Gravitacional](https://dnd5e.wikidot.com/spell:gravity-sinkhole); [Objeto Imóvel](https://dnd5e.wikidot.com/spell:immovable-object); [Ampliar Gravidade](https://dnd5e.wikidot.com/spell:magnify-gravity); [Onda Pulsante](https://dnd5e.wikidot.com/spell:pulse-wave); [Vazio Voraz](https://dnd5e.wikidot.com/spell:ravenous-void); [Ruptura da Realidade](https://dnd5e.wikidot.com/spell:reality-break); [Ferroada Debilitante](https://dnd5e.wikidot.com/spell:sapping-sting); [Desvio Temporal](https://dnd5e.wikidot.com/spell:temporal-shunt); [Vínculo Essencial](https://dnd5e.wikidot.com/spell:tether-essence); [Devastação Temporal](https://dnd5e.wikidot.com/spell:time-ravage); [Bolso Dimensional](https://dnd5e.wikidot.com/spell:wristpocket).
+
+### Validação desta rodada
+
+- [x] 15 IDs EGW possuem regras individualizadas no helper.
+- [x] 15 aliases PT-BR/inglês e mapeamentos de classe estão presentes.
+- [x] Componentes consumidos, CDs, progressões e efeitos por turno foram conferidos e preenchidos.
+- [x] Assertions do workflow adicionadas para proteger os 15 overrides e campos críticos.
+- [ ] Executar CI Android após integração desta branch.
