@@ -1899,16 +1899,19 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Você gasta um espaço de magia de 5º círculo para recuperar até dois espaços de magia gastos de 2º círculo ou inferior. A soma dos níveis dos espaços recuperados não pode ultrapassar o limite estabelecido pela magia."
     )
     "supp-au-spiritlantern" -> copy(
-        mechanics = mechanics ?: "Uma lanterna flutuante surge acima de sua cabeça e recolhe fragmentos das almas de criaturas que morrem nas proximidades. A lanterna tem capacidade máxima de almas e dura 10 minutos. Como Ação Bônus, você pode consumir uma alma armazenada para usar um dos efeitos da magia: ferir um inimigo, restaurar energia vital de um aliado Morto-vivo ou proteger um companheiro."
+        areaOfEffect = areaOfEffect ?: "Luz plena e penumbra em raio de 18 m",
+        mechanics = mechanics ?: "Uma lanterna espectral flutua acima de sua cabeça e emite Penumbra em um raio de 18 m por 10 minutos. Quando uma criatura morre na área iluminada, um fragmento de sua alma é absorvido pela lanterna; ela comporta até seu modificador de habilidade de conjuração em fragmentos. Como Ação Bônus, gaste um fragmento para escolher um dos efeitos: uma criatura a até 18 m faz um teste de resistência de Constituição, sofrendo 4d8 + seu modificador de habilidade de conjuração de dano necrótico em falha ou metade em sucesso; um Morto-vivo a até 18 m recupera 4d8 + o modificador de habilidade de conjuração PV; ou uma criatura aliada a até 18 m fica protegida, impondo Desvantagem nas jogadas de ataque contra ela até o início do seu próximo turno."
     )
     "supp-au-summondinosaur" -> copy(
-        mechanics = mechanics ?: "Você invoca um espírito dinossauro que assume uma das formas previstas na magia: Anquilossauro, Tricerátopo ou Tiranossauro. Use o bloco de estatísticas modular da forma escolhida e o nível do espaço para os valores escaláveis. Você pode comandar a criatura sem gastar sua ação ou ação bônus."
+        mechanics = mechanics ?: "Você invoca um espírito dinossauro em um espaço desocupado visível no alcance e escolhe a forma de Anquilossauro, Tricerátopo ou Tiranossauro; a escolha determina os traços do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua Iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; se não receber comando, usa a ação Esquivar e se desloca para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina. Ao usar um espaço superior, use o nível do espaço nos valores escaláveis do bloco de estatísticas."
     )
     "supp-au-wailofthebanshee" -> copy(
         mechanics = mechanics ?: "Você pode atingir até dez criaturas com um grito sobrenatural. Os alvos fazem o teste de resistência de Constituição indicado pela magia; o efeito causa dano e pode deixá-los Surdos. Uma criatura que tenha 50 pontos de vida ou menos é morta instantaneamente pelo efeito, conforme a regra específica da magia."
     )
     "supp-au-wavesofexhaustion" -> copy(
-        mechanics = mechanics ?: "Você emite um cone de energia necrótica de 18 m. Cada criatura na área faz um teste de resistência de Constituição; em falha, recebe um nível de Exaustão. Enquanto mantiver a Concentração, você pode usar uma Ação Mágica em turnos posteriores para emitir outra onda, acumulando níveis de Exaustão até o limite de quatro níveis imposto pela magia."
+        areaOfEffect = areaOfEffect ?: "Cone de 18 m",
+        savingThrow = "Constituição; falha: recebe 1 nível de Exaustão",
+        mechanics = mechanics ?: "Você envolve o corpo em um halo de luz cinzenta. Enquanto mantiver a Concentração, pode usar uma Ação Mágica para emitir um cone de 18 m. Cada criatura na área faz um teste de resistência de Constituição; em falha, recebe 1 nível de Exaustão. A magia não pode elevar uma criatura acima do 4º nível de Exaustão. Os níveis de Exaustão concedidos por esta magia são removidos quando ela termina."
     )
     "supp-au-inflictdoubt" -> copy(
         mechanics = mechanics ?: "Uma criatura no alcance faz um teste de resistência de Sabedoria. Em falha, fica com Desvantagem em testes de d20 enquanto a magia durar. Diferentemente de Fractured Awareness, este efeito não causa dano."
@@ -1917,23 +1920,39 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Escolha até três criaturas voluntárias no alcance. Cada alvo fica Inconsciente por até 10 minutos. Uma criatura acorda se sofrer dano ou se alguém usar uma ação para sacudi-la ou esbofeteá-la. Um alvo que permaneça dormindo durante toda a duração conclui um Descanso Curto."
     )
     "supp-au-enervation" -> copy(
-        mechanics = mechanics ?: "Um tentáculo de trevas atinge uma criatura visível no alcance. O alvo faz um teste de resistência de Destreza. Em sucesso, sofre 2d8 de dano necrótico e a magia termina. Em falha, sofre 4d8 de dano necrótico; enquanto mantiver a Concentração, você pode usar sua ação em turnos posteriores para causar automaticamente mais 4d8 de dano necrótico ao alvo. Sempre que a magia causa dano, você recupera pontos de vida iguais à metade do dano necrótico causado. A magia termina se você usar sua ação para outra coisa, se o alvo sair do alcance ou obtiver Cobertura Total."
+        damageOrHealing = "6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior",
+        savingThrow = "Destreza; sucesso: metade do dano inicial e a magia termina",
+        mechanics = mechanics ?: "Uma criatura visível no alcance faz um teste de resistência de Destreza. Em falha, sofre 6d8 de dano necrótico; em sucesso, sofre metade do dano e a magia termina. Se falhar, enquanto mantiver a Concentração, você pode usar uma Ação Bônus em turnos posteriores para causar automaticamente mais 2d8 de dano necrótico ao alvo, sem novo teste. Sempre que a magia causa dano, você recupera PV iguais à metade do dano necrótico causado. A magia termina se o alvo sair do alcance, obtiver Cobertura Total ou a Concentração acabar."
     )
     "supp-au-illusorydragon" -> copy(
         mechanics = mechanics ?: "Você manifesta um dragão ilusório sombrio em um espaço desocupado que possa ver. Criaturas hostis que o vejam quando ele aparece fazem um teste de resistência de Sabedoria ou ficam Amedrontadas. O dragão pode se mover e emitir um sopro ilusório que causa o tipo de dano escolhido; criaturas afetadas fazem o teste indicado pela magia. A ilusão pode ser reconhecida e perde eficácia contra criaturas que percebam sua natureza."
     )
+    "supp-au-powerwordpain" -> copy(
+        damageOrHealing = "6d8 de dano de força",
+        savingThrow = "Constituição para encerrar a condição Enfeitiçado ao fim do turno ou evitar a dissipação de uma magia conjurada",
+        mechanics = mechanics ?: "Uma criatura visível no alcance sofre 6d8 de dano de força. Se tiver 100 PV ou menos, também fica Enfeitiçada por até 1 minuto; se tiver mais de 100 PV, sofre apenas o dano. Enquanto Enfeitiçada, seu deslocamento não pode exceder 3 m e ela tem Desvantagem em testes de d20, exceto salvaguardas de Constituição. Quando tenta conjurar uma magia, deve primeiro passar em um teste de resistência de Constituição; em falha, a magia se dissipa sem efeito e a ação, ação bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. No fim de cada turno, o alvo repete o teste de Constituição, encerrando o efeito em sucesso."
+    )
+
     "supp-au-invulnerability" -> copy(
         mechanics = mechanics ?: "Enquanto mantiver a Concentração, você fica Imune a todo dano. A Imunidade termina imediatamente quando a magia acaba, seja ao atingir o limite de duração, perder a Concentração ou encerrá-la voluntariamente."
     )
     "supp-au-negativeenergyflood" -> copy(
-        mechanics = mechanics ?: "Energia negativa atinge uma criatura no alcance. O alvo faz um teste de resistência de Constituição e sofre dano necrótico em falha ou metade em sucesso. Se o dano reduzir uma criatura viva a 0 pontos de vida, ela se ergue como um Zumbi no início do próximo turno do conjurador. Se o alvo for um Morto-vivo, a energia em vez disso concede pontos de vida temporários conforme a magia."
+        damageOrHealing = "3d10 + 25 de dano necrótico; 3d10 PV temporários se o alvo for Morto-vivo",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = mechanics ?: "Você lança fitas de energia negativa contra uma criatura visível no alcance. Se o alvo não for Morto-vivo, faz um teste de resistência de Constituição: sofre 3d10 + 25 de dano necrótico em falha ou metade em sucesso. Um Humanoide morto por esta magia ergue-se no início do seu próximo turno como um Zumbi que segue suas ordens verbais por 24 horas; depois disso, age segundo sua natureza. Se o alvo for Morto-vivo, não sofre dano e recebe 3d10 pontos de vida temporários."
     )
     "supp-au-witherandbloom" -> copy(
         areaOfEffect = areaOfEffect ?: "Esfera de 3 m de raio",
-        damageOrHealing = damageOrHealing ?: "2d6 de dano necrótico; cura igual ao resultado de um Dado de Vida + modificador de conjuração",
-        savingThrow = "Destreza; metade do dano em sucesso",
-        mechanics = mechanics ?: "Energia de morte afeta criaturas em uma esfera de 3 m de raio. Cada criatura na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano necrótico, ou metade em sucesso. Você também pode escolher uma criatura voluntária na área para gastar um Dado de Vida; ela rola o dado e recupera pontos de vida iguais ao resultado + seu modificador de habilidade de conjuração."
+        damageOrHealing = "3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto + modificador de conjuração",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = mechanics ?: "Escolha criaturas na esfera de 3 m de raio. Cada alvo faz um teste de resistência de Constituição; sofre 3d6 de dano necrótico em falha ou metade em sucesso. Plantas não mágicas na área murcham. Você também escolhe uma criatura na área para gastar um Dado de Vida não gasto; ela rola o dado e recupera PV iguais ao resultado + seu modificador de habilidade de conjuração. O modificador é adicionado apenas uma vez, mesmo quando a magia é aprimorada."
     )
+    "supp-au-transfix" -> copy(
+        savingThrow = "Carisma; falha: fica Enfeitiçado e Incapacitado",
+        damageOrHealing = "4d8 de dano psíquico quando o alvo se aproxima a 1,5 m ou termina o turno nessa distância",
+        mechanics = mechanics ?: "Escolha uma criatura visível no alcance. Ela faz um teste de resistência de Carisma; em falha, fica Enfeitiçada e Incapacitada pela sua presença sobrenatural. Enquanto estiver afetada, se entrar a até 1,5 m de você ou terminar o turno nessa distância, sofre 4d8 de dano psíquico. O efeito dura enquanto você mantiver a Concentração, até o limite indicado pela magia."
+    )
+
     else -> this
 }
 
