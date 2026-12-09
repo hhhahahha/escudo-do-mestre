@@ -249,3 +249,12 @@ Foram consolidadas as duplicatas 2014 de Banimento, Piscar, Clarividência, Comu
 As regras foram cotejadas com o Basic Rules/SRD 5.1 oficial: Banimento ganhou o retorno correto do alvo e progressão; Piscar passou a refletir o retorno ao espaço escolhido e os limites de percepção/interação no Etéreo; Clarividência passou a usar 1,6 km e componentes de foco específicos; Comunhão recebeu o limite de conhecimento, respostas e chance cumulativa de não resposta; Conjurar Animais recebeu o comportamento completo, desaparecimento e progressão por espaços superiores.
 
 O workflow agora exige uma única declaração por ID e verifica os detalhes críticos. O build da consolidação prévia 5.5e (workflow 48372433496) passou; este lote 2014 ainda depende de CI própria.
+
+
+## Atualização — segunda leva de deduplicação e correção 2014 (9 de dezembro de 2026)
+
+Foram consolidados cinco IDs adicionais da biblioteca 2014: Desintegrar, Nuvem Incendiária, Terremoto, Compulsão e Conjurar Elemental. As correções não foram feitas apenas por comparação entre cópias: as regras foram cotejadas com as descrições do Basic Rules/SRD 5.1 da Wizards/D&D Beyond.
+
+As correções críticas são: sucesso na salvaguarda de Desintegrar evita o dano; Nuvem Incendiária usa Destreza e tem gatilhos ao surgir, entrar ou terminar o turno na área; Terremoto é Evocação e inclui salvaguardas de Constituição para concentração e Destreza para queda/fissuras, além dos danos estruturais; Compulsão inclui sucesso automático de criaturas que não podem ser Enfeitiçadas; Conjurar Elemental recebe os componentes específicos de cada elemento, ND, comportamento e progressão por espaço.
+
+O workflow passou a exigir uma declaração única por ID e verificar os efeitos críticos. A validação do commit atual permanece pendente até conclusão da CI Android.
