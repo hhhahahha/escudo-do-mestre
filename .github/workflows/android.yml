@@ -144,6 +144,14 @@ jobs:
           grep -Fq '6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior' "$SPELLS"
           grep -Fq '3d10 + 25 de dano necrótico' "$SPELLS"
           grep -Fq '3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto' "$SPELLS"
+          # Exigir revisão mecânica individual para as 21 entradas Tasha's Cauldron of Everything.
+          for spell_id in supp-tce-bladeofdisaster supp-tce-boomingblade supp-tce-dreamoftheblueveil supp-tce-greenflameblade supp-tce-intellectfortress supp-tce-lightninglure supp-tce-mindsliver supp-tce-spiritshroud supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead supp-tce-swordburst supp-tce-tashascausticbrew supp-tce-tashasmindwhip supp-tce-tashasotherworldlyguise; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual de Tasha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bruxo (Patrono Abissal; somente forma Água)' "$SPELLS" || { echo "::error::Opção Água do Patrono Abissal em Invocar Elemental ausente"; exit 1; }
+          grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
+          grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
