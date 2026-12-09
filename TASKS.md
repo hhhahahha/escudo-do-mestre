@@ -304,3 +304,16 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions para uma declaração por ID e para os campos mecânicos combinados.
 - [ ] Validar o commit atual por CI Android, assinatura e empacotamento.
 - [ ] Prosseguir a limpeza de duplicatas restantes na biblioteca 2014.
+
+
+## Rodada 34 — primeira leva de deduplicação D&D 5e 2014 (9 de dezembro de 2026)
+
+- [x] Consolidar Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais na biblioteca 2014.
+- [x] Atualizar Banimento com retorno ao espaço original/mais próximo, banimento extraplanar permanente após a duração integral e progressão por nível do espaço.
+- [x] Atualizar Piscar com limites de percepção e interação no Plano Etéreo e escolha/fallback do espaço de retorno.
+- [x] Corrigir alcance, foco e sensor de Clarividência.
+- [x] Completar perguntas, respostas, conhecimento divino e chance cumulativa de silêncio em Comunhão.
+- [x] Completar opções por ND, comportamento, iniciativa, duração e progressão de Conjurar Animais.
+- [x] Adicionar assertions de uma declaração por ID e dos campos críticos.
+- [ ] Validar CI Android do commit atual, assinatura e empacotamento.
+- [ ] Continuar a revisão dos grupos duplicados restantes da edição 2014.
