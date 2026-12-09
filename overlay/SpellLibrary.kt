@@ -2236,6 +2236,50 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparece no bloco de estatísticas."
     )
 
+
+    // Acquisitions Incorporated — revisão individual das sete entradas do catálogo.
+    "supp-ai-distortvalue" -> copy(
+        areaOfEffect = "Um objeto de até 30 cm de lado tocado",
+        mechanics = "Você altera a aparência de um objeto que não tenha mais de 30 cm de lado, fazendo seu valor percebido dobrar por meio de adornos e polimento ilusórios, ou cair à metade por meio de arranhões, amassados e outros defeitos ilusórios. Uma criatura que examine o objeto pode discernir seu valor verdadeiro com um teste de Inteligência (Investigação) contra sua CD para evitar suas magias.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o tamanho máximo do objeto aumenta em 30 cm para cada nível do espaço acima do 1º."
+    )
+    "supp-ai-fastfriends" -> copy(
+        areaOfEffect = "Um Humanoide que possa ver, ouvir e compreender você a até 9 m; alvos adicionais por espaço superior",
+        savingThrow = "Sabedoria; repetição se a tarefa puder causar dano ou contrariar atividades/desejos normais",
+        mechanics = "Escolha um Humanoide no alcance que possa ver e ouvir você e que possa compreendê-lo. O alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você e passa a realizar, de maneira amigável e da melhor forma possível, os serviços ou atividades que solicitar. Quando uma tarefa termina ou você encerra a tarefa atual, pode definir outra. Se a atividade puder causar dano ao alvo ou contrariar suas atividades e desejos normais, ele pode repetir o teste de Sabedoria para encerrar o efeito; faz esse teste com Vantagem se você ou seus companheiros estiverem lutando contra ele. Se a atividade resultar em morte certa, a magia termina. Quando a magia acaba, o alvo sabe que foi Enfeitiçado por você.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, escolha uma criatura adicional para cada nível do espaço acima do 3º."
+    )
+    "supp-ai-giftofgab" -> copy(
+        components = "V, S, R (taxa de 2 PO)",
+        areaOfEffect = "Criaturas escolhidas a até 1,5 m de você",
+        mechanics = "Você conjura esta magia como Reação quando fala com outra criatura. Escolha qualquer número de criaturas a até 1,5 m de você. Cada alvo esquece tudo o que você disse nos últimos 6 segundos e passa a lembrar que você disse exatamente as palavras pronunciadas como componente verbal da magia. Não há teste de resistência. A taxa de realeza de 2 PO deve estar com você para conjurar a magia; a regra geral de componentes de realeza aplica-se."
+    )
+    "supp-ai-incitegreed" -> copy(
+        components = "V, S, M (uma gema no valor mínimo de 50 PO)",
+        areaOfEffect = "Qualquer número de criaturas que possam ver você a até 9 m",
+        savingThrow = "Sabedoria; repetição ao final de cada turno do alvo",
+        mechanics = "Ao conjurar, apresente a gema usada como componente material e escolha qualquer número de criaturas no alcance que possam ver você. Cada alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você até a magia terminar ou até você ou seus companheiros fazerem algo nocivo contra ele. Enquanto Enfeitiçado, o alvo só pode usar seu deslocamento para se aproximar de você por um caminho seguro. Quando estiver a até 1,5 m de você, não pode se mover e apenas encara avidamente a gema. No final de cada um dos turnos do alvo, ele pode repetir o teste de Sabedoria, encerrando o efeito em sucesso."
+    )
+    "supp-ai-jimsglowingcoin" -> copy(
+        components = "S, M (uma moeda), R (taxa de 2 PO)",
+        areaOfEffect = "Criaturas escolhidas que você possa ver a até 9 m da moeda",
+        savingThrow = "Sabedoria; sucesso evita a distração",
+        mechanics = "Você arremessa a moeda usada como componente material para um ponto no alcance. A moeda brilha como se estivesse sob o efeito da magia Luz. Cada criatura à sua escolha que você possa ver a até 9 m da moeda faz um teste de resistência de Sabedoria; em falha, fica Distraída pela duração, sofrendo Desvantagem em testes de Sabedoria (Percepção) e em rolagens de Iniciativa. A taxa de realeza de 2 PO deve estar com você para conjurar a magia; a regra geral de componentes de realeza aplica-se."
+    )
+    "supp-ai-jimsmagicmissile" -> copy(
+        components = "V, S, R (taxa de 1 PO por nível do espaço)",
+        damageOrHealing = "Cada dardo causa 2d4 de dano de força; acerto crítico causa 5d4; resultado 1 em qualquer ataque causa 1 de dano de força por dardo ao conjurador",
+        attack = "Três ataques mágicos à distância separados, cada um contra uma criatura visível a até 36 m",
+        mechanics = "Você cria três dardos mágicos retorcidos e faz um ataque mágico à distância para cada dardo contra uma criatura que possa ver no alcance. Cada acerto causa 2d4 de dano de força. Em acerto crítico, o dardo causa 5d4 de dano de força, em vez de dobrar os dados normalmente. Se qualquer ataque dos dardos resultar em 1 no d20, todos os dardos erram seus alvos e explodem diante de você, causando 1 de dano de força por dardo a você. A taxa de realeza é de 1 PO por nível do espaço usado; você precisa ter o valor em mãos para conjurar a magia.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, cria um dardo adicional e a taxa de realeza aumenta em 1 PO para cada nível do espaço acima do 1º. A quantidade de dardos no total é igual ao nível do espaço + 2."
+    )
+    "supp-ai-motivationalspeech" -> copy(
+        areaOfEffect = "Até cinco criaturas que possam ouvir você a até 18 m",
+        damageOrHealing = "5 PV temporários por criatura; +5 PV temporários por nível de espaço acima do 3º",
+        mechanics = "Você dirige um discurso inspirador a até cinco criaturas no alcance que possam ouvi-lo. Cada criatura escolhida recebe 5 PV temporários e tem Vantagem em testes de resistência de Sabedoria enquanto a magia durar. Além disso, quando uma criatura afetada é atingida por um ataque, ela tem Vantagem na próxima jogada de ataque que fizer. Para cada criatura, a magia termina assim que ela perde os PV temporários concedidos por esta magia.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, os PV temporários concedidos aumentam em 5 para cada nível do espaço acima do 3º."
+    )
+
     else -> this
 }
 
