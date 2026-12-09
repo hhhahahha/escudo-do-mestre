@@ -197,7 +197,9 @@ jobs:
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante permaneceu: $spell_id"; exit 1; }
           done
           grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
-          grep -Fq 'água benta e diamantes no valor de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira incompleto"; exit 1; }
+          grep -Fq 'V, S, M (diamantes no valor de 25.000 PO ou mais, consumidos)' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2024 incorreto"; exit 1; }
+          grep -Fq 'V, S, M (um pouco de água benta e diamantes no valor mínimo de 25.000 PO, consumidos)' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2014 incorreto"; exit 1; }
+          grep -Fq 'cura contágios mágicos e remove quaisquer maldições que afetavam a criatura ao morrer' "$SPELLS" || { echo "::error::Efeito de cura da Ressurreição Verdadeira 2024 incompleto"; exit 1; }
           grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
