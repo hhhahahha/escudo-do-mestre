@@ -1108,3 +1108,24 @@ Foram consolidados cinco pares adicionais de declarações repetidas:
 - [ ] Continuar a auditoria de duplicatas 2014.
 
 Esta rodada é a quarta de consolidação da biblioteca 5.5e. A conclusão é limitada aos 20 pares identificados e tratados nesta série, não a toda e qualquer duplicação histórica do catálogo.
+
+
+## 40. Primeira leva de deduplicação da biblioteca D&D 5e 2014 — 9 de dezembro de 2026
+
+Foram consolidados cinco IDs 2014, preservando uma única declaração por magia:
+
+- **Banimento:** retorno do alvo nativo do plano ao espaço original ou mais próximo livre; alvo de outro plano retorna ao plano natal e, se a magia acabar antes de um minuto, reaparece; concentração integral impede seu retorno. Incluída a progressão que afeta uma criatura adicional por nível do espaço acima do 4º.
+- **Piscar:** retorno no início do turno e ao término da magia em espaço livre visível a até 3 m do local onde desapareceu; se não houver espaço, retorno ao espaço desocupado mais próximo, com desempate aleatório. Incluídos os limites sensoriais e de interação enquanto no Plano Etéreo e o encerramento como ação.
+- **Clarividência:** alcance ajustado para uma milha (1,6 km); foco de pelo menos 100 PO com chifre cravejado para audição ou olho de vidro para visão; sensor em local familiar ou evidente, visão/audição selecionável e alternável como ação, possibilidade de ser visto por criaturas capazes de perceber o sensor.
+- **Comunhão:** incenso e frasco de água benta ou profana; até três perguntas de sim/não antes do fim da magia; respostas corretas, resposta incerta quando a informação ultrapassa o conhecimento da entidade e chance cumulativa de 25% de ausência de resposta por conjuração adicional antes do próximo Descanso Longo.
+- **Conjurar Animais:** escolhas de uma besta ND 2 ou menor, duas ND 1, quatro ND 1/2 ou oito ND 1/4; espíritos feéricos amistosos, iniciativa em grupo, comandos verbais, defesa sem comando, desaparecimento a 0 PV/fim da magia e progressão em espaços de 5º/7º/9º círculo.
+
+### Integridade e validação
+
+- [x] Uma declaração `sp(...)` por ID.
+- [x] Nenhuma chamada secundária `s(...)` remanescente para os cinco IDs.
+- [x] Assertions para detalhes de Comunhão, Clarividência e progressão de Conjurar Animais.
+- [ ] Novo build Android, assinatura e empacotamento concluídos.
+- [ ] Revisar os demais grupos duplicados 2014.
+
+Fontes oficiais de referência: [Basic Rules 2014 — Banimento](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Piscar](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Clarividência](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Comunhão](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) e [Conjurar Animais](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Os detalhes foram cotejados nas descrições individuais dessas magias.
