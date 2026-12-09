@@ -960,7 +960,6 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-desfoque" to ("Blur" to "Turvar"),
     "5e-aceleracao" to ("Haste" to "Celeridade"),
     "5e-contramagica" to ("Counterspell" to "Contramagia"),
-)
     "55-aceleracao" to ("Haste" to "Celeridade"),
     "55-contramagica" to ("Counterspell" to "Contramagia"),
     "5e-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
@@ -1058,6 +1057,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
     "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
+)
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
