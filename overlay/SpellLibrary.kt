@@ -1828,7 +1828,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-spellfireflare" to ("Spellfire Flare" to "Clarão de Fogo Mágico"),
     "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
-    "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
+    "supp-frhof-wardaway" to ("Wardaway" to "Afastamento"),
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
@@ -2528,6 +2528,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     )
     "supp-frhof-conjureconstructs" -> copy(
         range = "18 m",
+        components = "V, S, M (uma engrenagem de latão)",
         areaOfEffect = "Espíritos construtos em um espaço desocupado visível no alcance",
         damageOrHealing = "3d6 de dano de força ou 1d6 + modificador de conjuração em pontos de vida temporários",
         savingThrow = "Destreza; metade do dano de força em sucesso",
@@ -2574,7 +2575,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         areaOfEffect = "Mote luminoso acima de você; ataque a até 36 m",
         damageOrHealing = "4d10 + modificador de habilidade de conjuração de dano de força ou radiante",
         attack = "Ataque mágico à distância como Ação Bônus",
-        mechanics = "Um mote luminoso flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Luz Fraca por mais 1,5 m. Ao conjurar e, depois, como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você recebe Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha você como único alvo, pode usar uma Reação para refletir a magia contra o conjurador original; o conjurador passa a ser o alvo e faz a salvaguarda contra a CD da magia dele."
+        mechanics = "Um mote luminoso flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Luz Fraca por mais 1,5 m. Ao conjurar e, depois, como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você recebe Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha você como único alvo e não crie uma área de efeito, pode usar uma Reação para refletir a magia contra o conjurador original; o conjurador passa a ser o alvo e faz a salvaguarda contra a CD da magia dele."
     )
     "supp-frhof-laeralssilverlance" -> copy(
         range = "Pessoal (linha de 36 m por 1,5 m)",
@@ -2629,7 +2630,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     "supp-efa-homunculusservant" -> copy(
         castingTime = "1 hora ou Ritual",
         range = "3 m",
-        components = "V, S, M (uma gema no valor mínimo de 100 PO; consumida)",
+        components = "V, S, M (uma gema no valor mínimo de 100 PO)",
         areaOfEffect = "Um Homúnculo Servo Minúsculo em espaço desocupado no alcance",
         damageOrHealing = "PV: 5 + 5 por nível do espaço; Ataque Força: 1d6 + nível do espaço de dano de força",
         attack = "Ataque Força corpo a corpo (alcance 1,5 m) ou à distância (alcance 9 m); bônus igual ao seu modificador de ataque mágico",
