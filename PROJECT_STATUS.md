@@ -268,7 +268,7 @@ Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Co
 
 A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
 
-A PR #29 continua aberta e mergeável. A validação final depende da execução do workflow Android no commit atualizado, incluindo compilação, verificação de assinatura e empacotamento dos artefatos. Ainda permanecem pendentes testes funcionais no aplicativo e cotejo editorial literal com os livros licenciados e erratas.
+A PR #29 foi encerrada como supersedida. A PR #30 está aberta contra a `main`, sem conflitos estruturais. A varredura global da branch de validação encontrou 872 declarações e 872 IDs únicos. A compilação do head final ainda não está confirmada: as execuções recentes de push terminaram sem jobs, e a última execução real de PR utilizou um commit anterior à correção do argumento `higher` de Banimento. Permanecem pendentes a CI Android do head atual, os testes funcionais no aplicativo e o cotejo editorial literal com livros licenciados e erratas.
 
 
 ## Estado corrente — 9 de dezembro de 2026 (branch de validação)
@@ -280,3 +280,12 @@ A limpeza preservou a separação entre 2014 e 2024. Foram consolidados os 20 pa
 O argumento Kotlin de progressão da ficha 2014 de Banimento foi alinhado à assinatura `higher` do helper. A execução de PR anterior (#48373828854) falhou num commit anterior à correção; as tentativas de `push` posteriores no branch de validação não criaram jobs. Portanto, **o build/assinatura/empacotamento do head final ainda não está confirmado**. A PR #30 está aberta e sem conflitos: https://github.com/hhhahahha/escudo-do-mestre/pull/30.
 
 Ainda faltam teste funcional em dispositivo/emulador e cotejo editorial literal com livros licenciados e erratas.
+
+
+## Estado corrente — PR #30 (9 de dezembro de 2026)
+
+A branch de validação é `validation/supplement-audit-current-2026-12-09`. A PR #30 é a única proposta ativa para integrar a auditoria suplementar e as correções das bibliotecas na `main`; a PR #29 foi encerrada como supersedida.
+
+A fonte atual tem 872 declarações de catálogo e 872 IDs únicos. O argumento Kotlin de progressão de Banimento está alinhado à assinatura `higher` de `nextSpellBatch`. A última execução de PR que chegou à etapa de compilação ainda usava o commit anterior a essa correção; os pushes posteriores do branch de validação não criaram jobs. Portanto, APK, assinatura e pacote-fonte do head atual ainda não estão confirmados.
+
+Não integrar na `main` até obter CI real aprovada e completar testes funcionais em aplicativo/dispositivo. O cotejo editorial literal com livros licenciados e erratas também permanece pendente.
