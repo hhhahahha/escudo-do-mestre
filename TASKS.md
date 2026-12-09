@@ -224,7 +224,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Executar e validar compilação, assinatura e artefatos da auditoria suplementar na branch de conteúdo (workflows 48368367763 e 48370105097).
 - [x] Integrar a PR #27 à branch-base de conteúdo após CI bem-sucedida.
 - [x] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
-- [ ] Integrar a consolidação à main após a CI mais recente da PR #29.
+- [ ] Integrar a consolidação à main após a CI Android do head atual da PR #30.
 
 
 ## Rodada 28 — blocos de estatísticas das nove invocações de Tasha (9 de dezembro de 2026)
@@ -270,7 +270,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Separar a chave de deduplicação por origem (catálogo oficial ou magia personalizada), evitando que uma magia personalizada com nome igual a uma magia oficial desapareça da lista.
 - [x] Ao salvar uma magia personalizada, expandir a própria entrada personalizada, e não a entrada oficial homônima.
 - [x] Adicionar verificações estáticas no workflow Android para proteger a separação entre as duas origens.
-- [ ] Aguardar a nova execução do workflow Android na PR #29 e confirmar APK/assinatura/artefatos.
+- [ ] Aguardar uma execução Android com job real no head atual da PR #30 e confirmar APK/assinatura/artefatos.
 - [ ] Testar no aplicativo a criação, pesquisa, expansão, edição e exclusão de uma magia personalizada que tenha o mesmo nome de uma magia oficial.
 
 
@@ -358,3 +358,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Obter uma execução CI Android com job real sobre o head atual da PR #30, incluindo APK assinado e artefatos.
 - [ ] Testar a criação, pesquisa, expansão, edição e exclusão de magias personalizadas no aplicativo.
 - [ ] Fazer cotejo literal final com exemplares licenciados e erratas.
+
+
+## Rodada 38 — consolidação do estado de integração (9 de dezembro de 2026)
+
+- [x] Encerrar a PR #29 como supersedida.
+- [x] Manter a PR #30 como proposta única de integração para `main`.
+- [x] Confirmar a auditoria global de 872 declarações e 872 IDs únicos.
+- [x] Corrigir o argumento Kotlin de progressão de Banimento para `higher`.
+- [ ] Obter CI Android com job real sobre o head atual da PR #30, incluindo compilação, assinatura e empacotamento.
+- [ ] Testar o fluxo no aplicativo/dispositivo e concluir cotejo editorial literal com as fontes licenciadas.
