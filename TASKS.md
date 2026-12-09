@@ -367,3 +367,16 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Obter uma execução Android verde após as alterações mais recentes.
 
 Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+
+## Comparação da branch contextual e correções finais 2014/2024 — 9 de dezembro de 2026
+
+- [x] Comparar a branch spell-contextual-rules-dec-2026 com a branch de integração antes de mesclar.
+- [x] Confirmar divergência: 39 commits exclusivos nela e 79 commits que ela não contém; não mesclar integralmente.
+- [x] Comparar os registros canônicos: 36 IDs têm diferenças de conteúdo (21 da biblioteca 2014 e 15 da 5.5e); nenhum ID exclusivo foi adicionado ou removido pela comparação.
+- [x] Preservar a biblioteca de integração, que tem 867 declarações e nenhum ID repetido, em vez de reintroduzir as 42 declarações extras da branch antiga.
+- [x] Corrigir Ressurreição Verdadeira 2024: componente somente diamantes de 25.000 PO ou mais; cura contágios mágicos, sem importar a cura de todas as doenças da edição 2014; detalhar órgãos/membros e criação de novo corpo.
+- [x] Corrigir Ressurreição Verdadeira 2014: manter água benta e diamantes consumidos; registrar alma livre e disposta, cura de doenças, remoção de maldições, restauração não-morta-viva e criação de novo corpo.
+- [x] Corrigir Explosão Solar 2024 para usar somente um pedaço de pedra-do-sol; manter fogo e pedra-do-sol na ficha 2014.
+- [x] Adicionar assertions CI para componentes e efeitos distintos das duas edições.
+- [ ] Obter uma execução Android verde no commit atual e testar o APK em dispositivo/emulador.
+- [ ] Continuar o cotejo editorial das demais fichas 5.5e com o SRD 5.2.1 e as fontes licenciadas dos suplementos.
