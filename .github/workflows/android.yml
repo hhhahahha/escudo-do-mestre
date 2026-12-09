@@ -222,6 +222,7 @@ jobs:
           grep -Fq 'criaturas que não podem ser Enfeitiçadas têm sucesso automático' "$SPELLS" || { echo "::error::Imunidade a Encantamento em Compulsão ausente"; exit 1; }
           grep -Fq 'enxofre e fósforo para fogo, ou água e areia para água' "$SPELLS" || { echo "::error::Componentes elementais de Conjurar Elemental incompletos"; exit 1; }
           grep -Fq 'o elemental não desaparece: você perde o controle' "$SPELLS" || { echo "::error::Perda de controle de Conjurar Elemental ausente"; exit 1; }
+          grep -Fq 'higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."' "$SPELLS" || { echo "::error::Parâmetro/escala de Banimento 2014 incorreto ou ausente"; exit 1; }
           # Auditoria integral de IDs oficiais: uma única declaração de catálogo por magia.
           python3 - "$SPELLS" <<'PY'
           import collections
