@@ -203,6 +203,16 @@ jobs:
           done
           grep -Fq 'Bloco de Estatísticas — Familiar de Batalha' "$SPELLS" || { echo "::error::Bloco do Familiar de Batalha ausente"; exit 1; }
           grep -Fq 'Bloco de Estatísticas — Espírito Vegetal' "$SPELLS" || { echo "::error::Bloco do Espírito Vegetal ausente"; exit 1; }
+          # Exigir revisão individual para as 19 magias de Forgotten Realms: Heroes of Faerûn.
+          for spell_id in supp-frhof-alustrielsmooncloak supp-frhof-backlash supp-frhof-bladeofdisaster supp-frhof-cacophonicshield supp-frhof-conjureconstructs supp-frhof-deatharmor supp-frhof-deryanshelpfulhomunculi supp-frhof-dirge supp-frhof-doomtide supp-frhof-elminsterseffulgentspheres supp-frhof-elminsterselusion supp-frhof-holystarofmystra supp-frhof-laeralssilverlance supp-frhof-simbulssynostodweomer supp-frhof-songalselementalsuffusion supp-frhof-spellfireflare supp-frhof-spellfirestorm supp-frhof-sylunesviper supp-frhof-wardaway; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FRHOF ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '10d6 de dano de força por acerto' "$SPELLS" || { echo "::error::Dano 2024 de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'preferredEdition = group.firstOrNull { it.id == "supp-frhof-bladeofdisaster" }' "$SPELLS" || { echo "::error::Precedência da versão FRHOF 2024 na deduplicação ausente"; exit 1; }
+          grep -Fq 'três pérolas negras de Pandemônio' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Maré da Ruína ausente"; exit 1; }
+          grep -Fq 'safira-estrela azul no valor mínimo de 25.000 PO' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Tempestade de Fogo ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Homúnculo Servo' "$SPELLS" || { echo "::error::Bloco de estatísticas do Homúnculo Servo ausente"; exit 1; }
+          grep -Fq 'supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Regra individual do Servo Homúnculo ausente"; exit 1; }
           grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
           grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
