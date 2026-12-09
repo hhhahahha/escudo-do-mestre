@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
-**Revisado em:** 8 de dezembro de 2026  
-**Versão-base em `main`:** EDM2.0 v1.98 / versionCode 99  
+**Revisado em:** 9 de dezembro de 2026  
+**Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
 **Candidata em revisão:** EDM2.0 v1.99 / versionCode 100  
-**Último build confirmado em `main`:** workflow #303, sucesso (v1.98)  
-**Último merge documentado em `main`:** `45dd64aacbaaeff52ed0e9152164c4509a4ba37c` (PR #18)
+**Último build confirmado em `main`:** workflow #305, sucesso (v1.99)  
+**Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após PR #20)
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -94,3 +94,17 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Atualizar overlay, nota de versão, assertions do CI e versionCode/versionName para v1.99 / 100.
 - [ ] Integrar a atualização e validar o APK assinado e o pacote de projeto-fonte no workflow Android.
 - [ ] Prosseguir a revisão editorial das demais magias 5.5e após a validação.
+
+
+## Rodada 13 — regras suplementares e nomenclatura (9 de dezembro de 2026)
+
+- [x] Criar branch isolada `fix/spell-library-content-audit-2026-12-09`, baseada na `main`.
+- [x] Acrescentar `withCompletedSupplementMechanics()` ao pipeline do catálogo.
+- [x] Adicionar regras mecânicas individualizadas a 18 registros de *Arcana Unleashed*.
+- [x] Ampliar o mapa inglês/PT-BR para 291 pares, preservando os IDs persistentes e a busca em inglês.
+- [x] Padronizar nomes do SRD nas duas edições, incluindo Celeridade, Contramagia, Convocar Relâmpagos, Portal, Âncora Planar, Transição Planar, Forma Etérea, Bolha Ácida, Rajada Prismática, Chuva de Meteoros, Névoa Mortal, Malogro e Muralha de Energia.
+- [x] Manter as versões 2014/2024 separadas e preservar as fichas personalizadas.
+- [ ] Revisar individualmente as regras restantes de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn* contra o texto integral das fontes.
+- [ ] Integrar a branch e confirmar build Android, assinatura e pacote do projeto-fonte.
+- [ ] Executar testes funcionais de pesquisa por PT-BR/inglês, expansão de ficha, deduplicação e campos estruturados.
+- [ ] Continuar a limpeza dos 50 grupos/48 declarações excedentes sem fundir regras de edições diferentes.
