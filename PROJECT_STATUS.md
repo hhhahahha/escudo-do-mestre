@@ -155,3 +155,10 @@ A branch permanece sem build Android confirmado até integração e execução d
 A branch atual acrescenta regras individualizadas às três magias BMT. A ficha do Espírito da Morte agora inclui o bloco completo do Espírito Ceifador, que faltava para que o conjurador pudesse usar a invocação sem consultar um segundo registro externo. As outras duas magias receberam seus gatilhos, danos, salvaguardas e progressões.
 
 As alterações ainda aguardam integração e CI Android.
+
+
+## Continuidade da auditoria — suplementos menores
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` agora inclui revisão individual de dez magias provenientes de *Guildmasters' Guide to Ravnica*, *Astral Adventurer's Guide*, *Icewind Dale: Rime of the Frostmaiden*, *Lost Laboratory of Kwalish* e *Planescape: Adventures in the Multiverse*. Os efeitos, componentes, condições, destinos, progressões e classes foram documentados, e o workflow protege os dez registros.
+
+Criar Magen ainda depende dos blocos de estatísticas separados de Demos, Galvan e Hypnos Magen. A branch não foi integrada e ainda não possui build Android confirmado.
