@@ -1174,3 +1174,17 @@ A revisão individual foi aprofundada contra o SRD 2014 em pontos que tinham per
 A anotação anterior desta auditoria que descrevia Globo de Invulnerabilidade como sem Concentração foi superada e está corrigida no catálogo. Fonte de conferência: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
 
 Estado estrutural da biblioteca: 867 chamadas de catálogo, nenhum ID repetido. Build Android no commit atual ainda pendente.
+
+## Comparação da branch contextual e auditoria de componentes 2014/2024 — 9 de dezembro de 2026
+
+A branch spell-contextual-rules-dec-2026 não foi integrada automaticamente: ela está divergente da branch atual (39 commits exclusivos e 79 commits de diferença no sentido inverso), contém 42 declarações de catálogo extras e não adiciona IDs únicos. A comparação dos registros canônicos encontrou diferenças de conteúdo em 36 IDs: 21 IDs 2014 e 15 IDs 5.5e. O código atual foi mantido como base por já incluir as deduplicações e as correções posteriores.
+
+Correções adicionais verificadas em fonte oficial:
+- **Ressurreição Verdadeira 2014:** componente com água benta e diamantes consumidos; a alma precisa estar livre e disposta; cura doenças, neutraliza venenos, remove maldições, substitui órgãos/membros e pode fornecer novo corpo.
+- **Ressurreição Verdadeira 2024:** componente com diamantes no valor de 25.000 PO ou mais, sem água benta; cura contágios mágicos, não importa a cláusula 2014 de curar todas as doenças; substitui órgãos e membros e pode fornecer novo corpo após pronunciar o nome.
+- **Explosão Solar 2014:** fogo e um pedaço de pedra-do-sol.
+- **Explosão Solar 2024:** somente um pedaço de pedra-do-sol.
+
+As assertions de CI foram atualizadas para rejeitar a mistura entre essas edições. Fontes: [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection), [Sunburst 2024](https://www.dndbeyond.com/spells/2619123-sunburst).
+
+Estado estático: 867 chamadas de catálogo, 867 IDs únicos e zero duplicatas. Build Android atual e teste funcional em dispositivo continuam pendentes.
