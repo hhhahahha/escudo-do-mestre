@@ -3653,7 +3653,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Você tenta enviar uma criatura que possa ver para outro plano.",
             save = "Carisma; falha: o alvo é banido.",
             mechanics = "Uma criatura nativa do plano atual é enviada a um semiplano inofensivo e fica Incapacitada; permanece lá até a magia terminar, quando reaparece no espaço que deixou ou no espaço desocupado mais próximo. Uma criatura nativa de outro plano retorna ao seu plano natal; se a magia terminar antes de 1 minuto, reaparece no espaço que deixou ou no espaço desocupado mais próximo. Se a Concentração durar o minuto completo, a criatura extraplanar não retorna.",
-            up = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."),
+            higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."),
         sp("5e-sinal-de-esperanca", "Sinal de Esperança", 3, "Abjuração", "1 ação", "9 m",
             "V, S", "Concentração, até 1 minuto", "Clérigo",
             "Você concede esperança e resistência espiritual a criaturas escolhidas.",
