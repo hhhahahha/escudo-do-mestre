@@ -606,3 +606,21 @@ Esses valores foram conferidos com referências de regras da edição 2024 para 
 Após o merge do PR #21, o workflow #306 passou pela extração e pelas assertions estáticas, mas falhou em `:app:compileReleaseKotlin`. A inspeção dos logs identificou que `overlay/SpellLibrary.kt` continha um segundo bloco extenso de declarações anexado ao primeiro, causando imports e símbolos duplicados. O erro não era causado pelas 20 regras mecânicas em si.
 
 A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o bloco repetido e preserva a segunda cópia completa da fonte, que contém as alterações do PR #21. A verificação estática atual confirma uma declaração de pacote, uma declaração de `LibrarySpell`, uma definição de deduplicação, um componente de tela, 291 pares de nomes e 20 overrides mecânicos. A correção ainda precisa ser integrada e validada pelo novo workflow Android.
+
+
+## 25. Regras mecânicas de Forgotten Realms: Heroes of Faerûn — 9 de dezembro de 2026
+
+A rodada seguinte acrescenta regras individualizadas a mais oito magias da edição 2024 de *Forgotten Realms: Heroes of Faerûn* (FRHOF), por meio do helper `withCompletedSupplementMechanics()`. Os textos passam a explicitar área, salvaguarda, dano/cura, gatilhos, condições e encerramento:
+
+- **Manto Lunar de Alustriel (*Alustriel's Mooncloak*):** emanação de 6 m, Meia Cobertura e Resistência a frio, elétrico e radiante; opção de Libertação por Reação ou cura de 4d10 + modificador, encerrando a magia.
+- **Esferas Radiantes de Elminster (*Elminster's Effulgent Spheres*):** seis esferas; Reação para Resistência a um dano elemental e Ação Bônus para ataque mágico à distância que causa 3d6 do tipo escolhido; esfera é consumida mesmo se errar.
+- **Maré da Ruína (*Doomtide*):** esfera de névoa escura de 6 m, dano psíquico 5d6, salvaguarda de Sabedoria, penalidade de 1d6 nas salvaguardas em falha, repetição uma vez por turno e movimento no início dos turnos.
+- **Lança Prateada de Laeral (*Laeral's Silver Lance*):** linha de 36 m por 1,5 m, 3d10 de dano de força, salvaguarda de Força e condição Caído em falha.
+- **Escudo Cacofônico (*Cacophonic Shield*):** emanação de 3 m, 3d6 trovejante, salvaguarda de Constituição, condição Surdo em falha, Resistência trovejante do conjurador e Desvantagem em ataques à distância contra ele.
+- **Armadura da Morte (*Death Armor*):** Vantagem em Testes de Resistência contra a Morte e retaliação de 2d4 necrótico uma vez por turno contra atacante corpo a corpo adjacente.
+- **Canto Fúnebre (*Dirge*):** emanação de 18 m, bloqueia recuperação de PV, 3d10 necrótico e queda em falha na salvaguarda de Constituição; sucesso causa metade e reduz o deslocamento.
+- **Sinostodweômero de Simbul (*Simbul's Synostodweomer*):** quando a criatura vinculada conjura magia usando espaço, pode gastar Dados de Vida não usados iguais ao nível do espaço para recuperar PV.
+
+As regras foram cotejadas com transcrições de referência de regras de 2024 para essas magias. Como os sites de referência são fontes secundárias, os resumos permanecem sujeitos a conferência final com o livro licenciado. Referências: [Alustriel's Mooncloak](https://dnd2024.wikidot.com/spell:alustriel-s-mooncloak), [Elminster's Effulgent Spheres](https://dnd2024.wikidot.com/spell:elminster-s-effulgent-spheres), [Doomtide](https://dnd2024.wikidot.com/spell:doomtide), [Laeral's Silver Lance](https://dnd2024.wikidot.com/spell:laeral-s-silver-lance), [Cacophonic Shield](https://dnd2024.wikidot.com/spell:cacophonic-shield), [Death Armor](https://dnd2024.wikidot.com/spell:death-armor), [Dirge](https://dnd2024.wikidot.com/spell:dirge) e [Simbul's Synostodweomer](https://dnd2024.wikidot.com/spell:simbul-s-synostodweomer).
+
+A rodada agora totaliza **28 overrides mecânicos** no helper: 20 de *Arcana Unleashed* e oito de FRHOF. Ainda há registros de FRHOF sem regra própria individualizada; esta rodada não declara o suplemento completo. A compilação Android desta branch ainda precisa ser confirmada após integração.
