@@ -4,7 +4,7 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
-**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
+**Branch de integração em revisão:** `integration/supplement-audit-main-2026-12-09`  
 **Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após o PR #20)  
 **PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#11](https://github.com/hhhahahha/escudo-do-mestre/pull/11) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18) · [#19](https://github.com/hhhahahha/escudo-do-mestre/pull/19) · [#20](https://github.com/hhhahahha/escudo-do-mestre/pull/20)
 
@@ -264,7 +264,7 @@ O workflow passou a exigir uma declaração única por ID e verificar os efeitos
 
 A revisão desta rodada consolidou as 12 declarações redundantes que ainda permaneciam na biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água. Foi preservada uma única entrada de catálogo por ID, sem misturar as edições 2014 e 2024.
 
-Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Concentração incorreta de Globo de Invulnerabilidade, detalhadas as regras de Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo, corrigida a condição de Tentáculos Negros para Impedido e completado o bloco de Animar Objetos, incluindo o retorno à forma original e a transferência do dano excedente. Imobilizar Monstro recebeu o componente material descrito no SRD.
+Também foram completadas regras de Telecinese e Muralha de Pedra, restaurada a Concentração correta de Globo de Invulnerabilidade por até 1 minuto, detalhadas as regras de Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo, corrigida a condição de Tentáculos Negros para Impedido e completado o bloco de Animar Objetos, incluindo o retorno à forma original e a transferência do dano excedente. Imobilizar Monstro recebeu o componente material descrito no SRD.
 
 A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
 
@@ -299,3 +299,12 @@ A comparação com as fontes oficiais revelou duas misturas adicionais de ediç�
 
 O workflow agora protege as duas versões de Ressurreição Verdadeira e os dois componentes de Explosão Solar separadamente. O catálogo estático passou; CI Android no commit atual e testes funcionais continuam pendentes.
 Fontes: D&D Beyond, Basic Rules 2014 e Basic Rules 2024, descrições de Sunburst e True Resurrection.
+
+
+## Estado corrente da integração — 9 de dezembro de 2026
+
+A integração atual está na branch `integration/supplement-audit-main-2026-12-09`, proposta na [PR #29](https://github.com/hhhahahha/escudo-do-mestre/pull/29), aberta e ainda não mesclada à `main`. A branch preserva 867 declarações de catálogo sem IDs repetidos e os nove blocos de invocação de Tasha.
+
+O workflow 408 terminou como falha, mas a consulta ao GitHub retornou zero jobs e zero check runs, sem logs de compilação. A inspeção do arquivo revelou conteúdo inválido depois do final do workflow: trechos soltos, comandos fora do bloco `run`, verificações antigas repetidas e uma assertion obsoleta para Globo de Invulnerabilidade. O arquivo foi reconstruído a partir do único fluxo completo, preservando suas verificações estáticas e as etapas de build, assinatura e empacotamento.
+
+A correção de estrutura foi enviada nesta branch. **Ainda não há build Android verde após esse reparo.** A próxima validação deve confirmar que o GitHub cria o job, obter seus logs e, então, distinguir falhas de auditoria, compilação Kotlin, segredo de assinatura ou empacotamento. O teste funcional em dispositivo Android e o cotejo editorial final de fontes licenciadas continuam pendentes.
