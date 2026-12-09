@@ -183,6 +183,14 @@ jobs:
             test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
           done
+          # Terceira leva localizada: banimento, piscar, clarividência, comunhão e conjurar animais.
+          for spell_id in 55-banimento 55-piscar 55-clarividencia 55-comunhao 55-conjurar-animais; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina' "$SPELLS" || { echo "::error::Retorno do alvo de Banimento ausente"; exit 1; }
+          grep -Fq 'O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo' "$SPELLS" || { echo "::error::Visibilidade do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'dentro do conhecimento da entidade contatada' "$SPELLS" || { echo "::error::Limite de conhecimento de Comunhão ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
