@@ -212,3 +212,8 @@ A mesma rodada corrigiu a ficha de Nuvem Incendiária, incluiu os efeitos de con
 As assertions do workflow agora exigem exatamente uma declaração de cada uma dessas cinco magias e verificam pontos críticos das regras. Esta é uma limpeza localizada; não significa que todas as duplicatas do catálogo foram removidas.
 
 A consolidação principal segue na PR #29. O workflow anterior da PR #29 (48370105097) passou na compilação e assinatura antes desta rodada; o novo commit, com a deduplicação e assertions adicionais, ainda precisa de CI própria.
+
+
+## Correção em andamento — preservação de magias personalizadas
+
+Foi corrigida na branch de integração da PR #29 uma colisão entre o catálogo oficial e magias criadas pelo usuário: nomes iguais não devem causar deduplicação entre origens diferentes. A rotina agora mantém a entrada oficial e a personalizada separadas e seleciona a personalizada após o salvamento. O workflow contém assertions para essa proteção; a nova execução Android e o teste funcional no aplicativo ainda estão pendentes.
