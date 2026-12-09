@@ -175,6 +175,13 @@ jobs:
           grep -Fq 'taxa de realeza aumenta em 1 PO' "$SPELLS" || { echo "::error::Progressão da taxa de realeza ausente"; exit 1; }
           grep -Fq 'esquece tudo o que você disse nos últimos 6 segundos' "$SPELLS" || { echo "::error::Efeito do Dom da Lábia ausente"; exit 1; }
           grep -Fq 'A criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as cinco entradas Strixhaven.
+          for spell_id in supp-scc-borrowedknowledge supp-scc-kineticjaunt supp-scc-silverybarbs supp-scc-vortexwarp supp-scc-witherandbloom; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Strixhaven ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado' "$SPELLS" || { echo "::error::Regra de rerrolagem de Farpas Prateadas ausente"; exit 1; }
+          grep -Fq 'destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo' "$SPELLS" || { echo "::error::Restrição de destino de Distorção de Vórtice ausente"; exit 1; }
+          grep -Fq 'Vegetação não mágica na área murcha' "$SPELLS" || { echo "::error::Efeito de vegetação de Murchar e Florescer ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
