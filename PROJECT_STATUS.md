@@ -192,3 +192,12 @@ A branch `audit/tashas-cauldron-individual-review-2026-12-09` recebeu os nove bl
 O modelo `LibrarySpell` agora possui o campo opcional `statBlock`, renderizado em seção própria na ficha expandida e pesquisável junto dos demais dados. O campo é opcional e não altera registros personalizados anteriores. Os blocos incluem fórmulas de escalonamento, seis atributos, sentidos, idiomas, resistências/imunidades, traços, ações e variantes de forma.
 
 As verificações do workflow foram ampliadas para exigir os nove IDs e os nove títulos dos blocos. Os commits foram enviados à branch da PR #27; a confirmação da nova compilação Android, assinatura e empacotamento ainda está pendente. A PR permanece aberta e a `main` não foi alterada por esta rodada.
+
+
+## Atualização — Demos, Galvan e Hypnos Magen (9 de dezembro de 2026)
+
+A ficha de **Criar Magen** agora apresenta, em uma seção de estatísticas própria, as três criaturas que a magia pode criar: Demos Magen, Galvan Magen e Hypnos Magen. Cada bloco inclui CA, PV e fórmula de dados de vida, seis atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações. Galvan inclui voo, ataque elétrico e descarga em linha; Hypnos inclui telepatia, Chicote Psíquico e Sugestão.
+
+A implementação reutiliza o campo opcional `statBlock` e o componente de exibição já criado para as nove invocações de Tasha. Assim, as três fichas são consultáveis ao expandir **Criar Magen**, sem uma nova tela de criaturas ou alteração da navegação principal. Assertions foram adicionadas ao workflow para exigir os três títulos, os valores de Desafio/XP e as ações especiais.
+
+Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. A compilação Android dos commits desta rodada ainda está em validação.
