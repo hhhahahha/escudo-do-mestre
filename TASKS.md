@@ -135,3 +135,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Validar que não há IDs duplicados e que a última equivalência permanece dentro do mapa.
 - [x] Preservar as 28 regras mecânicas e as oito fichas FRHOF da rodada 15.
 - [ ] Integrar a correção e confirmar build Android, APK assinado e pacote-fonte.
+
+
+## Rodada 17 — fechar o subconjunto FRHOF (9 de dezembro de 2026)
+
+- [x] Completar Retaliação, Lâmina do Desastre, Conjurar Construtos, Homúnculos Prestativos de Deryan, Evasão de Elminster, Estrela Sagrada de Mystra, Infusão Elemental de Songal, Clarão de Fogo Mágico, Tempestade de Fogo Mágico, Víbora de Syluné e Afastamento.
+- [x] Confirmar 19/19 registros FRHOF com overrides mecânicos específicos.
+- [x] Manter 20 overrides de Arcana Unleashed e 291 equivalências inglês/PT-BR.
+- [ ] Integrar a branch e confirmar novo build Android, assinatura e artefatos.
+- [ ] Prosseguir à revisão individual dos demais suplementos.
