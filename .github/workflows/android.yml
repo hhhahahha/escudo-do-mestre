@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main, fix/spell-library-content-audit-2026-12-09]
   push:
-    branches: [main, integration/supplement-audit-main-2026-12-09, validation/supplement-audit-current-2026-12-09]
+    branches: [main, 'integration/**', 'validation/**']
 
 jobs:
   build:
