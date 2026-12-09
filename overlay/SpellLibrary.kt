@@ -2335,6 +2335,76 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 2º."
     )
 
+
+    // Guildmasters' Guide to Ravnica — Codificar Pensamentos.
+    "supp-ggr-encodethoughts" -> copy(
+        areaOfEffect = "Um fio de pensamento Minúsculo, sem peso e semissólido, criado em espaço desocupado a até 1,5 m",
+        mechanics = "Você extrai uma memória, ideia ou mensagem da própria mente e a transforma em um fio de pensamento luminoso. O fio surge em um espaço desocupado a até 1,5 m, como um objeto Minúsculo, sem peso e semissólido que pode ser segurado e carregado como uma fita, mas permanece imóvel se não for transportado. Se conjurar esta magia enquanto mantiver Concentração em uma magia ou habilidade que permita ler ou manipular pensamentos de outras criaturas, pode transformar os pensamentos ou memórias que estiver lendo, em vez dos seus próprios, em um fio. Se conjurar a magia enquanto segura um fio de pensamento, recebe imediatamente a memória, ideia ou mensagem nele contida. O fio persiste por até 8 horas ou até você conjurar esta magia novamente."
+    )
+
+    // Astral Adventurer's Guide — Bolha de Ar e Criar Leme de Navegação.
+    "supp-aag-airbubble" -> copy(
+        range = "18 m",
+        areaOfEffect = "Uma criatura voluntária que você possa ver no alcance; bolha espectral ao redor de uma cabeça",
+        mechanics = "Você cria um globo espectral de ar fresco ao redor da cabeça de uma criatura voluntária que possa ver no alcance. O ar dura até a magia terminar e permite que a criatura respire em ambientes sem ar. Se a criatura tiver mais de uma cabeça, o globo envolve apenas uma delas, o que é suficiente para evitar asfixia desde que todas compartilhem o mesmo sistema respiratório.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, cria dois globos adicionais para cada nível do espaço acima do 2º."
+    )
+    "supp-aag-createspelljamminghelm" -> copy(
+        components = "V, S, M (uma haste de cristal no valor mínimo de 5.000 PO; consumida)",
+        areaOfEffect = "Uma cadeira desocupada de tamanho Grande ou menor tocada",
+        mechanics = "Segurando a haste de cristal usada na conjuração, você toca uma cadeira desocupada de tamanho Grande ou menor. A haste desaparece, e a cadeira é transformada em um Leme de Spelljamming."
+    )
+
+    // Icewind Dale: Rime of the Frostmaiden — Criar Magen e Dedos Gélidos.
+    "supp-idrotf-createmagen" -> copy(
+        classes = "Mago",
+        components = "V, S, M (um frasco de mercúrio no valor de 500 PO e uma boneca humana em tamanho real recheada com cinzas ou pó; ambos consumidos; uma haste de cristal intrincada no valor mínimo de 1.500 PO, não consumida)",
+        mechanics = "Durante a conjuração, coloque o frasco de mercúrio no peito da boneca humana em tamanho real, costure-a e pingue seu próprio sangue sobre ela. Ao final da conjuração, toque a boneca com a haste de cristal; ela se transforma em um Magen vestido com as roupas que a boneca usava. Escolha um Demos Magen, Galvan Magen ou Hypnos Magen. O Magen obedece aos seus comandos sem questionar. Quando ele aparece, seu máximo de pontos de vida é reduzido em uma quantidade igual ao ND do Magen, com redução mínima de 1 PV. Essa redução só pode ser revertida pela magia Desejo."
+    )
+    "supp-idrotf-frostfingers" -> copy(
+        range = "Pessoal (cone de 4,5 m)",
+        areaOfEffect = "Cone de 4,5 m",
+        damageOrHealing = "2d8 de dano de frio; +1d8 por nível do espaço acima do 1º",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = "Uma rajada de frio congelante irrompe de seus dedos em um cone de 4,5 m. Cada criatura na área faz um teste de resistência de Constituição, sofrendo 2d8 de dano de frio em falha ou metade em sucesso. Líquidos não mágicos na área que não estejam sendo vestidos ou carregados congelam.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 1º."
+    )
+
+    // Lost Laboratory of Kwalish — Bando de Familiares, Mensageiro Veloz e Torre de Galder.
+    "supp-llk-flockoffamiliars" -> copy(
+        areaOfEffect = "Três familiares espirituais; cada um usa as regras de Convocar Familiar",
+        mechanics = "Você invoca temporariamente três familiares espirituais em formas animais à sua escolha. Cada familiar usa as mesmas regras e opções de Convocar Familiar. Todos os familiares conjurados por esta magia devem ser do mesmo tipo: Celestial, Feérico ou Corruptor, à sua escolha. Se já possuir um familiar conjurado por Convocar Familiar ou por meio semelhante, esta magia invoca um familiar a menos. Os familiares podem comunicar-se telepaticamente com você e compartilhar seus sentidos visuais ou auditivos enquanto estiverem a até 1,6 km de você. Quando conjurar uma magia com alcance Toque, um dos familiares pode entregá-la como de costume; porém, você só pode conjurar uma magia de Toque através de um familiar por turno.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, invoca um familiar adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-llk-galdersspeedycourier" -> copy(
+        range = "3 m",
+        areaOfEffect = "Um elemental do ar Pequeno e um baú aberto com interior de 0,9 m de cada lado",
+        components = "V, S, M (25 PO em moedas ou bens minerais de valor equivalente; consumidos)",
+        mechanics = "Você invoca um Elemental do Ar Pequeno em um espaço no alcance. Ele é amorfo, quase transparente, imune a todo dano e incapaz de interagir com outras criaturas ou objetos. O elemental carrega um baú aberto e vazio, com interior de 0,9 m de cada lado. Enquanto a magia durar, você pode depositar no baú quantos objetos couberem e nomear uma criatura viva que já tenha encontrado e visto ao menos uma vez, ou da qual possua uma parte do corpo. Assim que a tampa é fechada, o elemental e o baú desaparecem e reaparecem adjacentes ao destinatário. Se o alvo estiver em outro plano ou protegido contra detecção ou localização mágica, o conteúdo reaparece no chão aos seus pés. O destinatário conhece o conteúdo e o tempo restante e decide se abre o baú; nenhuma outra criatura pode retirar os itens. Quando a duração acaba ou todos os itens são retirados, baú e elemental desaparecem. O elemental também desaparece se o destinatário ordenar que devolva os itens; qualquer item ainda no baú reaparece no chão aos seus pés.",
+        higherLevels = "Ao conjurar com um espaço de 8º círculo, pode enviar o baú a uma criatura em um plano de existência diferente do seu."
+    )
+    "supp-llk-galderstower" -> copy(
+        range = "9 m",
+        areaOfEffect = "Torre de dois andares; cada andar tem 3 m de altura e até 9,3 m²",
+        components = "V, S, M (um fragmento de pedra, madeira ou outro material de construção)",
+        mechanics = "Você conjura uma torre de dois andares feita de pedra, madeira ou material igualmente resistente. Ela pode ser redonda ou quadrada; cada andar tem 3 m de altura e até 9,3 m². O acesso entre os andares é feito por uma escada simples e uma escotilha. Ao conjurar, escolha para cada andar uma das formas: quarto com cama, cadeiras, baú e lareira mágica; estudo com mesas, livros, estantes, pergaminhos, tinta e penas; sala de jantar com mesa, cadeiras, lareira mágica, recipientes e utensílios; salão com sofás, poltronas, mesas laterais e escabelos; banheiro com privadas, banheiras, braseiro mágico e bancos de sauna; observatório com telescópio e mapas do céu; ou sala vazia. O interior permanece aquecido e seco independentemente das condições externas. Móveis e equipamentos criados pela magia se dissipam em fumaça se forem retirados da torre. Quando a duração termina, criaturas e objetos que não foram criados pela magia aparecem em segurança no chão do lado de fora, e a torre e seus móveis desaparecem. Você pode conjurar a magia novamente enquanto ela estiver ativa para manter a torre por mais 24 horas. Se conjurá-la diariamente durante um ano no mesmo local e com a mesma configuração, a torre torna-se permanente.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, a torre recebe um andar adicional para cada nível do espaço acima do 3º."
+    )
+
+    // Planescape: Sigil and the Outlands — Selo de Portal e Sentir Portais.
+    "supp-sato-gateseal" -> copy(
+        areaOfEffect = "Cubo de 9 m de lado, em ponto visível a até 18 m",
+        components = "V, S, M (uma chave de portal quebrada; consumida)",
+        mechanics = "Você reforça a estrutura planar em um cubo de 9 m de lado que possa ver no alcance. Os portais dentro da área se fecham e não podem ser abertos enquanto a magia durar. Magias e outros efeitos que permitam viagem planar ou abram portais, como Portal ou Transição Planar, falham quando usados para entrar na área protegida ou sair dela. O cubo permanece imóvel.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, a proteção dura até ser dissipada."
+    )
+    "supp-sato-warpsense" -> copy(
+        areaOfEffect = "Detecção de portais a até 9 m de você, inclusive portais inativos",
+        components = "V, S, M (uma folha de vinha-espinhosa, razorvine)",
+        savingThrow = "Teste de habilidade usando sua habilidade de conjuração, CD 15, para identificar o portal",
+        mechanics = "Pela duração, você sente a presença de portais planares a até 9 m de si, mesmo que estejam inativos. Se detectar um portal, pode usar uma ação para estudá-lo e fazer um teste de habilidade usando sua habilidade de conjuração, CD 15. Em sucesso, descobre o plano de destino do portal e a chave necessária para atravessá-lo; a magia termina. Em falha, não aprende nada e não pode estudar novamente aquele mesmo portal com esta conjuração. A magia atravessa a maioria das barreiras, mas é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma folha fina de chumbo ou 0,9 m de madeira ou terra."
+    )
+
     else -> this
 }
 
