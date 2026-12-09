@@ -269,3 +269,10 @@ Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Co
 A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
 
 A PR #29 continua aberta e mergeável. A validação final depende da execução do workflow Android no commit atualizado, incluindo compilação, verificação de assinatura e empacotamento dos artefatos. Ainda permanecem pendentes testes funcionais no aplicativo e cotejo editorial literal com os livros licenciados e erratas.
+
+
+## Diagnóstico da falha de compilação e correção (9 de dezembro de 2026)
+
+Os workflows 48373573961 e 48373828854 passaram pela auditoria estática, mas falharam em compileReleaseKotlin por uma chamada de Banimento que usava `up` em vez de `higher`, nome aceito pela assinatura local de nextSpellBatch. Na versão atualmente consultada da branch, a chamada usa `higher`; uma varredura das chamadas de catálogo contra os parâmetros dos helpers locais não encontrou outros argumentos nomeados incompatíveis. Foi adicionada uma assertion ao workflow para proteger a forma correta.
+
+A causa foi corrigida no código atual, mas isso ainda não equivale a build aprovado: falta uma execução Android posterior à correção, incluindo assinatura e empacotamento.
