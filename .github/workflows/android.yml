@@ -154,6 +154,15 @@ jobs:
           grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
           grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
           grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
+          # Exigir os nove blocos de estatísticas das magias de invocação de Tasha.
+          for spell_id in supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Bloco de estatísticas da invocação ausente: $spell_id"; exit 1; }
+          done
+          for block_name in 'Bloco de Estatísticas — Espírito Aberrante' 'Bloco de Estatísticas — Espírito Bestial' 'Bloco de Estatísticas — Espírito Celestial' 'Bloco de Estatísticas — Espírito Construto' 'Bloco de Estatísticas — Espírito Elemental' 'Bloco de Estatísticas — Espírito Feérico' 'Bloco de Estatísticas — Espírito Ínfero' 'Bloco de Estatísticas — Espírito das Sombras' 'Bloco de Estatísticas — Espírito Morto-Vivo'; do
+            grep -Fq "$block_name" "$SPELLS" || { echo "::error::Título de bloco de invocação ausente: $block_name"; exit 1; }
+          done
+          grep -Fq 'statBlock: String? = null' "$SPELLS" || { echo "::error::Campo estruturado dos blocos de estatísticas ausente"; exit 1; }
+          grep -Fq 'withTashaSummonStatBlocks()' "$SPELLS" || { echo "::error::Aplicação dos blocos de invocação ao catálogo ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
