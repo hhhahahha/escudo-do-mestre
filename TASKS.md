@@ -186,7 +186,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Revisar Selo de Portal e Sentir Portais (Planescape).
 - [x] Completar componentes, áreas, condições, salvaguardas e progressões.
 - [x] Adicionar assertions para os dez overrides.
-- [ ] Incorporar os blocos de estatísticas de Demos, Galvan e Hypnos Magen ao catálogo de criaturas.
+- [x] Incorporar os blocos completos de Demos, Galvan e Hypnos Magen à ficha de Criar Magen, em seção própria de estatísticas pesquisável; o aplicativo ainda não possui uma biblioteca de criaturas separada.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
 
 
@@ -236,3 +236,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Confirmar o novo build Android, assinatura e empacotamento após estes commits.
 - [ ] Integrar a PR #27 à branch-base depois da CI bem-sucedida.
 - [ ] Fazer cotejo editorial final com o exemplar licenciado de Tasha's Cauldron of Everything.
+
+
+## Rodada 29 — blocos de estatísticas de Criar Magen (9 de dezembro de 2026)
+
+- [x] Integrar a ficha completa de Demos Magen à seção de estatísticas da magia Criar Magen.
+- [x] Integrar a ficha completa de Galvan Magen, incluindo voo, imunidade elétrica, Toque Eletrizante e Descarga Estática.
+- [x] Integrar a ficha completa de Hypnos Magen, incluindo telepatia, Chicote Psíquico e Sugestão.
+- [x] Incluir CA, PV e fórmula de dados de vida, atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações.
+- [x] Aplicar os três blocos ao registro pelo pipeline do catálogo sem alterar IDs ou dados personalizados.
+- [x] Adicionar assertions do workflow para os três títulos, ND/XP e ações especiais.
+- [ ] Confirmar compilação Kotlin, assinatura e empacotamento Android dos commits desta rodada.
+- [ ] Cotejar a tradução e os detalhes finais com o exemplar licenciado de Icewind Dale: Rime of the Frostmaiden.
