@@ -138,6 +138,7 @@ jobs:
           grep -Fq '"5e-contramagica" to ("Counterspell" to "Contramagia")' "$SPELLS"
           grep -Fq '"55-portal" to ("Gate" to "Portal")' "$SPELLS"
           grep -Fq '"55-mudanca-plano" to ("Plane Shift" to "Transição Planar")' "$SPELLS"
+          grep -Fq '"supp-frhof-wardaway" to ("Ward Away" to "Afastamento")' "$SPELLS"
           grep -Fq '"supp-au-auraofevasion" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-wavesofexhaustion" -> copy(' "$SPELLS"
