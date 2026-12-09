@@ -133,3 +133,12 @@ O build #310 confirmou que a duplicação de declarações foi eliminada, mas fa
 ## Fechamento de FRHOF — 9 de dezembro de 2026
 
 A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
+
+
+## Atualização de 9 de dezembro de 2026 — revisão individual de suplementos
+
+A branch `audit/supplement-source-review-2026-12-09` acrescenta regras mecânicas às 13 entradas de *Arcana Unleashed* que não tinham caso próprio no helper. Com as 20 entradas já existentes, o subconjunto passa a 33/33 magias com mecânicas individualizadas. A comparação também encontrou e corrigiu metadados de alcance, área, dano, salvaguarda e componentes, incluindo Explosão Supurante, Solo Sepulcral e Lamento da Banshee.
+
+As 19 entradas de *Forgotten Realms: Heroes of Faerûn* foram submetidas a uma conferência cruzada de metadados com transcrições públicas secundárias; foram corrigidos alcances de magias de emanação e especificados componentes materiais disponíveis nessas referências.
+
+**Limite de verificação:** a fonte oficial do D&D Beyond confirma os livros e suas seções de magias, e o artigo oficial de *Arcana Unleashed* resume 12 magias. Como o texto completo das páginas dos livros não ficou acessível para esta rodada, a conferência detalhada foi feita com transcrições secundárias. Não registrar como certificação contra o texto licenciado. O restante dos suplementos, o crossover *D&D: World of Warcraft*, a conferência direta com os livros e os testes Android desta branch continuam pendentes.
