@@ -725,3 +725,37 @@ Referência de consulta: [Fizban's Treasury of Dragons — capítulo Dragon Magi
 - [x] Bloco de estatísticas do Espírito Dracônico incorporado à ficha.
 - [x] Assertions de regressão adicionadas ao workflow Android.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 27. Revisão individual de Acquisitions Incorporated — 9 de dezembro de 2026
+
+Esta rodada cobre as **sete magias AI** cadastradas na biblioteca, cotejadas com o capítulo Player Options do suplemento.
+
+### Magias cotejadas
+
+- **Distorcer Valor** (*Distort Value*): objeto de até 30 cm de lado, valor percebido dobrado ou reduzido à metade, teste de Investigação e progressão do tamanho.
+- **Amigos Rápidos** (*Fast Friends*): alvo Humanoide, critérios de percepção/compreensão, salvaguarda de Sabedoria, ordens amigáveis, repetição da salvaguarda em tarefas prejudiciais ou contrárias aos desejos, morte certa e alvos adicionais por espaço superior.
+- **Dom da Lábia** (*Gift of Gab*): Reação ao falar, raio de 1,5 m, apagamento das falas dos últimos 6 segundos e substituição pela frase do componente verbal; taxa de realeza de 2 PO.
+- **Incitar Ganância** (*Incite Greed*): gema de no mínimo 50 PO, múltiplos alvos, aproximação segura, imobilidade a 1,5 m e repetição da salvaguarda.
+- **Moeda Brilhante de Jim** (*Jim's Glowing Coin*): moeda arremessada, luz, raio de distração de 9 m, salvaguarda de Sabedoria e Desvantagem em Percepção/Iniciativa; taxa de realeza de 2 PO.
+- **Míssil Mágico de Jim** (*Jim's Magic Missile*): três ataques mágicos à distância separados, 2d4 de força em acerto, crítico especial de 5d4, falha com resultado 1 que faz todos os dardos explodirem no conjurador, e dardos/taxa adicionais por espaço.
+- **Discurso Motivacional** (*Motivational Speech*): até cinco ouvintes, 5 PV temporários, Vantagem em salvaguardas de Sabedoria, gatilho de Vantagem no próximo ataque após ser atingido e progressão dos PV temporários.
+
+### Componentes de realeza
+
+A auditoria também registrou a regra geral do suplemento para componentes de realeza: o conjurador precisa ter fundos suficientes consigo; a taxa é transferida magicamente ao destinatário indicado pelo criador da magia. Se não tiver dinheiro suficiente, a magia não pode ser conjurada e o espaço não é perdido. A tentativa opcional de Arcanismo CD 15 pode desviar o pagamento de uma criatura aleatória a até 3 m do conjurador. As taxas específicas de Dom da Lábia e Moeda Brilhante de Jim são 2 PO; Míssil Mágico de Jim cobra 1 PO por nível do espaço.
+
+### Classes e limites
+
+Os mapeamentos de classes já presentes foram conferidos com a lista tradicional do suplemento. O livro permite que o Mestre autorize outras classes por adequação temática; o catálogo mantém a distribuição tradicional, não a liberdade opcional.
+
+Referência de consulta: [Acquisitions Incorporated — Chapter 3, New Spells e Royalty Component](https://evandedear.com/dnd/players/Expansion%205%20-%20Acquisitions%20Incorporated.pdf#page=76).
+
+### Validação desta rodada
+
+- [x] 7 IDs AI receberam regras individualizadas.
+- [x] 7 mapeamentos de classe conferidos com a lista tradicional do suplemento.
+- [x] Componentes e taxas de realeza detalhados.
+- [x] Regras de ataque, dano, condições, gatilhos e progressão detalhadas.
+- [x] Assertions do workflow adicionadas para proteger os sete overrides e componentes de realeza.
+- [ ] Executar CI Android após integração desta branch.
