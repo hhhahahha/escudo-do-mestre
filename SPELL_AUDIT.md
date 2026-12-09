@@ -970,7 +970,7 @@ Os 121 overrides do helper cobrem os 14 grupos não listados em Xanathar/D&D Bey
 
 ### Limites ainda abertos
 
-- **Criar Magen** registra o procedimento e a redução do máximo de PV do conjurador, mas os blocos completos de Demos Magen, Galvan Magen e Hypnos Magen ainda não foram incorporados à biblioteca de criaturas.
+- **Criar Magen** agora mostra, em seção própria na ficha da magia, os blocos completos de Demos Magen, Galvan Magen e Hypnos Magen. Não foi criada uma biblioteca de criaturas independente; o acesso é feito diretamente pela ficha da magia.
 - Os resumos de regras foram cotejados com páginas de referência públicas e documentação do suplemento; isso não equivale a revisão literal de cada linha contra os livros licenciados.
 - A branch precisa de compilação Android, verificação de assinatura e empacotamento antes de ser integrada à branch-base.
 
@@ -1005,3 +1005,22 @@ Cada bloco resume em português tamanho/tipo, CA, PV e seus incrementos por nív
 - [ ] Conferência editorial final linha a linha com o exemplar licenciado.
 
 Referências secundárias usadas para conferir valores e variantes: [Invocar Aberração](https://dnd5e.wikidot.com/spell:summon-aberration), [Invocar Fera](https://dnd5e.wikidot.com/spell:summon-beast), [Invocar Celestial](https://dnd5e.wikidot.com/spell:summon-celestial), [Invocar Construto](https://dnd5e.wikidot.com/spell:summon-construct), [Invocar Elemental](https://dnd5e.wikidot.com/spell:summon-elemental), [Invocar Feérico](https://dnd5e.wikidot.com/spell:summon-fey), [Invocar Ínfero](https://dnd5e.wikidot.com/spell:summon-fiend), [Invocar Criatura das Sombras](https://dnd5e.wikidot.com/spell:summon-shadowspawn) e [Invocar Morto-Vivo](https://dnd5e.wikidot.com/spell:summon-undead). Essas páginas são fontes públicas secundárias, não substituem o livro licenciado.
+
+
+## 35. Blocos completos de Demos, Galvan e Hypnos Magen — 9 de dezembro de 2026
+
+A ficha de **Criar Magen** recebeu três blocos independentes no campo `statBlock`, exibidos sob **Bloco de Estatísticas** quando o usuário expande a magia.
+
+- **Demos Magen:** Construto Médio, CA 16, 51 PV, ND 2 (450 XP), espada grande e besta leve.
+- **Galvan Magen:** Construto Médio, CA 14, 68 PV, ND 3 (700 XP), voo com pairar, imunidade a dano elétrico, Toque Eletrizante e Descarga Estática com recarga.
+- **Hypnos Magen:** Construto Médio, CA 12, 34 PV, ND 1 (200 XP), telepatia de 9 m, Chicote Psíquico e Sugestão.
+
+Os três blocos incluem atributos, deslocamento, imunidades, imunidades a condições, sentidos, idiomas, bônus de proficiência, Fim Ígneo, Resistência à Magia e Natureza Incomum, além das respectivas ações.
+
+### Validação automatizada
+
+O workflow agora verifica os títulos dos três blocos, seus Desafios e XP, a Descarga Estática do Galvan e o Chicote Psíquico do Hypnos. O novo campo reaproveita o componente de estatísticas que já renderiza as nove invocações de Tasha.
+
+### Limite
+
+A consulta das três fichas ocorre diretamente na magia **Criar Magen**; o projeto ainda não possui uma biblioteca geral de criaturas independente. As regras foram cotejadas com referências públicas secundárias; a revisão literal com o exemplar licenciado continua pendente.
