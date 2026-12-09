@@ -624,3 +624,10 @@ A rodada seguinte acrescenta regras individualizadas a mais oito magias da ediç
 As regras foram cotejadas com transcrições de referência de regras de 2024 para essas magias. Como os sites de referência são fontes secundárias, os resumos permanecem sujeitos a conferência final com o livro licenciado. Referências: [Alustriel's Mooncloak](https://dnd2024.wikidot.com/spell:alustriel-s-mooncloak), [Elminster's Effulgent Spheres](https://dnd2024.wikidot.com/spell:elminster-s-effulgent-spheres), [Doomtide](https://dnd2024.wikidot.com/spell:doomtide), [Laeral's Silver Lance](https://dnd2024.wikidot.com/spell:laeral-s-silver-lance), [Cacophonic Shield](https://dnd2024.wikidot.com/spell:cacophonic-shield), [Death Armor](https://dnd2024.wikidot.com/spell:death-armor), [Dirge](https://dnd2024.wikidot.com/spell:dirge) e [Simbul's Synostodweomer](https://dnd2024.wikidot.com/spell:simbul-s-synostodweomer).
 
 A rodada agora totaliza **28 overrides mecânicos** no helper: 20 de *Arcana Unleashed* e oito de FRHOF. Ainda há registros de FRHOF sem regra própria individualizada; esta rodada não declara o suplemento completo. A compilação Android desta branch ainda precisa ser confirmada após integração.
+
+
+## 26. Correção da sintaxe do mapa de nomes — 9 de dezembro de 2026
+
+O workflow #310 confirmou que a duplicação da biblioteca havia sido removida, mas apontou erro de sintaxe Kotlin na região do mapa `canonicalPtBrSpellNames`. A causa foi o fechamento do `mapOf` antes de um grupo de equivalências adicionadas: os 291 pares estavam presentes, porém parte deles ficava fora da expressão.
+
+A branch `fix/spell-catalog-map-syntax-2026-12-09` move o fechamento para depois de todas as entradas. A validação estática confirma 291 pares canônicos, nenhum ID repetido e o fechamento do mapa após a última equivalência. Ela também preserva os 28 overrides mecânicos, incluindo as oito fichas FRHOF da rodada 25. O novo build Android ainda precisa confirmar a compilação e a assinatura.
