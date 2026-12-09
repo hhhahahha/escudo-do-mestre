@@ -1880,15 +1880,15 @@ private fun LibrarySpell.withTashaSummonStatBlocks(): LibrarySpell = when (id) {
     "supp-tce-summonaberration" -> copy(
         statBlock = """
             Bloco de Estatísticas — Espírito Aberrante
-            Médio (aberração); CA 11 + nível do espaço (armadura natural); PV 40 + 10 por nível do espaço acima do 4º; deslocamento 9 m; voo 9 m (pairar, apenas Observador).
+            Médio (aberração); CA 11 + nível do espaço (armadura natural); PV 40 + 10 por nível do espaço acima do 4º; deslocamento 9 m; voo 9 m (pairar, apenas Beholderkin).
             FOR 16 (+3) | DES 10 (+0) | CON 15 (+2) | INT 16 (+3) | SAB 10 (+0) | CAR 6 (−2).
             Imunidade a dano: psíquico. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Subcomum Profundo; compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
             Regeneração (apenas Slaad): recupera 5 PV no início do turno se tiver ao menos 1 PV.
-            Aura Sussurrante (apenas Criatura Estelar): no início de cada turno do espírito, cada criatura a até 1,5 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha sofre 2d6 de dano psíquico. Não funciona se o espírito estiver Incapacitado.
+            Aura Sussurrante (apenas Star Spawn): no início de cada turno do espírito, cada criatura a até 1,5 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha sofre 2d6 de dano psíquico. Não funciona se o espírito estiver Incapacitado.
             Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
             Garras (apenas Slaad): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano cortante. Uma criatura atingida não recupera PV até o início do próximo turno do espírito.
-            Raio Ocular (apenas Observador): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
-            Pancada Psíquica (apenas Criatura Estelar): ataque mágico corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+            Raio Ocular (apenas Beholderkin): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+            Pancada Psíquica (apenas Star Spawn): ataque mágico corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
         """.trimIndent()
     )
     "supp-tce-summonbeast" -> copy(
