@@ -2,7 +2,7 @@
 
 **Revisado em:** 9 de dezembro de 2026  
 **Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
-**Candidata em revisão:** EDM2.0 v1.99 / versionCode 100  
+**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
 **Último build confirmado em `main`:** workflow #305, sucesso (v1.99)  
 **Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após PR #20)
 
@@ -100,8 +100,9 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 - [x] Criar branch isolada `fix/spell-library-content-audit-2026-12-09`, baseada na `main`.
 - [x] Acrescentar `withCompletedSupplementMechanics()` ao pipeline do catálogo.
-- [x] Adicionar regras mecânicas individualizadas a 18 registros de *Arcana Unleashed*.
+- [x] Adicionar regras mecânicas individualizadas a 20 registros de *Arcana Unleashed*.
 - [x] Ampliar o mapa inglês/PT-BR para 291 pares, preservando os IDs persistentes e a busca em inglês.
+- [x] Atualizar *Enervation*, *Negative Energy Flood*, *Wither and Bloom* e *Power Word Pain* conforme os resumos de regras 2024 consultados.
 - [x] Padronizar nomes do SRD nas duas edições, incluindo Celeridade, Contramagia, Convocar Relâmpagos, Portal, Âncora Planar, Transição Planar, Forma Etérea, Bolha Ácida, Rajada Prismática, Chuva de Meteoros, Névoa Mortal, Malogro e Muralha de Energia.
 - [x] Manter as versões 2014/2024 separadas e preservar as fichas personalizadas.
 - [ ] Revisar individualmente as regras restantes de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn* contra o texto integral das fontes.
