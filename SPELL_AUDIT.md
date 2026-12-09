@@ -973,3 +973,35 @@ Os 121 overrides do helper cobrem os 14 grupos não listados em Xanathar/D&D Bey
 - **Criar Magen** registra o procedimento e a redução do máximo de PV do conjurador, mas os blocos completos de Demos Magen, Galvan Magen e Hypnos Magen ainda não foram incorporados à biblioteca de criaturas.
 - Os resumos de regras foram cotejados com páginas de referência públicas e documentação do suplemento; isso não equivale a revisão literal de cada linha contra os livros licenciados.
 - A branch precisa de compilação Android, verificação de assinatura e empacotamento antes de ser integrada à branch-base.
+
+
+## 34. Blocos de estatísticas das nove invocações de Tasha — 9 de dezembro de 2026
+
+Foi acrescentado um campo estruturado opcional `statBlock` a `LibrarySpell`, separado de `mechanics`. A tela expandida apresenta o conteúdo sob o título **Bloco de Estatísticas**, e a busca considera também esse campo. Dados personalizados antigos permanecem válidos porque o novo campo é anulável e possui valor padrão nulo.
+
+### Entradas cobertas
+
+- **Invocar Aberração — Espírito Aberrante:** Observador, Slaad e Criatura Estelar.
+- **Invocar Fera — Espírito Bestial:** Ar, Terra e Água.
+- **Invocar Celestial — Espírito Celestial:** Vingador e Defensor.
+- **Invocar Construto — Espírito Construto:** Argila, Metal e Pedra.
+- **Invocar Elemental — Espírito Elemental:** Ar, Terra, Fogo e Água.
+- **Invocar Feérico — Espírito Feérico:** Furioso, Alegre e Travesso.
+- **Invocar Ínfero — Espírito Ínfero:** Demônio, Diabo e Yugoloth.
+- **Invocar Criatura das Sombras — Espírito das Sombras:** Fúria, Desespero e Medo.
+- **Invocar Morto-Vivo — Espírito Morto-Vivo:** Fantasmagórico, Pútrido e Esquelético.
+
+Cada bloco resume em português tamanho/tipo, CA, PV e seus incrementos por nível do espaço, deslocamento, atributos, resistências e imunidades, sentidos, idiomas, bônus de proficiência, traços e ações. Ataques e habilidades específicas de cada variante estão discriminados na própria ficha.
+
+### Implementação e validação
+
+- [x] Campo `statBlock` opcional no modelo.
+- [x] Renderização dedicada na ficha da magia.
+- [x] Pesquisa textual incluindo o bloco.
+- [x] Nove overrides ligados aos respectivos IDs TCE.
+- [x] Assertions para todos os IDs e títulos no workflow Android.
+- [ ] Novo workflow Android concluído com compilação, assinatura e artefatos.
+- [ ] Integração da PR #27 à branch-base.
+- [ ] Conferência editorial final linha a linha com o exemplar licenciado.
+
+Referências secundárias usadas para conferir valores e variantes: [Invocar Aberração](https://dnd5e.wikidot.com/spell:summon-aberration), [Invocar Fera](https://dnd5e.wikidot.com/spell:summon-beast), [Invocar Celestial](https://dnd5e.wikidot.com/spell:summon-celestial), [Invocar Construto](https://dnd5e.wikidot.com/spell:summon-construct), [Invocar Elemental](https://dnd5e.wikidot.com/spell:summon-elemental), [Invocar Feérico](https://dnd5e.wikidot.com/spell:summon-fey), [Invocar Ínfero](https://dnd5e.wikidot.com/spell:summon-fiend), [Invocar Criatura das Sombras](https://dnd5e.wikidot.com/spell:summon-shadowspawn) e [Invocar Morto-Vivo](https://dnd5e.wikidot.com/spell:summon-undead). Essas páginas são fontes públicas secundárias, não substituem o livro licenciado.
