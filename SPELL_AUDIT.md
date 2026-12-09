@@ -1129,3 +1129,23 @@ Foram consolidados cinco IDs 2014, preservando uma única declaração por magia
 - [ ] Revisar os demais grupos duplicados 2014.
 
 Fontes oficiais de referência: [Basic Rules 2014 — Banimento](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Piscar](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Clarividência](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Comunhão](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) e [Conjurar Animais](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Os detalhes foram cotejados nas descrições individuais dessas magias.
+
+
+## 41. Segunda leva de deduplicação e correção da biblioteca 2014 — 9 de dezembro de 2026
+
+Foram consolidadas cinco magias 2014, preservando uma declaração por ID e corrigindo pontos comparados com as descrições oficiais do SRD 5.1:
+
+- **Desintegrar:** salvaguarda de Destreza; sucesso evita todo o dano. Em falha, 10d6 + 40 de força; se reduzir uma criatura a 0 PV, ela e seus pertences não mágicos viram pó, sendo restaurável apenas por Ressurreição Verdadeira ou Desejo. Objetos não mágicos Grandes ou menores e criações de força são destruídos automaticamente; objetos Enormes ou maiores perdem apenas 3 m cúbicos; itens mágicos são imunes. Mantida a progressão de +3d6 por nível do espaço acima do 6º.
+- **Nuvem Incendiária:** salvaguarda de Destreza (não Constituição); 10d8 de fogo quando surge, quando uma criatura entra pela primeira vez no turno ou termina o turno na área; esfera de 6 m de raio, Pesadamente Obscurecida, espalha-se ao redor de esquinas, move-se 3 m para longe do conjurador no início de cada turno e é dispersa por vento moderado ou mais rápido.
+- **Terremoto:** escola corrigida para Evocação; círculo de 30 m de raio; o solo vira Terreno Difícil, concentração no chão exige salvaguarda de Constituição, criaturas fazem salvaguarda de Destreza ao conjurar e no fim de cada turno para evitar Caído, abrem-se 1d6 fissuras, estruturas recebem 50 de dano contundente e podem desabar, com regra de dano e soterramento.
+- **Compulsão:** criaturas incapazes de ser Enfeitiçadas têm sucesso automático; criaturas afetadas usam o máximo possível do deslocamento na direção horizontal escolhida como Ação Bônus; podem agir antes de se mover, repetir a salvaguarda depois do movimento, não são forçadas a entrar em perigo obviamente mortal e provocam Ataques de Oportunidade.
+- **Conjurar Elemental:** componentes diferenciados para Ar, Terra, Fogo e Água; cubo de 3 m; elemental apropriado de ND 5 ou menor; iniciativa e turno próprios; amistoso e obediente a comandos verbais; sem comando, defende-se sem agir; se a Concentração quebrar, torna-se hostil, não pode ser dispensado e desaparece uma hora após a invocação. A progressão aumenta o ND máximo em 1 por nível do espaço acima do 5º.
+
+### Integridade e validação
+
+- [x] Um registro `sp(...)` por ID para os cinco IDs.
+- [x] Nenhuma declaração secundária `s(...)` preservada.
+- [x] Assertions para salvaguardas, componentes, regras, escola e progressão.
+- [ ] Novo build Android, assinatura e empacotamento.
+ 
+Fontes oficiais consultadas: [Desintegrar](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Nuvem Incendiária](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Terremoto](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Compulsão](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) e [Conjurar Elemental](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Os trechos relevantes estão nas descrições individuais da edição 2014.
