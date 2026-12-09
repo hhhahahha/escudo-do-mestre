@@ -759,3 +759,30 @@ Referência de consulta: [Acquisitions Incorporated — Chapter 3, New Spells e 
 - [x] Regras de ataque, dano, condições, gatilhos e progressão detalhadas.
 - [x] Assertions do workflow adicionadas para proteger os sete overrides e componentes de realeza.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 28. Revisão individual de Strixhaven: A Curriculum of Chaos — 9 de dezembro de 2026
+
+Esta rodada cobre as **cinco magias SCC** existentes no catálogo, comparadas com o capítulo Character Options, seção Spells.
+
+### Magias cotejadas
+
+- **Conhecimento Emprestado** (*Borrowed Knowledge*): livro de pelo menos 25 PO, escolha de perícia sem proficiência, proficiência temporária e encerramento antecipado ao conjurar novamente.
+- **Passo Cinético** (*Kinetic Jaunt*): Ação Bônus, deslocamento adicional de 3 m, ausência de Ataques de Oportunidade, atravessar espaços ocupados e deslocamento forçado com 1d8 de força se terminar no espaço de outra criatura.
+- **Farpas Prateadas** (*Silvery Barbs*): Reação quando uma criatura visível obtém sucesso, repetição do d20 usando o menor resultado, benefício de Vantagem para uma segunda criatura e limite de uma instância de benefício por criatura.
+- **Distorção de Vórtice** (*Vortex Warp*): alvo visível, salvaguarda de Constituição que pode ser falhada voluntariamente, teleporte para espaço desocupado visível e destino que sustente o alvo; aumento do alcance por espaço superior.
+- **Murchar e Florescer** (*Wither and Bloom*): esfera de 3 m de raio, dano necrótico, salvaguarda de Constituição, vegetação não mágica que murcha, gasto de Dados de Vida por uma criatura e progressão do dano/cura.
+
+### Classes
+
+Os mapeamentos de classes do catálogo foram confirmados na tabela de magias do suplemento: Conhecimento Emprestado (Bardo, Clérigo, Bruxo e Mago); Passo Cinético (Artífice, Bardo, Feiticeiro e Mago); Farpas Prateadas (Bardo, Feiticeiro e Mago); Distorção de Vórtice (Artífice, Feiticeiro e Mago); Murchar e Florescer (Druida, Feiticeiro e Mago).
+
+Referência de consulta: [Strixhaven: A Curriculum of Chaos — Chapter 2, Spell Descriptions](https://anyflip.com/fbrvo/oqka/basic).
+
+### Validação desta rodada
+
+- [x] 5 IDs SCC receberam regras individualizadas.
+- [x] Classes conferidas com a tabela oficial do suplemento.
+- [x] Componentes, efeitos, salvaguardas, alvos, distâncias e progressões detalhados.
+- [x] Assertions do workflow adicionadas para proteger os cinco overrides e restrições críticas.
+- [ ] Executar CI Android após integração desta branch.
