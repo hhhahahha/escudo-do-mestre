@@ -2280,6 +2280,35 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, os PV temporários concedidos aumentam em 5 para cada nível do espaço acima do 3º."
     )
 
+
+    // Strixhaven: A Curriculum of Chaos — revisão individual das cinco magias do catálogo.
+    "supp-scc-borrowedknowledge" -> copy(
+        components = "V, S, M (um livro no valor mínimo de 25 PO)",
+        mechanics = "Você invoca conhecimentos de espíritos do passado. Escolha uma perícia na qual não tenha proficiência; pela duração, você passa a ter proficiência nela. A magia termina antecipadamente se você a conjurar novamente."
+    )
+    "supp-scc-kineticjaunt" -> copy(
+        damageOrHealing = "1d8 de dano de força se terminar o turno no espaço de outra criatura",
+        mechanics = "Você fortalece seu movimento com passos semelhantes a uma dança. Pela duração, seu deslocamento de caminhada aumenta em 3 m, seu movimento não provoca Ataques de Oportunidade e você pode atravessar o espaço de outras criaturas, que não conta como Terreno Difícil para você. Se terminar seu turno no espaço de outra criatura, você é deslocado para o último espaço desocupado que ocupou e sofre 1d8 de dano de força."
+    )
+    "supp-scc-silverybarbs" -> copy(
+        areaOfEffect = "Uma criatura que você possa ver a até 18 m e uma segunda criatura diferente que também possa ver no alcance",
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m obtém sucesso em uma jogada de ataque, teste de atributo ou teste de resistência. A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado. Em seguida, escolha uma criatura diferente que possa ver no alcance, inclusive você; ela tem Vantagem na próxima jogada de ataque, teste de atributo ou teste de resistência que fizer dentro de 1 minuto. Uma criatura só pode estar sob o benefício de uma única conjuração desta magia por vez."
+    )
+    "supp-scc-vortexwarp" -> copy(
+        areaOfEffect = "Uma criatura que você possa ver a até 27 m; destino desocupado e visível no alcance",
+        savingThrow = "Constituição; o alvo pode escolher falhar",
+        mechanics = "Você dobra o espaço ao redor de outra criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição, mas pode escolher falhar. Em falha, você o teleporta para um espaço desocupado à sua escolha que possa ver dentro do alcance. O espaço de destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo, sem que ele precise se espremer.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o alcance aumenta em 9 m para cada nível do espaço acima do 2º."
+    )
+    "supp-scc-witherandbloom" -> copy(
+        areaOfEffect = "Esfera de 3 m de raio centrada em um ponto no alcance",
+        components = "V, S, M (uma videira ressequida torcida em forma de laço)",
+        damageOrHealing = "2d6 de dano necrótico; uma criatura pode gastar e rolar Dados de Vida para recuperar PV iguais ao total rolado + seu modificador de habilidade de conjuração",
+        savingThrow = "Constituição; metade do dano necrótico em sucesso",
+        mechanics = "Você invoca morte e vida em uma esfera de 3 m de raio centrada em um ponto no alcance. Cada criatura à sua escolha na área faz um teste de resistência de Constituição, sofrendo 2d6 de dano necrótico em falha ou metade em sucesso. Vegetação não mágica na área murcha. Além disso, uma criatura à sua escolha na área pode gastar e rolar um de seus Dados de Vida não gastos para recuperar pontos de vida iguais ao resultado + seu modificador de habilidade de conjuração.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d6 e a quantidade de Dados de Vida que a criatura pode gastar e rolar para a cura aumenta em um para cada nível do espaço acima do 2º."
+    )
+
     else -> this
 }
 
