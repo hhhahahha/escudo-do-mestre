@@ -161,6 +161,7 @@ jobs:
           for block_name in 'Bloco de Estatísticas — Espírito Aberrante' 'Bloco de Estatísticas — Espírito Bestial' 'Bloco de Estatísticas — Espírito Celestial' 'Bloco de Estatísticas — Espírito Construto' 'Bloco de Estatísticas — Espírito Elemental' 'Bloco de Estatísticas — Espírito Feérico' 'Bloco de Estatísticas — Espírito Ínfero' 'Bloco de Estatísticas — Espírito das Sombras' 'Bloco de Estatísticas — Espírito Morto-Vivo'; do
             grep -Fq "$block_name" "$SPELLS" || { echo "::error::Título de bloco de invocação ausente: $block_name"; exit 1; }
           done
+          test "$(grep -Fc 'Desafio: —. Bônus de Proficiência: igual ao seu.' "$SPELLS")" -eq 9 || { echo "::error::Os nove blocos TCE devem conter Desafio e Bônus de Proficiência"; exit 1; }
           grep -Fq 'statBlock: String? = null' "$SPELLS" || { echo "::error::Campo estruturado dos blocos de estatísticas ausente"; exit 1; }
           grep -Fq 'withTashaSummonStatBlocks()' "$SPELLS" || { echo "::error::Aplicação dos blocos de invocação ao catálogo ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
