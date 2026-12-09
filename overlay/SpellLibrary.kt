@@ -2001,6 +2001,53 @@ private fun LibrarySpell.withTashaSummonStatBlocks(): LibrarySpell = when (id) {
 }
 
 
+
+
+private fun LibrarySpell.withMagenCreatureStatBlocks(): LibrarySpell = when (id) {
+    "supp-idrotf-createmagen" -> copy(
+        statBlock = """
+            DEMOS MAGEN
+            Construto Médio; tendência: sem tendência; CA 16 (cota de malha); PV 51 (6d8 + 24); deslocamento 9 m.
+            FOR 14 (+2) | DES 14 (+2) | CON 18 (+4) | INT 10 (+0) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala. Desafio 2 (450 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Ataque Múltiplo: realiza dois ataques corpo a corpo.
+            Espada Grande: ataque corpo a corpo com arma, +4 para acertar, alcance 1,5 m, um alvo; acerto causa 9 (2d6 + 2) de dano cortante.
+            Besta Leve: ataque à distância com arma, +4 para acertar, alcance 24/96 m, um alvo; acerto causa 6 (1d8 + 2) de dano perfurante.
+
+            GALVAN MAGEN
+            Construto Médio; tendência: sem tendência; CA 14; PV 68 (8d8 + 32); deslocamento 9 m, voo 9 m (pairar).
+            FOR 10 (+0) | DES 18 (+4) | CON 18 (+4) | INT 12 (+1) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: elétrico e venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala. Desafio 3 (700 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Ataque Múltiplo: realiza dois ataques de Toque Eletrizante.
+            Toque Eletrizante: ataque mágico corpo a corpo, +6 para acertar, alcance 1,5 m, um alvo; o ataque tem Vantagem se o alvo estiver usando armadura de metal; acerto causa 7 (1d6 + 4) de dano elétrico.
+            Descarga Estática (Recarga 5–6): libera um relâmpago em uma linha de 18 m de comprimento e 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Destreza CD 14, com Desvantagem se estiver usando armadura de metal. Falha: 22 (4d10) de dano elétrico; sucesso: metade do dano.
+
+            HYPNOS MAGEN
+            Construto Médio; tendência: sem tendência; CA 12; PV 34 (4d8 + 16); deslocamento 9 m.
+            FOR 10 (+0) | DES 14 (+2) | CON 18 (+4) | INT 14 (+2) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala; telepatia 9 m. Desafio 1 (200 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Chicote Psíquico: escolhe uma criatura que possa ver a até 18 m. O alvo faz um teste de resistência de Sabedoria CD 12; em falha, sofre 11 (2d10) de dano psíquico.
+            Sugestão: conjura a magia Sugestão (CD 12), sem componentes materiais. O alvo deve ser uma criatura com a qual consiga se comunicar por telepatia. Se o alvo for bem-sucedido no teste de resistência, fica imune à Sugestão deste Magen pelas próximas 24 horas. A habilidade de conjuração é Inteligência.
+        """.trimIndent()
+    )
+    else -> this
+}
+
 private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
     val slug = id.removePrefix("supp-xge-")
     val verifiedClasses = when {
@@ -2638,7 +2685,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks().withMagenCreatureStatBlocks() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
