@@ -144,3 +144,18 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter 20 overrides de Arcana Unleashed e 291 equivalências inglês/PT-BR.
 - [ ] Integrar a branch e confirmar novo build Android, assinatura e artefatos.
 - [ ] Prosseguir à revisão individual dos demais suplementos.
+
+
+## Rodada 18 — revisão cruzada individual de magias suplementares (9 de dezembro de 2026)
+
+- [x] Conferir individualmente as 33 entradas de *Arcana Unleashed* presentes no catálogo contra o inventário e as transcrições públicas consultadas.
+- [x] Acrescentar mecânicas individualizadas às 13 magias de *Arcana Unleashed* que ainda não tinham regra própria no helper.
+- [x] Corrigir o alcance/área de Explosão Supurante e detalhar dano, salvaguarda e efeito recorrente.
+- [x] Corrigir e detalhar área, salvaguarda, dano e penalidade de Solo Sepulcral.
+- [x] Completar o dano e as condições de Lamento da Banshee.
+- [x] Conferir as 19 entradas FRHOF e corrigir metadados de alcance/componentes identificados na comparação secundária.
+- [x] Registrar fontes, método e limitações em SPELL_AUDIT.md.
+- [ ] Conferir as 33 magias AU e 19 FRHOF diretamente com o texto integral licenciado e eventuais erratas; a fonte oficial completa não esteve acessível nesta revisão.
+- [ ] Revisar individualmente os demais suplementos já presentes na biblioteca, incluindo Tasha, Wildemount, Fizban, Ravnica, Acquisitions Incorporated, Spelljammer, Strixhaven, Planescape e Eberron.
+- [ ] Auditar separadamente as 60+ magias de *D&D: World of Warcraft Gameplay Expansion*.
+- [ ] Executar CI Android e testes funcionais da branch; confirmar APK assinado e pacote-fonte após integração.
