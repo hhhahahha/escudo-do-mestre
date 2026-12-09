@@ -165,3 +165,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar salvaguardas, alcance, áreas, efeitos e progressões.
 - [x] Adicionar assertions de regressão para os cinco registros.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 23 — revisão individual de The Book of Many Things (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as três magias BMT.
+- [x] Conferir as listas de classes e os componentes materiais.
+- [x] Completar Antagonizar e Leque de Cartas com salvaguardas, efeitos e progressões.
+- [x] Incorporar o bloco completo do Espírito Ceifador ao registro de Espírito da Morte.
+- [x] Adicionar assertions para os três overrides.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
