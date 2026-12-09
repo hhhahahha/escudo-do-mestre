@@ -940,3 +940,36 @@ As páginas públicas são referências de consulta secundárias; os resumos no 
 - [x] Precedência FRHOF 2024 de Lâmina do Desastre definida na deduplicação.
 - [x] Assertions do workflow adicionadas para os 20 registros, detalhes de Circle Spell e precedência.
 - [ ] Executar CI Android e validar o APK assinado após integração desta branch.
+
+
+## 33. Fechamento do inventário de suplementos — 9 de dezembro de 2026
+
+A varredura final do código identifica **230 registros suplementares** no catálogo atual, distribuídos assim:
+
+| Fonte | Registros | Forma de cobertura |
+|---|---:|---|
+| Xanathar's Guide to Everything | 94 | 94 casos individualizados em `withVerifiedSupplementData()` |
+| D&D Beyond Drops | 15 | fichas com mecânica própria diretamente no lote `ddbDrops2026SpellBatch()` |
+| Tasha's Cauldron of Everything | 21 | 21 overrides individualizados |
+| Explorer's Guide to Wildemount | 15 | 15 overrides individualizados |
+| Fizban's Treasury of Dragons | 7 | 7 overrides individualizados |
+| Acquisitions Incorporated | 7 | 7 overrides individualizados |
+| Arcana Unleashed | 33 | 33 overrides individualizados |
+| Forgotten Realms: Heroes of Faerûn | 19 | 19 overrides individualizados |
+| Strixhaven: A Curriculum of Chaos | 5 | 5 overrides individualizados |
+| The Book of Many Things | 3 | 3 overrides individualizados |
+| Lost Laboratory of Kwalish | 3 | 3 overrides individualizados |
+| Astral Adventurer's Guide | 2 | 2 overrides individualizados |
+| Icewind Dale: Rime of the Frostmaiden | 2 | 2 overrides individualizados |
+| Planescape: Adventures in the Multiverse | 2 | 2 overrides individualizados |
+| Guildmasters' Guide to Ravnica | 1 | 1 override individualizado |
+| Eberron: Forge of the Artificer | 1 | 1 override individualizado |
+| **Total** | **230** | **Cobertura de todos os registros identificados** |
+
+Os 121 overrides do helper cobrem os 14 grupos não listados em Xanathar/D&D Beyond Drops. As 94 magias de Xanathar têm seus próprios casos de dados verificados e as 15 D&D Beyond Drops têm campos de regra preenchidos diretamente nos registros do lote. O workflow agora protege individualmente os 94 casos XGE, os 15 IDs D&D Beyond Drops, os 33 IDs Arcana Unleashed e os demais grupos.
+
+### Limites ainda abertos
+
+- **Criar Magen** registra o procedimento e a redução do máximo de PV do conjurador, mas os blocos completos de Demos Magen, Galvan Magen e Hypnos Magen ainda não foram incorporados à biblioteca de criaturas.
+- Os resumos de regras foram cotejados com páginas de referência públicas e documentação do suplemento; isso não equivale a revisão literal de cada linha contra os livros licenciados.
+- A branch precisa de compilação Android, verificação de assinatura e empacotamento antes de ser integrada à branch-base.
