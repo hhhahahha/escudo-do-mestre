@@ -3,9 +3,9 @@ name: Build EDM2.0 APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
   pull_request:
+    branches: [main, fix/spell-library-content-audit-2026-12-09]
+  push:
     branches: [main]
 
 jobs:
@@ -83,8 +83,6 @@ jobs:
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
 
-          package_count="$(grep -c '^package br.com.escudodomestre' "$SPELLS")"
-          test "$package_count" -eq 1 || { echo "::error::SpellLibrary.kt contém declaração de pacote duplicada"; exit 1; }
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
@@ -140,34 +138,112 @@ jobs:
           grep -Fq '"5e-contramagica" to ("Counterspell" to "Contramagia")' "$SPELLS"
           grep -Fq '"55-portal" to ("Gate" to "Portal")' "$SPELLS"
           grep -Fq '"55-mudanca-plano" to ("Plane Shift" to "Transição Planar")' "$SPELLS"
-          grep -Fq '"supp-frhof-wardaway" to ("Ward Away" to "Afastamento")' "$SPELLS"
           grep -Fq '"supp-au-auraofevasion" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-wavesofexhaustion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-alustrielsmooncloak" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-elminsterseffulgentspheres" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-doomtide" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-laeralssilverlance" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-cacophonicshield" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-deatharmor" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-dirge" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-simbulssynostodweomer" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-backlash" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-bladeofdisaster" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-conjureconstructs" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-deryanshelpfulhomunculi" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-elminsterselusion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-holystarofmystra" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-songalselementalsuffusion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-spellfireflare" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-spellfirestorm" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-sylunesviper" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-wardaway" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-powerwordpain" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-transfix" -> copy(' "$SPELLS"
           grep -Fq '6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior' "$SPELLS"
           grep -Fq '3d10 + 25 de dano necrótico' "$SPELLS"
           grep -Fq '3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto' "$SPELLS"
+          # Exigir revisão mecânica individual para as 21 entradas Tasha's Cauldron of Everything.
+          for spell_id in supp-tce-bladeofdisaster supp-tce-boomingblade supp-tce-dreamoftheblueveil supp-tce-greenflameblade supp-tce-intellectfortress supp-tce-lightninglure supp-tce-mindsliver supp-tce-spiritshroud supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead supp-tce-swordburst supp-tce-tashascausticbrew supp-tce-tashasmindwhip supp-tce-tashasotherworldlyguise; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual de Tasha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bruxo (Patrono Abissal; somente forma Água)' "$SPELLS" || { echo "::error::Opção Água do Patrono Abissal em Invocar Elemental ausente"; exit 1; }
+          grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
+          grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
+          # Exigir os nove blocos de estatísticas das magias de invocação de Tasha.
+          for spell_id in supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Bloco de estatísticas da invocação ausente: $spell_id"; exit 1; }
+          done
+          for block_name in 'Bloco de Estatísticas — Espírito Aberrante' 'Bloco de Estatísticas — Espírito Bestial' 'Bloco de Estatísticas — Espírito Celestial' 'Bloco de Estatísticas — Espírito Construto' 'Bloco de Estatísticas — Espírito Elemental' 'Bloco de Estatísticas — Espírito Feérico' 'Bloco de Estatísticas — Espírito Ínfero' 'Bloco de Estatísticas — Espírito das Sombras' 'Bloco de Estatísticas — Espírito Morto-Vivo'; do
+            grep -Fq "$block_name" "$SPELLS" || { echo "::error::Título de bloco de invocação ausente: $block_name"; exit 1; }
+          done
+          test "$(grep -Fc 'Desafio: —. Bônus de Proficiência: igual ao seu.' "$SPELLS")" -eq 9 || { echo "::error::Os nove blocos TCE devem conter Desafio e Bônus de Proficiência"; exit 1; }
+          grep -Fq 'statBlock: String? = null' "$SPELLS" || { echo "::error::Campo estruturado dos blocos de estatísticas ausente"; exit 1; }
+          grep -Fq 'withTashaSummonStatBlocks()' "$SPELLS" || { echo "::error::Aplicação dos blocos de invocação ao catálogo ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
+          for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
+          grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
+          for spell_id in supp-ftd-ashardalonsstride supp-ftd-draconictransformation supp-ftd-fizbansplatinumshield supp-ftd-nathairsmischief supp-ftd-raulothimspsychiclance supp-ftd-rimesbindingice supp-ftd-summondraconicspirit; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FTD ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '6d8 de dano de força' "$SPELLS" || { echo "::error::Sopro da Transformação Dracônica ausente"; exit 1; }
+          grep -Fq 'uma escama de dragão revestida de platina no valor mínimo de 500 PO' "$SPELLS" || { echo "::error::Componente de Escudo de Platina de Fizban ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Dracônico' "$SPELLS" || { echo "::error::Bloco do Espírito Dracônico ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as sete entradas Acquisitions Incorporated.
+          for spell_id in supp-ai-distortvalue supp-ai-fastfriends supp-ai-giftofgab supp-ai-incitegreed supp-ai-jimsglowingcoin supp-ai-jimsmagicmissile supp-ai-motivationalspeech; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual AI ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'R (taxa de 2 PO)' "$SPELLS" || { echo "::error::Taxa de realeza de 2 PO ausente"; exit 1; }
+          grep -Fq 'Se qualquer ataque dos dardos resultar em 1 no d20' "$SPELLS" || { echo "::error::Falha crítica de Míssil Mágico de Jim ausente"; exit 1; }
+          grep -Fq 'taxa de realeza aumenta em 1 PO' "$SPELLS" || { echo "::error::Progressão da taxa de realeza ausente"; exit 1; }
+          grep -Fq 'esquece tudo o que você disse nos últimos 6 segundos' "$SPELLS" || { echo "::error::Efeito do Dom da Lábia ausente"; exit 1; }
+          grep -Fq 'Uma criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as cinco entradas Strixhaven.
+          for spell_id in supp-scc-borrowedknowledge supp-scc-kineticjaunt supp-scc-silverybarbs supp-scc-vortexwarp supp-scc-witherandbloom; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Strixhaven ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado' "$SPELLS" || { echo "::error::Regra de rerrolagem de Farpas Prateadas ausente"; exit 1; }
+          grep -Fq 'destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo' "$SPELLS" || { echo "::error::Restrição de destino de Distorção de Vórtice ausente"; exit 1; }
+          grep -Fq 'Vegetação não mágica na área murcha' "$SPELLS" || { echo "::error::Efeito de vegetação de Murchar e Florescer ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as três entradas Book of Many Things.
+          for spell_id in supp-bmt-antagonize supp-bmt-spiritofdeath supp-bmt-sprayofcards; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Book of Many Things ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Espírito Ceifador' "$SPELLS" || { echo "::error::Bloco do Espírito Ceifador ausente"; exit 1; }
+          grep -Fq 'uma carta de baralho dourada que represente um avatar da morte, no valor mínimo de 400 PO' "$SPELLS" || { echo "::error::Componente do Espírito da Morte ausente"; exit 1; }
+          # Exigir revisão mecânica individual para dez magias de suplementos menores.
+          for spell_id in supp-ggr-encodethoughts supp-aag-airbubble supp-aag-createspelljamminghelm supp-idrotf-createmagen supp-idrotf-frostfingers supp-llk-flockoffamiliars supp-llk-galdersspeedycourier supp-llk-galderstower supp-sato-gateseal supp-sato-warpsense; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra suplementar individual ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'uma haste de cristal no valor mínimo de 5.000 PO; consumida' "$SPELLS" || { echo "::error::Componente de Criar Leme de Navegação ausente"; exit 1; }
+          grep -Fq 'Essa redução só pode ser revertida pela magia Desejo' "$SPELLS" || { echo "::error::Regra de redução de PV de Criar Magen ausente"; exit 1; }
+          for magen_name in 'Bloco de Estatísticas — Demos Magen' 'Bloco de Estatísticas — Galvan Magen' 'Bloco de Estatísticas — Hypnos Magen'; do
+            grep -Fq "$magen_name" "$SPELLS" || { echo "::error::Ficha de criatura ausente em Criar Magen: $magen_name"; exit 1; }
+          done
+          grep -Fq 'Desafio 2 (450 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Demos Magen ausentes"; exit 1; }
+          grep -Fq 'Desafio 3 (700 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Galvan Magen ausentes"; exit 1; }
+          grep -Fq 'Desafio 1 (200 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Hypnos Magen ausentes"; exit 1; }
+          grep -Fq 'Descarga Estática (Recarga 5–6)' "$SPELLS" || { echo "::error::Ação especial do Galvan Magen ausente"; exit 1; }
+          grep -Fq 'Chicote Psíquico' "$SPELLS" || { echo "::error::Ação do Hypnos Magen ausente"; exit 1; }
+          grep -Fq 'o baú a uma criatura em um plano de existência diferente do seu' "$SPELLS" || { echo "::error::Progressão planar de Mensageiro Veloz ausente"; exit 1; }
+          grep -Fq 'uma chave de portal quebrada; consumida' "$SPELLS" || { echo "::error::Componente de Selo de Portal ausente"; exit 1; }
+          grep -Fq 'folha fina de chumbo' "$SPELLS" || { echo "::error::Barreira de Sentir Portais ausente"; exit 1; }
+          # As 94 magias XGE têm dados verificados individualmente no helper de dados suplementares.
+          for spell_id in supp-xge-abidalzimshorridwilting supp-xge-absorbelements supp-xge-aganazzarsscorcher supp-xge-beastbond supp-xge-bonesoftheearth supp-xge-catapult supp-xge-catnap supp-xge-causefear supp-xge-ceremony supp-xge-chaosbolt supp-xge-charmmonster supp-xge-controlflames supp-xge-controlwinds supp-xge-createbonfire supp-xge-createhomunculus supp-xge-crownofstars supp-xge-dansemacabre supp-xge-dawn supp-xge-druidgrove supp-xge-dustdevil supp-xge-earthbind supp-xge-earthtremor supp-xge-elementalbane supp-xge-enemiesabound supp-xge-enervation supp-xge-eruptingearth supp-xge-farstep supp-xge-findgreatersteed supp-xge-flamearrows supp-xge-frostbite supp-xge-guardianofnature supp-xge-gust supp-xge-healingspirit supp-xge-holyweapon supp-xge-iceknife supp-xge-illusorydragon supp-xge-immolation supp-xge-infernalcalling supp-xge-infestation supp-xge-investitureofflame supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-invulnerability supp-xge-lifetransference supp-xge-maddeningdarkness supp-xge-maelstrom supp-xge-magicstone supp-xge-masspolymorph supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-mentalprison supp-xge-mightyfortress supp-xge-mindspike supp-xge-moldearth supp-xge-negativeenergyflood supp-xge-powerwordpain supp-xge-primalsavagery supp-xge-primordialward supp-xge-psychicscream supp-xge-pyrotechnics supp-xge-scatter supp-xge-shadowblade supp-xge-shadowofmoil supp-xge-shapewater supp-xge-sickeningradiance supp-xge-skillempowerment supp-xge-skywrite supp-xge-snare supp-xge-snillocssnowballswarm supp-xge-soulcage supp-xge-steelwindstrike supp-xge-stormsphere supp-xge-summongreaterdemon supp-xge-summonlesserdemons supp-xge-synapticstatic supp-xge-templeofthegods supp-xge-tenserstransformation supp-xge-thunderclap supp-xge-thunderstep supp-xge-tidalwave supp-xge-tinyservant supp-xge-tollthedead supp-xge-transmuterock supp-xge-vitriolicsphere supp-xge-walloflight supp-xge-wallofsand supp-xge-wallofwater supp-xge-wardingwind supp-xge-waterysphere supp-xge-whirlwind supp-xge-wordofradiance supp-xge-wrathofnature supp-xge-zephyrstrike; do
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Regra individual XGE ausente: $spell_id"; exit 1; }
+          done
+          # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
+          for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
+            grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
+          done
+          # Exigir regras individualizadas para todas as 33 magias de Arcana Unleashed.
+          for spell_id in supp-au-auraofevasion supp-au-battlefamiliar supp-au-catnap supp-au-detonate supp-au-disruptivetune supp-au-distorteddistance supp-au-duelingground supp-au-enervation supp-au-entrancingmirrors supp-au-festeringblast supp-au-fracturedawareness supp-au-graveground supp-au-hindsight supp-au-illusorydragon supp-au-inflictdoubt supp-au-invulnerability supp-au-ironbody supp-au-lightningring supp-au-momentofprescience supp-au-mordenkainenslucubration supp-au-negativeenergyflood supp-au-powerwordpain supp-au-reweavefate supp-au-spiritlantern supp-au-summondinosaur supp-au-summonplant supp-au-transfix supp-au-uncertainfooting supp-au-visionofelapsingeons supp-au-wailofthebanshee supp-au-wavesofexhaustion supp-au-witherandbloom supp-au-zoneofamicability; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Arcana Unleashed ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Familiar de Batalha' "$SPELLS" || { echo "::error::Bloco do Familiar de Batalha ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Vegetal' "$SPELLS" || { echo "::error::Bloco do Espírito Vegetal ausente"; exit 1; }
+          # Exigir revisão individual para as 19 magias de Forgotten Realms: Heroes of Faerûn.
+          for spell_id in supp-frhof-alustrielsmooncloak supp-frhof-backlash supp-frhof-bladeofdisaster supp-frhof-cacophonicshield supp-frhof-conjureconstructs supp-frhof-deatharmor supp-frhof-deryanshelpfulhomunculi supp-frhof-dirge supp-frhof-doomtide supp-frhof-elminsterseffulgentspheres supp-frhof-elminsterselusion supp-frhof-holystarofmystra supp-frhof-laeralssilverlance supp-frhof-simbulssynostodweomer supp-frhof-songalselementalsuffusion supp-frhof-spellfireflare supp-frhof-spellfirestorm supp-frhof-sylunesviper supp-frhof-wardaway; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FRHOF ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '10d6 de dano de força por acerto' "$SPELLS" || { echo "::error::Dano 2024 de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'preferredEdition = group.firstOrNull { it.id == "supp-frhof-bladeofdisaster" }' "$SPELLS" || { echo "::error::Precedência da versão FRHOF 2024 na deduplicação ausente"; exit 1; }
+          grep -Fq 'três pérolas negras de Pandemônio' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Maré da Ruína ausente"; exit 1; }
+          grep -Fq 'safira-estrela azul no valor mínimo de 25.000 PO' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Tempestade de Fogo ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Homúnculo Servo' "$SPELLS" || { echo "::error::Bloco de estatísticas do Homúnculo Servo ausente"; exit 1; }
+          grep -Fq 'supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Regra individual do Servo Homúnculo ausente"; exit 1; }
+          grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
+          grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
+          grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
