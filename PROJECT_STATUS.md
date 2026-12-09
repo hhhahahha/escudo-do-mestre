@@ -258,3 +258,14 @@ Foram consolidados cinco IDs adicionais da biblioteca 2014: Desintegrar, Nuvem I
 As correções críticas são: sucesso na salvaguarda de Desintegrar evita o dano; Nuvem Incendiária usa Destreza e tem gatilhos ao surgir, entrar ou terminar o turno na área; Terremoto é Evocação e inclui salvaguardas de Constituição para concentração e Destreza para queda/fissuras, além dos danos estruturais; Compulsão inclui sucesso automático de criaturas que não podem ser Enfeitiçadas; Conjurar Elemental recebe os componentes específicos de cada elemento, ND, comportamento e progressão por espaço.
 
 O workflow passou a exigir uma declaração única por ID e verificar os efeitos críticos. A validação do commit atual permanece pendente até conclusão da CI Android.
+
+
+## Atualização — conclusão da deduplicação local da biblioteca 2014 (9 de dezembro de 2026)
+
+A revisão desta rodada consolidou as 12 declarações redundantes que ainda permaneciam na biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água. Foi preservada uma única entrada de catálogo por ID, sem misturar as edições 2014 e 2024.
+
+Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Concentração incorreta de Globo de Invulnerabilidade, detalhadas as regras de Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo, corrigida a condição de Tentáculos Negros para Impedido e completado o bloco de Animar Objetos, incluindo o retorno à forma original e a transferência do dano excedente. Imobilizar Monstro recebeu o componente material descrito no SRD.
+
+A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
+
+A PR #29 continua aberta e mergeável. A validação final depende da execução do workflow Android no commit atualizado, incluindo compilação, verificação de assinatura e empacotamento dos artefatos. Ainda permanecem pendentes testes funcionais no aplicativo e cotejo editorial literal com os livros licenciados e erratas.
