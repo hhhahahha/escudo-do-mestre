@@ -631,3 +631,26 @@ A rodada agora totaliza **28 overrides mecânicos** no helper: 20 de *Arcana Unl
 O workflow #310 confirmou que a duplicação da biblioteca havia sido removida, mas apontou erro de sintaxe Kotlin na região do mapa `canonicalPtBrSpellNames`. A causa foi o fechamento do `mapOf` antes de um grupo de equivalências adicionadas: os 291 pares estavam presentes, porém parte deles ficava fora da expressão.
 
 A branch `fix/spell-catalog-map-syntax-2026-12-09` move o fechamento para depois de todas as entradas. A validação estática confirma 291 pares canônicos, nenhum ID repetido e o fechamento do mapa após a última equivalência. Ela também preserva os 28 overrides mecânicos, incluindo as oito fichas FRHOF da rodada 25. O novo build Android ainda precisa confirmar a compilação e a assinatura.
+
+
+## 27. Fechamento das regras mecânicas de Forgotten Realms: Heroes of Faerûn — 9 de dezembro de 2026
+
+A rodada final acrescenta regras próprias para as 11 entradas FRHOF restantes, completando os 19 registros identificados na biblioteca desse suplemento. As fichas agora detalham:
+
+- **Retaliação (*Backlash*):** reação para reduzir dano em 4d6 + modificador; permite causar 4d6 de força ao agressor com salvaguarda de Constituição.
+- **Lâmina do Desastre (*Blade of Disaster*):** fenda planar, dois ataques mágicos corpo a corpo por ativação, 10d6 de força, crítico em 18–20, movimento de 18 m como Ação Bônus e passagem por barreiras.
+- **Conjurar Construtos (*Conjure Constructs*):** grupo de espíritos construtos que pode causar 3d6 de força ou conceder PV temporários, com salvaguarda de Destreza e movimento comandado.
+- **Homúnculos Prestativos de Deryan (*Deryan's Helpful Homunculi*):** espíritos intangíveis e invulneráveis com proficiência em Arcanismo e ferramentas de artesão, reduzindo pela metade o tempo de fabricação de itens.
+- **Evasão de Elminster (*Elminster's Elusion*):** Vantagem em salvaguardas contra magias e efeitos mágicos; sucesso que normalmente sofreria metade do dano passa a evitar todo o dano.
+- **Estrela Sagrada de Mystra (*Holy Star of Mystra*):** partícula luminosa, Três Quartos de Cobertura, ataque de 4d10 + modificador de força/radiante e possibilidade de refletir certas magias como Reação.
+- **Infusão Elemental de Songal (*Songal's Elemental Suffusion*):** Resistência a tipo elemental escolhido, Voo de 9 m e pulso de 2d6 em emanação de 4,5 m com queda em falha na salvaguarda de Destreza.
+- **Clarão de Fogo Mágico (*Spellfire Flare*):** ataque mágico à distância de 2d10 radiante que ignora Meia Cobertura e Três Quartos de Cobertura, com disparos adicionais ao aprimorar.
+- **Tempestade de Fogo Mágico (*Spellfire Storm*):** cilindro de 6 m de raio e altura, 4d10 radiante, teste recorrente de Constituição por turno e interrupção de conjuração dentro da área sem gastar o espaço.
+- **Víbora de Syluné (*Sylune's Viper*):** 15 PV temporários, Deslocamento de Escalada e mordida à distância de 1d6 de força que aplica Envenenado e Incapacitado.
+- **Afastamento (*Wardaway*):** 2d4 de força, salvaguarda de Constituição, redução de deslocamento e restrição entre ação e Ação Bônus no próximo turno.
+
+Referências de regras consultadas: [Backlash](https://dnd2024.wikidot.com/spell:backlash), [Blade of Disaster](https://dnd2024.wikidot.com/spell:blade-of-disaster), [Conjure Constructs](https://dnd2024.wikidot.com/spell:conjure-constructs), [Deryan's Helpful Homunculi](https://dnd2024.wikidot.com/spell:deryan-s-helpful-homunculi), [Elminster's Elusion](https://dnd2024.wikidot.com/spell:elminster-s-elusion), [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra), [Songal's Elemental Suffusion](https://dnd2024.wikidot.com/spell:songal-s-elemental-suffusion), [Spellfire Flare](https://dnd2024.wikidot.com/spell:spellfire-flare), [Spellfire Storm](https://dnd2024.wikidot.com/spell:spellfire-storm), [Sylune's Viper](https://dnd2024.wikidot.com/spell:sylune-s-viper) e [Wardaway](https://dnd2024.wikidot.com/spell:wardaway).
+
+### Resultado do subconjunto FRHOF
+
+Os **19 registros FRHOF** presentes no catálogo agora possuem um override de regras mecânicas individualizado no helper. O helper totaliza **39 casos únicos**: 20 de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn*. A conclusão é restrita a esses dois grupos de suplemento; não significa que todos os suplementos da biblioteca tenham cobertura integral.
