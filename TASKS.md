@@ -111,36 +111,140 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Continuar a limpeza dos 50 grupos/48 declarações excedentes sem fundir regras de edições diferentes.
 
 
-## Rodada 14 — correção pós-build #306 (9 de dezembro de 2026)
+## Rodada 18 — revisão individual de Tasha's Cauldron of Everything (9 de dezembro de 2026)
 
-- [x] Consultar o log do workflow #306 e identificar a causa da falha Kotlin.
-- [x] Remover a segunda cópia do bloco de código em `overlay/SpellLibrary.kt`, preservando o catálogo completo com as 291 equivalências e as 20 regras suplementares.
-- [x] Verificar estaticamente que há somente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela.
-- [ ] Integrar a correção e executar novo build Android; verificar APK assinado e pacote-fonte.
-
-
-## Rodada 15 — completar magias FRHOF (9 de dezembro de 2026)
-
-- [x] Acrescentar regras mecânicas a Manto Lunar de Alustriel, Esferas Radiantes de Elminster, Maré da Ruína, Lança Prateada de Laeral, Escudo Cacofônico, Armadura da Morte, Canto Fúnebre e Sinostodweômero de Simbul.
-- [x] Preencher os campos estruturados de área, dano/cura, ataque e salvaguarda quando aplicáveis.
-- [x] Preservar as 291 equivalências PT-BR/inglês e as regras existentes de Arcana Unleashed.
-- [ ] Revisar as demais magias FRHOF contra o livro licenciado.
-- [ ] Integrar esta branch e confirmar compilação, assinatura e empacotamento do APK.
+- [x] Identificar as 21 entradas TCE presentes no catálogo.
+- [x] Acrescentar regras mecânicas individualizadas às 21 entradas, incluindo efeitos, alvos, salvaguardas, áreas, danos e progressões.
+- [x] Completar os componentes materiais e seus valores mínimos quando aplicáveis.
+- [x] Conferir os 21 nomes canônicos inglês/PT-BR e os 21 mapeamentos de classe.
+- [x] Registrar a exceção do Bruxo do Patrono Abissal para Invocar Elemental (somente Água).
+- [x] Adicionar assertions ao workflow Android para proteger os 21 overrides TCE.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Incorporar os nove blocos completos de estatísticas dos feitiços de invocação.
+- [ ] Resolver a precedência da versão de Lâmina do Desastre de Tasha (2014) frente à reimpressão de FRHOF (2024).
+- [ ] Prosseguir com Explorer's Guide to Wildemount, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica e demais fontes suplementares.
 
 
-## Rodada 16 — fechamento do mapa Kotlin de nomes (9 de dezembro de 2026)
+## Rodada 19 — revisão individual de Explorer's Guide to Wildemount (9 de dezembro de 2026)
 
-- [x] Localizar a causa do erro de sintaxe em `canonicalPtBrSpellNames` pelo log do workflow #310.
-- [x] Mover o parêntese de fechamento para depois das 291 equivalências.
-- [x] Validar que não há IDs duplicados e que a última equivalência permanece dentro do mapa.
-- [x] Preservar as 28 regras mecânicas e as oito fichas FRHOF da rodada 15.
-- [ ] Integrar a correção e confirmar build Android, APK assinado e pacote-fonte.
+- [x] Identificar as 15 entradas EGW presentes no catálogo.
+- [x] Completar as 15 regras mecânicas, incluindo áreas, salvaguardas, danos, condições, duração e gatilhos.
+- [x] Corrigir componentes materiais e identificar os que são consumidos.
+- [x] Conferir aliases PT-BR/inglês e mapeamentos de classe; refinar as opções de Cronurgia e Graviturgia.
+- [x] Corrigir distinção entre testes que reduzem dano e testes que resistem a puxões.
+- [x] Adicionar assertions de regressão no workflow Android.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Prosseguir com Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Spelljammer e demais fontes.
 
 
-## Rodada 17 — fechar o subconjunto FRHOF (9 de dezembro de 2026)
+## Rodada 20 — revisão individual de Fizban's Treasury of Dragons (9 de dezembro de 2026)
 
-- [x] Completar Retaliação, Lâmina do Desastre, Conjurar Construtos, Homúnculos Prestativos de Deryan, Evasão de Elminster, Estrela Sagrada de Mystra, Infusão Elemental de Songal, Clarão de Fogo Mágico, Tempestade de Fogo Mágico, Víbora de Syluné e Afastamento.
-- [x] Confirmar 19/19 registros FRHOF com overrides mecânicos específicos.
-- [x] Manter 20 overrides de Arcana Unleashed e 291 equivalências inglês/PT-BR.
-- [ ] Integrar a branch e confirmar novo build Android, assinatura e artefatos.
-- [ ] Prosseguir à revisão individual dos demais suplementos.
+- [x] Identificar e revisar as sete entradas FTD do catálogo.
+- [x] Completar regras, efeitos, áreas, salvaguardas, componentes e progressões.
+- [x] Conferir as classes pela tabela de magias do suplemento.
+- [x] Incorporar o bloco de estatísticas do Espírito Dracônico ao registro da magia.
+- [x] Proteger os sete overrides com assertions no workflow.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Continuar a revisão individual dos demais suplementos.
+
+
+## Rodada 21 — revisão individual de Acquisitions Incorporated (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as sete magias AI.
+- [x] Conferir lista de classes tradicional do suplemento.
+- [x] Completar a regra geral de componentes de realeza e taxas específicas.
+- [x] Corrigir alvos, raios, salvaguardas, ataques, efeitos e progressões.
+- [x] Adicionar assertions do workflow para os sete overrides.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 22 — revisão individual de Strixhaven: A Curriculum of Chaos (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as cinco magias SCC.
+- [x] Conferir os mapeamentos de classes e componentes.
+- [x] Completar salvaguardas, alcance, áreas, efeitos e progressões.
+- [x] Adicionar assertions de regressão para os cinco registros.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 23 — revisão individual de The Book of Many Things (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as três magias BMT.
+- [x] Conferir as listas de classes e os componentes materiais.
+- [x] Completar Antagonizar e Leque de Cartas com salvaguardas, efeitos e progressões.
+- [x] Incorporar o bloco completo do Espírito Ceifador ao registro de Espírito da Morte.
+- [x] Adicionar assertions para os três overrides.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 24 — dez magias de suplementos menores (9 de dezembro de 2026)
+
+- [x] Revisar Codificar Pensamentos (GGR) e preservar o requisito do antecedente Agente Dimir.
+- [x] Revisar Bolha de Ar e Criar Leme de Navegação (AAG).
+- [x] Revisar Criar Magen e Dedos Gélidos (IDRotF).
+- [x] Revisar Bando de Familiares, Mensageiro Veloz de Galder e Torre de Galder (LLK).
+- [x] Revisar Selo de Portal e Sentir Portais (Planescape).
+- [x] Completar componentes, áreas, condições, salvaguardas e progressões.
+- [x] Adicionar assertions para os dez overrides.
+- [x] Incorporar os blocos completos de Demos, Galvan e Hypnos Magen à ficha de Criar Magen, em seção própria de estatísticas pesquisável; o aplicativo ainda não possui uma biblioteca de criaturas separada.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 25 — fechamento de Arcana Unleashed (9 de dezembro de 2026)
+
+- [x] Acrescentar regras individualizadas às 13 entradas que ainda faltavam.
+- [x] Completar os 33/33 registros do suplemento no helper de mecânicas.
+- [x] Incluir o bloco de estatísticas do Familiar de Batalha.
+- [x] Incluir o bloco de estatísticas do Espírito Vegetal.
+- [x] Conferir a tabela de classes e os componentes de custo elevado/consumidos.
+- [x] Adicionar assertions do workflow para os 13 overrides e pontos críticos.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 26 — fechamento de Forgotten Realms: Heroes of Faerûn e Eberron: Forge of the Artificer (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as 19 magias FRHOF.
+- [x] Completar a magia Servo Homúnculo de Eberron e incluir seu bloco de estatísticas completo.
+- [x] Conferir classes e nomes, inclusive a grafia Wardaway.
+- [x] Registrar as variantes de Magia de Círculo de Canto Fúnebre, Maré da Ruína, Infusão Elemental de Songal e Tempestade de Fogo Mágico.
+- [x] Resolver a precedência da versão 2024 de Lâmina do Desastre sobre a ficha de Tasha.
+- [x] Adicionar assertions do workflow para os 20 registros e detalhes críticos.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 27 — fechamento do inventário de suplementos (9 de dezembro de 2026)
+
+- [x] Contar os 230 registros suplementares únicos por fonte.
+- [x] Confirmar 94 casos XGE individualizados no helper de dados verificados.
+- [x] Confirmar 15 D&D Beyond Drops com fichas mecânicas no lote próprio.
+- [x] Confirmar 121 overrides individualizados nos 14 outros grupos.
+- [x] Proteger todas as 33 magias de Arcana Unleashed com assertions do CI.
+- [x] Proteger as 19 magias FRHOF e Servo Homúnculo de Eberron com assertions do CI.
+- [x] Adicionar execução do workflow em pull requests para permitir validação da branch.
+- [ ] Executar e validar o build Android, assinatura e artefatos desta branch.
+- [ ] Integrar a branch de auditoria à branch-base após CI bem-sucedida.
+- [ ] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
+
+
+## Rodada 28 — blocos de estatísticas das nove invocações de Tasha (9 de dezembro de 2026)
+
+- [x] Adicionar o campo opcional `statBlock` ao modelo de magia, preservando a compatibilidade com dados personalizados já salvos.
+- [x] Exibir os blocos em seção própria na ficha expandida e incluí-los na pesquisa da biblioteca.
+- [x] Completar Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
+- [x] Incluir escalonamento de CA/PV/dano, atributos, sentidos, resistências, imunidades, traços, ações e variantes de cada invocação.
+- [x] Adicionar assertions do workflow para os nove IDs, os nove títulos e a integração do novo campo.
+- [ ] Confirmar o novo build Android, assinatura e empacotamento após estes commits.
+- [ ] Integrar a PR #27 à branch-base depois da CI bem-sucedida.
+- [ ] Fazer cotejo editorial final com o exemplar licenciado de Tasha's Cauldron of Everything.
+
+
+## Rodada 29 — blocos de estatísticas de Criar Magen (9 de dezembro de 2026)
+
+- [x] Integrar a ficha completa de Demos Magen à seção de estatísticas da magia Criar Magen.
+- [x] Integrar a ficha completa de Galvan Magen, incluindo voo, imunidade elétrica, Toque Eletrizante e Descarga Estática.
+- [x] Integrar a ficha completa de Hypnos Magen, incluindo telepatia, Chicote Psíquico e Sugestão.
+- [x] Incluir CA, PV e fórmula de dados de vida, atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações.
+- [x] Aplicar os três blocos ao registro pelo pipeline do catálogo sem alterar IDs ou dados personalizados.
+- [x] Adicionar assertions do workflow para os três títulos, ND/XP e ações especiais.
+- [x] Confirmar compilação Kotlin, assinatura e empacotamento Android dos commits desta rodada (workflow 48368367763, sucesso).
+- [ ] Cotejar a tradução e os detalhes finais com o exemplar licenciado de Icewind Dale: Rime of the Frostmaiden.
