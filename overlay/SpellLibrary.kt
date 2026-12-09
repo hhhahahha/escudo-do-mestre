@@ -516,7 +516,7 @@ private val supplementClassOverrides = mapOf(
     "supp-tce-summonbeast" to "Druida, Patrulheiro",
     "supp-tce-summoncelestial" to "Clérigo, Paladino",
     "supp-tce-summonconstruct" to "Artífice, Mago",
-    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago",
+    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago, Bruxo (Patrono Abissal; somente forma Água)",
     "supp-tce-summonfey" to "Druida, Patrulheiro, Bruxo, Mago",
     "supp-tce-summonfiend" to "Bruxo, Mago",
     "supp-tce-summonshadowspawn" to "Bruxo, Mago",
