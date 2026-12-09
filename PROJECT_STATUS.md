@@ -1,16 +1,16 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 8 de dezembro de 2026  
+**Última revisão:** 9 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base em `main`:** EDM2.0 v1.98 / versionCode 99  
-**Candidata em revisão:** EDM2.0 v1.99 / versionCode 100  
-**Último merge em `main`:** `45dd64aacbaaeff52ed0e9152164c4509a4ba37c` (PR #18)  
-**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18)
+**Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
+**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
+**Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após o PR #20)  
+**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#11](https://github.com/hhhahahha/escudo-do-mestre/pull/11) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18) · [#19](https://github.com/hhhahahha/escudo-do-mestre/pull/19) · [#20](https://github.com/hhhahahha/escudo-do-mestre/pull/20)
 
 ## Situação
 
-A correção da biblioteca está integrada à branch `main`. O PR #18 (Identificar 2024) foi integrado e o workflow **#303** concluiu com sucesso a compilação, assinatura e empacotamento da versão v1.98. A candidata v1.99 está sendo preparada nesta rodada.
+A versão v1.99 está integrada à `main`. O workflow **#305** concluiu com sucesso a compilação Kotlin/Android, a verificação da assinatura e o empacotamento do APK e do projeto-fonte. A atualização editorial seguinte está isolada na branch `fix/spell-library-content-audit-2026-12-09` e aguarda integração e novo build.
 
 Etapas confirmadas:
 - Extração e auditoria do projeto.
@@ -70,7 +70,7 @@ A biblioteca oficial ainda está embutida em `overlay/SpellLibrary.kt`. Foi regi
 
 ## Próxima etapa
 
-Revisar e integrar a branch `spell-contextual-rules-dec-2026`, executar o workflow Android e verificar o resultado real. Continuar a revisão editorial da biblioteca 5.5e, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
+Revisar e integrar a branch `fix/spell-library-content-audit-2026-12-09`, executar o workflow Android e verificar o resultado real. Continuar a revisão editorial da biblioteca 5.5e, limpar os duplicados no código-fonte sem fundir edições diferentes e investigar o catálogo crossover separadamente. Não declarar teste em dispositivo físico quando somente a CI foi executada.
 
 
 Uma sexta rodada da auditoria 5.5e revisa Conjurar Animais, Conjurar Elemental, Conjurar Elementais Menores e Conjurar Celestial, além de adicionar Conjurar Feérico, que ainda não constava no catálogo. As duplicatas de Conjurar Animais e Conjurar Elemental também foram atualizadas.
@@ -79,7 +79,7 @@ Uma sétima rodada revisa Compulsão, Tentáculos Negros, Névoa Mortal, Dominar
 
 Uma oitava rodada detalha Globo de Invulnerabilidade, Desintegrar, Inverter a Gravidade, Jaula de Força, Tempestade de Fogo e Terremoto. As correções incluem barreiras contra magia, regras de desintegração, fuga de prisões, ignição e efeitos de fissuras e colapso estrutural. Todos esses lotes permaneceram restritos aos registros `55-`; nenhum deles alterou fichas 2014.
 
-A branch `spell-contextual-rules-dec-2026` contém as atualizações editoriais adicionais e ainda aguarda compilação CI e testes funcionais. A biblioteca opcional compactada continua sendo uma proposta arquitetural, ainda não implementada.
+A branch `spell-contextual-rules-dec-2026` foi integrada pelo PR #11; suas alterações editoriais estão na `main`, embora não tenham sido validadas em build próprio. A nova branch `fix/spell-library-content-audit-2026-12-09` prepara a rodada seguinte de conteúdo e nomenclatura; ainda aguarda revisão, integração e CI. A biblioteca opcional compactada continua sendo uma proposta arquitetural, ainda não implementada.
 
 
 ## Nona rodada — padronização de nomes e dados de magias
@@ -106,3 +106,10 @@ A branch `fix/identify-2024-data-198` corrige o componente material e amplia o t
 ## Décima segunda rodada — revisão de regras da 5.5e
 
 A branch `fix/spell-review-1.99` corrige três registros comparados ao SRD 5.2.1: **Aprimorar Atributo**, **Aumentar/Reduzir** e **Banquete de Heróis**. A edição 2014 não foi modificada. O overlay, as notas incrementais e o workflow foram preparados para EDM2.0 v1.99 / versionCode 100; a validação Android desta candidata depende da integração e do workflow da `main`.
+
+
+## Atualização de 9 de dezembro de 2026 — revisão suplementar
+
+A base `main` está em EDM2.0 v1.99 / versionCode 100; o workflow #305 concluiu com sucesso. A branch `fix/spell-library-content-audit-2026-12-09` acrescenta 18 regras mecânicas de *Arcana Unleashed* e amplia o mapa de nomes inglês/PT-BR para 291 pares, incluindo registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*. As mudanças preservam os IDs.
+
+A branch ainda aguarda integração e build próprio. As regras de outras magias de *Forgotten Realms: Heroes of Faerûn*, a cobertura integral dos suplementos e a limpeza das declarações duplicadas permanecem pendentes. Não declarar a biblioteca completa antes da comparação individual com as fontes oficiais e dos testes funcionais.

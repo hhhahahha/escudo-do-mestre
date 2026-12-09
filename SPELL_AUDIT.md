@@ -541,3 +541,61 @@ Esta rodada corrige três fichas de D&D 5.5e após comparação com o SRD 5.2.1.
 Fontes mecânicas oficiais (SRD 5.2.1): [Enhance Ability e Enlarge/Reduce](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Heroes' Feast](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). Referência editorial para os títulos em português: [Pocket DM](https://pocketdm.com.br/magias).
 
 A conferência estática confirma que as fichas mantêm os IDs e se limitam à 5.5e. A compilação Android, assinatura e geração dos artefatos da v1.99 ainda dependem da integração e execução do workflow.
+
+
+## 23. Revisão editorial e nomenclatura suplementar — 9 de dezembro de 2026
+
+**Base de comparação:** branch `main`, EDM2.0 v1.99 / versionCode 100. O workflow #305 da base terminou com sucesso. As alterações desta rodada estão isoladas na branch `fix/spell-library-content-audit-2026-12-09` e ainda dependem de integração e novo build.
+
+### Regras mecânicas acrescentadas
+
+Foi criado `withCompletedSupplementMechanics()`, aplicado ao catálogo antes da deduplicação de exibição. A rotina acrescenta resumos mecânicos individualizados a 20 registros de *Arcana Unleashed*:
+
+- Aura de Evasão (*Aura of Evasion*): emanação, Vantagem em salvaguardas de Destreza e efeitos em sucesso/falha.
+- Detonar (*Detonate*): salvaguarda inicial, explosão secundária e consequência quando o alvo morre na primeira explosão.
+- Distância Distorcida (*Distorted Distance*): esfera de 18 m, teste de Inteligência, terreno difícil e benefício alternativo para aliados.
+- Percepção Fraturada (*Fractured Awareness*): dano psíquico, penalidade em testes de d20 e repetição da salvaguarda.
+- Anel Relampejante (*Lightning Ring*): emanação de 3 m, gatilhos de dano e feixe de 18 m.
+- Momento de Presciência (*Moment of Prescience*): gatilhos para transformar um acerto inimigo em 1 ou uma falha própria em 20.
+- Lucubração de Mordenkainen (*Mordenkainen's Lucubration*): recuperação limitada de espaços de magia.
+- Lanterna Espiritual (*Spirit Lantern*): coleta e consumo de fragmentos de alma para efeitos diferentes.
+- Invocar Dinossauro (*Summon Dinosaur*): formas disponíveis e comando da criatura.
+- Lamento da Banshee (*Wail of the Banshee*): limite de alvos, dano, surdez e efeito letal contra criaturas enfraquecidas.
+- Ondas de Exaustão (*Waves of Exhaustion*): cone recorrente, limite de 4 níveis e remoção dos níveis concedidos quando a magia termina.
+- Instilar Dúvida (*Inflict Doubt*): penalidade a testes de d20 sem dano.
+- Sesta Mágica (*Catnap*), Drenar Vitalidade (*Enervation*), Dragão Ilusório (*Illusory Dragon*), Invulnerabilidade (*Invulnerability*), Inundação de Energia Negativa (*Negative Energy Flood*) e Murchar e Florescer (*Wither and Bloom*): regras detalhadas ou recuperação de informações mecânicas já publicadas para as mesmas magias em outras fontes.
+- Palavra de Poder: Dor (*Power Word Pain*) e Fixar (*Transfix*): dano de força e condição Enfeitiçado com salvaguardas e gatilhos; efeitos de aproximação e dano psíquico.
+
+A revisão usa como referência o material oficial de *Arcana Unleashed* e o artigo de D&D Beyond sobre magias de alto círculo. As sínteses em português são resumos próprios; não substituem a leitura do texto integral da fonte. Referências: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/sources/dnd/au) e [Master the Weave: 12 New High-Level Spells from Arcana Unleashed](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from).
+
+### Normalização dos nomes
+
+O mapa `canonicalPtBrSpellNames` passa a conter **291 pares de nome inglês e nome PT-BR**. Foram acrescentadas equivalências para os registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*, além de correções de termos do SRD nas duas edições, preservando IDs e aliases pesquisáveis.
+
+Entre os ajustes relevantes estão Celeridade (*Haste*), Contramagia (*Counterspell*), Convocar Relâmpagos (*Call Lightning*), Círculo de Teleporte (*Teleportation Circle*), Âncora Planar (*Planar Binding*), Portal (*Gate*), Transição Planar (*Plane Shift*), Forma Etérea (*Etherealness*), Rajada Prismática (*Prismatic Spray*), Inverter a Gravidade (*Reverse Gravity*), Bolha Ácida (*Acid Splash*), Leque Cromático (*Color Spray*), Chuva de Meteoros (*Meteor Swarm*), Névoa Mortal (*Cloudkill*), Malogro (*Blight*) e Muralha de Energia (*Wall of Force*).
+
+A referência de nomenclatura é o glossário comunitário/editorial do Pocket DM; esses títulos em português não são apresentados como traduções oficiais licenciadas pela Wizards of the Coast. Os nomes originais continuam disponíveis para pesquisa. Referência: [Pocket DM — Glossário de Magias](https://pocketdm.com.br/magias).
+
+### Limite de cobertura desta rodada
+
+O catálogo contém 33 declarações de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn*. Esta rodada acrescenta 20 regras próprias em *Arcana Unleashed* e pares inglês/PT-BR para os dois conjuntos. Permanecem declarações suplementares sem regra própria individualizada, especialmente em *Forgotten Realms: Heroes of Faerûn*. Algumas podem herdar campos de outra declaração da mesma magia durante a deduplicação; isso não substitui a comparação individual com a fonte original.
+
+Os 215 marcadores genéricos de classes e as 92 instruções genéricas de níveis superiores continuam cobertos pelos mapeamentos existentes. A cobertura integral dos suplementos e a remoção dos duplicados na fonte Kotlin continuam pendentes.
+
+### Validação
+
+- A alteração foi preparada em `fix/spell-library-content-audit-2026-12-09`, sem modificar a `main` nesta etapa.
+- O workflow #305 da `main` anterior passou; ainda é necessário executar a CI desta atualização depois da integração.
+- Ainda não há confirmação de teste funcional em dispositivo físico ou emulador.
+
+
+### Ajustes de versões reimpressas em Arcana Unleashed
+
+A revisão também substitui regras herdadas de edições anteriores quando o suplemento apresenta mudanças específicas para 2024:
+
+- **Drenar Vitalidade (*Enervation*):** dano inicial de 6d8 necrótico; nas rodadas seguintes, o conjurador pode usar uma Ação Bônus para causar 2d8 automaticamente, sem nova salvaguarda. A cura do conjurador continua sendo metade do dano causado.
+- **Inundação de Energia Negativa (*Negative Energy Flood*):** 3d10 + 25 de dano necrótico em falha na salvaguarda de Constituição, metade em sucesso; Mortos-vivos recebem 3d10 PV temporários. Um Humanoide morto pelo efeito se ergue como Zumbi por 24 horas.
+- **Murchar e Florescer (*Wither and Bloom*):** dano atualizado para 3d6 necrótico e salvaguarda de Constituição; uma criatura na área pode gastar um Dado de Vida para recuperar PV.
+- **Palavra de Poder: Dor (*Power Word Pain*):** o dano de força é aplicado mesmo a criaturas acima de 100 PV; a condição Enfeitiçado e as penalidades adicionais dependem do limite de PV.
+
+Esses valores foram conferidos com referências de regras da edição 2024 para *Arcana Unleashed*. As páginas de referência de terceiros não substituem a fonte licenciada; os resumos permanecem sujeitos a revisão editorial direta contra o livro. Referências de apoio: [Enervation — D20Hero](https://d20hero.online/2024/spells/enervation/), [Wither and Bloom — D20Hero](https://d20hero.online/2024/spells/wither-and-bloom/), [Negative Energy Flood — D&D 2024](https://dnd2024.wikidot.com/spell:negative-energy-flood) e [Power Word Pain — D20Hero](https://d20hero.online/2024/spells/power-word-pain/).

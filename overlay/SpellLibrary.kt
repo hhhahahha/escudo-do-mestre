@@ -765,6 +765,773 @@ private val verifiedSupplementUpcasting = mapOf(
 private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
+ackage br.com.escudodomestre
+
+import android.content.Context
+import java.text.Normalizer
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Add
+import androidx.compose.material.icons.outlined.ArrowBack
+import androidx.compose.material.icons.outlined.DeleteOutline
+import androidx.compose.material.icons.outlined.MenuBook
+import androidx.compose.material.icons.outlined.Search
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.Card
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Divider
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import com.google.gson.Gson
+import com.google.gson.reflect.TypeToken
+
+private val SpellBg = Color(0xFF101010)
+private val SpellPanel = Color(0xFF191919)
+private val SpellCardColor = Color(0xFF202020)
+private val SpellRaised = Color(0xFF292929)
+private val SpellInk = Color(0xFFF2F0EA)
+private val SpellMuted = Color(0xFFAAA69D)
+private val SpellGold = Color(0xFFD6C9A8)
+private val SpellRed = Color(0xFFE58A82)
+
+private data class LibrarySpell(
+    val id: String,
+    val name: String,
+    val level: Int,
+    val school: String,
+    val castingTime: String,
+    val range: String,
+    val components: String,
+    val duration: String,
+    val classes: String,
+    val description: String,
+    val source: String,
+    val custom: Boolean = false,
+    val areaOfEffect: String? = null,
+    val damageOrHealing: String? = null,
+    val savingThrow: String? = null,
+    val attack: String? = null,
+    val mechanics: String? = null,
+    val higherLevels: String? = null,
+    val englishName: String? = null
+)
+
+private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
+
+private fun normalizedSpellName(name: String): String =
+    Normalizer.normalize(name.trim().lowercase(), Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .replace(Regex("[^a-z0-9]"), "")
+
+private val spellIdentityAliases = mapOf(
+    "boladefogoadiavel" to "delayedblastfireball",
+    "boladefogoretardada" to "delayedblastfireball",
+    "boladefogocontrolavel" to "delayedblastfireball",
+    "esguichoprismatico" to "prismaticspray",
+    "rajadaprismatica" to "prismaticspray",
+    "portao" to "gate",
+    "portal" to "gate",
+    "eterealidade" to "etherealness",
+    "formaeterea" to "etherealness",
+    "muralhadeenergia" to "wallofforce",
+    "muralhadeforca" to "wallofforce",
+    "enxamedemeteoros" to "meteorswarm",
+    "chuvademeteoros" to "meteorswarm",
+    "telecinesia" to "telekinesis",
+    "telecinese" to "telekinesis",
+    "gaioladeforca" to "forcecage",
+    "jauladeforca" to "forcecage",
+    "carceredeenergia" to "forcecage",
+    "invertergravidade" to "reversegravity",
+    "inverteragravidade" to "reversegravity",
+    "lequedecores" to "colorspray",
+    "lequecolorido" to "colorspray",
+    "lequecromatico" to "colorspray",
+    "pequenacabana" to "tinyhut",
+    "pequenorefugio" to "tinyhut",
+    "dificultardeteccao" to "nondetection",
+    "indetectavel" to "nondetection",
+    "enviarmensagem" to "sending",
+    "remeter" to "sending",
+    "nevoamortal" to "cloudkill",
+    "nuvemmortifera" to "cloudkill",
+    "erguerosmortos" to "raisedead",
+    "reviverosmortos" to "raisedead",
+    "sextosentido" to "foresight",
+    "pressentirofuturo" to "foresight",
+    "respingosacidos" to "acidsplash",
+    "bolhaacida" to "acidsplash",
+    "borrifoacido" to "acidsplash",
+    "borrifodeacido" to "acidsplash",
+    "desfoque" to "blur",
+    "nublar" to "blur",
+    "turvar" to "blur",
+    "invocarrelampago" to "calllightning",
+    "convocarrelampagos" to "calllightning",
+    "murchar" to "blight",
+    "malogro" to "blight",
+    "guardiaodafe" to "guardianoffaith",
+    "defensordafe" to "guardianoffaith",
+    "caofieldemordenkainen" to "faithfulhound",
+    "caofiel" to "faithfulhound",
+    "maodebigby" to "arcanehand",
+    "maoarcana" to "arcanehand",
+    "peledearvore" to "barkskin",
+    "pelecasca" to "barkskin",
+    "paralisarpessoa" to "holdperson",
+    "imobilizarpessoa" to "holdperson",
+    "paralisarmonstro" to "holdmonster",
+    "imobilizarmonstro" to "holdmonster",
+    "destruicaoradiante" to "shiningsmite",
+    "golpebrilhante" to "shiningsmite",
+    "destruicaocauterizante" to "searingsmite",
+    "golpeabrasador" to "searingsmite",
+    "aprimorarhabilidade" to "enhanceability",
+    "aprimoraratributo" to "enhanceability",
+    "convocarmontaria" to "findsteed",
+    "encontrarmontaria" to "findsteed",
+    "similaridade" to "seeming",
+    "aparencia" to "seeming",
+    "raioguiador" to "guidingbolt",
+    "raioguia" to "guidingbolt",
+    "raioardente" to "scorchingray",
+    "raioescaldante" to "scorchingray",
+    "despedacar" to "shatter",
+    "estilhacar" to "shatter",
+    "reencarnar" to "reincarnate",
+    "reencarnacao" to "reincarnate",
+    "circulodeteletransporte" to "teleportationcircle",
+    "circulodeteleporte" to "teleportationcircle",
+    "andarnaagua" to "waterwalk",
+    "caminharsobreasaguas" to "waterwalk",
+    "aceleracao" to "haste",
+    "celeridade" to "haste",
+    "velocidade" to "haste",
+    "doencaplena" to "harm",
+    "ferir" to "harm",
+    "metamorfoseverdadeira" to "truepolymorph",
+    "polimorfiaverdadeira" to "truepolymorph",
+    "polimorfiatotal" to "truepolymorph",
+    "teletransporteporarvores" to "transportviaplants",
+    "transporteviaplantas" to "transportviaplants",
+    "golpeconstritor" to "ensnaringstrike",
+    "golpeenredador" to "ensnaringstrike",
+    "oracaocurativa" to "prayerofhealing",
+    "precedecura" to "prayerofhealing",
+    "esferacongelante" to "freezingsphere",
+    "esferacongelantedeotiluke" to "freezingsphere",
+    "peledepedra" to "stoneskin",
+    "pelerocha" to "stoneskin",
+    "escudoardente" to "fireshield",
+    "escudodefogo" to "fireshield",
+    "tempestadeglacial" to "icestorm",
+    "tempestadedegelo" to "icestorm",
+    "linguas" to "tongues",
+    "idiomas" to "tongues",
+    "vitalidadevazia" to "falselife",
+    "vitalidadefalsa" to "falselife",
+    "toquearrepiante" to "chilltouch",
+    "toquenecrotico" to "chilltouch",
+    "zombariaviciosa" to "viciousmockery",
+    "zombariaperversa" to "viciousmockery",
+    "estabilizar" to "sparethedying",
+    "acudirosmoribundos" to "sparethedying",
+    "pouparosmoribundos" to "sparethedying",
+    "ampliarplantas" to "plantgrowth",
+    "crescimentodeplantas" to "plantgrowth",
+    "criarcomidaeagua" to "createfoodandwater",
+    "criaralimentos" to "createfoodandwater",
+    "criaralimentoseagua" to "createfoodandwater",
+    "maldicao" to "bestowcurse",
+    "rogarmaldicao" to "bestowcurse",
+    "raionauseante" to "rayofsickness",
+    "raiodeenjoo" to "rayofsickness",
+    "maosmagicas" to "magehand",
+    "maomagica" to "magehand",
+    "passonebuloso" to "mistystep",
+    "passodenevoa" to "mistystep",
+    "escudo" to "shield",
+    "escudoarcano" to "shield",
+    "nevasca" to "sleetstorm",
+    "tempestadedegranizo" to "sleetstorm",
+    "palavradepoderatordoar" to "powerwordstun",
+    "muralhadefogo" to "walloffire",
+    "parededefogo" to "walloffire",
+    // Traduções alternativas reconhecidas na biblioteca.
+    "aumentarhabilidade" to "enhanceability",
+    "bocaencantada" to "magicmouth",
+    "bocamagica" to "magicmouth",
+    "clavamagica" to "shillelagh",
+    "bordaomagico" to "shillelagh",
+    "bordaomistico" to "shillelagh",
+    "desventura" to "bane",
+    "perdicao" to "bane",
+    "faroldeesperanca" to "beaconofhope",
+    "sinaldeesperanca" to "beaconofhope",
+    "visaonoescuro" to "darkvision",
+    "visaonoturna" to "darkvision",
+    "definhamentohorrendodeabidalzim" to "abidalzimshorridwilting",
+    "absorverelementos" to "absorbelements",
+    "chamaescaldantedeaganazzar" to "aganazzarsscorcher",
+    "vinculobestial" to "beastbond",
+    "ossosdaterra" to "bonesoftheearth",
+    "catapulta" to "catapult",
+    "sestamagica" to "catnap",
+    "causarmedo" to "causefear",
+    "cerimonia" to "ceremony",
+    "raiodocaos" to "chaosbolt",
+    "enfeiticarmonstro" to "charmmonster",
+    "controlarchamas" to "controlflames",
+    "controlarventos" to "controlwinds",
+    "criarfogueira" to "createbonfire",
+    "criarhomunculo" to "createhomunculus",
+    "coroaestelar" to "crownofstars",
+    "dancamacabra" to "dansemacabre",
+    "aurora" to "dawn",
+    "bosquedruidico" to "druidgrove",
+    "demoniodapoeira" to "dustdevil",
+    "tremorterrestre" to "earthtremor",
+    "prenderaterra" to "earthbind",
+    "flageloelemental" to "elementalbane",
+    "inimigosportodaparte" to "enemiesabound",
+    "drenarvitalidade" to "enervation",
+    "terraemerupcao" to "eruptingearth",
+    "passodistante" to "farstep",
+    "encontrarmontariasuperior" to "findgreatersteed",
+    "flechasflamejantes" to "flamearrows",
+    "mordidagelida" to "frostbite",
+    "guardiaodanatureza" to "guardianofnature",
+    "rajada" to "gust",
+    "espiritocurativo" to "healingspirit",
+    "armasagrada" to "holyweapon",
+    "facadegelo" to "iceknife",
+    "dragaoilusorio" to "illusorydragon",
+    "imolacao" to "immolation",
+    "convocacaoinfernal" to "infernalcalling",
+    "infestacao" to "infestation",
+    "investiduradaschamas" to "investitureofflame",
+    "investiduradogelo" to "investitureofice",
+    "investiduradapedra" to "investitureofstone",
+    "investiduradovento" to "investitureofwind",
+    "invulnerabilidade" to "invulnerability",
+    "transferenciadevida" to "lifetransference",
+    "escuridaoenlouquecedora" to "maddeningdarkness",
+    "vorticeaquatico" to "maelstrom",
+    "pedramagica" to "magicstone",
+    "metamorfoseemmassa" to "masspolymorph",
+    "apertoterrestredemaximilian" to "maximiliansearthengrasp",
+    "meteorosminusculosdemelf" to "melfsminutemeteors",
+    "prisaomental" to "mentalprison",
+    "fortalezaimponente" to "mightyfortress",
+    "espinhomental" to "mindspike",
+    "moldarterra" to "moldearth",
+    "inundacaodeenergianegativa" to "negativeenergyflood",
+    "palavradepoderdor" to "powerwordpain",
+    "selvageriaprimitiva" to "primalsavagery",
+    "protecaoprimordial" to "primordialward",
+    "gritopsiquico" to "psychicscream",
+    "pirotecnia" to "pyrotechnics",
+    "dispersar" to "scatter",
+    "laminasombria" to "shadowblade",
+    "sombrademoil" to "shadowofmoil",
+    "moldaragua" to "shapewater",
+    "radiacaonauseante" to "sickeningradiance",
+    "aprimorarpericia" to "skillempowerment",
+    "escritaceleste" to "skywrite",
+    "armadilha" to "snare",
+    "enxamedebolasdenevedesnilloc" to "snillocssnowballswarm",
+    "carceredaalma" to "soulcage",
+    "golpedoventodeaco" to "steelwindstrike",
+    "esferatempestuosa" to "stormsphere",
+    "invocardemoniomaior" to "summongreaterdemon",
+    "invocardemoniosmenores" to "summonlesserdemons",
+    "estaticasinaptica" to "synapticstatic",
+    "templodosdeuses" to "templeofthegods",
+    "transformacaodetenser" to "tenserstransformation",
+    "passotrovejante" to "thunderstep",
+    "estourotrovejante" to "thunderclap",
+    "ondademare" to "tidalwave",
+    "servominusculo" to "tinyservant",
+    "toquedosmortos" to "tollthedead",
+    "transmutarrocha" to "transmuterock",
+    "esferavitriolica" to "vitriolicsphere",
+    "muralhadeluz" to "walloflight",
+    "muralhadeareia" to "wallofsand",
+    "muralhadeagua" to "wallofwater",
+    "ventoprotetor" to "wardingwind",
+    "esferaaquatica" to "waterysphere",
+    "redemoinho" to "whirlwind",
+    "palavraradiante" to "wordofradiance",
+    "iradanatureza" to "wrathofnature",
+    "golpedezefiro" to "zephyrstrike",
+    "laminadodesastre" to "bladeofdisaster",
+    "laminatrovejante" to "boomingblade",
+    "sonhodoveuazul" to "dreamoftheblueveil",
+    "laminadechamaverde" to "greenflameblade",
+    "fortalezaintelectual" to "intellectfortress",
+    "iscarelampejante" to "lightninglure",
+    "farpasmentais" to "mindsliver",
+    "sudarioespiritual" to "spiritshroud",
+    "invocaraberracao" to "summonaberration",
+    "invocarfera" to "summonbeast",
+    "invocarcelestial" to "summoncelestial",
+    "invocarconstruto" to "summonconstruct",
+    "invocarelemental" to "summonelemental",
+    "invocarfeerico" to "summonfey",
+    "invocarinfero" to "summonfiend",
+    "invocarcriaturadassombras" to "summonshadowspawn",
+    "invocarmortovivo" to "summonundead",
+    "explosaodeespadas" to "swordburst",
+    "misturacausticadetasha" to "tashascausticbrew",
+    "chicotementaldetasha" to "tashasmindwhip",
+    "disfarcesobrenaturaldetasha" to "tashasotherworldlyguise",
+    "estrelanegra" to "darkstar",
+    "favordafortuna" to "fortunesfavor",
+    "dadivadaalacridade" to "giftofalacrity",
+    "fissuragravitacional" to "gravityfissure",
+    "sumidourogravitacional" to "gravitysinkhole",
+    "objetoimovel" to "immovableobject",
+    "ampliargravidade" to "magnifygravity",
+    "ondapulsante" to "pulsewave",
+    "vaziovoraz" to "ravenousvoid",
+    "rupturadarealidade" to "realitybreak",
+    "ferroadadebilitante" to "sappingsting",
+    "desviotemporal" to "temporalshunt",
+    "vinculoessencial" to "tetheressence",
+    "devastacaotemporal" to "timeravage",
+    "bolsodimensional" to "wristpocket",
+    "passadadeashardalon" to "ashardalonsstride",
+    "transformacaodraconica" to "draconictransformation",
+    "escudodeplatinadefizban" to "fizbansplatinumshield",
+    "travessuradenathair" to "nathairsmischief",
+    "lancapsiquicaderaulothim" to "raulothimspsychiclance",
+    "gelorestritivoderime" to "rimesbindingice",
+    "invocarespiritodraconico" to "summondraconicspirit",
+    "codificarpensamentos" to "encodethoughts",
+    "distorcervalor" to "distortvalue",
+    "amigosrapidos" to "fastfriends",
+    "domdalabia" to "giftofgab",
+    "incitarganancia" to "incitegreed",
+    "moedabrilhantedejim" to "jimsglowingcoin",
+    "missilmagicodejim" to "jimsmagicmissile",
+    "discursomotivacional" to "motivationalspeech",
+    "bolhadear" to "airbubble",
+    "criarlemedenavegacao" to "createspelljamminghelm",
+    "antagonizar" to "antagonize",
+    "espiritodamorte" to "spiritofdeath",
+    "lequedecartas" to "sprayofcards",
+    "conhecimentoemprestado" to "borrowedknowledge",
+    "passocinetico" to "kineticjaunt",
+    "farpasprateadas" to "silverybarbs",
+    "distorcaodevortice" to "vortexwarp",
+    "murchareflorescer" to "witherandbloom",
+    "criarmagen" to "createmagen",
+    "dedosgelidos" to "frostfingers",
+    "bandodefamiliares" to "flockoffamiliars",
+    "mensageirovelozdegalder" to "galdersspeedycourier",
+    "torredegalder" to "galderstower",
+    "selodeportal" to "gateseal",
+    "sentirportais" to "warpsense",
+    "auradeevasao" to "auraofevasion",
+    "familiardebatalha" to "battlefamiliar",
+    "detonar" to "detonate",
+    "melodiadisruptiva" to "disruptivetune",
+    "distanciadistorcida" to "distorteddistance",
+    "campodeduelo" to "duelingground",
+    "espelhosfascinantes" to "entrancingmirrors",
+    "explosaosupurante" to "festeringblast",
+    "percepcaofraturada" to "fracturedawareness",
+    "solosepulcral" to "graveground",
+    "visaodopassado" to "hindsight",
+    "instilarduvida" to "inflictdoubt",
+    "corpodeferro" to "ironbody",
+    "anelrelampejante" to "lightningring",
+    "momentodepresciencia" to "momentofprescience",
+    "lucubracaodemordenkainen" to "mordenkainenslucubration",
+    "recomporodestino" to "reweavefate",
+    "lanternaespiritual" to "spiritlantern",
+    "invocardinossauro" to "summondinosaur",
+    "invocarplanta" to "summonplant",
+    "fixar" to "transfix",
+    "passosincertos" to "uncertainfooting",
+    "visaodaseraspassageiras" to "visionofelapsingeons",
+    "lamentodabanshee" to "wailofthebanshee",
+    "ondasdeexaustao" to "wavesofexhaustion",
+    "zonadeamabilidade" to "zoneofamicability",
+    "mantolunardealustriel" to "alustrielsmooncloak",
+    "retaliacao" to "backlash",
+    "escudocacofonico" to "cacophonicshield",
+    "conjurarconstrutos" to "conjureconstructs",
+    "armaduradamorte" to "deatharmor",
+    "homunculosprestativosdederyan" to "deryanshelpfulhomunculi",
+    "cantofunebre" to "dirge",
+    "maredaruina" to "doomtide",
+    "esferasradiantesdeelminster" to "elminsterseffulgentspheres",
+    "evasaodeelminster" to "elminsterselusion",
+    "estrelasagradademystra" to "holystarofmystra",
+    "lancaprateadadelaeral" to "laeralssilverlance",
+    "sinostodweomerodesimbul" to "simbulssynostodweomer",
+    "infusaoelementaldesongal" to "songalselementalsuffusion",
+    "claraodefogomagico" to "spellfireflare",
+    "tempestadedefogomagico" to "spellfirestorm",
+    "viboradesylune" to "sylunesviper",
+    "afastamento" to "wardaway",
+    "servohomunculo" to "homunculusservant"
+)
+
+private fun spellIdentityKey(spell: LibrarySpell): String {
+    val normalized = normalizedSpellName(spell.name)
+    return spellIdentityAliases[normalized] ?: normalized
+}
+
+private fun deduplicateSpellEntries(
+    spells: List<LibrarySpell>
+): List<LibrarySpell> =
+    spells.groupBy { spellIdentityKey(it) }.values.map { group ->
+        val ranked = group.sortedByDescending { spell ->
+            listOf(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
+                spell.attack, spell.mechanics, spell.higherLevels)
+                .count { !it.isNullOrBlank() } * 1000 + spell.description.length
+        }
+        val best = ranked.first()
+        fun richer(select: (LibrarySpell) -> String?): String? =
+            group.mapNotNull(select).filter { it.isNotBlank() }.maxByOrNull { it.length }
+        best.copy(
+            description = richer { it.description } ?: best.description,
+            areaOfEffect = richer { it.areaOfEffect },
+            damageOrHealing = richer { it.damageOrHealing },
+            savingThrow = richer { it.savingThrow },
+            attack = richer { it.attack },
+            mechanics = richer { it.mechanics },
+            higherLevels = richer { it.higherLevels }
+        )
+    }
+
+
+private fun librarySpellSlugSet(value: String): Set<String> =
+    value.trim().split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
+
+private val xgeClassSpellSlugs = linkedMapOf(
+    "Bardo" to librarySpellSlugSet("thunderclap earthtremor pyrotechnics skywrite wardingwind catnap enemiesabound charmmonster skillempowerment synapticstatic masspolymorph psychicscream"),
+    "Clérigo" to librarySpellSlugSet("tollthedead wordofradiance ceremony lifetransference dawn holyweapon templeofthegods"),
+    "Druida" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation magicstone moldearth primalsavagery shapewater thunderclap absorbelements beastbond earthtremor iceknife snare dustdevil earthbind healingspirit skywrite wardingwind eruptingearth flamearrows tidalwave wallofwater charmmonster elementalbane guardianofnature waterysphere controlwinds maelstrom transmuterock wrathofnature bonesoftheearth druidgrove investitureofflame investitureofice investitureofstone investitureofwind primordialward whirlwind"),
+    "Paladino" to librarySpellSlugSet("ceremony findgreatersteed holyweapon"),
+    "Patrulheiro" to librarySpellSlugSet("absorbelements beastbond snare zephyrstrike healingspirit flamearrows guardianofnature steelwindstrike wrathofnature"),
+    "Feiticeiro" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation moldearth shapewater thunderclap absorbelements catapult chaosbolt earthtremor iceknife aganazzarsscorcher dustdevil earthbind maximiliansearthengrasp mindspike pyrotechnics shadowblade snillocssnowballswarm wardingwind catnap enemiesabound eruptingearth flamearrows melfsminutemeteors thunderstep tidalwave wallofwater charmmonster sickeningradiance stormsphere vitriolicsphere waterysphere controlwinds enervation farstep immolation skillempowerment synapticstatic walloflight investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter crownofstars powerwordpain whirlwind abidalzimshorridwilting masspolymorph psychicscream"),
+    "Bruxo" to librarySpellSlugSet("createbonfire frostbite infestation magicstone thunderclap tollthedead causefear earthbind mindspike shadowblade enemiesabound thunderstep summonlesserdemons charmmonster elementalbane shadowofmoil sickeningradiance summongreaterdemon dansemacabre enervation farstep infernalcalling negativeenergyflood synapticstatic walloflight investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter soulcage crownofstars powerwordpain maddeningdarkness psychicscream"),
+    "Mago" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation moldearth shapewater thunderclap tollthedead absorbelements catapult causefear earthtremor iceknife snare aganazzarsscorcher dustdevil earthbind maximiliansearthengrasp mindspike pyrotechnics shadowblade skywrite snillocssnowballswarm wardingwind catnap enemiesabound eruptingearth flamearrows lifetransference melfsminutemeteors summonlesserdemons thunderstep tidalwave tinyservant wallofsand wallofwater charmmonster elementalbane sickeningradiance stormsphere summongreaterdemon vitriolicsphere waterysphere controlwinds dansemacabre dawn enervation farstep immolation infernalcalling negativeenergyflood skillempowerment steelwindstrike synapticstatic createhomunculus investitureofflame investitureofice investitureofstone investitureofwind mentalprison scatter soulcage tenserstransformation crownofstars powerwordpain whirlwind abidalzimshorridwilting illusorydragon maddeningdarkness mightyfortress invulnerability masspolymorph psychicscream")
+)
+
+private val supplementClassOverrides = mapOf(
+    // Tasha's Cauldron of Everything
+    "supp-tce-bladeofdisaster" to "Feiticeiro, Bruxo, Mago",
+    "supp-tce-boomingblade" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-dreamoftheblueveil" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-tce-greenflameblade" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-intellectfortress" to "Artífice, Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-tce-lightninglure" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-mindsliver" to "Feiticeiro, Bruxo, Mago",
+    "supp-tce-spiritshroud" to "Clérigo, Paladino, Bruxo, Mago",
+    "supp-tce-summonaberration" to "Bruxo, Mago",
+    "supp-tce-summonbeast" to "Druida, Patrulheiro",
+    "supp-tce-summoncelestial" to "Clérigo, Paladino",
+    "supp-tce-summonconstruct" to "Artífice, Mago",
+    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago",
+    "supp-tce-summonfey" to "Druida, Patrulheiro, Bruxo, Mago",
+    "supp-tce-summonfiend" to "Bruxo, Mago",
+    "supp-tce-summonshadowspawn" to "Bruxo, Mago",
+    "supp-tce-summonundead" to "Bruxo, Mago",
+    "supp-tce-swordburst" to "Artífice, Feiticeiro, Bruxo, Mago",
+    "supp-tce-tashascausticbrew" to "Artífice, Feiticeiro, Mago",
+    "supp-tce-tashasmindwhip" to "Feiticeiro, Mago",
+    "supp-tce-tashasotherworldlyguise" to "Feiticeiro, Bruxo, Mago",
+
+    // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
+    // access for other spellcasters requires the DM's approval.
+    "supp-egw-darkstar" to "Mago (Graviturga; outras classes com aprovação do Mestre)",
+    "supp-egw-fortunesfavor" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-giftofalacrity" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-gravityfissure" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-gravitysinkhole" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-immovableobject" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-magnifygravity" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-pulsewave" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-ravenousvoid" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+    "supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-sappingsting" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-temporalshunt" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-tetheressence" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-timeravage" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+    "supp-egw-wristpocket" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+
+    // Fizban's Treasury of Dragons
+    "supp-ftd-ashardalonsstride" to "Artífice, Patrulheiro, Feiticeiro, Mago",
+    "supp-ftd-draconictransformation" to "Druida, Feiticeiro, Mago",
+    "supp-ftd-fizbansplatinumshield" to "Feiticeiro, Mago",
+    "supp-ftd-nathairsmischief" to "Bardo, Feiticeiro, Mago",
+    "supp-ftd-raulothimspsychiclance" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-ftd-rimesbindingice" to "Feiticeiro, Mago",
+    "supp-ftd-summondraconicspirit" to "Druida, Feiticeiro, Mago",
+
+    // Guildmasters' Guide to Ravnica. The source gives this to the Dimir Operative background.
+    "supp-ggr-encodethoughts" to "Antecedente Agente Dimir (com característica de Conjuração ou Magia de Pacto)",
+
+    // Acquisitions Incorporated
+    "supp-ai-distortvalue" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-ai-fastfriends" to "Bardo, Clérigo, Mago",
+    "supp-ai-giftofgab" to "Bardo, Mago",
+    "supp-ai-incitegreed" to "Clérigo, Feiticeiro, Bruxo, Mago",
+    "supp-ai-jimsglowingcoin" to "Mago",
+    "supp-ai-jimsmagicmissile" to "Mago",
+    "supp-ai-motivationalspeech" to "Bardo, Clérigo",
+
+    // Astral Adventurer's Guide
+    "supp-aag-airbubble" to "Artífice, Druida, Patrulheiro, Feiticeiro, Mago",
+    "supp-aag-createspelljamminghelm" to "Artífice, Mago",
+
+    // The Book of Many Things
+    "supp-bmt-antagonize" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-bmt-spiritofdeath" to "Feiticeiro, Bruxo, Mago",
+    "supp-bmt-sprayofcards" to "Bardo, Feiticeiro, Bruxo, Mago",
+
+    // Strixhaven: A Curriculum of Chaos
+    "supp-scc-borrowedknowledge" to "Bardo, Clérigo, Bruxo, Mago",
+    "supp-scc-kineticjaunt" to "Artífice, Bardo, Feiticeiro, Mago",
+    "supp-scc-silverybarbs" to "Bardo, Feiticeiro, Mago",
+    "supp-scc-vortexwarp" to "Artífice, Feiticeiro, Mago",
+    "supp-scc-witherandbloom" to "Druida, Feiticeiro, Mago",
+
+    // Icewind Dale: Rime of the Frostmaiden and Lost Laboratory of Kwalish
+    "supp-idrotf-createmagen" to "Mago",
+    "supp-idrotf-frostfingers" to "Mago",
+    "supp-llk-flockoffamiliars" to "Bruxo, Mago",
+    "supp-llk-galdersspeedycourier" to "Bruxo, Mago",
+    "supp-llk-galderstower" to "Mago",
+
+    // Planescape: Adventures in the Multiverse
+    "supp-sato-gateseal" to "Feiticeiro, Bruxo, Mago",
+    "supp-sato-warpsense" to "Feiticeiro, Bruxo, Mago",
+
+    // Arcana Unleashed (2026)
+    "supp-au-auraofevasion" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-battlefamiliar" to "Druida, Bruxo, Mago",
+    "supp-au-catnap" to "Artífice, Bardo, Feiticeiro, Mago",
+    "supp-au-detonate" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-disruptivetune" to "Bardo, Feiticeiro, Mago",
+    "supp-au-distorteddistance" to "Artífice, Bardo, Bruxo, Mago",
+    "supp-au-duelingground" to "Artífice, Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago",
+    "supp-au-enervation" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-entrancingmirrors" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-festeringblast" to "Druida, Feiticeiro, Bruxo, Mago",
+    "supp-au-fracturedawareness" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-graveground" to "Clérigo, Bruxo, Mago",
+    "supp-au-hindsight" to "Mago",
+    "supp-au-illusorydragon" to "Mago",
+    "supp-au-inflictdoubt" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-invulnerability" to "Mago",
+    "supp-au-ironbody" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-lightningring" to "Druida, Feiticeiro, Bruxo, Mago",
+    "supp-au-momentofprescience" to "Mago",
+    "supp-au-mordenkainenslucubration" to "Mago",
+    "supp-au-negativeenergyflood" to "Bruxo, Mago",
+    "supp-au-powerwordpain" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-reweavefate" to "Bardo, Clérigo, Bruxo, Mago",
+    "supp-au-spiritlantern" to "Artífice, Clérigo, Bruxo, Mago",
+    "supp-au-summondinosaur" to "Druida",
+    "supp-au-summonplant" to "Druida, Patrulheiro",
+    "supp-au-transfix" to "Bardo, Bruxo, Mago",
+    "supp-au-uncertainfooting" to "Artífice, Bardo, Bruxo, Mago",
+    "supp-au-visionofelapsingeons" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-au-wailofthebanshee" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-wavesofexhaustion" to "Feiticeiro, Bruxo, Mago",
+    "supp-au-witherandbloom" to "Druida, Feiticeiro, Mago",
+    "supp-au-zoneofamicability" to "Bardo, Bruxo",
+
+    // Forgotten Realms: Heroes of Faerûn (2025)
+    "supp-frhof-alustrielsmooncloak" to "Bardo, Druida, Patrulheiro, Mago",
+    "supp-frhof-backlash" to "Bardo, Feiticeiro, Bruxo, Mago",
+    "supp-frhof-bladeofdisaster" to "Feiticeiro, Bruxo, Mago",
+    "supp-frhof-cacophonicshield" to "Bardo, Feiticeiro, Mago",
+    "supp-frhof-conjureconstructs" to "Mago",
+    "supp-frhof-deatharmor" to "Feiticeiro, Mago",
+    "supp-frhof-deryanshelpfulhomunculi" to "Clérigo, Mago",
+    "supp-frhof-dirge" to "Bardo, Clérigo",
+    "supp-frhof-doomtide" to "Bardo, Clérigo, Bruxo",
+    "supp-frhof-elminsterseffulgentspheres" to "Druida, Feiticeiro, Mago",
+    "supp-frhof-elminsterselusion" to "Mago",
+    "supp-frhof-holystarofmystra" to "Clérigo, Mago",
+    "supp-frhof-laeralssilverlance" to "Clérigo, Feiticeiro, Mago",
+    "supp-frhof-simbulssynostodweomer" to "Feiticeiro, Mago",
+    "supp-frhof-songalselementalsuffusion" to "Druida, Feiticeiro, Mago",
+    "supp-frhof-spellfireflare" to "Feiticeiro, Mago",
+    "supp-frhof-spellfirestorm" to "Feiticeiro, Mago",
+    "supp-frhof-sylunesviper" to "Druida, Mago",
+    "supp-frhof-wardaway" to "Bardo, Clérigo, Paladino, Mago",
+
+    // Eberron: Forge of the Artificer (2025)
+    "supp-efa-homunculusservant" to "Artífice"
+)
+
+private val verifiedSupplementUpcasting = mapOf(
+    // Xanathar's Guide to Everything
+    "supp-xge-absorbelements" to "O dano adicional do próximo ataque corpo a corpo aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-aganazzarsscorcher" to "O dano de fogo aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-bonesoftheearth" to "A magia cria dois pilares adicionais por espaço acima do 6º.",
+    "supp-xge-catapult" to "O peso máximo do objeto aumenta em 2,3 kg e o dano em 1d8 por espaço acima do 1º.",
+    "supp-xge-catnap" to "Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.",
+    "supp-xge-causefear" to "Você pode escolher uma criatura adicional por espaço acima do 1º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-chaosbolt" to "Cada alvo sofre 1d6 de dano adicional do tipo rolado por espaço acima do 1º.",
+    "supp-xge-charmmonster" to "Você pode escolher uma criatura adicional por espaço acima do 4º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-crownofstars" to "Você cria dois orbes adicionais por espaço acima do 7º.",
+    "supp-xge-dansemacabre" to "Você anima dois cadáveres adicionais por espaço acima do 5º.",
+    "supp-xge-dustdevil" to "O dano aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-earthtremor" to "O dano aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-elementalbane" to "Você pode escolher uma criatura adicional por espaço acima do 4º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-xge-enervation" to "O dano necrótico aumenta em 1d8 por espaço acima do 5º.",
+    "supp-xge-eruptingearth" to "O dano contundente aumenta em 1d12 por espaço acima do 3º.",
+    "supp-xge-flamearrows" to "Você afeta duas munições adicionais por espaço acima do 3º.",
+    "supp-xge-healingspirit" to "A cura aumenta em 1d6 por espaço acima do 2º.",
+    "supp-xge-iceknife" to "O dano de frio aumenta em 1d6 por espaço acima do 1º.",
+    "supp-xge-infernalcalling" to "O ND máximo do diabo convocado aumenta em 1 por espaço acima do 5º.",
+    "supp-xge-lifetransference" to "O dano necrótico sofrido pelo conjurador aumenta em 1d8 por espaço acima do 3º; a cura continua sendo o dobro do dano sofrido.",
+    "supp-xge-melfsminutemeteors" to "Você cria dois meteoros adicionais por espaço acima do 3º.",
+    "supp-xge-mindspike" to "O dano psíquico aumenta em 1d8 por espaço acima do 2º.",
+    "supp-xge-shadowblade" to "O dano da lâmina passa a 3d8 com espaços de 3º ou 4º círculo, 4d8 com 5º ou 6º, e 5d8 com 7º ou superior.",
+    "supp-xge-snillocssnowballswarm" to "O dano de frio aumenta em 1d6 por espaço acima do 2º.",
+    "supp-xge-stormsphere" to "O dano de ambos os efeitos (contundente e elétrico) aumenta em 1d6 por espaço acima do 4º.",
+    "supp-xge-summongreaterdemon" to "O ND máximo do demônio convocado aumenta em 1 por espaço acima do 4º.",
+    "supp-xge-summonlesserdemons" to "Com espaço de 6º ou 7º círculo, você convoca o dobro de demônios; com 8º ou 9º, o triplo.",
+    "supp-xge-thunderstep" to "O dano trovejante aumenta em 1d10 por espaço acima do 3º.",
+    "supp-xge-tinyservant" to "Você anima dois objetos adicionais por espaço acima do 3º.",
+    "supp-xge-vitriolicsphere" to "O dano ácido inicial aumenta em 2d4 por espaço acima do 4º.",
+    "supp-xge-walloflight" to "O dano causado pela magia aumenta em 1d8 por espaço acima do 5º.",
+
+    // Tasha's Cauldron of Everything
+    "supp-tce-intellectfortress" to "Você pode afetar uma criatura adicional por espaço acima do 3º; os alvos devem ficar a até 9 m uns dos outros.",
+    "supp-tce-spiritshroud" to "O dano adicional aumenta em 1d8 com espaços de 5º ou 6º círculo e em 2d8 com espaços de 7º círculo ou superior.",
+    "supp-tce-summonaberration" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da aberração.",
+    "supp-tce-summonbeast" to "Ao usar um espaço de 3º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da fera.",
+    "supp-tce-summoncelestial" to "Ao usar um espaço de 6º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do celestial.",
+    "supp-tce-summonconstruct" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do construto.",
+    "supp-tce-summonelemental" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do elemental.",
+    "supp-tce-summonfey" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do feérico.",
+    "supp-tce-summonfiend" to "Ao usar um espaço de 7º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do ínfero.",
+    "supp-tce-summonshadowspawn" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas da criatura das sombras.",
+    "supp-tce-summonundead" to "Ao usar um espaço de 4º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do morto-vivo.",
+    "supp-tce-tashascausticbrew" to "O dano ácido aumenta em 2d4 por espaço acima do 1º.",
+    "supp-tce-tashasmindwhip" to "Você pode escolher uma criatura adicional por espaço acima do 2º; os alvos devem ficar a até 9 m uns dos outros.",
+
+    // Explorer's Guide to Wildemount
+    "supp-egw-fortunesfavor" to "Você pode escolher uma criatura adicional por espaço acima do 2º.",
+    "supp-egw-gravityfissure" to "O dano de força aumenta em 1d8 por espaço acima do 6º.",
+    "supp-egw-gravitysinkhole" to "O dano de força aumenta em 1d10 por espaço acima do 4º.",
+    "supp-egw-immovableobject" to "Com espaço de 4º ou 5º círculo, a CD para mover o objeto aumenta em 5, a capacidade chega a 3.629 kg e a duração a 24 horas. Com espaço de 6º ou superior, a CD aumenta em 10, a capacidade chega a 9.072 kg e o efeito torna-se permanente até ser dissipado.",
+    "supp-egw-magnifygravity" to "O dano de força aumenta em 1d8 por espaço acima do 1º.",
+    "supp-egw-pulsewave" to "O dano aumenta em 1d6 e a distância de empurrão ou atração em 1,5 m por espaço acima do 3º.",
+
+    // Fizban's Treasury of Dragons
+    "supp-ftd-ashardalonsstride" to "A velocidade aumenta em 1,5 m e o dano de fogo em 1d6 por espaço acima do 3º.",
+    "supp-ftd-raulothimspsychiclance" to "O dano psíquico aumenta em 1d6 por espaço acima do 4º.",
+    "supp-ftd-rimesbindingice" to "O dano de frio aumenta em 1d8 por espaço acima do 2º.",
+    "supp-ftd-summondraconicspirit" to "Ao usar um espaço de 6º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do espírito dracônico.",
+
+    // Acquisitions Incorporated
+    "supp-ai-fastfriends" to "Você pode escolher uma criatura adicional por espaço acima do 3º.",
+    "supp-ai-jimsmagicmissile" to "Você cria um dardo adicional e paga 1 PO adicional de taxa por espaço acima do 1º.",
+    "supp-ai-motivationalspeech" to "A quantidade de pontos de vida temporários concedidos aumenta em 5 por espaço acima do 3º.",
+
+    // Astral Adventurer's Guide
+    "supp-aag-airbubble" to "Você cria dois globos adicionais de ar fresco por espaço acima do 2º.",
+
+    // The Book of Many Things
+    "supp-bmt-antagonize" to "O dano psíquico aumenta em 1d4 por espaço acima do 3º.",
+    "supp-bmt-spiritofdeath" to "Ao usar um espaço de 5º círculo ou superior, use o nível desse espaço nos valores correspondentes do bloco de estatísticas do espírito ceifador.",
+    "supp-bmt-sprayofcards" to "O dano das cartas cortantes aumenta em 1d10 para cada dois níveis de espaço acima do 2º.",
+
+    // Strixhaven, Icewind Dale, Lost Laboratory of Kwalish, Planescape
+    "supp-scc-vortexwarp" to "O alcance aumenta em 9 m por espaço acima do 2º.",
+    "supp-scc-witherandbloom" to "O dano necrótico aumenta em 1d6 por espaço acima do 2º, e a quantidade de Dados de Vida que o alvo pode gastar para a cura aumenta em um por espaço acima do 2º.",
+    "supp-idrotf-frostfingers" to "O dano de frio aumenta em 1d8 por espaço acima do 1º.",
+    "supp-llk-flockoffamiliars" to "Você convoca um familiar adicional por espaço acima do 2º.",
+    "supp-llk-galdersspeedycourier" to "Com um espaço de 8º círculo, o mensageiro pode entregar a carga a um destino em outro plano.",
+    "supp-llk-galderstower" to "A torre recebe um andar adicional por espaço acima do 3º.",
+    "supp-sato-gateseal" to "Com um espaço de 6º círculo ou superior, a proteção permanece até ser dissipada.",
+
+    // Corrections/additions confirmed against spell-specific rules entries (2024).
+    "supp-egw-temporalshunt" to "Você pode escolher uma criatura adicional por espaço acima do 5º; todas as criaturas escolhidas devem estar a até 9 m umas das outras.",
+    "supp-ai-distortvalue" to "O tamanho máximo do objeto aumenta em 30 cm por espaço acima do 1º.",
+    "supp-au-battlefamiliar" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do familiar; os pontos de vida aumentam em 5 por nível acima do 2º.",
+    "supp-au-catnap" to "Você pode escolher uma criatura voluntária adicional por espaço acima do 3º.",
+    "supp-au-duelingground" to "Você pode designar uma criatura voluntária adicional por espaço acima do 2º.",
+    "supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º.",
+    "supp-au-festeringblast" to "O dano necrótico inicial aumenta em 1d10 por espaço acima do 4º; o dano recorrente de veneno não aumenta.",
+    "supp-au-graveground" to "O dano necrótico aumenta em 1d6 por espaço acima do 5º.",
+    "supp-au-mordenkainenslucubration" to "Com espaço de 6º ou 7º círculo, você pode recuperar espaços de até 3º círculo; com espaço de 8º ou 9º, até 4º círculo. A magia continua recuperando no máximo dois espaços.",
+    "supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam.",
+    "supp-au-summondinosaur" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do espírito dinossauro.",
+    "supp-au-summonplant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do espírito vegetal.",
+    "supp-au-transfix" to "O dano psíquico aumenta em 1d8 por espaço acima do 7º.",
+    "supp-au-witherandbloom" to "O dano necrótico aumenta em 1d6 por espaço acima do 2º, e a quantidade de Dados de Vida que o alvo pode gastar para a cura aumenta em um por espaço acima do 2º.",
+    "supp-frhof-backlash" to "A redução de dano e o dano de energia aumentam, cada um, em 1d6 por espaço acima do 4º.",
+    "supp-frhof-cacophonicshield" to "O dano trovejante aumenta em 1d6 por espaço acima do 3º.",
+    "supp-frhof-conjureconstructs" to "O dano de força e os pontos de vida temporários concedidos aumentam, cada um, em 1d6 por espaço acima do 3º.",
+    "supp-frhof-elminsterseffulgentspheres" to "Você cria uma esfera cromática adicional por espaço acima do 6º.",
+    "supp-frhof-laeralssilverlance" to "O dano de força aumenta em 1d10 por espaço acima do 3º.",
+    "supp-frhof-sylunesviper" to "Os pontos de vida temporários aumentam em 5 e o dano da mordida aumenta em 1d6 por espaço acima do 3º.",
+    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo.",
+
+    // Forgotten Realms: Heroes of Faerûn
+    "supp-frhof-spellfireflare" to "Você dispara um clarão adicional por espaço acima do 1º; cada clarão exige uma jogada de ataque separada.",
+    "supp-frhof-spellfirestorm" to "O dano radiante aumenta em 1d10 por espaço acima do 4º.",
+    "supp-frhof-wardaway" to "O dano de energia aumenta em 2d4 por espaço acima do 1º."
+)
+
+private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
+    "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
+
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-escudo" to ("Shield" to "Escudo"),
     "5e-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
@@ -958,7 +1725,106 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-relampago-linha" to ("Lightning Bolt" to "Relâmpago"),
     "55-raio-lunar" to ("Moonbeam" to "Raio Lunar"),
     "55-desfoque" to ("Blur" to "Turvar"),
+    "5e-aceleracao" to ("Haste" to "Celeridade"),
+    "5e-contramagica" to ("Counterspell" to "Contramagia"),
 )
+    "55-aceleracao" to ("Haste" to "Celeridade"),
+    "55-contramagica" to ("Counterspell" to "Contramagia"),
+    "5e-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "55-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "55-convocar-relampagos" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "5e-circulo-teletransporte" to ("Teleportation Circle" to "Círculo de Teleporte"),
+    "55-circulo-teletransporte" to ("Teleportation Circle" to "Círculo de Teleporte"),
+    "5e-vinculo-planar" to ("Planar Binding" to "Âncora Planar"),
+    "55-vinculo-planar" to ("Planar Binding" to "Âncora Planar"),
+    "5e-portao" to ("Gate" to "Portal"),
+    "5e-portal" to ("Gate" to "Portal"),
+    "55-portao" to ("Gate" to "Portal"),
+    "55-portal" to ("Gate" to "Portal"),
+    "5e-mudanca-plano" to ("Plane Shift" to "Transição Planar"),
+    "55-mudanca-plano" to ("Plane Shift" to "Transição Planar"),
+    "5e-eterealidade" to ("Etherealness" to "Forma Etérea"),
+    "55-eterealidade" to ("Etherealness" to "Forma Etérea"),
+    "5e-forma-eterea" to ("Etherealness" to "Forma Etérea"),
+    "5e-esguicho-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "5e-jato-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "55-esguicho-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "5e-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
+    "55-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
+    "55-respingos-acidos" to ("Acid Splash" to "Bolha Ácida"),
+    "55-bolha-acida" to ("Acid Splash" to "Bolha Ácida"),
+    "5e-leque-de-cores" to ("Color Spray" to "Leque Cromático"),
+    "5e-leque-colorido" to ("Color Spray" to "Leque Cromático"),
+    "55-leque-colorido" to ("Color Spray" to "Leque Cromático"),
+    "55-leque-cromatico" to ("Color Spray" to "Leque Cromático"),
+    "5e-enxame-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "55-chuva-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "55-chuva-de-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "5e-nuvem-mortifera" to ("Cloudkill" to "Névoa Mortal"),
+    "55-nuvem-mortifera" to ("Cloudkill" to "Névoa Mortal"),
+    "5e-nevoa-mortal" to ("Cloudkill" to "Névoa Mortal"),
+    "55-nevoa-mortal" to ("Cloudkill" to "Névoa Mortal"),
+    "5e-murchar" to ("Blight" to "Malogro"),
+    "55-murchar" to ("Blight" to "Malogro"),
+    "5e-malogro" to ("Blight" to "Malogro"),
+    "55-malogro" to ("Blight" to "Malogro"),
+    "5e-muralha-forca" to ("Wall of Force" to "Muralha de Energia"),
+    "5e-reviver-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "5e-erguer-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "55-reviver-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "55-erguer-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "supp-au-auraofevasion" to ("Aura of Evasion" to "Aura de Evasão"),
+    "supp-au-battlefamiliar" to ("Battle Familiar" to "Familiar de Batalha"),
+    "supp-au-catnap" to ("Catnap" to "Sesta Mágica"),
+    "supp-au-detonate" to ("Detonate" to "Detonar"),
+    "supp-au-disruptivetune" to ("Disruptive Tune" to "Melodia Disruptiva"),
+    "supp-au-distorteddistance" to ("Distorted Distance" to "Distância Distorcida"),
+    "supp-au-duelingground" to ("Dueling Ground" to "Campo de Duelo"),
+    "supp-au-enervation" to ("Enervation" to "Drenar Vitalidade"),
+    "supp-au-entrancingmirrors" to ("Entrancing Mirrors" to "Espelhos Fascinantes"),
+    "supp-au-festeringblast" to ("Festering Blast" to "Explosão Supurante"),
+    "supp-au-fracturedawareness" to ("Fractured Awareness" to "Percepção Fraturada"),
+    "supp-au-graveground" to ("Grave Ground" to "Solo Sepulcral"),
+    "supp-au-hindsight" to ("Hindsight" to "Visão do Passado"),
+    "supp-au-illusorydragon" to ("Illusory Dragon" to "Dragão Ilusório"),
+    "supp-au-inflictdoubt" to ("Inflict Doubt" to "Instilar Dúvida"),
+    "supp-au-invulnerability" to ("Invulnerability" to "Invulnerabilidade"),
+    "supp-au-ironbody" to ("Iron Body" to "Corpo de Ferro"),
+    "supp-au-lightningring" to ("Lightning Ring" to "Anel Relampejante"),
+    "supp-au-momentofprescience" to ("Moment of Prescience" to "Momento de Presciência"),
+    "supp-au-mordenkainenslucubration" to ("Mordenkainen's Lucubration" to "Lucubração de Mordenkainen"),
+    "supp-au-negativeenergyflood" to ("Negative Energy Flood" to "Inundação de Energia Negativa"),
+    "supp-au-powerwordpain" to ("Power Word Pain" to "Palavra de Poder: Dor"),
+    "supp-au-reweavefate" to ("Reweave Fate" to "Recompor o Destino"),
+    "supp-au-spiritlantern" to ("Spirit Lantern" to "Lanterna Espiritual"),
+    "supp-au-summondinosaur" to ("Summon Dinosaur" to "Invocar Dinossauro"),
+    "supp-au-summonplant" to ("Summon Plant" to "Invocar Planta"),
+    "supp-au-transfix" to ("Transfix" to "Fixar"),
+    "supp-au-uncertainfooting" to ("Uncertain Footing" to "Passos Incertos"),
+    "supp-au-visionofelapsingeons" to ("Vision of Elapsing Eons" to "Visão das Eras Passageiras"),
+    "supp-au-wailofthebanshee" to ("Wail of the Banshee" to "Lamento da Banshee"),
+    "supp-au-wavesofexhaustion" to ("Waves of Exhaustion" to "Ondas de Exaustão"),
+    "supp-au-witherandbloom" to ("Wither and Bloom" to "Murchar e Florescer"),
+    "supp-au-zoneofamicability" to ("Zone of Amicability" to "Zona de Amabilidade"),
+    "supp-frhof-alustrielsmooncloak" to ("Alustriel's Mooncloak" to "Manto Lunar de Alustriel"),
+    "supp-frhof-backlash" to ("Backlash" to "Retaliação"),
+    "supp-frhof-bladeofdisaster" to ("Blade of Disaster" to "Lâmina do Desastre"),
+    "supp-frhof-cacophonicshield" to ("Cacophonic Shield" to "Escudo Cacofônico"),
+    "supp-frhof-conjureconstructs" to ("Conjure Constructs" to "Conjurar Construtos"),
+    "supp-frhof-deatharmor" to ("Death Armor" to "Armadura da Morte"),
+    "supp-frhof-deryanshelpfulhomunculi" to ("Deryan's Helpful Homunculi" to "Homúnculos Prestativos de Deryan"),
+    "supp-frhof-dirge" to ("Dirge" to "Canto Fúnebre"),
+    "supp-frhof-doomtide" to ("Doomtide" to "Maré da Ruína"),
+    "supp-frhof-elminsterseffulgentspheres" to ("Elminster's Effulgent Spheres" to "Esferas Radiantes de Elminster"),
+    "supp-frhof-elminsterselusion" to ("Elminster's Elusion" to "Evasão de Elminster"),
+    "supp-frhof-holystarofmystra" to ("Holy Star of Mystra" to "Estrela Sagrada de Mystra"),
+    "supp-frhof-laeralssilverlance" to ("Laeral's Silver Lance" to "Lança Prateada de Laeral"),
+    "supp-frhof-simbulssynostodweomer" to ("Simbul's Synostodweomer" to "Sinostodweômero de Simbul"),
+    "supp-frhof-songalselementalsuffusion" to ("Songal's Elemental Suffusion" to "Infusão Elemental de Songal"),
+    "supp-frhof-spellfireflare" to ("Spellfire Flare" to "Clarão de Fogo Mágico"),
+    "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
+    "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
+    "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
@@ -1000,6 +1866,93 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
     )
+    else -> this
+}
+
+
+private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when (id) {
+    "supp-au-auraofevasion" -> copy(
+        areaOfEffect = areaOfEffect ?: "Emanação de 9 m centrada em você",
+        mechanics = mechanics ?: "Você e as criaturas aliadas escolhidas na emanação têm Vantagem em testes de resistência de Destreza. Quando uma criatura protegida é bem-sucedida no teste, não sofre dano; quando falha, sofre apenas metade do dano."
+    )
+    "supp-au-detonate" -> copy(
+        damageOrHealing = damageOrHealing ?: "Dano de fogo na explosão inicial e na explosão secundária",
+        savingThrow = savingThrow ?: "Constituição contra a explosão inicial; Destreza contra a explosão secundária",
+        mechanics = mechanics ?: "Escolha uma criatura como alvo. Ela faz o teste de resistência contra a explosão inicial; em falha, sofre o dano inicial. Em seguida, a explosão secundária atinge a área ao redor do alvo, independentemente do resultado do primeiro teste. Cada criatura na área faz o teste de Destreza. Se o alvo morrer em consequência do dano inicial, as outras criaturas fazem o teste da explosão secundária com Desvantagem."
+    )
+    "supp-au-distorteddistance" -> copy(
+        areaOfEffect = areaOfEffect ?: "Esfera de 18 m de raio",
+        mechanics = mechanics ?: "Você distorce o espaço em uma esfera de 18 m de raio. Quando uma criatura entra na área ou termina o turno nela, você pode afetá-la. Contra uma criatura hostil, imponha um teste de resistência de Inteligência; em falha, ela sofre dano psíquico e a esfera funciona como terreno difícil para ela. Em vez disso, quando a criatura for aliada, você pode aumentar temporariamente o deslocamento dela em 6 m."
+    )
+    "supp-au-fracturedawareness" -> copy(
+        mechanics = mechanics ?: "Uma criatura faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e fica com Desvantagem em todos os testes de d20 por 1 minuto. A criatura pode repetir o teste de resistência ao final de cada um dos turnos dela; enquanto estiver sob o efeito, faz essa tentativa com Desvantagem."
+    )
+    "supp-au-lightningring" -> copy(
+        areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
+        damageOrHealing = damageOrHealing ?: "3d6 elétrico + 3d6 trovejante; feixe: 6d6 elétrico",
+        mechanics = mechanics ?: "Como Ação Bônus, você cria uma emanação de 3 m ao seu redor. Uma criatura hostil que entre na emanação, termine o turno nela ou seja alcançada quando você mover a emanação para o espaço dela faz um teste de resistência de Constituição; em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante. Enquanto a magia durar, você também pode usar uma Ação Mágica para disparar um raio em uma linha de 18 m; cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha."
+    )
+    "supp-au-momentofprescience" -> copy(
+        mechanics = mechanics ?: "A magia permite alterar um resultado decisivo: quando uma jogada de ataque de um inimigo acerta você, o resultado do inimigo pode ser tratado como 1; quando você falha em um teste de d20, pode tratar o resultado como 20. Aplique apenas uma dessas alterações por ativação, conforme o gatilho descrito na magia."
+    )
+    "supp-au-mordenkainenslucubration" -> copy(
+        mechanics = mechanics ?: "Você gasta um espaço de magia de 5º círculo para recuperar até dois espaços de magia gastos de 2º círculo ou inferior. A soma dos níveis dos espaços recuperados não pode ultrapassar o limite estabelecido pela magia."
+    )
+    "supp-au-spiritlantern" -> copy(
+        areaOfEffect = areaOfEffect ?: "Luz plena e penumbra em raio de 18 m",
+        mechanics = mechanics ?: "Uma lanterna espectral flutua acima de sua cabeça e emite Penumbra em um raio de 18 m por 10 minutos. Quando uma criatura morre na área iluminada, um fragmento de sua alma é absorvido pela lanterna; ela comporta até seu modificador de habilidade de conjuração em fragmentos. Como Ação Bônus, gaste um fragmento para escolher um dos efeitos: uma criatura a até 18 m faz um teste de resistência de Constituição, sofrendo 4d8 + seu modificador de habilidade de conjuração de dano necrótico em falha ou metade em sucesso; um Morto-vivo a até 18 m recupera 4d8 + o modificador de habilidade de conjuração PV; ou uma criatura aliada a até 18 m fica protegida, impondo Desvantagem nas jogadas de ataque contra ela até o início do seu próximo turno."
+    )
+    "supp-au-summondinosaur" -> copy(
+        mechanics = mechanics ?: "Você invoca um espírito dinossauro em um espaço desocupado visível no alcance e escolhe a forma de Anquilossauro, Tricerátopo ou Tiranossauro; a escolha determina os traços do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua Iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; se não receber comando, usa a ação Esquivar e se desloca para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina. Ao usar um espaço superior, use o nível do espaço nos valores escaláveis do bloco de estatísticas."
+    )
+    "supp-au-wailofthebanshee" -> copy(
+        mechanics = mechanics ?: "Você pode atingir até dez criaturas com um grito sobrenatural. Os alvos fazem o teste de resistência de Constituição indicado pela magia; o efeito causa dano e pode deixá-los Surdos. Uma criatura que tenha 50 pontos de vida ou menos é morta instantaneamente pelo efeito, conforme a regra específica da magia."
+    )
+    "supp-au-wavesofexhaustion" -> copy(
+        areaOfEffect = areaOfEffect ?: "Cone de 18 m",
+        savingThrow = "Constituição; falha: recebe 1 nível de Exaustão",
+        mechanics = mechanics ?: "Você envolve o corpo em um halo de luz cinzenta. Enquanto mantiver a Concentração, pode usar uma Ação Mágica para emitir um cone de 18 m. Cada criatura na área faz um teste de resistência de Constituição; em falha, recebe 1 nível de Exaustão. A magia não pode elevar uma criatura acima do 4º nível de Exaustão. Os níveis de Exaustão concedidos por esta magia são removidos quando ela termina."
+    )
+    "supp-au-inflictdoubt" -> copy(
+        mechanics = mechanics ?: "Uma criatura no alcance faz um teste de resistência de Sabedoria. Em falha, fica com Desvantagem em testes de d20 enquanto a magia durar. Diferentemente de Fractured Awareness, este efeito não causa dano."
+    )
+    "supp-au-catnap" -> copy(
+        mechanics = mechanics ?: "Escolha até três criaturas voluntárias no alcance. Cada alvo fica Inconsciente por até 10 minutos. Uma criatura acorda se sofrer dano ou se alguém usar uma ação para sacudi-la ou esbofeteá-la. Um alvo que permaneça dormindo durante toda a duração conclui um Descanso Curto."
+    )
+    "supp-au-enervation" -> copy(
+        damageOrHealing = "6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior",
+        savingThrow = "Destreza; sucesso: metade do dano inicial e a magia termina",
+        mechanics = mechanics ?: "Uma criatura visível no alcance faz um teste de resistência de Destreza. Em falha, sofre 6d8 de dano necrótico; em sucesso, sofre metade do dano e a magia termina. Se falhar, enquanto mantiver a Concentração, você pode usar uma Ação Bônus em turnos posteriores para causar automaticamente mais 2d8 de dano necrótico ao alvo, sem novo teste. Sempre que a magia causa dano, você recupera PV iguais à metade do dano necrótico causado. A magia termina se o alvo sair do alcance, obtiver Cobertura Total ou a Concentração acabar."
+    )
+    "supp-au-illusorydragon" -> copy(
+        mechanics = mechanics ?: "Você manifesta um dragão ilusório sombrio em um espaço desocupado que possa ver. Criaturas hostis que o vejam quando ele aparece fazem um teste de resistência de Sabedoria ou ficam Amedrontadas. O dragão pode se mover e emitir um sopro ilusório que causa o tipo de dano escolhido; criaturas afetadas fazem o teste indicado pela magia. A ilusão pode ser reconhecida e perde eficácia contra criaturas que percebam sua natureza."
+    )
+    "supp-au-powerwordpain" -> copy(
+        damageOrHealing = "6d8 de dano de força",
+        savingThrow = "Constituição para encerrar a condição Enfeitiçado ao fim do turno ou evitar a dissipação de uma magia conjurada",
+        mechanics = mechanics ?: "Uma criatura visível no alcance sofre 6d8 de dano de força. Se tiver 100 PV ou menos, também fica Enfeitiçada por até 1 minuto; se tiver mais de 100 PV, sofre apenas o dano. Enquanto Enfeitiçada, seu deslocamento não pode exceder 3 m e ela tem Desvantagem em testes de d20, exceto salvaguardas de Constituição. Quando tenta conjurar uma magia, deve primeiro passar em um teste de resistência de Constituição; em falha, a magia se dissipa sem efeito e a ação, ação bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. No fim de cada turno, o alvo repete o teste de Constituição, encerrando o efeito em sucesso."
+    )
+
+    "supp-au-invulnerability" -> copy(
+        mechanics = mechanics ?: "Enquanto mantiver a Concentração, você fica Imune a todo dano. A Imunidade termina imediatamente quando a magia acaba, seja ao atingir o limite de duração, perder a Concentração ou encerrá-la voluntariamente."
+    )
+    "supp-au-negativeenergyflood" -> copy(
+        damageOrHealing = "3d10 + 25 de dano necrótico; 3d10 PV temporários se o alvo for Morto-vivo",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = mechanics ?: "Você lança fitas de energia negativa contra uma criatura visível no alcance. Se o alvo não for Morto-vivo, faz um teste de resistência de Constituição: sofre 3d10 + 25 de dano necrótico em falha ou metade em sucesso. Um Humanoide morto por esta magia ergue-se no início do seu próximo turno como um Zumbi que segue suas ordens verbais por 24 horas; depois disso, age segundo sua natureza. Se o alvo for Morto-vivo, não sofre dano e recebe 3d10 pontos de vida temporários."
+    )
+    "supp-au-witherandbloom" -> copy(
+        areaOfEffect = areaOfEffect ?: "Esfera de 3 m de raio",
+        damageOrHealing = "3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto + modificador de conjuração",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = mechanics ?: "Escolha criaturas na esfera de 3 m de raio. Cada alvo faz um teste de resistência de Constituição; sofre 3d6 de dano necrótico em falha ou metade em sucesso. Plantas não mágicas na área murcham. Você também escolhe uma criatura na área para gastar um Dado de Vida não gasto; ela rola o dado e recupera PV iguais ao resultado + seu modificador de habilidade de conjuração. O modificador é adicionado apenas uma vez, mesmo quando a magia é aprimorada."
+    )
+    "supp-au-transfix" -> copy(
+        savingThrow = "Carisma; falha: fica Enfeitiçado e Incapacitado",
+        damageOrHealing = "4d8 de dano psíquico quando o alvo se aproxima a 1,5 m ou termina o turno nessa distância",
+        mechanics = mechanics ?: "Escolha uma criatura visível no alcance. Ela faz um teste de resistência de Carisma; em falha, fica Enfeitiçada e Incapacitada pela sua presença sobrenatural. Enquanto estiver afetada, se entrar a até 1,5 m de você ou terminar o turno nessa distância, sofre 4d8 de dano psíquico. O efeito dura enquanto você mantiver a Concentração, até o limite indicado pela magia."
+    )
+
     else -> this
 }
 
@@ -1640,7 +2593,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
