@@ -890,3 +890,53 @@ Referências individuais: [Battle Familiar](https://dnd2024.wikidot.com/spell:ba
 - [x] Componentes materiais, alvos, áreas, salvaguardas, danos, condições e progressões conferidos.
 - [x] Assertions do workflow adicionadas para os 13 novos overrides e campos críticos.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 32. Revisão individual de Forgotten Realms: Heroes of Faerûn e Eberron: Forge of the Artificer — 9 de dezembro de 2026
+
+Esta rodada cobre as **19 magias FRHOF** e a magia **Servo Homúnculo** de Eberron. Os 19 registros FRHOF foram conferidos com as listas e descrições da edição 2024; o registro Eberron recebeu a ficha completa da criatura invocada.
+
+### Forgotten Realms: Heroes of Faerûn (19 magias)
+
+- **Manto Lunar de Alustriel** (*Alustriel's Mooncloak*): alcance Pessoal e emanação de 6 m, componente de pedra da lua de 50 PO, Meia Cobertura e Resistências a frio/elétrico/radiante; opção de Reação para evitar Amedrontado/Agarrado/Contido ou ação de recuperação de 4d10 + modificador de conjuração, encerrando a magia.
+- **Retaliação** (*Backlash*): Reação ao sofrer dano, reduz 4d6 + modificador de conjuração; pode forçar Constituição no agressor a até 18 m para 4d6 de força, metade em sucesso; ambas as parcelas escalam por espaço.
+- **Lâmina do Desastre** (*Blade of Disaster*, versão FRHOF 2024): dois ataques mágicos por ativação, 10d6 de força cada, crítico com 18–20, fenda de 0,9 m, reposicionamento de até 18 m por Ação Bônus e passagem através de barreiras.
+- **Escudo Cacofônico** (*Cacophonic Shield*): emanação de 3 m, escolha de criaturas imunes ao efeito, salvaguarda de Constituição, 3d6 trovejante, Surdez e salvaguarda limitada a uma vez por turno; Resistência a trovejante e Desvantagem em ataques à distância contra você.
+- **Conjurar Construtos** (*Conjure Constructs*): espíritos construtos incorpóreos, engrenagem de latão, escolha entre dano de força com salvaguarda de Destreza ou PV temporários, movimento dos espíritos e progressão.
+- **Armadura da Morte** (*Death Armor*): ônix de 50 PO consumida, Vantagem em Testes de Morte e 2d4 necrótico uma vez por turno contra atacante corpo a corpo.
+- **Homúnculos Prestativos de Deryan** (*Deryan's Helpful Homunculi*): conjuração ou ritual, gemas em pó de 100 PO consumidas, Ferramentas de Artesão nas quais o conjurador é proficiente, espíritos incorpóreos/invulneráveis e redução à metade do tempo de fabricação.
+- **Canto Fúnebre** (*Dirge*): emanação de 18 m, bloqueio de recuperação de PV, salvaguarda de Constituição, 3d10 necrótico, Caído e repetição uma vez por turno; Magia de Círculo com dois auxiliares, Exaustão adicional e regra de Descanso Longo.
+- **Maré da Ruína** (*Doomtide*): esfera de névoa negra de 6 m, Escuridão Mágica, 5d6 psíquico, penalidade a salvaguardas, movimento da esfera e dispersão por vento forte; Magia de Círculo com cinco auxiliares, três pérolas negras consumidas, alcance de 1 milha e duração até ser dissipada.
+- **Esferas Radiantes de Elminster** (*Elminster's Effulgent Spheres*): seis esferas, Reação para Resistência a um dos cinco tipos elementais e Ação Bônus para ataque mágico à distância de 3d6; termina sem esferas e escala quantidade.
+- **Evasão de Elminster** (*Elminster's Elusion*): Ação Bônus, Vantagem em salvaguardas contra magias/efeitos mágicos e nenhum dano quando uma salvaguarda bem-sucedida normalmente reduziria dano à metade.
+- **Estrela Sagrada de Mystra** (*Holy Star of Mystra*): mote luminoso, ataque mágico à distância como Ação Bônus, 4d10 + modificador de força/radiante, Cobertura de Três Quartos e Reação para refletir magia de 7º círculo ou inferior que tenha você como único alvo e não crie área de efeito.
+- **Lança Prateada de Laeral** (*Laeral's Silver Lance*): broche de prata de 250 PO, linha de 36 m por 1,5 m, salvaguarda de Força, 3d10 de força e Caído em falha; progressão.
+- **Sinostodweômero de Simbul** (*Simbul's Synostodweomer*): toque, duração de 1 hora e recuperação de PV por meio de Dados de Vida não gastos quando o alvo conjura magia usando espaço.
+- **Infusão Elemental de Songal** (*Songal's Elemental Suffusion*): Resistência a um tipo elemental, emanação de 4,5 m, pulso de 2d6, Caído em falha, Voo de 9 m e Magia de Círculo com até nove aliados adicionais.
+- **Clarão de Fogo Mágico** (*Spellfire Flare*): ataque mágico à distância que ignora Meia Cobertura e Cobertura de Três Quartos; 2d10 radiante e clarões adicionais por espaço.
+- **Tempestade de Fogo Mágico** (*Spellfire Storm*): cilindro de 6 m de raio e altura, 4d10 radiante, salvaguarda de Constituição ao surgir/entrar/terminar turno e dissipação de magia conjurada dentro da área; versão de Círculo com safira-estrela azul de 25.000 PO consumida, alcance de 1 milha, sem Concentração e escala por quantidade de auxiliares.
+- **Víbora de Syluné** (*Sylune's Viper*): presa de serpente, 15 PV temporários, Deslocamento de Escalada, ataque mágico de força e alvo Envenenado/Incapacitado; progressão de PV temporários e dano.
+- **Afastamento** (*Wardaway*): salvaguarda de Constituição, 2d4 de força, redução de deslocamento e restrição de ação/Ação Bônus no turno seguinte; Construtos e Mortos-vivos passam automaticamente, dano escala por espaço. O nome original foi ajustado para **Wardaway**, grafia de uma palavra usada na lista do suplemento.
+
+### Eberron: Forge of the Artificer
+
+- **Servo Homúnculo** (*Homunculus Servant*): 1 hora ou Ritual, gema de 100 PO, substitui homúnculo criado pela mesma magia, iniciativa compartilhada e comando sem ação; foi incorporado o bloco de estatísticas completo com CA 13, PV 5 + 5 por nível do espaço, deslocamento/Voo, atributos, imunidades, Visão no Escuro, telepatia, Evasão, Vínculo Mágico, Golpe de Força e Canalizar Magia.
+
+### Precedência entre versões
+
+A ficha de **Lâmina do Desastre** tem duas versões com o mesmo nome: a versão antiga reimpressa em Tasha e a versão de 2024 em *Heroes of Faerûn*. A rotina de deduplicação agora dá precedência explícita ao registro FRHOF e conserva 10d6 de força/crítico com 18–20; os dados de mecânica da versão antiga não são combinados com a versão nova.
+
+### Fontes e validação editorial
+
+A referência principal foi o índice de magias de 2024 e as páginas individuais consultáveis: [Alustriel's Mooncloak](https://dnd2024.wikidot.com/spell:alustriel-s-mooncloak), [Backlash](https://dnd2024.wikidot.com/spell:backlash), [Blade of Disaster](https://dnd2024.wikidot.com/spell:blade-of-disaster), [Cacophonic Shield](https://dnd2024.wikidot.com/spell:cacophonic-shield), [Conjure Constructs](https://dnd2024.wikidot.com/spell:conjure-constructs), [Death Armor](https://dnd2024.wikidot.com/spell:death-armor), [Deryan's Helpful Homunculi](https://dnd2024.wikidot.com/spell:deryan-s-helpful-homunculi), [Dirge](https://dnd2024.wikidot.com/spell:dirge), [Doomtide](https://dnd2024.wikidot.com/spell:doomtide), [Elminster's Effulgent Spheres](https://dnd2024.wikidot.com/spell:elminster-s-effulgent-spheres), [Elminster's Elusion](https://dnd2024.wikidot.com/spell:elminster-s-elusion), [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra), [Laeral's Silver Lance](https://dnd2024.wikidot.com/spell:laeral-s-silver-lance), [Simbul's Synostodweomer](https://dnd2024.wikidot.com/spell:simbul-s-synostodweomer), [Songal's Elemental Suffusion](https://dnd2024.wikidot.com/spell:songal-s-elemental-suffusion), [Spellfire Flare](https://dnd2024.wikidot.com/spell:spellfire-flare), [Spellfire Storm](https://dnd2024.wikidot.com/spell:spellfire-storm), [Sylune's Viper](https://dnd2024.wikidot.com/spell:sylune-s-viper), [Wardaway](https://dnd2024.wikidot.com/spell:wardaway), [Homunculus Servant](https://dnd2024.wikidot.com/spell:homunculus-servant). A lista geral consultada foi [All Spells 2024](https://dnd2024.wikidot.com/spell:all).
+
+As páginas públicas são referências de consulta secundárias; os resumos no aplicativo foram redigidos em português e não reproduzem o texto integral licenciado dos livros.
+
+### Validação desta rodada
+
+- [x] 19/19 IDs FRHOF receberam regras mecânicas individualizadas.
+- [x] O ID Eberron recebeu regra e bloco de estatísticas completos.
+- [x] Conferidos nomes, classes, componentes, áreas, salvaguardas, ataques, danos, progressões e variantes de Magia de Círculo.
+- [x] Precedência FRHOF 2024 de Lâmina do Desastre definida na deduplicação.
+- [x] Assertions do workflow adicionadas para os 20 registros, detalhes de Circle Spell e precedência.
+- [ ] Executar CI Android e validar o APK assinado após integração desta branch.
