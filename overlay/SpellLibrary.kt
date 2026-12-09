@@ -2405,6 +2405,91 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Pela duração, você sente a presença de portais planares a até 9 m de si, mesmo que estejam inativos. Se detectar um portal, pode usar uma ação para estudá-lo e fazer um teste de habilidade usando sua habilidade de conjuração, CD 15. Em sucesso, descobre o plano de destino do portal e a chave necessária para atravessá-lo; a magia termina. Em falha, não aprende nada e não pode estudar novamente aquele mesmo portal com esta conjuração. A magia atravessa a maioria das barreiras, mas é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma folha fina de chumbo ou 0,9 m de madeira ou terra."
     )
 
+
+    // Arcana Unleashed — fechamento das 13 magias restantes do suplemento.
+    "supp-au-battlefamiliar" -> copy(
+        components = "V, S, M (um diamante no valor mínimo de 25 PO)",
+        areaOfEffect = "Um familiar de batalha em espaço desocupado visível a até 3 m",
+        damageOrHealing = "PV do familiar: 30 (Brutamontes) ou 20 (Voador/Rastreador), +5 por nível do espaço acima do 2º; Rend: 1d8 + 3 + nível do espaço de dano de força",
+        mechanics = "Você invoca um familiar de batalha em um espaço desocupado visível no alcance. Escolha o tipo Celestial, Feérico ou Corruptor e a forma Brutamontes, Voador ou Rastreador; a forma determina os traços do bloco de estatísticas. O familiar é aliado seu e dos seus companheiros, rola sua própria Iniciativa e age no próprio turno. Desaparece quando a magia termina, chega a 0 PV ou você morre; ao desaparecer, deixa no espaço qualquer coisa que estivesse vestindo ou carregando. Você só pode ter um Familiar de Batalha por vez; conjurar novamente substitui o anterior. Se já possuir um familiar de Convocar Familiar, você o fortalece em vez de criar outro: ele mantém tipo de criatura, tendência, PV, Dados de Vida e características concedidas por Convocar Familiar, mas suas demais estatísticas são substituídas pelo bloco de Familiar de Batalha. Ele recebe PV temporários iguais aos PV do familiar de batalha; a magia termina para ele quando esses PV temporários acabam e os PV temporários restantes desaparecem quando a magia termina.\n\n**Bloco de Estatísticas — Familiar de Batalha:** Celestial, Feérico ou Corruptor Médio e Neutro; CA 11 + nível do espaço (+2 adicional se Brutamontes); Iniciativa +3; PV 30 se Brutamontes ou 20 se Voador/Rastreador, +5 para cada nível do espaço acima do 2º; Deslocamento 12 m, Natação 9 m, Voo 9 m e pairar (Voador). FOR 16 (+3), DES 16 (+3), CON 12 (+1), INT 8 (−1), SAB 13 (+1), CAR 10 (+0). Imunidades às condições Enfeitiçado e Amedrontado. Percepção Passiva 11. Compreende os idiomas que você conhece. **Talento:** adiciona metade do nível do espaço, arredondada para baixo, a testes de atributo e salvaguardas. **Sobrevoo (Voador):** não provoca Ataques de Oportunidade ao voar para fora do alcance de um inimigo. **Multiataque:** realiza um número de ataques Rend igual à metade do nível do espaço, arredondada para baixo; pode substituir um ataque por Espreitar (Rastreador). **Rend:** ataque corpo a corpo com seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano de força. **Espreitar (Rastreador):** move-se até metade do deslocamento sem provocar Ataques de Oportunidade e pode Esconder-se ao final do movimento.",
+        higherLevels = "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas. Os PV aumentam em 5 para cada nível do espaço acima do 2º."
+    )
+    "supp-au-disruptivetune" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio centrada em um ponto visível a até 36 m",
+        savingThrow = "Constituição; falha: perde imediatamente a Concentração e tem Desvantagem em salvaguardas de Constituição para mantê-la enquanto a magia durar",
+        mechanics = "Uma melodia perturbadora preenche uma esfera de 6 m de raio centrada em um ponto à sua escolha no alcance. Cada criatura na esfera faz um teste de resistência de Constituição. Em falha, perde imediatamente a Concentração e tem Desvantagem em testes de resistência de Constituição para manter a Concentração enquanto a magia durar. Em sucesso, não sofre efeito."
+    )
+    "supp-au-duelingground" -> copy(
+        castingTime = "10 minutos ou Ritual",
+        range = "Toque",
+        areaOfEffect = "Esfera de 4,5 m de raio centrada em um ponto no chão que você toca",
+        components = "V, S, M (uma bandeira de seda no valor mínimo de 100 PO)",
+        mechanics = "Você cria um campo de duelo mágico delimitado por um círculo luminoso coberto de runas, em uma esfera de 4,5 m de raio centrada em um ponto do chão que você toca. Como parte da criação, designa duas criaturas voluntárias dentro da esfera como participantes. A magia termina antes da duração se qualquer criatura que não seja uma das participantes entrar na esfera. Se uma participante chegar a 0 PV enquanto estiver no campo, fica Estável e é teleportada para o espaço desocupado mais próximo fora dele. Se uma participante for alvo de um efeito que a mataria instantaneamente sem causar dano, ela não morre: fica com 0 PV, Inconsciente e Estável, e é teleportada para o espaço desocupado mais próximo fora do campo. Quando resta apenas uma participante no campo, runas correspondentes às do círculo brilham brevemente ao redor da cabeça dela como uma coroa.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, você pode designar uma criatura voluntária adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-au-entrancingmirrors" -> copy(
+        areaOfEffect = "Até três criaturas que você possa ver a até 27 m",
+        damageOrHealing = "7d6 de dano psíquico; metade em sucesso",
+        savingThrow = "Inteligência; falha: sofre dano e fica Atordoado; sucesso: sofre apenas metade do dano",
+        mechanics = "Você cria dezenas de espelhos ilusórios para confundir até três criaturas à sua escolha que possa ver no alcance. Cada alvo faz um teste de resistência de Inteligência. Em falha, sofre 7d6 de dano psíquico e fica Atordoado; enquanto estiver Atordoado por esta magia, seu deslocamento também é reduzido à metade. Em sucesso, sofre apenas metade do dano. Um alvo Atordoado repete o teste de Inteligência ao final de cada um dos próprios turnos, encerrando a magia sobre si em sucesso."
+    )
+    "supp-au-festeringblast" -> copy(
+        range = "Pessoal (linha de 18 m por 3 m)",
+        areaOfEffect = "Linha de 18 m de comprimento e 3 m de largura",
+        damageOrHealing = "4d10 de dano necrótico inicial; 2d10 de dano venenoso no início de cada turno enquanto estiver Envenenado",
+        savingThrow = "Constituição; falha: sofre dano necrótico e fica Envenenado; sucesso: nenhum efeito",
+        mechanics = "Um jato de miasma irrompe de você em uma linha de 18 m por 3 m. Cada criatura na linha faz um teste de resistência de Constituição. Em falha, sofre 4d10 de dano necrótico e fica Envenenada pela duração. Uma criatura Envenenada por esta magia sofre 2d10 de dano venenoso no início de cada um dos próprios turnos. Ao final de cada um dos turnos dela, repete o teste de Constituição, encerrando a magia sobre si em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano necrótico inicial aumenta em 1d10 para cada nível do espaço acima do 4º; o dano venenoso recorrente não aumenta."
+    )
+    "supp-au-graveground" -> copy(
+        areaOfEffect = "Até quatro quadrados contíguos de 3 m de lado, organizados como você desejar",
+        damageOrHealing = "6d6 de dano necrótico; em falha, subtrai 1d6 de todas as rolagens de dano do alvo até o fim do próximo turno dele",
+        savingThrow = "Força; falha: dano e penalidade às rolagens de dano",
+        mechanics = "Mãos esqueléticas irrompem do chão em até quatro quadrados de 3 m de lado, organizados como você desejar; cada quadrado deve compartilhar pelo menos um lado com outro. A área torna-se Terreno Difícil para seus inimigos. Cada inimigo que estiver na área quando as mãos surgirem faz um teste de resistência de Força. Em falha, sofre 6d6 de dano necrótico e subtrai 1d6 de todas as próprias rolagens de dano até o fim do próximo turno. Um inimigo também faz esse teste quando entra na área ou termina o turno nela. Uma criatura só faz esse teste uma vez por turno.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, o dano necrótico aumenta em 1d6 para cada nível do espaço acima do 5º."
+    )
+    "supp-au-hindsight" -> copy(
+        castingTime = "10 minutos",
+        range = "150 m",
+        components = "V, S, M (uma ampulheta minúscula no valor mínimo de 500 PO; consumida)",
+        mechanics = "Você observa visões de acontecimentos ocorridos em qualquer ponto dentro do alcance durante os últimos dez anos. As visões passam inicialmente a uma velocidade aproximada de um dia por segundo. Enquanto mantiver a Concentração, você pode desacelerar, pausar, retroceder ou acelerar livremente as visões. A magia não altera o passado; ela permite observá-lo."
+    )
+    "supp-au-ironbody" -> copy(
+        components = "V, S, M (pó de diamante no valor mínimo de 250 PO; consumido)",
+        damageOrHealing = "Resistência a dano contundente, ígneo, perfurante e cortante; Imunidade a dano venenoso",
+        mechanics = "Uma criatura voluntária que você toca transforma-se em metal vivo. Enquanto a magia durar, o nível de Exaustão do alvo não pode aumentar; ele recebe Resistência a dano contundente, ígneo, perfurante e cortante, além de Imunidade a dano venenoso e às condições Paralisado, Petrificado e Envenenado. Se o alvo já estiver Paralisado, Petrificado ou Envenenado quando a magia for conjurada, essas condições terminam imediatamente."
+    )
+    "supp-au-reweavefate" -> copy(
+        range = "18 m",
+        damageOrHealing = "6d10 pontos de vida temporários se a nova rolagem for bem-sucedida",
+        attack = null,
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m falha em um Teste de d20. Você desfaz um fio do destino para oferecer outro resultado: a criatura repete o Teste de d20 com Vantagem e deve usar a nova rolagem. Se a nova rolagem for bem-sucedida, a criatura também recebe 6d10 pontos de vida temporários."
+    )
+    "supp-au-summonplant" -> copy(
+        range = "27 m",
+        components = "V, S, M (ervas no valor mínimo de 500 PO)",
+        areaOfEffect = "Um Espírito Vegetal Grande em espaço desocupado visível a até 27 m",
+        damageOrHealing = "PV do espírito: 50 + 10 para cada nível do espaço acima do 5º; Pancada: 1d10 + 3 + nível do espaço contundente; Nuvem de Esporos: 1d4 + nível do espaço venenoso",
+        mechanics = "Você invoca o espírito de uma planta animada em um espaço desocupado visível no alcance. Escolha Fungo, Árvore ou Trepadeira; a escolha determina características do bloco de estatísticas. O espírito é seu aliado e dos seus companheiros, compartilha sua Iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.\n\n**Bloco de Estatísticas — Espírito Vegetal:** Planta Grande e Neutra; CA 11 + nível do espaço (+2 adicional se Árvore); Iniciativa +1; PV 50 + 10 para cada nível do espaço acima do 5º; Deslocamento 12 m, Escalada 12 m (Trepadeira). FOR 17 (+3), DES 13 (+1), CON 14 (+2), INT 10 (+0), SAB 13 (+1), CAR 10 (+0). Vulnerabilidade a fogo (Árvore) ou cortante (Fungo/Trepadeira). Percepção Passiva 11. Compreende os idiomas que você conhece. **Monstro de Cerco (Árvore):** causa dano dobrado a objetos e estruturas. **Multiataque:** realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo. **Pancada (Árvore/Trepadeira):** ataque corpo a corpo com seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano contundente. **Nuvem de Esporos (Fungo):** ataque corpo a corpo ou à distância com seu modificador de ataque mágico, alcance 1,5 m ou 9 m; acerto causa 1d4 + nível do espaço de dano venenoso e o alvo fica Envenenado até o fim do próximo turno dele. Se o alvo já estiver Envenenado, sofre 3d4 de dano venenoso adicional. **Desviar-se (Trepadeira, Ação Bônus):** o espírito realiza a ação Disparada ou Desengajar.",
+        higherLevels = "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do Espírito Vegetal."
+    )
+    "supp-au-uncertainfooting" -> copy(
+        areaOfEffect = "Até três criaturas visíveis a até 36 m",
+        components = "V, S, M (uma lente distorcida)",
+        savingThrow = "Inteligência; falha: deslocamento reduzido à metade e não pode realizar a ação Disparada",
+        mechanics = "Você cria obstáculos ilusórios, como pedras ou espinhos, para confundir até três criaturas que possa ver no alcance e atrapalhar seu movimento. Cada alvo faz um teste de resistência de Inteligência. Em falha, seu deslocamento é reduzido à metade e ele não pode realizar a ação Disparada enquanto a magia durar. Um alvo afetado repete o teste de Inteligência ao final de cada um dos próprios turnos, encerrando a magia sobre si em sucesso."
+    )
+    "supp-au-visionofelapsingeons" -> copy(
+        damageOrHealing = "10d12 de dano psíquico; cada falha em salvaguarda posterior também concede 1 nível de Exaustão",
+        savingThrow = "Inteligência; falha: sofre dano e fica Paralisado; repete no fim de cada turno",
+        mechanics = "Você engana uma criatura que possa ver no alcance, fazendo-a acreditar que está observando a si mesma e ao ambiente ao redor se desintegrando como se eras inteiras passassem em instantes. O alvo faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e fica Paralisado pela duração. Enquanto estiver Paralisado, repete o teste de Inteligência ao final de cada um dos próprios turnos; em falha, recebe 1 nível de Exaustão, e em sucesso a magia termina. A magia também termina antes se uma criatura a até 1,5 m do alvo usar uma ação para sacudi-lo e libertá-lo da ilusão."
+    )
+    "supp-au-zoneofamicability" -> copy(
+        range = "Pessoal (emanação de 18 m)",
+        areaOfEffect = "Emanação de 18 m centrada em você",
+        mechanics = "Uma zona mágica de amabilidade irradia de você em uma emanação de 18 m pela duração. Sempre que fizer um teste de atributo para influenciar uma criatura dentro da área, pode tratar qualquer resultado de 9 ou menos no d20 como 10. A magia não altera testes feitos para outros fins."
+    )
+
     else -> this
 }
 
