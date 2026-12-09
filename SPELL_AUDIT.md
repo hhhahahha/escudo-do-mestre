@@ -601,56 +601,429 @@ A revisão também substitui regras herdadas de edições anteriores quando o su
 Esses valores foram conferidos com referências de regras da edição 2024 para *Arcana Unleashed*. As páginas de referência de terceiros não substituem a fonte licenciada; os resumos permanecem sujeitos a revisão editorial direta contra o livro. Referências de apoio: [Enervation — D20Hero](https://d20hero.online/2024/spells/enervation/), [Wither and Bloom — D20Hero](https://d20hero.online/2024/spells/wither-and-bloom/), [Negative Energy Flood — D&D 2024](https://dnd2024.wikidot.com/spell:negative-energy-flood) e [Power Word Pain — D20Hero](https://d20hero.online/2024/spells/power-word-pain/).
 
 
-## 24. Correção de duplicação Kotlin — 9 de dezembro de 2026
+## 24. Revisão individual de Tasha's Cauldron of Everything — 9 de dezembro de 2026
 
-Após o merge do PR #21, o workflow #306 passou pela extração e pelas assertions estáticas, mas falhou em `:app:compileReleaseKotlin`. A inspeção dos logs identificou que `overlay/SpellLibrary.kt` continha um segundo bloco extenso de declarações anexado ao primeiro, causando imports e símbolos duplicados. O erro não era causado pelas 20 regras mecânicas em si.
+Esta rodada cobre as **21 entradas identificadas no catálogo com prefixo `supp-tce-`**. Cada uma recebeu uma regra mecânica individual no helper, sem alterar os registros da biblioteca 2014 nem dados personalizados.
 
-A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o bloco repetido e preserva a segunda cópia completa da fonte, que contém as alterações do PR #21. A verificação estática atual confirma uma declaração de pacote, uma declaração de `LibrarySpell`, uma definição de deduplicação, um componente de tela, 291 pares de nomes e 20 overrides mecânicos. A correção ainda precisa ser integrada e validada pelo novo workflow Android.
+### Magias cotejadas
+
+- **Lâmina do Desastre** (*Blade of Disaster*): dois ataques mágicos por ativação, dano de força, crítico com 18–20, dano crítico adicional, reposicionamento e passagem por barreiras.
+- **Lâmina Trovejante** (*Booming Blade*): ataque com arma, gatilho de movimento voluntário e progressão por nível de personagem.
+- **Sonho do Véu Azul** (*Dream of the Blue Veil*): participantes voluntários, inconsciência, requisito do mundo de destino, transporte e interrupção por dano.
+- **Lâmina de Chama Verde** (*Green-Flame Blade*): ataque principal, salto de fogo e progressão do dano nos dois alvos.
+- **Fortaleza Intelectual** (*Intellect Fortress*): resistência psíquica, Vantagem nas três salvaguardas mentais e alvos adicionais por espaço.
+- **Isca Relampejante** (*Lightning Lure*): salvaguarda de Força, puxão, distância necessária para causar dano e progressão do truque.
+- **Farpas Mentais** (*Mind Sliver*): salvaguarda de Inteligência, dano psíquico, penalidade de 1d4 na próxima salvaguarda e progressão.
+- **Sudário Espiritual** (*Spirit Shroud*): tipos de dano, distância, bloqueio de recuperação de PV, redução de deslocamento e escalonamento.
+- **Invocar Aberração** (*Summon Aberration*): formas Observador, Slaad e Criatura Estelar; comando, iniciativa, desaparecimento e progressão do bloco.
+- **Invocar Fera** (*Summon Beast*): ambientes Ar, Terra e Água; comando, iniciativa, desaparecimento e progressão do bloco.
+- **Invocar Celestial** (*Summon Celestial*): formas Vingador e Defensor; comando, iniciativa e progressão do bloco.
+- **Invocar Construto** (*Summon Construct*): materiais Argila, Metal e Pedra; aparência, comando, iniciativa e progressão do bloco.
+- **Invocar Elemental** (*Summon Elemental*): opções Ar, Terra, Fogo e Água; comando, iniciativa e progressão do bloco. O mapa de classes também registra a opção exclusiva de Água para o Bruxo do Patrono Abissal.
+- **Invocar Feérico** (*Summon Fey*): estados Furioso, Alegre e Travesso; comando, iniciativa e progressão do bloco.
+- **Invocar Ínfero** (*Summon Fiend*): formas Demônio, Diabo e Iugolote; comando, iniciativa e progressão do bloco.
+- **Invocar Criatura das Sombras** (*Summon Shadowspawn*): emoções Fúria, Desespero e Medo; comando, iniciativa e progressão do bloco.
+- **Invocar Morto-Vivo** (*Summon Undead*): formas Fantasmagórica, Pútrida e Esquelética; comando, iniciativa e progressão do bloco.
+- **Explosão de Espadas** (*Sword Burst*): emanação, salvaguarda de Destreza, dano de força e progressão do truque.
+- **Mistura Cáustica de Tasha** (*Tasha's Caustic Brew*): linha, salvaguarda, ácido persistente, ação para remover e progressão por espaço.
+- **Chicote Mental de Tasha** (*Tasha's Mind Whip*): salvaguarda de Inteligência, dano, bloqueio de Reação, escolha limitada de ações e alvos adicionais.
+- **Disfarce Sobrenatural de Tasha** (*Tasha's Otherworldly Guise*): escolha planar, imunidades, voo, bônus de CA, ataques mágicos e substituição do atributo de ataque/dano.
+
+### Metadados e nomes
+
+As 21 entradas já possuíam equivalência inglês/PT-BR e mapeamento de classes no catálogo. Foram completados os detalhes de componentes materiais e seus valores mínimos quando a magia os exige. Também foi explicitada a exceção de Invocar Elemental para o Bruxo do Patrono Abissal, restrita à forma Água.
+
+### Limites que permanecem
+
+- Os nove feitiços de invocação usam blocos de estatísticas próprios. Esta rodada registra suas escolhas, funcionamento, comando e progressão, mas **não incorpora os nove blocos completos de estatísticas ao visualizador**. Isso permanece como trabalho separado.
+- **Lâmina do Desastre** aparece também em *Forgotten Realms: Heroes of Faerûn* com uma versão mecânica de 2024. A rotina atual de deduplicação agrupa entradas pelo nome normalizado e combina o campo mais longo; portanto, a precedência visual entre a versão de Tasha e a reimpressão de 2024 precisa de uma decisão específica antes de considerar o caso resolvido no aplicativo.
+- As regras foram comparadas com referências públicas de consulta e com a documentação oficial de D&D Beyond sobre as magias de invocação. As páginas individuais de consulta são transcrições secundárias; o texto integral licenciado do livro não ficou disponível nesta revisão. Os resumos são paráfrases originais e não uma certificação editorial literal do livro.
+
+Referências de consulta: [D&D Beyond — Spell Spotlight: New Summoning Spells](https://www.dndbeyond.com/posts/924-spell-spotlight-new-summoning-spells-from-tashas); [Lâmina do Desastre](https://dnd5e.wikidot.com/spell:blade-of-disaster); [Lâmina Trovejante](https://dnd5e.wikidot.com/spell:booming-blade); [Sonho do Véu Azul](https://dnd5e.wikidot.com/spell:dream-of-the-blue-veil); [Lâmina de Chama Verde](https://dnd5e.wikidot.com/spell:green-flame-blade); [Fortaleza Intelectual](https://dnd5e.wikidot.com/spell:intellect-fortress); [Isca Relampejante](https://dnd5e.wikidot.com/spell:lightning-lure); [Farpas Mentais](https://dnd5e.wikidot.com/spell:mind-sliver); [Sudário Espiritual](https://dnd5e.wikidot.com/spell:spirit-shroud); páginas individuais de [invocação](https://dnd5e.wikidot.com/spells:optional); [Explosão de Espadas](https://dnd5e.wikidot.com/spell:sword-burst); [Mistura Cáustica de Tasha](https://dnd5e.wikidot.com/spell:tashas-caustic-brew); [Chicote Mental de Tasha](https://dnd5e.wikidot.com/spell:tashas-mind-whip); [Disfarce Sobrenatural de Tasha](https://dnd5e.wikidot.com/spell:tashas-otherworldly-guise).
+
+### Validação desta rodada
+
+- [x] 21 IDs TCE possuem regras individualizadas no helper.
+- [x] 21 equivalências inglês/PT-BR e mapeamentos de classe conferidos no código.
+- [x] Componentes materiais com preço ou objeto específico detalhados.
+- [x] Assertions do workflow adicionadas para impedir remoção acidental dos 21 overrides e de metadados críticos.
+- [ ] Executar CI Android depois que esta branch for integrada à sua branch-base.
+- [ ] Resolver a precedência entre as duas versões de Lâmina do Desastre e integrar os nove blocos de estatísticas de invocação.
 
 
-## 25. Regras mecânicas de Forgotten Realms: Heroes of Faerûn — 9 de dezembro de 2026
+## 25. Revisão individual de Explorer's Guide to Wildemount — 9 de dezembro de 2026
 
-A rodada seguinte acrescenta regras individualizadas a mais oito magias da edição 2024 de *Forgotten Realms: Heroes of Faerûn* (FRHOF), por meio do helper `withCompletedSupplementMechanics()`. Os textos passam a explicitar área, salvaguarda, dano/cura, gatilhos, condições e encerramento:
+Esta rodada cobre as **15 entradas EGW** existentes no catálogo. Todas receberam uma regra mecânica individual e foram conferidos os metadados de classe e os aliases de busca em português/inglês.
 
-- **Manto Lunar de Alustriel (*Alustriel's Mooncloak*):** emanação de 6 m, Meia Cobertura e Resistência a frio, elétrico e radiante; opção de Libertação por Reação ou cura de 4d10 + modificador, encerrando a magia.
-- **Esferas Radiantes de Elminster (*Elminster's Effulgent Spheres*):** seis esferas; Reação para Resistência a um dano elemental e Ação Bônus para ataque mágico à distância que causa 3d6 do tipo escolhido; esfera é consumida mesmo se errar.
-- **Maré da Ruína (*Doomtide*):** esfera de névoa escura de 6 m, dano psíquico 5d6, salvaguarda de Sabedoria, penalidade de 1d6 nas salvaguardas em falha, repetição uma vez por turno e movimento no início dos turnos.
-- **Lança Prateada de Laeral (*Laeral's Silver Lance*):** linha de 36 m por 1,5 m, 3d10 de dano de força, salvaguarda de Força e condição Caído em falha.
-- **Escudo Cacofônico (*Cacophonic Shield*):** emanação de 3 m, 3d6 trovejante, salvaguarda de Constituição, condição Surdo em falha, Resistência trovejante do conjurador e Desvantagem em ataques à distância contra ele.
-- **Armadura da Morte (*Death Armor*):** Vantagem em Testes de Resistência contra a Morte e retaliação de 2d4 necrótico uma vez por turno contra atacante corpo a corpo adjacente.
-- **Canto Fúnebre (*Dirge*):** emanação de 18 m, bloqueia recuperação de PV, 3d10 necrótico e queda em falha na salvaguarda de Constituição; sucesso causa metade e reduz o deslocamento.
-- **Sinostodweômero de Simbul (*Simbul's Synostodweomer*):** quando a criatura vinculada conjura magia usando espaço, pode gastar Dados de Vida não usados iguais ao nível do espaço para recuperar PV.
+### Magias cotejadas
 
-As regras foram cotejadas com transcrições de referência de regras de 2024 para essas magias. Como os sites de referência são fontes secundárias, os resumos permanecem sujeitos a conferência final com o livro licenciado. Referências: [Alustriel's Mooncloak](https://dnd2024.wikidot.com/spell:alustriel-s-mooncloak), [Elminster's Effulgent Spheres](https://dnd2024.wikidot.com/spell:elminster-s-effulgent-spheres), [Doomtide](https://dnd2024.wikidot.com/spell:doomtide), [Laeral's Silver Lance](https://dnd2024.wikidot.com/spell:laeral-s-silver-lance), [Cacophonic Shield](https://dnd2024.wikidot.com/spell:cacophonic-shield), [Death Armor](https://dnd2024.wikidot.com/spell:death-armor), [Dirge](https://dnd2024.wikidot.com/spell:dirge) e [Simbul's Synostodweomer](https://dnd2024.wikidot.com/spell:simbul-s-synostodweomer).
+- **Estrela Negra** (*Dark Star*): esfera de até 12 m de raio, escuridão mágica, silêncio, terreno difícil, dano de força, desintegração e imunidades específicas.
+- **Favor da Fortuna** (*Fortune's Favor*): alvo voluntário, escolha entre d20s, interação com Vantagem/Desvantagem, pérola consumida e alvos adicionais por espaço.
+- **Dádiva da Alacridade** (*Gift of Alacrity*): toque, duração de 8 horas e +1d8 em iniciativa.
+- **Fissura Gravitacional** (*Gravity Fissure*): linha de 30 m, faixa lateral de 3 m, salvaguardas separadas para criaturas dentro e fora da linha, dano e progressão.
+- **Sumidouro Gravitacional** (*Gravity Sinkhole*): esfera de 6 m de raio, dano de força, atração ao centro e progressão.
+- **Objeto Imóvel** (*Immovable Object*): limite de massa, senha, supressão temporária, teste de Força, capacidade de carga e três patamares de aprimoramento.
+- **Ampliar Gravidade** (*Magnify Gravity*): esfera de 3 m, dano de força, redução de deslocamento, interação com objetos e progressão.
+- **Onda Pulsante** (*Pulse Wave*): cone de 9 m, escolha entre puxar/empurrar, dano, objetos soltos e progressão de dano/distância.
+- **Vazio Voraz** (*Ravenous Void*): esfera, área de terreno difícil, atração, salvaguarda de Força, dano e condição Contido sem salvaguarda, destruição de objetos e aniquilação.
+- **Ruptura da Realidade** (*Reality Break*): salvaguarda inicial, bloqueio de Reações, repetição por turno e os quatro resultados da tabela d10.
+- **Ferroada Debilitante** (*Sapping Sting*): salvaguarda de Constituição, dano necrótico, condição Caído e progressão do truque.
+- **Desvio Temporal** (*Temporal Shunt*): gatilho de Reação, salvaguarda de Sabedoria, interrupção de ataque/conjuração e alvos adicionais.
+- **Vínculo Essencial** (*Tether Essence*): duas salvaguardas, Desvantagem conforme a distância, cordão consumido e compartilhamento de dano/cura.
+- **Devastação Temporal** (*Time Ravage*): ampulheta consumida, dano necrótico, envelhecimento, penalidades e reversão por restauração de 9º círculo.
+- **Bolso Dimensional** (*Wristpocket*): ritual, objeto mantido na mão, limite de peso, ações para retirar/devolver e reaparecimento ao fim.
 
-A rodada agora totaliza **28 overrides mecânicos** no helper: 20 de *Arcana Unleashed* e oito de FRHOF. Ainda há registros de FRHOF sem regra própria individualizada; esta rodada não declara o suplemento completo. A compilação Android desta branch ainda precisa ser confirmada após integração.
+### Metadados e nomes
+
+As 15 entradas já possuíam aliases PT-BR/inglês e mapeamentos de classe. Foram corrigidas as descrições de acesso aos feitiços de Dunamancia, incluindo a associação com Cronurgia ou Graviturgia conforme a magia. Os componentes materiais consumidos foram explicitados em Favor da Fortuna, Objeto Imóvel, Vínculo Essencial, Devastação Temporal e Estrela Negra.
+
+### Limites que permanecem
+
+As referências individuais consultadas são transcrições secundárias públicas. Elas permitem cotejar os campos e efeitos, mas não substituem uma revisão literal do livro licenciado. Os resumos foram redigidos de forma própria e permanecem sujeitos a cotejo editorial final com a publicação original.
+
+Referências de consulta: [Estrela Negra](https://dnd5e.wikidot.com/spell:dark-star); [Favor da Fortuna](https://dnd5e.wikidot.com/spell:fortunes-favor); [Dádiva da Alacridade](https://dnd5e.wikidot.com/spell:gift-of-alacrity); [Fissura Gravitacional](https://dnd5e.wikidot.com/spell:gravity-fissure); [Sumidouro Gravitacional](https://dnd5e.wikidot.com/spell:gravity-sinkhole); [Objeto Imóvel](https://dnd5e.wikidot.com/spell:immovable-object); [Ampliar Gravidade](https://dnd5e.wikidot.com/spell:magnify-gravity); [Onda Pulsante](https://dnd5e.wikidot.com/spell:pulse-wave); [Vazio Voraz](https://dnd5e.wikidot.com/spell:ravenous-void); [Ruptura da Realidade](https://dnd5e.wikidot.com/spell:reality-break); [Ferroada Debilitante](https://dnd5e.wikidot.com/spell:sapping-sting); [Desvio Temporal](https://dnd5e.wikidot.com/spell:temporal-shunt); [Vínculo Essencial](https://dnd5e.wikidot.com/spell:tether-essence); [Devastação Temporal](https://dnd5e.wikidot.com/spell:time-ravage); [Bolso Dimensional](https://dnd5e.wikidot.com/spell:wristpocket).
+
+### Validação desta rodada
+
+- [x] 15 IDs EGW possuem regras individualizadas no helper.
+- [x] 15 aliases PT-BR/inglês e mapeamentos de classe estão presentes.
+- [x] Componentes consumidos, CDs, progressões e efeitos por turno foram conferidos e preenchidos.
+- [x] Assertions do workflow adicionadas para proteger os 15 overrides e campos críticos.
+- [ ] Executar CI Android após integração desta branch.
 
 
-## 26. Correção da sintaxe do mapa de nomes — 9 de dezembro de 2026
+## 26. Revisão individual de Fizban's Treasury of Dragons — 9 de dezembro de 2026
 
-O workflow #310 confirmou que a duplicação da biblioteca havia sido removida, mas apontou erro de sintaxe Kotlin na região do mapa `canonicalPtBrSpellNames`. A causa foi o fechamento do `mapOf` antes de um grupo de equivalências adicionadas: os 291 pares estavam presentes, porém parte deles ficava fora da expressão.
+Esta rodada cobre as **sete magias FTD** que aparecem na biblioteca e as confere com as descrições e a tabela de classes do capítulo Dragon Magic.
 
-A branch `fix/spell-catalog-map-syntax-2026-12-09` move o fechamento para depois de todas as entradas. A validação estática confirma 291 pares canônicos, nenhum ID repetido e o fechamento do mapa após a última equivalência. Ela também preserva os 28 overrides mecânicos, incluindo as oito fichas FRHOF da rodada 25. O novo build Android ainda precisa confirmar a compilação e a assinatura.
+### Magias cotejadas
+
+- **Passada de Ashardalon** (*Ashardalon's Stride*): aumento de deslocamento de 6 m, ausência de Ataques de Oportunidade, dano de fogo por aproximação e progressão simultânea de deslocamento/dano.
+- **Transformação Dracônica** (*Draconic Transformation*): Visão às Cegas de 9 m, sopro em cone de 18 m, 6d8 de força com salvaguarda de Destreza e Voo de 18 m; componente material com valor mínimo de 500 PO.
+- **Escudo de Platina de Fizban** (*Fizban's Platinum Shield*): Meia Cobertura, Resistência aos cinco tipos elementais indicados pela fonte, Evasão, luz fraca e reposicionamento do campo como Ação Bônus; escama revestida de platina de 500 PO.
+- **Travessura de Nathair** (*Nathair's Mischief*): cubo de 6 m, movimento antes de cada rolagem e os quatro resultados do surto malicioso, com salvaguardas e condições separados.
+- **Lança Psíquica de Raulothim** (*Raulothim's Psychic Lance*): alvo visível ou nomeado, alcance de 36 m, salvaguarda de Inteligência, 7d6 psíquico, Incapacitado e progressão de dano.
+- **Gelo Restritivo de Rime** (*Rime's Binding Ice*): cone de 9 m, salvaguarda de Constituição, 3d8 frio, deslocamento 0 e ação para quebrar o gelo, com progressão.
+- **Invocar Espírito Dracônico** (*Summon Draconic Spirit*): família dracônica, iniciativa compartilhada, comando, resistência compartilhada, progressão e bloco de estatísticas incorporado ao campo de regras.
+
+### Resultado e metadados
+
+As sete entradas já possuíam os nomes ingleses/originais e as classes atribuídas na tabela de FTD. A auditoria confirma a tabela: Artífice, Patrulheiro, Feiticeiro e Mago para Passada de Ashardalon; Druida, Feiticeiro e Mago para Transformação Dracônica e Invocar Espírito Dracônico; Feiticeiro e Mago para Escudo de Platina e Gelo Restritivo; Bardo, Feiticeiro e Mago para Travessura de Nathair; Bardo, Feiticeiro, Bruxo e Mago para Lança Psíquica.
+
+### Limites que permanecem
+
+As sete descrições e o bloco do Espírito Dracônico foram comparados com a cópia de referência disponível do capítulo Dragon Magic. A cópia consultada não substitui uma revisão editorial diretamente na edição licenciada. O texto no catálogo é uma síntese/paráfrase em português, não uma transcrição integral.
+
+Referência de consulta: [Fizban's Treasury of Dragons — capítulo Dragon Magic, seção Spells](https://danvolodar.ru/files/Fizban%27s%20Treasury%20of%20Dragons_DnD%20Beyond%20rip.pdf#page=22).
+
+### Validação desta rodada
+
+- [x] 7 IDs FTD receberam regras individualizadas.
+- [x] Confirmadas as sete listas de classes contra a tabela do suplemento.
+- [x] Componentes materiais e valores mínimos identificados.
+- [x] Progressões por nível de espaço incluídas.
+- [x] Bloco de estatísticas do Espírito Dracônico incorporado à ficha.
+- [x] Assertions de regressão adicionadas ao workflow Android.
+- [ ] Executar CI Android após integração desta branch.
 
 
-## 27. Fechamento das regras mecânicas de Forgotten Realms: Heroes of Faerûn — 9 de dezembro de 2026
+## 27. Revisão individual de Acquisitions Incorporated — 9 de dezembro de 2026
 
-A rodada final acrescenta regras próprias para as 11 entradas FRHOF restantes, completando os 19 registros identificados na biblioteca desse suplemento. As fichas agora detalham:
+Esta rodada cobre as **sete magias AI** cadastradas na biblioteca, cotejadas com o capítulo Player Options do suplemento.
 
-- **Retaliação (*Backlash*):** reação para reduzir dano em 4d6 + modificador; permite causar 4d6 de força ao agressor com salvaguarda de Constituição.
-- **Lâmina do Desastre (*Blade of Disaster*):** fenda planar, dois ataques mágicos corpo a corpo por ativação, 10d6 de força, crítico em 18–20, movimento de 18 m como Ação Bônus e passagem por barreiras.
-- **Conjurar Construtos (*Conjure Constructs*):** grupo de espíritos construtos que pode causar 3d6 de força ou conceder PV temporários, com salvaguarda de Destreza e movimento comandado.
-- **Homúnculos Prestativos de Deryan (*Deryan's Helpful Homunculi*):** espíritos intangíveis e invulneráveis com proficiência em Arcanismo e ferramentas de artesão, reduzindo pela metade o tempo de fabricação de itens.
-- **Evasão de Elminster (*Elminster's Elusion*):** Vantagem em salvaguardas contra magias e efeitos mágicos; sucesso que normalmente sofreria metade do dano passa a evitar todo o dano.
-- **Estrela Sagrada de Mystra (*Holy Star of Mystra*):** partícula luminosa, Três Quartos de Cobertura, ataque de 4d10 + modificador de força/radiante e possibilidade de refletir certas magias como Reação.
-- **Infusão Elemental de Songal (*Songal's Elemental Suffusion*):** Resistência a tipo elemental escolhido, Voo de 9 m e pulso de 2d6 em emanação de 4,5 m com queda em falha na salvaguarda de Destreza.
-- **Clarão de Fogo Mágico (*Spellfire Flare*):** ataque mágico à distância de 2d10 radiante que ignora Meia Cobertura e Três Quartos de Cobertura, com disparos adicionais ao aprimorar.
-- **Tempestade de Fogo Mágico (*Spellfire Storm*):** cilindro de 6 m de raio e altura, 4d10 radiante, teste recorrente de Constituição por turno e interrupção de conjuração dentro da área sem gastar o espaço.
-- **Víbora de Syluné (*Sylune's Viper*):** 15 PV temporários, Deslocamento de Escalada e mordida à distância de 1d6 de força que aplica Envenenado e Incapacitado.
-- **Afastamento (*Wardaway*):** 2d4 de força, salvaguarda de Constituição, redução de deslocamento e restrição entre ação e Ação Bônus no próximo turno.
+### Magias cotejadas
 
-Referências de regras consultadas: [Backlash](https://dnd2024.wikidot.com/spell:backlash), [Blade of Disaster](https://dnd2024.wikidot.com/spell:blade-of-disaster), [Conjure Constructs](https://dnd2024.wikidot.com/spell:conjure-constructs), [Deryan's Helpful Homunculi](https://dnd2024.wikidot.com/spell:deryan-s-helpful-homunculi), [Elminster's Elusion](https://dnd2024.wikidot.com/spell:elminster-s-elusion), [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra), [Songal's Elemental Suffusion](https://dnd2024.wikidot.com/spell:songal-s-elemental-suffusion), [Spellfire Flare](https://dnd2024.wikidot.com/spell:spellfire-flare), [Spellfire Storm](https://dnd2024.wikidot.com/spell:spellfire-storm), [Sylune's Viper](https://dnd2024.wikidot.com/spell:sylune-s-viper) e [Wardaway](https://dnd2024.wikidot.com/spell:wardaway).
+- **Distorcer Valor** (*Distort Value*): objeto de até 30 cm de lado, valor percebido dobrado ou reduzido à metade, teste de Investigação e progressão do tamanho.
+- **Amigos Rápidos** (*Fast Friends*): alvo Humanoide, critérios de percepção/compreensão, salvaguarda de Sabedoria, ordens amigáveis, repetição da salvaguarda em tarefas prejudiciais ou contrárias aos desejos, morte certa e alvos adicionais por espaço superior.
+- **Dom da Lábia** (*Gift of Gab*): Reação ao falar, raio de 1,5 m, apagamento das falas dos últimos 6 segundos e substituição pela frase do componente verbal; taxa de realeza de 2 PO.
+- **Incitar Ganância** (*Incite Greed*): gema de no mínimo 50 PO, múltiplos alvos, aproximação segura, imobilidade a 1,5 m e repetição da salvaguarda.
+- **Moeda Brilhante de Jim** (*Jim's Glowing Coin*): moeda arremessada, luz, raio de distração de 9 m, salvaguarda de Sabedoria e Desvantagem em Percepção/Iniciativa; taxa de realeza de 2 PO.
+- **Míssil Mágico de Jim** (*Jim's Magic Missile*): três ataques mágicos à distância separados, 2d4 de força em acerto, crítico especial de 5d4, falha com resultado 1 que faz todos os dardos explodirem no conjurador, e dardos/taxa adicionais por espaço.
+- **Discurso Motivacional** (*Motivational Speech*): até cinco ouvintes, 5 PV temporários, Vantagem em salvaguardas de Sabedoria, gatilho de Vantagem no próximo ataque após ser atingido e progressão dos PV temporários.
 
-### Resultado do subconjunto FRHOF
+### Componentes de realeza
 
-Os **19 registros FRHOF** presentes no catálogo agora possuem um override de regras mecânicas individualizado no helper. O helper totaliza **39 casos únicos**: 20 de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn*. A conclusão é restrita a esses dois grupos de suplemento; não significa que todos os suplementos da biblioteca tenham cobertura integral.
+A auditoria também registrou a regra geral do suplemento para componentes de realeza: o conjurador precisa ter fundos suficientes consigo; a taxa é transferida magicamente ao destinatário indicado pelo criador da magia. Se não tiver dinheiro suficiente, a magia não pode ser conjurada e o espaço não é perdido. A tentativa opcional de Arcanismo CD 15 pode desviar o pagamento de uma criatura aleatória a até 3 m do conjurador. As taxas específicas de Dom da Lábia e Moeda Brilhante de Jim são 2 PO; Míssil Mágico de Jim cobra 1 PO por nível do espaço.
+
+### Classes e limites
+
+Os mapeamentos de classes já presentes foram conferidos com a lista tradicional do suplemento. O livro permite que o Mestre autorize outras classes por adequação temática; o catálogo mantém a distribuição tradicional, não a liberdade opcional.
+
+Referência de consulta: [Acquisitions Incorporated — Chapter 3, New Spells e Royalty Component](https://evandedear.com/dnd/players/Expansion%205%20-%20Acquisitions%20Incorporated.pdf#page=76).
+
+### Validação desta rodada
+
+- [x] 7 IDs AI receberam regras individualizadas.
+- [x] 7 mapeamentos de classe conferidos com a lista tradicional do suplemento.
+- [x] Componentes e taxas de realeza detalhados.
+- [x] Regras de ataque, dano, condições, gatilhos e progressão detalhadas.
+- [x] Assertions do workflow adicionadas para proteger os sete overrides e componentes de realeza.
+- [ ] Executar CI Android após integração desta branch.
+
+
+## 28. Revisão individual de Strixhaven: A Curriculum of Chaos — 9 de dezembro de 2026
+
+Esta rodada cobre as **cinco magias SCC** existentes no catálogo, comparadas com o capítulo Character Options, seção Spells.
+
+### Magias cotejadas
+
+- **Conhecimento Emprestado** (*Borrowed Knowledge*): livro de pelo menos 25 PO, escolha de perícia sem proficiência, proficiência temporária e encerramento antecipado ao conjurar novamente.
+- **Passo Cinético** (*Kinetic Jaunt*): Ação Bônus, deslocamento adicional de 3 m, ausência de Ataques de Oportunidade, atravessar espaços ocupados e deslocamento forçado com 1d8 de força se terminar no espaço de outra criatura.
+- **Farpas Prateadas** (*Silvery Barbs*): Reação quando uma criatura visível obtém sucesso, repetição do d20 usando o menor resultado, benefício de Vantagem para uma segunda criatura e limite de uma instância de benefício por criatura.
+- **Distorção de Vórtice** (*Vortex Warp*): alvo visível, salvaguarda de Constituição que pode ser falhada voluntariamente, teleporte para espaço desocupado visível e destino que sustente o alvo; aumento do alcance por espaço superior.
+- **Murchar e Florescer** (*Wither and Bloom*): esfera de 3 m de raio, dano necrótico, salvaguarda de Constituição, vegetação não mágica que murcha, gasto de Dados de Vida por uma criatura e progressão do dano/cura.
+
+### Classes
+
+Os mapeamentos de classes do catálogo foram confirmados na tabela de magias do suplemento: Conhecimento Emprestado (Bardo, Clérigo, Bruxo e Mago); Passo Cinético (Artífice, Bardo, Feiticeiro e Mago); Farpas Prateadas (Bardo, Feiticeiro e Mago); Distorção de Vórtice (Artífice, Feiticeiro e Mago); Murchar e Florescer (Druida, Feiticeiro e Mago).
+
+Referência de consulta: [Strixhaven: A Curriculum of Chaos — Chapter 2, Spell Descriptions](https://anyflip.com/fbrvo/oqka/basic).
+
+### Validação desta rodada
+
+- [x] 5 IDs SCC receberam regras individualizadas.
+- [x] Classes conferidas com a tabela oficial do suplemento.
+- [x] Componentes, efeitos, salvaguardas, alvos, distâncias e progressões detalhados.
+- [x] Assertions do workflow adicionadas para proteger os cinco overrides e restrições críticas.
+- [ ] Executar CI Android após integração desta branch.
+
+
+## 29. Revisão individual de The Book of Many Things — 9 de dezembro de 2026
+
+Esta rodada cobre as **três magias BMT** existentes no catálogo, comparadas com as fichas de magia e o bloco de estatísticas do Espírito Ceifador disponível na referência de consulta.
+
+### Magias cotejadas
+
+- **Antagonizar** (*Antagonize*): salvaguarda de Sabedoria, 4d4 psíquico, ataque corpo a corpo forçado como Reação, condição alternativa de Desvantagem se o ataque não puder acontecer e progressão do dano.
+- **Espírito da Morte** (*Spirit of Death*): carta dourada de avatar da morte no valor mínimo de 400 PO, invocação a até 18 m, comando/iniciativa e bloco de estatísticas completo do Espírito Ceifador, incluindo atributos, CA, PV, deslocamentos, imunidades, movimento incorpóreo, foice e habilidade de assombrar.
+- **Leque de Cartas** (*Spray of Cards*): cone de 4,5 m, salvaguarda de Destreza, 2d10 de força, Cegueira em falha e progressão de dano.
+
+### Classes
+
+Os mapeamentos existentes foram confirmados com a lista do suplemento: Antagonizar e Leque de Cartas (Bardo, Feiticeiro, Bruxo e Mago); Espírito da Morte (Feiticeiro, Bruxo e Mago).
+
+Referências de consulta: [The Book of Many Things — conteúdo oficial e estrutura](https://www.dndbeyond.com/sources/dnd/tbomt); [fichas e bloco de estatísticas em estrutura consultável](https://github.com/AuroraLegacy/elements/blob/master/supplements/the-book-of-many-things/spells.xml).
+
+### Validação desta rodada
+
+- [x] 3 IDs BMT receberam regras individualizadas.
+- [x] Componentes, salvaguardas, efeitos, progressões e classes conferidos.
+- [x] O bloco de estatísticas do Espírito Ceifador foi incorporado à regra da magia.
+- [x] Assertions do workflow adicionadas para proteger as três fichas e o bloco.
+- [ ] Executar CI Android após integração desta branch.
+
+
+## 30. Revisão individual de dez magias de suplementos menores — 9 de dezembro de 2026
+
+Esta rodada cobre dez registros que apareciam no catálogo sem regra individualizada, provenientes de seis publicações suplementares.
+
+### Guildmasters' Guide to Ravnica
+- **Codificar Pensamentos** (*Encode Thoughts*): cria fio de pensamento transportável; pode codificar pensamentos que o conjurador esteja lendo e permite receber imediatamente o conteúdo ao segurar o fio. A magia é concedida pelo antecedente Agente Dimir, não por uma lista de classe geral.
+
+### Astral Adventurer's Guide
+- **Bolha de Ar** (*Air Bubble*): bolha de ar fresco em uma cabeça de criatura voluntária; exceção para criaturas com múltiplas cabeças; dois globos adicionais por nível de espaço acima do 2º.
+- **Criar Leme de Navegação** (*Create Spelljamming Helm*): transforma uma cadeira desocupada Grande ou menor em Leme de Spelljamming; haste de cristal de 5.000 PO consumida.
+
+### Icewind Dale: Rime of the Frostmaiden
+- **Criar Magen** (*Create Magen*): sequência de criação com mercúrio, boneca humana recheada e haste de cristal; escolha entre Demos, Galvan e Hypnos Magen; redução permanente do máximo de PV do conjurador igual ao ND da criatura, e obediência incondicional.
+- **Dedos Gélidos** (*Frost Fingers*): cone de 4,5 m, 2d8 de frio, salvaguarda de Constituição, congelamento de líquidos não mágicos e progressão de dano.
+
+### Lost Laboratory of Kwalish
+- **Bando de Familiares** (*Flock of Familiars*): três familiares do mesmo tipo, redução de um familiar se já houver um, telepatia/compartilhamento de sentidos em 1,6 km, entrega de magias de Toque e progressão.
+- **Mensageiro Veloz de Galder** (*Galder's Speedy Courier*): elemental do ar invulnerável, baú com interior de 0,9 m por lado, restrições sobre destinatário e abertura, devolução dos itens não retirados e transporte planar com espaço de 8º círculo.
+- **Torre de Galder** (*Galder's Tower*): dois andares, dimensões, sete configurações de cômodo, regras para mobiliário, expulsão segura de ocupantes, manutenção diária, permanência após um ano e andares adicionais.
+
+### Planescape: Adventures in the Multiverse
+- **Selo de Portal** (*Gate Seal*): cubo de 9 m, chave de portal quebrada consumida, fechamento de portais e falha de efeitos usados para entrar ou sair da área; permanência a partir do 6º círculo.
+- **Sentir Portais** (*Warp Sense*): detecção de portais ativos e inativos em 9 m, ação para estudar, teste CD 15 com atributo de conjuração, descoberta do plano e chave, bloqueio por barreiras específicas.
+
+### Metadados e validação
+
+Os dez registros já possuíam aliases e mapeamentos de classe. Codificar Pensamentos continua corretamente vinculado ao antecedente Agente Dimir. Os demais foram conferidos contra as respectivas listas de classes das fontes consultadas.
+
+Referências de consulta: [Encode Thoughts](https://dnd5e.wikidot.com/spell:encode-thoughts); [Air Bubble](https://dnd5e.wikidot.com/spell:air-bubble); [Create Spelljamming Helm](https://dnd5e.wikidot.com/spell:create-spelljamming-helm); [Create Magen](https://dnd5e.wikidot.com/spell:create-magen); [Frost Fingers](https://dnd5e.wikidot.com/spell:frost-fingers); [Flock of Familiars](https://dnd5e.wikidot.com/spell:flock-of-familiars); [Galder's Speedy Courier](https://fumble.krystianpinczak.com/compendium/spells/galder-s-speedy-courier/); [Galder's Tower](https://mgroot.eu/spells?spell=Galder%27s+Tower); [Gate Seal](https://dnd5e.wikidot.com/spell:gate-seal); [Warp Sense](https://dnd5e.wikidot.com/spell:warp-sense).
+
+### Limites desta rodada
+
+- **Criar Magen** aponta para três blocos de estatísticas de criaturas publicados separadamente. A magia agora registra a criação e as consequências para o conjurador, mas os blocos Demos/Galvan/Hypnos não foram incorporados à ficha de magia.
+- As referências de consulta públicas não substituem o texto licenciado das publicações. Os campos foram resumidos em português e permanecem sujeitos à conferência editorial final diretamente nos livros.
+
+### Validação desta rodada
+
+- [x] 10 IDs receberam regras individualizadas.
+- [x] Classes e requisitos de antecedentes mantidos.
+- [x] Componentes consumidos, destinos, áreas, barreiras e progressões conferidos.
+- [x] Assertions de regressão adicionadas para os dez overrides e pontos críticos.
+- [ ] Executar CI Android após integração desta branch.
+
+
+## 31. Fechamento das magias restantes de Arcana Unleashed — 9 de dezembro de 2026
+
+A auditoria inicial do suplemento já tinha incluído 20 regras próprias. Esta rodada acrescenta as **13 entradas faltantes**, encerrando as 33 magias presentes no catálogo para *Arcana Unleashed*.
+
+### Magias revisadas nesta rodada
+
+- **Familiar de Batalha** (*Battle Familiar*): material de diamante, escolha de tipo e forma, iniciativa própria, desaparecimento, limite de um familiar e regra específica para fortalecer um familiar existente; bloco de estatísticas completo, ações Rend/Espreitar e progressão.
+- **Melodia Disruptiva** (*Disruptive Tune*): esfera de 6 m de raio, salvaguarda de Constituição, perda imediata de Concentração e Desvantagem posterior para mantê-la.
+- **Campo de Duelo** (*Dueling Ground*): ritual, bandeira de seda de 100 PO, esfera de 4,5 m, participantes voluntários, encerramento por entrada de terceiros, estabilização/teleporte ao chegar a 0 PV e progressão de participantes.
+- **Espelhos Fascinantes** (*Entrancing Mirrors*): até três alvos, salvaguarda de Inteligência, 7d6 psíquico, Atordoado, redução de deslocamento e repetição de salvaguarda.
+- **Explosão Supurante** (*Festering Blast*): linha de 18 m por 3 m, 4d10 necrótico, condição Envenenado, 2d10 venenoso recorrente e salvaguardas repetidas; progressão do dano inicial.
+- **Solo Sepulcral** (*Grave Ground*): até quatro quadrados contíguos de 3 m, terreno difícil para inimigos, salvaguarda de Força, 6d6 necrótico, penalidade de 1d6 nas rolagens de dano e limite de um teste por turno; progressão.
+- **Visão do Passado** (*Hindsight*): ampulheta de 500 PO consumida, alcance de 150 m, últimos dez anos de acontecimentos e controle de velocidade/pausa/retrocesso das visões.
+- **Corpo de Ferro** (*Iron Body*): criatura voluntária, pó de diamante de 250 PO consumido, resistências, imunidades e remoção imediata de determinadas condições.
+- **Recompor o Destino** (*Reweave Fate*): Reação quando criatura visível falha em Teste de d20, repetição com Vantagem e 6d10 PV temporários se a nova rolagem obtiver sucesso.
+- **Invocar Planta** (*Summon Plant*): formas Fungo, Árvore e Trepadeira, comando/iniciativa, progressão e bloco de estatísticas completo do Espírito Vegetal.
+- **Passos Incertos** (*Uncertain Footing*): até três alvos, lente distorcida, salvaguarda de Inteligência, deslocamento reduzido à metade, bloqueio da ação Disparada e repetição da salvaguarda.
+- **Visão das Eras Passageiras** (*Vision of Elapsing Eons*): 10d12 psíquico, Paralisado, salvaguardas repetidas, Exaustão por falha posterior e interrupção por aliado adjacente.
+- **Zona de Amabilidade** (*Zone of Amicability*): emanação de 18 m e regra exata de tratar resultados 9 ou inferiores como 10 em testes de atributo para influenciar criaturas na área.
+
+### Resultado consolidado
+
+As 33 magias de *Arcana Unleashed* agora têm regra mecânica própria no helper. As 20 entradas da rodada anterior permanecem intactas; as 13 restantes estão protegidas por assertions específicas no workflow. Os mapeamentos de classes já presentes foram conferidos com a tabela consultada do suplemento.
+
+Referências individuais: [Battle Familiar](https://dnd2024.wikidot.com/spell:battle-familiar); [Disruptive Tune](https://dnd2024.wikidot.com/spell:disruptive-tune); [Dueling Ground](https://dnd2024.wikidot.com/spell:dueling-ground); [Entrancing Mirrors](https://dnd2024.wikidot.com/spell:entrancing-mirrors); [Festering Blast](https://dnd2024.wikidot.com/spell:festering-blast); [Grave Ground](https://dnd2024.wikidot.com/spell:grave-ground); [Hindsight](https://dnd2024.wikidot.com/spell:hindsight); [Iron Body](https://dnd2024.wikidot.com/spell:iron-body); [Reweave Fate](https://dnd2024.wikidot.com/spell:reweave-fate); [Summon Plant](https://dnd2024.wikidot.com/spell:summon-plant); [Uncertain Footing](https://dnd2024.wikidot.com/spell:uncertain-footing); [Vision of Elapsing Eons](https://dnd2024.wikidot.com/spell:vision-of-elapsing-eons); [Zone of Amicability](https://dnd2024.wikidot.com/spell:zone-of-amicability). A página consolidada [Spells from Arcana Unleashed](https://dnd2024.wikidot.com/spell:au) foi usada para conferir a tabela de classes e os dados gerais.
+
+### Validação desta rodada
+
+- [x] 33/33 IDs de Arcana Unleashed possuem override mecânico individual.
+- [x] Blocos completos do Familiar de Batalha e do Espírito Vegetal incorporados.
+- [x] Componentes materiais, alvos, áreas, salvaguardas, danos, condições e progressões conferidos.
+- [x] Assertions do workflow adicionadas para os 13 novos overrides e campos críticos.
+- [ ] Executar CI Android após integração desta branch.
+
+
+## 32. Revisão individual de Forgotten Realms: Heroes of Faerûn e Eberron: Forge of the Artificer — 9 de dezembro de 2026
+
+Esta rodada cobre as **19 magias FRHOF** e a magia **Servo Homúnculo** de Eberron. Os 19 registros FRHOF foram conferidos com as listas e descrições da edição 2024; o registro Eberron recebeu a ficha completa da criatura invocada.
+
+### Forgotten Realms: Heroes of Faerûn (19 magias)
+
+- **Manto Lunar de Alustriel** (*Alustriel's Mooncloak*): alcance Pessoal e emanação de 6 m, componente de pedra da lua de 50 PO, Meia Cobertura e Resistências a frio/elétrico/radiante; opção de Reação para evitar Amedrontado/Agarrado/Contido ou ação de recuperação de 4d10 + modificador de conjuração, encerrando a magia.
+- **Retaliação** (*Backlash*): Reação ao sofrer dano, reduz 4d6 + modificador de conjuração; pode forçar Constituição no agressor a até 18 m para 4d6 de força, metade em sucesso; ambas as parcelas escalam por espaço.
+- **Lâmina do Desastre** (*Blade of Disaster*, versão FRHOF 2024): dois ataques mágicos por ativação, 10d6 de força cada, crítico com 18–20, fenda de 0,9 m, reposicionamento de até 18 m por Ação Bônus e passagem através de barreiras.
+- **Escudo Cacofônico** (*Cacophonic Shield*): emanação de 3 m, escolha de criaturas imunes ao efeito, salvaguarda de Constituição, 3d6 trovejante, Surdez e salvaguarda limitada a uma vez por turno; Resistência a trovejante e Desvantagem em ataques à distância contra você.
+- **Conjurar Construtos** (*Conjure Constructs*): espíritos construtos incorpóreos, engrenagem de latão, escolha entre dano de força com salvaguarda de Destreza ou PV temporários, movimento dos espíritos e progressão.
+- **Armadura da Morte** (*Death Armor*): ônix de 50 PO consumida, Vantagem em Testes de Morte e 2d4 necrótico uma vez por turno contra atacante corpo a corpo.
+- **Homúnculos Prestativos de Deryan** (*Deryan's Helpful Homunculi*): conjuração ou ritual, gemas em pó de 100 PO consumidas, Ferramentas de Artesão nas quais o conjurador é proficiente, espíritos incorpóreos/invulneráveis e redução à metade do tempo de fabricação.
+- **Canto Fúnebre** (*Dirge*): emanação de 18 m, bloqueio de recuperação de PV, salvaguarda de Constituição, 3d10 necrótico, Caído e repetição uma vez por turno; Magia de Círculo com dois auxiliares, Exaustão adicional e regra de Descanso Longo.
+- **Maré da Ruína** (*Doomtide*): esfera de névoa negra de 6 m, Escuridão Mágica, 5d6 psíquico, penalidade a salvaguardas, movimento da esfera e dispersão por vento forte; Magia de Círculo com cinco auxiliares, três pérolas negras consumidas, alcance de 1 milha e duração até ser dissipada.
+- **Esferas Radiantes de Elminster** (*Elminster's Effulgent Spheres*): seis esferas, Reação para Resistência a um dos cinco tipos elementais e Ação Bônus para ataque mágico à distância de 3d6; termina sem esferas e escala quantidade.
+- **Evasão de Elminster** (*Elminster's Elusion*): Ação Bônus, Vantagem em salvaguardas contra magias/efeitos mágicos e nenhum dano quando uma salvaguarda bem-sucedida normalmente reduziria dano à metade.
+- **Estrela Sagrada de Mystra** (*Holy Star of Mystra*): mote luminoso, ataque mágico à distância como Ação Bônus, 4d10 + modificador de força/radiante, Cobertura de Três Quartos e Reação para refletir magia de 7º círculo ou inferior que tenha você como único alvo e não crie área de efeito.
+- **Lança Prateada de Laeral** (*Laeral's Silver Lance*): broche de prata de 250 PO, linha de 36 m por 1,5 m, salvaguarda de Força, 3d10 de força e Caído em falha; progressão.
+- **Sinostodweômero de Simbul** (*Simbul's Synostodweomer*): toque, duração de 1 hora e recuperação de PV por meio de Dados de Vida não gastos quando o alvo conjura magia usando espaço.
+- **Infusão Elemental de Songal** (*Songal's Elemental Suffusion*): Resistência a um tipo elemental, emanação de 4,5 m, pulso de 2d6, Caído em falha, Voo de 9 m e Magia de Círculo com até nove aliados adicionais.
+- **Clarão de Fogo Mágico** (*Spellfire Flare*): ataque mágico à distância que ignora Meia Cobertura e Cobertura de Três Quartos; 2d10 radiante e clarões adicionais por espaço.
+- **Tempestade de Fogo Mágico** (*Spellfire Storm*): cilindro de 6 m de raio e altura, 4d10 radiante, salvaguarda de Constituição ao surgir/entrar/terminar turno e dissipação de magia conjurada dentro da área; versão de Círculo com safira-estrela azul de 25.000 PO consumida, alcance de 1 milha, sem Concentração e escala por quantidade de auxiliares.
+- **Víbora de Syluné** (*Sylune's Viper*): presa de serpente, 15 PV temporários, Deslocamento de Escalada, ataque mágico de força e alvo Envenenado/Incapacitado; progressão de PV temporários e dano.
+- **Afastamento** (*Wardaway*): salvaguarda de Constituição, 2d4 de força, redução de deslocamento e restrição de ação/Ação Bônus no turno seguinte; Construtos e Mortos-vivos passam automaticamente, dano escala por espaço. O nome original foi ajustado para **Wardaway**, grafia de uma palavra usada na lista do suplemento.
+
+### Eberron: Forge of the Artificer
+
+- **Servo Homúnculo** (*Homunculus Servant*): 1 hora ou Ritual, gema de 100 PO, substitui homúnculo criado pela mesma magia, iniciativa compartilhada e comando sem ação; foi incorporado o bloco de estatísticas completo com CA 13, PV 5 + 5 por nível do espaço, deslocamento/Voo, atributos, imunidades, Visão no Escuro, telepatia, Evasão, Vínculo Mágico, Golpe de Força e Canalizar Magia.
+
+### Precedência entre versões
+
+A ficha de **Lâmina do Desastre** tem duas versões com o mesmo nome: a versão antiga reimpressa em Tasha e a versão de 2024 em *Heroes of Faerûn*. A rotina de deduplicação agora dá precedência explícita ao registro FRHOF e conserva 10d6 de força/crítico com 18–20; os dados de mecânica da versão antiga não são combinados com a versão nova.
+
+### Fontes e validação editorial
+
+A referência principal foi o índice de magias de 2024 e as páginas individuais consultáveis: [Alustriel's Mooncloak](https://dnd2024.wikidot.com/spell:alustriel-s-mooncloak), [Backlash](https://dnd2024.wikidot.com/spell:backlash), [Blade of Disaster](https://dnd2024.wikidot.com/spell:blade-of-disaster), [Cacophonic Shield](https://dnd2024.wikidot.com/spell:cacophonic-shield), [Conjure Constructs](https://dnd2024.wikidot.com/spell:conjure-constructs), [Death Armor](https://dnd2024.wikidot.com/spell:death-armor), [Deryan's Helpful Homunculi](https://dnd2024.wikidot.com/spell:deryan-s-helpful-homunculi), [Dirge](https://dnd2024.wikidot.com/spell:dirge), [Doomtide](https://dnd2024.wikidot.com/spell:doomtide), [Elminster's Effulgent Spheres](https://dnd2024.wikidot.com/spell:elminster-s-effulgent-spheres), [Elminster's Elusion](https://dnd2024.wikidot.com/spell:elminster-s-elusion), [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra), [Laeral's Silver Lance](https://dnd2024.wikidot.com/spell:laeral-s-silver-lance), [Simbul's Synostodweomer](https://dnd2024.wikidot.com/spell:simbul-s-synostodweomer), [Songal's Elemental Suffusion](https://dnd2024.wikidot.com/spell:songal-s-elemental-suffusion), [Spellfire Flare](https://dnd2024.wikidot.com/spell:spellfire-flare), [Spellfire Storm](https://dnd2024.wikidot.com/spell:spellfire-storm), [Sylune's Viper](https://dnd2024.wikidot.com/spell:sylune-s-viper), [Wardaway](https://dnd2024.wikidot.com/spell:wardaway), [Homunculus Servant](https://dnd2024.wikidot.com/spell:homunculus-servant). A lista geral consultada foi [All Spells 2024](https://dnd2024.wikidot.com/spell:all).
+
+As páginas públicas são referências de consulta secundárias; os resumos no aplicativo foram redigidos em português e não reproduzem o texto integral licenciado dos livros.
+
+### Validação desta rodada
+
+- [x] 19/19 IDs FRHOF receberam regras mecânicas individualizadas.
+- [x] O ID Eberron recebeu regra e bloco de estatísticas completos.
+- [x] Conferidos nomes, classes, componentes, áreas, salvaguardas, ataques, danos, progressões e variantes de Magia de Círculo.
+- [x] Precedência FRHOF 2024 de Lâmina do Desastre definida na deduplicação.
+- [x] Assertions do workflow adicionadas para os 20 registros, detalhes de Circle Spell e precedência.
+- [ ] Executar CI Android e validar o APK assinado após integração desta branch.
+
+
+## 33. Fechamento do inventário de suplementos — 9 de dezembro de 2026
+
+A varredura final do código identifica **230 registros suplementares** no catálogo atual, distribuídos assim:
+
+| Fonte | Registros | Forma de cobertura |
+|---|---:|---|
+| Xanathar's Guide to Everything | 94 | 94 casos individualizados em `withVerifiedSupplementData()` |
+| D&D Beyond Drops | 15 | fichas com mecânica própria diretamente no lote `ddbDrops2026SpellBatch()` |
+| Tasha's Cauldron of Everything | 21 | 21 overrides individualizados |
+| Explorer's Guide to Wildemount | 15 | 15 overrides individualizados |
+| Fizban's Treasury of Dragons | 7 | 7 overrides individualizados |
+| Acquisitions Incorporated | 7 | 7 overrides individualizados |
+| Arcana Unleashed | 33 | 33 overrides individualizados |
+| Forgotten Realms: Heroes of Faerûn | 19 | 19 overrides individualizados |
+| Strixhaven: A Curriculum of Chaos | 5 | 5 overrides individualizados |
+| The Book of Many Things | 3 | 3 overrides individualizados |
+| Lost Laboratory of Kwalish | 3 | 3 overrides individualizados |
+| Astral Adventurer's Guide | 2 | 2 overrides individualizados |
+| Icewind Dale: Rime of the Frostmaiden | 2 | 2 overrides individualizados |
+| Planescape: Adventures in the Multiverse | 2 | 2 overrides individualizados |
+| Guildmasters' Guide to Ravnica | 1 | 1 override individualizado |
+| Eberron: Forge of the Artificer | 1 | 1 override individualizado |
+| **Total** | **230** | **Cobertura de todos os registros identificados** |
+
+Os 121 overrides do helper cobrem os 14 grupos não listados em Xanathar/D&D Beyond Drops. As 94 magias de Xanathar têm seus próprios casos de dados verificados e as 15 D&D Beyond Drops têm campos de regra preenchidos diretamente nos registros do lote. O workflow agora protege individualmente os 94 casos XGE, os 15 IDs D&D Beyond Drops, os 33 IDs Arcana Unleashed e os demais grupos.
+
+### Limites ainda abertos
+
+- **Criar Magen** agora mostra, em seção própria na ficha da magia, os blocos completos de Demos Magen, Galvan Magen e Hypnos Magen. Não foi criada uma biblioteca de criaturas independente; o acesso é feito diretamente pela ficha da magia.
+- Os resumos de regras foram cotejados com páginas de referência públicas e documentação do suplemento; isso não equivale a revisão literal de cada linha contra os livros licenciados.
+- A branch precisa de compilação Android, verificação de assinatura e empacotamento antes de ser integrada à branch-base.
+
+
+## 34. Blocos de estatísticas das nove invocações de Tasha — 9 de dezembro de 2026
+
+Foi acrescentado um campo estruturado opcional `statBlock` a `LibrarySpell`, separado de `mechanics`. A tela expandida apresenta o conteúdo sob o título **Bloco de Estatísticas**, e a busca considera também esse campo. Dados personalizados antigos permanecem válidos porque o novo campo é anulável e possui valor padrão nulo.
+
+### Entradas cobertas
+
+- **Invocar Aberração — Espírito Aberrante:** Observador, Slaad e Criatura Estelar.
+- **Invocar Fera — Espírito Bestial:** Ar, Terra e Água.
+- **Invocar Celestial — Espírito Celestial:** Vingador e Defensor.
+- **Invocar Construto — Espírito Construto:** Argila, Metal e Pedra.
+- **Invocar Elemental — Espírito Elemental:** Ar, Terra, Fogo e Água.
+- **Invocar Feérico — Espírito Feérico:** Furioso, Alegre e Travesso.
+- **Invocar Ínfero — Espírito Ínfero:** Demônio, Diabo e Yugoloth.
+- **Invocar Criatura das Sombras — Espírito das Sombras:** Fúria, Desespero e Medo.
+- **Invocar Morto-Vivo — Espírito Morto-Vivo:** Fantasmagórico, Pútrido e Esquelético.
+
+Cada bloco resume em português tamanho/tipo, CA, PV e seus incrementos por nível do espaço, deslocamento, atributos, resistências e imunidades, sentidos, idiomas, bônus de proficiência, traços e ações. Ataques e habilidades específicas de cada variante estão discriminados na própria ficha.
+
+### Implementação e validação
+
+- [x] Campo `statBlock` opcional no modelo.
+- [x] Renderização dedicada na ficha da magia.
+- [x] Pesquisa textual incluindo o bloco.
+- [x] Nove overrides ligados aos respectivos IDs TCE.
+- [x] Assertions para todos os IDs e títulos no workflow Android.
+- [x] Workflow Android concluído com compilação, assinatura e artefatos (workflow 48366134373).
+- [ ] Integração da PR #27 à branch-base.
+- [ ] Conferência editorial final linha a linha com o exemplar licenciado.
+
+Referências secundárias usadas para conferir valores e variantes: [Invocar Aberração](https://dnd5e.wikidot.com/spell:summon-aberration), [Invocar Fera](https://dnd5e.wikidot.com/spell:summon-beast), [Invocar Celestial](https://dnd5e.wikidot.com/spell:summon-celestial), [Invocar Construto](https://dnd5e.wikidot.com/spell:summon-construct), [Invocar Elemental](https://dnd5e.wikidot.com/spell:summon-elemental), [Invocar Feérico](https://dnd5e.wikidot.com/spell:summon-fey), [Invocar Ínfero](https://dnd5e.wikidot.com/spell:summon-fiend), [Invocar Criatura das Sombras](https://dnd5e.wikidot.com/spell:summon-shadowspawn) e [Invocar Morto-Vivo](https://dnd5e.wikidot.com/spell:summon-undead). Essas páginas são fontes públicas secundárias, não substituem o livro licenciado.
+
+
+## 35. Blocos completos de Demos, Galvan e Hypnos Magen — 9 de dezembro de 2026
+
+A ficha de **Criar Magen** recebeu três blocos independentes no campo `statBlock`, exibidos sob **Bloco de Estatísticas** quando o usuário expande a magia.
+
+- **Demos Magen:** Construto Médio, CA 16, 51 PV, ND 2 (450 XP), espada grande e besta leve.
+- **Galvan Magen:** Construto Médio, CA 14, 68 PV, ND 3 (700 XP), voo com pairar, imunidade a dano elétrico, Toque Eletrizante e Descarga Estática com recarga.
+- **Hypnos Magen:** Construto Médio, CA 12, 34 PV, ND 1 (200 XP), telepatia de 9 m, Chicote Psíquico e Sugestão.
+
+Os três blocos incluem atributos, deslocamento, imunidades, imunidades a condições, sentidos, idiomas, bônus de proficiência, Fim Ígneo, Resistência à Magia e Natureza Incomum, além das respectivas ações.
+
+### Validação automatizada
+
+O workflow agora verifica os títulos dos três blocos, seus Desafios e XP, a Descarga Estática do Galvan e o Chicote Psíquico do Hypnos. O novo campo reaproveita o componente de estatísticas que já renderiza as nove invocações de Tasha.
+
+### Limite
+
+A consulta das três fichas ocorre diretamente na magia **Criar Magen**; o projeto ainda não possui uma biblioteca geral de criaturas independente. As regras foram cotejadas com referências públicas secundárias; a revisão literal com o exemplar licenciado continua pendente.
+
+
+Referências secundárias de conferência: [Demos Magen — Onyx](https://onyx5e.com/en/bestiary/demos-magen/), [Galvan Magen — Onyx](https://onyx5e.com/en/bestiary/galvan-magen/), [Hypnos Magen — Onyx](https://onyx5e.com/en/bestiary/hypnos-magen/). O índice oficial de monstros do D&D Beyond também lista as três criaturas como conteúdo de *Icewind Dale: Rime of the Frostmaiden*: [Demos Magen](https://www.dndbeyond.com/monsters?page=41), [Galvan Magen](https://www.dndbeyond.com/monsters?page=63) e [Hypnos Magen](https://www.dndbeyond.com/monsters?page=87). A conferência literal com o exemplar licenciado continua pendente.
