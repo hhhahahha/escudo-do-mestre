@@ -217,3 +217,10 @@ A consolidação principal segue na PR #29. O workflow anterior da PR #29 (48370
 ## Correção em andamento — preservação de magias personalizadas
 
 Foi corrigida na branch de integração da PR #29 uma colisão entre o catálogo oficial e magias criadas pelo usuário: nomes iguais não devem causar deduplicação entre origens diferentes. A rotina agora mantém a entrada oficial e a personalizada separadas e seleciona a personalizada após o salvamento. O workflow contém assertions para essa proteção; a nova execução Android e o teste funcional no aplicativo ainda estão pendentes.
+
+
+## Atualização — segunda leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A auditoria comparou os campos estruturados das duas declarações de Desintegrar, Inverter a Gravidade, Dominar Monstro, Terremoto e Tentáculos Negros. As regras, salvaguardas, áreas e progressões aplicáveis eram equivalentes. Foi preservada uma declaração canônica por ID e removida a cópia redundante.
+
+O workflow foi ampliado para exigir uma única chamada de catálogo do tipo `sp` para cada um desses IDs e nenhuma chamada secundária do tipo `s`. Esta etapa não altera a biblioteca 2014 nem declara a deduplicação de todo o catálogo concluída. O novo commit ainda depende de CI Android própria.
