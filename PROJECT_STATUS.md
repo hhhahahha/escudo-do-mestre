@@ -162,3 +162,10 @@ As alterações ainda aguardam integração e CI Android.
 A branch `audit/tashas-cauldron-individual-review-2026-12-09` agora inclui revisão individual de dez magias provenientes de *Guildmasters' Guide to Ravnica*, *Astral Adventurer's Guide*, *Icewind Dale: Rime of the Frostmaiden*, *Lost Laboratory of Kwalish* e *Planescape: Adventures in the Multiverse*. Os efeitos, componentes, condições, destinos, progressões e classes foram documentados, e o workflow protege os dez registros.
 
 Criar Magen ainda depende dos blocos de estatísticas separados de Demos, Galvan e Hypnos Magen. A branch não foi integrada e ainda não possui build Android confirmado.
+
+
+## Continuidade da auditoria — fechamento de Arcana Unleashed
+
+A branch agora contém regras individualizadas para todas as **33/33 magias de Arcana Unleashed** do catálogo. Esta rodada completou as 13 que faltavam e acrescentou os blocos completos de estatísticas do Familiar de Batalha e do Espírito Vegetal, além de componentes, salvaguardas, danos, condições e progressões.
+
+O workflow recebeu assertions para impedir que os novos overrides ou blocos sejam removidos. A branch ainda não foi integrada e não há build Android confirmado.
