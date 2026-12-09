@@ -199,3 +199,14 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Conferir a tabela de classes e os componentes de custo elevado/consumidos.
 - [x] Adicionar assertions do workflow para os 13 overrides e pontos críticos.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 26 — fechamento de Forgotten Realms: Heroes of Faerûn e Eberron: Forge of the Artificer (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as 19 magias FRHOF.
+- [x] Completar a magia Servo Homúnculo de Eberron e incluir seu bloco de estatísticas completo.
+- [x] Conferir classes e nomes, inclusive a grafia Wardaway.
+- [x] Registrar as variantes de Magia de Círculo de Canto Fúnebre, Maré da Ruína, Infusão Elemental de Songal e Tempestade de Fogo Mágico.
+- [x] Resolver a precedência da versão 2024 de Lâmina do Desastre sobre a ficha de Tasha.
+- [x] Adicionar assertions do workflow para os 20 registros e detalhes críticos.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
