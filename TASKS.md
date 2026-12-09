@@ -388,3 +388,11 @@ Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://
 - [x] Restaurar um único documento YAML, preservando as verificações estáticas de catálogo, suplementos, invocações, widgets, XMLs e a etapa de compilação/assinatura.
 - [x] Remover a verificação obsoleta que exigia Globo de Invulnerabilidade 2014 sem Concentração; a regra correta é Concentração por até 1 minuto.
 - [ ] Confirmar nova execução da CI, obter logs reais e corrigir eventuais falhas restantes de compilação, assinatura ou empacotamento.
+
+
+## Rodada 38 — corrigir assertion textual de Ressurreição Verdadeira 2014 (9 de dezembro de 2026)
+
+- [x] Examinar a ficha `5e-ressurreicao-verdadeira` após a CI apontar restauração de criatura morta-viva ausente.
+- [x] Confirmar que a regra já estava na ficha: “se a criatura era Morta-Viva, restaura sua forma não-morta-viva”.
+- [x] Corrigir a assertion para procurar a redação efetivamente usada no campo `rules`, sem alterar a mecânica.
+- [ ] Reexecutar a CI para localizar e corrigir eventuais falhas adicionais antes de compilação, assinatura e empacotamento.
