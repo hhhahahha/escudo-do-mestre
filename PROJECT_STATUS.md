@@ -142,3 +142,6 @@ A branch `audit/supplement-source-review-2026-12-09` acrescenta regras mecânica
 As 19 entradas de *Forgotten Realms: Heroes of Faerûn* foram submetidas a uma conferência cruzada de metadados com transcrições públicas secundárias; foram corrigidos alcances de magias de emanação e especificados componentes materiais disponíveis nessas referências.
 
 **Limite de verificação:** a fonte oficial do D&D Beyond confirma os livros e suas seções de magias, e o artigo oficial de *Arcana Unleashed* resume 12 magias. Como o texto completo das páginas dos livros não ficou acessível para esta rodada, a conferência detalhada foi feita com transcrições secundárias. Não registrar como certificação contra o texto licenciado. O restante dos suplementos, o crossover *D&D: World of Warcraft*, a conferência direta com os livros e os testes Android desta branch continuam pendentes.
+
+
+A mesma branch também completa a única entrada de *Eberron: Forge of the Artificer* no catálogo, **Servo Homúnculo**, com conjuração por Ritual, componente de 100+ PO e bloco de estatísticas/ações/reação. A revisão mecânica por transcrição secundária fica em 1/1 para essa entrada; a conferência direta com o texto licenciado ainda é necessária.
