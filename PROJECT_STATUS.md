@@ -148,3 +148,10 @@ A branch ainda não foi integrada nem possui build Android confirmado. O próxim
 A branch atual acrescenta regras individualizadas às cinco magias de *Strixhaven: A Curriculum of Chaos*. Foram conferidos os mapeamentos de classes, componentes, salvaguardas, restrições de teleporte e efeitos combinados de dano/cura. O workflow passou a exigir a presença dos cinco overrides.
 
 A branch permanece sem build Android confirmado até integração e execução da CI.
+
+
+## Continuidade da auditoria de suplementos — The Book of Many Things
+
+A branch atual acrescenta regras individualizadas às três magias BMT. A ficha do Espírito da Morte agora inclui o bloco completo do Espírito Ceifador, que faltava para que o conjurador pudesse usar a invocação sem consultar um segundo registro externo. As outras duas magias receberam seus gatilhos, danos, salvaguardas e progressões.
+
+As alterações ainda aguardam integração e CI Android.
