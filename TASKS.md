@@ -282,3 +282,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Ampliar as assertions para exigir uma declaração canônica e ausência da declaração secundária para cada ID.
 - [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
 - [ ] Continuar a revisão de outras duplicatas 5.5e e 5e/2014 sem misturar edições.
+
+
+## Rodada 32 — terceira leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+- [x] Consolidar Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais.
+- [x] Preservar as regras completas das declarações mais detalhadas.
+- [x] Reunir o retorno do alvo de Banimento nativo do plano, a percepção possível do sensor de Clarividência e o limite de conhecimento da entidade em Comunhão.
+- [x] Adicionar assertions para uma única declaração por ID e para os detalhes mecânicos preservados.
+- [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
+- [ ] Continuar a auditoria das duplicatas restantes, principalmente na biblioteca 2014.
