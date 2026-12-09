@@ -127,3 +127,10 @@ A revisão ainda não está integrada nem possui build CI confirmado. Os nove bl
 Na branch `audit/tashas-cauldron-individual-review-2026-12-09), a rodada seguinte à revisão TCE acrescenta regras mecânicas individualizadas às 15 entradas de *Explorer's Guide to Wildemount*. A rodada também detalha componentes consumidos, corrige mapeamentos de classes de Cronurgia/Graviturgia e adiciona assertions para proteger as correções.
 
 A branch ainda não está integrada e o build Android precisa ser executado após integração. As regras foram cotejadas com referências secundárias públicas; a conferência literal contra o texto licenciado permanece pendente.
+
+
+## Continuidade da auditoria de suplementos — Fizban's Treasury of Dragons
+
+Na branch `audit/tashas-cauldron-individual-review-2026-12-09`, a auditoria individual das sete magias de *Fizban's Treasury of Dragons* acrescenta os efeitos detalhados e suas progressões. O bloco de estatísticas de Invocar Espírito Dracônico também foi incorporado à ficha para que a magia não dependa de um bloco externo ausente no visualizador.
+
+A documentação e o workflow foram atualizados com assertions. A branch ainda não tem build Android confirmado; a cópia de referência consultada não substitui o texto licenciado para conferência editorial final.
