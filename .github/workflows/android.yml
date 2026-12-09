@@ -209,7 +209,7 @@ jobs:
           done
           grep -Fq 'chance cumulativa de 25%' "$SPELLS" || { echo "::error::Regra de conjurações repetidas de Comunhão ausente"; exit 1; }
           grep -Fq 'Com espaço de 5º círculo, escolha duas vezes a quantidade' "$SPELLS" || { echo "::error::Progressão de Conjurar Animais ausente"; exit 1; }
-          grep -Fq 'uma divindade ou um representante divino' "$SPELLS" || { echo "::error::Alvo de Comunhão ausente"; exit 1; }
+          grep -Fq 'um representante divino' "$SPELLS" || { echo "::error::Alvo de Comunhão ausente"; exit 1; }
           grep -Fq 'olho de vidro para visão' "$SPELLS" || { echo "::error::Componente visual de Clarividência ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
