@@ -235,6 +235,52 @@ jobs:
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-absorbelements supp-xge-aganazzarsscorcher supp-xge-beastbond supp-xge-bonesoftheearth supp-xge-catapult supp-xge-catnap supp-xge-causefear supp-xge-ceremony supp-xge-chaosbolt supp-xge-charmmonster supp-xge-controlflames supp-xge-controlwinds supp-xge-createbonfire supp-xge-createhomunculus supp-xge-crownofstars supp-xge-dansemacabre supp-xge-dawn supp-xge-druidgrove supp-xge-dustdevil supp-xge-earthbind supp-xge-earthtremor supp-xge-elementalbane supp-xge-enemiesabound supp-xge-enervation supp-xge-eruptingearth supp-xge-farstep supp-xge-findgreatersteed supp-xge-flamearrows supp-xge-frostbite supp-xge-guardianofnature supp-xge-gust supp-xge-healingspirit supp-xge-holyweapon supp-xge-iceknife supp-xge-illusorydragon supp-xge-immolation supp-xge-infernalcalling supp-xge-infestation supp-xge-investitureofflame supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-invulnerability supp-xge-lifetransference supp-xge-maddeningdarkness supp-xge-maelstrom supp-xge-magicstone supp-xge-masspolymorph supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-mentalprison supp-xge-mightyfortress supp-xge-mindspike supp-xge-moldearth supp-xge-negativeenergyflood supp-xge-powerwordpain supp-xge-primalsavagery supp-xge-primordialward supp-xge-psychicscream supp-xge-pyrotechnics supp-xge-scatter supp-xge-shadowblade supp-xge-shadowofmoil supp-xge-shapewater supp-xge-sickeningradiance supp-xge-skillempowerment supp-xge-skywrite supp-xge-snare supp-xge-snillocssnowballswarm supp-xge-soulcage supp-xge-steelwindstrike supp-xge-stormsphere supp-xge-summongreaterdemon supp-xge-summonlesserdemons supp-xge-synapticstatic supp-xge-templeofthegods supp-xge-tenserstransformation supp-xge-thunderclap supp-xge-thunderstep supp-xge-tidalwave supp-xge-tinyservant supp-xge-tollthedead supp-xge-transmuterock supp-xge-vitriolicsphere supp-xge-walloflight supp-xge-wallofsand supp-xge-wallofwater supp-xge-wardingwind supp-xge-waterysphere supp-xge-whirlwind supp-xge-wordofradiance supp-xge-wrathofnature supp-xge-zephyrstrike; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Regra individual XGE ausente: $spell_id"; exit 1; }
           done
+          # Validar que todas as 94 magias XGE recebem classes específicas e que nenhum
+          # marcador genérico de progressão permanece sem uma regra individual.
+          python3 - "$SPELLS" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          xge_ids = set(re.findall(r's\("(supp-xge-[^"]+)"', source))
+          if len(xge_ids) != 94:
+              raise SystemExit(f"Esperadas 94 magias XGE; encontradas {len(xge_ids)}.")
+
+          class_start = source.index("private val xgeClassSpellSlugs")
+          class_end = source.index("private val supplementClassOverrides", class_start)
+          class_block = source[class_start:class_end]
+          class_slugs = set()
+          for value in re.findall(r'librarySpellSlugSet\("([^"]*)"\)', class_block):
+              class_slugs.update(value.split())
+          missing_classes = sorted(
+              spell_id for spell_id in xge_ids
+              if spell_id.removeprefix("supp-xge-") not in class_slugs
+          )
+          if missing_classes:
+              raise SystemExit("Magias XGE sem mapeamento de classe: " + ", ".join(missing_classes))
+
+          up_start = source.index("private val verifiedSupplementUpcasting")
+          up_end = source.index("private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER", up_start)
+          up_block = source[up_start:up_end]
+          up_ids = set(re.findall(r'"(supp-[^"]+)"\s+to\s+"', up_block))
+          if len(up_ids) != 92:
+              raise SystemExit(f"Esperadas 92 regras individualizadas de progressão; encontradas {len(up_ids)}.")
+
+          xge_placeholders = set()
+          for line in source.splitlines():
+              match = re.search(r's\("(supp-xge-[^"]+)"', line)
+              if match and "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte." in line:
+                  xge_placeholders.add(match.group(1))
+          missing_upcasting = sorted(xge_placeholders - up_ids)
+          if missing_upcasting:
+              raise SystemExit("Magias XGE com progressão genérica sem regra própria: " + ", ".join(missing_upcasting))
+
+          print(
+              f"Auditoria XGE: {len(xge_ids)} magias, {len(class_slugs)} slugs de classe, "
+              f"{len(up_ids)} progressões individualizadas e {len(xge_placeholders)} placeholders XGE cobertos."
+          )
+          PY
           # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
           for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
             grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
