@@ -156,6 +156,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Conferir as 19 entradas FRHOF e corrigir metadados de alcance/componentes identificados na comparação secundária.
 - [x] Registrar fontes, método e limitações em SPELL_AUDIT.md.
 - [ ] Conferir as 33 magias AU e 19 FRHOF diretamente com o texto integral licenciado e eventuais erratas; a fonte oficial completa não esteve acessível nesta revisão.
-- [ ] Revisar individualmente os demais suplementos já presentes na biblioteca, incluindo Tasha, Wildemount, Fizban, Ravnica, Acquisitions Incorporated, Spelljammer, Strixhaven, Planescape e Eberron.
+- [x] Revisar a entrada de Eberron: Forge of the Artificer (Servo Homúnculo), 1/1 ficha com mecânica individualizada.
+- [ ] Revisar individualmente os demais suplementos já presentes na biblioteca, incluindo Tasha, Wildemount, Fizban, Ravnica, Acquisitions Incorporated, Spelljammer, Strixhaven e Planescape.
 - [ ] Auditar separadamente as 60+ magias de *D&D: World of Warcraft Gameplay Expansion*.
 - [ ] Executar CI Android e testes funcionais da branch; confirmar APK assinado e pacote-fonte após integração.
