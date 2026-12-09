@@ -195,7 +195,7 @@ jobs:
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra suplementar individual ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'uma haste de cristal no valor mínimo de 5.000 PO; consumida' "$SPELLS" || { echo "::error::Componente de Criar Leme de Navegação ausente"; exit 1; }
-          grep -Fq 'A redução só pode ser revertida pela magia Desejo' "$SPELLS" || { echo "::error::Regra de redução de PV de Criar Magen ausente"; exit 1; }
+          grep -Fq 'Essa redução só pode ser revertida pela magia Desejo' "$SPELLS" || { echo "::error::Regra de redução de PV de Criar Magen ausente"; exit 1; }
           grep -Fq 'o baú a uma criatura em um plano de existência diferente do seu' "$SPELLS" || { echo "::error::Progressão planar de Mensageiro Veloz ausente"; exit 1; }
           grep -Fq 'uma chave de portal quebrada; consumida' "$SPELLS" || { echo "::error::Componente de Selo de Portal ausente"; exit 1; }
           grep -Fq 'folha fina de chumbo' "$SPELLS" || { echo "::error::Barreira de Sentir Portais ausente"; exit 1; }
