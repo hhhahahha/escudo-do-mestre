@@ -109,3 +109,17 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Integrar a branch e confirmar build Android, assinatura e pacote do projeto-fonte.
 - [ ] Executar testes funcionais de pesquisa por PT-BR/inglês, expansão de ficha, deduplicação e campos estruturados.
 - [ ] Continuar a limpeza dos 50 grupos/48 declarações excedentes sem fundir regras de edições diferentes.
+
+
+## Rodada 18 — revisão individual de Tasha's Cauldron of Everything (9 de dezembro de 2026)
+
+- [x] Identificar as 21 entradas TCE presentes no catálogo.
+- [x] Acrescentar regras mecânicas individualizadas às 21 entradas, incluindo efeitos, alvos, salvaguardas, áreas, danos e progressões.
+- [x] Completar os componentes materiais e seus valores mínimos quando aplicáveis.
+- [x] Conferir os 21 nomes canônicos inglês/PT-BR e os 21 mapeamentos de classe.
+- [x] Registrar a exceção do Bruxo do Patrono Abissal para Invocar Elemental (somente Água).
+- [x] Adicionar assertions ao workflow Android para proteger os 21 overrides TCE.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Incorporar os nove blocos completos de estatísticas dos feitiços de invocação.
+- [ ] Resolver a precedência da versão de Lâmina do Desastre de Tasha (2014) frente à reimpressão de FRHOF (2024).
+- [ ] Prosseguir com Explorer's Guide to Wildemount, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica e demais fontes suplementares.
