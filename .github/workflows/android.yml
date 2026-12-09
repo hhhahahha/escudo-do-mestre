@@ -191,6 +191,17 @@ jobs:
           grep -Fq 'Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina' "$SPELLS" || { echo "::error::Retorno do alvo de Banimento ausente"; exit 1; }
           grep -Fq 'O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo' "$SPELLS" || { echo "::error::Visibilidade do sensor de Clarividência ausente"; exit 1; }
           grep -Fq 'dentro do conhecimento da entidade contatada' "$SPELLS" || { echo "::error::Limite de conhecimento de Comunhão ausente"; exit 1; }
+          # Quarta leva: consolidar os cinco últimos pares de declarações duplicadas 5.5e.
+          for spell_id in 55-explosao-solar 55-ressurreicao-verdadeira 55-animar-objetos 55-animar-mortos 55-encontrar-montaria; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração canônica ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante permaneceu: $spell_id"; exit 1; }
+          done
+          grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
+          grep -Fq 'água benta e diamantes no valor de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira incompleto"; exit 1; }
+          grep -Fq 'trazê-la à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
+          grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
+          grep -Fq 'o nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
