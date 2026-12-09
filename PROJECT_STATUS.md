@@ -123,3 +123,8 @@ O workflow #306 (commit `4e7e3ef`) passou na etapa de auditoria estática e falh
 ## Rodada de FRHOF — 9 de dezembro de 2026
 
 A branch `fix/frhof-spell-mechanics-2026-12-09` amplia para **28** o total de overrides mecânicos próprios no helper: 20 de *Arcana Unleashed* e oito de *Forgotten Realms: Heroes of Faerûn*. As oito novas fichas são Manto Lunar de Alustriel, Esferas Radiantes de Elminster, Maré da Ruína, Lança Prateada de Laeral, Escudo Cacofônico, Armadura da Morte, Canto Fúnebre e Sinostodweômero de Simbul. A branch mantém as 291 equivalências PT-BR/inglês e aguarda revisão, integração e build Android.
+
+
+## Correção de sintaxe do mapa de nomes — 9 de dezembro de 2026
+
+O build #310 confirmou que a duplicação de declarações foi eliminada, mas falhou por fechamento prematuro do `mapOf` de nomes. A branch `fix/spell-catalog-map-syntax-2026-12-09` corrige o fechamento e mantém 291 equivalências, 28 overrides mecânicos e a revisão FRHOF. Ainda é necessária compilação CI.
