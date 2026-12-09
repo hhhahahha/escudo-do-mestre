@@ -81,7 +81,6 @@ jobs:
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
 
-          test "$(grep -c '^package br.com.escudodomestre
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
@@ -744,6 +743,670 @@ jobs:
           if-no-files-found: error
           
  "$SPELLS")" -eq 1 || { echo "::error::SpellLibrary.kt contém mais de uma declaração de pacote"; exit 1; }
+          package_count=$(grep -c '^package br.com.escudodomestre
+          grep -Fq 'LazyColumn(' "$SPELLS"
+          grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
+          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          grep -Fq 'spellCatalogCache' "$SPELLS"
+          grep -Fq 'EDM2.0 v1.99' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
+          grep -Fq 'custom_spells_55e' "$SPELLS"
+          grep -Fq 'custom_spells_5e' "$SPELLS"
+          grep -Fq 'BIBLIOTECAS DE MAGIA' "$MAIN"
+          grep -Fq 'val areaOfEffect: String? = null' "$SPELLS"
+          grep -Fq 'val damageOrHealing: String? = null' "$SPELLS"
+          grep -Fq 'spellLibraryEdition == null && drawerState.isClosed && !showDiceDrawer' "$MAIN"
+          grep -Fq 'pointerInput(drawerState, showDiceDrawer, spellLibraryEdition)' "$MAIN"
+          grep -Fq '5e-bola-fogo-controlavel' "$SPELLS"
+          grep -Fq '55-destruicao-divina' "$SPELLS"
+          grep -Fq '55-aura-da-vida' "$SPELLS"
+          grep -Fq '55-esfera-vitriol' "$SPELLS"
+          grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq '5e-flecha-acida' "$SPELLS"
+          grep -Fq '5e-cone-de-frio' "$SPELLS"
+          grep -Fq 'nextBatchStarterSpells(edition)' "$SPELLS"
+          grep -Fq 'additionalBatchStarterSpells(edition)' "$SPELLS"
+          grep -Fq 'highCircleStarterSpells(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch2(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch3(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch4(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch5(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch6(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch7(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch8(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch9(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch10(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch11(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch12(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch13(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch14(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch15(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch16(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch17(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch18(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch19(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch20(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch21(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch22(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch23(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch24(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch25(edition)' "$SPELLS"
+          grep -Fq 'nextSpellBatch26(edition)' "$SPELLS"
+          grep -Fq 'withCanonicalPtBrName' "$SPELLS"
+          grep -Fq 'withCompletedSupplementMechanics' "$SPELLS"
+          grep -Fq '"5e-aceleracao" to ("Haste" to "Celeridade")' "$SPELLS"
+          grep -Fq '"5e-contramagica" to ("Counterspell" to "Contramagia")' "$SPELLS"
+          grep -Fq '"55-portal" to ("Gate" to "Portal")' "$SPELLS"
+          grep -Fq '"55-mudanca-plano" to ("Plane Shift" to "Transição Planar")' "$SPELLS"
+          grep -Fq '"supp-au-auraofevasion" -> copy(' "$SPELLS"
+          grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS"
+          grep -Fq '"supp-au-wavesofexhaustion" -> copy(' "$SPELLS"
+          grep -Fq '"supp-au-powerwordpain" -> copy(' "$SPELLS"
+          grep -Fq '"supp-au-transfix" -> copy(' "$SPELLS"
+          grep -Fq '6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior' "$SPELLS"
+          grep -Fq '3d10 + 25 de dano necrótico' "$SPELLS"
+          grep -Fq '3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto' "$SPELLS"
+          grep -Fq 'englishName: String? = null' "$SPELLS"
+          grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
+          grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
+          grep -Fq '"supp-ddb-astralflood" to ("Astral Flood" to "Inundação Astral")' "$SPELLS"
+          grep -Fq '"5e-repreensao-infernal" -> copy(' "$SPELLS"
+          grep -Fq '"5e-chuva-meteoros" -> copy(' "$SPELLS"
+          grep -Fq '"55-sonho" -> copy(' "$SPELLS"
+          grep -Fq '"5e-aquecer-metal" to ("Heat Metal" to "Esquentar Metal")' "$SPELLS"
+          grep -Fq '"5e-tempestade-gelo" to ("Ice Storm" to "Tempestade Glacial")' "$SPELLS"
+          grep -Fq '"5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")' "$SPELLS"
+          grep -Fq '"5e-identificacao" to ("Identify" to "Identificar")' "$SPELLS"
+          grep -Fq '"5e-aquecer-metal" to ("Heat Metal" to "Esquentar Metal")' "$SPELLS"
+          grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
+          grep -Fq '"5e-enviar-mensagem" to ("Sending" to "Remeter")' "$SPELLS"
+          grep -Fq '"5e-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático")' "$SPELLS"
+          grep -Fq '"55-transformar-em-pedra" to ("Flesh to Stone" to "De Carne para Pedra")' "$SPELLS"
+          grep -Fq '"5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas")' "$SPELLS"
+          grep -Fq '"5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera")' "$SPELLS"
+          grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-porta-dimensional" to ("Dimension Door" to "Porta Dimensional")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-disfarcar-se" to ("Disguise Self" to "Disfarçar-se")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-emaranhar" to ("Entangle" to "Emaranhar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-medo" to ("Fear" to "Medo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-queda-suave" to ("Feather Fall" to "Queda Suave")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-nevoa" to ("Fog Cloud" to "Névoa Obscurecente")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-gordura" to ("Grease" to "Graxa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-guia" to ("Guiding Bolt" to "Raio Guia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-palavra-curativa" to ("Healing Word" to "Palavra Curativa")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-retaliacao-infernal" to ("Hellish Rebuke" to "Repreensão Diabólica")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq "\"55-marca-do-cacador\" to (\"Hunter's Mark\" to \"Marca do Caçador\")" "$SPELLS" || { echo "::error::Alias de Marca do Caçador ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-padrao-hipnotico" to ("Hypnotic Pattern" to "Padrão Hipnótico")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-infligir-ferimentos" to ("Inflict Wounds" to "Infligir Ferimentos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-levitacao" to ("Levitate" to "Levitação")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-relampago-linha" to ("Lightning Bolt" to "Relâmpago")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-raio-lunar" to ("Moonbeam" to "Raio Lunar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-desfoque" to ("Blur" to "Turvar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-identificar" to ("Identify" to "Identificar")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq 's("55-aprimorar-habilidade","Aprimorar Atributo",2,' "$SPELLS" || { echo "::error::Aprimorar Atributo 2024 ausente"; exit 1; }
+          grep -Fq 'Constituição não é uma opção para esta magia' "$SPELLS" || { echo "::error::Aprimorar Atributo ainda contém regra legada"; exit 1; }
+          grep -Fq 'up="+1 criatura por nível do espaço acima do 2º' "$SPELLS" || { echo "::error::Progressão de Aprimorar Atributo ausente"; exit 1; }
+          grep -Fq 's("55-ampliar-reduzir","Aumentar/Reduzir",2,' "$SPELLS" || { echo "::error::Aumentar/Reduzir 2024 ausente"; exit 1; }
+          grep -Fq 'Bardo, Druida, Feiticeiro, Mago' "$SPELLS" || { echo "::error::Lista de classes de Aumentar/Reduzir incompleta"; exit 1; }
+          grep -Fq 'Ataques Desarmados causam 1d4 de dano adicional ao acertar' "$SPELLS" || { echo "::error::Regra de Ataque Desarmado em Aumentar/Reduzir ausente"; exit 1; }
+          grep -Fq "55-banquete-herois\" to (\"Heroes' Feast\" to \"Banquete de Heróis\")" "$SPELLS" || { echo "::error::Alias de Banquete de Heróis ausente ou incorreto"; exit 1; }
+          grep -Fq 'Resistência a dano de veneno e Imunidade às condições Amedrontado e Envenenado' "$SPELLS" || { echo "::error::Benefícios 2024 de Banquete de Heróis incorretos"; exit 1; }
+          grep -Fq 'O máximo de PV de cada participante aumenta em 2d10' "$SPELLS" || { echo "::error::PV de Banquete de Heróis incompletos"; exit 1; }
+          grep -Fq 's("55-identificar","Identificar",1,"Adivinhação","1 minuto ou ritual","Toque","V, S, M (pérola de 100 PO ou mais)"' "$SPELLS" || { echo "::error::Componente de Identificar 2024 incorreto"; exit 1; }
+          grep -Fq 'Se o objeto foi criado por uma magia, também descobre o nome dela.' "$SPELLS" || { echo "::error::Regra de Identificar 2024 incompleta"; exit 1; }
+          grep -Fq 'Imunidades a dano de veneno e psíquico' "$SPELLS"
+          grep -Fq 'O mensageiro pode sair do transe quando quiser' "$SPELLS"
+          grep -Fq '"5e-nublar" to ("Blur" to "Turvar")' "$SPELLS"
+          grep -Fq '"5e-terreno-alucinogeno" to ("Hallucinatory Terrain" to "Terreno Alucinatório")' "$SPELLS"
+          grep -Fq '"55-embotamento" to ("Befuddlement" to "Suplício")' "$SPELLS"
+          grep -Fq '"55-ferir" to ("Harm" to "Moléstia")' "$SPELLS"
+          grep -Fq '"55-estilhacar" to ("Shatter" to "Despedaçar")' "$SPELLS"
+          grep -Fq 'o mensageiro aparece no sonho e pode conversar' "$SPELLS"
+          grep -Fq 'spell.englishName?.contains(search, true) == true' "$SPELLS"
+          grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
+          # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
+          for spell_id in \
+            "supp-ddb-astralflood" \
+            "supp-ddb-buzzingbee" \
+            "supp-ddb-insidiousrhythm" \
+            "supp-ddb-leomundsbelaborment" \
+            "supp-ddb-stickstosnakes" \
+            "supp-ddb-searingorb" \
+            "supp-ddb-tortoiseshell" \
+            "supp-ddb-voidstar" \
+            "supp-ddb-conjuretools" \
+            "supp-ddb-feigninterest" \
+            "supp-ddb-pinkyswear" \
+            "supp-ddb-quickclothier" \
+            "supp-ddb-bolsterfromdeath" \
+            "supp-ddb-chillingfog" \
+            "supp-ddb-conjurevermin"
+          do
+            grep -Fq "$spell_id" "$SPELLS" || {
+              echo "::error::Magia D&D Beyond Drops ausente: $spell_id"
+              exit 1
+            }
+          done
+          grep -Fq 'private fun deduplicateSpellEntries' "$SPELLS"
+          grep -Fq 'spellIdentityAliases' "$SPELLS"
+          grep -Fq '55-ilusao-programada' "$SPELLS"
+          grep -Fq '55-transporte-plantas' "$SPELLS"
+          grep -Fq '55-projetar-imagem' "$SPELLS"
+          grep -Fq '5e-desejo' "$SPELLS"
+          grep -Fq '55-desejo' "$SPELLS"
+          grep -Fq 'name = "Desejo"' "$SPELLS"
+          grep -Fq 'Bordão Místico' "$SPELLS"
+          grep -Fq 'Mãos Mágicas' "$SPELLS"
+          grep -Fq '55-aquecer-metal' "$SPELLS"
+          grep -Fq '55-heroismo' "$SPELLS"
+          grep -Fq '55-marca-do-cacador' "$SPELLS"
+          grep -Fq '5e-retirada-expedita' "$SPELLS"
+          grep -Fq '55-lamina-flamejante' "$SPELLS"
+          grep -Fq '55-padrao-hipnotico' "$SPELLS"
+          grep -Fq '55-restauracao-menor' "$SPELLS"
+          grep -Fq 'Você cria uma nuvem densa de vapor' "$SPELLS"
+          grep -Fq 'Você invoca uma proteção divina' "$SPELLS"
+          grep -Fq 'Você cria uma pequena manifestação ilusória' "$SPELLS"
+          grep -Fq 'Você inscreve um aviso mágico' "$SPELLS"
+          grep -Fq 'Você atravessa os limites do mundo material' "$SPELLS"
+          grep -Fq 'Você altera a lembrança de uma criatura' "$SPELLS"
+          grep -Fq 'Você convoca quatro esferas flamejantes' "$SPELLS"
+          grep -Fq 'Você fortalece até três criaturas com energia divina' "$SPELLS"
+          grep -Fq 'Você ergue uma muralha colossal de água' "$SPELLS"
+
+          grep -Fq '5e-cao-fiel' "$SPELLS"
+          grep -Fq '5e-fabricar' "$SPELLS"
+          grep -Fq '5e-encontrar-caminho' "$SPELLS"
+          grep -Fq '5e-esfera-congelante' "$SPELLS"
+          grep -Fq '5e-inseto-gigante' "$SPELLS"
+          grep -Fq '5e-guardiao-fe' "$SPELLS"
+          grep -Fq '5e-ferir' "$SPELLS"
+          grep -Fq '5e-curar-total' "$SPELLS"
+          grep -Fq '5e-aprisionamento' "$SPELLS"
+          grep -Fq '5e-mansao-magnifica' "$SPELLS"
+          grep -Fq '5e-mente-em-branco' "$SPELLS"
+          grep -Fq '5e-mover-terra' "$SPELLS"
+          grep -Fq '5e-assassino-fantasmagorico' "$SPELLS"
+          grep -Fq '5e-jato-prismatico' "$SPELLS"
+          grep -Fq '5e-ilusao-programada' "$SPELLS"
+          grep -Fq '5e-projetar-imagem' "$SPELLS"
+          grep -Fq '5e-transporte-plantas' "$SPELLS"
+          grep -Fq '55-embotamento' "$SPELLS"
+          grep -Fq '55-criar-mortos-vivos' "$SPELLS"
+          grep -Fq '55-encontrar-caminho' "$SPELLS"
+          grep -Fq '55-animar-mortos' "$SPELLS"
+          grep -Fq '55-animar-objetos' "$SPELLS"
+          grep -Fq '55-barreira-laminas' "$SPELLS"
+          grep -Fq '55-acalmar-emocoes' "$SPELLS"
+          grep -Fq '55-cone-frio' "$SPELLS"
+          grep -Fq '55-dominar-besta' "$SPELLS"
+          grep -Fq '55-guardiao-fe' "$SPELLS"
+          grep -Fq '55-ferir' "$SPELLS"
+          grep -Fq '55-curar' "$SPELLS"
+          grep -Fq '55-banquete-herois' "$SPELLS"
+          grep -Fq '55-aprisionamento' "$SPELLS"
+          grep -Fq '55-nuvem-incendiaria' "$SPELLS"
+          grep -Fq '55-mansao-magnifica' "$SPELLS"
+          grep -Fq '55-mente-em-branco' "$SPELLS"
+          grep -Fq '55-mover-terra' "$SPELLS"
+          grep -Fq '5e-disco-flutuante' "$SPELLS"
+          grep -Fq '5e-boca-magica' "$SPELLS"
+          grep -Fq '5e-jarro-magico' "$SPELLS"
+          grep -Fq '5e-bau-secreto' "$SPELLS"
+          grep -Fq '5e-invocacao-instantanea' "$SPELLS"
+          grep -Fq '5e-danca-irresistivel' "$SPELLS"
+          grep -Fq '5e-consagrar' "$SPELLS"
+          grep -Fq '5e-coluna-chamas' "$SPELLS"
+          grep -Fq '5e-ressurreicao' "$SPELLS"
+          grep -Fq '5e-reencarnacao' "$SPELLS"
+          grep -Fq '5e-sequestro' "$SPELLS"
+          grep -Fq '5e-simulacro' "$SPELLS"
+          grep -Fq '5e-simbolo' "$SPELLS"
+          grep -Fq '5e-miragem-arcana' "$SPELLS"
+          grep -Fq '5e-estranheza' "$SPELLS"
+          grep -Fq '5e-caminhar-vento' "$SPELLS"
+          grep -Fq '5e-tempestade-vinganca' "$SPELLS"
+          grep -Fq '55-disco-flutuante' "$SPELLS"
+          grep -Fq '55-boca-magica' "$SPELLS"
+          grep -Fq '55-jarro-magico' "$SPELLS"
+          grep -Fq '55-bau-secreto' "$SPELLS"
+          grep -Fq '55-invocacao-instantanea' "$SPELLS"
+          grep -Fq '55-danca-irresistivel' "$SPELLS"
+          grep -Fq '55-consagrar' "$SPELLS"
+          grep -Fq '55-coluna-chamas' "$SPELLS"
+          grep -Fq '55-ressurreicao' "$SPELLS"
+          grep -Fq '55-reencarnacao' "$SPELLS"
+          grep -Fq '55-sequestro' "$SPELLS"
+          grep -Fq '55-simulacro' "$SPELLS"
+          grep -Fq '55-simbolo' "$SPELLS"
+          grep -Fq '55-miragem-arcana' "$SPELLS"
+          grep -Fq '55-estranheza' "$SPELLS"
+          grep -Fq '55-caminhar-vento' "$SPELLS"
+          grep -Fq '55-tempestade-vinganca' "$SPELLS"
+          grep -Fq '5e-riso-horrivel-tasha' "$SPELLS"
+          grep -Fq '55-riso-horrivel-tasha' "$SPELLS"
+          grep -Fq '5e-favor-divino' "$SPELLS"
+          grep -Fq '5e-escrita-ilusoria' "$SPELLS"
+          grep -Fq '5e-cativar' "$SPELLS"
+          grep -Fq '5e-mesclar-pedra' "$SPELLS"
+          grep -Fq '5e-montaria-fantasmagorica' "$SPELLS"
+          grep -Fq '5e-medo' "$SPELLS"
+          grep -Fq '5e-palavra-curativa-massa' "$SPELLS"
+          grep -Fq '5e-dissipar-bem-mal' "$SPELLS"
+          grep -Fq '5e-praga-insetos' "$SPELLS"
+          grep -Fq '5e-visao-verdadeira' "$SPELLS"
+          grep -Fq '5e-proibicao' "$SPELLS"
+          grep -Fq '5e-guardioes-protecao' "$SPELLS"
+          grep -Fq '5e-aura-sagrada' "$SPELLS"
+          grep -Fq '5e-contingencia' "$SPELLS"
+          grep -Fq '5e-labirinto' "$SPELLS"
+          grep -Fq '5e-semiplano' "$SPELLS"
+          grep -Fq '5e-muralha-espinhos' "$SPELLS"
+          grep -Fq '5e-cura-massa' "$SPELLS"
+          grep -Fq '55-favor-divino' "$SPELLS"
+          grep -Fq '55-escrita-ilusoria' "$SPELLS"
+          grep -Fq '55-cativar' "$SPELLS"
+          grep -Fq '55-mesclar-pedra' "$SPELLS"
+          grep -Fq '55-montaria-fantasmagorica' "$SPELLS"
+          grep -Fq '55-palavra-curativa-massa' "$SPELLS"
+          grep -Fq '55-dissipar-bem-mal' "$SPELLS"
+          grep -Fq '55-praga-insetos' "$SPELLS"
+          grep -Fq '55-visao-verdadeira' "$SPELLS"
+          grep -Fq '55-proibicao' "$SPELLS"
+          grep -Fq '55-guardioes-protecao' "$SPELLS"
+          grep -Fq '55-aura-sagrada' "$SPELLS"
+          grep -Fq '55-contingencia' "$SPELLS"
+          grep -Fq '55-labirinto' "$SPELLS"
+          grep -Fq '55-semiplano' "$SPELLS"
+          grep -Fq '55-muralha-espinhos' "$SPELLS"
+          grep -Fq '55-cura-massa' "$SPELLS"
+          grep -Fq '55-enfraquecer-intelecto' "$SPELLS"
+          grep -Fq '5e-arrombar' "$SPELLS"
+          grep -Fq '55-arrombar' "$SPELLS"
+          grep -Fq '5e-toque-vampirico' "$SPELLS"
+          grep -Fq '55-toque-vampirico' "$SPELLS"
+          grep -Fq '5e-olhar-maligno' "$SPELLS"
+          grep -Fq '55-olhar-maligno' "$SPELLS"
+          grep -Fq '5e-transformar-em-pedra' "$SPELLS"
+          grep -Fq '55-transformar-em-pedra' "$SPELLS"
+          grep -Fq '5e-labia' "$SPELLS"
+          grep -Fq '55-labia' "$SPELLS"
+          grep -Fq '5e-sugestao-em-massa' "$SPELLS"
+          grep -Fq '55-sugestao-em-massa' "$SPELLS"
+          grep -Fq '5e-regeneracao' "$SPELLS"
+          grep -Fq '55-regeneracao' "$SPELLS"
+          grep -Fq '5e-polimorfia-verdadeira' "$SPELLS"
+          grep -Fq '55-polimorfia-verdadeira' "$SPELLS"
+          grep -Fq '5e-teletransporte' "$SPELLS"
+          grep -Fq '55-teletransporte' "$SPELLS"
+          grep -Fq '5e-aparencia' "$SPELLS"
+          grep -Fq '55-aparencia' "$SPELLS"
+          grep -Fq '5e-palavra-recordacao' "$SPELLS"
+          grep -Fq '55-palavra-recordacao' "$SPELLS"
+          grep -Fq '5e-glifo-protecao' "$SPELLS"
+          grep -Fq '55-glifo-protecao' "$SPELLS"
+          grep -Fq '5e-nao-deteccao' "$SPELLS"
+          grep -Fq '55-nao-deteccao' "$SPELLS"
+          grep -Fq '5e-crescimento-plantas' "$SPELLS"
+          grep -Fq '55-crescimento-plantas' "$SPELLS"
+          grep -Fq '5e-nuvem-fetida' "$SPELLS"
+          grep -Fq '55-nuvem-fetida' "$SPELLS"
+          grep -Fq '5e-pequena-cabana' "$SPELLS"
+          grep -Fq '55-pequena-cabana' "$SPELLS"
+          grep -Fq '5e-idiomas' "$SPELLS"
+          grep -Fq '55-idiomas' "$SPELLS"
+          grep -Fq '5e-confusao' "$SPELLS"
+          grep -Fq '55-confusao' "$SPELLS"
+          grep -Fq '5e-geas' "$SPELLS"
+          grep -Fq '55-geas' "$SPELLS"
+          grep -Fq '5e-conhecimento-lendario' "$SPELLS"
+          grep -Fq '55-conhecimento-lendario' "$SPELLS"
+          grep -Fq '5e-enganar' "$SPELLS"
+          grep -Fq '55-enganar' "$SPELLS"
+          grep -Fq '5e-modificar-memoria' "$SPELLS"
+          grep -Fq '55-modificar-memoria' "$SPELLS"
+          grep -Fq '5e-vinculo-telepatico' "$SPELLS"
+          grep -Fq '55-vinculo-telepatico' "$SPELLS"
+          grep -Fq '5e-escalada-aranha' "$SPELLS"
+          grep -Fq '55-escalada-aranha' "$SPELLS"
+          grep -Fq '5e-nuvem-adagas' "$SPELLS"
+          grep -Fq '55-nuvem-adagas' "$SPELLS"
+          grep -Fq '5e-enviar-mensagem' "$SPELLS"
+          grep -Fq '55-enviar-mensagem' "$SPELLS"
+          grep -Fq '5e-controlar-agua' "$SPELLS"
+          grep -Fq '55-controlar-agua' "$SPELLS"
+          grep -Fq '5e-escudo-fogo' "$SPELLS"
+          grep -Fq '55-escudo-fogo' "$SPELLS"
+          grep -Fq '5e-localizar-criatura' "$SPELLS"
+          grep -Fq '55-localizar-criatura' "$SPELLS"
+          grep -Fq '5e-dominar-pessoa' "$SPELLS"
+          grep -Fq '55-dominar-pessoa' "$SPELLS"
+          grep -Fq '5e-passo-arvores' "$SPELLS"
+          grep -Fq '55-passo-arvores' "$SPELLS"
+          grep -Fq '5e-sentido-da-besta' "$SPELLS"
+          grep -Fq '55-sentido-da-besta' "$SPELLS"
+          grep -Fq '5e-farol-esperanca' "$SPELLS"
+          grep -Fq '55-farol-esperanca' "$SPELLS"
+          grep -Fq '5e-detectar-magia' "$SPELLS"
+          grep -Fq '55-detectar-magia' "$SPELLS"
+          grep -Fq '5e-lamina-flamejante' "$SPELLS"
+          grep -Fq '5e-formas-animais' "$SPELLS"
+          grep -Fq '55-formas-animais' "$SPELLS"
+          grep -Fq '5e-campo-antimagia' "$SPELLS"
+          grep -Fq '55-campo-antimagia' "$SPELLS"
+          grep -Fq '5e-espada-arcana' "$SPELLS"
+          grep -Fq '55-espada-arcana' "$SPELLS"
+          grep -Fq '5e-projecao-astral' "$SPELLS"
+          grep -Fq '55-projecao-astral' "$SPELLS"
+          grep -Fq '55-clone' "$SPELLS"
+          grep -Fq '55-conjurar-celestial' "$SPELLS"
+          grep -Fq '55-bordao-magico' "$SPELLS"
+          grep -Fq '5e-bordao-magico' "$SPELLS"
+          grep -Fq '55-raio-guiador' "$SPELLS"
+          grep -Fq '5e-raio-guiador' "$SPELLS"
+          grep -Fq '55-golpe-brilhante' "$SPELLS"
+          grep -Fq '55-casca-arvore' "$SPELLS"
+          grep -Fq '5e-casca-arvore' "$SPELLS"
+          grep -Fq '55-dissipar-magia' "$SPELLS"
+          grep -Fq '5e-circulo-teletransporte' "$SPELLS"
+          grep -Fq '55-orientacao' "$SPELLS"
+          grep -Fq '5e-orientacao' "$SPELLS"
+          grep -Fq '55-ataque-certeiro' "$SPELLS"
+          grep -Fq '55-aceleracao' "$SPELLS"
+          grep -Fq '55-lentidao' "$SPELLS"
+          grep -Fq '5e-vinculo-protetor' "$SPELLS"
+          grep -Fq '5e-encontrar-familiar' "$SPELLS"
+          grep -Fq '55-arma-espiritual' "$SPELLS"
+          grep -Fq '55-zona-verdade' "$SPELLS"
+          grep -Fq '55-encontrar-montaria' "$SPELLS"
+          grep -Fq '5e-arma-espiritual' "$SPELLS"
+          grep -Fq '5e-zona-verdade' "$SPELLS"
+          grep -Fq '5e-encontrar-montaria' "$SPELLS"
+          grep -Fq '55-sem-rastros' "$SPELLS"
+          grep -Fq '55-vinculo-planar' "$SPELLS"
+          grep -Fq '55-reviver' "$SPELLS"
+          grep -Fq '5e-sem-rastros' "$SPELLS"
+          grep -Fq '5e-vinculo-planar' "$SPELLS"
+          grep -Fq '5e-reviver' "$SPELLS"
+          grep -Fq '55-respingos-acidos' "$SPELLS"
+          grep -Fq '55-conjurar-animais' "$SPELLS"
+          grep -Fq '55-pressentir-futuro' "$SPELLS"
+          grep -Fq '5e-conjurar-elemental' "$SPELLS"
+          grep -Fq '5e-criar-mortos-vivos' "$SPELLS"
+          grep -Fq '55-mao-de-bigby' "$SPELLS"
+          grep -Fq '55-chuva-de-meteoros' "$SPELLS"
+          grep -Fq '55-ressurreicao-verdadeira' "$SPELLS"
+          grep -Fq '5e-animar-objetos' "$SPELLS"
+          grep -Fq '5e-parar-tempo' "$SPELLS"
+          grep -Fq '55-encontrar-familiar' "$SPELLS"
+          grep -Fq '55-porta-dimensional' "$SPELLS"
+          grep -Fq '5e-toque-arrepiante' "$SPELLS"
+          grep -Fq '55-alarme' "$SPELLS"
+          grep -Fq '55-toque-arrepiante' "$SPELLS"
+          grep -Fq '55-compreender-idiomas' "$SPELLS"
+          grep -Fq '55-criar-destruir-agua' "$SPELLS"
+          grep -Fq '55-curar-ferimentos' "$SPELLS"
+          grep -Fq '55-armadura-agathys' "$SPELLS"
+          grep -Fq '5e-criacao' "$SPELLS"
+          grep -Fq '5e-conjurar-elementais-menores' "$SPELLS"
+          grep -Fq '5e-ressurreicao-verdadeira' "$SPELLS"
+          grep -Fq '5e-santuario-privado' "$SPELLS"
+          grep -Fq '5e-druidismo' "$SPELLS"
+          grep -Fq '5e-poupar-moribundos' "$SPELLS"
+          grep -Fq '55-druidismo' "$SPELLS"
+          grep -Fq '55-mao-magica' "$SPELLS"
+          grep -Fq '55-ilusao-menor' "$SPELLS"
+          grep -Fq '55-prestidigitacao' "$SPELLS"
+          grep -Fq '55-raio-gelo' "$SPELLS"
+          grep -Fq '55-toque-chocante' "$SPELLS"
+          grep -Fq '55-resistencia' "$SPELLS"
+          grep -Fq '55-jato-venenoso' "$SPELLS"
+          grep -Fq '55-luzes-dancantes' "$SPELLS"
+          grep -Fq '55-mensagem' "$SPELLS"
+          grep -Fq '55-consertar' "$SPELLS"
+          grep -Fq '55-falar-animais' "$SPELLS"
+          grep -Fq '55-poupar-moribundos' "$SPELLS"
+          grep -Fq '55-taumaturgia' "$SPELLS"
+          grep -Fq '55-zombaria-viciosa' "$SPELLS"
+          grep -Fq '55-detectar-bem-mal' "$SPELLS"
+          grep -Fq '55-retirada-expedita' "$SPELLS"
+          grep -Fq '55-vida-falsa' "$SPELLS"
+          grep -Fq '55-armadura-arcana' "$SPELLS"
+          grep -Fq '55-escudo' "$SPELLS"
+          grep -Fq '55-imagem-silenciosa' "$SPELLS"
+          grep -Fq '55-servo-invisivel' "$SPELLS"
+          grep -Fq '55-localizar-animais-plantas' "$SPELLS"
+          grep -Fq '55-tempestade-granizo' "$SPELLS"
+          grep -Fq '55-guardioes-espirituais' "$SPELLS"
+          grep -Fq '55-moldar-pedra' "$SPELLS"
+          grep -Fq '55-muralha-gelo' "$SPELLS"
+          grep -Fq '55-santuario-privado' "$SPELLS"
+          grep -Fq '55-controlar-clima' "$SPELLS"
+          grep -Fq '55-palavra-divina' "$SPELLS"
+          grep -Fq '55-muralha-prismatica' "$SPELLS"
+          grep -Fq '55-conjurar-elemental' "$SPELLS"
+          grep -Fq '55-conjurar-seres-floresta' "$SPELLS"
+          grep -Fq '55-contagio' "$SPELLS"
+          grep -Fq '55-eterealidade' "$SPELLS"
+          grep -Fq '55-esfera-congelante' "$SPELLS"
+          grep -Fq '55-rajada-vento' "$SPELLS"
+          grep -Fq '55-raio-solar' "$SPELLS"
+          grep -Fq '55-telecinese' "$SPELLS"
+          grep -Fq '55-muralha-forca' "$SPELLS"
+          grep -Fq '55-muralha-pedra' "$SPELLS"
+          grep -Fq '55-mudanca-plano' "$SPELLS"
+          grep -Fq '55-criar-comida-agua' "$SPELLS"
+          grep -Fq '55-detectar-pensamentos' "$SPELLS"
+          grep -Fq '55-conjurar-elementais-menores' "$SPELLS"
+          grep -Fq '55-adivinhacao' "$SPELLS"
+          grep -Fq '55-cao-fiel' "$SPELLS"
+          grep -Fq '55-assassino-fantasmagorico' "$SPELLS"
+          grep -Fq '55-esguicho-prismatico' "$SPELLS"
+          grep -Fq '55-raio-escaldante' "$SPELLS"
+          grep -Fq '55-alterar-forma' "$SPELLS"
+          grep -Fq '55-estilhacar' "$SPELLS"
+          grep -Fq '5e-curar-ferimentos-massa' "$SPELLS"
+          grep -Fq '55-curar-ferimentos-massa' "$SPELLS"
+          grep -Fq '5e-raio-lunar' "$SPELLS"
+          grep -Fq '55-sono' "$SPELLS"
+          grep -Fq '55-polimorfia' "$SPELLS"
+          grep -Fq '55-conjurar-fada' "$SPELLS"
+          grep -Fq '55-armas-hadar' "$SPELLS"
+          grep -Fq '5e-clone' "$SPELLS"
+          grep -Fq '5e-controlar-clima' "$SPELLS"
+          grep -Fq '5e-previsao' "$SPELLS"
+          grep -Fq '5e-muralha-gelo' "$SPELLS"
+          grep -Fq '5e-muralha-prismatica' "$SPELLS"
+          grep -Fq '5e-palavra-divina' "$SPELLS"
+          grep -Fq '5e-explosao-solar' "$SPELLS"
+          grep -Fq '5e-tsunami' "$SPELLS"
+          grep -Fq '5e-conjurar-fada' "$SPELLS"
+          grep -Fq '5e-sono' "$SPELLS"
+
+          grep -Fq 'versionCode = 100' "$GRADLE" || {
+            echo "::error::versionCode 100 nao encontrado."
+            exit 1
+          }
+          grep -Fq 'versionName = "1.99"' "$GRADLE" || {
+            echo "::error::versionName 1.99 nao encontrado."
+            exit 1
+          }
+
+          # Rolagem direta a partir de expressoes dentro do texto da nota.
+          grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
+          grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
+          grep -Fq 'onDiceExpressionTap?.invoke(tappedExpression)' "$MAIN"
+          grep -Fq 'onDiceExpressionTap = ::rollInlineDice' "$MAIN"
+          grep -Fq 'private fun rollDiceExpression' "$MAIN"
+          grep -Fq 'if (modifierOnly) "1d20$compact" else rawExpression' "$MAIN"
+          grep -Fq 'Text("Rolagem rápida"' "$MAIN"
+          grep -Fq 'tappedRoll.second.breakdown' "$MAIN"
+          grep -Fq 'val isSimpleTap' "$MAIN"
+
+          # Garantir que o parser existente continua aceitando termos mistos.
+          grep -Fq 'val tokenRegex = Regex("[+-]?(?:\\d*d\\d+|\\d+)")' "$MAIN"
+          grep -Fq 'require(totalDice <= 200)' "$MAIN"
+          # Garantir que código morto e cópias antigas não voltem ao projeto extraído.
+          for obsolete in \
+            'private fun appendDiceTerm(' \
+            'private fun PaperGrungeOverlay(' \
+            'private fun PaperCloudOverlay(' \
+            'private data class PaperLeafMark(' \
+            'private fun PaperLeavesOverlay('
+          do
+            if grep -Fq "$obsolete" "$MAIN"; then
+              echo "::error::Código obsoleto permaneceu no projeto: $obsolete"
+              exit 1
+            fi
+          done
+          if grep -Fq 'import android.view.Gravity' "$CONFIG"; then
+            echo "::error::Import Gravity sem uso permaneceu na configuração do widget."
+            exit 1
+          fi
+          test ! -e "$PROJECT_DIR/android.yml"
+          for obsolete_import in \
+            'import androidx.compose.ui.graphics.StrokeCap' \
+            'import androidx.compose.ui.graphics.drawscope.rotate'
+          do
+            if grep -Fq "$obsolete_import" "$MAIN"; then
+              echo "::error::Import sem uso permaneceu na tela principal: $obsolete_import"
+              exit 1
+            fi
+          done
+
+          # Widgets, fitinhas, paineis e Firebase preservados.
+          grep -Fq 'android:name=".NoteWidgetProvider"' "$MANIFEST"
+          grep -Fq 'android:name=".NoteWidgetRemoteViewsService"' "$MANIFEST"
+          grep -Fq 'android.permission.BIND_REMOTEVIEWS' "$MANIFEST"
+          grep -Fq 'views.setRemoteAdapter(R.id.widget_note_list, serviceIntent)' "$PROVIDER"
+          grep -Fq 'RemoteViewsFactory' "$SERVICE"
+          grep -Fq 'private fun QuickRibbonShelf' "$MAIN"
+          grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
+          grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
+          grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
+          grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
+
+          # Validar todos os XMLs e as classes aceitas por RemoteViews.
+          python3 - "$PROJECT_DIR/app/src/main" <<'PY'
+          from pathlib import Path
+          import sys
+          import xml.etree.ElementTree as ET
+
+          base = Path(sys.argv[1])
+          xml_files = list(base.rglob("*.xml"))
+          if not xml_files:
+              raise SystemExit("Nenhum XML encontrado.")
+          for path in xml_files:
+              ET.parse(path)
+
+          allowed = {
+              "AdapterViewFlipper", "FrameLayout", "GridLayout", "GridView",
+              "LinearLayout", "ListView", "RelativeLayout", "StackView",
+              "ViewFlipper", "TextView", "ImageView", "Button", "ImageButton",
+              "Chronometer", "ProgressBar", "AnalogClock", "TextClock", "ViewStub",
+              "CheckBox", "RadioButton", "RadioGroup", "Switch"
+          }
+          for name in (
+              "widget_note.xml",
+              "widget_note_cover_item.xml",
+              "widget_note_text_item.xml",
+              "widget_note_loading.xml"
+          ):
+              path = base / "res" / "layout" / name
+              tree = ET.parse(path)
+              for node in tree.iter():
+                  tag = node.tag.split("}")[-1]
+                  if tag not in allowed:
+                      raise SystemExit(f"Classe nao suportada por RemoteViews: {name}: <{tag}>")
+
+          print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
+          PY
+
+          echo "Auditoria EDM2.0 v1.99 concluida."
+
+      - name: Preparar assinatura permanente
+        env:
+          ANDROID_SIGNING_BUNDLE: ${{ secrets.ANDROID_SIGNING_BUNDLE }}
+        run: |
+          set -euo pipefail
+          if [ -z "$ANDROID_SIGNING_BUNDLE" ]; then
+            echo "::error::Falta cadastrar ANDROID_SIGNING_BUNDLE."
+            exit 1
+          fi
+
+          printf '%s' "$ANDROID_SIGNING_BUNDLE" > "$RUNNER_TEMP/edm-signing.json"
+          jq -e '.keystoreBase64 and .storePassword and .keyAlias and .keyPassword' "$RUNNER_TEMP/edm-signing.json" > /dev/null
+          jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
+          test -s "$RUNNER_TEMP/edm-release.jks"
+
+          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
+          echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          rm -f "$RUNNER_TEMP/edm-signing.json"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Construir APK assinado
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          gradle assembleRelease
+
+      - name: Verificar APK e assinatura
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+        run: |
+          set -euo pipefail
+          APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          APKSIGNER=$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)
+          test -n "$APKSIGNER"
+          "$APKSIGNER" verify --verbose "$APK"
+
+      - name: Empacotar projeto-fonte
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+        run: |
+          set -euo pipefail
+          cd "$PROJECT_DIR"
+          rm -rf .kotlin
+          rm -f android.yml
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.99.zip" . \
+            -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
+      - name: Salvar APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: EDM2.0-APK-v1.99
+          path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
+          if-no-files-found: error
+
+      - name: Salvar projeto-fonte
+        uses: actions/upload-artifact@v4
+        with:
+          name: EDM2.0-PROJETO-FONTE-v1.99
+          path: EDM2.0-PROJETO-FONTE-v1.99.zip
+          if-no-files-found: error
+          
+ "$SPELLS")
+          test "$package_count" -eq 1 || { echo "::error::SpellLibrary.kt contém declaração de pacote duplicada"; exit 1; }
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
