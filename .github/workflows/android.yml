@@ -742,8 +742,6 @@ jobs:
           path: EDM2.0-PROJETO-FONTE-v1.99.zip
           if-no-files-found: error
           
- "$SPELLS")" -eq 1 || { echo "::error::SpellLibrary.kt contém mais de uma declaração de pacote"; exit 1; }
-          package_count=$(grep -c '^package br.com.escudodomestre
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
@@ -1406,6 +1404,7 @@ jobs:
           if-no-files-found: error
           
  "$SPELLS")
+          package_count="$(grep -c '^package br.com.escudodomestre' "$SPELLS")"
           test "$package_count" -eq 1 || { echo "::error::SpellLibrary.kt contém declaração de pacote duplicada"; exit 1; }
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
