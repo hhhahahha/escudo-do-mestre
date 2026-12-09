@@ -959,6 +959,103 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-raio-lunar" to ("Moonbeam" to "Raio Lunar"),
     "55-desfoque" to ("Blur" to "Turvar"),
 )
+    "55-aceleracao" to ("Haste" to "Celeridade"),
+    "55-contramagica" to ("Counterspell" to "Contramagia"),
+    "5e-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "55-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "55-convocar-relampagos" to ("Call Lightning" to "Convocar Relâmpagos"),
+    "5e-circulo-teletransporte" to ("Teleportation Circle" to "Círculo de Teleporte"),
+    "55-circulo-teletransporte" to ("Teleportation Circle" to "Círculo de Teleporte"),
+    "5e-vinculo-planar" to ("Planar Binding" to "Âncora Planar"),
+    "55-vinculo-planar" to ("Planar Binding" to "Âncora Planar"),
+    "5e-portao" to ("Gate" to "Portal"),
+    "5e-portal" to ("Gate" to "Portal"),
+    "55-portao" to ("Gate" to "Portal"),
+    "55-portal" to ("Gate" to "Portal"),
+    "5e-mudanca-plano" to ("Plane Shift" to "Transição Planar"),
+    "55-mudanca-plano" to ("Plane Shift" to "Transição Planar"),
+    "5e-eterealidade" to ("Etherealness" to "Forma Etérea"),
+    "55-eterealidade" to ("Etherealness" to "Forma Etérea"),
+    "5e-forma-eterea" to ("Etherealness" to "Forma Etérea"),
+    "5e-esguicho-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "5e-jato-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "55-esguicho-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
+    "5e-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
+    "55-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
+    "55-respingos-acidos" to ("Acid Splash" to "Bolha Ácida"),
+    "55-bolha-acida" to ("Acid Splash" to "Bolha Ácida"),
+    "5e-leque-de-cores" to ("Color Spray" to "Leque Cromático"),
+    "5e-leque-colorido" to ("Color Spray" to "Leque Cromático"),
+    "55-leque-colorido" to ("Color Spray" to "Leque Cromático"),
+    "55-leque-cromatico" to ("Color Spray" to "Leque Cromático"),
+    "5e-enxame-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "55-chuva-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "55-chuva-de-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
+    "5e-nuvem-mortifera" to ("Cloudkill" to "Névoa Mortal"),
+    "55-nuvem-mortifera" to ("Cloudkill" to "Névoa Mortal"),
+    "5e-nevoa-mortal" to ("Cloudkill" to "Névoa Mortal"),
+    "55-nevoa-mortal" to ("Cloudkill" to "Névoa Mortal"),
+    "5e-murchar" to ("Blight" to "Malogro"),
+    "55-murchar" to ("Blight" to "Malogro"),
+    "5e-malogro" to ("Blight" to "Malogro"),
+    "55-malogro" to ("Blight" to "Malogro"),
+    "5e-muralha-forca" to ("Wall of Force" to "Muralha de Energia"),
+    "5e-reviver-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "5e-erguer-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "55-reviver-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "55-erguer-mortos" to ("Raise Dead" to "Reviver os Mortos"),
+    "supp-au-auraofevasion" to ("Aura of Evasion" to "Aura de Evasão"),
+    "supp-au-battlefamiliar" to ("Battle Familiar" to "Familiar de Batalha"),
+    "supp-au-catnap" to ("Catnap" to "Sesta Mágica"),
+    "supp-au-detonate" to ("Detonate" to "Detonar"),
+    "supp-au-disruptivetune" to ("Disruptive Tune" to "Melodia Disruptiva"),
+    "supp-au-distorteddistance" to ("Distorted Distance" to "Distância Distorcida"),
+    "supp-au-duelingground" to ("Dueling Ground" to "Campo de Duelo"),
+    "supp-au-enervation" to ("Enervation" to "Drenar Vitalidade"),
+    "supp-au-entrancingmirrors" to ("Entrancing Mirrors" to "Espelhos Fascinantes"),
+    "supp-au-festeringblast" to ("Festering Blast" to "Explosão Supurante"),
+    "supp-au-fracturedawareness" to ("Fractured Awareness" to "Percepção Fraturada"),
+    "supp-au-graveground" to ("Grave Ground" to "Solo Sepulcral"),
+    "supp-au-hindsight" to ("Hindsight" to "Visão do Passado"),
+    "supp-au-illusorydragon" to ("Illusory Dragon" to "Dragão Ilusório"),
+    "supp-au-inflictdoubt" to ("Inflict Doubt" to "Instilar Dúvida"),
+    "supp-au-invulnerability" to ("Invulnerability" to "Invulnerabilidade"),
+    "supp-au-ironbody" to ("Iron Body" to "Corpo de Ferro"),
+    "supp-au-lightningring" to ("Lightning Ring" to "Anel Relampejante"),
+    "supp-au-momentofprescience" to ("Moment of Prescience" to "Momento de Presciência"),
+    "supp-au-mordenkainenslucubration" to ("Mordenkainen's Lucubration" to "Lucubração de Mordenkainen"),
+    "supp-au-negativeenergyflood" to ("Negative Energy Flood" to "Inundação de Energia Negativa"),
+    "supp-au-powerwordpain" to ("Power Word Pain" to "Palavra de Poder: Dor"),
+    "supp-au-reweavefate" to ("Reweave Fate" to "Recompor o Destino"),
+    "supp-au-spiritlantern" to ("Spirit Lantern" to "Lanterna Espiritual"),
+    "supp-au-summondinosaur" to ("Summon Dinosaur" to "Invocar Dinossauro"),
+    "supp-au-summonplant" to ("Summon Plant" to "Invocar Planta"),
+    "supp-au-transfix" to ("Transfix" to "Fixar"),
+    "supp-au-uncertainfooting" to ("Uncertain Footing" to "Passos Incertos"),
+    "supp-au-visionofelapsingeons" to ("Vision of Elapsing Eons" to "Visão das Eras Passageiras"),
+    "supp-au-wailofthebanshee" to ("Wail of the Banshee" to "Lamento da Banshee"),
+    "supp-au-wavesofexhaustion" to ("Waves of Exhaustion" to "Ondas de Exaustão"),
+    "supp-au-witherandbloom" to ("Wither and Bloom" to "Murchar e Florescer"),
+    "supp-au-zoneofamicability" to ("Zone of Amicability" to "Zona de Amabilidade"),
+    "supp-frhof-alustrielsmooncloak" to ("Alustriel's Mooncloak" to "Manto Lunar de Alustriel"),
+    "supp-frhof-backlash" to ("Backlash" to "Retaliação"),
+    "supp-frhof-bladeofdisaster" to ("Blade of Disaster" to "Lâmina do Desastre"),
+    "supp-frhof-cacophonicshield" to ("Cacophonic Shield" to "Escudo Cacofônico"),
+    "supp-frhof-conjureconstructs" to ("Conjure Constructs" to "Conjurar Construtos"),
+    "supp-frhof-deatharmor" to ("Death Armor" to "Armadura da Morte"),
+    "supp-frhof-deryanshelpfulhomunculi" to ("Deryan's Helpful Homunculi" to "Homúnculos Prestativos de Deryan"),
+    "supp-frhof-dirge" to ("Dirge" to "Canto Fúnebre"),
+    "supp-frhof-doomtide" to ("Doomtide" to "Maré da Ruína"),
+    "supp-frhof-elminsterseffulgentspheres" to ("Elminster's Effulgent Spheres" to "Esferas Radiantes de Elminster"),
+    "supp-frhof-elminsterselusion" to ("Elminster's Elusion" to "Evasão de Elminster"),
+    "supp-frhof-holystarofmystra" to ("Holy Star of Mystra" to "Estrela Sagrada de Mystra"),
+    "supp-frhof-laeralssilverlance" to ("Laeral's Silver Lance" to "Lança Prateada de Laeral"),
+    "supp-frhof-simbulssynostodweomer" to ("Simbul's Synostodweomer" to "Sinostodweômero de Simbul"),
+    "supp-frhof-songalselementalsuffusion" to ("Songal's Elemental Suffusion" to "Infusão Elemental de Songal"),
+    "supp-frhof-spellfireflare" to ("Spellfire Flare" to "Clarão de Fogo Mágico"),
+    "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
+    "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
+    "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
@@ -999,6 +1096,74 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
+    )
+    else -> this
+}
+
+
+private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when (id) {
+    "supp-au-auraofevasion" -> copy(
+        areaOfEffect = areaOfEffect ?: "Emanação de 9 m centrada em você",
+        mechanics = mechanics ?: "Você e as criaturas aliadas escolhidas na emanação têm Vantagem em testes de resistência de Destreza. Quando uma criatura protegida é bem-sucedida no teste, não sofre dano; quando falha, sofre apenas metade do dano."
+    )
+    "supp-au-detonate" -> copy(
+        damageOrHealing = damageOrHealing ?: "Dano de fogo na explosão inicial e na explosão secundária",
+        savingThrow = savingThrow ?: "Constituição contra a explosão inicial; Destreza contra a explosão secundária",
+        mechanics = mechanics ?: "Escolha uma criatura como alvo. Ela faz o teste de resistência contra a explosão inicial; em falha, sofre o dano inicial. Em seguida, a explosão secundária atinge a área ao redor do alvo, independentemente do resultado do primeiro teste. Cada criatura na área faz o teste de Destreza. Se o alvo morrer em consequência do dano inicial, as outras criaturas fazem o teste da explosão secundária com Desvantagem."
+    )
+    "supp-au-distorteddistance" -> copy(
+        areaOfEffect = areaOfEffect ?: "Esfera de 18 m de raio",
+        mechanics = mechanics ?: "Você distorce o espaço em uma esfera de 18 m de raio. Quando uma criatura entra na área ou termina o turno nela, você pode afetá-la. Contra uma criatura hostil, imponha um teste de resistência de Inteligência; em falha, ela sofre dano psíquico e a esfera funciona como terreno difícil para ela. Em vez disso, quando a criatura for aliada, você pode aumentar temporariamente o deslocamento dela em 6 m."
+    )
+    "supp-au-fracturedawareness" -> copy(
+        mechanics = mechanics ?: "Uma criatura faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e fica com Desvantagem em todos os testes de d20 por 1 minuto. A criatura pode repetir o teste de resistência ao final de cada um dos turnos dela; enquanto estiver sob o efeito, faz essa tentativa com Desvantagem."
+    )
+    "supp-au-lightningring" -> copy(
+        areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
+        damageOrHealing = damageOrHealing ?: "3d6 elétrico + 3d6 trovejante; feixe: 6d6 elétrico",
+        mechanics = mechanics ?: "Como Ação Bônus, você cria uma emanação de 3 m ao seu redor. Uma criatura hostil que entre na emanação, termine o turno nela ou seja alcançada quando você mover a emanação para o espaço dela faz um teste de resistência de Constituição; em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante. Enquanto a magia durar, você também pode usar uma Ação Mágica para disparar um raio em uma linha de 18 m; cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha."
+    )
+    "supp-au-momentofprescience" -> copy(
+        mechanics = mechanics ?: "A magia permite alterar um resultado decisivo: quando uma jogada de ataque de um inimigo acerta você, o resultado do inimigo pode ser tratado como 1; quando você falha em um teste de d20, pode tratar o resultado como 20. Aplique apenas uma dessas alterações por ativação, conforme o gatilho descrito na magia."
+    )
+    "supp-au-mordenkainenslucubration" -> copy(
+        mechanics = mechanics ?: "Você gasta um espaço de magia de 5º círculo para recuperar até dois espaços de magia gastos de 2º círculo ou inferior. A soma dos níveis dos espaços recuperados não pode ultrapassar o limite estabelecido pela magia."
+    )
+    "supp-au-spiritlantern" -> copy(
+        mechanics = mechanics ?: "Uma lanterna flutuante surge acima de sua cabeça e recolhe fragmentos das almas de criaturas que morrem nas proximidades. A lanterna tem capacidade máxima de almas e dura 10 minutos. Como Ação Bônus, você pode consumir uma alma armazenada para usar um dos efeitos da magia: ferir um inimigo, restaurar energia vital de um aliado Morto-vivo ou proteger um companheiro."
+    )
+    "supp-au-summondinosaur" -> copy(
+        mechanics = mechanics ?: "Você invoca um espírito dinossauro que assume uma das formas previstas na magia: Anquilossauro, Tricerátopo ou Tiranossauro. Use o bloco de estatísticas modular da forma escolhida e o nível do espaço para os valores escaláveis. Você pode comandar a criatura sem gastar sua ação ou ação bônus."
+    )
+    "supp-au-wailofthebanshee" -> copy(
+        mechanics = mechanics ?: "Você pode atingir até dez criaturas com um grito sobrenatural. Os alvos fazem o teste de resistência de Constituição indicado pela magia; o efeito causa dano e pode deixá-los Surdos. Uma criatura que tenha 50 pontos de vida ou menos é morta instantaneamente pelo efeito, conforme a regra específica da magia."
+    )
+    "supp-au-wavesofexhaustion" -> copy(
+        mechanics = mechanics ?: "Você emite um cone de energia necrótica de 18 m. Cada criatura na área faz um teste de resistência de Constituição; em falha, recebe um nível de Exaustão. Enquanto mantiver a Concentração, você pode usar uma Ação Mágica em turnos posteriores para emitir outra onda, acumulando níveis de Exaustão até o limite de quatro níveis imposto pela magia."
+    )
+    "supp-au-inflictdoubt" -> copy(
+        mechanics = mechanics ?: "Uma criatura no alcance faz um teste de resistência de Sabedoria. Em falha, fica com Desvantagem em testes de d20 enquanto a magia durar. Diferentemente de Fractured Awareness, este efeito não causa dano."
+    )
+    "supp-au-catnap" -> copy(
+        mechanics = mechanics ?: "Escolha até três criaturas voluntárias no alcance. Cada alvo fica Inconsciente por até 10 minutos. Uma criatura acorda se sofrer dano ou se alguém usar uma ação para sacudi-la ou esbofeteá-la. Um alvo que permaneça dormindo durante toda a duração conclui um Descanso Curto."
+    )
+    "supp-au-enervation" -> copy(
+        mechanics = mechanics ?: "Um tentáculo de trevas atinge uma criatura visível no alcance. O alvo faz um teste de resistência de Destreza. Em sucesso, sofre 2d8 de dano necrótico e a magia termina. Em falha, sofre 4d8 de dano necrótico; enquanto mantiver a Concentração, você pode usar sua ação em turnos posteriores para causar automaticamente mais 4d8 de dano necrótico ao alvo. Sempre que a magia causa dano, você recupera pontos de vida iguais à metade do dano necrótico causado. A magia termina se você usar sua ação para outra coisa, se o alvo sair do alcance ou obtiver Cobertura Total."
+    )
+    "supp-au-illusorydragon" -> copy(
+        mechanics = mechanics ?: "Você manifesta um dragão ilusório sombrio em um espaço desocupado que possa ver. Criaturas hostis que o vejam quando ele aparece fazem um teste de resistência de Sabedoria ou ficam Amedrontadas. O dragão pode se mover e emitir um sopro ilusório que causa o tipo de dano escolhido; criaturas afetadas fazem o teste indicado pela magia. A ilusão pode ser reconhecida e perde eficácia contra criaturas que percebam sua natureza."
+    )
+    "supp-au-invulnerability" -> copy(
+        mechanics = mechanics ?: "Enquanto mantiver a Concentração, você fica Imune a todo dano. A Imunidade termina imediatamente quando a magia acaba, seja ao atingir o limite de duração, perder a Concentração ou encerrá-la voluntariamente."
+    )
+    "supp-au-negativeenergyflood" -> copy(
+        mechanics = mechanics ?: "Energia negativa atinge uma criatura no alcance. O alvo faz um teste de resistência de Constituição e sofre dano necrótico em falha ou metade em sucesso. Se o dano reduzir uma criatura viva a 0 pontos de vida, ela se ergue como um Zumbi no início do próximo turno do conjurador. Se o alvo for um Morto-vivo, a energia em vez disso concede pontos de vida temporários conforme a magia."
+    )
+    "supp-au-witherandbloom" -> copy(
+        areaOfEffect = areaOfEffect ?: "Esfera de 3 m de raio",
+        damageOrHealing = damageOrHealing ?: "2d6 de dano necrótico; cura igual ao resultado de um Dado de Vida + modificador de conjuração",
+        savingThrow = "Destreza; metade do dano em sucesso",
+        mechanics = mechanics ?: "Energia de morte afeta criaturas em uma esfera de 3 m de raio. Cada criatura na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano necrótico, ou metade em sucesso. Você também pode escolher uma criatura voluntária na área para gastar um Dado de Vida; ela rola o dado e recupera pontos de vida iguais ao resultado + seu modificador de habilidade de conjuração."
     )
     else -> this
 }
@@ -1640,7 +1805,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
