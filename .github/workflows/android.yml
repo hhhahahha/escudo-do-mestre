@@ -219,7 +219,7 @@ jobs:
           grep -Fq 'save="Destreza; sucesso: nenhum dano."' "$SPELLS" || { echo "::error::Salvaguarda de Desintegrar 2014 incorreta"; exit 1; }
           grep -Fq 'Constituição para manter Concentração de criaturas no chão' "$SPELLS" || { echo "::error::Regra de Concentração de Terremoto ausente"; exit 1; }
           grep -Fq '1d6 fissuras em locais determinados pelo Mestre' "$SPELLS" || { echo "::error::Regra de fissuras de Terremoto ausente"; exit 1; }
-          grep -Fq 'criaturas incapazes de ser Enfeitiçadas têm sucesso automático' "$SPELLS" || { echo "::error::Imunidade a Encantamento em Compulsão ausente"; exit 1; }
+          grep -Fq 'criaturas que não podem ser Enfeitiçadas têm sucesso automático' "$SPELLS" || { echo "::error::Imunidade a Encantamento em Compulsão ausente"; exit 1; }
           grep -Fq 'enxofre e fósforo para fogo, ou água e areia para água' "$SPELLS" || { echo "::error::Componentes elementais de Conjurar Elemental incompletos"; exit 1; }
           grep -Fq 'o elemental não desaparece: você perde o controle' "$SPELLS" || { echo "::error::Perda de controle de Conjurar Elemental ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
