@@ -1000,7 +1000,7 @@ Cada bloco resume em português tamanho/tipo, CA, PV e seus incrementos por nív
 - [x] Pesquisa textual incluindo o bloco.
 - [x] Nove overrides ligados aos respectivos IDs TCE.
 - [x] Assertions para todos os IDs e títulos no workflow Android.
-- [ ] Novo workflow Android concluído com compilação, assinatura e artefatos.
+- [x] Workflow Android concluído com compilação, assinatura e artefatos (workflow 48366134373).
 - [ ] Integração da PR #27 à branch-base.
 - [ ] Conferência editorial final linha a linha com o exemplar licenciado.
 
@@ -1024,3 +1024,6 @@ O workflow agora verifica os títulos dos três blocos, seus Desafios e XP, a De
 ### Limite
 
 A consulta das três fichas ocorre diretamente na magia **Criar Magen**; o projeto ainda não possui uma biblioteca geral de criaturas independente. As regras foram cotejadas com referências públicas secundárias; a revisão literal com o exemplar licenciado continua pendente.
+
+
+Referências secundárias de conferência: [Demos Magen — Onyx](https://onyx5e.com/en/bestiary/demos-magen/), [Galvan Magen — Onyx](https://onyx5e.com/en/bestiary/galvan-magen/), [Hypnos Magen — Onyx](https://onyx5e.com/en/bestiary/hypnos-magen/). O índice oficial de monstros do D&D Beyond também lista as três criaturas como conteúdo de *Icewind Dale: Rime of the Frostmaiden*: [Demos Magen](https://www.dndbeyond.com/monsters?page=41), [Galvan Magen](https://www.dndbeyond.com/monsters?page=63) e [Hypnos Magen](https://www.dndbeyond.com/monsters?page=87). A conferência literal com o exemplar licenciado continua pendente.
