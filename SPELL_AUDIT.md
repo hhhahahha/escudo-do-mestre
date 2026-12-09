@@ -1074,3 +1074,16 @@ A verificação automatizada agora exige uma única chamada `sp(...)` para cada 
 - [x] Uma declaração por ID preservada.
 - [x] Assertions de contagem e ausência de segunda declaração adicionadas.
 - [ ] CI Android, assinatura e empacotamento do commit atual concluídos.
+
+
+## 38. Terceira leva de deduplicação da biblioteca 5.5e — 9 de dezembro de 2026
+
+Foram consolidados mais cinco IDs 5.5e que apareciam em dois lotes: **Banimento**, **Piscar**, **Clarividência**, **Comunhão** e **Conjurar Animais**. A declaração mais completa foi preservada em cada caso, removendo-se a segunda chamada redundante.
+
+Na revisão dos campos não sobrepostos:
+- **Banimento:** o resumo agora explicita o retorno da criatura nativa do plano de conjuração quando a magia termina, mantendo o banimento permanente quando aplicável a criatura extraplanar após Concentração integral.
+- **Clarividência:** o registro preserva a escolha entre visão e audição, o sensor sem interação física e a possibilidade de percepção por criatura capaz de vê-lo ou detectá-lo.
+- **Comunhão:** a resposta é limitada ao conhecimento da entidade contatada; conjurações repetidas antes de um Descanso Longo podem resultar em ausência de resposta.
+- **Piscar** e **Conjurar Animais:** permaneceram as regras mais extensas, com retorno entre planos, gatilhos, movimentação da matilha, alcance e progressão.
+
+O workflow exige uma única declaração `sp(...)` por ID e nenhuma chamada secundária `s(...)`, além de verificar os detalhes mesclados. Esta rodada não certifica o cotejo literal com os livros licenciados e não representa a conclusão da deduplicação geral.
