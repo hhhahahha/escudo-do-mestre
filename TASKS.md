@@ -292,3 +292,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions para uma única declaração por ID e para os detalhes mecânicos preservados.
 - [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
 - [ ] Continuar a auditoria das duplicatas restantes, principalmente na biblioteca 2014.
+
+
+## Rodada 33 — quarta leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+- [x] Consolidar Explosão Solar, Ressurreição Verdadeira, Animar Objetos, Animar Mortos e Encontrar Montaria.
+- [x] Preservar o bloco detalhado de Objeto Animado em Animar Objetos e a manutenção de controle/progressão em Animar Mortos.
+- [x] Combinar componente, salvaguarda e efeito de cegueira de Explosão Solar.
+- [x] Combinar água benta, diamantes consumidos, recriação do corpo, restauração de membros e reversão de morto-vivo em Ressurreição Verdadeira.
+- [x] Incorporar a progressão por nível do espaço de Encontrar Montaria à ficha detalhada.
+- [x] Adicionar assertions para uma declaração por ID e para os campos mecânicos combinados.
+- [ ] Validar o commit atual por CI Android, assinatura e empacotamento.
+- [ ] Prosseguir a limpeza de duplicatas restantes na biblioteca 2014.
