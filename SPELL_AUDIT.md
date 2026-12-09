@@ -541,3 +541,48 @@ Esta rodada corrige três fichas de D&D 5.5e após comparação com o SRD 5.2.1.
 Fontes mecânicas oficiais (SRD 5.2.1): [Enhance Ability e Enlarge/Reduce](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Heroes' Feast](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). Referência editorial para os títulos em português: [Pocket DM](https://pocketdm.com.br/magias).
 
 A conferência estática confirma que as fichas mantêm os IDs e se limitam à 5.5e. A compilação Android, assinatura e geração dos artefatos da v1.99 ainda dependem da integração e execução do workflow.
+
+
+## 23. Revisão editorial e nomenclatura suplementar — 9 de dezembro de 2026
+
+**Base de comparação:** branch `main`, EDM2.0 v1.99 / versionCode 100. O workflow #305 da base terminou com sucesso. As alterações desta rodada estão isoladas na branch `fix/spell-library-content-audit-2026-12-09` e ainda dependem de integração e novo build.
+
+### Regras mecânicas acrescentadas
+
+Foi criado `withCompletedSupplementMechanics()`, aplicado ao catálogo antes da deduplicação de exibição. A rotina acrescenta resumos mecânicos individualizados a 18 registros de *Arcana Unleashed*:
+
+- Aura de Evasão (*Aura of Evasion*): emanação, Vantagem em salvaguardas de Destreza e efeitos em sucesso/falha.
+- Detonar (*Detonate*): salvaguarda inicial, explosão secundária e consequência quando o alvo morre na primeira explosão.
+- Distância Distorcida (*Distorted Distance*): esfera de 18 m, teste de Inteligência, terreno difícil e benefício alternativo para aliados.
+- Percepção Fraturada (*Fractured Awareness*): dano psíquico, penalidade em testes de d20 e repetição da salvaguarda.
+- Anel Relampejante (*Lightning Ring*): emanação de 3 m, gatilhos de dano e feixe de 18 m.
+- Momento de Presciência (*Moment of Prescience*): gatilhos para transformar um acerto inimigo em 1 ou uma falha própria em 20.
+- Lucubração de Mordenkainen (*Mordenkainen's Lucubration*): recuperação limitada de espaços de magia.
+- Lanterna Espiritual (*Spirit Lantern*): coleta e consumo de fragmentos de alma para efeitos diferentes.
+- Invocar Dinossauro (*Summon Dinosaur*): formas disponíveis e comando da criatura.
+- Lamento da Banshee (*Wail of the Banshee*): limite de alvos, dano, surdez e efeito letal contra criaturas enfraquecidas.
+- Ondas de Exaustão (*Waves of Exhaustion*): cone recorrente e acúmulo de Exaustão.
+- Instilar Dúvida (*Inflict Doubt*): penalidade a testes de d20 sem dano.
+- Sesta Mágica (*Catnap*), Drenar Vitalidade (*Enervation*), Dragão Ilusório (*Illusory Dragon*), Invulnerabilidade (*Invulnerability*), Inundação de Energia Negativa (*Negative Energy Flood*) e Murchar e Florescer (*Wither and Bloom*): regras detalhadas ou recuperação de informações mecânicas já publicadas para as mesmas magias em outras fontes.
+
+A revisão usa como referência o material oficial de *Arcana Unleashed* e o artigo de D&D Beyond sobre magias de alto círculo. As sínteses em português são resumos próprios; não substituem a leitura do texto integral da fonte. Referências: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/sources/dnd/au) e [Master the Weave: 12 New High-Level Spells from Arcana Unleashed](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from).
+
+### Normalização dos nomes
+
+O mapa `canonicalPtBrSpellNames` passa a conter **291 pares de nome inglês e nome PT-BR**. Foram acrescentadas equivalências para os registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*, além de correções de termos do SRD nas duas edições, preservando IDs e aliases pesquisáveis.
+
+Entre os ajustes relevantes estão Celeridade (*Haste*), Contramagia (*Counterspell*), Convocar Relâmpagos (*Call Lightning*), Círculo de Teleporte (*Teleportation Circle*), Âncora Planar (*Planar Binding*), Portal (*Gate*), Transição Planar (*Plane Shift*), Forma Etérea (*Etherealness*), Rajada Prismática (*Prismatic Spray*), Inverter a Gravidade (*Reverse Gravity*), Bolha Ácida (*Acid Splash*), Leque Cromático (*Color Spray*), Chuva de Meteoros (*Meteor Swarm*), Névoa Mortal (*Cloudkill*), Malogro (*Blight*) e Muralha de Energia (*Wall of Force*).
+
+A referência de nomenclatura é o glossário comunitário/editorial do Pocket DM; esses títulos em português não são apresentados como traduções oficiais licenciadas pela Wizards of the Coast. Os nomes originais continuam disponíveis para pesquisa. Referência: [Pocket DM — Glossário de Magias](https://pocketdm.com.br/magias).
+
+### Limite de cobertura desta rodada
+
+O catálogo contém 33 declarações de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn*. Esta rodada acrescenta 18 regras próprias em *Arcana Unleashed* e pares inglês/PT-BR para os dois conjuntos. Permanecem declarações suplementares sem regra própria individualizada, especialmente em *Forgotten Realms: Heroes of Faerûn*. Algumas podem herdar campos de outra declaração da mesma magia durante a deduplicação; isso não substitui a comparação individual com a fonte original.
+
+Os 215 marcadores genéricos de classes e as 92 instruções genéricas de níveis superiores continuam cobertos pelos mapeamentos existentes. A cobertura integral dos suplementos e a remoção dos duplicados na fonte Kotlin continuam pendentes.
+
+### Validação
+
+- A alteração foi preparada em `fix/spell-library-content-audit-2026-12-09`, sem modificar a `main` nesta etapa.
+- O workflow #305 da `main` anterior passou; ainda é necessário executar a CI desta atualização depois da integração.
+- Ainda não há confirmação de teste funcional em dispositivo físico ou emulador.
