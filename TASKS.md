@@ -346,3 +346,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Proteger os 17 IDs 2014 auditados e as correções mecânicas por assertions.
 - [ ] Concluir CI Android, verificação de assinatura e empacotamento do APK/projeto-fonte.
 - [ ] Fazer teste funcional no aplicativo e cotejo editorial literal com as fontes licenciadas/erratas.
+
+
+### Diagnóstico CI — correção do parâmetro de progressão de Banimento
+
+- [x] Identificar a falha de compilação `No parameter with name 'up' found` na chamada 2014 de Banimento.
+- [x] Corrigir o argumento para `higher`, conforme a assinatura do helper Kotlin.
+- [x] Confirmar por varredura que as chamadas catalogadas não possuem outros argumentos nomeados incompatíveis com os helpers locais.
+- [x] Acrescentar assertion CI que protege o parâmetro `higher` de Banimento.
+- [ ] Executar e aprovar um novo build Android no commit atual; os workflows 48373573961 e 48373828854 falharam em commits anteriores à correção.
