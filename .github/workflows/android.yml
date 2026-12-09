@@ -243,7 +243,8 @@ jobs:
           grep -Fq 'higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."' "$SPELLS" || { echo "::error::Parâmetro/escala de Banimento 2014 incorreto ou ausente"; exit 1; }
           grep -Fq 'Com espaço de 9º círculo, a duração da Concentração passa a 8 horas' "$SPELLS" || { echo "::error::Progressão de Dominar Monstro ausente"; exit 1; }
           grep -Fq 'Globo de Invulnerabilidade",6,"Abjuração","1 ação","Pessoal"' "$SPELLS" || { echo "::error::Ficha 2014 de Globo de Invulnerabilidade ausente"; exit 1; }
-          grep -Fq 'Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m' "$SPELLS" || { echo "::error::Ataque de objeto animado ausente"; exit 1; }          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
+          grep -Fq 'Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m' "$SPELLS" || { echo "::error::Ataque de objeto animado ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
           done
