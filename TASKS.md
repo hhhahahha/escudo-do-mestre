@@ -146,3 +146,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Proteger os sete overrides com assertions no workflow.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
 - [ ] Continuar a revisão individual dos demais suplementos.
+
+
+## Rodada 21 — revisão individual de Acquisitions Incorporated (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as sete magias AI.
+- [x] Conferir lista de classes tradicional do suplemento.
+- [x] Completar a regra geral de componentes de realeza e taxas específicas.
+- [x] Corrigir alvos, raios, salvaguardas, ataques, efeitos e progressões.
+- [x] Adicionar assertions do workflow para os sete overrides.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
