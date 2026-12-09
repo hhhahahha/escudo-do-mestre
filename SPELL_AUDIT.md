@@ -1155,10 +1155,21 @@ Fontes oficiais consultadas: [Desintegrar](https://www.dndbeyond.com/sources/dnd
 
 Esta seção registra a fotografia da branch integration/supplement-audit-main-2026-12-09, não altera os resultados históricos documentados nas seções anteriores.
 
-- A varredura das declarações Kotlin s(...)/sp(...) encontrou 867 chamadas de catálogo e nenhum ID repetido.
+- A varredura global da fonte atual encontrou 872 declarações Kotlin s(...)/sp(...) e 872 IDs únicos, sem IDs repetidos.
 - Foram consolidadas as 12 declarações redundantes restantes da biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água.
 - As correções mecânicas incluíram a duração sem Concentração de Globo de Invulnerabilidade, os testes contestados de Telecinese, os efeitos de cerco e sustentação de Muralha de Pedra, a salvaguarda e cegueira de Raio Solar, as áreas de Tempestade de Fogo, a progressão de Dominar Monstro e o limite de distância de Parar o Tempo.
 - Animar Objetos agora apresenta estatísticas por tamanho e não recebe uma regra de aumento de alvos por nível de espaço, que não existe no texto de 2014. A ficha também registra o retorno à forma de objeto e a transferência do dano excedente.
 - O workflow Android executa uma verificação global de IDs repetidos e assertions específicas para as 17 magias 2014 consolidadas ao longo das últimas rodadas.
-- O status de catálogo não substitui compilação nem testes no dispositivo. A PR #29 ainda depende da CI Android, da verificação de assinatura e do empacotamento dos artefatos.
+- O status de catálogo não substitui compilação nem testes no dispositivo. A PR #30 está aberta e mergeável, mas o head final ainda depende de uma execução real da CI Android, da verificação de assinatura e do empacotamento dos artefatos.
 - O cotejo editorial literal com exemplares licenciados e erratas, assim como o teste funcional no aplicativo, continua pendente.
+
+
+## 42. Varredura global de IDs únicos — 9 de dezembro de 2026
+
+A mesma rotina estática usada pelo workflow Android foi executada sobre a versão atual de `overlay/SpellLibrary.kt`. Resultado: **872 declarações de catálogo (`s(...)` e `sp(...)`) e 872 IDs únicos**, sem nenhum ID declarado mais de uma vez. A verificação cobre registros 2014, 2024 e suplementares.
+
+As duplicatas locais tratadas foram: 20 pares 5.5e identificados nas rodadas 30–33 e 17 fichas 2014 específicas tratadas nas rodadas 34–36. Os dados mecânicos exclusivos de cada edição foram preservados; as entradas 2014 e 2024 não foram fundidas.
+
+O workflow Android já contém a auditoria global para falhar se uma duplicata voltar a ser introduzida. O head atual da PR #30 ainda não possui uma execução de compilação Android, assinatura e empacotamento confirmada. A execução PR anterior reportada com falha utilizava um commit anterior à correção do parâmetro de progressão de Banimento; os eventos `push` subsequentes do branch de validação não criaram jobs. Não declarar a rodada validada por build até que uma execução de CI com job real conclua com sucesso.
+
+Permanecem pendentes os testes funcionais em aplicativo/dispositivo e o cotejo literal com exemplares licenciados e erratas.
