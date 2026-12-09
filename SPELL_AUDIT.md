@@ -1153,7 +1153,7 @@ Fontes oficiais consultadas: [Desintegrar](https://www.dndbeyond.com/sources/dnd
 
 ## Estado corrente da branch de integração — 9 de dezembro de 2026
 
-Esta seção registra a fotografia da branch integration/supplement-audit-main-2026-12-09, não altera os resultados históricos documentados nas seções anteriores.
+Esta seção registra a fotografia da branch validation/supplement-audit-current-2026-12-09, apresentada na PR #30 para main, e não altera os resultados históricos documentados nas seções anteriores.
 
 - A varredura global da fonte atual encontrou 872 declarações Kotlin s(...)/sp(...) e 872 IDs únicos, sem IDs repetidos.
 - Foram consolidadas as 12 declarações redundantes restantes da biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água.
@@ -1173,3 +1173,12 @@ As duplicatas locais tratadas foram: 20 pares 5.5e identificados nas rodadas 30�
 O workflow Android já contém a auditoria global para falhar se uma duplicata voltar a ser introduzida. O head atual da PR #30 ainda não possui uma execução de compilação Android, assinatura e empacotamento confirmada. A execução PR anterior reportada com falha utilizava um commit anterior à correção do parâmetro de progressão de Banimento; os eventos `push` subsequentes do branch de validação não criaram jobs. Não declarar a rodada validada por build até que uma execução de CI com job real conclua com sucesso.
 
 Permanecem pendentes os testes funcionais em aplicativo/dispositivo e o cotejo literal com exemplares licenciados e erratas.
+
+
+## 44. Estado de integração da PR #30 — 9 de dezembro de 2026
+
+A PR #29 foi encerrada como supersedida. A PR #30 é a única proposta aberta para integrar o trabalho na `main`. A varredura global encontrou 872 declarações de catálogo e 872 IDs únicos. O workflow contém auditoria estática global para impedir o retorno de IDs repetidos.
+
+A compilação Kotlin identificou anteriormente um argumento de progressão inválido na ficha Banimento 2014 (`up`); o código foi corrigido para `higher`, conforme a assinatura do helper `nextSpellBatch`. A execução de PR com falha usava o commit anterior à correção, e as execuções de push da branch de validação não criaram jobs. Consequentemente, o APK assinado e os artefatos do head final ainda não estão confirmados. A integração deve aguardar uma execução CI com job real e conclusão de sucesso.
+
+Também permanecem pendentes teste funcional em dispositivo/emulador e cotejo editorial literal com exemplares licenciados e erratas.
