@@ -355,3 +355,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Confirmar por varredura que as chamadas catalogadas não possuem outros argumentos nomeados incompatíveis com os helpers locais.
 - [x] Acrescentar assertion CI que protege o parâmetro `higher` de Banimento.
 - [ ] Executar e aprovar um novo build Android no commit atual; os workflows 48373573961 e 48373828854 falharam em commits anteriores à correção.
+
+## Conferência adicional com SRD 2014 — correções confirmadas
+
+- [x] Restaurar Concentração, até 1 minuto, em Globo de Invulnerabilidade 2014; a anotação anterior que removia Concentração estava incorreta.
+- [x] Remover o teste adicional para encerrar a cegueira em Raio Solar 2014; a condição termina no início do próximo turno do conjurador.
+- [x] Corrigir Dominar Monstro: controle total e preciso usa a ação do conjurador; a Reação própria só é gasta quando ele faz o alvo usar uma Reação.
+- [x] Confirmar que Terremoto 2014 é Evocação e manter separados os efeitos e a escola das versões 2014/2024.
+- [x] Completar a descrição 2014 de Terremoto com fissuras, dano a estruturas e consequências de desabamento.
+- [x] Adicionar assertions do workflow para Concentração de Globo, cegueira de Raio Solar e controle total de Dominar Monstro.
+- [ ] Obter uma execução Android verde após as alterações mais recentes.
+
+Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
