@@ -197,6 +197,15 @@ jobs:
           grep -Fq 'o baú a uma criatura em um plano de existência diferente do seu' "$SPELLS" || { echo "::error::Progressão planar de Mensageiro Veloz ausente"; exit 1; }
           grep -Fq 'uma chave de portal quebrada; consumida' "$SPELLS" || { echo "::error::Componente de Selo de Portal ausente"; exit 1; }
           grep -Fq 'folha fina de chumbo' "$SPELLS" || { echo "::error::Barreira de Sentir Portais ausente"; exit 1; }
+          # Exigir regras individualizadas para todas as 33 magias de Arcana Unleashed.
+          for spell_id in supp-au-battlefamiliar supp-au-disruptivetune supp-au-duelingground supp-au-entrancingmirrors supp-au-festeringblast supp-au-graveground supp-au-hindsight supp-au-ironbody supp-au-reweavefate supp-au-summonplant supp-au-uncertainfooting supp-au-visionofelapsingeons supp-au-zoneofamicability; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Arcana Unleashed ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Familiar de Batalha' "$SPELLS" || { echo "::error::Bloco do Familiar de Batalha ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Vegetal' "$SPELLS" || { echo "::error::Bloco do Espírito Vegetal ausente"; exit 1; }
+          grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
+          grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
+          grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
