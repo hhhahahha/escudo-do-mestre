@@ -263,3 +263,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
 - [ ] Prosseguir para outros grupos duplicados, preservando as diferenças entre as edições.
 - [ ] Fazer cotejo literal final com os livros licenciados e erratas.
+
+
+## Correção de preservação das magias personalizadas — 9 de dezembro de 2026
+
+- [x] Separar a chave de deduplicação por origem (catálogo oficial ou magia personalizada), evitando que uma magia personalizada com nome igual a uma magia oficial desapareça da lista.
+- [x] Ao salvar uma magia personalizada, expandir a própria entrada personalizada, e não a entrada oficial homônima.
+- [x] Adicionar verificações estáticas no workflow Android para proteger a separação entre as duas origens.
+- [ ] Aguardar a nova execução do workflow Android na PR #29 e confirmar APK/assinatura/artefatos.
+- [ ] Testar no aplicativo a criação, pesquisa, expansão, edição e exclusão de uma magia personalizada que tenha o mesmo nome de uma magia oficial.
