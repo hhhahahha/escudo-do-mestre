@@ -1188,3 +1188,8 @@ Correções adicionais verificadas em fonte oficial:
 As assertions de CI foram atualizadas para rejeitar a mistura entre essas edições. Fontes: [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection), [Sunburst 2024](https://www.dndbeyond.com/spells/2619123-sunburst).
 
 Estado estático: 867 chamadas de catálogo, 867 IDs únicos e zero duplicatas. Build Android atual e teste funcional em dispositivo continuam pendentes.
+
+
+## Correção de verificação — Ressurreição Verdadeira 2014 (9 de dezembro de 2026)
+
+A CI encontrou uma assertion textual que procurava “devolvendo-a à forma não-morta-viva”, embora a ficha 2014 já registrasse corretamente “se a criatura era Morta-Viva, restaura sua forma não-morta-viva”. O conteúdo mecânico foi preservado; a verificação foi alinhada ao texto existente para detectar ausência real da regra sem exigir uma frase diferente.
