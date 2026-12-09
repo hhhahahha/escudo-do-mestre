@@ -89,7 +89,8 @@ private data class LibrarySpell(
     val attack: String? = null,
     val mechanics: String? = null,
     val higherLevels: String? = null,
-    val englishName: String? = null
+    val englishName: String? = null,
+    val statBlock: String? = null
 )
 
 private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
@@ -1874,6 +1875,132 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     else -> this
 }
 
+
+private fun LibrarySpell.withTashaSummonStatBlocks(): LibrarySpell = when (id) {
+    "supp-tce-summonaberration" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Aberrante
+            Médio (aberração); CA 11 + nível do espaço (armadura natural); PV 40 + 10 por nível do espaço acima do 4º; deslocamento 9 m; voo 9 m (pairar, apenas Observador).
+            FOR 16 (+3) | DES 10 (+0) | CON 15 (+2) | INT 16 (+3) | SAB 10 (+0) | CAR 6 (−2).
+            Imunidade a dano: psíquico. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Subcomum Profundo; compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Regeneração (apenas Slaad): recupera 5 PV no início do turno se tiver ao menos 1 PV.
+            Aura Sussurrante (apenas Criatura Estelar): no início de cada turno do espírito, cada criatura a até 1,5 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha sofre 2d6 de dano psíquico. Não funciona se o espírito estiver Incapacitado.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Garras (apenas Slaad): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano cortante. Uma criatura atingida não recupera PV até o início do próximo turno do espírito.
+            Raio Ocular (apenas Observador): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+            Pancada Psíquica (apenas Criatura Estelar): ataque mágico corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+        """.trimIndent()
+    )
+    "supp-tce-summonbeast" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Bestial
+            Pequeno (besta); CA 11 + nível do espaço (armadura natural); PV 20 (Ar) ou 30 (Terra/Água) + 5 por nível do espaço acima do 2º; deslocamento 9 m; escalada 9 m (Terra), voo 18 m (Ar) ou natação 9 m (Água).
+            FOR 18 (+4) | DES 11 (+0) | CON 16 (+3) | INT 4 (−3) | SAB 14 (+2) | CAR 5 (−3).
+            Sentidos: visão no escuro 18 m; Percepção passiva 12. Idiomas: compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Sobrevoo (apenas Ar): não provoca ataques de oportunidade ao sair do alcance de uma criatura voando.
+            Táticas de Matilha (Terra e Água): tem Vantagem no ataque contra uma criatura se ao menos um aliado do espírito estiver a até 1,5 m do alvo e não estiver Incapacitado.
+            Respiração Aquática (apenas Água): só consegue respirar debaixo d'água.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Dilacerar: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 4 + nível do espaço de dano perfurante.
+        """.trimIndent()
+    )
+    "supp-tce-summoncelestial" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Celestial
+            Grande (celestial); CA 11 + nível do espaço (armadura natural), ou +2 adicionais na forma Defensor; PV 40 + 10 por nível do espaço acima do 5º; deslocamento 9 m; voo 12 m.
+            FOR 16 (+3) | DES 14 (+2) | CON 16 (+3) | INT 10 (+0) | SAB 14 (+2) | CAR 16 (+3).
+            Resistência a dano: radiante. Imunidade a condições: Enfeitiçado e Amedrontado. Sentidos: visão no escuro 18 m; Percepção passiva 12. Idiomas: Celestial; compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Arco Radiante (apenas Vingador): ataque à distância usando seu modificador de ataque mágico, alcance 45/180 m; acerto causa 2d6 + 2 + nível do espaço de dano radiante.
+            Maça Radiante (apenas Defensor): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano radiante. Depois, o celestial escolhe a si mesmo ou uma criatura que veja a até 3 m do alvo; o escolhido recebe 1d10 PV temporários.
+            Toque Curativo (1/dia): toca outra criatura, que recupera magicamente 2d8 + nível do espaço PV.
+        """.trimIndent()
+    )
+    "supp-tce-summonconstruct" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Construto
+            Médio (construto); CA 13 + nível do espaço (armadura natural); PV 40 + 15 por nível do espaço acima do 4º; deslocamento 9 m.
+            FOR 18 (+4) | DES 10 (+0) | CON 18 (+4) | INT 14 (+2) | SAB 11 (+0) | CAR 5 (−3).
+            Resistência a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Incapacitado, Paralisado, Petrificado e Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Corpo Aquecido (apenas Metal): uma criatura que toque o construto ou o acerte com ataque corpo a corpo a até 1,5 m sofre 1d10 de dano de fogo.
+            Letargia Pétrea (apenas Pedra): quando uma criatura que o construto possa ver começa o turno a até 3 m dele, o construto pode forçá-la a fazer salvaguarda de Sabedoria contra sua CD de magia. Em falha, ela não pode usar Reações e tem o deslocamento reduzido à metade até o início do próximo turno.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Pancada: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 4 + nível do espaço de dano contundente.
+            Reação — Chicote Furioso (apenas Argila): quando sofre dano, faz um ataque de Pancada contra uma criatura aleatória a até 1,5 m. Se não houver criatura ao alcance, move-se até metade do deslocamento em direção a um inimigo que veja, sem provocar ataques de oportunidade.
+        """.trimIndent()
+    )
+    "supp-tce-summonelemental" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Elemental
+            Médio (elemental); CA 11 + nível do espaço (armadura natural); PV 50 + 10 por nível do espaço acima do 4º; deslocamento 12 m; escavação 12 m (Terra), voo 12 m com pairar (Ar) ou natação 12 m (Água).
+            FOR 18 (+4) | DES 15 (+2) | CON 17 (+3) | INT 4 (−3) | SAB 10 (+0) | CAR 16 (+3).
+            Resistências a dano: ácido (Água); elétrico e trovejante (Ar); perfurante e cortante (Terra). Imunidades a dano: venenoso; fogo (Fogo). Imunidade a condições: Exaustão, Amedrontado, Paralisado, Petrificado, Envenenado e Inconsciente. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Primordial; compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Forma Amorfa (Ar, Fogo e Água): consegue atravessar um espaço de até 2,5 cm de largura sem se espremer.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Pancada: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 4 + nível do espaço de dano contundente (Ar, Terra e Água) ou de fogo (Fogo).
+        """.trimIndent()
+    )
+    "supp-tce-summonfey" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Feérico
+            Pequeno (feérico); CA 12 + nível do espaço (armadura natural); PV 30 + 10 por nível do espaço acima do 3º; deslocamento 12 m.
+            FOR 13 (+1) | DES 16 (+3) | CON 14 (+2) | INT 14 (+2) | SAB 11 (+0) | CAR 16 (+3).
+            Imunidade a condições: Enfeitiçado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Silvestre; compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Espada Curta: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d6 + 3 + nível do espaço de dano perfurante e 1d6 de dano de força.
+            Ação Bônus — Passo Feérico: teleporta-se magicamente até 9 m para um espaço desocupado que possa ver e aplica o efeito da emoção escolhida:
+            Furioso: tem Vantagem na próxima jogada de ataque que fizer antes do fim do turno.
+            Alegre: força uma criatura que veja a até 3 m a fazer salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Enfeitiçada por você e pelo feérico por 1 minuto ou até sofrer dano.
+            Travesso: cria escuridão mágica em um cubo de 1,5 m situado a até 1,5 m do feérico; ela dura até o fim do próximo turno dele.
+        """.trimIndent()
+    )
+    "supp-tce-summonfiend" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Ínfero
+            Grande (ínfero); CA 12 + nível do espaço (armadura natural); PV 50 (Demônio), 40 (Diabo) ou 60 (Yugoloth) + 15 por nível do espaço acima do 6º; deslocamento 12 m; escalada 12 m (Demônio) ou voo 18 m (Diabo).
+            FOR 13 (+1) | DES 16 (+3) | CON 15 (+2) | INT 10 (+0) | SAB 10 (+0) | CAR 16 (+3).
+            Resistência a dano: fogo. Imunidade a dano: venenoso. Imunidade a condições: Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Abissal e Infernal; telepatia 18 m. Bônus de Proficiência: igual ao seu.
+            Morte Explosiva (apenas Demônio): quando o ínfero chega a 0 PV ou a magia termina, explode. Cada criatura a até 3 m faz salvaguarda de Destreza contra sua CD de magia; em falha sofre 2d10 + nível do espaço de dano de fogo, ou metade em sucesso.
+            Visão Diabólica (apenas Diabo): escuridão mágica não prejudica sua visão no escuro.
+            Resistência à Magia: tem Vantagem nas salvaguardas contra magias e outros efeitos mágicos.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Mordida (apenas Demônio): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d12 + 3 + nível do espaço de dano necrótico.
+            Garras (apenas Yugoloth): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano cortante. Depois do ataque, acerte ou erre, teleporta-se até 9 m para um espaço desocupado que veja.
+            Arremessar Chamas (apenas Diabo): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 2d6 + 3 + nível do espaço de dano de fogo. Um objeto inflamável que não esteja sendo vestido ou carregado também pega fogo.
+        """.trimIndent()
+    )
+    "supp-tce-summonshadowspawn" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito das Sombras
+            Médio (monstruosidade); CA 11 + nível do espaço (armadura natural); PV 35 + 15 por nível do espaço acima do 3º; deslocamento 12 m.
+            FOR 13 (+1) | DES 16 (+3) | CON 15 (+2) | INT 4 (−3) | SAB 10 (+0) | CAR 16 (+3).
+            Resistência a dano: necrótico. Imunidade a condições: Amedrontado. Sentidos: visão no escuro 36 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Frenesi do Terror (apenas Fúria): tem Vantagem nas jogadas de ataque contra criaturas Amedrontadas.
+            Peso da Tristeza (apenas Desespero): uma criatura, exceto você, que comece o turno a até 1,5 m do espírito tem seu deslocamento reduzido em 6 m até o início do próximo turno dela.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Mão Gélida: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d12 + 3 + nível do espaço de dano de frio.
+            Grito Aterrador (1/dia): cada criatura a até 9 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Amedrontada pelo espírito por 1 minuto. Pode repetir a salvaguarda ao fim de cada turno, encerrando o efeito em sucesso.
+            Ação Bônus — Furtividade Sombria (apenas Medo): enquanto estiver em penumbra ou escuridão, realiza a ação Esconder-se.
+        """.trimIndent()
+    )
+    "supp-tce-summonundead" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Morto-Vivo
+            Médio (morto-vivo); CA 11 + nível do espaço (armadura natural); PV 30 (Fantasmagórico/Pútrido) ou 20 (Esquelético) + 10 por nível do espaço acima do 3º; deslocamento 9 m; voo 12 m com pairar (Fantasmagórico).
+            FOR 12 (+1) | DES 16 (+3) | CON 15 (+2) | INT 4 (−3) | SAB 10 (+0) | CAR 9 (−1).
+            Imunidades a dano: necrótico e venenoso. Imunidade a condições: Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Bônus de Proficiência: igual ao seu.
+            Aura de Putrefação (apenas Pútrido): qualquer criatura, exceto você, que comece o turno a até 1,5 m do espírito faz salvaguarda de Constituição contra sua CD de magia; em falha, fica Envenenada até o início do próximo turno dela.
+            Passagem Incorpórea (apenas Fantasmagórico): atravessa criaturas e objetos como se fossem terreno difícil. Se terminar o turno dentro de um objeto, é deslocado para o espaço desocupado mais próximo e sofre 1d10 de dano de força para cada 1,5 m percorrido.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Toque Mortal (apenas Fantasmagórico): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano necrótico. O alvo faz salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Amedrontado pelo morto-vivo até o fim do próximo turno dele.
+            Raio Sepulcral (apenas Esquelético): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 2d4 + 3 + nível do espaço de dano necrótico.
+            Garra Apodrecida (apenas Pútrido): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d6 + 3 + nível do espaço de dano cortante. Se o alvo estiver Envenenado, faz salvaguarda de Constituição contra sua CD de magia; em falha, fica Paralisado até o fim do próximo turno dele.
+        """.trimIndent()
+    )
+    else -> this
+}
+
+
 private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
     val slug = id.removePrefix("supp-xge-")
     val verifiedClasses = when {
@@ -2511,7 +2638,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -5709,7 +5836,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                     spell.school.contains(search, true) || spell.classes.contains(search, true) ||
                     spell.description.contains(search, true) ||
                     listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
-                        spell.attack, spell.mechanics, spell.higherLevels).any { it.contains(search, true) })
+                        spell.attack, spell.mechanics, spell.higherLevels, spell.statBlock).any { it.contains(search, true) })
         }
     }
 
@@ -5894,6 +6021,11 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                 spell.mechanics?.takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(5.dp))
                     Text("Efeitos e regras", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(it, color = SpellInk, fontSize = 12.sp, lineHeight = 18.sp)
+                }
+                spell.statBlock?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(7.dp))
+                    Text("Bloco de Estatísticas", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Text(it, color = SpellInk, fontSize = 12.sp, lineHeight = 18.sp)
                 }
                 spell.higherLevels?.takeIf { it.isNotBlank() }?.let {
