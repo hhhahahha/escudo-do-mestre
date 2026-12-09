@@ -224,3 +224,10 @@ Foi corrigida na branch de integração da PR #29 uma colisão entre o catálogo
 A auditoria comparou os campos estruturados das duas declarações de Desintegrar, Inverter a Gravidade, Dominar Monstro, Terremoto e Tentáculos Negros. As regras, salvaguardas, áreas e progressões aplicáveis eram equivalentes. Foi preservada uma declaração canônica por ID e removida a cópia redundante.
 
 O workflow foi ampliado para exigir uma única chamada de catálogo do tipo `sp` para cada um desses IDs e nenhuma chamada secundária do tipo `s`. Esta etapa não altera a biblioteca 2014 nem declara a deduplicação de todo o catálogo concluída. O novo commit ainda depende de CI Android própria.
+
+
+## Atualização — terceira leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A terceira leva da limpeza removeu as declarações secundárias de Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais. As fichas remanescentes preservam os detalhes mecânicos mais extensos; foram incorporados os elementos que estavam apenas nas cópias redundantes: retorno ao plano de origem/ao plano de conjuração em Banimento, possibilidade de percepção do sensor em Clarividência e resposta limitada ao conhecimento da entidade em Comunhão.
+
+O workflow agora verifica que cada ID possui somente uma declaração e exige a presença desses detalhes. A limpeza geral de duplicatas permanece em andamento; as edições 2014 e 2024 não são fundidas.
