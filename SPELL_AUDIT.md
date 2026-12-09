@@ -690,3 +690,38 @@ Referências de consulta: [Estrela Negra](https://dnd5e.wikidot.com/spell:dark-s
 - [x] Componentes consumidos, CDs, progressões e efeitos por turno foram conferidos e preenchidos.
 - [x] Assertions do workflow adicionadas para proteger os 15 overrides e campos críticos.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 26. Revisão individual de Fizban's Treasury of Dragons — 9 de dezembro de 2026
+
+Esta rodada cobre as **sete magias FTD** que aparecem na biblioteca e as confere com as descrições e a tabela de classes do capítulo Dragon Magic.
+
+### Magias cotejadas
+
+- **Passada de Ashardalon** (*Ashardalon's Stride*): aumento de deslocamento de 6 m, ausência de Ataques de Oportunidade, dano de fogo por aproximação e progressão simultânea de deslocamento/dano.
+- **Transformação Dracônica** (*Draconic Transformation*): Visão às Cegas de 9 m, sopro em cone de 18 m, 6d8 de força com salvaguarda de Destreza e Voo de 18 m; componente material com valor mínimo de 500 PO.
+- **Escudo de Platina de Fizban** (*Fizban's Platinum Shield*): Meia Cobertura, Resistência aos cinco tipos elementais indicados pela fonte, Evasão, luz fraca e reposicionamento do campo como Ação Bônus; escama revestida de platina de 500 PO.
+- **Travessura de Nathair** (*Nathair's Mischief*): cubo de 6 m, movimento antes de cada rolagem e os quatro resultados do surto malicioso, com salvaguardas e condições separados.
+- **Lança Psíquica de Raulothim** (*Raulothim's Psychic Lance*): alvo visível ou nomeado, alcance de 36 m, salvaguarda de Inteligência, 7d6 psíquico, Incapacitado e progressão de dano.
+- **Gelo Restritivo de Rime** (*Rime's Binding Ice*): cone de 9 m, salvaguarda de Constituição, 3d8 frio, deslocamento 0 e ação para quebrar o gelo, com progressão.
+- **Invocar Espírito Dracônico** (*Summon Draconic Spirit*): família dracônica, iniciativa compartilhada, comando, resistência compartilhada, progressão e bloco de estatísticas incorporado ao campo de regras.
+
+### Resultado e metadados
+
+As sete entradas já possuíam os nomes ingleses/originais e as classes atribuídas na tabela de FTD. A auditoria confirma a tabela: Artífice, Patrulheiro, Feiticeiro e Mago para Passada de Ashardalon; Druida, Feiticeiro e Mago para Transformação Dracônica e Invocar Espírito Dracônico; Feiticeiro e Mago para Escudo de Platina e Gelo Restritivo; Bardo, Feiticeiro e Mago para Travessura de Nathair; Bardo, Feiticeiro, Bruxo e Mago para Lança Psíquica.
+
+### Limites que permanecem
+
+As sete descrições e o bloco do Espírito Dracônico foram comparados com a cópia de referência disponível do capítulo Dragon Magic. A cópia consultada não substitui uma revisão editorial diretamente na edição licenciada. O texto no catálogo é uma síntese/paráfrase em português, não uma transcrição integral.
+
+Referência de consulta: [Fizban's Treasury of Dragons — capítulo Dragon Magic, seção Spells](https://danvolodar.ru/files/Fizban%27s%20Treasury%20of%20Dragons_DnD%20Beyond%20rip.pdf#page=22).
+
+### Validação desta rodada
+
+- [x] 7 IDs FTD receberam regras individualizadas.
+- [x] Confirmadas as sete listas de classes contra a tabela do suplemento.
+- [x] Componentes materiais e valores mínimos identificados.
+- [x] Progressões por nível de espaço incluídas.
+- [x] Bloco de estatísticas do Espírito Dracônico incorporado à ficha.
+- [x] Assertions de regressão adicionadas ao workflow Android.
+- [ ] Executar CI Android após integração desta branch.
