@@ -221,9 +221,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Proteger todas as 33 magias de Arcana Unleashed com assertions do CI.
 - [x] Proteger as 19 magias FRHOF e Servo Homúnculo de Eberron com assertions do CI.
 - [x] Adicionar execução do workflow em pull requests para permitir validação da branch.
-- [ ] Executar e validar o build Android, assinatura e artefatos desta branch.
-- [ ] Integrar a branch de auditoria à branch-base após CI bem-sucedida.
-- [ ] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
+- [x] Executar e validar compilação, assinatura e artefatos da auditoria suplementar na branch de conteúdo (workflows 48368367763 e 48370105097).
+- [x] Integrar a PR #27 à branch-base de conteúdo após CI bem-sucedida.
+- [x] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
+- [ ] Integrar a consolidação à main após a CI mais recente da PR #29.
 
 
 ## Rodada 28 — blocos de estatísticas das nove invocações de Tasha (9 de dezembro de 2026)
@@ -233,8 +234,8 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
 - [x] Incluir escalonamento de CA/PV/dano, atributos, sentidos, resistências, imunidades, traços, ações e variantes de cada invocação.
 - [x] Adicionar assertions do workflow para os nove IDs, os nove títulos e a integração do novo campo.
-- [ ] Confirmar o novo build Android, assinatura e empacotamento após estes commits.
-- [ ] Integrar a PR #27 à branch-base depois da CI bem-sucedida.
+- [x] Confirmar o build Android, assinatura e empacotamento do lote de Tasha (workflow 48366134373).
+- [x] Integrar a PR #27 à branch-base de conteúdo.
 - [ ] Fazer cotejo editorial final com o exemplar licenciado de Tasha's Cauldron of Everything.
 
 
@@ -248,3 +249,17 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions do workflow para os três títulos, ND/XP e ações especiais.
 - [x] Confirmar compilação Kotlin, assinatura e empacotamento Android dos commits desta rodada (workflow 48368367763, sucesso).
 - [ ] Cotejar a tradução e os detalhes finais com o exemplar licenciado de Icewind Dale: Rime of the Frostmaiden.
+
+
+## Rodada 30 — consolidação de cinco duplicatas 5.5e (9 de dezembro de 2026)
+
+- [x] Consolidar as declarações repetidas de Nuvem Incendiária, Nevasca, Conjurar Elemental, Telecinese e Muralha de Pedra.
+- [x] Preservar as versões com dados mecânicos mais completos e remover as cópias parciais.
+- [x] Completar a regra de Nuvem Incendiária: esfera de 6 m, 10d8 de fogo, testes recorrentes limitados a uma vez por turno, movimento e dispersão por vento forte.
+- [x] Completar Telecinese com o uso de Ação Mágica, alvo Enorme ou menor, salvaguarda de Força, deslocamento, condição Contido e controle preciso de objetos.
+- [x] Completar Muralha de Pedra com dimensões, regra de cerco, suporte em pedra, painéis danificáveis e permanência após Concentração integral.
+- [x] Acrescentar o nome canônico inglês/PT-BR de Nuvem Incendiária.
+- [x] Adicionar assertions para exigir exatamente uma declaração de cada uma das cinco IDs.
+- [ ] Validar o novo commit em CI Android, assinatura e empacotamento.
+- [ ] Prosseguir para outros grupos duplicados, preservando as diferenças entre as edições.
+- [ ] Fazer cotejo literal final com os livros licenciados e erratas.
