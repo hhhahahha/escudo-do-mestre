@@ -1953,6 +1953,140 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Escolha uma criatura visível no alcance. Ela faz um teste de resistência de Carisma; em falha, fica Enfeitiçada e Incapacitada pela sua presença sobrenatural. Enquanto estiver afetada, se entrar a até 1,5 m de você ou terminar o turno nessa distância, sofre 4d8 de dano psíquico. O efeito dura enquanto você mantiver a Concentração, até o limite indicado pela magia."
     )
 
+
+    // Tasha's Cauldron of Everything — revisão individual das 21 entradas do catálogo.
+    "supp-tce-bladeofdisaster" -> copy(
+        areaOfEffect = "Fenda planar de cerca de 0,9 m em espaço desocupado visível a até 18 m",
+        damageOrHealing = "4d12 de dano de força por acerto; 12d12 em acerto crítico",
+        attack = "Até dois ataques mágicos corpo a corpo por ativação; crítico com resultado 18–20",
+        mechanics = "Você cria uma fenda planar em forma de lâmina, com cerca de 0,9 m, em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Bônus após mover a lâmina até 9 m para outro espaço desocupado visível, faça até dois ataques mágicos corpo a corpo contra criaturas, objetos soltos ou estruturas a até 1,5 m dela. Cada acerto causa 4d12 de dano de força. Um resultado 18, 19 ou 20 no d20 é acerto crítico e causa 12d12 de dano de força no total. A lâmina atravessa barreiras sem danificá-las."
+    )
+    "supp-tce-boomingblade" -> copy(
+        areaOfEffect = "Alvo a até 1,5 m; energia trovejante acompanha o alvo",
+        damageOrHealing = "Dano adicional de trovejante conforme o nível do personagem; veja a progressão",
+        attack = "Ataque corpo a corpo com uma arma usada na conjuração",
+        mechanics = "Você brandia a arma usada na conjuração e faz um ataque corpo a corpo com ela contra uma criatura a até 1,5 m. Em acerto, o alvo sofre os efeitos normais do ataque. Até o início do seu próximo turno, se o alvo se mover voluntariamente pelo menos 1,5 m, sofre dano trovejante adicional. O deslocamento involuntário não ativa esse dano."
+        ,higherLevels = "No 5º nível: +1d8 trovejante no ataque e 2d8 se o alvo se mover; no 11º nível: 2d8 no ataque e 3d8 ao se mover; no 17º nível: 3d8 no ataque e 4d8 ao se mover."
+    )
+    "supp-tce-dreamoftheblueveil" -> copy(
+        areaOfEffect = "Você e até oito criaturas voluntárias a até 6 m",
+        components = "V, S, M (um item mágico originário do mundo de destino ou uma criatura voluntária nascida nele)",
+        mechanics = "Você e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas e vivenciam visões de outro mundo do Plano Material. Se a magia completar toda a duração, cada participante atravessa uma cortina azul nas visões e é transportado física e mentalmente para esse mundo. Você precisa conhecer a existência do mundo de destino e possuir um item mágico originário dele; o destino será um local seguro a até 1,5 km de onde o item foi criado. Alternativamente, uma das criaturas afetadas pode ter nascido nesse mundo, e o destino será um local seguro a até 1,5 km do local de nascimento. Se um participante sofrer dano, a magia termina para ele e ele não é transportado. Se você sofrer dano, a magia termina para todos, sem transporte."
+    )
+    "supp-tce-greenflameblade" -> copy(
+        areaOfEffect = "Alvo principal a até 1,5 m; segundo alvo a até 1,5 m do primeiro",
+        damageOrHealing = "Dano de fogo no segundo alvo igual ao modificador de conjuração; dano adicional no ataque principal a partir do 5º nível",
+        attack = "Ataque corpo a corpo com uma arma usada na conjuração",
+        mechanics = "Você brandia a arma usada na conjuração e faz um ataque corpo a corpo contra uma criatura a até 1,5 m. Em acerto, o alvo sofre os efeitos normais do ataque, e você pode fazer chamas verdes saltarem para outra criatura à sua escolha que possa ver a até 1,5 m do primeiro alvo. A segunda criatura sofre dano de fogo igual ao seu modificador de habilidade de conjuração (mínimo de 1)."
+        ,higherLevels = "No 5º nível: o ataque principal causa +1d8 de fogo e o segundo alvo sofre 1d8 + modificador de conjuração; no 11º nível, os valores passam a 2d8 e 2d8 + modificador; no 17º nível, 3d8 e 3d8 + modificador."
+    )
+    "supp-tce-intellectfortress" -> copy(
+        areaOfEffect = "Uma criatura voluntária a até 9 m; alvos adicionais devem ficar a até 9 m uns dos outros",
+        damageOrHealing = "Resistência a dano psíquico",
+        savingThrow = "Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma",
+        mechanics = "Você protege a si mesmo ou uma criatura voluntária que possa ver no alcance. Enquanto mantiver a Concentração, o alvo tem Resistência a dano psíquico e Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 3º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
+    )
+    "supp-tce-lightninglure" -> copy(
+        areaOfEffect = "Uma criatura visível a até 4,5 m",
+        damageOrHealing = "1d8 de dano elétrico se o alvo terminar a puxada a até 1,5 m; aumenta por nível do personagem",
+        savingThrow = "Força; em falha, o alvo é puxado até 3 m em linha reta",
+        mechanics = "Você cria um chicote de energia elétrica contra uma criatura que possa ver a até 4,5 m. O alvo faz um teste de resistência de Força. Em falha, é puxado até 3 m em linha reta na sua direção; se terminar a puxada a até 1,5 m de você, sofre dano elétrico. Em sucesso, não é puxado nem sofre dano."
+        ,higherLevels = "O dano aumenta para 2d8 no 5º nível, 3d8 no 11º nível e 4d8 no 17º nível do personagem."
+    )
+    "supp-tce-mindsliver" -> copy(
+        damageOrHealing = "1d6 de dano psíquico; aumenta por nível do personagem",
+        savingThrow = "Inteligência; em falha, sofre dano e subtrai 1d4 do próximo teste de resistência",
+        mechanics = "Você lança uma farpa de energia psíquica contra uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e subtrai 1d4 do próximo teste de resistência que fizer antes do fim do seu próximo turno. Em sucesso, não sofre dano nem penalidade."
+        ,higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+    )
+    "supp-tce-spiritshroud" -> copy(
+        areaOfEffect = "Efeitos contra criaturas a até 3 m de você",
+        damageOrHealing = "1d8 de dano radiante, necrótico ou frio adicional por acerto; aumenta com espaços superiores",
+        mechanics = "Espíritos intangíveis e invulneráveis flutuam ao seu redor. Enquanto mantiver a Concentração, seus ataques causam 1d8 de dano adicional quando acertam uma criatura a até 3 m de você; ao conjurar, escolha dano radiante, necrótico ou frio. Uma criatura que sofra esse dano não pode recuperar pontos de vida até o início do seu próximo turno. Além disso, uma criatura à sua escolha que você possa ver e que comece o turno a até 3 m de você tem seu deslocamento reduzido em 3 m até o início do próximo turno dela.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano adicional aumenta em 1d8 para cada dois níveis do espaço acima do 3º."
+    )
+    "supp-tce-summonaberration" -> copy(
+        areaOfEffect = "Um espírito aberrante em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um tentáculo em conserva e um globo ocular em frasco incrustado de platina, no valor mínimo de 400 PO)",
+        mechanics = "Você invoca um espírito aberrante corpóreo em um espaço desocupado visível no alcance. Escolha a forma Observador, Slaad ou Criatura Estelar; a forma determina características do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Ele obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonbeast" -> copy(
+        areaOfEffect = "Um espírito bestial em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma pena, um tufo de pelo e uma cauda de peixe dentro de uma bolota dourada de no mínimo 200 PO)",
+        mechanics = "Você invoca um espírito bestial corpóreo em um espaço desocupado visível no alcance. Escolha um ambiente: Ar, Terra ou Água; ele determina características do bloco de estatísticas e a aparência animal do espírito. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summoncelestial" -> copy(
+        areaOfEffect = "Um espírito celestial em forma angelical em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um relicário dourado no valor mínimo de 500 PO)",
+        mechanics = "Você invoca um espírito celestial corpóreo em forma angelical em um espaço desocupado visível no alcance. Escolha a forma Vingador ou Defensor; a escolha determina o ataque do espírito no bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 6º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonconstruct" -> copy(
+        areaOfEffect = "Um espírito construto em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma caixa ornamentada de pedra e metal no valor mínimo de 400 PO)",
+        mechanics = "Você invoca o espírito de um construto corpóreo em um espaço desocupado visível no alcance. Escolha o material: Argila, Metal ou Pedra; ele determina características do bloco de estatísticas. A aparência pode ser a de um golem ou modron, à sua escolha. O construto é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonelemental" -> copy(
+        areaOfEffect = "Um espírito elemental em espaço desocupado visível a até 27 m",
+        components = "V, S, M (ar, uma pedrinha, cinzas e água dentro de frasco com detalhes dourados no valor mínimo de 400 PO)",
+        mechanics = "Você invoca um espírito elemental corpóreo em um espaço desocupado visível no alcance. Escolha Ar, Terra, Fogo ou Água; a escolha determina características do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonfey" -> copy(
+        areaOfEffect = "Um espírito feérico em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma flor dourada no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito feérico corpóreo em um espaço desocupado visível no alcance. Escolha um estado de espírito: Furioso, Alegre ou Travesso; ele determina uma das características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonfiend" -> copy(
+        areaOfEffect = "Um espírito ínfero em espaço desocupado visível a até 27 m",
+        components = "V, S, M (sangue de humanoide dentro de frasco de rubi no valor mínimo de 600 PO)",
+        mechanics = "Você invoca um espírito ínfero corpóreo em um espaço desocupado visível no alcance. Escolha Demônio, Diabo ou Iugolote; a escolha determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 7º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonshadowspawn" -> copy(
+        areaOfEffect = "Um espírito das sombras em espaço desocupado visível a até 27 m",
+        components = "V, S, M (lágrimas dentro de frasco de cristal no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito sombrio corpóreo em um espaço desocupado visível no alcance. Escolha uma emoção: Fúria, Desespero ou Medo; ela determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonundead" -> copy(
+        areaOfEffect = "Um espírito morto-vivo em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um crânio dourado no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito morto-vivo corpóreo em um espaço desocupado visível no alcance. Escolha a forma Fantasmagórica, Pútrida ou Esquelética; ela determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-swordburst" -> copy(
+        areaOfEffect = "Emanação de 1,5 m centrada em você",
+        damageOrHealing = "1d6 de dano de força; aumenta por nível do personagem",
+        savingThrow = "Destreza; falha: sofre o dano; sucesso: nenhum dano",
+        mechanics = "Lâminas espectrais formam um círculo momentâneo ao seu redor. Cada outra criatura a até 1,5 m de você faz um teste de resistência de Destreza; em falha, sofre dano de força. Em sucesso, não sofre dano."
+        ,higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+    )
+    "supp-tce-tashascausticbrew" -> copy(
+        areaOfEffect = "Linha de 9 m de comprimento e 1,5 m de largura, emanando de você",
+        components = "V, S, M (um pouco de alimento podre)",
+        damageOrHealing = "2d4 de dano ácido no início de cada turno do alvo coberto; aumenta com espaço superior",
+        savingThrow = "Destreza; falha: fica coberto de ácido",
+        mechanics = "Um jato de ácido emana de você em uma linha de 9 m por 1,5 m. Cada criatura na linha faz um teste de resistência de Destreza. Em falha, fica coberta de ácido pela duração ou até que uma criatura use uma ação para raspar ou lavar o ácido dela ou de outra criatura. Uma criatura coberta sofre 2d4 de dano ácido no início de cada um dos seus turnos. Em sucesso, não fica coberta nem sofre dano.",
+        higherLevels = "O dano aumenta em 2d4 por nível do espaço acima do 1º."
+    )
+    "supp-tce-tashasmindwhip" -> copy(
+        damageOrHealing = "3d6 de dano psíquico; metade em sucesso na salvaguarda",
+        savingThrow = "Inteligência; falha: perde a Reação e deve escolher entre movimento, ação ou Ação Bônus no próximo turno",
+        mechanics = "Você ataca psiquicamente uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência. Em falha, sofre 3d6 de dano psíquico, não pode realizar Reações até o fim do próximo turno dele e, no próximo turno, deve escolher entre realizar movimento, uma ação ou uma Ação Bônus, podendo fazer somente uma dessas opções. Em sucesso, sofre metade do dano e não sofre os demais efeitos.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º. As criaturas escolhidas devem ficar a até 9 m umas das outras."
+    )
+    "supp-tce-tashasotherworldlyguise" -> copy(
+        components = "V, S, M (um objeto gravado com o símbolo dos Planos Exteriores, no valor mínimo de 500 PO)",
+        damageOrHealing = "Imunidade a dano de fogo e veneno (Planos Inferiores) ou radiante e necrótico (Planos Superiores)",
+        mechanics = "Escolha a magia dos Planos Inferiores ou dos Planos Superiores e transforme-se. Enquanto durar, você recebe imunidade a dano de fogo e veneno e à condição Envenenado (Planos Inferiores), ou imunidade a dano radiante e necrótico e à condição Enfeitiçado (Planos Superiores). Asas espectrais concedem Deslocamento de Voo de 12 m. Você recebe +2 na CA; seus ataques com armas são mágicos e podem usar seu modificador de habilidade de conjuração no lugar de Força ou Destreza nas jogadas de ataque e dano. Ao realizar a ação Atacar, pode fazer dois ataques em vez de um, salvo se já tiver um recurso como Ataque Extra que permita mais de um ataque."
+    )
+
     else -> this
 }
 
