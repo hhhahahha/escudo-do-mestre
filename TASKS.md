@@ -45,7 +45,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [ ] Continuar a revisão editorial da biblioteca 5.5e, confrontando classes, componentes, descrição, efeitos, exceções e progressões com as fontes de 2024.
 - [ ] Planejar e implementar a biblioteca oficial como pacote compacto opcional: download sob demanda, leitura offline, verificação de versão/hash, atualização atômica e remoção sem apagar magias personalizadas.
 - [ ] Separar os dados da biblioteca 5.5e do Kotlin/APK; validar tamanho real do pacote e testar download, falha de rede, atualização e remoção antes de publicar.
-- [ ] Remover 50 declarações redundantes na fonte 5e e 48 na fonte 5.5e, preservando dados completos e diferenças entre edições.
+- [x] Remover as declarações duplicadas de catálogo: a auditoria estática atual encontrou 872 declarações e 872 IDs únicos, sem duplicatas nas bibliotecas 2014, 2024 ou suplementares.
 - [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion*, separando o conteúdo crossover.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
 - [ ] Instalar e testar o APK em dispositivo ou emulador.
@@ -346,3 +346,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Proteger os 17 IDs 2014 auditados e as correções mecânicas por assertions.
 - [ ] Concluir CI Android, verificação de assinatura e empacotamento do APK/projeto-fonte.
 - [ ] Fazer teste funcional no aplicativo e cotejo editorial literal com as fontes licenciadas/erratas.
+
+
+## Rodada 37 — varredura global de duplicatas e consolidação final da branch (9 de dezembro de 2026)
+
+- [x] Executar a mesma auditoria estática do workflow sobre todos os construtores de catálogo `s(...)` e `sp(...)`.
+- [x] Confirmar 872 declarações e 872 IDs únicos na fonte atual.
+- [x] Confirmar zero IDs declarados mais de uma vez entre as bibliotecas 2014, 2024 e os 230 registros suplementares.
+- [x] Consolidar as 12 fichas 2014 finais registradas na Rodada 36 e as 20 fichas 5.5e tratadas nas rodadas 30–33.
+- [x] Corrigir o argumento Kotlin de progressão de Banimento para corresponder à assinatura `higher` do helper.
+- [ ] Obter uma execução CI Android com job real sobre o head atual da PR #30, incluindo APK assinado e artefatos.
+- [ ] Testar a criação, pesquisa, expansão, edição e exclusão de magias personalizadas no aplicativo.
+- [ ] Fazer cotejo literal final com exemplares licenciados e erratas.
