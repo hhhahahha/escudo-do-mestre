@@ -164,6 +164,15 @@ jobs:
           test "$(grep -Fc 'Desafio: —. Bônus de Proficiência: igual ao seu.' "$SPELLS")" -eq 9 || { echo "::error::Os nove blocos TCE devem conter Desafio e Bônus de Proficiência"; exit 1; }
           grep -Fq 'statBlock: String? = null' "$SPELLS" || { echo "::error::Campo estruturado dos blocos de estatísticas ausente"; exit 1; }
           grep -Fq 'withTashaSummonStatBlocks()' "$SPELLS" || { echo "::error::Aplicação dos blocos de invocação ao catálogo ausente"; exit 1; }
+          # Garantir que as cinco entradas repetidas da biblioteca 5.5e tenham uma única declaração canônica.
+          for spell_id in 55-nuvem-incendiaria 55-tempestade-granizo 55-conjurar-elemental 55-telecinese 55-muralha-pedra; do
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
+          done
+          grep -Fq '"55-nuvem-incendiaria" to ("Incendiary Cloud" to "Nuvem Incendiária")' "$SPELLS" || { echo "::error::Nome canônico de Nuvem Incendiária ausente"; exit 1; }
+          grep -Fq 'A nuvem se move 3 m para longe de você em uma direção à sua escolha' "$SPELLS" || { echo "::error::Movimento de Nuvem Incendiária incompleto"; exit 1; }
+          grep -Fq 'Cilindro de 6 m de raio e 12 m de altura' "$SPELLS" || { echo "::error::Dimensões de Nevasca ausentes"; exit 1; }
+          grep -Fq 'manipular uma ferramenta simples' "$SPELLS" || { echo "::error::Controle preciso de Telecinese ausente"; exit 1; }
+          grep -Fq '30 PV por 2,5 cm de espessura' "$SPELLS" || { echo "::error::Durabilidade dos painéis de Muralha de Pedra ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
