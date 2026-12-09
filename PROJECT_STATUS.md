@@ -276,3 +276,15 @@ A PR #29 continua aberta e mergeável. A validação final depende da execução
 Os workflows 48373573961 e 48373828854 passaram pela auditoria estática, mas falharam em compileReleaseKotlin por uma chamada de Banimento que usava `up` em vez de `higher`, nome aceito pela assinatura local de nextSpellBatch. Na versão atualmente consultada da branch, a chamada usa `higher`; uma varredura das chamadas de catálogo contra os parâmetros dos helpers locais não encontrou outros argumentos nomeados incompatíveis. Foi adicionada uma assertion ao workflow para proteger a forma correta.
 
 A causa foi corrigida no código atual, mas isso ainda não equivale a build aprovado: falta uma execução Android posterior à correção, incluindo assinatura e empacotamento.
+
+## Correção de regras após conferência com SRD 2014 (9 de dezembro de 2026)
+
+Uma segunda comparação com o texto oficial identificou três imprecisões introduzidas durante a rodada anterior e elas já foram corrigidas na biblioteca:
+- Globo de Invulnerabilidade mantém Concentração por até 1 minuto; a anotação que removia Concentração foi revertida.
+- Raio Solar cega até o início do próximo turno do conjurador, sem teste adicional para encerrar essa cegueira.
+- Dominar Monstro usa a ação do conjurador para assumir controle total e preciso. A Reação do conjurador só é necessária para fazer o alvo usar uma Reação.
+
+Terremoto 2014 foi conferido como Evocação e sua descrição foi completada com os efeitos específicos de fissuras e dano/colapso de estruturas. A versão 2024 continua como registro separado e não deve herdar a escola ou os efeitos da versão 2014.
+
+As assertions do workflow agora protegem essas três correções. A varredura local da biblioteca continua em 867 declarações e zero IDs repetidos. Ainda falta uma execução Android verde no commit atual; as execuções anteriores não validam essas correções posteriores.
+Fonte: D&D Beyond, Basic Rules 2014, seção de magias: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
