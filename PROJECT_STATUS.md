@@ -161,7 +161,7 @@ As alterações ainda aguardam integração e CI Android.
 
 A branch `audit/tashas-cauldron-individual-review-2026-12-09` agora inclui revisão individual de dez magias provenientes de *Guildmasters' Guide to Ravnica*, *Astral Adventurer's Guide*, *Icewind Dale: Rime of the Frostmaiden*, *Lost Laboratory of Kwalish* e *Planescape: Adventures in the Multiverse*. Os efeitos, componentes, condições, destinos, progressões e classes foram documentados, e o workflow protege os dez registros.
 
-Criar Magen ainda depende dos blocos de estatísticas separados de Demos, Galvan e Hypnos Magen. A branch não foi integrada e ainda não possui build Android confirmado.
+Criar Magen agora apresenta os blocos de Demos, Galvan e Hypnos Magen dentro da ficha da magia. A branch ainda não foi integrada à `main`.
 
 
 ## Continuidade da auditoria — fechamento de Arcana Unleashed
@@ -200,4 +200,4 @@ A ficha de **Criar Magen** agora apresenta, em uma seção de estatísticas pró
 
 A implementação reutiliza o campo opcional `statBlock` e o componente de exibição já criado para as nove invocações de Tasha. Assim, as três fichas são consultáveis ao expandir **Criar Magen**, sem uma nova tela de criaturas ou alteração da navegação principal. Assertions foram adicionadas ao workflow para exigir os três títulos, os valores de Desafio/XP e as ações especiais.
 
-Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. A compilação Android dos commits desta rodada ainda está em validação.
+Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. O workflow [48368367763](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48368367763) concluiu com sucesso: auditoria estática, compilação do APK assinado, verificação da assinatura e empacotamento do projeto-fonte.
