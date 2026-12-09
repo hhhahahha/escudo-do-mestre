@@ -117,3 +117,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Remover a segunda cópia do bloco de código em `overlay/SpellLibrary.kt`, preservando o catálogo completo com as 291 equivalências e as 20 regras suplementares.
 - [x] Verificar estaticamente que há somente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela.
 - [ ] Integrar a correção e executar novo build Android; verificar APK assinado e pacote-fonte.
+
+
+## Rodada 15 — completar magias FRHOF (9 de dezembro de 2026)
+
+- [x] Acrescentar regras mecânicas a Manto Lunar de Alustriel, Esferas Radiantes de Elminster, Maré da Ruína, Lança Prateada de Laeral, Escudo Cacofônico, Armadura da Morte, Canto Fúnebre e Sinostodweômero de Simbul.
+- [x] Preencher os campos estruturados de área, dano/cura, ataque e salvaguarda quando aplicáveis.
+- [x] Preservar as 291 equivalências PT-BR/inglês e as regras existentes de Arcana Unleashed.
+- [ ] Revisar as demais magias FRHOF contra o livro licenciado.
+- [ ] Integrar esta branch e confirmar compilação, assinatura e empacotamento do APK.
