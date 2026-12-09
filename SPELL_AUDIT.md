@@ -811,3 +811,47 @@ Referências de consulta: [The Book of Many Things — conteúdo oficial e estru
 - [x] O bloco de estatísticas do Espírito Ceifador foi incorporado à regra da magia.
 - [x] Assertions do workflow adicionadas para proteger as três fichas e o bloco.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 30. Revisão individual de dez magias de suplementos menores — 9 de dezembro de 2026
+
+Esta rodada cobre dez registros que apareciam no catálogo sem regra individualizada, provenientes de seis publicações suplementares.
+
+### Guildmasters' Guide to Ravnica
+- **Codificar Pensamentos** (*Encode Thoughts*): cria fio de pensamento transportável; pode codificar pensamentos que o conjurador esteja lendo e permite receber imediatamente o conteúdo ao segurar o fio. A magia é concedida pelo antecedente Agente Dimir, não por uma lista de classe geral.
+
+### Astral Adventurer's Guide
+- **Bolha de Ar** (*Air Bubble*): bolha de ar fresco em uma cabeça de criatura voluntária; exceção para criaturas com múltiplas cabeças; dois globos adicionais por nível de espaço acima do 2º.
+- **Criar Leme de Navegação** (*Create Spelljamming Helm*): transforma uma cadeira desocupada Grande ou menor em Leme de Spelljamming; haste de cristal de 5.000 PO consumida.
+
+### Icewind Dale: Rime of the Frostmaiden
+- **Criar Magen** (*Create Magen*): sequência de criação com mercúrio, boneca humana recheada e haste de cristal; escolha entre Demos, Galvan e Hypnos Magen; redução permanente do máximo de PV do conjurador igual ao ND da criatura, e obediência incondicional.
+- **Dedos Gélidos** (*Frost Fingers*): cone de 4,5 m, 2d8 de frio, salvaguarda de Constituição, congelamento de líquidos não mágicos e progressão de dano.
+
+### Lost Laboratory of Kwalish
+- **Bando de Familiares** (*Flock of Familiars*): três familiares do mesmo tipo, redução de um familiar se já houver um, telepatia/compartilhamento de sentidos em 1,6 km, entrega de magias de Toque e progressão.
+- **Mensageiro Veloz de Galder** (*Galder's Speedy Courier*): elemental do ar invulnerável, baú com interior de 0,9 m por lado, restrições sobre destinatário e abertura, devolução dos itens não retirados e transporte planar com espaço de 8º círculo.
+- **Torre de Galder** (*Galder's Tower*): dois andares, dimensões, sete configurações de cômodo, regras para mobiliário, expulsão segura de ocupantes, manutenção diária, permanência após um ano e andares adicionais.
+
+### Planescape: Adventures in the Multiverse
+- **Selo de Portal** (*Gate Seal*): cubo de 9 m, chave de portal quebrada consumida, fechamento de portais e falha de efeitos usados para entrar ou sair da área; permanência a partir do 6º círculo.
+- **Sentir Portais** (*Warp Sense*): detecção de portais ativos e inativos em 9 m, ação para estudar, teste CD 15 com atributo de conjuração, descoberta do plano e chave, bloqueio por barreiras específicas.
+
+### Metadados e validação
+
+Os dez registros já possuíam aliases e mapeamentos de classe. Codificar Pensamentos continua corretamente vinculado ao antecedente Agente Dimir. Os demais foram conferidos contra as respectivas listas de classes das fontes consultadas.
+
+Referências de consulta: [Encode Thoughts](https://dnd5e.wikidot.com/spell:encode-thoughts); [Air Bubble](https://dnd5e.wikidot.com/spell:air-bubble); [Create Spelljamming Helm](https://dnd5e.wikidot.com/spell:create-spelljamming-helm); [Create Magen](https://dnd5e.wikidot.com/spell:create-magen); [Frost Fingers](https://dnd5e.wikidot.com/spell:frost-fingers); [Flock of Familiars](https://dnd5e.wikidot.com/spell:flock-of-familiars); [Galder's Speedy Courier](https://fumble.krystianpinczak.com/compendium/spells/galder-s-speedy-courier/); [Galder's Tower](https://mgroot.eu/spells?spell=Galder%27s+Tower); [Gate Seal](https://dnd5e.wikidot.com/spell:gate-seal); [Warp Sense](https://dnd5e.wikidot.com/spell:warp-sense).
+
+### Limites desta rodada
+
+- **Criar Magen** aponta para três blocos de estatísticas de criaturas publicados separadamente. A magia agora registra a criação e as consequências para o conjurador, mas os blocos Demos/Galvan/Hypnos não foram incorporados à ficha de magia.
+- As referências de consulta públicas não substituem o texto licenciado das publicações. Os campos foram resumidos em português e permanecem sujeitos à conferência editorial final diretamente nos livros.
+
+### Validação desta rodada
+
+- [x] 10 IDs receberam regras individualizadas.
+- [x] Classes e requisitos de antecedentes mantidos.
+- [x] Componentes consumidos, destinos, áreas, barreiras e progressões conferidos.
+- [x] Assertions de regressão adicionadas para os dez overrides e pontos críticos.
+- [ ] Executar CI Android após integração desta branch.
