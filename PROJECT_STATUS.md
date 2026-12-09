@@ -240,3 +240,12 @@ A quarta leva consolidou cinco IDs adicionais: Explosão Solar, Ressurreição V
 Explosão Solar mantém o componente fogo/pedra solar e a regra de Constituição que reduz o dano à metade e evita a cegueira em sucesso. Ressurreição Verdadeira mantém água benta e diamantes consumidos, cura completa, restauração do corpo/membros e possibilidade de restaurar uma criatura que morreu-viva à forma não-morta-viva. Animar Objetos preserva o bloco detalhado de Objeto Animado e seu dano por tamanho; Animar Mortos preserva os comandos detalhados e a progressão; Encontrar Montaria recebe a fórmula de CA/PV e voo por nível do espaço junto de sua ficha completa.
 
 O workflow agora exige uma única declaração de cada ID e verifica detalhes críticos. A limpeza da biblioteca 5.5e foi concluída para os 20 pares identificados nesta auditoria de duplicações locais; ainda restam grupos duplicados na biblioteca 2014. O novo commit precisa concluir a CI Android antes de ser considerado validado.
+
+
+## Atualização — primeira leva de deduplicação da biblioteca 2014 (9 de dezembro de 2026)
+
+Foram consolidadas as duplicatas 2014 de Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais. As cópias redundantes foram removidas após comparar os campos e preservar/mesclar os detalhes mais completos.
+
+As regras foram cotejadas com o Basic Rules/SRD 5.1 oficial: Banimento ganhou o retorno correto do alvo e progressão; Piscar passou a refletir o retorno ao espaço escolhido e os limites de percepção/interação no Etéreo; Clarividência passou a usar 1,6 km e componentes de foco específicos; Comunhão recebeu o limite de conhecimento, respostas e chance cumulativa de não resposta; Conjurar Animais recebeu o comportamento completo, desaparecimento e progressão por espaços superiores.
+
+O workflow agora exige uma única declaração por ID e verifica os detalhes críticos. O build da consolidação prévia 5.5e (workflow 48372433496) passou; este lote 2014 ainda depende de CI própria.
