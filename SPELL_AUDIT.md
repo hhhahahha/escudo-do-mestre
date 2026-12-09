@@ -599,3 +599,53 @@ A revisão também substitui regras herdadas de edições anteriores quando o su
 - **Palavra de Poder: Dor (*Power Word Pain*):** o dano de força é aplicado mesmo a criaturas acima de 100 PV; a condição Enfeitiçado e as penalidades adicionais dependem do limite de PV.
 
 Esses valores foram conferidos com referências de regras da edição 2024 para *Arcana Unleashed*. As páginas de referência de terceiros não substituem a fonte licenciada; os resumos permanecem sujeitos a revisão editorial direta contra o livro. Referências de apoio: [Enervation — D20Hero](https://d20hero.online/2024/spells/enervation/), [Wither and Bloom — D20Hero](https://d20hero.online/2024/spells/wither-and-bloom/), [Negative Energy Flood — D&D 2024](https://dnd2024.wikidot.com/spell:negative-energy-flood) e [Power Word Pain — D20Hero](https://d20hero.online/2024/spells/power-word-pain/).
+
+
+## 24. Revisão individual de Tasha's Cauldron of Everything — 9 de dezembro de 2026
+
+Esta rodada cobre as **21 entradas identificadas no catálogo com prefixo `supp-tce-`**. Cada uma recebeu uma regra mecânica individual no helper, sem alterar os registros da biblioteca 2014 nem dados personalizados.
+
+### Magias cotejadas
+
+- **Lâmina do Desastre** (*Blade of Disaster*): dois ataques mágicos por ativação, dano de força, crítico com 18–20, dano crítico adicional, reposicionamento e passagem por barreiras.
+- **Lâmina Trovejante** (*Booming Blade*): ataque com arma, gatilho de movimento voluntário e progressão por nível de personagem.
+- **Sonho do Véu Azul** (*Dream of the Blue Veil*): participantes voluntários, inconsciência, requisito do mundo de destino, transporte e interrupção por dano.
+- **Lâmina de Chama Verde** (*Green-Flame Blade*): ataque principal, salto de fogo e progressão do dano nos dois alvos.
+- **Fortaleza Intelectual** (*Intellect Fortress*): resistência psíquica, Vantagem nas três salvaguardas mentais e alvos adicionais por espaço.
+- **Isca Relampejante** (*Lightning Lure*): salvaguarda de Força, puxão, distância necessária para causar dano e progressão do truque.
+- **Farpas Mentais** (*Mind Sliver*): salvaguarda de Inteligência, dano psíquico, penalidade de 1d4 na próxima salvaguarda e progressão.
+- **Sudário Espiritual** (*Spirit Shroud*): tipos de dano, distância, bloqueio de recuperação de PV, redução de deslocamento e escalonamento.
+- **Invocar Aberração** (*Summon Aberration*): formas Observador, Slaad e Criatura Estelar; comando, iniciativa, desaparecimento e progressão do bloco.
+- **Invocar Fera** (*Summon Beast*): ambientes Ar, Terra e Água; comando, iniciativa, desaparecimento e progressão do bloco.
+- **Invocar Celestial** (*Summon Celestial*): formas Vingador e Defensor; comando, iniciativa e progressão do bloco.
+- **Invocar Construto** (*Summon Construct*): materiais Argila, Metal e Pedra; aparência, comando, iniciativa e progressão do bloco.
+- **Invocar Elemental** (*Summon Elemental*): opções Ar, Terra, Fogo e Água; comando, iniciativa e progressão do bloco. O mapa de classes também registra a opção exclusiva de Água para o Bruxo do Patrono Abissal.
+- **Invocar Feérico** (*Summon Fey*): estados Furioso, Alegre e Travesso; comando, iniciativa e progressão do bloco.
+- **Invocar Ínfero** (*Summon Fiend*): formas Demônio, Diabo e Iugolote; comando, iniciativa e progressão do bloco.
+- **Invocar Criatura das Sombras** (*Summon Shadowspawn*): emoções Fúria, Desespero e Medo; comando, iniciativa e progressão do bloco.
+- **Invocar Morto-Vivo** (*Summon Undead*): formas Fantasmagórica, Pútrida e Esquelética; comando, iniciativa e progressão do bloco.
+- **Explosão de Espadas** (*Sword Burst*): emanação, salvaguarda de Destreza, dano de força e progressão do truque.
+- **Mistura Cáustica de Tasha** (*Tasha's Caustic Brew*): linha, salvaguarda, ácido persistente, ação para remover e progressão por espaço.
+- **Chicote Mental de Tasha** (*Tasha's Mind Whip*): salvaguarda de Inteligência, dano, bloqueio de Reação, escolha limitada de ações e alvos adicionais.
+- **Disfarce Sobrenatural de Tasha** (*Tasha's Otherworldly Guise*): escolha planar, imunidades, voo, bônus de CA, ataques mágicos e substituição do atributo de ataque/dano.
+
+### Metadados e nomes
+
+As 21 entradas já possuíam equivalência inglês/PT-BR e mapeamento de classes no catálogo. Foram completados os detalhes de componentes materiais e seus valores mínimos quando a magia os exige. Também foi explicitada a exceção de Invocar Elemental para o Bruxo do Patrono Abissal, restrita à forma Água.
+
+### Limites que permanecem
+
+- Os nove feitiços de invocação usam blocos de estatísticas próprios. Esta rodada registra suas escolhas, funcionamento, comando e progressão, mas **não incorpora os nove blocos completos de estatísticas ao visualizador**. Isso permanece como trabalho separado.
+- **Lâmina do Desastre** aparece também em *Forgotten Realms: Heroes of Faerûn* com uma versão mecânica de 2024. A rotina atual de deduplicação agrupa entradas pelo nome normalizado e combina o campo mais longo; portanto, a precedência visual entre a versão de Tasha e a reimpressão de 2024 precisa de uma decisão específica antes de considerar o caso resolvido no aplicativo.
+- As regras foram comparadas com referências públicas de consulta e com a documentação oficial de D&D Beyond sobre as magias de invocação. As páginas individuais de consulta são transcrições secundárias; o texto integral licenciado do livro não ficou disponível nesta revisão. Os resumos são paráfrases originais e não uma certificação editorial literal do livro.
+
+Referências de consulta: [D&D Beyond — Spell Spotlight: New Summoning Spells](https://www.dndbeyond.com/posts/924-spell-spotlight-new-summoning-spells-from-tashas); [Lâmina do Desastre](https://dnd5e.wikidot.com/spell:blade-of-disaster); [Lâmina Trovejante](https://dnd5e.wikidot.com/spell:booming-blade); [Sonho do Véu Azul](https://dnd5e.wikidot.com/spell:dream-of-the-blue-veil); [Lâmina de Chama Verde](https://dnd5e.wikidot.com/spell:green-flame-blade); [Fortaleza Intelectual](https://dnd5e.wikidot.com/spell:intellect-fortress); [Isca Relampejante](https://dnd5e.wikidot.com/spell:lightning-lure); [Farpas Mentais](https://dnd5e.wikidot.com/spell:mind-sliver); [Sudário Espiritual](https://dnd5e.wikidot.com/spell:spirit-shroud); páginas individuais de [invocação](https://dnd5e.wikidot.com/spells:optional); [Explosão de Espadas](https://dnd5e.wikidot.com/spell:sword-burst); [Mistura Cáustica de Tasha](https://dnd5e.wikidot.com/spell:tashas-caustic-brew); [Chicote Mental de Tasha](https://dnd5e.wikidot.com/spell:tashas-mind-whip); [Disfarce Sobrenatural de Tasha](https://dnd5e.wikidot.com/spell:tashas-otherworldly-guise).
+
+### Validação desta rodada
+
+- [x] 21 IDs TCE possuem regras individualizadas no helper.
+- [x] 21 equivalências inglês/PT-BR e mapeamentos de classe conferidos no código.
+- [x] Componentes materiais com preço ou objeto específico detalhados.
+- [x] Assertions do workflow adicionadas para impedir remoção acidental dos 21 overrides e de metadados críticos.
+- [ ] Executar CI Android depois que esta branch for integrada à sua branch-base.
+- [ ] Resolver a precedência entre as duas versões de Lâmina do Desastre e integrar os nove blocos de estatísticas de invocação.
