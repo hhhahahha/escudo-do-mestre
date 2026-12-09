@@ -113,3 +113,10 @@ A branch `fix/spell-review-1.99` corrige três registros comparados ao SRD 5.2.1
 A base `main` está em EDM2.0 v1.99 / versionCode 100; o workflow #305 concluiu com sucesso. A branch `fix/spell-library-content-audit-2026-12-09` acrescenta 18 regras mecânicas de *Arcana Unleashed* e amplia o mapa de nomes inglês/PT-BR para 291 pares, incluindo registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*. As mudanças preservam os IDs.
 
 A branch ainda aguarda integração e build próprio. As regras de outras magias de *Forgotten Realms: Heroes of Faerûn*, a cobertura integral dos suplementos e a limpeza das declarações duplicadas permanecem pendentes. Não declarar a biblioteca completa antes da comparação individual com as fontes oficiais e dos testes funcionais.
+
+
+## Continuidade da auditoria de suplementos — Tasha's Cauldron of Everything
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09`, baseada na branch de conteúdo `fix/spell-library-content-audit-2026-12-09`, acrescenta regras individualizadas às 21 entradas TCE do catálogo. Os metadados de nomes e classes foram conferidos, os componentes materiais foram detalhados e o workflow recebeu assertions para proteger os 21 overrides.
+
+A revisão ainda não está integrada nem possui build CI confirmado. Os nove blocos completos de estatísticas das magias de invocação não foram incorporados ao visualizador. Também permanece uma decisão de deduplicação para Lâmina do Desastre, que aparece com regras de Tasha e em uma reimpressão 2024 de FRHOF. As referências públicas permitem cotejo mecânico, mas não certificação literal contra o texto integral licenciado.
