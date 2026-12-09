@@ -210,3 +210,17 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Resolver a precedência da versão 2024 de Lâmina do Desastre sobre a ficha de Tasha.
 - [x] Adicionar assertions do workflow para os 20 registros e detalhes críticos.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 27 — fechamento do inventário de suplementos (9 de dezembro de 2026)
+
+- [x] Contar os 230 registros suplementares únicos por fonte.
+- [x] Confirmar 94 casos XGE individualizados no helper de dados verificados.
+- [x] Confirmar 15 D&D Beyond Drops com fichas mecânicas no lote próprio.
+- [x] Confirmar 121 overrides individualizados nos 14 outros grupos.
+- [x] Proteger todas as 33 magias de Arcana Unleashed com assertions do CI.
+- [x] Proteger as 19 magias FRHOF e Servo Homúnculo de Eberron com assertions do CI.
+- [x] Adicionar execução do workflow em pull requests para permitir validação da branch.
+- [ ] Executar e validar o build Android, assinatura e artefatos desta branch.
+- [ ] Integrar a branch de auditoria à branch-base após CI bem-sucedida.
+- [ ] Completar os blocos de estatísticas separados de Demos Magen, Galvan Magen e Hypnos Magen.
