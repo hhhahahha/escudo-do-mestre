@@ -329,3 +329,20 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar componentes elementais, aparição, comportamento, perda de controle e progressão de Conjurar Elemental.
 - [x] Adicionar assertions de uma declaração por ID e de detalhes críticos.
 - [ ] Validar CI Android, assinatura e empacotamento do commit atual.
+
+
+## Rodada 36 — conclusão da deduplicação local da biblioteca 2014 (9 de dezembro de 2026)
+
+- [x] Consolidar as 12 declarações secundárias restantes: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água.
+- [x] Manter uma única chamada canônica por ID, preservando a edição e a ficha mais completa.
+- [x] Corrigir Telecinese para teste de habilidade contestado, movimento, agarrão telecinético e manipulação de objetos.
+- [x] Corrigir Muralha de Pedra com empurrão, teste de escape do cerco, fusão/suporte em pedra e painéis danificáveis.
+- [x] Corrigir Globo de Invulnerabilidade para duração de 1 minuto sem Concentração e detalhar bloqueio por círculo.
+- [x] Completar Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo.
+- [x] Corrigir Tentáculos Negros para a condição Impedido e gatilhos de salvaguarda.
+- [x] Corrigir Animar Objetos com os perfis por tamanho, sem progressão inexistente por espaços superiores, e transferir o dano excedente ao objeto.
+- [x] Atualizar o componente de Imobilizar Monstro.
+- [x] Acrescentar auditoria global no workflow Android: falha se houver qualquer ID de catálogo declarado mais de uma vez.
+- [x] Proteger os 17 IDs 2014 auditados e as correções mecânicas por assertions.
+- [ ] Concluir CI Android, verificação de assinatura e empacotamento do APK/projeto-fonte.
+- [ ] Fazer teste funcional no aplicativo e cotejo editorial literal com as fontes licenciadas/erratas.
