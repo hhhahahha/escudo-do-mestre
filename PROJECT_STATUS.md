@@ -191,7 +191,7 @@ A branch `audit/tashas-cauldron-individual-review-2026-12-09` recebeu os nove bl
 
 O modelo `LibrarySpell` agora possui o campo opcional `statBlock`, renderizado em seção própria na ficha expandida e pesquisável junto dos demais dados. O campo é opcional e não altera registros personalizados anteriores. Os blocos incluem fórmulas de escalonamento, seis atributos, sentidos, idiomas, resistências/imunidades, traços, ações e variantes de forma.
 
-As verificações do workflow foram ampliadas para exigir os nove IDs e os nove títulos dos blocos. Os commits foram enviados à branch da PR #27; a confirmação da nova compilação Android, assinatura e empacotamento ainda está pendente. A PR permanece aberta e a `main` não foi alterada por esta rodada.
+As verificações do workflow foram ampliadas para exigir os nove IDs, nove títulos e os campos de Desafio e Bônus de Proficiência. A compilação Android, assinatura e empacotamento foram validados no workflow 48366134373. A PR #27 foi integrada à branch de conteúdo; a consolidação dessa branch com a main está na PR #29.
 
 
 ## Atualização — Demos, Galvan e Hypnos Magen (9 de dezembro de 2026)
@@ -201,3 +201,14 @@ A ficha de **Criar Magen** agora apresenta, em uma seção de estatísticas pró
 A implementação reutiliza o campo opcional `statBlock` e o componente de exibição já criado para as nove invocações de Tasha. Assim, as três fichas são consultáveis ao expandir **Criar Magen**, sem uma nova tela de criaturas ou alteração da navegação principal. Assertions foram adicionadas ao workflow para exigir os três títulos, os valores de Desafio/XP e as ações especiais.
 
 Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. O workflow [48368367763](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48368367763) concluiu com sucesso: auditoria estática, compilação do APK assinado, verificação da assinatura e empacotamento do projeto-fonte.
+
+
+## Atualização — limpeza de cinco duplicatas da biblioteca 5.5e (9 de dezembro de 2026)
+
+Na branch `integration/supplement-audit-main-2026-12-09`, foram consolidadas cinco entradas 5.5e que apareciam duas vezes em lotes diferentes: Nuvem Incendiária, Nevasca, Conjurar Elemental, Telecinese e Muralha de Pedra. Foram preservadas as versões com regras mais completas e removidas as declarações parciais.
+
+A mesma rodada corrigiu a ficha de Nuvem Incendiária, incluiu os efeitos de controle preciso de Telecinese e completou as dimensões, regras de cerco, suporte e resistência estrutural de Muralha de Pedra. O nome canônico em inglês e português de Nuvem Incendiária também foi incluído no mapa de pesquisa.
+
+As assertions do workflow agora exigem exatamente uma declaração de cada uma dessas cinco magias e verificam pontos críticos das regras. Esta é uma limpeza localizada; não significa que todas as duplicatas do catálogo foram removidas.
+
+A consolidação principal segue na PR #29. O workflow anterior da PR #29 (48370105097) passou na compilação e assinatura antes desta rodada; o novo commit, com a deduplicação e assertions adicionais, ainda precisa de CI própria.
