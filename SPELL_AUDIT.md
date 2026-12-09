@@ -1149,3 +1149,16 @@ Foram consolidadas cinco magias 2014, preservando uma declaração por ID e corr
 - [ ] Novo build Android, assinatura e empacotamento.
  
 Fontes oficiais consultadas: [Desintegrar](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Nuvem Incendiária](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Terremoto](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [Compulsão](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) e [Conjurar Elemental](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Os trechos relevantes estão nas descrições individuais da edição 2014.
+
+
+## Estado corrente da branch de integração — 9 de dezembro de 2026
+
+Esta seção registra a fotografia da branch integration/supplement-audit-main-2026-12-09, não altera os resultados históricos documentados nas seções anteriores.
+
+- A varredura das declarações Kotlin s(...)/sp(...) encontrou 867 chamadas de catálogo e nenhum ID repetido.
+- Foram consolidadas as 12 declarações redundantes restantes da biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água.
+- As correções mecânicas incluíram a duração sem Concentração de Globo de Invulnerabilidade, os testes contestados de Telecinese, os efeitos de cerco e sustentação de Muralha de Pedra, a salvaguarda e cegueira de Raio Solar, as áreas de Tempestade de Fogo, a progressão de Dominar Monstro e o limite de distância de Parar o Tempo.
+- Animar Objetos agora apresenta estatísticas por tamanho e não recebe uma regra de aumento de alvos por nível de espaço, que não existe no texto de 2014. A ficha também registra o retorno à forma de objeto e a transferência do dano excedente.
+- O workflow Android executa uma verificação global de IDs repetidos e assertions específicas para as 17 magias 2014 consolidadas ao longo das últimas rodadas.
+- O status de catálogo não substitui compilação nem testes no dispositivo. A PR #29 ainda depende da CI Android, da verificação de assinatura e do empacotamento dos artefatos.
+- O cotejo editorial literal com exemplares licenciados e erratas, assim como o teste funcional no aplicativo, continua pendente.
