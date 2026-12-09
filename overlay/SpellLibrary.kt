@@ -1230,6 +1230,65 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Você imbui uma criatura tocada com energia curativa mágica por 1 hora. Sempre que o alvo conjurar uma magia usando um espaço de magia, ele pode imediatamente rolar uma quantidade de Dados de Vida não gastos igual ao nível do espaço utilizado e recuperar pontos de vida iguais ao resultado total + seu modificador de habilidade de conjuração. Os Dados de Vida rolados são gastos."
     )
 
+
+    "supp-frhof-backlash" -> copy(
+        damageOrHealing = "Reduz o dano recebido em 4d6 + seu modificador de habilidade de conjuração; causa 4d6 de dano de força ao agressor",
+        savingThrow = "Constituição; metade do dano de força em sucesso",
+        mechanics = mechanics ?: "Você conjura esta magia como Reação quando sofre dano. Reduza o dano desencadeador em 4d6 + seu modificador de habilidade de conjuração. Se uma criatura a até 18 m causou o dano, você pode forçá-la a fazer um teste de resistência de Constituição; em falha, sofre 4d6 de dano de força, ou metade em sucesso."
+    )
+    "supp-frhof-bladeofdisaster" -> copy(
+        areaOfEffect = "Fenda planar de 90 cm; alcance de conjuração de 18 m",
+        damageOrHealing = "10d6 de dano de força por acerto",
+        attack = "Até dois ataques mágicos corpo a corpo por ativação; crítico com resultado 18–20 no d20",
+        mechanics = mechanics ?: "Você cria uma fenda planar em forma de lâmina, com cerca de 90 cm, em um espaço desocupado visível no alcance. Ao conjurar, faça até dois ataques mágicos corpo a corpo contra criaturas ou objetos a até 1,5 m da lâmina. Em acerto, causa 10d6 de dano de força. A jogada é um acerto crítico com resultado 18, 19 ou 20 no d20. Em turnos posteriores, como Ação Bônus, você pode mover a lâmina até 18 m para um espaço desocupado visível e repetir até dois ataques. A fenda atravessa barreiras magicamente criadas sem causar dano a elas, inclusive Muralha de Força."
+    )
+    "supp-frhof-conjureconstructs" -> copy(
+        areaOfEffect = "Grupo Médio de espíritos construtos em espaço desocupado visível no alcance",
+        damageOrHealing = "3d6 de dano de força ou 1d6 + modificador de conjuração em PV temporários",
+        savingThrow = "Destreza; metade do dano de força em sucesso",
+        mechanics = mechanics ?: "Você invoca espíritos ordenados e intangíveis que aparecem como um grupo Médio de modrons ou outros Constructos em um espaço desocupado que possa ver no alcance. Ao conjurar e, nos turnos seguintes, usando uma Ação Mágica, comande os espíritos a escolher uma criatura ou objeto visível a até 1,5 m deles e produzir um efeito: Força Mecânica, em que o alvo faz um teste de resistência de Destreza e sofre 3d6 de dano de força em falha ou metade em sucesso; ou Proteção Ordenada, em que o alvo recebe 1d6 + seu modificador de habilidade de conjuração em PV temporários. Quando você se desloca no seu turno, também pode mover os espíritos até 9 m para um espaço desocupado visível."
+    )
+    "supp-frhof-deryanshelpfulhomunculi" -> copy(
+        mechanics = mechanics ?: "Você invoca um grupo de espíritos auxiliares que permanece por 8 horas. Eles aparecem como homúnculos ou como outro Constructo à sua escolha, são Intangíveis e Invulneráveis e têm proficiência em Arcanismo e nas ferramentas de artesão usadas na conjuração. Se você estiver fabricando um item, os espíritos contam como um único assistente no processo e reduzem pela metade o tempo de fabricação."
+    )
+    "supp-frhof-elminsterselusion" -> copy(
+        mechanics = mechanics ?: "Proteções arcanas envolvem você enquanto mantiver a Concentração. Você tem Vantagem em testes de resistência contra magias e efeitos mágicos. Além disso, sempre que tiver sucesso em um teste de resistência contra uma magia ou efeito mágico que normalmente causaria metade do dano em um sucesso, você não sofre dano algum."
+    )
+    "supp-frhof-holystarofmystra" -> copy(
+        areaOfEffect = "Luz plena em 1,5 m e penumbra por mais 1,5 m",
+        damageOrHealing = "4d10 + modificador de conjuração de dano de força ou radiante",
+        attack = "Ataque mágico à distância como Ação Bônus; alcance de 36 m",
+        mechanics = mechanics ?: "Uma partícula luminosa flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Penumbra por mais 1,5 m. Enquanto a partícula existir, você tem Três Quartos de Cobertura. Quando conjura e, nos turnos seguintes, como Ação Bônus, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em acerto, causa 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Além disso, quando obtiver sucesso em uma salvaguarda contra uma magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie uma área de efeito, pode usar uma Reação para refletir a magia contra o conjurador original; ele faz a salvaguarda contra a magia usando a própria CD."
+    )
+    "supp-frhof-songalselementalsuffusion" -> copy(
+        areaOfEffect = "Emanação de 4,5 m centrada em você",
+        damageOrHealing = "2d6 de dano ácido, frio, fogo, elétrico ou trovejante",
+        savingThrow = "Destreza; metade do dano em sucesso",
+        mechanics = mechanics ?: "Ao conjurar, escolha ácido, frio, fogo, elétrico ou trovejante; você recebe Resistência a esse tipo de dano. Você também ganha Deslocamento de Voo de 9 m e pode pairar. Quando conjura e no início de cada um dos seus turnos seguintes, libera um pulso elemental em uma emanação de 4,5 m centrada em você. Cada criatura escolhida na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano do tipo escolhido e fica Caída; em sucesso, sofre apenas metade do dano."
+    )
+    "supp-frhof-spellfireflare" -> copy(
+        damageOrHealing = "2d10 de dano radiante por disparo",
+        attack = "Ataque mágico à distância; não concede benefício de Meia Cobertura ou Três Quartos de Cobertura",
+        mechanics = mechanics ?: "Você lança uma explosão de fogo mágico brilhante contra um alvo no alcance. Faça um ataque mágico à distância; o alvo não recebe benefício de Meia Cobertura nem de Três Quartos de Cobertura contra essa jogada. Em acerto, sofre 2d10 de dano radiante. A magia não exige teste de resistência."
+    )
+    "supp-frhof-spellfirestorm" -> copy(
+        areaOfEffect = "Cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance",
+        damageOrHealing = "4d10 de dano radiante",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = mechanics ?: "Você conjura uma coluna de Fogo Mágico em um cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance. A área emite Luz Plena. Cada criatura dentro dela quando surge, que entre nela pela primeira vez em um turno ou que termine o turno nela faz um teste de resistência de Constituição; sofre 4d10 de dano radiante em falha ou metade em sucesso. Cada criatura só faz esse teste uma vez por turno. Além disso, sempre que uma criatura conjurar uma magia dentro do cilindro, deve fazer um teste de Constituição; em falha, a magia se dissipa sem efeito e a ação, Ação Bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. Ao conjurar, você pode designar criaturas que não serão afetadas."
+    )
+    "supp-frhof-sylunesviper" -> copy(
+        damageOrHealing = "15 PV temporários; mordida causa 1d6 de dano de força",
+        attack = "Ataque mágico à distância com a serpente; alcance de 15 m",
+        mechanics = mechanics ?: "Uma serpente espectral cintilante envolve seu corpo por 1 hora. Você recebe 15 PV temporários; a magia termina antes se ficar sem esses PV temporários. Você ganha Deslocamento de Escalada igual ao seu deslocamento normal. Como Ação Mágica, pode fazer a serpente morder uma criatura a até 15 m: faça um ataque mágico à distância. Em acerto, causa 1d6 de dano de força, e o alvo fica Envenenado até o início do seu próximo turno. Enquanto estiver Envenenado por esta magia, o alvo também fica Incapacitado."
+    )
+    "supp-frhof-wardaway" -> copy(
+        components = "V, S, M (uma pequena mão de argila)",
+        damageOrHealing = "2d4 de dano de força",
+        savingThrow = "Constituição; Construtos e Mortos-Vivos têm sucesso automaticamente; metade do dano em sucesso",
+        mechanics = mechanics ?: "Você arremessa uma força mágica desorientadora contra uma criatura no alcance. O alvo faz um teste de resistência de Constituição; Construtos e Mortos-Vivos são automaticamente bem-sucedidos. Em falha, sofre 2d4 de dano de força, tem seu deslocamento reduzido à metade até o início do seu próximo turno e, no próximo turno, pode realizar apenas uma ação ou uma Ação Bônus, mas não ambas. Em sucesso, sofre apenas metade do dano."
+    )
+
     else -> this
 }
 
