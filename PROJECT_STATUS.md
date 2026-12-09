@@ -176,3 +176,10 @@ O workflow recebeu assertions para impedir que os novos overrides ou blocos seja
 A branch atual recebeu regras individualizadas para as 19 magias de *Forgotten Realms: Heroes of Faerûn* e para *Servo Homúnculo* de *Eberron: Forge of the Artificer*. O registro Eberron agora contém também o bloco de estatísticas da criatura. As versões de Magia de Círculo foram incluídas nas quatro fichas correspondentes.
 
 A colisão de nome entre as duas versões de Lâmina do Desastre foi resolvida na deduplicação: FRHOF 2024 tem precedência explícita e mantém 10d6 de força/crítico com 18–20. O workflow recebeu assertions para os 20 registros e detalhes críticos. A branch ainda não foi integrada e precisa executar CI Android para confirmar compilação, assinatura e pacote do projeto-fonte.
+
+
+## Consolidação da cobertura de suplementos — 9 de dezembro de 2026
+
+A revisão desta branch fecha o inventário de **230 registros suplementares**: 94 registros de Xanathar com casos de dados verificados, 15 D&D Beyond Drops com mecânica nos próprios registros e 121 overrides individuais em outros 14 grupos de suplementos. A lista e a forma de cobertura estão detalhadas em `SPELL_AUDIT.md`.
+
+O workflow foi ampliado para proteger cada lote de magias e agora pode executar em pull requests para a branch-base de auditoria. Ainda não há confirmação de compilação, assinatura ou artefatos desta atualização. Os três blocos de criatura usados por Criar Magen também permanecem como pendência separada.
