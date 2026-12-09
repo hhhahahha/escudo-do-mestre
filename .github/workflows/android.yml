@@ -87,6 +87,11 @@ jobs:
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          # Custom spells with the same name as official spells remain separate and selectable.
+          grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
+          grep -Fq '(if (spell.custom) "custom:" else "official:") + spellIdentityKey(spell)' "$SPELLS"
+          grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
+          grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
           grep -Fq 'EDM2.0 v1.99' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
