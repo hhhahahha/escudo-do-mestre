@@ -786,3 +786,28 @@ Referência de consulta: [Strixhaven: A Curriculum of Chaos — Chapter 2, Spell
 - [x] Componentes, efeitos, salvaguardas, alvos, distâncias e progressões detalhados.
 - [x] Assertions do workflow adicionadas para proteger os cinco overrides e restrições críticas.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 29. Revisão individual de The Book of Many Things — 9 de dezembro de 2026
+
+Esta rodada cobre as **três magias BMT** existentes no catálogo, comparadas com as fichas de magia e o bloco de estatísticas do Espírito Ceifador disponível na referência de consulta.
+
+### Magias cotejadas
+
+- **Antagonizar** (*Antagonize*): salvaguarda de Sabedoria, 4d4 psíquico, ataque corpo a corpo forçado como Reação, condição alternativa de Desvantagem se o ataque não puder acontecer e progressão do dano.
+- **Espírito da Morte** (*Spirit of Death*): carta dourada de avatar da morte no valor mínimo de 400 PO, invocação a até 18 m, comando/iniciativa e bloco de estatísticas completo do Espírito Ceifador, incluindo atributos, CA, PV, deslocamentos, imunidades, movimento incorpóreo, foice e habilidade de assombrar.
+- **Leque de Cartas** (*Spray of Cards*): cone de 4,5 m, salvaguarda de Destreza, 2d10 de força, Cegueira em falha e progressão de dano.
+
+### Classes
+
+Os mapeamentos existentes foram confirmados com a lista do suplemento: Antagonizar e Leque de Cartas (Bardo, Feiticeiro, Bruxo e Mago); Espírito da Morte (Feiticeiro, Bruxo e Mago).
+
+Referências de consulta: [The Book of Many Things — conteúdo oficial e estrutura](https://www.dndbeyond.com/sources/dnd/tbomt); [fichas e bloco de estatísticas em estrutura consultável](https://github.com/AuroraLegacy/elements/blob/master/supplements/the-book-of-many-things/spells.xml).
+
+### Validação desta rodada
+
+- [x] 3 IDs BMT receberam regras individualizadas.
+- [x] Componentes, salvaguardas, efeitos, progressões e classes conferidos.
+- [x] O bloco de estatísticas do Espírito Ceifador foi incorporado à regra da magia.
+- [x] Assertions do workflow adicionadas para proteger as três fichas e o bloco.
+- [ ] Executar CI Android após integração desta branch.
