@@ -183,3 +183,12 @@ A colisão de nome entre as duas versões de Lâmina do Desastre foi resolvida n
 A revisão desta branch fecha o inventário de **230 registros suplementares**: 94 registros de Xanathar com casos de dados verificados, 15 D&D Beyond Drops com mecânica nos próprios registros e 121 overrides individuais em outros 14 grupos de suplementos. A lista e a forma de cobertura estão detalhadas em `SPELL_AUDIT.md`.
 
 O workflow foi ampliado para proteger cada lote de magias e agora pode executar em pull requests para a branch-base de auditoria. Ainda não há confirmação de compilação, assinatura ou artefatos desta atualização. Os três blocos de criatura usados por Criar Magen também permanecem como pendência separada.
+
+
+## Atualização — nove blocos de invocação de Tasha (9 de dezembro de 2026)
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` recebeu os nove blocos de estatísticas de `Tasha's Cauldron of Everything`: Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
+
+O modelo `LibrarySpell` agora possui o campo opcional `statBlock`, renderizado em seção própria na ficha expandida e pesquisável junto dos demais dados. O campo é opcional e não altera registros personalizados anteriores. Os blocos incluem fórmulas de escalonamento, seis atributos, sentidos, idiomas, resistências/imunidades, traços, ações e variantes de forma.
+
+As verificações do workflow foram ampliadas para exigir os nove IDs e os nove títulos dos blocos. Os commits foram enviados à branch da PR #27; a confirmação da nova compilação Android, assinatura e empacotamento ainda está pendente. A PR permanece aberta e a `main` não foi alterada por esta rodada.
