@@ -524,7 +524,7 @@ private val supplementClassOverrides = mapOf(
 
     // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
     // access for other spellcasters requires the DM's approval.
-    "supp-egw-darkstar" to "Mago (Graviturga; outras classes com aprovação do Mestre)",
+    "supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-fortunesfavor" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-giftofalacrity" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
     "supp-egw-gravityfissure" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
@@ -534,11 +534,11 @@ private val supplementClassOverrides = mapOf(
     "supp-egw-pulsewave" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-ravenousvoid" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-sappingsting" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-sappingsting" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-temporalshunt" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-tetheressence" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-tetheressence" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-timeravage" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-wristpocket" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-wristpocket" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
 
     // Fizban's Treasury of Dragons
     "supp-ftd-ashardalonsstride" to "Artífice, Patrulheiro, Feiticeiro, Mago",
