@@ -126,3 +126,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Preservar as 291 equivalências PT-BR/inglês e as regras existentes de Arcana Unleashed.
 - [ ] Revisar as demais magias FRHOF contra o livro licenciado.
 - [ ] Integrar esta branch e confirmar compilação, assinatura e empacotamento do APK.
+
+
+## Rodada 16 — fechamento do mapa Kotlin de nomes (9 de dezembro de 2026)
+
+- [x] Localizar a causa do erro de sintaxe em `canonicalPtBrSpellNames` pelo log do workflow #310.
+- [x] Mover o parêntese de fechamento para depois das 291 equivalências.
+- [x] Validar que não há IDs duplicados e que a última equivalência permanece dentro do mapa.
+- [x] Preservar as 28 regras mecânicas e as oito fichas FRHOF da rodada 15.
+- [ ] Integrar a correção e confirmar build Android, APK assinado e pacote-fonte.
