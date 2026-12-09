@@ -654,3 +654,68 @@ Referências de regras consultadas: [Backlash](https://dnd2024.wikidot.com/spell
 ### Resultado do subconjunto FRHOF
 
 Os **19 registros FRHOF** presentes no catálogo agora possuem um override de regras mecânicas individualizado no helper. O helper totaliza **39 casos únicos**: 20 de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn*. A conclusão é restrita a esses dois grupos de suplemento; não significa que todos os suplementos da biblioteca tenham cobertura integral.
+
+
+## 28. Revisão individual de Arcana Unleashed e conferência cruzada de Forgotten Realms: Heroes of Faerûn — 9 de dezembro de 2026
+
+### Escopo e método
+
+A revisão identificou 33 entradas de *Arcana Unleashed* e 19 de *Forgotten Realms: Heroes of Faerûn* na biblioteca 5.5e. Foram conferidos individualmente nome original, nível, escola, classe, tempo de conjuração, alcance, componentes, duração, área, salvaguarda, dano, efeitos e progressão quando a transcrição consultada apresentava esses dados.
+
+A página oficial de *Arcana Unleashed* no D&D Beyond confirma a existência do Capítulo 2, dedicado às magias, e o artigo oficial de D&D Beyond descreve 12 magias de alto círculo. Para comparar as fichas completas, também foram usadas transcrições públicas secundárias de regras 2024. Essas transcrições ajudam a detectar divergências, mas **não são o texto licenciado da Wizards of the Coast**. Portanto, esta rodada registra uma conferência cruzada com referências secundárias, não uma certificação definitiva contra cada página do livro físico/digital.
+
+Fontes:
+- D&D Beyond, fonte oficial *Arcana Unleashed*: https://www.dndbeyond.com/sources/dnd/au
+- D&D Beyond, artigo oficial sobre 12 magias de alto círculo: https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from
+- Inventário público de magias de *Arcana Unleashed* (fonte secundária): https://dnd2024.wikidot.com/spell:au
+- D&D Beyond, fonte oficial *Forgotten Realms: Heroes of Faerûn*: https://www.dndbeyond.com/sources/dnd/frhof
+- Transcrições públicas secundárias de regras 2024: https://dnd2024.wikidot.com/
+
+### Arcana Unleashed — resultado
+
+As 20 entradas que já tinham regras individualizadas foram mantidas. Foram acrescentadas regras próprias às 13 entradas que ainda não tinham mecânica detalhada no helper:
+
+- Familiar de Batalha (*Battle Familiar*)
+- Melodia Disruptiva (*Disruptive Tune*)
+- Campo de Duelo (*Dueling Ground*)
+- Espelhos Fascinantes (*Entrancing Mirrors*)
+- Explosão Supurante (*Festering Blast*)
+- Solo Sepulcral (*Grave Ground*)
+- Visão do Passado (*Hindsight*)
+- Corpo de Ferro (*Iron Body*)
+- Recompor o Destino (*Reweave Fate*)
+- Invocar Planta (*Summon Plant*)
+- Passos Incertos (*Uncertain Footing*)
+- Visão das Eras Passageiras (*Vision of Elapsing Eons*)
+- Zona de Amabilidade (*Zone of Amicability*)
+
+O helper passa a conter **33/33 entradas de Arcana Unleashed com regras individualizadas**. A conferência também confirmou os dados distintivos das 33 entradas no inventário secundário, incluindo listas de classe, círculos, tempos de conjuração, alcances e durações.
+
+### Divergências corrigidas
+
+- **Explosão Supurante:** o alcance estava representado incorretamente como uma linha. Foi corrigido para Pessoal; a área é uma linha de 18 m por 3 m. O registro agora distingue 4d10 de dano necrótico inicial do dano venenoso recorrente de 2d10 no início dos turnos do alvo.
+- **Solo Sepulcral:** a mecânica agora registra até quatro quadrados contíguos de 3 m, terreno difícil para inimigos, salvaguarda de Força, 6d6 de dano necrótico e a penalidade de 1d6 nas jogadas de dano. A progressão por espaço superior permanece individualizada.
+- **Lamento da Banshee:** o campo de dano agora registra 12d10 de dano psíquico e a morte instantânea de alvos com 50 PV ou menos; a mecânica também registra a condição Surdo e a exceção para criaturas que não possam ouvir o grito.
+- **Campo de Duelo:** foram registrados o tempo alternativo de Ritual, a área de 4,5 m, o componente de bandeira de seda e as regras de proteção/teleporte dos duelistas.
+- **Corpo de Ferro** e **Visão do Passado:** foram detalhados os componentes materiais com custo e consumo.
+- **Zona de Amabilidade**, **Recompor o Destino**, **Espelhos Fascinantes**, **Passos Incertos**, **Melodia Disruptiva** e **Visão das Eras Passageiras:** receberam área, gatilhos, salvaguardas, efeitos e condições de encerramento que faltavam.
+
+A magia **Ondas de Exaustão** mantém o tempo de conjuração de Ação Bônus. A Ação Mágica mencionada na regra é a ação usada para emitir o cone durante a duração, não o tempo de conjuração inicial.
+
+### Forgotten Realms: Heroes of Faerûn — conferência cruzada
+
+As 19 entradas já possuem regras individualizadas. Nesta rodada foram revisados metadados de alcance e componentes que estavam incompletos ou apresentados no campo errado:
+
+- Magias cuja área é uma emanação centrada no conjurador agora usam alcance Pessoal quando aplicável: Manto Lunar de Alustriel, Escudo Cacofônico e Canto Fúnebre.
+- Lança Prateada de Laeral agora registra alcance Pessoal e mantém a linha como área de efeito.
+- Foram especificados componentes materiais com custo ou consumo em registros para os quais a transcrição consultada fornecia esses dados, incluindo Manto Lunar de Alustriel, Armadura da Morte, Homúnculos Prestativos de Deryan, Maré da Ruína, Esferas Radiantes de Elminster, Infusão Elemental de Songal e Víbora de Syluné.
+- Homúnculos Prestativos de Deryan registra conjuração normal ou Ritual e os materiais/ferramentas requeridos.
+
+O subconjunto permanece em **19/19 entradas com regras individualizadas**, mas a comparação integral com o texto licenciado de *Heroes of Faerûn* ainda precisa de uma fonte oficial acessível.
+
+### Limites e trabalho restante
+
+- Esta rodada fecha o detalhamento mecânico das 33 entradas de *Arcana Unleashed* e confirma que as 19 entradas FRHOF têm um caso próprio no helper; não declara todos os suplementos da biblioteca revisados.
+- Ainda falta conferir cada transcrição diretamente com o texto integral licenciado, inclusive erratas, variantes de conjuração em círculo, componentes e exceções que não aparecem em resumos públicos.
+- *Eberron: Forge of the Artificer*, os demais suplementos já presentes no catálogo e o conteúdo crossover *D&D: World of Warcraft Gameplay Expansion* continuam em auditorias próprias.
+- A compilação CI e os testes funcionais desta rodada precisam ser confirmados antes de considerar a alteração integrada.
