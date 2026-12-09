@@ -135,3 +135,14 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions de regressão no workflow Android.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
 - [ ] Prosseguir com Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Spelljammer e demais fontes.
+
+
+## Rodada 20 — revisão individual de Fizban's Treasury of Dragons (9 de dezembro de 2026)
+
+- [x] Identificar e revisar as sete entradas FTD do catálogo.
+- [x] Completar regras, efeitos, áreas, salvaguardas, componentes e progressões.
+- [x] Conferir as classes pela tabela de magias do suplemento.
+- [x] Incorporar o bloco de estatísticas do Espírito Dracônico ao registro da magia.
+- [x] Proteger os sete overrides com assertions no workflow.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Continuar a revisão individual dos demais suplementos.
