@@ -175,3 +175,16 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incorporar o bloco completo do Espírito Ceifador ao registro de Espírito da Morte.
 - [x] Adicionar assertions para os três overrides.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 24 — dez magias de suplementos menores (9 de dezembro de 2026)
+
+- [x] Revisar Codificar Pensamentos (GGR) e preservar o requisito do antecedente Agente Dimir.
+- [x] Revisar Bolha de Ar e Criar Leme de Navegação (AAG).
+- [x] Revisar Criar Magen e Dedos Gélidos (IDRotF).
+- [x] Revisar Bando de Familiares, Mensageiro Veloz de Galder e Torre de Galder (LLK).
+- [x] Revisar Selo de Portal e Sentir Portais (Planescape).
+- [x] Completar componentes, áreas, condições, salvaguardas e progressões.
+- [x] Adicionar assertions para os dez overrides.
+- [ ] Incorporar os blocos de estatísticas de Demos, Galvan e Hypnos Magen ao catálogo de criaturas.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
