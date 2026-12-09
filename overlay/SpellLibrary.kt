@@ -2185,6 +2185,57 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Com um movimento do pulso, você faz desaparecer um objeto que esteja em sua mão. Somente você pode estar segurando o objeto, que não pode pesar mais de 2,3 kg; ele é transportado para um espaço extradimensional durante a duração. Enquanto a magia durar, você pode usar uma ação para trazer o objeto de volta à sua mão livre ou para devolvê-lo ao espaço extradimensional. Se ainda estiver guardado quando a magia terminar, o objeto aparece no seu espaço, aos seus pés."
     )
 
+
+    // Fizban's Treasury of Dragons — revisão individual das sete entradas do catálogo.
+    "supp-ftd-ashardalonsstride" -> copy(
+        damageOrHealing = "1d6 de dano de fogo ao passar a até 1,5 m de criatura ou objeto não vestido/carregado; +1d6 por nível de espaço acima do 3º",
+        mechanics = "Chamas dracônicas irrompem de seus pés. Pela duração, seu deslocamento aumenta em 6 m e seu movimento não provoca Ataques de Oportunidade. Sempre que você passar a até 1,5 m de uma criatura ou objeto que não esteja sendo vestido ou carregado, o alvo sofre 1d6 de dano de fogo. Uma criatura ou objeto só pode sofrer esse dano uma vez por turno.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, seu deslocamento aumenta mais 1,5 m e o dano de fogo aumenta em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-ftd-draconictransformation" -> copy(
+        components = "V, S, M (uma estatueta de dragão no valor mínimo de 500 PO)",
+        areaOfEffect = "Cone de 18 m para o sopro de energia",
+        damageOrHealing = "6d8 de dano de força",
+        savingThrow = "Destreza; metade do dano em sucesso",
+        mechanics = "Você se transforma e recebe três benefícios enquanto mantiver a Concentração: Visão às Cegas de 9 m, que permite perceber criaturas invisíveis que não estejam escondidas e enxergar mesmo cego ou no escuro, desde que não haja Cobertura Total; Asas incorpóreas, que concedem Deslocamento de Voo de 18 m; e Arma de Sopro. Ao conjurar a magia e, depois, como Ação Bônus em turnos posteriores, você expele energia cintilante em um cone de 18 m. Cada criatura na área faz um teste de resistência de Destreza, sofrendo 6d8 de dano de força em falha ou metade em sucesso."
+    )
+    "supp-ftd-fizbansplatinumshield" -> copy(
+        components = "V, S, M (uma escama de dragão revestida de platina no valor mínimo de 500 PO)",
+        areaOfEffect = "Uma criatura a até 18 m; luz fraca em raio de 1,5 m",
+        damageOrHealing = "Resistência a ácido, frio, fogo, elétrico e veneno",
+        savingThrow = "Evasão: teste de Destreza que normalmente causa metade do dano em sucesso passa a não causar dano; em falha, causa metade",
+        mechanics = "Um campo de luz prateada envolve uma criatura à sua escolha no alcance, inclusive você, emitindo Luz Fraca em um raio de 1,5 m. Enquanto estiver protegida, a criatura recebe Meia Cobertura, Resistência a dano ácido, frio, fogo, elétrico e veneno, e Evasão: quando um efeito permitir teste de resistência de Destreza para sofrer metade do dano, a criatura não sofre dano em sucesso e sofre apenas metade em falha. Como Ação Bônus em turnos posteriores, você pode mover o campo para outra criatura a até 18 m dele."
+    )
+    "supp-ftd-nathairsmischief" -> copy(
+        areaOfEffect = "Cubo de 6 m de lado, movido até 3 m antes de cada rolagem",
+        components = "S, M (um pedaço de crosta de torta de maçã)",
+        savingThrow = "Tabela variável: Sabedoria, Destreza ou nenhum teste, conforme o resultado de 1d4",
+        mechanics = "Você preenche um cubo de 6 m de lado que possa ver no alcance com magia feérica e dracônica. Ao conjurar e no início de cada um dos seus turnos, role 1d4 para determinar o efeito; antes de rolar, você pode mover o cubo até 3 m. 1: cheiro de torta de maçã; cada criatura no cubo faz um teste de Sabedoria ou fica Enfeitiçada por você até o início do seu próximo turno. 2: buquês surgem e borrifam água; cada criatura faz um teste de Destreza ou fica Cega até o início do seu próximo turno. 3: risadas mágicas; cada criatura faz um teste de Sabedoria ou fica Incapacitada e usa todo o deslocamento para mover-se em direção aleatória até o início do seu próximo turno. 4: gotas de melaço tornam o cubo Terreno Difícil até o início do seu próximo turno."
+    )
+    "supp-ftd-raulothimspsychiclance" -> copy(
+        areaOfEffect = "Uma criatura visível ou nomeada a até 36 m",
+        damageOrHealing = "7d6 de dano psíquico; +1d6 por nível de espaço acima do 4º",
+        savingThrow = "Inteligência; sucesso: metade do dano e não fica Incapacitado",
+        mechanics = "Você lança uma lança cintilante de energia psíquica contra uma criatura que possa ver no alcance. Alternativamente, diga o nome de uma criatura; se ela estiver no alcance, torna-se o alvo mesmo que você não possa vê-la. Se o alvo nomeado estiver fora do alcance, a magia se dissipa sem efeito. O alvo faz um teste de resistência de Inteligência; em falha, sofre 7d6 de dano psíquico e fica Incapacitado até o início do seu próximo turno. Em sucesso, sofre metade do dano e não fica Incapacitado.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano aumenta em 1d6 para cada nível do espaço acima do 4º."
+    )
+    "supp-ftd-rimesbindingice" -> copy(
+        areaOfEffect = "Cone de 9 m",
+        components = "S, M (um frasco de água derretida)",
+        damageOrHealing = "3d8 de dano de frio; +1d8 por nível de espaço acima do 2º",
+        savingThrow = "Constituição; sucesso: metade do dano e não tem o deslocamento reduzido a 0",
+        mechanics = "Uma explosão de energia fria emana de você em um cone de 9 m. Cada criatura na área faz um teste de resistência de Constituição. Em falha, sofre 3d8 de dano de frio e fica presa por formações de gelo por 1 minuto, ou até ela ou outra criatura ao alcance usar uma ação para quebrar o gelo. Enquanto estiver presa, seu deslocamento é 0. Em sucesso, sofre metade do dano e não fica presa.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano de frio aumenta em 1d8 para cada nível do espaço acima do 2º."
+    )
+    "supp-ftd-summondraconicspirit" -> copy(
+        components = "V, S, M (um objeto com a imagem de um dragão gravada, no valor mínimo de 500 PO)",
+        areaOfEffect = "Um espírito dracônico Grande em espaço desocupado visível a até 18 m",
+        damageOrHealing = "PV do espírito: 50 + 10 para cada nível do espaço acima do 5º; ataque Rend: 1d6 + 4 + nível do espaço perfurante; sopro: 2d6",
+        savingThrow = "Destreza contra o sopro do espírito; metade do dano em sucesso",
+        mechanics = "Você invoca um espírito dracônico corpóreo em espaço desocupado visível no alcance. Escolha uma família: Cromática, Gema ou Metálica; ela determina resistências do bloco de estatísticas. O espírito é seu aliado e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina. Você escolhe uma resistência do espírito e também recebe Resistência a esse tipo de dano enquanto a magia durar.\n\n**Bloco de Estatísticas — Espírito Dracônico:** Dragão Grande e Neutro; CA 14 + nível do espaço (armadura natural); PV 50 + 10 para cada nível do espaço acima do 5º; Dados de Vida em d10 em quantidade igual ao nível do espaço; Deslocamento 9 m, Voo 18 m, Natação 9 m. FOR 19 (+4), DES 14 (+2), CON 17 (+3), INT 10 (+0), SAB 14 (+2), CAR 14 (+2). Resistências: Cromático/Metálico, ácido, frio, fogo, elétrico e veneno; Gema, força, necrótico, psíquico, radiante e trovejante. Imunidade às condições Enfeitiçado, Amedrontado e Envenenado. Sentidos: Visão às Cegas 9 m, Visão no Escuro 18 m, Percepção Passiva 12. Idiomas: Dracônico e compreende os idiomas que você fala. Proficiência igual ao seu bônus de proficiência. **Multiataque:** faz uma quantidade de ataques Rend igual à metade do nível do espaço, arredondada para baixo, e usa Sopro. **Rend:** ataque corpo a corpo usando seu modificador de ataque mágico, alcance 3 m, um alvo; acerto causa 1d6 + 4 + nível do espaço de dano perfurante. **Sopro:** cone de 9 m; cada criatura faz teste de Destreza contra sua CD de magia, sofrendo 2d6 de um tipo de dano ao qual o dragão tenha Resistência à escolha do conjurador em falha ou metade em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparece no bloco de estatísticas."
+    )
+
     else -> this
 }
 
