@@ -169,7 +169,7 @@ jobs:
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
           done
           grep -Fq '"55-nuvem-incendiaria" to ("Incendiary Cloud" to "Nuvem Incendiária")' "$SPELLS" || { echo "::error::Nome canônico de Nuvem Incendiária ausente"; exit 1; }
-          grep -Fq 'A nuvem se move 3 m para longe de você em uma direção à sua escolha' "$SPELLS" || { echo "::error::Movimento de Nuvem Incendiária incompleto"; exit 1; }
+          grep -Fq 'No início de cada um dos seus turnos, a nuvem se move 3 m para longe de você em uma direção à sua escolha' "$SPELLS" || { echo "::error::Movimento de Nuvem Incendiária incompleto"; exit 1; }
           grep -Fq 'Cilindro de 6 m de raio e 12 m de altura' "$SPELLS" || { echo "::error::Dimensões de Nevasca ausentes"; exit 1; }
           grep -Fq 'manipular uma ferramenta simples' "$SPELLS" || { echo "::error::Controle preciso de Telecinese ausente"; exit 1; }
           grep -Fq '30 PV por 2,5 cm de espessura' "$SPELLS" || { echo "::error::Durabilidade dos painéis de Muralha de Pedra ausente"; exit 1; }
