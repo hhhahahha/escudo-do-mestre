@@ -855,3 +855,38 @@ Referências de consulta: [Encode Thoughts](https://dnd5e.wikidot.com/spell:enco
 - [x] Componentes consumidos, destinos, áreas, barreiras e progressões conferidos.
 - [x] Assertions de regressão adicionadas para os dez overrides e pontos críticos.
 - [ ] Executar CI Android após integração desta branch.
+
+
+## 31. Fechamento das magias restantes de Arcana Unleashed — 9 de dezembro de 2026
+
+A auditoria inicial do suplemento já tinha incluído 20 regras próprias. Esta rodada acrescenta as **13 entradas faltantes**, encerrando as 33 magias presentes no catálogo para *Arcana Unleashed*.
+
+### Magias revisadas nesta rodada
+
+- **Familiar de Batalha** (*Battle Familiar*): material de diamante, escolha de tipo e forma, iniciativa própria, desaparecimento, limite de um familiar e regra específica para fortalecer um familiar existente; bloco de estatísticas completo, ações Rend/Espreitar e progressão.
+- **Melodia Disruptiva** (*Disruptive Tune*): esfera de 6 m de raio, salvaguarda de Constituição, perda imediata de Concentração e Desvantagem posterior para mantê-la.
+- **Campo de Duelo** (*Dueling Ground*): ritual, bandeira de seda de 100 PO, esfera de 4,5 m, participantes voluntários, encerramento por entrada de terceiros, estabilização/teleporte ao chegar a 0 PV e progressão de participantes.
+- **Espelhos Fascinantes** (*Entrancing Mirrors*): até três alvos, salvaguarda de Inteligência, 7d6 psíquico, Atordoado, redução de deslocamento e repetição de salvaguarda.
+- **Explosão Supurante** (*Festering Blast*): linha de 18 m por 3 m, 4d10 necrótico, condição Envenenado, 2d10 venenoso recorrente e salvaguardas repetidas; progressão do dano inicial.
+- **Solo Sepulcral** (*Grave Ground*): até quatro quadrados contíguos de 3 m, terreno difícil para inimigos, salvaguarda de Força, 6d6 necrótico, penalidade de 1d6 nas rolagens de dano e limite de um teste por turno; progressão.
+- **Visão do Passado** (*Hindsight*): ampulheta de 500 PO consumida, alcance de 150 m, últimos dez anos de acontecimentos e controle de velocidade/pausa/retrocesso das visões.
+- **Corpo de Ferro** (*Iron Body*): criatura voluntária, pó de diamante de 250 PO consumido, resistências, imunidades e remoção imediata de determinadas condições.
+- **Recompor o Destino** (*Reweave Fate*): Reação quando criatura visível falha em Teste de d20, repetição com Vantagem e 6d10 PV temporários se a nova rolagem obtiver sucesso.
+- **Invocar Planta** (*Summon Plant*): formas Fungo, Árvore e Trepadeira, comando/iniciativa, progressão e bloco de estatísticas completo do Espírito Vegetal.
+- **Passos Incertos** (*Uncertain Footing*): até três alvos, lente distorcida, salvaguarda de Inteligência, deslocamento reduzido à metade, bloqueio da ação Disparada e repetição da salvaguarda.
+- **Visão das Eras Passageiras** (*Vision of Elapsing Eons*): 10d12 psíquico, Paralisado, salvaguardas repetidas, Exaustão por falha posterior e interrupção por aliado adjacente.
+- **Zona de Amabilidade** (*Zone of Amicability*): emanação de 18 m e regra exata de tratar resultados 9 ou inferiores como 10 em testes de atributo para influenciar criaturas na área.
+
+### Resultado consolidado
+
+As 33 magias de *Arcana Unleashed* agora têm regra mecânica própria no helper. As 20 entradas da rodada anterior permanecem intactas; as 13 restantes estão protegidas por assertions específicas no workflow. Os mapeamentos de classes já presentes foram conferidos com a tabela consultada do suplemento.
+
+Referências individuais: [Battle Familiar](https://dnd2024.wikidot.com/spell:battle-familiar); [Disruptive Tune](https://dnd2024.wikidot.com/spell:disruptive-tune); [Dueling Ground](https://dnd2024.wikidot.com/spell:dueling-ground); [Entrancing Mirrors](https://dnd2024.wikidot.com/spell:entrancing-mirrors); [Festering Blast](https://dnd2024.wikidot.com/spell:festering-blast); [Grave Ground](https://dnd2024.wikidot.com/spell:grave-ground); [Hindsight](https://dnd2024.wikidot.com/spell:hindsight); [Iron Body](https://dnd2024.wikidot.com/spell:iron-body); [Reweave Fate](https://dnd2024.wikidot.com/spell:reweave-fate); [Summon Plant](https://dnd2024.wikidot.com/spell:summon-plant); [Uncertain Footing](https://dnd2024.wikidot.com/spell:uncertain-footing); [Vision of Elapsing Eons](https://dnd2024.wikidot.com/spell:vision-of-elapsing-eons); [Zone of Amicability](https://dnd2024.wikidot.com/spell:zone-of-amicability). A página consolidada [Spells from Arcana Unleashed](https://dnd2024.wikidot.com/spell:au) foi usada para conferir a tabela de classes e os dados gerais.
+
+### Validação desta rodada
+
+- [x] 33/33 IDs de Arcana Unleashed possuem override mecânico individual.
+- [x] Blocos completos do Familiar de Batalha e do Espírito Vegetal incorporados.
+- [x] Componentes materiais, alvos, áreas, salvaguardas, danos, condições e progressões conferidos.
+- [x] Assertions do workflow adicionadas para os 13 novos overrides e campos críticos.
+- [ ] Executar CI Android após integração desta branch.
