@@ -159,6 +159,13 @@ jobs:
           grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
+          for spell_id in supp-ftd-ashardalonsstride supp-ftd-draconictransformation supp-ftd-fizbansplatinumshield supp-ftd-nathairsmischief supp-ftd-raulothimspsychiclance supp-ftd-rimesbindingice supp-ftd-summondraconicspirit; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FTD ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '6d8 de dano de força' "$SPELLS" || { echo "::error::Sopro da Transformação Dracônica ausente"; exit 1; }
+          grep -Fq 'uma escama de dragão revestida de platina no valor mínimo de 500 PO' "$SPELLS" || { echo "::error::Componente de Escudo de Platina de Fizban ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Dracônico' "$SPELLS" || { echo "::error::Bloco do Espírito Dracônico ausente"; exit 1; }
           grep -Fq 'A criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
