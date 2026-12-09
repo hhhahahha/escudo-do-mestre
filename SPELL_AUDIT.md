@@ -1087,3 +1087,24 @@ Na revisão dos campos não sobrepostos:
 - **Piscar** e **Conjurar Animais:** permaneceram as regras mais extensas, com retorno entre planos, gatilhos, movimentação da matilha, alcance e progressão.
 
 O workflow exige uma única declaração `sp(...)` por ID e nenhuma chamada secundária `s(...)`, além de verificar os detalhes mesclados. Esta rodada não certifica o cotejo literal com os livros licenciados e não representa a conclusão da deduplicação geral.
+
+
+## 39. Quarta leva de deduplicação da biblioteca 5.5e — 9 de dezembro de 2026
+
+Foram consolidados cinco pares adicionais de declarações repetidas:
+
+- **Explosão Solar:** preservada a área de 18 m de raio e 12d6 radiante, mantendo a salvaguarda de Constituição que reduz o dano à metade e evita a cegueira em sucesso, a cegueira em falha e a dissipação de Escuridão mágica. O componente agora registra fogo e um pedaço de pedra solar.
+- **Ressurreição Verdadeira:** a ficha mantém água benta e diamantes de 25.000 PO consumidos, retorno com todos os PV, neutralização de venenos/doenças/contágios mágicos, remoção de maldições, recriação do corpo, restauração de membros e retorno de uma criatura que era morta-viva à forma não-morta-viva.
+- **Animar Objetos:** preservado o bloco detalhado de Objetos Animados, incluindo tamanho/quantidade, CA, PV, atributos, imunidades, sentidos, iniciativa, comandos, dano por tamanho e progressão.
+- **Animar Mortos:** preservados os comandos detalhados, o limite de alcance, manutenção do controle por 24 horas e progressão de duas criaturas adicionais por nível de espaço acima do 3º.
+- **Encontrar Montaria:** mantida a ficha detalhada da Montaria Sobrenatural, com CA, PV, atributos, telepatia, Vínculo Vital, ataque, traço especial das formas e a progressão que define CA/PV e concede voo com espaço de 4º círculo ou superior.
+
+### Integridade e validação
+
+- [x] Uma declaração de catálogo por ID para os cinco registros.
+- [x] Campos únicos combinados nas fichas retidas.
+- [x] Assertions automáticas para contagem, componentes, salvaguardas, blocos, progressão e características.
+- [ ] Novo build Android com compilação, assinatura e empacotamento.
+- [ ] Continuar a auditoria de duplicatas 2014.
+
+Esta rodada é a quarta de consolidação da biblioteca 5.5e. A conclusão é limitada aos 20 pares identificados e tratados nesta série, não a toda e qualquer duplicação histórica do catálogo.
