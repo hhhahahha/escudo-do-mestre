@@ -1050,3 +1050,12 @@ Uma comparação dos lotes tardios identificou cinco IDs 5.5e declarados duas ve
 ### Fontes oficiais de consulta
 
 As regras foram comparadas com as descrições oficiais de 2024 no D&D Beyond Basic Rules: [Nuvem Incendiária](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [Nevasca](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [Telecinese](https://www.dndbeyond.com/spells/2619157-telekinesis), e [Muralha de Pedra](https://www.dndbeyond.com/spells/2619200-wall-of-stone). Conjurar Elemental também foi conferida na seção de descrições oficiais de magias 2024. O texto completo de livro licenciado e eventuais erratas ainda precisam de cotejo literal.
+
+
+## 36. Preservação de magias personalizadas com nomes coincidentes — 9 de dezembro de 2026
+
+A revisão encontrou um caso em que a deduplicação por nome podia agrupar uma magia personalizada com uma magia oficial de mesmo nome. Como a rotina escolhia uma única entrada por grupo, a personalizada podia deixar de aparecer na lista, apesar de continuar salva localmente. A seleção após salvar também podia expandir a ficha oficial em vez da ficha personalizada.
+
+A correção separa a identidade de deduplicação por origem: entradas oficiais continuam deduplicadas entre si e entradas personalizadas continuam deduplicadas entre si, mas uma não elimina a outra. Após salvar, a interface localiza a entrada personalizada pelo nome normalizado e expande seu próprio ID.
+
+O workflow Android recebeu assertions para a nova chave de deduplicação e para a seleção da entrada personalizada. A compilação e os testes funcionais ainda precisam ser confirmados pela nova execução da CI e por teste no aplicativo.
