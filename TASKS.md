@@ -337,7 +337,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter uma única chamada canônica por ID, preservando a edição e a ficha mais completa.
 - [x] Corrigir Telecinese para teste de habilidade contestado, movimento, agarrão telecinético e manipulação de objetos.
 - [x] Corrigir Muralha de Pedra com empurrão, teste de escape do cerco, fusão/suporte em pedra e painéis danificáveis.
-- [x] Corrigir Globo de Invulnerabilidade para duração de 1 minuto sem Concentração e detalhar bloqueio por círculo.
+- [x] Corrigir Globo de Invulnerabilidade para duração de 1 minuto com Concentração e detalhar bloqueio por círculo.
 - [x] Completar Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo.
 - [x] Corrigir Tentáculos Negros para a condição Impedido e gatilhos de salvaguarda.
 - [x] Corrigir Animar Objetos com os perfis por tamanho, sem progressão inexistente por espaços superiores, e transferir o dano excedente ao objeto.
@@ -380,3 +380,11 @@ Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://
 - [x] Adicionar assertions CI para componentes e efeitos distintos das duas edições.
 - [ ] Obter uma execução Android verde no commit atual e testar o APK em dispositivo/emulador.
 - [ ] Continuar o cotejo editorial das demais fichas 5.5e com o SRD 5.2.1 e as fontes licenciadas dos suplementos.
+
+
+## Rodada 37 — reparo do workflow Android (9 de dezembro de 2026)
+
+- [x] Diagnosticar que o arquivo `.github/workflows/android.yml` continha trechos soltos e blocos antigos repetidos após o fim do workflow válido.
+- [x] Restaurar um único documento YAML, preservando as verificações estáticas de catálogo, suplementos, invocações, widgets, XMLs e a etapa de compilação/assinatura.
+- [x] Remover a verificação obsoleta que exigia Globo de Invulnerabilidade 2014 sem Concentração; a regra correta é Concentração por até 1 minuto.
+- [ ] Confirmar nova execução da CI, obter logs reais e corrigir eventuais falhas restantes de compilação, assinatura ou empacotamento.
