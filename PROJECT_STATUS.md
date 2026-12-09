@@ -113,3 +113,91 @@ A branch `fix/spell-review-1.99` corrige três registros comparados ao SRD 5.2.1
 A base `main` está em EDM2.0 v1.99 / versionCode 100; o workflow #305 concluiu com sucesso. A branch `fix/spell-library-content-audit-2026-12-09` acrescenta 18 regras mecânicas de *Arcana Unleashed* e amplia o mapa de nomes inglês/PT-BR para 291 pares, incluindo registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*. As mudanças preservam os IDs.
 
 A branch ainda aguarda integração e build próprio. As regras de outras magias de *Forgotten Realms: Heroes of Faerûn*, a cobertura integral dos suplementos e a limpeza das declarações duplicadas permanecem pendentes. Não declarar a biblioteca completa antes da comparação individual com as fontes oficiais e dos testes funcionais.
+
+
+## Continuidade da auditoria de suplementos — Tasha's Cauldron of Everything
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09`, baseada na branch de conteúdo `fix/spell-library-content-audit-2026-12-09`, acrescenta regras individualizadas às 21 entradas TCE do catálogo. Os metadados de nomes e classes foram conferidos, os componentes materiais foram detalhados e o workflow recebeu assertions para proteger os 21 overrides.
+
+A revisão ainda não está integrada nem possui build CI confirmado. Os nove blocos completos de estatísticas das magias de invocação não foram incorporados ao visualizador. Também permanece uma decisão de deduplicação para Lâmina do Desastre, que aparece com regras de Tasha e em uma reimpressão 2024 de FRHOF. As referências públicas permitem cotejo mecânico, mas não certificação literal contra o texto integral licenciado.
+
+
+## Continuidade da auditoria de suplementos — Wildemount
+
+Na branch `audit/tashas-cauldron-individual-review-2026-12-09), a rodada seguinte à revisão TCE acrescenta regras mecânicas individualizadas às 15 entradas de *Explorer's Guide to Wildemount*. A rodada também detalha componentes consumidos, corrige mapeamentos de classes de Cronurgia/Graviturgia e adiciona assertions para proteger as correções.
+
+A branch ainda não está integrada e o build Android precisa ser executado após integração. As regras foram cotejadas com referências secundárias públicas; a conferência literal contra o texto licenciado permanece pendente.
+
+
+## Continuidade da auditoria de suplementos — Fizban's Treasury of Dragons
+
+Na branch `audit/tashas-cauldron-individual-review-2026-12-09`, a auditoria individual das sete magias de *Fizban's Treasury of Dragons* acrescenta os efeitos detalhados e suas progressões. O bloco de estatísticas de Invocar Espírito Dracônico também foi incorporado à ficha para que a magia não dependa de um bloco externo ausente no visualizador.
+
+A documentação e o workflow foram atualizados com assertions. A branch ainda não tem build Android confirmado; a cópia de referência consultada não substitui o texto licenciado para conferência editorial final.
+
+
+## Continuidade da auditoria de suplementos — Acquisitions Incorporated
+
+A branch de auditoria adiciona regras individualizadas às sete magias de *Acquisitions Incorporated*. As taxas e a regra geral dos componentes de realeza foram documentadas; as classes seguem a alocação tradicional do suplemento, com a liberdade opcional de aprovação pelo Mestre registrada no relatório.
+
+A branch ainda não foi integrada nem possui build Android confirmado. O próximo lote permanece em outros suplementos ainda cadastrados sem regras individuais.
+
+
+## Continuidade da auditoria de suplementos — Strixhaven
+
+A branch atual acrescenta regras individualizadas às cinco magias de *Strixhaven: A Curriculum of Chaos*. Foram conferidos os mapeamentos de classes, componentes, salvaguardas, restrições de teleporte e efeitos combinados de dano/cura. O workflow passou a exigir a presença dos cinco overrides.
+
+A branch permanece sem build Android confirmado até integração e execução da CI.
+
+
+## Continuidade da auditoria de suplementos — The Book of Many Things
+
+A branch atual acrescenta regras individualizadas às três magias BMT. A ficha do Espírito da Morte agora inclui o bloco completo do Espírito Ceifador, que faltava para que o conjurador pudesse usar a invocação sem consultar um segundo registro externo. As outras duas magias receberam seus gatilhos, danos, salvaguardas e progressões.
+
+As alterações ainda aguardam integração e CI Android.
+
+
+## Continuidade da auditoria — suplementos menores
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` agora inclui revisão individual de dez magias provenientes de *Guildmasters' Guide to Ravnica*, *Astral Adventurer's Guide*, *Icewind Dale: Rime of the Frostmaiden*, *Lost Laboratory of Kwalish* e *Planescape: Adventures in the Multiverse*. Os efeitos, componentes, condições, destinos, progressões e classes foram documentados, e o workflow protege os dez registros.
+
+Criar Magen agora apresenta os blocos de Demos, Galvan e Hypnos Magen dentro da ficha da magia. A branch ainda não foi integrada à `main`.
+
+
+## Continuidade da auditoria — fechamento de Arcana Unleashed
+
+A branch agora contém regras individualizadas para todas as **33/33 magias de Arcana Unleashed** do catálogo. Esta rodada completou as 13 que faltavam e acrescentou os blocos completos de estatísticas do Familiar de Batalha e do Espírito Vegetal, além de componentes, salvaguardas, danos, condições e progressões.
+
+O workflow recebeu assertions para impedir que os novos overrides ou blocos sejam removidos. A branch ainda não foi integrada e não há build Android confirmado.
+
+
+## Continuidade da auditoria — Forgotten Realms: Heroes of Faerûn e Eberron
+
+A branch atual recebeu regras individualizadas para as 19 magias de *Forgotten Realms: Heroes of Faerûn* e para *Servo Homúnculo* de *Eberron: Forge of the Artificer*. O registro Eberron agora contém também o bloco de estatísticas da criatura. As versões de Magia de Círculo foram incluídas nas quatro fichas correspondentes.
+
+A colisão de nome entre as duas versões de Lâmina do Desastre foi resolvida na deduplicação: FRHOF 2024 tem precedência explícita e mantém 10d6 de força/crítico com 18–20. O workflow recebeu assertions para os 20 registros e detalhes críticos. A branch ainda não foi integrada e precisa executar CI Android para confirmar compilação, assinatura e pacote do projeto-fonte.
+
+
+## Consolidação da cobertura de suplementos — 9 de dezembro de 2026
+
+A revisão desta branch fecha o inventário de **230 registros suplementares**: 94 registros de Xanathar com casos de dados verificados, 15 D&D Beyond Drops com mecânica nos próprios registros e 121 overrides individuais em outros 14 grupos de suplementos. A lista e a forma de cobertura estão detalhadas em `SPELL_AUDIT.md`.
+
+O workflow foi ampliado para proteger cada lote de magias e agora pode executar em pull requests para a branch-base de auditoria. Ainda não há confirmação de compilação, assinatura ou artefatos desta atualização. Os três blocos de criatura usados por Criar Magen também permanecem como pendência separada.
+
+
+## Atualização — nove blocos de invocação de Tasha (9 de dezembro de 2026)
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` recebeu os nove blocos de estatísticas de `Tasha's Cauldron of Everything`: Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
+
+O modelo `LibrarySpell` agora possui o campo opcional `statBlock`, renderizado em seção própria na ficha expandida e pesquisável junto dos demais dados. O campo é opcional e não altera registros personalizados anteriores. Os blocos incluem fórmulas de escalonamento, seis atributos, sentidos, idiomas, resistências/imunidades, traços, ações e variantes de forma.
+
+As verificações do workflow foram ampliadas para exigir os nove IDs e os nove títulos dos blocos. Os commits foram enviados à branch da PR #27; a confirmação da nova compilação Android, assinatura e empacotamento ainda está pendente. A PR permanece aberta e a `main` não foi alterada por esta rodada.
+
+
+## Atualização — Demos, Galvan e Hypnos Magen (9 de dezembro de 2026)
+
+A ficha de **Criar Magen** agora apresenta, em uma seção de estatísticas própria, as três criaturas que a magia pode criar: Demos Magen, Galvan Magen e Hypnos Magen. Cada bloco inclui CA, PV e fórmula de dados de vida, seis atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações. Galvan inclui voo, ataque elétrico e descarga em linha; Hypnos inclui telepatia, Chicote Psíquico e Sugestão.
+
+A implementação reutiliza o campo opcional `statBlock` e o componente de exibição já criado para as nove invocações de Tasha. Assim, as três fichas são consultáveis ao expandir **Criar Magen**, sem uma nova tela de criaturas ou alteração da navegação principal. Assertions foram adicionadas ao workflow para exigir os três títulos, os valores de Desafio/XP e as ações especiais.
+
+Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. O workflow [48368367763](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48368367763) concluiu com sucesso: auditoria estática, compilação do APK assinado, verificação da assinatura e empacotamento do projeto-fonte.
