@@ -204,7 +204,7 @@ jobs:
           grep -Fq 'V, S, M (fogo e um pedaço de pedra-do-sol)' "$SPELLS" || { echo "::error::Componente de Explosão Solar 2014 incorreto"; exit 1; }
           true_resurrection_2024=$(grep -F 'sp("55-ressurreicao-verdadeira"' "$SPELLS")
           case "$true_resurrection_2024" in *"água benta"*|*"cura doenças"*) echo "::error::Regra 2014 vazou para Ressurreição Verdadeira 2024"; exit 1 ;; esac
-          grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'restaura sua forma não-morta-viva' "$SPELLS" || { echo "::error::Regra 2014 de restauração da forma não-morta-viva ausente"; exit 1; }
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
           grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
