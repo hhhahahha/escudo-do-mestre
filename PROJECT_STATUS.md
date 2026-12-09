@@ -128,3 +128,8 @@ A branch `fix/frhof-spell-mechanics-2026-12-09` amplia para **28** o total de ov
 ## Correção de sintaxe do mapa de nomes — 9 de dezembro de 2026
 
 O build #310 confirmou que a duplicação de declarações foi eliminada, mas falhou por fechamento prematuro do `mapOf` de nomes. A branch `fix/spell-catalog-map-syntax-2026-12-09` corrige o fechamento e mantém 291 equivalências, 28 overrides mecânicos e a revisão FRHOF. Ainda é necessária compilação CI.
+
+
+## Fechamento de FRHOF — 9 de dezembro de 2026
+
+A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
