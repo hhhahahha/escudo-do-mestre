@@ -512,7 +512,7 @@ private val supplementClassOverrides = mapOf(
     "supp-tce-summonbeast" to "Druida, Patrulheiro",
     "supp-tce-summoncelestial" to "Clérigo, Paladino",
     "supp-tce-summonconstruct" to "Artífice, Mago",
-    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago",
+    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago, Bruxo (Patrono Abissal; somente forma Água)",
     "supp-tce-summonfey" to "Druida, Patrulheiro, Bruxo, Mago",
     "supp-tce-summonfiend" to "Bruxo, Mago",
     "supp-tce-summonshadowspawn" to "Bruxo, Mago",
@@ -1962,6 +1962,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Você cria uma fenda planar em forma de lâmina, com cerca de 0,9 m, em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Bônus após mover a lâmina até 9 m para outro espaço desocupado visível, faça até dois ataques mágicos corpo a corpo contra criaturas, objetos soltos ou estruturas a até 1,5 m dela. Cada acerto causa 4d12 de dano de força. Um resultado 18, 19 ou 20 no d20 é acerto crítico e causa 12d12 de dano de força no total. A lâmina atravessa barreiras sem danificá-las."
     )
     "supp-tce-boomingblade" -> copy(
+        components = "S, M (uma arma corpo a corpo no valor de pelo menos 1 peça de prata)",
         areaOfEffect = "Alvo a até 1,5 m; energia trovejante acompanha o alvo",
         damageOrHealing = "Dano adicional de trovejante conforme o nível do personagem; veja a progressão",
         attack = "Ataque corpo a corpo com uma arma usada na conjuração",
@@ -1974,6 +1975,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Você e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas e vivenciam visões de outro mundo do Plano Material. Se a magia completar toda a duração, cada participante atravessa uma cortina azul nas visões e é transportado física e mentalmente para esse mundo. Você precisa conhecer a existência do mundo de destino e possuir um item mágico originário dele; o destino será um local seguro a até 1,6 km de onde o item foi criado. Alternativamente, uma das criaturas afetadas pode ter nascido nesse mundo, e o destino será um local seguro a até 1,6 km do local de nascimento. Se um participante sofrer dano, a magia termina para ele e ele não é transportado. Se você sofrer dano, a magia termina para todos, sem transporte."
     )
     "supp-tce-greenflameblade" -> copy(
+        components = "S, M (uma arma corpo a corpo no valor de pelo menos 1 peça de prata)",
         areaOfEffect = "Alvo principal a até 1,5 m; segundo alvo a até 1,5 m do primeiro",
         damageOrHealing = "Dano de fogo no segundo alvo igual ao modificador de conjuração; dano adicional no ataque principal a partir do 5º nível",
         attack = "Ataque corpo a corpo com uma arma usada na conjuração",
@@ -1981,7 +1983,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         ,higherLevels = "No 5º nível: o ataque principal causa +1d8 de fogo e o segundo alvo sofre 1d8 + modificador de conjuração; no 11º nível, os valores passam a 2d8 e 2d8 + modificador; no 17º nível, 3d8 e 3d8 + modificador."
     )
     "supp-tce-intellectfortress" -> copy(
-        areaOfEffect = "Uma criatura voluntária a até 9 m; alvos adicionais devem ficar a até 9 m uns dos outros",
+        areaOfEffect = "Você ou uma criatura voluntária a até 9 m; alvos adicionais devem ficar a até 9 m uns dos outros",
         damageOrHealing = "Resistência a dano psíquico",
         savingThrow = "Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma",
         mechanics = "Você protege a si mesmo ou uma criatura voluntária que possa ver no alcance. Enquanto mantiver a Concentração, o alvo tem Resistência a dano psíquico e Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma.",
