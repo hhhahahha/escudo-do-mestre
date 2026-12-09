@@ -1059,3 +1059,18 @@ A revisão encontrou um caso em que a deduplicação por nome podia agrupar uma 
 A correção separa a identidade de deduplicação por origem: entradas oficiais continuam deduplicadas entre si e entradas personalizadas continuam deduplicadas entre si, mas uma não elimina a outra. Após salvar, a interface localiza a entrada personalizada pelo nome normalizado e expande seu próprio ID.
 
 O workflow Android recebeu assertions para a nova chave de deduplicação e para a seleção da entrada personalizada. A compilação e os testes funcionais ainda precisam ser confirmados pela nova execução da CI e por teste no aplicativo.
+
+
+## 37. Segunda leva de deduplicação da biblioteca 5.5e — 9 de dezembro de 2026
+
+Foram comparadas as declarações redundantes de cinco magias 5.5e: **Desintegrar**, **Inverter a Gravidade**, **Dominar Monstro**, **Terremoto** e **Tentáculos Negros**. Os campos de regra, salvaguarda, área e progressão eram equivalentes entre as chamadas duplicadas. Foi mantida a declaração de catálogo mais antiga e removida a chamada posterior repetida.
+
+A verificação automatizada agora exige uma única chamada `sp(...)` para cada ID e ausência de chamada `s(...)` secundária. Nenhum dado mecânico distinto foi removido neste lote. As outras duplicatas identificadas continuam em revisão, especialmente os grupos de 2014; esta rodada não declara a limpeza geral concluída.
+
+### Integridade
+
+- [x] Cinco IDs inspecionados individualmente.
+- [x] Campos mecânicos duplicados comparados antes da remoção.
+- [x] Uma declaração por ID preservada.
+- [x] Assertions de contagem e ausência de segunda declaração adicionadas.
+- [ ] CI Android, assinatura e empacotamento do commit atual concluídos.
