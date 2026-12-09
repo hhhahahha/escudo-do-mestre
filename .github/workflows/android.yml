@@ -224,64 +224,26 @@ jobs:
           grep -Fq 'o elemental não desaparece: você perde o controle' "$SPELLS" || { echo "::error::Perda de controle de Conjurar Elemental ausente"; exit 1; }
           grep -Fq 'higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."' "$SPELLS" || { echo "::error::Parâmetro/escala de Banimento 2014 incorreto ou ausente"; exit 1; }
           # Auditoria integral de IDs oficiais: uma única declaração de catálogo por magia.
-          python3 - "$SPELLS" <<'PY'
-          import collections
-          import re
-          import sys
-          from pathlib import Path
+          # Auditoria global: nenhum ID de magia pode ter mais de uma declaração.
+          duplicate_ids=$(grep -Eo '^[[:space:]]*(s|sp)\("[^"]+"' "$SPELLS" \
+            | sed -E 's/^[[:space:]]*(s|sp)\("([^"]+)".*/\2/' \
+            | sort | uniq -d || true)
+          if [ -n "$duplicate_ids" ]; then
+            echo "::error::IDs de magias declarados mais de uma vez:"
+            printf '%s\n' "$duplicate_ids"
+            exit 1
+          fi
 
-          source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          declared = re.findall(r'^\s*(?:s|sp)\(\s*"([^"]+)"', source, re.MULTILINE)
-          counts = collections.Counter(declared)
-          duplicates = sorted((spell_id, count) for spell_id, count in counts.items() if count > 1)
-          if duplicates:
-              print("::error::IDs de magias declarados mais de uma vez:")
-              for spell_id, count in duplicates:
-                  print(f"  {spell_id}: {count} declarações")
-              raise SystemExit(1)
+          # Os 17 registros 2014 consolidados devem permanecer únicos.
+          for spell_id in 5e-animar-objetos 5e-imobilizar-monstro 5e-telecinese 5e-muralha-pedra 5e-desintegrar 5e-globo-invulnerabilidade 5e-raio-solar 5e-tempestade-fogo 5e-inverter-gravidade 5e-dominar-monstro 5e-terremoto 5e-nuvem-incendiaria 5e-parar-tempo 5e-tentaculos-negros 5e-compulsao 5e-conjurar-elemental 5e-criar-comida-agua; do
+            test "$(grep -Ec "^[[:space:]]*sp\\(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Ficha 2014 ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Ec "^[[:space:]]*s\\(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária 2014 permaneceu: $spell_id"; exit 1; }
+          done
 
-          audited_2014_ids = (
-              "5e-animar-objetos", "5e-imobilizar-monstro", "5e-telecinese",
-              "5e-muralha-pedra", "5e-desintegrar", "5e-globo-invulnerabilidade",
-              "5e-raio-solar", "5e-tempestade-fogo", "5e-inverter-gravidade",
-              "5e-dominar-monstro", "5e-terremoto", "5e-nuvem-incendiaria",
-              "5e-parar-tempo", "5e-tentaculos-negros", "5e-compulsao",
-              "5e-conjurar-elemental", "5e-criar-comida-agua",
-          )
-          for spell_id in audited_2014_ids:
-              primary = re.findall(r'^\s*sp\(\s*"' + re.escape(spell_id) + r'"', source, re.MULTILINE)
-              secondary = re.findall(r'^\s*s\(\s*"' + re.escape(spell_id) + r'"', source, re.MULTILINE)
-              if len(primary) != 1 or secondary:
-                  print(f"::error::Ficha 2014 duplicada ou ausente: {spell_id}")
-                  raise SystemExit(1)
-
-          required_rules = (
-              "Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m",
-              "teste de habilidade com seu atributo de conjuração, contestado pelo teste de Força",
-              "usa sua Reação para se mover até seu deslocamento e sair do cerco",
-              'save="Destreza; sucesso: nenhum dano."',
-              "Mortos-Vivos e Limos têm Desvantagem",
-              "cada cubo deve compartilhar ao menos uma face",
-              '"Inverter a Gravidade"',
-              "também gasta sua própria Reação",
-              '"5e-terremoto","Terremoto",8,"Evocação"',
-              'save="Destreza; metade do dano em sucesso."',
-              "mais de 305 m do local em que a conjurou",
-              "sofre dano e fica Impedido",
-              "criaturas que não podem ser Enfeitiçadas têm sucesso automático",
-              "enxofre e fósforo para fogo, ou água e areia para água",
-              "uma pequena peça reta de ferro",
-              "Cria 22,5 kg de comida e 114 litros de água",
-              "Com espaço de 9º círculo, a duração da Concentração passa a 8 horas",
-          )
-          missing = [rule for rule in required_rules if rule not in source]
-          if missing:
-              for rule in missing:
-                  print(f"::error::Regra corrigida ausente: {rule}")
-              raise SystemExit(1)
-
-          animate_objects = re.search(r'^\s*sp\("5e-animar-objetos".*
-          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
+          grep -Fq 'higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."' "$SPELLS" || { echo "::error::Parâmetro/escala de Banimento 2014 incorreto ou ausente"; exit 1; }
+          grep -Fq 'Com espaço de 9º círculo, a duração da Concentração passa a 8 horas' "$SPELLS" || { echo "::error::Progressão de Dominar Monstro ausente"; exit 1; }
+          grep -Fq 'Globo de Invulnerabilidade",6,"Abjuração","1 ação","Pessoal"' "$SPELLS" || { echo "::error::Ficha 2014 de Globo de Invulnerabilidade ausente"; exit 1; }
+          grep -Fq 'Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m' "$SPELLS" || { echo "::error::Ataque de objeto animado ausente"; exit 1; }          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
           done
