@@ -123,3 +123,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Incorporar os nove blocos completos de estatísticas dos feitiços de invocação.
 - [ ] Resolver a precedência da versão de Lâmina do Desastre de Tasha (2014) frente à reimpressão de FRHOF (2024).
 - [ ] Prosseguir com Explorer's Guide to Wildemount, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica e demais fontes suplementares.
+
+
+## Rodada 19 — revisão individual de Explorer's Guide to Wildemount (9 de dezembro de 2026)
+
+- [x] Identificar as 15 entradas EGW presentes no catálogo.
+- [x] Completar as 15 regras mecânicas, incluindo áreas, salvaguardas, danos, condições, duração e gatilhos.
+- [x] Corrigir componentes materiais e identificar os que são consumidos.
+- [x] Conferir aliases PT-BR/inglês e mapeamentos de classe; refinar as opções de Cronurgia e Graviturgia.
+- [x] Corrigir distinção entre testes que reduzem dano e testes que resistem a puxões.
+- [x] Adicionar assertions de regressão no workflow Android.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
+- [ ] Prosseguir com Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Spelljammer e demais fontes.
