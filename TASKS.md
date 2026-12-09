@@ -156,3 +156,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir alvos, raios, salvaguardas, ataques, efeitos e progressões.
 - [x] Adicionar assertions do workflow para os sete overrides.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 22 — revisão individual de Strixhaven: A Curriculum of Chaos (9 de dezembro de 2026)
+
+- [x] Revisar individualmente as cinco magias SCC.
+- [x] Conferir os mapeamentos de classes e componentes.
+- [x] Completar salvaguardas, alcance, áreas, efeitos e progressões.
+- [x] Adicionar assertions de regressão para os cinco registros.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
