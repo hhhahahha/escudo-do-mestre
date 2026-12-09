@@ -469,17 +469,21 @@ private fun deduplicateSpellEntries(
                 spell.attack, spell.mechanics, spell.higherLevels)
                 .count { !it.isNullOrBlank() } * 1000 + spell.description.length
         }
-        val best = ranked.first()
+        // FRHOF republishes Blade of Disaster with the 2024 rules. Prefer that
+        // source record so the 2014 Tasha version is not merged into its mechanics.
+        val preferredEdition = group.firstOrNull { it.id == "supp-frhof-bladeofdisaster" }
+        val best = preferredEdition ?: ranked.first()
         fun richer(select: (LibrarySpell) -> String?): String? =
             group.mapNotNull(select).filter { it.isNotBlank() }.maxByOrNull { it.length }
         best.copy(
-            description = richer { it.description } ?: best.description,
-            areaOfEffect = richer { it.areaOfEffect },
-            damageOrHealing = richer { it.damageOrHealing },
-            savingThrow = richer { it.savingThrow },
-            attack = richer { it.attack },
-            mechanics = richer { it.mechanics },
-            higherLevels = richer { it.higherLevels }
+            source = preferredEdition?.source ?: best.source,
+            description = preferredEdition?.description ?: richer { it.description } ?: best.description,
+            areaOfEffect = preferredEdition?.areaOfEffect ?: richer { it.areaOfEffect },
+            damageOrHealing = preferredEdition?.damageOrHealing ?: richer { it.damageOrHealing },
+            savingThrow = preferredEdition?.savingThrow ?: richer { it.savingThrow },
+            attack = preferredEdition?.attack ?: richer { it.attack },
+            mechanics = preferredEdition?.mechanics ?: richer { it.mechanics },
+            higherLevels = preferredEdition?.higherLevels ?: richer { it.higherLevels }
         )
     }
 
