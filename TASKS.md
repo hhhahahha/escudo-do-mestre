@@ -188,3 +188,14 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions para os dez overrides.
 - [ ] Incorporar os blocos de estatísticas de Demos, Galvan e Hypnos Magen ao catálogo de criaturas.
 - [ ] Validar compilação, assinatura e empacotamento Android após integração.
+
+
+## Rodada 25 — fechamento de Arcana Unleashed (9 de dezembro de 2026)
+
+- [x] Acrescentar regras individualizadas às 13 entradas que ainda faltavam.
+- [x] Completar os 33/33 registros do suplemento no helper de mecânicas.
+- [x] Incluir o bloco de estatísticas do Familiar de Batalha.
+- [x] Incluir o bloco de estatísticas do Espírito Vegetal.
+- [x] Conferir a tabela de classes e os componentes de custo elevado/consumidos.
+- [x] Adicionar assertions do workflow para os 13 overrides e pontos críticos.
+- [ ] Validar compilação, assinatura e empacotamento Android após integração.
