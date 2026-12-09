@@ -141,3 +141,10 @@ A documentação e o workflow foram atualizados com assertions. A branch ainda n
 A branch de auditoria adiciona regras individualizadas às sete magias de *Acquisitions Incorporated*. As taxas e a regra geral dos componentes de realeza foram documentadas; as classes seguem a alocação tradicional do suplemento, com a liberdade opcional de aprovação pelo Mestre registrada no relatório.
 
 A branch ainda não foi integrada nem possui build Android confirmado. O próximo lote permanece em outros suplementos ainda cadastrados sem regras individuais.
+
+
+## Continuidade da auditoria de suplementos — Strixhaven
+
+A branch atual acrescenta regras individualizadas às cinco magias de *Strixhaven: A Curriculum of Chaos*. Foram conferidos os mapeamentos de classes, componentes, salvaguardas, restrições de teleporte e efeitos combinados de dano/cura. O workflow passou a exigir a presença dos cinco overrides.
+
+A branch permanece sem build Android confirmado até integração e execução da CI.
