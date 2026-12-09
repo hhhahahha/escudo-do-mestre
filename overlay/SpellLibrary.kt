@@ -1725,6 +1725,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-relampago-linha" to ("Lightning Bolt" to "Relâmpago"),
     "55-raio-lunar" to ("Moonbeam" to "Raio Lunar"),
     "55-desfoque" to ("Blur" to "Turvar"),
+    "5e-aceleracao" to ("Haste" to "Celeridade"),
+    "5e-contramagica" to ("Counterspell" to "Contramagia"),
 )
     "55-aceleracao" to ("Haste" to "Celeridade"),
     "55-contramagica" to ("Counterspell" to "Contramagia"),
