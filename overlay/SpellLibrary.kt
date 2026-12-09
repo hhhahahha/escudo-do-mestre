@@ -461,10 +461,14 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
     return spellIdentityAliases[normalized] ?: normalized
 }
 
+// An entry created by the user must never be hidden by an official spell with the same name.
+private fun spellDeduplicationKey(spell: LibrarySpell): String =
+    (if (spell.custom) "custom:" else "official:") + spellIdentityKey(spell)
+
 private fun deduplicateSpellEntries(
     spells: List<LibrarySpell>
 ): List<LibrarySpell> =
-    spells.groupBy { spellIdentityKey(it) }.values.map { group ->
+    spells.groupBy { spellDeduplicationKey(it) }.values.map { group ->
         val ranked = group.sortedByDescending { spell ->
             listOf(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
                 spell.attack, spell.mechanics, spell.higherLevels)
@@ -5975,8 +5979,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 showAddDialog = false
                 search = ""
                 selectedLevel = null
-                expandedId = deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
-                    .firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id
+                expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id
             }
         )
     }
