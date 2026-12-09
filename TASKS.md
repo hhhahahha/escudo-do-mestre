@@ -246,5 +246,5 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incluir CA, PV e fórmula de dados de vida, atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações.
 - [x] Aplicar os três blocos ao registro pelo pipeline do catálogo sem alterar IDs ou dados personalizados.
 - [x] Adicionar assertions do workflow para os três títulos, ND/XP e ações especiais.
-- [ ] Confirmar compilação Kotlin, assinatura e empacotamento Android dos commits desta rodada.
+- [x] Confirmar compilação Kotlin, assinatura e empacotamento Android dos commits desta rodada (workflow 48368367763, sucesso).
 - [ ] Cotejar a tradução e os detalhes finais com o exemplar licenciado de Icewind Dale: Rime of the Frostmaiden.
