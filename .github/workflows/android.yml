@@ -152,6 +152,14 @@ jobs:
           grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
           grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
           grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
+          for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
+          grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
+          grep -Fq 'A criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
