@@ -288,3 +288,14 @@ Terremoto 2014 foi conferido como Evocação e sua descrição foi completada co
 
 As assertions do workflow agora protegem essas três correções. A varredura local da biblioteca continua em 867 declarações e zero IDs repetidos. Ainda falta uma execução Android verde no commit atual; as execuções anteriores não validam essas correções posteriores.
 Fonte: D&D Beyond, Basic Rules 2014, seção de magias: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+
+## Comparação de branch e separação de regras 2014/2024 (9 de dezembro de 2026)
+
+A branch spell-contextual-rules-dec-2026 foi revisada, mas não foi mesclada. Ela está divergente: 39 commits à frente e 79 atrás da integração. A comparação de chamadas canônicas encontrou 36 IDs com diferenças de conteúdo (21 da biblioteca 2014 e 15 da 5.5e), sem IDs exclusivos adicionados ou removidos. A branch antiga tem 909 chamadas de catálogo, 42 a mais do que as 867 chamadas atuais; a integração mantém 867 IDs únicos e nenhuma duplicata.
+
+A comparação com as fontes oficiais revelou duas misturas adicionais de edição, já corrigidas:
+- **Ressurreição Verdadeira:** 2014 exige água benta e diamantes; 2024 exige apenas diamantes de 25.000 PO ou mais. A ficha 2024 cura contágios mágicos, sem importar a regra de curar todas as doenças de 2014. Ambas registram a restauração de órgãos/membros e a criação de um corpo quando o original não existe, com a exigência de pronunciar o nome.
+- **Explosão Solar:** 2014 usa fogo e um pedaço de pedra-do-sol; 2024 usa somente um pedaço de pedra-do-sol.
+
+O workflow agora protege as duas versões de Ressurreição Verdadeira e os dois componentes de Explosão Solar separadamente. O catálogo estático passou; CI Android no commit atual e testes funcionais continuam pendentes.
+Fontes: D&D Beyond, Basic Rules 2014 e Basic Rules 2024, descrições de Sunburst e True Resurrection.
