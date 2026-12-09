@@ -118,3 +118,8 @@ A branch ainda aguarda integração e build próprio. As regras de outras magias
 ## Correção pós-PR #21 — 9 de dezembro de 2026
 
 O workflow #306 (commit `4e7e3ef`) passou na etapa de auditoria estática e falhou em `compileReleaseKotlin`. A causa foi uma segunda cópia parcial/extensa do arquivo `SpellLibrary.kt`, gerando imports, propriedades e funções duplicadas. A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o trecho repetido. A validação estática nessa branch encontrou exatamente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela, mantendo 291 nomes e 20 regras suplementares. A validação Android desta correção ainda está pendente.
+
+
+## Rodada de FRHOF — 9 de dezembro de 2026
+
+A branch `fix/frhof-spell-mechanics-2026-12-09` amplia para **28** o total de overrides mecânicos próprios no helper: 20 de *Arcana Unleashed* e oito de *Forgotten Realms: Heroes of Faerûn*. As oito novas fichas são Manto Lunar de Alustriel, Esferas Radiantes de Elminster, Maré da Ruína, Lança Prateada de Laeral, Escudo Cacofônico, Armadura da Morte, Canto Fúnebre e Sinostodweômero de Simbul. A branch mantém as 291 equivalências PT-BR/inglês e aguarda revisão, integração e build Android.
