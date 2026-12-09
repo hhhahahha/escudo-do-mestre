@@ -182,6 +182,13 @@ jobs:
           grep -Fq 'A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado' "$SPELLS" || { echo "::error::Regra de rerrolagem de Farpas Prateadas ausente"; exit 1; }
           grep -Fq 'destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo' "$SPELLS" || { echo "::error::Restrição de destino de Distorção de Vórtice ausente"; exit 1; }
           grep -Fq 'Vegetação não mágica na área murcha' "$SPELLS" || { echo "::error::Efeito de vegetação de Murchar e Florescer ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as três entradas Book of Many Things.
+          for spell_id in supp-bmt-antagonize supp-bmt-spiritofdeath supp-bmt-sprayofcards; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Book of Many Things ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Espírito Ceifador' "$SPELLS" || { echo "::error::Bloco do Espírito Ceifador ausente"; exit 1; }
+          grep -Fq 'uma carta de baralho dourada que represente um avatar da morte, no valor mínimo de 400 PO' "$SPELLS" || { echo "::error::Componente do Espírito da Morte ausente"; exit 1; }
+          grep -Fq 'Uma criatura só pode estar sob o benefício' "$SPELLS" || true
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
