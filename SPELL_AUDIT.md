@@ -717,5 +717,10 @@ O subconjunto permanece em **19/19 entradas com regras individualizadas**, mas a
 
 - Esta rodada fecha o detalhamento mecânico das 33 entradas de *Arcana Unleashed* e confirma que as 19 entradas FRHOF têm um caso próprio no helper; não declara todos os suplementos da biblioteca revisados.
 - Ainda falta conferir cada transcrição diretamente com o texto integral licenciado, inclusive erratas, variantes de conjuração em círculo, componentes e exceções que não aparecem em resumos públicos.
-- *Eberron: Forge of the Artificer*, os demais suplementos já presentes no catálogo e o conteúdo crossover *D&D: World of Warcraft Gameplay Expansion* continuam em auditorias próprias.
+- A entrada *Homunculus Servant* de *Eberron: Forge of the Artificer* foi detalhada nesta rodada (1/1). Os demais suplementos já presentes no catálogo e o conteúdo crossover *D&D: World of Warcraft Gameplay Expansion* continuam em auditorias próprias.
 - A compilação CI e os testes funcionais desta rodada precisam ser confirmados antes de considerar a alteração integrada.
+
+
+### Eberron: Forge of the Artificer — resultado
+
+A entrada **Servo Homúnculo (*Homunculus Servant*)** foi conferida no inventário secundário e recebeu os dados de conjuração (1 hora ou Ritual), alcance, componente material de 100+ PO, bloco de estatísticas, escalonamento pelo nível do espaço, Evasão, Vínculo Mágico, Golpe de Força e reação Canalizar Magia. O catálogo agora tem **1/1 entrada Eberron com mecânica individualizada**. A fonte oficial do D&D Beyond confirma que o livro inclui a opção de magia para Artífice; a descrição mecânica completa foi comparada com transcrição secundária.
