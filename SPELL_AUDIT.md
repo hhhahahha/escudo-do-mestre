@@ -1162,3 +1162,15 @@ Esta seção registra a fotografia da branch integration/supplement-audit-main-2
 - O workflow Android executa uma verificação global de IDs repetidos e assertions específicas para as 17 magias 2014 consolidadas ao longo das últimas rodadas.
 - O status de catálogo não substitui compilação nem testes no dispositivo. A PR #29 ainda depende da CI Android, da verificação de assinatura e do empacotamento dos artefatos.
 - O cotejo editorial literal com exemplares licenciados e erratas, assim como o teste funcional no aplicativo, continua pendente.
+
+## Revisão cruzada de regras — 9 de dezembro de 2026
+
+A revisão individual foi aprofundada contra o SRD 2014 em pontos que tinham permanecido resumidos ou divergiam da redação das regras:
+- **Globo de Invulnerabilidade:** duração correta é Concentração, até 1 minuto.
+- **Raio Solar:** cegueira dura até o início do próximo turno do conjurador; não existe salvaguarda repetida para removê-la.
+- **Dominar Monstro:** o controle total e preciso usa a ação do conjurador; comandar o alvo a usar uma Reação exige gastar a própria Reação.
+- **Terremoto:** a ficha 2014 usa escola Evocação e inclui as regras específicas de fissuras e estruturas. A versão 2024 permanece separada.
+
+A anotação anterior desta auditoria que descrevia Globo de Invulnerabilidade como sem Concentração foi superada e está corrigida no catálogo. Fonte de conferência: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+
+Estado estrutural da biblioteca: 867 chamadas de catálogo, nenhum ID repetido. Build Android no commit atual ainda pendente.
