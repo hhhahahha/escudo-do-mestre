@@ -231,3 +231,12 @@ O workflow foi ampliado para exigir uma única chamada de catálogo do tipo `sp`
 A terceira leva da limpeza removeu as declarações secundárias de Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais. As fichas remanescentes preservam os detalhes mecânicos mais extensos; foram incorporados os elementos que estavam apenas nas cópias redundantes: retorno ao plano de origem/ao plano de conjuração em Banimento, possibilidade de percepção do sensor em Clarividência e resposta limitada ao conhecimento da entidade em Comunhão.
 
 O workflow agora verifica que cada ID possui somente uma declaração e exige a presença desses detalhes. A limpeza geral de duplicatas permanece em andamento; as edições 2014 e 2024 não são fundidas.
+
+
+## Atualização — quarta leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A quarta leva consolidou cinco IDs adicionais: Explosão Solar, Ressurreição Verdadeira, Animar Objetos, Animar Mortos e Encontrar Montaria. As declarações secundárias foram removidas depois de combinar os campos distintos das fichas.
+
+Explosão Solar mantém o componente fogo/pedra solar e a regra de Constituição que reduz o dano à metade e evita a cegueira em sucesso. Ressurreição Verdadeira mantém água benta e diamantes consumidos, cura completa, restauração do corpo/membros e possibilidade de restaurar uma criatura que morreu-viva à forma não-morta-viva. Animar Objetos preserva o bloco detalhado de Objeto Animado e seu dano por tamanho; Animar Mortos preserva os comandos detalhados e a progressão; Encontrar Montaria recebe a fórmula de CA/PV e voo por nível do espaço junto de sua ficha completa.
+
+O workflow agora exige uma única declaração de cada ID e verifica detalhes críticos. A limpeza da biblioteca 5.5e foi concluída para os 20 pares identificados nesta auditoria de duplicações locais; ainda restam grupos duplicados na biblioteca 2014. O novo commit precisa concluir a CI Android antes de ser considerado validado.
