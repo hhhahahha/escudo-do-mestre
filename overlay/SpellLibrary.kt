@@ -2490,6 +2490,149 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Uma zona mágica de amabilidade irradia de você em uma emanação de 18 m pela duração. Sempre que fizer um teste de atributo para influenciar uma criatura dentro da área, pode tratar qualquer resultado de 9 ou menos no d20 como 10. A magia não altera testes feitos para outros fins."
     )
 
+
+    // Forgotten Realms: Heroes of Faerûn — revisão individual das 19 entradas.
+    "supp-frhof-alustrielsmooncloak" -> copy(
+        range = "Pessoal (emanação de 6 m)",
+        areaOfEffect = "Emanação de 6 m centrada em você",
+        components = "V, S, M (uma pedra da lua no valor mínimo de 50 PO)",
+        damageOrHealing = "Meia Cobertura e Resistência a dano de frio, elétrico e radiante",
+        mechanics = "A luz do luar preenche uma emanação de 6 m centrada em você com Luz Fraca. Enquanto estiver na área, você e seus aliados recebem Meia Cobertura e Resistência a dano de frio, elétrico e radiante. Enquanto a magia durar, você pode usar uma das seguintes opções, encerrando a magia imediatamente: **Libertação:** quando falhar em uma salvaguarda para evitar ou encerrar as condições Amedrontado, Agarrado ou Contido, pode usar uma Reação para ser bem-sucedido em vez disso. **Trégua:** como Ação Mágica, você ou um aliado na área recupera pontos de vida iguais a 4d10 + seu modificador de habilidade de conjuração."
+    )
+    "supp-frhof-backlash" -> copy(
+        castingTime = "1 reação, que você realiza quando sofre dano",
+        range = "18 m",
+        damageOrHealing = "Reduz o dano do gatilho em 4d6 + seu modificador de habilidade de conjuração; o agressor pode sofrer 4d6 de dano de força",
+        savingThrow = "Constituição; metade do dano de força em sucesso",
+        mechanics = "Você manifesta uma explosão de força defensiva quando sofre dano. Reduza o dano desencadeador em 4d6 + seu modificador de habilidade de conjuração. Se o dano tiver sido causado por uma criatura que você possa ver a até 18 m, pode forçá-la a fazer um teste de resistência de Constituição; em falha, sofre 4d6 de dano de força, ou metade em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, a redução do dano e o dano de força aumentam, cada um, em 1d6 para cada nível do espaço acima do 4º."
+    )
+    "supp-frhof-bladeofdisaster" -> copy(
+        range = "18 m",
+        areaOfEffect = "Fenda planar em forma de lâmina, com 0,9 m de comprimento, em espaço escolhido no alcance",
+        damageOrHealing = "10d6 de dano de força por acerto",
+        attack = "Até dois ataques mágicos corpo a corpo por ativação; acerto crítico com resultado 18–20 no d20",
+        mechanics = "Você cria uma fenda planar em forma de lâmina com 0,9 m de comprimento em um espaço à sua escolha dentro do alcance. Imediatamente, pode realizar até dois ataques mágicos corpo a corpo com a fenda, cada um contra uma criatura ou objeto a até 1,5 m dela. Em um acerto, o alvo sofre 10d6 de dano de força. O ataque é um Acerto Crítico se o resultado do d20 for 18 ou superior. Como Ação Bônus nos turnos posteriores, pode mover a fenda até 18 m e repetir os dois ataques, contra o mesmo alvo ou alvos diferentes. A lâmina atravessa qualquer barreira sem causar dano, inclusive barreiras criadas por magias como Muralha de Energia."
+    )
+    "supp-frhof-cacophonicshield" -> copy(
+        range = "Pessoal (emanação de 3 m)",
+        areaOfEffect = "Emanação de 3 m centrada em você",
+        damageOrHealing = "3d6 de dano trovejante; Resistência a dano trovejante para você",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também causa Surdez até o início do próximo turno do conjurador",
+        mechanics = "Reverberações trovejantes formam uma emanação de 3 m centrada em você. Ao conjurar, escolha criaturas que não serão afetadas. Uma criatura hostil faz um teste de resistência de Constituição quando a emanação entra no espaço dela, quando ela entra na emanação ou quando termina o turno nela. Em falha, sofre 3d6 de dano trovejante e fica Surda até o início do seu próximo turno; em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. Enquanto a magia durar, você tem Resistência a dano trovejante, e as jogadas de ataque à distância contra você são feitas com Desvantagem.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano trovejante aumenta em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-conjureconstructs" -> copy(
+        range = "18 m",
+        areaOfEffect = "Espíritos construtos em um espaço desocupado visível no alcance",
+        damageOrHealing = "3d6 de dano de força ou 1d6 + modificador de conjuração em pontos de vida temporários",
+        savingThrow = "Destreza; metade do dano de força em sucesso",
+        mechanics = "Você invoca espíritos construtos organizados, que aparecem em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Mágica nos turnos posteriores, escolha uma criatura ou objeto a até 1,5 m dos espíritos e um dos efeitos: **Força Mecânica:** o alvo faz um teste de resistência de Destreza, sofrendo 3d6 de dano de força em falha ou metade em sucesso. **Proteção Ordenada:** o alvo recebe pontos de vida temporários iguais a 1d6 + seu modificador de habilidade de conjuração. Ao se mover no próprio turno, os espíritos podem ser deslocados até 9 m para um espaço desocupado visível."
+        ,higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano de força e os pontos de vida temporários concedidos aumentam, cada um, em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-deatharmor" -> copy(
+        components = "V, S, M (uma ônix no valor mínimo de 50 PO; consumida)",
+        damageOrHealing = "2d4 de dano necrótico ao atacante corpo a corpo",
+        mechanics = "Você toca uma criatura, envolvendo-a em uma aura sombria. Enquanto a magia durar, o alvo tem Vantagem em Testes de Morte. Além disso, uma vez por turno, quando uma criatura a até 1,5 m acertar o alvo com um ataque corpo a corpo, o atacante sofre 2d4 de dano necrótico."
+    )
+    "supp-frhof-deryanshelpfulhomunculi" -> copy(
+        castingTime = "1 ação ou Ritual",
+        range = "Pessoal",
+        components = "V, S, M (gemas em pó no valor mínimo de 100 PO, consumidas, e um conjunto de Ferramentas de Artesão nas quais você tenha proficiência)",
+        mechanics = "Você invoca um grupo de espíritos prestativos que permanecem pela duração. Eles aparecem como homúnculos ou como outro tipo de Construto à sua escolha; são incorpóreos, invulneráveis e têm proficiência em Arcanismo e no conjunto de Ferramentas de Artesão usado na conjuração. Se você estiver fabricando um item, os espíritos contam como um único assistente de fabricação e reduzem o tempo necessário à metade."
+    )
+    "supp-frhof-dirge" -> copy(
+        range = "Pessoal (emanação de 18 m)",
+        areaOfEffect = "Emanação de 18 m centrada em você",
+        damageOrHealing = "3d10 de dano necrótico; falha também deixa Caído",
+        savingThrow = "Constituição; metade do dano e deslocamento reduzido à metade em sucesso",
+        mechanics = "Você emite uma canção fúnebre numa emanação de 18 m. Ao conjurar, escolha criaturas que não serão afetadas. As demais criaturas na área não podem recuperar pontos de vida. Uma criatura faz um teste de resistência de Constituição quando a emanação entra no espaço dela, quando ela entra na emanação ou quando termina o turno nela. Em falha, sofre 3d10 de dano necrótico e fica Caída; em sucesso, sofre metade do dano e tem o deslocamento reduzido à metade até o início do próximo turno. Uma criatura só faz esse teste uma vez por turno. **Magia de Círculo:** com pelo menos dois conjuradores auxiliares, o tempo de conjuração passa a 1 minuto e a duração passa a Concentração, até 10 minutos. Cada auxiliar escolhido para o ritual deve gastar um espaço de magia de 4º círculo ou superior. Em uma Magia de Círculo, uma criatura que falhar na salvaguarda também recebe 1 nível de Exaustão; enquanto tiver Exaustão concedida dessa forma, um Descanso Longo não restaura seus PV nem reduz sua Exaustão."
+    )
+    "supp-frhof-doomtide" -> copy(
+        areaOfEffect = "Esfera de névoa de 6 m de raio centrada em um ponto visível no alcance",
+        components = "V, S, M (fuligem e uma enguia seca; na versão Magia de Círculo, também um fio com três pérolas negras de Pandemônio, consumido)",
+        damageOrHealing = "5d6 de dano psíquico; em falha, subtrai 1d6 das salvaguardas subsequentes até o fim do próximo turno",
+        savingThrow = "Sabedoria; metade do dano em sucesso, sem a penalidade",
+        mechanics = "Você cria uma esfera de névoa negra de 6 m de raio. A esfera é Escuridão Mágica. Cada criatura dentro dela quando surge faz um teste de resistência de Sabedoria, sofrendo 5d6 de dano psíquico em falha ou metade em sucesso; em falha, também subtrai 1d6 das próprias salvaguardas até o fim do próximo turno. Uma criatura faz esse teste novamente quando a esfera entra no espaço dela, quando entra na esfera ou quando termina o turno nela, mas só uma vez por turno. No início de cada um dos seus turnos, a esfera se move 3 m para longe de você. Um vento forte dispersa a névoa. **Magia de Círculo:** com pelo menos cinco conjuradores auxiliares, o alcance passa a 1 milha, a duração passa a Até ser Dissipada e a magia não exige Concentração. Cada auxiliar deve gastar um espaço de magia de 3º círculo ou superior; a versão de Círculo termina se qualquer participante auxiliar participar de outra Magia de Círculo de Maré da Ruína."
+    )
+    "supp-frhof-elminsterseffulgentspheres" -> copy(
+        components = "V, S, M (uma opala no valor mínimo de 1.000 PO)",
+        areaOfEffect = "Seis esferas cromáticas que orbitam você",
+        damageOrHealing = "3d6 de dano ácido, frio, fogo, elétrico ou trovejante por esfera lançada",
+        attack = "Ataque mágico à distância contra uma criatura a até 36 m",
+        mechanics = "Seis esferas cromáticas orbitam você pela duração. Como Reação quando sofre dano ácido, frio, fogo, elétrico ou trovejante, pode gastar uma esfera para obter Resistência ao tipo de dano desencadeador até o início do próximo turno. Como Ação Bônus, pode lançar uma esfera contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 3d6 de dano do tipo escolhido entre ácido, frio, fogo, elétrico ou trovejante. A esfera é gasta mesmo se o ataque errar. A magia termina quando não restar nenhuma esfera.",
+        higherLevels = "Ao conjurar com espaço de 7º círculo ou superior, cria uma esfera adicional para cada nível do espaço acima do 6º."
+    )
+    "supp-frhof-elminsterselusion" -> copy(
+        mechanics = "Você envolve a si mesmo em proteções arcanas. Enquanto a magia durar, tem Vantagem em testes de resistência contra magias e outros efeitos mágicos. Além disso, quando for bem-sucedido em uma salvaguarda contra uma magia ou efeito mágico que normalmente causaria metade do dano em sucesso, em vez disso não sofre dano."
+    )
+    "supp-frhof-holystarofmystra" -> copy(
+        areaOfEffect = "Mote luminoso acima de você; ataque a até 36 m",
+        damageOrHealing = "4d10 + modificador de habilidade de conjuração de dano de força ou radiante",
+        attack = "Ataque mágico à distância como Ação Bônus",
+        mechanics = "Um mote luminoso flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Luz Fraca por mais 1,5 m. Ao conjurar e, depois, como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você recebe Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha você como único alvo, pode usar uma Reação para refletir a magia contra o conjurador original; o conjurador passa a ser o alvo e faz a salvaguarda contra a CD da magia dele."
+    )
+    "supp-frhof-laeralssilverlance" -> copy(
+        range = "Pessoal (linha de 36 m por 1,5 m)",
+        areaOfEffect = "Linha de 36 m de comprimento e 1,5 m de largura",
+        components = "V, S, M (um broche de prata no valor mínimo de 250 PO)",
+        damageOrHealing = "3d10 de dano de força",
+        savingThrow = "Força; metade do dano em sucesso; falha também deixa Caído",
+        mechanics = "Uma lança prateada de energia atravessa uma linha de 36 m de comprimento por 1,5 m de largura que parte de você. Cada criatura à sua escolha na linha faz um teste de resistência de Força. Em falha, sofre 3d10 de dano de força e fica Caída; em sucesso, sofre metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-simbulssynostodweomer" -> copy(
+        mechanics = "Você imbui uma criatura tocada com energia curativa pela duração. Sempre que o alvo conjurar uma magia usando um espaço de magia, ele rola Dados de Vida não gastos em quantidade igual ao nível do espaço usado e recupera pontos de vida iguais ao total rolado + seu modificador de habilidade de conjuração. Os Dados de Vida rolados são gastos."
+    )
+    "supp-frhof-songalselementalsuffusion" -> copy(
+        range = "Pessoal (emanação de 4,5 m)",
+        areaOfEffect = "Emanação de 4,5 m centrada em você",
+        components = "V, S, M (uma pérola no valor mínimo de 100 PO)",
+        damageOrHealing = "2d6 de dano ácido, frio, fogo, elétrico ou trovejante; Resistência ao tipo escolhido",
+        savingThrow = "Destreza; metade do dano em sucesso, sem a condição Caído",
+        mechanics = "Você se imbui do poder elemental dos gênios. Ao conjurar, escolha um tipo de dano entre ácido, frio, fogo, elétrico ou trovejante; você recebe Resistência ao tipo escolhido. Ao conjurar e no início de cada um dos seus turnos subsequentes, libera um pulso elemental em uma emanação de 4,5 m centrada em você. Cada criatura à sua escolha na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano do tipo escolhido e fica Caída. Em sucesso, sofre apenas metade do dano. Você também recebe Deslocamento de Voo de 9 m e pode pairar. **Magia de Círculo:** com conjuração de 1 minuto e Concentração até 10 minutos, cada conjurador auxiliar permite escolher uma criatura adicional que também recebe os benefícios, até o máximo de nove criaturas adicionais. Cada auxiliar deve gastar um espaço de magia de 2º círculo ou superior."
+    )
+    "supp-frhof-spellfireflare" -> copy(
+        range = "18 m",
+        damageOrHealing = "2d10 de dano radiante por clarão",
+        attack = "Ataque mágico à distância; o alvo não recebe os benefícios de Meia Cobertura ou Cobertura de Três Quartos",
+        mechanics = "Você dispara um clarão de Fogo Mágico contra uma criatura no alcance. Faça um ataque mágico à distância; o alvo não recebe os benefícios de Meia Cobertura nem de Cobertura de Três Quartos contra esse ataque. Em um acerto, sofre 2d10 de dano radiante.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, dispara um clarão adicional para cada nível do espaço acima do 1º. Cada clarão exige uma jogada de ataque separada e pode atingir o mesmo alvo ou alvos diferentes."
+    )
+    "supp-frhof-spellfirestorm" -> copy(
+        areaOfEffect = "Cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance",
+        damageOrHealing = "4d10 de dano radiante",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também pode dissipar uma magia conjurada dentro da área",
+        mechanics = "Você invoca uma coluna de Fogo Mágico em um cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance. O cilindro emite Luz Plena. Ao surgir, cada criatura à sua escolha na área faz um teste de resistência de Constituição, sofrendo 4d10 de dano radiante em falha ou metade em sucesso. Uma criatura também faz o teste quando entra no cilindro pela primeira vez em um turno ou termina o turno nele, mas só uma vez por turno. Enquanto estiver na área, sempre que uma criatura conjurar uma magia, deve passar em um teste de resistência de Constituição; em falha, a magia se dissipa sem efeito e a ação usada é desperdiçada, mas o espaço não é gasto. Ao conjurar, você pode designar criaturas que não serão afetadas. **Magia de Círculo:** um componente especial de safira-estrela azul no valor mínimo de 25.000 PO é consumido, o alcance passa a 1 milha e a magia deixa de exigir Concentração. Com 1–3 auxiliares, o cilindro tem 12 m de raio e altura e dura 1 hora; com 4–6 auxiliares, 18 m e 18 m por 8 horas; com 7 ou mais auxiliares, 30 m e 30 m por 24 horas. Cada auxiliar deve gastar um espaço de magia de 3º círculo ou superior. A versão de Círculo termina se um dos conjuradores auxiliares participar de outra Magia de Círculo de Tempestade de Fogo Mágico."
+        ,higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano radiante aumenta em 1d10 para cada nível do espaço acima do 4º."
+    )
+    "supp-frhof-sylunesviper" -> copy(
+        components = "V, S, M (uma presa de serpente)",
+        damageOrHealing = "15 pontos de vida temporários; mordida causa 1d6 de dano de força e deixa Envenenado",
+        attack = "Ataque mágico à distância por meio da víbora, contra criatura a até 15 m",
+        mechanics = "Uma víbora espectral envolve você pela duração. Você recebe 15 pontos de vida temporários; a magia termina antecipadamente se perder todos esses PV temporários. Você também recebe Deslocamento de Escalada igual ao seu deslocamento normal. Como Ação Mágica, pode fazer a víbora atacar uma criatura a até 15 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 1d6 de dano de força e fica Envenenado até o início do seu próximo turno. Enquanto estiver Envenenado por este efeito, fica Incapacitado.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, os PV temporários aumentam em 5 e o dano da mordida aumenta em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-wardaway" -> copy(
+        components = "V, S, M (uma pequena mão de argila)",
+        damageOrHealing = "2d4 de dano de força; +2d4 por nível de espaço acima do 1º",
+        savingThrow = "Constituição; em sucesso, metade do dano e nenhum efeito adicional; Construtos e Mortos-vivos têm sucesso automaticamente",
+        mechanics = "Você lança uma força arcana contra uma criatura no alcance. O alvo faz um teste de resistência de Constituição; Construtos e Mortos-vivos são bem-sucedidos automaticamente. Em falha, sofre 2d4 de dano de força, tem o deslocamento reduzido à metade até o início do seu próximo turno e, no próximo turno, pode realizar uma ação ou uma Ação Bônus, mas não ambas. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o dano de força aumenta em 2d4 para cada nível do espaço acima do 1º."
+    )
+
+    // Eberron: Forge of the Artificer — Servo Homúnculo.
+    "supp-efa-homunculusservant" -> copy(
+        castingTime = "1 hora ou Ritual",
+        range = "3 m",
+        components = "V, S, M (uma gema no valor mínimo de 100 PO; consumida)",
+        areaOfEffect = "Um Homúnculo Servo Minúsculo em espaço desocupado no alcance",
+        damageOrHealing = "PV: 5 + 5 por nível do espaço; Ataque Força: 1d6 + nível do espaço de dano de força",
+        attack = "Ataque Força corpo a corpo (alcance 1,5 m) ou à distância (alcance 9 m); bônus igual ao seu modificador de ataque mágico",
+        mechanics = "Você invoca um Homúnculo Servo especial em um espaço desocupado no alcance. Se já tiver um homúnculo criado por esta magia, ele é substituído pelo novo. Você escolhe a aparência. Ele é um aliado seu e dos seus aliados, compartilha sua Iniciativa e age imediatamente depois de você. Obedece aos seus comandos sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo.\n\n**Bloco de Estatísticas — Homúnculo Servo:** Construto Minúsculo e Neutro; CA 13; PV 5 + 5 por nível do espaço; Deslocamento 6 m, Voo 9 m. FOR 4 (−3), DES 15 (+2), CON 12 (+1), INT 10 (+0), SAB 10 (+0), CAR 7 (−2). Imunidade a dano venenoso e às condições Exaustão e Envenenado. Sentidos: Visão no Escuro 18 m; Percepção Passiva 10. Idiomas: telepatia 1,6 km, que funciona apenas com você. **Evasão:** quando for submetido a um efeito que permita salvaguarda de Destreza para sofrer metade do dano, não sofre dano em sucesso e sofre apenas metade em falha; não pode usar essa característica se estiver Incapacitado. **Vínculo Mágico:** adiciona o nível do espaço da magia a qualquer teste de atributo ou salvaguarda que fizer. **Golpe de Força:** ataque corpo a corpo ou à distância usando seu modificador de ataque mágico; alcance corpo a corpo 1,5 m ou distância 9 m; acerto causa 1d6 + nível do espaço de dano de força. **Canalizar Magia (Reação):** quando você conjurar uma magia com alcance Toque e o homúnculo estiver a até 36 m, ele pode entregar a magia por meio do próprio toque.",
+        higherLevels = "Use o nível do espaço usado para a magia no lugar do nível da magia em todos os valores do bloco de estatísticas do Homúnculo Servo."
+    )
+
     else -> this
 }
 
