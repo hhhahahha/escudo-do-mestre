@@ -113,3 +113,8 @@ A branch `fix/spell-review-1.99` corrige três registros comparados ao SRD 5.2.1
 A base `main` está em EDM2.0 v1.99 / versionCode 100; o workflow #305 concluiu com sucesso. A branch `fix/spell-library-content-audit-2026-12-09` acrescenta 18 regras mecânicas de *Arcana Unleashed* e amplia o mapa de nomes inglês/PT-BR para 291 pares, incluindo registros de *Arcana Unleashed* e *Forgotten Realms: Heroes of Faerûn*. As mudanças preservam os IDs.
 
 A branch ainda aguarda integração e build próprio. As regras de outras magias de *Forgotten Realms: Heroes of Faerûn*, a cobertura integral dos suplementos e a limpeza das declarações duplicadas permanecem pendentes. Não declarar a biblioteca completa antes da comparação individual com as fontes oficiais e dos testes funcionais.
+
+
+## Correção pós-PR #21 — 9 de dezembro de 2026
+
+O workflow #306 (commit `4e7e3ef`) passou na etapa de auditoria estática e falhou em `compileReleaseKotlin`. A causa foi uma segunda cópia parcial/extensa do arquivo `SpellLibrary.kt`, gerando imports, propriedades e funções duplicadas. A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o trecho repetido. A validação estática nessa branch encontrou exatamente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela, mantendo 291 nomes e 20 regras suplementares. A validação Android desta correção ainda está pendente.

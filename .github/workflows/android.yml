@@ -81,6 +81,8 @@ jobs:
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
 
+          package_count="$(grep -c '^package br.com.escudodomestre' "$SPELLS")"
+          test "$package_count" -eq 1 || { echo "::error::SpellLibrary.kt contém declaração de pacote duplicada"; exit 1; }
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"

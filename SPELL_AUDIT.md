@@ -599,3 +599,10 @@ A revisão também substitui regras herdadas de edições anteriores quando o su
 - **Palavra de Poder: Dor (*Power Word Pain*):** o dano de força é aplicado mesmo a criaturas acima de 100 PV; a condição Enfeitiçado e as penalidades adicionais dependem do limite de PV.
 
 Esses valores foram conferidos com referências de regras da edição 2024 para *Arcana Unleashed*. As páginas de referência de terceiros não substituem a fonte licenciada; os resumos permanecem sujeitos a revisão editorial direta contra o livro. Referências de apoio: [Enervation — D20Hero](https://d20hero.online/2024/spells/enervation/), [Wither and Bloom — D20Hero](https://d20hero.online/2024/spells/wither-and-bloom/), [Negative Energy Flood — D&D 2024](https://dnd2024.wikidot.com/spell:negative-energy-flood) e [Power Word Pain — D20Hero](https://d20hero.online/2024/spells/power-word-pain/).
+
+
+## 24. Correção de duplicação Kotlin — 9 de dezembro de 2026
+
+Após o merge do PR #21, o workflow #306 passou pela extração e pelas assertions estáticas, mas falhou em `:app:compileReleaseKotlin`. A inspeção dos logs identificou que `overlay/SpellLibrary.kt` continha um segundo bloco extenso de declarações anexado ao primeiro, causando imports e símbolos duplicados. O erro não era causado pelas 20 regras mecânicas em si.
+
+A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o bloco repetido e preserva a segunda cópia completa da fonte, que contém as alterações do PR #21. A verificação estática atual confirma uma declaração de pacote, uma declaração de `LibrarySpell`, uma definição de deduplicação, um componente de tela, 291 pares de nomes e 20 overrides mecânicos. A correção ainda precisa ser integrada e validada pelo novo workflow Android.

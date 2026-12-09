@@ -109,3 +109,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [ ] Integrar a branch e confirmar build Android, assinatura e pacote do projeto-fonte.
 - [ ] Executar testes funcionais de pesquisa por PT-BR/inglês, expansão de ficha, deduplicação e campos estruturados.
 - [ ] Continuar a limpeza dos 50 grupos/48 declarações excedentes sem fundir regras de edições diferentes.
+
+
+## Rodada 14 — correção pós-build #306 (9 de dezembro de 2026)
+
+- [x] Consultar o log do workflow #306 e identificar a causa da falha Kotlin.
+- [x] Remover a segunda cópia do bloco de código em `overlay/SpellLibrary.kt`, preservando o catálogo completo com as 291 equivalências e as 20 regras suplementares.
+- [x] Verificar estaticamente que há somente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela.
+- [ ] Integrar a correção e executar novo build Android; verificar APK assinado e pacote-fonte.
