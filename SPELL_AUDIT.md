@@ -1027,3 +1027,26 @@ A consulta das três fichas ocorre diretamente na magia **Criar Magen**; o proje
 
 
 Referências secundárias de conferência: [Demos Magen — Onyx](https://onyx5e.com/en/bestiary/demos-magen/), [Galvan Magen — Onyx](https://onyx5e.com/en/bestiary/galvan-magen/), [Hypnos Magen — Onyx](https://onyx5e.com/en/bestiary/hypnos-magen/). O índice oficial de monstros do D&D Beyond também lista as três criaturas como conteúdo de *Icewind Dale: Rime of the Frostmaiden*: [Demos Magen](https://www.dndbeyond.com/monsters?page=41), [Galvan Magen](https://www.dndbeyond.com/monsters?page=63) e [Hypnos Magen](https://www.dndbeyond.com/monsters?page=87). A conferência literal com o exemplar licenciado continua pendente.
+
+
+## 36. Consolidação de cinco duplicatas na biblioteca 5.5e — 9 de dezembro de 2026
+
+Uma comparação dos lotes tardios identificou cinco IDs 5.5e declarados duas vezes em funções de catálogo diferentes. As cópias parciais foram removidas, preservando os registros com dados mais completos:
+
+- **Nuvem Incendiária (*Incendiary Cloud*):** mantida uma única declaração; corrigida para esfera de 6 m, 10d8 de dano de fogo, salvaguarda de Destreza, teste quando surge/entra/move-se para o espaço/termina o turno, limite de uma vez por turno, movimento de 3 m para longe do conjurador e dispersão por vento forte.
+- **Nevasca (*Sleet Storm*):** preservada a ficha com cilindro de 6 m de raio e 12 m de altura, componente guarda-chuva em miniatura, área Pesadamente Obscurecida, terreno difícil, chamas expostas apagadas e salvaguarda de Destreza para evitar Caído e perda de Concentração.
+- **Conjurar Elemental (*Conjure Elemental*):** mantida a entrada completa com dano inicial de 8d8, condição Contido, repetição da salvaguarda e 4d8 em falha subsequente, além da progressão de espaço.
+- **Telecinese (*Telekinesis*):** mantida uma única ficha e ampliada a regra para criaturas e objetos Enormes ou menores, Ação Mágica recorrente, salvaguarda de Força, deslocamento de até 9 m, condição Contido, queda da criatura suspensa e controle preciso de objetos.
+- **Muralha de Pedra (*Wall of Stone*):** preservada uma única ficha com dez painéis contíguos, espessuras alternativas, reação para escapar de cerco, necessidade de fusão/suporte em pedra, apoios para vãos maiores, CA 15, PV por espessura, imunidades e permanência após Concentração integral.
+
+### Integridade e testes
+
+- [x] Uma declaração de catálogo para cada um dos cinco IDs.
+- [x] Nome canônico pesquisável em inglês e PT-BR para Nuvem Incendiária.
+- [x] Assertions do workflow para a quantidade de declarações e detalhes críticos.
+- [ ] Validar o novo commit por CI Android, assinatura e empacotamento.
+- [ ] Prosseguir com os demais grupos duplicados; a limpeza completa ainda está pendente.
+
+### Fontes oficiais de consulta
+
+As regras foram comparadas com as descrições oficiais de 2024 no D&D Beyond Basic Rules: [Nuvem Incendiária](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [Nevasca](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [Telecinese](https://www.dndbeyond.com/spells/2619157-telekinesis), e [Muralha de Pedra](https://www.dndbeyond.com/spells/2619200-wall-of-stone). Conjurar Elemental também foi conferida na seção de descrições oficiais de magias 2024. O texto completo de livro licenciado e eventuais erratas ainda precisam de cotejo literal.
