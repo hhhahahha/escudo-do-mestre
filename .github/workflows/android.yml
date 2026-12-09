@@ -202,6 +202,15 @@ jobs:
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
           grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
+          # Deduplicação da edição 2014: manter uma ficha completa de cada magia.
+          for spell_id in 5e-banimento 5e-piscar 5e-clarividencia 5e-comunhao 5e-conjurar-animais; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração canônica 2014 ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante 2014 permaneceu: $spell_id"; exit 1; }
+          done
+          grep -Fq 'chance cumulativa de 25%' "$SPELLS" || { echo "::error::Regra de conjurações repetidas de Comunhão ausente"; exit 1; }
+          grep -Fq 'Com espaço de 5º círculo, escolha duas vezes a quantidade' "$SPELLS" || { echo "::error::Progressão de Conjurar Animais ausente"; exit 1; }
+          grep -Fq 'uma divindade ou um representante divino' "$SPELLS" || { echo "::error::Alvo de Comunhão ausente"; exit 1; }
+          grep -Fq 'olho de vidro para visão' "$SPELLS" || { echo "::error::Componente visual de Clarividência ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
