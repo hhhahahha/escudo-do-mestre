@@ -2089,6 +2089,102 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Escolha a magia dos Planos Inferiores ou dos Planos Superiores e transforme-se. Enquanto durar, você recebe imunidade a dano de fogo e veneno e à condição Envenenado (Planos Inferiores), ou imunidade a dano radiante e necrótico e à condição Enfeitiçado (Planos Superiores). Asas espectrais concedem Deslocamento de Voo de 12 m. Você recebe +2 na CA; seus ataques com armas são mágicos e podem usar seu modificador de habilidade de conjuração no lugar de Força ou Destreza nas jogadas de ataque e dano. Ao realizar a ação Atacar, pode fazer dois ataques em vez de um, salvo se já tiver um recurso como Ataque Extra que permita mais de um ataque."
     )
 
+
+    // Explorer's Guide to Wildemount — revisão individual das 15 entradas do catálogo.
+    "supp-egw-darkstar" -> copy(
+        areaOfEffect = "Esfera de até 12 m de raio centrada em um ponto no alcance",
+        components = "V, S, M (fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos)",
+        damageOrHealing = "8d10 de dano de força",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = "Você cria uma esfera de até 12 m de raio centrada em um ponto no alcance. A área é Escuridão Mágica e terreno difícil; Visão no Escuro não a atravessa e luz não mágica não a ilumina. Nenhum som pode ser criado ou atravessar a esfera; criaturas e objetos inteiramente dentro dela são imunes a dano trovejante, criaturas ficam Surdas e não podem conjurar magias com componente verbal. Uma criatura que entre na área pela primeira vez em um turno ou comece o turno nela faz um teste de resistência de Constituição, sofrendo 8d10 de dano de força em falha ou metade em sucesso. Uma criatura reduzida a 0 PV por esse dano é desintegrada, deixando pó fino; itens mágicos são preservados."
+    )
+    "supp-egw-fortunesfavor" -> copy(
+        components = "V, S, M (uma pérola branca no valor mínimo de 100 PO; consumida)",
+        mechanics = "Você concede sorte latente a si mesmo ou a uma criatura voluntária que possa ver no alcance. Antes do fim da magia, quando o alvo fizer uma jogada de ataque, teste de atributo ou teste de resistência, ele pode encerrar a magia sobre si e rolar um d20 adicional, escolhendo qual resultado usar. Alternativamente, quando uma jogada de ataque for feita contra o alvo, ele pode encerrar a magia sobre si e rolar um d20, escolhendo entre o resultado dele e o resultado do atacante. Se a rolagem original tiver Vantagem ou Desvantagem, o d20 adicional é rolado depois de aplicar esse benefício ou penalidade.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-egw-giftofalacrity" -> copy(
+        damageOrHealing = "1d8 adicional às rolagens de iniciativa",
+        mechanics = "Você toca uma criatura voluntária. Pela duração, ela pode adicionar 1d8 às próprias rolagens de iniciativa."
+    )
+    "supp-egw-gravityfissure" -> copy(
+        range = "Pessoal (linha de 30 m)",
+        areaOfEffect = "Linha de 30 m de comprimento e 1,5 m de largura; faixa adicional de 3 m em cada lado",
+        components = "V, S, M (um punhado de limalha de ferro)",
+        damageOrHealing = "8d8 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; criaturas na linha sofrem metade em sucesso; criaturas próximas sofrem dano e são puxadas em falha",
+        mechanics = "Você manifesta uma ravina de energia gravitacional em uma linha de 30 m de comprimento por 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Constituição, sofrendo 8d8 de dano de força em falha ou metade em sucesso. Cada criatura que esteja a até 3 m da linha, mas fora dela, também faz o teste; em falha, sofre 8d8 de dano de força e é puxada em direção à linha até entrar na área. Em sucesso, não sofre esse dano nem é puxada.",
+        higherLevels = "Com um espaço de 7º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 6º."
+    )
+    "supp-egw-gravitysinkhole" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio centrada em um ponto visível no alcance",
+        damageOrHealing = "5d10 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também puxa o alvo ao centro",
+        mechanics = "Uma esfera de força esmagadora de 6 m de raio surge em um ponto que você possa ver no alcance e atrai as criaturas dentro dela. Cada criatura na esfera faz um teste de resistência de Constituição. Em falha, sofre 5d10 de dano de força e é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo possível, mesmo que esteja no ar. Em sucesso, sofre metade do dano e não é puxada.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 4º."
+    )
+    "supp-egw-immovableobject" -> copy(
+        components = "V, S, M (pó de ouro no valor mínimo de 25 PO; consumido)",
+        damageOrHealing = "Objeto de até 4,5 kg fixado no espaço; capacidade de carga conforme o nível do espaço",
+        savingThrow = "Teste de Força contra a CD da magia para mover o objeto; a CD aumenta com espaços superiores",
+        mechanics = "Você toca um objeto que pese no máximo 4,5 kg e o fixa magicamente no lugar. Você e as criaturas designadas durante a conjuração ainda podem movê-lo normalmente. Você também pode definir uma senha que, quando dita a até 1,5 m do objeto, suprime a magia por 1 minuto. Se estiver fixado no ar, o objeto pode sustentar até aproximadamente 1.814 kg; peso maior faz com que caia. Caso contrário, uma criatura pode usar uma ação para fazer um teste de Força contra sua CD de magia; em sucesso, move o objeto até 3 m.",
+        higherLevels = "Com espaço de 4º ou 5º círculo, a CD para mover o objeto aumenta em 5, ele pode sustentar até aproximadamente 3.629 kg e a duração passa a 24 horas. Com espaço de 6º círculo ou superior, a CD aumenta em 10, ele pode sustentar até aproximadamente 9.072 kg e o efeito torna-se permanente até ser dissipado."
+    )
+    "supp-egw-magnifygravity" -> copy(
+        areaOfEffect = "Esfera de 3 m de raio centrada em um ponto visível no alcance",
+        damageOrHealing = "2d8 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também reduz o deslocamento à metade",
+        mechanics = "A gravidade aumenta momentaneamente em uma esfera de 3 m de raio centrada em um ponto que você possa ver no alcance. Cada criatura na esfera quando a magia é conjurada faz um teste de resistência de Constituição. Em falha, sofre 2d8 de dano de força e tem o deslocamento reduzido à metade até o fim do próximo turno dela. Em sucesso, sofre metade do dano e não tem o deslocamento reduzido. Até o início do seu próximo turno, um objeto na área que não esteja vestido ou carregado exige um teste de Força bem-sucedido contra sua CD de magia para ser erguido ou movido.",
+        higherLevels = "Com um espaço de 2º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 1º."
+    )
+    "supp-egw-pulsewave" -> copy(
+        range = "Pessoal (cone de 9 m)",
+        areaOfEffect = "Cone de 9 m",
+        damageOrHealing = "6d6 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também desloca o alvo",
+        mechanics = "Você cria uma pressão intensa em um cone de 9 m e escolhe se ela puxa ou empurra. Cada criatura no cone faz um teste de resistência de Constituição. Em falha, sofre 6d6 de dano de força e é puxada até 4,5 m em sua direção ou empurrada até 4,5 m para longe de você, conforme a escolha feita ao conjurar. Em sucesso, sofre metade do dano e não é deslocada. Objetos soltos que estejam inteiramente no cone também são puxados ou empurrados até 4,5 m.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, o dano aumenta em 1d6 e a distância de puxar ou empurrar aumenta em 1,5 m para cada nível do espaço acima do 3º."
+    )
+    "supp-egw-ravenousvoid" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e até 30 m ao redor",
+        components = "V, S, M (uma pequena estrela de ferro com nove pontas)",
+        damageOrHealing = "5d10 de dano de força ao entrar na esfera ou começar o turno nela",
+        savingThrow = "Força para resistir à atração; o dano e a condição Contido na esfera não concedem salvaguarda",
+        mechanics = "Você cria uma esfera de gravidade destrutiva de 6 m de raio em um ponto visível no alcance. A esfera e o espaço a até 30 m dela são terreno difícil. Objetos não mágicos inteiramente dentro da esfera são destruídos se não estiverem sendo vestidos ou carregados. Quando a esfera surge e no início de cada um dos seus turnos, objetos soltos a até 30 m são puxados para o centro. Uma criatura que comece o turno a até 30 m faz um teste de Força; em falha, é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo. Uma criatura que entre na esfera pela primeira vez em um turno ou comece o turno nela sofre 5d10 de dano de força e fica Contida enquanto permanecer na esfera. Uma criatura Contida pode usar uma ação para fazer um teste de Força contra sua CD de magia e encerrar a condição nela ou em outra criatura ao alcance dentro da esfera. Uma criatura reduzida a 0 PV é aniquilada junto com seus itens não mágicos vestidos ou carregados."
+    )
+    "supp-egw-realitybreak" -> copy(
+        components = "V, S, M (um prisma de cristal)",
+        damageOrHealing = "Tabela variável: 6d12 psíquico, 8d12 ou 10d12 de força, ou 10d12 de frio",
+        savingThrow = "Sabedoria para resistir ao efeito; Destreza contra a Fenda Rasgante (resultado 3–5)",
+        mechanics = "Você rompe as barreiras entre realidades e linhas temporais. O alvo faz um teste de resistência de Sabedoria. Em falha, não pode realizar Reações enquanto a magia durar e, no início de cada um dos turnos dele, rola 1d10 na tabela de efeitos: 1–2, Visão do Reino Distante: sofre 6d12 de dano psíquico e fica Atordoado até o fim do turno; 3–5, Fenda Rasgante: faz um teste de Destreza, sofrendo 8d12 de dano de força em falha ou metade em sucesso; 6–8, Buraco de Minhoca: é teleportado com o que veste e carrega até 9 m para um espaço desocupado visível à sua escolha, sofre 10d12 de dano de força e fica Caído; 9–10, Frio do Vazio Sombrio: sofre 10d12 de dano de frio e fica Cego até o fim do turno. Ao final de cada turno, o alvo pode repetir a salvaguarda de Sabedoria, encerrando a magia sobre si em sucesso."
+    )
+    "supp-egw-sappingsting" -> copy(
+        damageOrHealing = "1d4 de dano necrótico; aumenta por nível do personagem",
+        savingThrow = "Constituição; falha: sofre dano e fica Caído",
+        mechanics = "Você drena a vitalidade de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição. Em falha, sofre 1d4 de dano necrótico e fica Caído. Em sucesso, não sofre dano nem fica Caído.",
+        higherLevels = "O dano aumenta para 2d4 no 5º nível, 3d4 no 11º nível e 4d4 no 17º nível do personagem."
+    )
+    "supp-egw-temporalshunt" -> copy(
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver faz uma jogada de ataque ou começa a conjurar uma magia. O alvo faz um teste de resistência de Sabedoria. Em falha, desaparece para outro ponto no tempo, fazendo o ataque errar ou a magia ser desperdiçada. No início do próximo turno dele, reaparece onde estava ou no espaço desocupado mais próximo. O alvo não se lembra de você ter conjurado a magia nem de ter sido afetado.",
+        higherLevels = "Com um espaço de 6º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 5º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
+    )
+    "supp-egw-tetheressence" -> copy(
+        components = "V, S, M (um carretel de cordão de platina no valor mínimo de 250 PO; consumido)",
+        savingThrow = "Constituição; Desvantagem se as duas criaturas estiverem a até 9 m uma da outra; ambas precisam falhar",
+        mechanics = "Escolha duas criaturas que possa ver no alcance. Cada uma faz um teste de resistência de Constituição; se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem. Qualquer uma pode falhar voluntariamente. Se qualquer uma tiver sucesso, a magia não produz efeito. Se ambas falharem, ficam magicamente ligadas pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV, a magia termina para ambas; se terminar para uma, também termina para a outra."
+    )
+    "supp-egw-timeravage" -> copy(
+        components = "V, S, M (uma ampulheta cheia de pó de diamante no valor mínimo de 5.000 PO; consumida)",
+        damageOrHealing = "10d12 de dano necrótico; metade em sucesso",
+        savingThrow = "Constituição; sucesso: metade do dano e sem envelhecimento acelerado",
+        mechanics = "Você força o corpo de uma criatura visível no alcance a sofrer envelhecimento acelerado. O alvo faz um teste de resistência de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice; nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. Um dos meios descritos pela fonte para encerrar esses efeitos e restaurar a idade anterior é Restauração Maior conjurada com espaço de 9º círculo."
+    )
+    "supp-egw-wristpocket" -> copy(
+        areaOfEffect = "Um objeto em sua mão, com peso máximo de 2,3 kg",
+        attack = "Pode ser conjurada como Ritual",
+        mechanics = "Com um movimento do pulso, você faz desaparecer um objeto que esteja em sua mão. Somente você pode estar segurando o objeto, que não pode pesar mais de 2,3 kg; ele é transportado para um espaço extradimensional durante a duração. Enquanto a magia durar, você pode usar uma ação para trazer o objeto de volta à sua mão livre ou para devolvê-lo ao espaço extradimensional. Se ainda estiver guardado quando a magia terminar, o objeto aparece no seu espaço, aos seus pés."
+    )
+
     else -> this
 }
 
