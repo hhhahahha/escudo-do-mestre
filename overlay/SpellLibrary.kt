@@ -960,7 +960,6 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-desfoque" to ("Blur" to "Turvar"),
     "5e-aceleracao" to ("Haste" to "Celeridade"),
     "5e-contramagica" to ("Counterspell" to "Contramagia"),
-)
     "55-aceleracao" to ("Haste" to "Celeridade"),
     "55-contramagica" to ("Counterspell" to "Contramagia"),
     "5e-invocar-relampago" to ("Call Lightning" to "Convocar Relâmpagos"),
@@ -1058,6 +1057,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
     "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
+)
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
@@ -1184,6 +1184,50 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         savingThrow = "Carisma; falha: fica Enfeitiçado e Incapacitado",
         damageOrHealing = "4d8 de dano psíquico quando o alvo se aproxima a 1,5 m ou termina o turno nessa distância",
         mechanics = mechanics ?: "Escolha uma criatura visível no alcance. Ela faz um teste de resistência de Carisma; em falha, fica Enfeitiçada e Incapacitada pela sua presença sobrenatural. Enquanto estiver afetada, se entrar a até 1,5 m de você ou terminar o turno nessa distância, sofre 4d8 de dano psíquico. O efeito dura enquanto você mantiver a Concentração, até o limite indicado pela magia."
+    )
+
+
+    "supp-frhof-alustrielsmooncloak" -> copy(
+        areaOfEffect = "Emanação de 6 m centrada em você",
+        damageOrHealing = "Recupera 4d10 + seu modificador de habilidade de conjuração",
+        mechanics = mechanics ?: "Luz da lua preenche uma emanação de 6 m com Penumbra. Enquanto estiver na área, você e seus aliados têm Meia Cobertura e Resistência a dano de frio, elétrico e radiante. Enquanto a magia durar, você pode usar uma das opções a seguir, encerrando a magia imediatamente: Libertação, como Reação quando falhar em uma salvaguarda para evitar ou encerrar Amedrontado, Agarrado ou Contido, você tem sucesso em vez disso; ou Alívio, como Ação Mágica, você ou um aliado na área recupera 4d10 PV + seu modificador de habilidade de conjuração."
+    )
+    "supp-frhof-elminsterseffulgentspheres" -> copy(
+        damageOrHealing = "3d6 de dano ácido, frio, fogo, elétrico ou trovejante por esfera",
+        attack = "Ataque mágico à distância como Ação Bônus; alcance de 36 m",
+        mechanics = mechanics ?: "Seis esferas cromáticas orbitam você por 1 hora. Quando sofrer dano ácido, frio, fogo, elétrico ou trovejante, você pode usar uma Reação e gastar uma esfera para obter Resistência ao tipo de dano que desencadeou a Reação até o início do seu próximo turno. Como Ação Bônus, você pode enviar uma esfera contra um alvo a até 36 m; faça um ataque mágico à distância. Em acerto, causa 3d6 de dano de um dos tipos permitidos, à sua escolha. A esfera é gasta mesmo se errar. A magia termina quando não restar nenhuma esfera."
+    )
+    "supp-frhof-doomtide" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio",
+        damageOrHealing = "5d6 de dano psíquico",
+        savingThrow = "Sabedoria; metade do dano em sucesso",
+        mechanics = mechanics ?: "Você cria uma esfera de névoa escura de 6 m de raio, que é Escuridão mágica. Quando surge, cada criatura na área faz um teste de resistência de Sabedoria; também faz o teste quando a esfera entra no espaço dela, quando entra na esfera ou quando termina o turno dentro dela. Em falha, sofre 5d6 de dano psíquico e subtrai 1d6 de todas as salvaguardas até o fim do próximo turno dela. Em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a esfera se move 3 m para longe de você. Um vento forte dispersa a névoa e encerra a magia."
+    )
+    "supp-frhof-laeralssilverlance" -> copy(
+        areaOfEffect = "Linha de 36 m de comprimento e 1,5 m de largura",
+        damageOrHealing = "3d10 de dano de força",
+        savingThrow = "Força; falha: fica Caída; sucesso: metade do dano",
+        mechanics = mechanics ?: "Energia prateada irrompe de você em uma linha de 36 m de comprimento e 1,5 m de largura. Cada criatura escolhida na linha faz um teste de resistência de Força. Em falha, sofre 3d10 de dano de força e fica Caída. Em sucesso, sofre metade do dano e não fica Caída."
+    )
+    "supp-frhof-cacophonicshield" -> copy(
+        areaOfEffect = "Emanação de 3 m centrada em você",
+        damageOrHealing = "3d6 de dano trovejante",
+        savingThrow = "Constituição; falha: fica Surdo até o início do seu próximo turno; sucesso: metade do dano",
+        mechanics = mechanics ?: "Reverberações trovejantes preenchem uma emanação de 3 m centrada em você. Quando a emanação entra no espaço de uma criatura, quando uma criatura entra nela ou termina o turno nela, a criatura faz um teste de resistência de Constituição. Em falha, sofre 3d6 de dano trovejante e fica Surda até o início do seu próximo turno. Em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. Ao conjurar, você pode designar criaturas que não serão afetadas. Você também tem Resistência a dano trovejante, e jogadas de ataque à distância contra você são feitas com Desvantagem."
+    )
+    "supp-frhof-deatharmor" -> copy(
+        damageOrHealing = "2d4 de dano necrótico ao atacante",
+        mechanics = mechanics ?: "Uma aura escura envolve a criatura tocada durante 1 hora. O alvo tem Vantagem em Testes de Resistência contra a Morte. Uma vez por turno, quando uma criatura a até 1,5 m do alvo acerta o alvo com uma jogada de ataque corpo a corpo, o atacante sofre 2d4 de dano necrótico."
+    )
+    "supp-frhof-dirge" -> copy(
+        areaOfEffect = "Emanação de 18 m centrada em você",
+        damageOrHealing = "3d10 de dano necrótico",
+        savingThrow = "Constituição; falha: fica Caído; sucesso: metade do dano e deslocamento reduzido à metade",
+        mechanics = mechanics ?: "Poder mortal preenche uma emanação de 18 m centrada em você. Ao conjurar, você pode designar criaturas que não serão afetadas. As demais não podem recuperar pontos de vida dentro da emanação. Quando a emanação entra no espaço de uma criatura, quando uma criatura entra nela ou termina o turno nela, a criatura faz um teste de resistência de Constituição. Em falha, sofre 3d10 de dano necrótico e fica Caída. Em sucesso, sofre metade do dano e seu deslocamento é reduzido à metade. Uma criatura só faz esse teste uma vez por turno."
+    )
+    "supp-frhof-simbulssynostodweomer" -> copy(
+        damageOrHealing = "Cura igual à soma dos Dados de Vida gastos + seu modificador de habilidade de conjuração",
+        mechanics = mechanics ?: "Você imbui uma criatura tocada com energia curativa mágica por 1 hora. Sempre que o alvo conjurar uma magia usando um espaço de magia, ele pode imediatamente rolar uma quantidade de Dados de Vida não gastos igual ao nível do espaço utilizado e recuperar pontos de vida iguais ao resultado total + seu modificador de habilidade de conjuração. Os Dados de Vida rolados são gastos."
     )
 
     else -> this
