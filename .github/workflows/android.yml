@@ -198,10 +198,10 @@ jobs:
           done
           grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
           grep -Fq 'água benta e diamantes no valor de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira incompleto"; exit 1; }
-          grep -Fq 'trazê-la à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
-          grep -Fq 'o nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
+          grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
           for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
