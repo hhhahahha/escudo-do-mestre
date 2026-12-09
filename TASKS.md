@@ -317,3 +317,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Adicionar assertions de uma declaração por ID e dos campos críticos.
 - [ ] Validar CI Android do commit atual, assinatura e empacotamento.
 - [ ] Continuar a revisão dos grupos duplicados restantes da edição 2014.
+
+
+## Rodada 35 — segunda leva de deduplicação e correção D&D 5e 2014 (9 de dezembro de 2026)
+
+- [x] Consolidar Desintegrar, Nuvem Incendiária, Terremoto, Compulsão e Conjurar Elemental.
+- [x] Corrigir Desintegrar para não causar dano em sucesso na salvaguarda e completar efeitos sobre criaturas, objetos, criações de força e itens mágicos.
+- [x] Corrigir Nuvem Incendiária para salvaguarda de Destreza, gatilhos e movimento corretos.
+- [x] Corrigir Terremoto para Evocação e detalhar testes de Concentração, testes de Destreza, fissuras, estruturas e soterramento.
+- [x] Completar Compulsão com imunidade a Enfeitiçado, direção horizontal, movimento máximo, teste recorrente e perigo mortal.
+- [x] Completar componentes elementais, aparição, comportamento, perda de controle e progressão de Conjurar Elemental.
+- [x] Adicionar assertions de uma declaração por ID e de detalhes críticos.
+- [ ] Validar CI Android, assinatura e empacotamento do commit atual.
