@@ -2309,6 +2309,32 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d6 e a quantidade de Dados de Vida que a criatura pode gastar e rolar para a cura aumenta em um para cada nível do espaço acima do 2º."
     )
 
+
+    // The Book of Many Things — revisão individual das três magias do catálogo.
+    "supp-bmt-antagonize" -> copy(
+        components = "V, S, M (uma carta de baralho que represente um ladino)",
+        damageOrHealing = "4d4 de dano psíquico; +1d4 por nível de espaço acima do 3º",
+        savingThrow = "Sabedoria; em sucesso, metade do dano e nenhum ataque forçado",
+        mechanics = "Você sussurra palavras mágicas que provocam uma criatura à sua escolha no alcance. O alvo faz um teste de resistência de Sabedoria. Em falha, sofre 4d4 de dano psíquico e deve usar imediatamente sua Reação, se disponível, para realizar um ataque corpo a corpo contra outra criatura à sua escolha que você possa ver. Se não puder realizar esse ataque, por exemplo por não haver alvo ao alcance ou por não ter Reação disponível, em vez disso sofre Desvantagem na próxima jogada de ataque que fizer antes do início do seu próximo turno. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano aumenta em 1d4 para cada nível do espaço acima do 3º."
+    )
+    "supp-bmt-spiritofdeath" -> copy(
+        components = "V, S, M (uma carta de baralho dourada que represente um avatar da morte, no valor mínimo de 400 PO)",
+        areaOfEffect = "Um espírito ceifador em espaço desocupado visível a até 18 m; assombra uma criatura a até 3 m dele",
+        damageOrHealing = "PV do espírito: 40 + 10 para cada nível do espaço acima do 4º; foice: 1d8 + 3 + nível do espaço de dano necrótico",
+        savingThrow = "Sabedoria contra assombração: falha causa Amedrontado até o início do próximo turno da criatura",
+        mechanics = "Você invoca um espírito que personifica a morte em um espaço desocupado visível no alcance. Ele usa o bloco de estatísticas do Espírito Ceifador, desaparecendo quando chega a 0 PV ou quando a magia termina. É aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece aos seus comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo.\n\n**Bloco de Estatísticas — Espírito Ceifador:** Morto-Vivo Médio e Neutro; CA 11 + nível do espaço (armadura natural); PV 40 + 10 para cada nível do espaço acima do 4º; Deslocamento 9 m, Voo 9 m (pairar). FOR 16 (+3), DES 16 (+3), CON 16 (+3), INT 16 (+3), SAB 16 (+3), CAR 16 (+3). Imunidades a dano necrótico e veneno; Imunidades às condições Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Visão no Escuro 18 m, Percepção Passiva 13. Idiomas: compreende os idiomas que você fala. Bônus de Proficiência igual ao seu. **Movimento Incorpóreo:** atravessa criaturas e objetos como se fossem Terreno Difícil; se terminar o turno dentro de um objeto, é deslocado ao espaço desocupado mais próximo e sofre 1d10 de dano de força para cada 1,5 m percorrido no deslocamento. **Multiataque:** realiza uma quantidade de ataques de Foice Ceifadora igual à metade do nível do espaço, arredondada para baixo. **Foice Ceifadora:** ataque corpo a corpo com seu modificador de ataque mágico e Vantagem, alcance 1,5 m, contra a criatura que estiver assombrada; acerto causa 1d8 + 3 + nível do espaço de dano necrótico. **Assombrar Criatura (Ação Bônus):** o espírito escolhe uma criatura que possa ver a até 3 m e começa a assombrá-la. Enquanto a criatura estiver assombrada, você e o espírito sentem sua direção e distância desde que esteja no mesmo plano. Se ela começar o turno a até 3 m do espírito, faz um teste de resistência de Sabedoria contra sua CD; em falha, fica Amedrontada até o início do próprio próximo turno. O alvo permanece assombrado até morrer, o espírito desaparecer ou o espírito usar esta ação novamente.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparece no bloco de estatísticas do Espírito Ceifador."
+    )
+    "supp-bmt-sprayofcards" -> copy(
+        areaOfEffect = "Cone de 4,5 m",
+        components = "V, S, M (um baralho de cartas)",
+        damageOrHealing = "2d10 de dano de força; +1d10 por nível de espaço acima do 2º",
+        savingThrow = "Destreza; sucesso: metade do dano e não fica Cego",
+        mechanics = "Você lança um cone de 4,5 m de cartas espectrais. Cada criatura na área faz um teste de resistência de Destreza. Em falha, sofre 2d10 de dano de força e fica Cega até o final do próximo turno dela. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 2º."
+    )
+
     else -> this
 }
 
