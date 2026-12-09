@@ -1157,7 +1157,7 @@ Esta seção registra a fotografia da branch integration/supplement-audit-main-2
 
 - A varredura das declarações Kotlin s(...)/sp(...) encontrou 867 chamadas de catálogo e nenhum ID repetido.
 - Foram consolidadas as 12 declarações redundantes restantes da biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água.
-- As correções mecânicas incluíram a duração sem Concentração de Globo de Invulnerabilidade, os testes contestados de Telecinese, os efeitos de cerco e sustentação de Muralha de Pedra, a salvaguarda e cegueira de Raio Solar, as áreas de Tempestade de Fogo, a progressão de Dominar Monstro e o limite de distância de Parar o Tempo.
+- As correções mecânicas incluíram a duração de 1 minuto com Concentração de Globo de Invulnerabilidade, os testes contestados de Telecinese, os efeitos de cerco e sustentação de Muralha de Pedra, a salvaguarda e cegueira de Raio Solar, as áreas de Tempestade de Fogo, a progressão de Dominar Monstro e o limite de distância de Parar o Tempo.
 - Animar Objetos agora apresenta estatísticas por tamanho e não recebe uma regra de aumento de alvos por nível de espaço, que não existe no texto de 2014. A ficha também registra o retorno à forma de objeto e a transferência do dano excedente.
 - O workflow Android executa uma verificação global de IDs repetidos e assertions específicas para as 17 magias 2014 consolidadas ao longo das últimas rodadas.
 - O status de catálogo não substitui compilação nem testes no dispositivo. A PR #29 ainda depende da CI Android, da verificação de assinatura e do empacotamento dos artefatos.
