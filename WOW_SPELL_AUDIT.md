@@ -427,3 +427,36 @@ Quatro magias foram confrontadas com as transcrições independentes:
 - **Texto licenciado:** ainda não foi confrontado diretamente. As transcrições do Mace Compendium são fontes secundárias e não encerram a validação oficial.
 
 **Status:** os 69 registros estão presentes e a revisão avançou por todos os círculos; a auditoria mecânica integral e a confirmação final contra o livro licenciado continuam pendentes.
+
+## Fase 10 — conferência de magias de 1º e 2º círculos
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `4046762afd62a64d45716c8ab7ca961857d5750b`
+
+Sete magias foram confrontadas com as transcrições independentes: Wrath, Azure Strike, Chains of Ice, Rune Strike, Throw Glaive, Vampiric Blood e Sigil of Flame.
+
+### Correção aplicada
+
+| Magia | Diferença | Alteração |
+|---|---|---|
+| Chains of Ice | A ficha não dizia que a criatura precisa estar visível ao conjurador. | Campo de alvo e descrição agora registram que o alvo deve ser uma criatura que o conjurador possa ver dentro do alcance. |
+
+### Campos conferidos sem alteração
+
+- **Wrath:** ataque mágico à distância, dano elétrico e progressão do truque nos níveis 5, 11 e 17.
+- **Azure Strike:** até dois alvos a até 9 m um do outro, ataques separados, dano de força, redução de deslocamento e progressão por espaço superior.
+- **Rune Strike:** reação de ação bônus imediatamente após acerto corpo a corpo, dano necrótico adicional e dado extra contra Celestiais.
+- **Throw Glaive:** criação da glaive, ataque mágico à distância, ricochete para alvos diferentes, limite de ricochetes por espaço usado e progressão do dano de fogo.
+- **Vampiric Blood:** aumento de 10 PV máximos, cura adicional quando recuperar PV, Concentração e progressão por espaço superior.
+- **Sigil of Flame:** alvo visível, dano inicial com teste de Constituição, emanação de calor até o fim do próximo turno, dano posterior no início do turno do alvo e progressão dos dois danos.
+
+**Fontes secundárias consultadas:**
+- [Wrath](https://www.mace-compendium.com/spells/wrath/)
+- [Azure Strike](https://www.mace-compendium.com/spells/azure-strike/)
+- [Chains of Ice](https://www.mace-compendium.com/spells/chains-of-ice/)
+- [Rune Strike](https://www.mace-compendium.com/spells/rune-strike/)
+- [Throw Glaive](https://www.mace-compendium.com/spells/throw-glaive/)
+- [Vampiric Blood](https://www.mace-compendium.com/spells/vampiric-blood/)
+- [Sigil of Flame](https://www.mace-compendium.com/spells/sigil-of-flame/)
+
+**Balanço acumulado:** 69 registros catalogados; 18 magias com metadados básicos comparados ao índice público oficial do D&D Beyond; 28 fichas distintas ajustadas nas fases documentadas. As 69 descrições ainda não foram validadas integralmente contra o texto licenciado. A divergência de progressão de Eye Beam continua aberta.
