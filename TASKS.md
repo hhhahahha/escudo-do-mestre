@@ -632,3 +632,7 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Detalhar a progressão para espaços de 7º, 8º e 9º círculos.
 - [x] Preservar a ficha 2024 sem alterações.
 - [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.
+
+
+- [x] Corrigir assertion da CI que procurava o início errado da frase de progressão de 9º círculo.
+- [x] Especificar que ambos os recipientes dos componentes materiais são potes de argila.

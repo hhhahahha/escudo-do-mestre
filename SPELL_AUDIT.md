@@ -1363,3 +1363,8 @@ Fontes: [D&D Beyond — Basic Rules 2014, Circle of Death](https://www.dndbeyond
 A ficha 2014 estava resumida demais e omitia partes essenciais da regra. Foram completados os componentes materiais (terra de sepultura, água salobra e uma ônix negra de 150 PO por cadáver), a restrição de conjuração noturna, os alvos (até três cadáveres de humanoides Médios ou Pequenos), a criação de Carniçais, o comando por ação bônus a até 36 m, a duração de controle de 24 horas e a renovação do controle sem animar novos cadáveres. A progressão foi explicitada para espaços de 7º, 8º e 9º círculos, preservando as opções de ghasts, wights e Múmias indicadas pela regra. A ficha 2024 não foi alterada nesta rodada.
 
 Fonte: [D&D Beyond — Basic Rules 2014, Create Undead](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
+
+
+### Ajuste da validação CI — Criar Mortos-Vivos
+
+A primeira execução após a revisão falhou na etapa de auditoria estática porque uma assertion procurava a expressão “Espaço de 9º círculo” como se fosse o início do campo, mas a progressão está corretamente armazenada em um único texto iniciado por “Espaço de 7º círculo”. A assertion foi ajustada para verificar o trecho interno do 9º círculo. Também foi refinada a tradução do segundo pote material para deixar explícito que ele é de argila, conforme a fonte.

@@ -433,3 +433,6 @@ Corrigidas três descrições redundantes do catálogo que diziam incorretamente
 ## Revisão de Criar Mortos-Vivos 2014 — 10 de dezembro de 2026
 
 Completados os componentes materiais, condição de conjuração noturna, alvos válidos, quantidade inicial, comando, alcance de comando, duração de controle e regra de renovação. A progressão dos espaços de 7º a 9º círculos foi detalhada. A entrada independente 2024 permaneceu inalterada. Foram adicionadas assertions para componentes, alvos, duração e progressão; aguarda validação Android deste head.
+
+
+Ajuste posterior: a falha da CI foi localizada em uma assertion textual excessivamente específica, não em erro de Kotlin ou nas regras da magia. A assertion agora procura o trecho real dentro do campo de progressão; o componente material explicita os dois potes de argila.
