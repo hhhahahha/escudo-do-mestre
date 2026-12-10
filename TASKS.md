@@ -676,3 +676,13 @@ Correção de compilação: os registros XGE usam a assinatura local `s(..., are
 
 
 Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
+
+
+## Auditoria dedicada — World of Warcraft (10 de dezembro de 2026)
+
+- [x] Conferir a cobertura das 69 magias anunciadas para *D&D: World of Warcraft Gameplay Expansion*.
+- [x] Adicionar 69 registros exclusivos à biblioteca 5.5e com IDs supp-wow-*.
+- [x] Manter nomes originais em inglês para pesquisa e nomes localizados distintos de magias já existentes.
+- [x] Separar a versão WoW de *Mass Polymorph* da ficha XGE de *Metamorfose em Massa*.
+- [x] Validar 69 IDs distintos, sem repetição, dentro de 1.022 declarações de catálogo.
+- [ ] Confirmar CI, compilação Android, assinatura e empacotamento no head atualizado.
