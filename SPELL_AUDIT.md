@@ -1402,3 +1402,39 @@ Correção de compilação: os registros XGE usam a assinatura local `s(..., are
 
 
 Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
+
+
+## Auditoria dedicada — D&D: World of Warcraft Gameplay Expansion (10 de dezembro de 2026)
+
+A auditoria ficou restrita ao suplemento *D&D: World of Warcraft Gameplay Expansion*. A página de suporte oficial do D&D Beyond confirma que o livro contém **69 magias novas**. A lista pública de magias foi usada como índice de cobertura por círculo e título; os resumos mecânicos foram redigidos para o catálogo em português, sem copiar blocos de texto extensos.
+
+- [x] Comparar a relação do suplemento com overlay/SpellLibrary.kt.
+- [x] Adicionar as **69 magias** como registros próprios, com IDs supp-wow-*.
+- [x] Restringir o lote à edição 5.5e; a edição 2014 não recebe essas entradas.
+- [x] Preencher círculo, escola, tempo de conjuração, alcance, componentes, duração, classe, resumo e campos mecânicos relevantes.
+- [x] Manter os títulos originais em inglês pesquisáveis pelo campo englishName.
+- [x] Evitar colisões de nomes com magias já existentes.
+- [x] Preservar **Metamorfose em Massa** de XGE separada da versão WoW, que tem outra área, critério de alvo e efeitos.
+- [x] Conferir a estrutura: 69 IDs WoW distintos; arquivo com 1.022 declarações estáticas e 1.022 IDs únicos, sem repetição de ID.
+- [ ] Confirmar a execução de CI no commit atualizado, incluindo compilação Android, assinatura e empacotamento.
+
+**Distribuição conferida por círculo:** truques 2; 1º círculo 17; 2º círculo 11; 3º círculo 14; 4º círculo 10; 5º círculo 8; 6º círculo 3; 7º círculo 1; 8º círculo 1; 9º círculo 2. **Total: 69.**
+
+**Nomes incluídos por círculo:**
+
+- **Truques:** Pulso Arcano (*Arcane Pulse*), Ira (*Wrath*).
+- **1º círculo:** Golpe Azul (*Azure Strike*), Correntes de Gelo (*Chains of Ice*), Consumir Alma (*Consume Soul*), Aperto da Morte (*Death Grip*), Poder do Ébano (*Ebon Might*), Abraço Entrópico (*Entropic Embrace*), Investida Vil (*Fel Rush*), Armadilha Congelante (*Freezing Trap*), Nova Gélida (*Frost Nova*), Investida Infernal (*Infernal Strike*), Chama Viva (*Living Flame*), Fogo Lunar (*Moonfire*), Golpe Rúnico (*Rune Strike*), Golpe do Flagelo (*Scourge Strike*), Palavra Sombria: Dor (*Shadow Word: Pain*), Arremesso de Glaive (*Throw Glaive*), Sangue Vampírico (*Vampiric Blood*).
+- **2º círculo:** Consagração (*Consecration*), Maldição da Agonia (*Curse of Agony*), Morte e Decomposição (*Death and Decay*), Sopro Onírico (*Dream Breath*), Erupção Ígnea (*Eruption*), Raio Ocular (*Eye Beam*), Espreita Feral (*Feral Prowl*), Marca Flamejante (*Fiery Brand*), Foice Gélida (*Frostscythe*), Rugido de Ursoc (*Roar of Ursoc*), Sigilo de Chamas (*Sigil of Flame*).
+- **3º círculo:** Escamas Abrasadoras (*Blistering Scales*), Espinhos Demoníacos (*Demon Spikes*), Flor Esmeralda (*Emerald Blossom*), Rajada Gélida (*Flurry*), Prece Guiada (*Guided Prayer*), Mão de Gul'dan (*Hand of Gul'dan*), Golpe Sifonante (*Leeching Strike*), Metamorfose Demoníaca (*Metamorphosis*), Oração da Recomposição (*Prayer of Mending*), Chuva de Fogo (*Rain of Fire*), Rebrota (*Regrowth*), Inverno Implacável (*Remorseless Winter*), Picada de Serpente (*Serpent Sting*), Ceifar Alma (*Soul Reap*).
+- **4º círculo:** Sopro dos Éons (*Breath of Eons*), Nova do Caos (*Chaos Nova*), Estrela Colapsante (*Collapsing Star*), Escudo Divino (*Divine Shield*), Tempestade de Brasas (*Emberstorm*), Nova Sagrada (*Holy Nova*), Horror Psíquico (*Psychic Horror*), Chuva Estelar (*Starfall*), Dilatação Temporal (*Time Dilation*), Abalo (*Upheaval*).
+- **5º círculo:** Tempestade Óssea (*Bonestorm*), Voo Onírico (*Dream Flight*), Armadilha Explosiva (*Explosive Trap*), Estimular (*Innervate*), Resgate (*Rescue*), Estrela Estilhaçante (*Shattering Star*), Sigilo das Correntes (*Sigil of Chains*), Erupção do Vazio (*Void Eruption*).
+- **6º círculo:** Varredura Azul (*Azure Sweep*), Combustão (*Combustion*), Tranquilidade (*Tranquility*).
+- **7º círculo:** Devastação (*Lay Waste*).
+- **8º círculo:** Árvore da Vida (*Tree of Life*).
+- **9º círculo:** Apoteose (*Apotheosis*), Metamorfose em Massa (WoW) (*Mass Polymorph*).
+
+**Desambiguações de catálogo:** *Metamorphosis* foi localizada como **Metamorfose Demoníaca**, para não se confundir com a magia básica **Metamorfose**. *Flurry* foi localizada como **Rajada Gélida**, para não se confundir com **Rajada** de XGE. *Eruption* foi localizada como **Erupção Ígnea**. A ficha de *Mass Polymorph* do WoW foi nomeada **Metamorfose em Massa (WoW)**; a ficha XGE supp-xge-masspolymorph permanece intacta e separada.
+
+**Limite da conferência:** a contagem oficial de 69 foi confirmada pelo D&D Beyond; a relação pública de títulos e metadados foi usada para a conferência de cobertura. A revisão literal de cada regra contra a cópia licenciada do livro continua sendo uma etapa editorial distinta e não é declarada concluída nesta auditoria.
+
+Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/235481-d-d-world-of-warcraft-gameplay-expansion); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
