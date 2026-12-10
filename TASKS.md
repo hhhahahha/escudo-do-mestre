@@ -46,7 +46,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [ ] Planejar e implementar a biblioteca oficial como pacote compacto opcional: download sob demanda, leitura offline, verificação de versão/hash, atualização atômica e remoção sem apagar magias personalizadas.
 - [ ] Separar os dados da biblioteca 5.5e do Kotlin/APK; validar tamanho real do pacote e testar download, falha de rede, atualização e remoção antes de publicar.
 - [x] Remover as declarações duplicadas de catálogo: a auditoria estática atual encontrou 872 declarações e 872 IDs únicos, sem duplicatas nas bibliotecas 2014, 2024 ou suplementares.
-- [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion*, separando o conteúdo crossover.
+- [ ] Concluir o cotejo mecânico individual das 69 magias de *D&D: World of Warcraft Gameplay Expansion*: classes/linhagens, componentes, duração, alvos, testes, efeitos, exceções e progressões. A conferência de títulos e IDs não fecha esta tarefa.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
 - [ ] Instalar e testar o APK em dispositivo ou emulador.
 
@@ -680,9 +680,20 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 ## Auditoria dedicada — World of Warcraft (10 de dezembro de 2026)
 
-- [x] Conferir a cobertura das 69 magias anunciadas para *D&D: World of Warcraft Gameplay Expansion*.
+- [x] Reconciliar o total oficial de 69 títulos: 67 magias das listas de classe + Arcane Pulse e Entropic Embrace, magias de linhagem.
 - [x] Adicionar 69 registros exclusivos à biblioteca 5.5e com IDs supp-wow-*.
 - [x] Manter nomes originais em inglês para pesquisa e nomes localizados distintos de magias já existentes.
 - [x] Separar a versão WoW de *Mass Polymorph* da ficha XGE de *Metamorfose em Massa*.
-- [x] Validar 69 IDs distintos, sem repetição, dentro de 1.022 declarações de catálogo.
+- [x] Validar 69 registros e 69 IDs distintos, sem repetição, dentro do catálogo.
+- [ ] Concluir cotejo mecânico individual das 69 fichas contra a fonte licenciada ou dados oficiais acessíveis.
 - [ ] Confirmar CI, compilação Android, assinatura e empacotamento no head atualizado.
+
+
+## Auditoria World of Warcraft — continuação (10 de dezembro de 2026)
+
+- [x] Reconciliar a diferença entre os 67 registros de listas de classe do índice independente e o total oficial de 69 magias: Arcane Pulse e Entropic Embrace são magias de linhagem.
+- [x] Separar classe e linhagem na apresentação das duas entradas élficas.
+- [x] Adicionar teste CI para quantidade, IDs, aliases, distribuição por círculo e variantes de Mass Polymorph.
+- [ ] Revisar mecanicamente cada uma das 69 magias; não marcar uma ficha como correta apenas porque o título/nível foi encontrado.
+
+- [x] Atualizar a contagem global de suplementos após a inclusão do lote WoW: 230 registros anteriores + 69 registros WoW = 299 IDs suplementares distintos, cada um com alias PT-BR/inglês.

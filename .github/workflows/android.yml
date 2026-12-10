@@ -524,7 +524,7 @@ jobs:
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
-          if len(all_supplement_ids) != 230 or all_supplement_ids != all_supplement_alias_ids:
+          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
@@ -1138,6 +1138,67 @@ jobs:
                       raise SystemExit(f"Classe nao suportada por RemoteViews: {name}: <{tag}>")
 
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
+          PY
+
+          # Reconciliar as 69 magias de World of Warcraft e proteger os registros de linhagem.
+          python3 - "$SPELLS" <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          wow_lines = [
+              line.strip()
+              for line in source.splitlines()
+              if line.strip().startswith('s("supp-wow-')
+          ]
+          ids = [line.split('"', 2)[1] for line in wow_lines]
+          if len(wow_lines) != 69 or len(set(ids)) != 69:
+              raise SystemExit(
+                  f"::error::World of Warcraft: esperados 69 registros/IDs únicos; "
+                  f"encontrados {len(wow_lines)} registros e {len(set(ids))} IDs."
+              )
+
+          levels = []
+          for line in wow_lines:
+              parts = line.split(",", 4)
+              if len(parts) < 5:
+                  raise SystemExit(f"::error::Registro WoW malformado: {line}")
+              levels.append(int(parts[3].strip()))
+          expected_levels = {0: 2, 1: 17, 2: 11, 3: 14, 4: 10, 5: 8, 6: 3, 7: 1, 8: 1, 9: 2}
+          actual_levels = dict(Counter(levels))
+          if actual_levels != expected_levels:
+              raise SystemExit(
+                  f"::error::Distribuição de círculos WoW divergente: {actual_levels}"
+              )
+
+          alias_start = source.find("private val canonicalPtBrSpellNames")
+          alias_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", alias_start)
+          if alias_start < 0 or alias_end < 0:
+              raise SystemExit("::error::Mapa de aliases canônicos não encontrado.")
+          alias_lines = [
+              line.strip()
+              for line in source[alias_start:alias_end].splitlines()
+              if '"supp-wow-' in line and ' to (' in line
+          ]
+          alias_ids = [line.split('"', 2)[1] for line in alias_lines]
+          if len(alias_ids) != 69 or len(set(alias_ids)) != 69:
+              raise SystemExit(
+                  f"::error::Aliases WoW: esperados 69/69; encontrados "
+                  f"{len(alias_ids)}/{len(set(alias_ids))}."
+              )
+
+          for required in (
+              '"1 rodada", "Mago (linhagem Filho da Noite)"',
+              '"1 minuto", "Bruxo (linhagem Elfo do Vazio)"',
+              '"supp-wow-masspolymorph"',
+              '"supp-xge-masspolymorph"',
+              '"Metamorfose em Massa (WoW)"',
+          ):
+              if required not in source:
+                  raise SystemExit(f"::error::Registro WoW essencial ausente: {required}")
+
+          print("World of Warcraft: 69 registros, 69 IDs, 69 aliases e distribuição por círculo válidos.")
           PY
 
           echo "Auditoria EDM2.0 v1.99 concluida."
