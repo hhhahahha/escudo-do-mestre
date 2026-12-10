@@ -418,3 +418,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir o recuo do bloco Python que verifica os 94 aliases XGE.
 - [x] Confirmar 94 aliases no código e três blocos Python fechados corretamente.
 - [ ] Revalidar a CI com o workflow corrigido.
+
+
+## Rodada 23 — completar a 95ª magia de Xanathar's Guide to Everything (9 de dezembro de 2026)
+
+- [x] Identificar Sopro de Dragão (*Dragon's Breath*) como a entrada XGE que faltava: o catálogo tinha 94 registros suplementares próprios e somente a variante 2024 do feitiço.
+- [x] Adicionar a ficha 2014 de Sopro de Dragão com sua fonte XGE, classe, componentes, ação, alcance, duração, área, dano, salvaguarda e progressão.
+- [x] Manter separada a versão 2024 e corrigir seu uso de Ação Mágica.
+- [x] Adicionar alias inglês próprio às duas entradas e assertions para proteger ambas.
+- [ ] Confirmar a nova auditoria e a compilação Android na CI.
