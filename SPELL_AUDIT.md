@@ -1211,3 +1211,8 @@ Foram incluídos os títulos ingleses pesquisáveis de 54 entradas de Tasha's Ca
 ## 32. Cobertura integral de aliases e regras de progressão — 10 de dezembro de 2026
 
 A auditoria comparou 230 IDs suplementares únicos com 230 pares de nomes PT-BR/inglês no mapa canônico, encontrando cobertura completa. Em seguida, comparou os 92 registros que trazem o placeholder de progressão em espaços superiores com as 92 entradas da tabela `verifiedSupplementUpcasting`; os conjuntos de IDs são idênticos. O CI passa a falhar para qualquer alias suplementar ausente ou regra de progressão genérica sem correspondência individual, assim como para uma regra órfã que não corresponda a um marcador.
+
+
+## 33. Servo Homúnculo — bloco escalável da publicação de 2025 (10 de dezembro de 2026)
+
+A entrada `supp-efa-homunculusservant` estava resumida e não apresentava o bloco de estatísticas próprio. Foi completada com a regra do componente consumido, substituição de homúnculo anterior, descrição de aparência, escalonamento por nível do espaço e bloco com CA 13, PV 5 + 5 por nível, deslocamentos, atributos, imunidades, sentidos, telepatia, Evasão, Vínculo Mágico, Golpe de Força e Canalizar Magia. A implementação refere-se à magia publicada em *Eberron: Forge of the Artificer* (2025), não à infusão homônima de *Eberron: Rising from the Last War* (2019).
