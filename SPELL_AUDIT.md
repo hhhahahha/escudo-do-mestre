@@ -1378,3 +1378,8 @@ Fonte: [D&D Beyond — Catapult, Elemental Evil Player's Companion](https://www.
 
 
 A conversão das unidades imperiais foi refinada para maior precisão: 1–5 lb corresponde aproximadamente a 0,45–2,27 kg, e cada espaço superior acrescenta aproximadamente 2,27 kg ao peso máximo.
+
+
+### Ajuste de integração — Catapulta
+
+A regra de progressão de Catapulta foi ligada ao campo de níveis superiores reconhecido pelo helper de dados suplementares. O mapa de classes também foi corrigido para incluir Artífice, além de Feiticeiro e Mago. O override fornece a mecânica detalhada e a fonte correta; o ID histórico `supp-xge-catapult` permanece estável para não quebrar referências.

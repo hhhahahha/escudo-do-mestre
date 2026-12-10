@@ -651,3 +651,8 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 
 - [x] Refinar conversões imperiais de Catapulta para valores métricos precisos (0,45–2,27 kg; +2,27 kg por espaço).
+
+
+- [x] Ligar a progressão de Catapulta ao campo `higherLevels` do helper verificado.
+- [x] Incluir Artífice no mapeamento de classes de Catapulta.
+- [x] Corrigir o override para manter fonte, dano e mecânica consistentes com o registro.

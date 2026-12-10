@@ -444,3 +444,8 @@ Corrigida a fonte bibliográfica (Elemental Evil Player's Companion, não XGE), 
 
 
 Ajuste de precisão: conversão de 1–5 lb para aproximadamente 0,45–2,27 kg e incremento de 5 lb para aproximadamente 2,27 kg por espaço superior.
+
+
+## Correção estrutural de Catapulta e auditoria — 10 de dezembro de 2026
+
+A auditoria estática identificou que a progressão individualizada de Catapulta ainda estava marcada como progressão genérica no registro, mas não conectada ao campo `higherLevels` esperado pelo helper. O registro agora mantém o marcador no campo correto, e o mapa verificado fornece o texto individualizado. O override também corrige a fonte e as regras, e o mapa de classes inclui Artífice, Feiticeiro e Mago. O ID legado foi mantido para compatibilidade com referências internas.
