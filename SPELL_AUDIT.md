@@ -1437,4 +1437,11 @@ A auditoria ficou restrita ao suplemento *D&D: World of Warcraft Gameplay Expans
 
 **Limite da conferência:** a contagem oficial de 69 foi confirmada pelo D&D Beyond; a relação pública de títulos e metadados foi usada para a conferência de cobertura. A revisão literal de cada regra contra a cópia licenciada do livro continua sendo uma etapa editorial distinta e não é declarada concluída nesta auditoria.
 
-Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/235481-d-d-world-of-warcraft-gameplay-expansion); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
+Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/245900-d-d-world-of-warcraft-issues-support-thread); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
+
+
+## Reconciliação de cobertura WoW — atualização (10 de dezembro de 2026)
+
+A contagem de cobertura foi reconciliada: o D&D Beyond declara oficialmente 69 magias; o guia independente detalha 67 magias de listas de classe; Arcane Pulse e Entropic Embrace aparecem no catálogo público do D&D Beyond e são discutidas como magias da seção de linhagens élficas. A branch de integração contém 69 registros `supp-wow-*` e 69 IDs distintos. O relatório individual com matriz dos 69 títulos está em [WOW_SPELL_AUDIT.md](WOW_SPELL_AUDIT.md).
+
+A correção de classe/linhagem para Arcane Pulse e Entropic Embrace e os testes de regressão estão nesta rodada. A auditoria mecânica integral das 69 fichas continua pendente, pois a listagem pública de nomes e metadados não substitui o texto licenciado completo.
