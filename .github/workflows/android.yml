@@ -285,6 +285,11 @@ jobs:
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to ("Dark Star" to "Estrela Negra")' "$SPELLS" || { echo "::error::Alias inglês de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS" || { echo "::error::Classe de Estrela Negra incorreta"; exit 1; }
+          grep -Fq 'Esfera de até 12 m de raio centrada em um ponto no alcance' "$SPELLS" || { echo "::error::Área de Estrela Negra ausente"; exit 1; }
+          grep -Fq '8d10 de dano de força' "$SPELLS" || { echo "::error::Dano de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Nenhum som pode ser criado ou atravessar a esfera' "$SPELLS" || { echo "::error::Efeito de silêncio de Estrela Negra ausente"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
           # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
@@ -1016,6 +1021,11 @@ jobs:
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to ("Dark Star" to "Estrela Negra")' "$SPELLS" || { echo "::error::Alias inglês de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS" || { echo "::error::Classe de Estrela Negra incorreta"; exit 1; }
+          grep -Fq 'Esfera de até 12 m de raio centrada em um ponto no alcance' "$SPELLS" || { echo "::error::Área de Estrela Negra ausente"; exit 1; }
+          grep -Fq '8d10 de dano de força' "$SPELLS" || { echo "::error::Dano de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Nenhum som pode ser criado ou atravessar a esfera' "$SPELLS" || { echo "::error::Efeito de silêncio de Estrela Negra ausente"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
           # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
@@ -1748,6 +1758,11 @@ jobs:
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to ("Dark Star" to "Estrela Negra")' "$SPELLS" || { echo "::error::Alias inglês de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS" || { echo "::error::Classe de Estrela Negra incorreta"; exit 1; }
+          grep -Fq 'Esfera de até 12 m de raio centrada em um ponto no alcance' "$SPELLS" || { echo "::error::Área de Estrela Negra ausente"; exit 1; }
+          grep -Fq '8d10 de dano de força' "$SPELLS" || { echo "::error::Dano de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Nenhum som pode ser criado ou atravessar a esfera' "$SPELLS" || { echo "::error::Efeito de silêncio de Estrela Negra ausente"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
           # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
