@@ -602,3 +602,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incluir a exigência de distância máxima de 9 m entre alvos afetados por espaços superiores.
 - [x] Preservar integralmente o registro independente de Comando 2024.
 - [ ] Confirmar a auditoria estática e a compilação Android no head atualizado.
+
+
+## Rodada editorial — Estrela Negra (10 de dezembro de 2026)
+
+- [x] Conferir o efeito completo de Dark Star em *Explorer's Guide to Wildemount*.
+- [x] Especificar que a desintegração também afeta tudo que a criatura veste e carrega, exceto itens mágicos.
+- [x] Acrescentar assertion de CI para a regra de desintegração.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.
