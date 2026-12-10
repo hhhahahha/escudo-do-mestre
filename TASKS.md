@@ -584,3 +584,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incluir assertions da CI para as cinco duplas de variantes, a consolidação de Sesta Mágica e os detalhes do Dragão Ilusório AU.
 - [x] Revalidar a estrutura completa: 953 declarações/953 IDs únicos; 496 aliases sem repetição; 230/230 suplementos com alias; 94/94 XGE com regras e classes individuais; 93 componentes materiais; 92 progressões; nenhum campo obrigatório vazio.
 - [ ] Concluir CI Android no head mais recente, incluindo compilação, assinatura e empacotamento.
+
+
+## Rodada editorial — Devastação Temporal (10 de dezembro de 2026)
+
+- [x] Conferir a condição de reversão do envelhecimento na regra de *Time Ravage*.
+- [x] Incluir as duas opções oficiais: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo.
+- [x] Adicionar assertion específica na CI para preservar a regra completa.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no head atualizado.
