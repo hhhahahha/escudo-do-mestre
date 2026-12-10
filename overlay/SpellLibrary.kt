@@ -467,7 +467,6 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
 // These two Power Word Pain records are source-specific variants with different durations.
 private val independentSpellVariantIds = setOf(
     // Arcana Unleashed carries updated 2024 versions of spells from earlier supplements.
-    "supp-xge-catnap", "supp-au-catnap",
     "supp-xge-enervation", "supp-au-enervation",
     "supp-xge-illusorydragon", "supp-au-illusorydragon",
     "supp-xge-negativeenergyflood", "supp-au-negativeenergyflood",
@@ -498,7 +497,7 @@ private fun deduplicateSpellEntries(
         fun richer(select: (LibrarySpell) -> String?): String? =
             group.mapNotNull(select).filter { it.isNotBlank() }.maxByOrNull { it.length }
         best.copy(
-            source = preferredEdition?.source ?: best.source,
+            source = preferredEdition?.source ?: group.map { it.source }.distinct().joinToString("; "),
             description = preferredEdition?.description ?: richer { it.description } ?: best.description,
             areaOfEffect = preferredEdition?.areaOfEffect ?: richer { it.areaOfEffect },
             damageOrHealing = preferredEdition?.damageOrHealing ?: richer { it.damageOrHealing },
@@ -515,6 +514,7 @@ private fun librarySpellSlugSet(value: String): Set<String> =
     value.trim().split(Regex("\\s+")).filter { it.isNotBlank() }.toSet()
 
 private val xgeClassSpellSlugs = linkedMapOf(
+    "Artífice" to librarySpellSlugSet("catnap"),
     "Bardo" to librarySpellSlugSet("thunderclap earthtremor pyrotechnics skywrite wardingwind catnap enemiesabound charmmonster skillempowerment synapticstatic masspolymorph psychicscream"),
     "Clérigo" to librarySpellSlugSet("tollthedead wordofradiance ceremony lifetransference dawn holyweapon templeofthegods"),
     "Druida" to librarySpellSlugSet("controlflames createbonfire frostbite gust infestation magicstone moldearth primalsavagery shapewater thunderclap absorbelements beastbond earthtremor iceknife snare dustdevil earthbind healingspirit skywrite wardingwind eruptingearth flamearrows tidalwave wallofwater charmmonster elementalbane guardianofnature waterysphere controlwinds maelstrom transmuterock wrathofnature bonesoftheearth druidgrove investitureofflame investitureofice investitureofstone investitureofwind primordialward whirlwind"),
@@ -676,6 +676,8 @@ private val supplementClassOverrides = mapOf(
 )
 
 private val verifiedSupplementComponents = mapOf(
+    "supp-xge-catnap" to "S, M (uma pitada de areia)",
+    "supp-au-catnap" to "S, M (uma pitada de areia)",
     // Xanathar's Guide to Everything — requisitos materiais específicos.
     "supp-xge-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
     "supp-xge-aganazzarsscorcher" to "V, S, M (uma escama de dragão vermelho)",
