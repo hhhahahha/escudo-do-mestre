@@ -592,3 +592,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incluir as duas opções oficiais: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo.
 - [x] Adicionar assertion específica na CI para preservar a regra completa.
 - [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no head atualizado.
+
+
+## Rodada editorial — Comando 2014 (10 de dezembro de 2026)
+
+- [x] Completar as imunidades e restrições do alvo: morto-vivo, idioma compreendido e ordem diretamente nociva.
+- [x] Explicar que a magia termina quando o alvo não consegue cumprir a ordem.
+- [x] Detalhar o comando Parar para criaturas voadoras e padronizar Grovel como Prostrar-se.
+- [x] Incluir a exigência de distância máxima de 9 m entre alvos afetados por espaços superiores.
+- [x] Preservar integralmente o registro independente de Comando 2024.
+- [ ] Confirmar a auditoria estática e a compilação Android no head atualizado.
