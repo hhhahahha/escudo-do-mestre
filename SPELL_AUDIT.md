@@ -1226,3 +1226,15 @@ A entrada `supp-ftd-summondraconicspirit` recebeu o bloco de estatísticas do li
 ## 35. Escopo da validação dos blocos TCE — 10 de dezembro de 2026
 
 A assertion dos nove blocos de invocação TCE foi ajustada para contar os campos de Desafio e Bônus de Proficiência exclusivamente dentro da função `withTashaSummonStatBlocks()`. Isso evita falso positivo causado por outras fichas de criatura, como o Espírito Dracônico, sem afrouxar a validação das nove invocações.
+
+## 36. Auditoria integral dos construtores e correção de Borrifo Ácido — 9 de dezembro de 2026
+
+A expressão de auditoria anterior verificava apenas chamadas `s(...)` e `sp(...)`. Ela não contava registros declarados por `spell(...)` nem por construtores diretos `LibrarySpell(...)`. A verificação foi ampliada para os quatro formatos. Na fonte atual foram identificadas **953 declarações estáticas e 953 IDs únicos**, sem IDs repetidos: 783 chamadas `s(...)`, 89 `sp(...)`, 67 `spell(...)` e 14 `LibrarySpell(...)`. O total anterior de 872 correspondia somente aos dois primeiros formatos e não deve ser tratado como inventário completo.
+
+A revisão de completude confirmou que os **230 registros suplementares** possuem uma descrição mecânica detalhada, seja diretamente no cadastro, seja nos complementos aplicados pelo pipeline do catálogo. As 94 entradas XGE têm 94 complementos mecânicos individualizados e cobertura integral no mapa de classes.
+
+Foi localizada uma lacuna real em **Borrifo Ácido (D&D 5e/2014)**: a ficha tratava incorretamente o efeito como uma pequena explosão em esfera. A regra original seleciona uma criatura ou duas criaturas visíveis a até 1,5 m uma da outra; cada alvo faz seu próprio teste de Destreza. A área foi substituída por uma descrição de alvos, a descrição foi corrigida e a regra foi detalhada. Dano e progressão de truque já estavam corretos. Fonte: [Basic Rules 2014 — Acid Splash](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
+
+Também foi separado o atributo **Ritual** dos campos de Ataque e Efeitos. O modelo, a deduplicação, a ficha expandida, o cadastro de magias personalizadas e a busca foram ajustados para usar um booleano próprio. Magias cujo tempo já contém “ritual” são reconhecidas automaticamente; os suplementos com marcação ritual em campo legado recebem tratamento explícito. A CI agora protege o novo atributo e a pesquisa por campos mecânicos.
+
+A validação Android do commit com a auditoria ampliada ainda precisa concluir. A alteração permanece na branch de trabalho; não houve integração à `main`.
