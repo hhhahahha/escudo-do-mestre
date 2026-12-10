@@ -1259,12 +1259,12 @@ A comparação dos nomes e classes confirma que as duas listas heroicas devem fi
 - As outras sete listas somam 44 nomes: Druid (9), Evoker/Sorcerer (16), Ranger (3), Wizard (4), Paladin (3), Cleric (6) e Warlock (3).
 - Correção aplicada ao inventário: Consume Soul passa para Demon Hunter; Remorseless Winter substitui a grafia incorreta Relentless Winter.
 
-A contagem final ainda exige confirmação editorial no livro. Dungeon Mister declara 67 nomes, mas a soma de seus subtotais por classe chega a 68 porque Sorcerer aparece como 17, enquanto a lista nominal dessa classe tem 16. Uma ferramenta externa declara 69 sem discriminar os títulos adicionais. Não resolver essa divergência por adivinhação: manter como pendência até cotejo com a referência licenciada.
+A contagem das listas de classe está reconciliada em 67 títulos: a soma 68 era causada pelo subtotal incorreto de Sorcerer (17 em vez de 16). Dois registros adicionais, Arcane Pulse e Entropic Embrace, aparecem no índice geral e elevam o inventário candidato a 69. A confirmação editorial da classificação e do acesso às magias élficas ainda depende do livro licenciado.
 
 
 ## Metadados confirmáveis no índice público do D&D Beyond — 10 de dezembro de 2026
 
-A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculos, escolas, componentes, tempos, durações, alcances/áreas e resumo de salvaguarda/efeito. O recorte agora cobre 29 entradas distribuídas em sete listas de classe padrão. círculo, escola, componentes, tempo de conjuração, duração, alcance/área e resumo de salvaguarda/efeito. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
+A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculos, escolas, componentes, tempos, durações, alcances/áreas e resumo de salvaguarda/efeito. O recorte agora cobre 29 entradas distribuídas em sete listas de classe padrão. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
 
 | Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito listado |
 |---|---:|---|---|---|---|---|---|
@@ -1284,7 +1284,6 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 | Prayer of Mending | 3º | Abjuração | V, M | 1 ação | 1 minuto | 60 pés | — |
 | Holy Nova | 4º | Evocação | V | 1 ação | Instantânea | Pessoal (30 pés) | Salvaguarda de Constituição; radiante |
 | Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
-
 | Consecration | 2º | Evocação | V | 1 ação | Concentração, até 1 minuto | Pessoal (15 pés) | Radiante |
 | Divine Shield | 4º | Abjuração | V | Reação* | 1 rodada | Pessoal | — |
 | Guided Prayer | 3º | Evocação | V | Reação* | Instantânea | Pessoal | — |
@@ -1312,7 +1311,7 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 - A listagem pública é suficiente para confirmar esses metadados resumidos, mas não fornece o texto integral das descrições em todas as fichas. A abertura de fichas individuais redireciona ao produto e apresenta restrição de acesso do site. Não contornar a restrição nem preencher regras não exibidas.
 - Os valores originais do site são mantidos em pés nesta tabela para evitar arredondamento e confusão de área/raio. A coluna de efeito representa somente a categoria curta do índice, não a regra completa da magia.
 - Os asteriscos em Reação* e Ação bônus* foram preservados como aparecem no índice; a linha resumida não expõe a condição associada, portanto ela não foi interpretada. A duração de Starfall foi corrigida para 1 rodada, conforme o índice público.
-- Nenhuma dessas 16 fichas foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
+- Nenhuma das 29 entradas da tabela foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
 
 
 ### Resultado da conferência de páginas por classe
