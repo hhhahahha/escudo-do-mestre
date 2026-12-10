@@ -212,10 +212,16 @@ jobs:
           from pathlib import Path
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          match = re.search(r"private val canonicalPtBrSpellNames = mapOf\\((.*?)^\\)", source, re.MULTILINE | re.DOTALL)
-          if not match:
+          canonical_start = source.find("private val canonicalPtBrSpellNames = mapOf(")
+          canonical_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", canonical_start)
+          if canonical_start < 0 or canonical_end < 0:
               raise SystemExit("::error::Mapa canônico de nomes PT-BR não encontrado")
-          keys = re.findall(r'^\\s*"([^"]+)"\\s*to\\s*\\(', match.group(1), re.MULTILINE)
+          alias_block = source[canonical_start:canonical_end]
+          keys = [
+              line.split('"', 2)[1]
+              for line in alias_block.splitlines()
+              if ' to (' in line and '"' in line
+          ]
           duplicates = sorted(key for key, count in collections.Counter(keys).items() if count > 1)
           if duplicates:
               raise SystemExit("::error::IDs repetidos no mapa de nomes: " + ", ".join(duplicates))
