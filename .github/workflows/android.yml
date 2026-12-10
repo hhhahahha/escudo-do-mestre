@@ -163,6 +163,11 @@ jobs:
           grep -Fq '"5e-sopro-de-dragao" to ("Dragon' "$SPELLS" || { echo "::error::Alias inglês da versão 2014 de Sopro de Dragão ausente"; exit 1; }
           grep -Fq 'A criatura tocada, e não o conjurador, usa sua ação para exalar a energia.' "$SPELLS" || { echo "::error::Regra de ação da versão 2014 de Sopro de Dragão ausente"; exit 1; }
           grep -Fq 'A criatura tocada pode realizar a Ação Mágica para exalar o elemento escolhido' "$SPELLS" || { echo "::error::Ação Mágica da versão 2024 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'withEberronHomunculusStatBlock()' "$SPELLS" || { echo "::error::Aplicação do bloco de Servo Homúnculo ausente"; exit 1; }
+          grep -Fq '"supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Dados completos de Servo Homúnculo ausentes"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Servo Homúnculo' "$SPELLS" || { echo "::error::Bloco de Servo Homúnculo ausente"; exit 1; }
+          grep -Fq 'Vínculo Mágico: adiciona o nível do espaço usado' "$SPELLS" || { echo "::error::Escalonamento de Vínculo Mágico ausente"; exit 1; }
+          grep -Fq 'Canalizar Magia: quando você conjura uma magia de alcance Toque' "$SPELLS" || { echo "::error::Reação Canalizar Magia ausente"; exit 1; }
           # Exigir os nove blocos de estatísticas das magias de invocação de Tasha.
           for spell_id in supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Bloco de estatísticas da invocação ausente: $spell_id"; exit 1; }
