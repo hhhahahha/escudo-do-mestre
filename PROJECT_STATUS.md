@@ -344,3 +344,13 @@ A magia de 5º círculo de *Fizban's Treasury of Dragons* agora inclui o bloco c
 ## Correção da contagem das fichas TCE — 10 de dezembro de 2026
 
 A CI falhou porque a assertion antiga contava globalmente nove frases de Desafio/Bônus de Proficiência no arquivo inteiro. A nova ficha do Espírito Dracônico também contém essa frase, fazendo o total global chegar a dez. A verificação foi limitada ao trecho da função `withTashaSummonStatBlocks()`, mantendo a exigência exata das nove fichas TCE sem interferir em outros blocos.
+
+## Atualização — auditoria completa de cadastro e lacuna de Borrifo Ácido (9 de dezembro de 2026)
+
+A auditoria global foi corrigida para contemplar os quatro construtores usados pelo catálogo: `s(...)`, `sp(...)`, `spell(...)` e `LibrarySpell(...)`. A contagem integral da versão atual encontrou **953 declarações estáticas e 953 IDs únicos**. O valor anterior de 872 não era uma contagem completa: abrangia apenas `s(...)` e `sp(...)`. A CI agora usa a expressão ampliada.
+
+A revisão das 230 magias suplementares encontrou regras mecânicas individualizadas em todos os registros, diretamente ou por meio de complementos do pipeline. As 94 magias XGE também têm complementos individuais e mapeamento de classes completo. Entre os registros-base, foi corrigida a descrição de **Borrifo Ácido 2014**, que descrevia incorretamente uma esfera de efeito; agora o cadastro especifica uma ou duas criaturas visíveis, separadas por no máximo 1,5 m, com salvaguarda individual de Destreza.
+
+O modelo da biblioteca também recebeu um campo dedicado para **Ritual**, exibido separadamente na ficha expandida, preservado pela deduplicação, pesquisável e disponível no cadastro de magias personalizadas. A pesquisa da biblioteca passou a considerar também tempo de conjuração, alcance, componentes, duração e fonte.
+
+O commit está sendo submetido à CI Android. Compilação, assinatura e empacotamento só devem ser considerados confirmados após a conclusão verde do workflow. Nenhuma alteração foi mesclada à `main` nem publicada como versão.
