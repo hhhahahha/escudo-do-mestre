@@ -289,3 +289,8 @@ A branch de validação é `validation/supplement-audit-current-2026-12-09`. A P
 A fonte atual tem 872 declarações de catálogo e 872 IDs únicos. O argumento Kotlin de progressão de Banimento está alinhado à assinatura `higher` de `nextSpellBatch`. A última execução de PR que chegou à etapa de compilação ainda usava o commit anterior a essa correção; os pushes posteriores do branch de validação não criaram jobs. Portanto, APK, assinatura e pacote-fonte do head atual ainda não estão confirmados.
 
 Não integrar na `main` até obter CI real aprovada e completar testes funcionais em aplicativo/dispositivo. O cotejo editorial literal com livros licenciados e erratas também permanece pendente.
+
+
+## Atualização — metadados de Dunamancia (9 de dezembro de 2026)
+
+A branch de validação acrescenta os aliases originais em inglês às 15 magias de *Explorer's Guide to Wildemount*, elevando o mapa canônico de 291 para 306 pares inglês/PT-BR. O rótulo da subclasse de Estrela Negra foi corrigido para “Graviturgista”. As regras mecânicas completas já estavam presentes no helper; esta rodada também protege alias, classe, área, dano e silêncio com verificações do workflow. A compilação Android após este commit ainda precisa ser confirmada.
