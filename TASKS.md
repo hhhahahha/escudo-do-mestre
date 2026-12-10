@@ -368,3 +368,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir o argumento Kotlin de progressão de Banimento para `higher`.
 - [ ] Obter CI Android com job real sobre o head atual da PR #30, incluindo compilação, assinatura e empacotamento.
 - [ ] Testar o fluxo no aplicativo/dispositivo e concluir cotejo editorial literal com as fontes licenciadas.
+
+
+## Rodada 18 — metadados e busca de Dunamancia (9 de dezembro de 2026)
+
+- [x] Corrigir o rótulo da subclasse de **Estrela Negra** para “Graviturgista”.
+- [x] Adicionar o nome original em inglês como alias pesquisável às 15 magias de *Explorer's Guide to Wildemount*.
+- [x] Acrescentar verificações no workflow para o alias, classe, área, dano e efeito de silêncio de Estrela Negra.
+- [ ] Confirmar o resultado do workflow Android após o commit desta rodada.
+- [ ] Continuar a revisão editorial das demais fontes, conferindo separadamente os campos estruturados que realmente se aplicam a cada magia.
