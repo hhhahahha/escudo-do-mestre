@@ -421,6 +421,7 @@ jobs:
           grep -Fq 'Esfera de até 12 m de raio centrada em um ponto no alcance' "$SPELLS" || { echo "::error::Área de Estrela Negra ausente"; exit 1; }
           grep -Fq '8d10 de dano de força' "$SPELLS" || { echo "::error::Dano de Estrela Negra ausente"; exit 1; }
           grep -Fq 'Nenhum som pode ser criado ou atravessar a esfera' "$SPELLS" || { echo "::error::Efeito de silêncio de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Uma criatura reduzida a 0 PV por esse dano é desintegrada: ela e tudo que estiver vestindo ou carregando, exceto itens mágicos, são reduzidos a um monte de pó cinzento fino.' "$SPELLS" || { echo "::error::Regra de desintegração de Estrela Negra incompleta"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
           grep -Fq 'A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
