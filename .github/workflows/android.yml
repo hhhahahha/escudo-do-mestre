@@ -196,6 +196,9 @@ jobs:
           grep -Fq 'spell.components.contains(search, true)' "$SPELLS" || { echo "::error::Busca por componentes ausente"; exit 1; }
           grep -Fq 'spell.duration.contains(search, true)' "$SPELLS" || { echo "::error::Busca por duração ausente"; exit 1; }
           grep -Fq '(spell.ritual && "ritual".contains(search, true))' "$SPELLS" || { echo "::error::Busca pelo marcador Ritual ausente"; exit 1; }
+          grep -Fq '"5e-respingos-acidos", "Borrifo Ácido"' "$SPELLS" || { echo "::error::Registro 2014 de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Uma ou duas criaturas; se escolher duas, devem estar a até 1,5 m uma da outra.' "$SPELLS" || { echo "::error::Seleção correta de alvos de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Cada alvo escolhido realiza seu próprio teste de resistência de Destreza' "$SPELLS" || { echo "::error::Salvaguarda individual de Borrifo Ácido ausente"; exit 1; }
           # Garantir que as cinco entradas repetidas da biblioteca 5.5e tenham uma única declaração canônica.
           for spell_id in 55-nuvem-incendiaria 55-tempestade-granizo 55-conjurar-elemental 55-telecinese 55-muralha-pedra; do
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
