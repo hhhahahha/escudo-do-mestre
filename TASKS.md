@@ -443,3 +443,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Preservar todos os títulos em português da interface.
 - [x] Ampliar a assertion Python para exigir correspondência exata dos IDs dessas 54 entradas.
 - [ ] Confirmar CI Android, assinatura e artefatos no commit mais recente.
+
+
+## Rodada 25 — auditoria integral de aliases e progressões (10 de dezembro de 2026)
+
+- [x] Comparar os 230 IDs suplementares com os 230 aliases PT-BR/inglês do mapa canônico.
+- [x] Confirmar cobertura de 230/230, sem IDs repetidos ou aliases ausentes.
+- [x] Comparar os 92 placeholders de progressão com as 92 regras individualizadas de espaços superiores.
+- [x] Confirmar igualdade exata entre os conjuntos de IDs, sem regra órfã nem placeholder sem regra.
+- [x] Incorporar ambas as verificações à CI Android.
+- [ ] Validar o novo commit com compilação, assinatura e artefatos.
