@@ -329,3 +329,8 @@ A rodada 24 adiciona o título original em inglês às 54 magias suplementares q
 ## Auditoria global de aliases e escalonamento — 10 de dezembro de 2026
 
 A biblioteca suplementar contém 230 IDs únicos e agora tem 230 aliases originais em inglês ligados aos nomes PT-BR. A revisão também comparou os 92 registros que usam o marcador genérico de progressão com o mapa de 92 regras individualizadas de espaço superior: os conjuntos coincidem exatamente, sem placeholders sem regra e sem regras de progressão órfãs. O workflow Android passa a impor ambas as igualdades.
+
+
+## Servo Homúnculo — ficha completa de criatura (10 de dezembro de 2026)
+
+A magia de 2º círculo de *Eberron: Forge of the Artificer* recebeu uma descrição completa, componente material consumido (gema ou cristal de pelo menos 100 PO), regra de substituição e bloco de estatísticas próprio. O bloco inclui CA 13, PV 5 + 5 por nível do espaço, Dados de Vida d4, atributos, deslocamento terrestre/aéreo, imunidades, visão no escuro, telepatia, Evasão, Vínculo Mágico, Golpe de Força e a reação Canalizar Magia. O estatuto e os valores são específicos da magia de 2025 e não devem ser confundidos com o antigo Homúnculo Servo concedido pela infusão de Artífice de 2014.
