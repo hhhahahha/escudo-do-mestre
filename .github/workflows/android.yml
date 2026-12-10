@@ -163,6 +163,11 @@ jobs:
           grep -Fq '"5e-sopro-de-dragao" to ("Dragon' "$SPELLS" || { echo "::error::Alias inglês da versão 2014 de Sopro de Dragão ausente"; exit 1; }
           grep -Fq 'A criatura tocada, e não o conjurador, usa sua ação para exalar a energia.' "$SPELLS" || { echo "::error::Regra de ação da versão 2014 de Sopro de Dragão ausente"; exit 1; }
           grep -Fq 'A criatura tocada pode realizar a Ação Mágica para exalar o elemento escolhido' "$SPELLS" || { echo "::error::Ação Mágica da versão 2024 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'withDraconicSpiritStatBlock()' "$SPELLS" || { echo "::error::Aplicação do bloco de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq '"supp-ftd-summondraconicspirit" -> copy(' "$SPELLS" || { echo "::error::Regra de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Dracônico' "$SPELLS" || { echo "::error::Bloco de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq 'Resistências Compartilhadas' "$SPELLS" || { echo "::error::Resistências Compartilhadas de Espírito Dracônico ausentes"; exit 1; }
+          grep -Fq 'Arma de Sopro: exala energia em um cone de 9 m' "$SPELLS" || { echo "::error::Arma de Sopro de Espírito Dracônico ausente"; exit 1; }
           grep -Fq 'withEberronHomunculusStatBlock()' "$SPELLS" || { echo "::error::Aplicação do bloco de Servo Homúnculo ausente"; exit 1; }
           grep -Fq '"supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Dados completos de Servo Homúnculo ausentes"; exit 1; }
           grep -Fq 'Bloco de Estatísticas — Servo Homúnculo' "$SPELLS" || { echo "::error::Bloco de Servo Homúnculo ausente"; exit 1; }
