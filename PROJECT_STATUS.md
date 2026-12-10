@@ -339,3 +339,8 @@ A magia de 2º círculo de *Eberron: Forge of the Artificer* recebeu uma descri�
 ## Invocar Espírito Dracônico — ficha da criatura (10 de dezembro de 2026)
 
 A magia de 5º círculo de *Fizban's Treasury of Dragons* agora inclui o bloco completo do Espírito Dracônico, com escolha de família cromática, de gema ou metálica, resistências variáveis, CA e PV escaláveis, deslocamentos, atributos, imunidades, sentidos, idiomas, Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro. Os valores que dependem do espaço utilizado são expressos por fórmula, conforme a regra de espaços de 6º círculo ou superior.
+
+
+## Correção da contagem das fichas TCE — 10 de dezembro de 2026
+
+A CI falhou porque a assertion antiga contava globalmente nove frases de Desafio/Bônus de Proficiência no arquivo inteiro. A nova ficha do Espírito Dracônico também contém essa frase, fazendo o total global chegar a dez. A verificação foi limitada ao trecho da função `withTashaSummonStatBlocks()`, mantendo a exigência exata das nove fichas TCE sem interferir em outros blocos.
