@@ -161,3 +161,83 @@ O tópico oficial de suporte do D&D Beyond orienta cadastrar o ataque adicional 
 **Fonte primária:** [D&D Beyond — tópico oficial de suporte, seção SPELLS / Void Eruption](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/245900-d-d-world-of-warcraft-issues-support-thread).
 
 **Escopo confirmado por essa fonte:** alcance, tipo de ataque, dados de dano, tipo de dano e uso do atributo de conjuração do Void Bolt. Os demais campos da magia continuam sujeitos à conferência individual; esta amostra não valida automaticamente a ficha inteira.
+
+## Fase 2 — conferência mecânica por amostragem e ajustes no catálogo
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `a51d9c5cee7ff6238b9fdd032b427ff00a04a4de`  
+**Escopo:** comparação de metadados públicos do D&D Beyond com o catálogo e conferência textual independente de um segundo grupo de magias.
+
+### Metadados comparados com o catálogo público oficial do D&D Beyond
+
+Foram confrontados os campos que o índice público expõe — círculo, escola, componentes, tempo de conjuração, duração, alcance/área, tipo de ataque ou teste e categoria de dano/efeito — para estas 18 magias:
+
+- Consume Soul
+- Death Grip
+- Ebon Might
+- Entropic Embrace
+- Frost Nova
+- Frostscythe
+- Infernal Strike
+- Living Flame
+- Moonfire
+- Shadow Word: Pain
+- Serpent Sting
+- Soul Reap
+- Void Eruption
+- Chains of Ice
+- Divine Shield
+- Bonestorm
+- Consecration
+- Apotheosis
+
+**Resultado:** os metadados públicos consultados são compatíveis com os campos correspondentes no catálogo atual. Isso não valida por si só a descrição integral, as exceções, os gatilhos ou a progressão de cada magia.
+
+**Caso Consume Soul:** a página pública atual do D&D Beyond ainda classifica o dano como Force. O tópico oficial registra que a dúvida sobre esse tipo de dano recebeu uma marca de “Fixed”, mas não explica publicamente qual alteração foi feita. Como o índice atual ainda mostra Force e o catálogo também usa Force, o tipo de dano foi mantido; não foi convertido para necrótico apenas por causa do nome ou da escola da magia.
+
+### Sete ajustes aplicados em SpellLibrary.kt
+
+A comparação com as descrições completas disponíveis em uma referência independente apontou diferenças de escopo e gatilho. Os seguintes ajustes foram aplicados:
+
+| Magia | Ajuste |
+|---|---|
+| Metamorphosis | A opção Devorador agora permite tratar qualquer resultado 1 ou 2 em um dado de dano como 3 quando o dano vier de magia, arma ou característica que cause dano de força. Removida a regra incorreta que limitava a escolha a um ou dois dados. |
+| Living Flame | A escolha entre cura e dano agora é descrita separadamente para cada alvo, em vez de impor uma única modalidade para todos. |
+| Death and Decay | O dano necrótico extra agora exige que o conjurador cause dano ao alvo amaldiçoado com uma jogada de ataque; não é aplicado simplesmente por qualquer acerto. |
+| Serpent Sting | Os 4d6 iniciais agora são descritos como dano de veneno adicional do ataque que acionou a magia. |
+| Ebon Might | A seleção não fica mais restrita a “aliados”; o texto agora permite escolher quaisquer criaturas na emanação. |
+| Moonfire | O campo de alvo agora registra que a criatura precisa ser visível para o conjurador. |
+| Fel Rush | O texto separa criaturas de objetos não vestidos/carregados e limita o dano a uma vez por turno. |
+
+### Proveniência e limite desta correção
+
+O índice e o tópico de suporte do D&D Beyond são fontes oficiais para os metadados públicos e para as orientações de implementação citadas. Para os detalhes completos usados nos sete ajustes acima, foi consultada também a referência independente Mace Compendium. Ela é uma fonte secundária, não uma publicação oficial da Wizards of the Coast.
+
+Por isso, os sete ajustes estão registrados como **correções de melhor evidência disponíveis**, mas a confirmação final contra o texto licenciado do livro ainda fica pendente. Não foi declarado que essas sete magias, nem as 69 como um todo, estão integralmente validadas.
+
+### Divergência ainda pendente
+
+**Eye Beam — progressão em espaços superiores:** a referência independente consultada indica aumento de 1d6 por nível de espaço acima do 1º, embora a magia seja de 2º círculo. O catálogo usa aumento acima do 2º. O índice oficial público confirma que a magia é de 2º círculo, mas não expõe a regra de progressão. Mantive o valor atual até que o texto licenciado resolva essa divergência; não corrigi por suposição.
+
+### Fontes desta fase
+
+**Oficiais — D&D Beyond**
+- [Tópico oficial de suporte de D&D: World of Warcraft — total de 69 magias, observação de Void Eruption e discussão de Consume Soul](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/245900-d-d-world-of-warcraft-issues-support-thread)
+- [Índice público de magias — Necromancia](https://www.dndbeyond.com/spells/school/necromancy)
+- [Índice público de magias — Evocação](https://www.dndbeyond.com/spells/school/evocation)
+- [Índice público de magias — Transmutação](https://www.dndbeyond.com/spells/school/transmutation)
+- [Índice público de magias — ordenado por tempo de conjuração](https://www.dndbeyond.com/spells?sort=casting-time)
+- [Índice público de magias — página 22](https://www.dndbeyond.com/spells?page=22)
+- [Índice público de magias — página 13](https://www.dndbeyond.com/spells?filter-class=0&filter-search=&page=13)
+
+**Secundárias — conferência textual, não tratadas como autoridade oficial**
+- [Metamorphosis](https://www.mace-compendium.com/spells/metamorphosis/)
+- [Living Flame](https://www.mace-compendium.com/spells/living-flame/)
+- [Death and Decay](https://www.mace-compendium.com/spells/death-and-decay/)
+- [Serpent Sting](https://www.mace-compendium.com/spells/serpent-sting/)
+- [Ebon Might](https://www.mace-compendium.com/spells/ebon-might/)
+- [Moonfire](https://mace-compendium.com/spells/moonfire/)
+- [Fel Rush](https://www.mace-compendium.com/spells/fel-rush/)
+- [Eye Beam](https://www.mace-compendium.com/spells/eye-beam/)
+
+**Status desta fase:** 18 fichas tiveram metadados públicos comparados; sete ajustes mecânicos/redacionais foram gravados no catálogo; uma divergência de progressão permanece explicitamente pendente; revisão integral das 69 magias ainda não concluída.
