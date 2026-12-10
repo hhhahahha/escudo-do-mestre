@@ -151,3 +151,13 @@ Essas verificações protegem a cobertura do catálogo, mas não substituem test
 - [Dungeon Mister — lista e análise das 67 magias das listas de classe, com distribuição por círculo](https://dungeonmister.com/guides/spells/spells-from-dnd-world-of-warcraft/)
 
 **Status final desta rodada:** cobertura por título reconciliada em 69 entradas; duas classificações de linhagem corrigidas; teste automático adicionado; revisão mecânica completa das 69 magias permanece pendente.
+
+## Amostra de revisão mecânica — Void Eruption
+
+**Resultado: campos do Void Bolt conferidos; sem correção necessária nesta entrada.**
+
+O tópico oficial de suporte do D&D Beyond orienta cadastrar o ataque adicional **Void Bolt** como ataque mágico à distância, com alcance de **60 pés (18 m)**, **2d6** dados de dano, tipo **necrótico** e atributo de conjuração. A ficha atual já registra ataque mágico à distância a 18 m e dano de **2d6 + modificador de habilidade de conjuração**. Portanto, a suspeita inicial de que o modificador deveria ser removido estava incorreta; o valor atual deve ser preservado.
+
+**Fonte primária:** [D&D Beyond — tópico oficial de suporte, seção SPELLS / Void Eruption](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/245900-d-d-world-of-warcraft-issues-support-thread).
+
+**Escopo confirmado por essa fonte:** alcance, tipo de ataque, dados de dano, tipo de dano e uso do atributo de conjuração do Void Bolt. Os demais campos da magia continuam sujeitos à conferência individual; esta amostra não valida automaticamente a ficha inteira.
