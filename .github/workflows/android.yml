@@ -524,7 +524,7 @@ jobs:
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
-          if len(all_supplement_ids) != 230 or all_supplement_ids != all_supplement_alias_ids:
+          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
