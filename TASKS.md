@@ -453,3 +453,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Confirmar igualdade exata entre os conjuntos de IDs, sem regra órfã nem placeholder sem regra.
 - [x] Incorporar ambas as verificações à CI Android.
 - [ ] Validar o novo commit com compilação, assinatura e artefatos.
+
+
+## Rodada 26 — bloco de estatísticas de Servo Homúnculo (10 de dezembro de 2026)
+
+- [x] Completar tempo de conjuração, alcance, componente material consumido, duração, descrição e regra de substituição do homúnculo anterior.
+- [x] Adicionar o bloco de estatísticas escalável por nível do espaço: CA, PV, Dados de Vida, deslocamento, seis atributos, imunidades, sentidos, idiomas e proficiência.
+- [x] Incluir Evasão, Vínculo Mágico, Golpe de Força e a reação Canalizar Magia.
+- [x] Separar esta versão de 2025 do antigo Homúnculo Servo da infusão de Artífice de 2014.
+- [x] Conectar o bloco à ficha expandida da magia e adicionar assertions no workflow.
+- [ ] Validar CI Android, assinatura e empacotamento do commit.
