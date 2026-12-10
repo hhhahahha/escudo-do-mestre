@@ -1182,3 +1182,12 @@ A PR #29 foi encerrada como supersedida. A PR #30 é a única proposta aberta pa
 A compilação Kotlin identificou anteriormente um argumento de progressão inválido na ficha Banimento 2014 (`up`); o código foi corrigido para `higher`, conforme a assinatura do helper `nextSpellBatch`. A execução de PR com falha usava o commit anterior à correção, e as execuções de push da branch de validação não criaram jobs. Consequentemente, o APK assinado e os artefatos do head final ainda não estão confirmados. A integração deve aguardar uma execução CI com job real e conclusão de sucesso.
 
 Também permanecem pendentes teste funcional em dispositivo/emulador e cotejo editorial literal com exemplares licenciados e erratas.
+
+
+## 28. Ajustes de metadados — Explorer's Guide to Wildemount (9 de dezembro de 2026)
+
+A revisão da entrada **Estrela Negra (*Dark Star*)** confirmou que suas regras mecânicas já estavam completas no helper da branch de integração: esfera de até 12 m de raio, componente material consumido (fragmento de ônix e uma gota do sangue do conjurador), 8d10 de dano de força, salvaguarda de Constituição, escuridão mágica, terreno difícil, ausência de som, imunidade a dano trovejante dentro da esfera, surdez, impedimento de componentes verbais e desintegração ao reduzir a criatura a 0 PV. O ajuste desta rodada corrige o nome da subclasse para **Graviturgista** e liga “Dark Star” ao nome PT-BR para permitir pesquisa pelo título original.
+
+Também foram adicionados aliases em inglês para as outras 14 magias do mesmo subconjunto: *Fortune's Favor*, *Gift of Alacrity*, *Gravity Fissure*, *Gravity Sinkhole*, *Immovable Object*, *Magnify Gravity*, *Pulse Wave*, *Ravenous Void*, *Reality Break*, *Sapping Sting*, *Temporal Shunt*, *Tether Essence*, *Time Ravage* e *Wristpocket*. O mapa canônico passa de 291 para **306 pares** inglês/PT-BR. Os nomes portugueses permanecem os títulos exibidos no catálogo; os nomes originais passam a ser pesquisáveis. Referências de conferência: a lista e a descrição de *Dark Star* em *Explorer's Guide to Wildemount*, p. 186–187, e a seção oficial de Dunamancia. A conferência literal final deve continuar respeitando o acesso ao livro licenciado.
+
+O workflow passa a proteger o alias, a classe, a área, o dano e a regra de silêncio de Estrela Negra. O build Android desta rodada ainda depende da execução da CI após o commit.
