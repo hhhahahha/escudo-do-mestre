@@ -408,3 +408,8 @@ O Dragão Ilusório AU recebeu regras completas de soltura de objetos, medo, sop
 A estrutura atual permanece em **953 declarações/953 IDs únicos**, 496 aliases únicos, 230/230 suplementos com alias, 94/94 magias XGE com regras e classes individuais, 93 componentes materiais específicos e 92 progressões em espaços superiores. Não há campos obrigatórios vazios.
 
 A auditoria estática e a preparação de assinatura do workflow atual foram aprovadas; a compilação do APK ainda está em andamento. O head atual ainda não está validado até que compilação, verificação da assinatura e empacotamento terminem com sucesso. PR #30 continua aberta; nenhuma alteração foi mesclada à `main` ou publicada.
+
+
+## Correção editorial — Devastação Temporal (10 de dezembro de 2026)
+
+O texto mecânico de *Devastação Temporal* agora inclui as duas formas oficiais de encerrar o envelhecimento e restaurar a idade anterior: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo. Foi adicionada uma assertion dedicada ao workflow. A correção está registrada, mas só será considerada validada após a CI do novo head.
