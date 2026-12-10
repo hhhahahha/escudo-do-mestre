@@ -45,7 +45,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [x] Validar a compilação Android da branch de integração no workflow #48378740646, incluindo `compileReleaseKotlin`.
 - [x] Verificar a assinatura do APK com `apksigner` (esquema v2 aprovado) e publicar os artefatos APK e projeto-fonte.
 - [x] Confirmar 867 declarações de catálogo e 867 IDs únicos no `overlay/SpellLibrary.kt`; a auditoria global do workflow impede reintroduzir IDs duplicados.
-- [ ] Auditar individualmente as 60+ magias de *D&D: World of Warcraft Gameplay Expansion*, usando o inventário preliminar de 67 nomes em `SPELL_AUDIT.md`; validar nome, classe, círculo, tempo, alcance, componentes, duração e regras na fonte oficial antes de cadastrar.
+- [ ] Auditar individualmente as 69 entradas candidatas de *D&D: World of Warcraft Gameplay Expansion* (67 títulos de listas de classe + Arcane Pulse e Entropic Embrace, ligados a linhagens élficas), usando `SPELL_AUDIT.md`; validar acesso, círculo, tempo, alcance, componentes, duração e regras na fonte licenciada antes de cadastrar.
 - [ ] Revisar o cotejo editorial de magias suplementares com os livros licenciados e erratas; não considerar assertions textuais como substitutas da revisão mecânica.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
 - [ ] Instalar e testar o APK em dispositivo ou emulador.
@@ -443,3 +443,16 @@ Artefatos do workflow #48610715740:
 - [ ] Confrontar os 67 nomes candidatos do suplemento WoW com o índice integral do livro e resolver a diferença de contagem 67/68/69.
 - [ ] Completar a revisão mecânica de cada magia com a fonte licenciada.
 - [ ] Testar o APK em dispositivo/emulador e a pesquisa, os filtros e a persistência de magias personalizadas.
+
+
+## Rodada 42 — reconciliação do inventário WoW e magias de linhagem (10 de dezembro de 2026)
+
+- [x] Confirmar que as listas de classe resultam em 67 títulos: 10 Death Knight, 13 Demon Hunter e 44 nas outras sete listas.
+- [x] Corrigir a divergência 67/68: o subtotal secundário de Sorcerer indica 17, mas a lista nominal e a lista independente mostram 16.
+- [x] Identificar Arcane Pulse e Entropic Embrace no índice geral público do D&D Beyond, com metadados resumidos de conjuração e efeito.
+- [x] Reconciliar o inventário ampliado em 69 registros candidatos (67 de listas de classe + 2 ligados a linhagens élficas); Mass Polymorph permanece marcado como reimpressão de Xanathar.
+- [x] Registrar a ambiguidade de acesso de Arcane Pulse e Entropic Embrace: associação a linhagens versus marcações de lista de classe; não escolher uma interpretação sem o texto licenciado.
+- [x] Confirmar que nenhum dos 69 títulos possui ficha WoW completa em `overlay/SpellLibrary.kt`; não criar fichas mecânicas a partir apenas de metadados.
+- [ ] Cotejar as regras integrais dos dois registros élficos com o exemplar licenciado e resolver sua disponibilidade.
+- [ ] Revisar alcance, componentes, concentração, salvaguardas, efeitos, exceções e progressões de cada um dos 69 registros com o texto licenciado.
+- [ ] Adicionar e validar fichas completas no Kotlin em lotes pequenos, sem placeholders e sem fundir versões.
