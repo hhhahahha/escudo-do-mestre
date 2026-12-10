@@ -3489,7 +3489,7 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
             "1 ação", "Pessoal", "V", "Instantânea", "Feiticeiro",
             "Você expele cinzas incandescentes em uma linha devastadora e se teleporta até o fim dela.",
             "Linha de 36 m de comprimento e 3 m de largura", "12d6 de fogo", "Destreza",
-            mechanics = "Você libera cinzas derretidas em uma linha de 36 m de comprimento e 3 m de largura, na direção escolhida. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 12d6 de dano de fogo em falha ou metade em sucesso. Depois, você se teleporta para um espaço desocupado a até 1,5 m do fim da linha."),
+            mechanics = "Você libera cinzas derretidas em uma linha de 36 m de comprimento e 3 m de largura, originada em você e projetada na direção escolhida. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 12d6 de dano de fogo em falha ou metade em sucesso. Depois, você se teleporta para um espaço desocupado a até 1,5 m do fim da linha."),
 
         // 8º círculo
         s("supp-wow-treeoflife", "Árvore da Vida", "Tree of Life", 8, "Transmutação",
