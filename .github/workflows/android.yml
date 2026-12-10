@@ -1140,6 +1140,55 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
+          # Reconciliar as 69 magias de World of Warcraft e proteger os registros de linhagem.
+          python3 - "$SPELLS" <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          records = re.findall(
+              r'\\bs\\("(supp-wow-[a-z0-9]+)",\\s*"([^"]+)",\\s*"([^"]+)",\\s*(\\d+),',
+              source,
+          )
+          ids = [row[0] for row in records]
+          if len(records) != 69 or len(set(ids)) != 69:
+              raise SystemExit(
+                  f"::error::World of Warcraft: esperados 69 registros/IDs únicos; "
+                  f"encontrados {len(records)} registros e {len(set(ids))} IDs."
+              )
+
+          expected_levels = {0: 2, 1: 17, 2: 11, 3: 14, 4: 10, 5: 8, 6: 3, 7: 1, 8: 1, 9: 2}
+          actual_levels = Counter(int(row[3]) for row in records)
+          if dict(actual_levels) != expected_levels:
+              raise SystemExit(
+                  f"::error::Distribuição de círculos WoW divergente: {dict(actual_levels)}"
+              )
+
+          alias_start = source.find("private val canonicalPtBrSpellNames")
+          alias_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", alias_start)
+          if alias_start < 0 or alias_end < 0:
+              raise SystemExit("::error::Mapa de aliases canônicos não encontrado.")
+          aliases = re.findall(r'"(supp-wow-[^"]+)"\\s+to\\s+\\(', source[alias_start:alias_end])
+          if len(aliases) != 69 or len(set(aliases)) != 69:
+              raise SystemExit(
+                  f"::error::Aliases WoW: esperados 69/69; encontrados {len(aliases)}/{len(set(aliases))}."
+              )
+
+          for required in (
+              '"1 rodada", "Mago (linhagem Filho da Noite)"',
+              '"1 minuto", "Bruxo (linhagem Elfo do Vazio)"',
+              '"supp-wow-masspolymorph"',
+              '"supp-xge-masspolymorph"',
+              '"Metamorfose em Massa (WoW)"',
+          ):
+              if required not in source:
+                  raise SystemExit(f"::error::Registro WoW essencial ausente: {required}")
+
+          print("World of Warcraft: 69 registros, 69 IDs, 69 aliases e distribuição por círculo válidos.")
+          PY
+
           echo "Auditoria EDM2.0 v1.99 concluida."
 
       - name: Preparar assinatura permanente
