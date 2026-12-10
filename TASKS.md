@@ -531,3 +531,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Reexecutar a auditoria completa do catálogo: 953 declarações e 953 IDs únicos; 230 aliases suplementares, 94 regras/classes XGE, 66 componentes específicos e 92 regras de progressão.
 - [ ] Obter CI Android verde no head mais recente, incluindo compilação, assinatura e empacotamento.
 - [ ] Testar pesquisa, fichas expandidas, rituais e magias personalizadas em dispositivo/emulador.
+
+
+## Correção da assertion do mapa canônico — 10 de dezembro de 2026
+
+- [x] Ajustar a busca do mapa `canonicalPtBrSpellNames` para aceitar a declaração com tipagem explícita.
+- [x] Preservar a verificação de IDs duplicados e aliases.
+- [ ] Confirmar CI estática, build Android e assinatura no novo head.
