@@ -314,3 +314,8 @@ A execução CI mostrou que a assertion de teste introduzida durante a reparaç�
 ## Aliases em inglês para XGE — 9 de dezembro de 2026
 
 A rodada 22 associa os títulos originais em inglês às 94 entradas de *Xanathar's Guide to Everything* presentes na biblioteca. Os nomes exibidos em português foram preservados; o título inglês agora alimenta o campo `englishName`, usado pela busca e também exibido na ficha. A fonte de conferência dos nomes é a lista de magias e o capítulo 3 de *Xanathar's Guide to Everything*, disponível no índice oficial de D&D Beyond. A auditoria mecânica/classificação já estava coberta por regras individualizadas e mapeamento de classes; esta rodada é de descoberta e identificação.
+
+
+## Completar lista XGE — Sopro de Dragão (9 de dezembro de 2026)
+
+A comparação da lista de magias de *Xanathar's Guide to Everything* com o catálogo encontrou a 95ª entrada: *Dragon's Breath* (Sopro de Dragão, p. 154). A biblioteca continha apenas a versão 2024 (ID `55-sopro`). Foi criada a entrada de D&D 5e 2014, com o ID `5e-sopro-de-dragao` e origem XGE, mantendo separada a entrada 2024. A versão 2024 agora especifica a Ação Mágica para exalar o cone, enquanto a versão 2014 usa uma ação. Foram adicionadas assertions para evitar que qualquer uma das versões desapareça ou perca seu alias.
