@@ -480,3 +480,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Evitar que o bloco adicional de Espírito Dracônico seja contado como uma décima invocação de Tasha.
 - [x] Manter a exigência de exatamente nove blocos TCE.
 - [ ] Confirmar auditoria, compilação Android, assinatura e empacotamento no head atualizado.
+
+## Rodada 39 — revisão de lacunas do catálogo e metadados de Ritual (9 de dezembro de 2026)
+
+- [x] Recontar todas as formas estáticas de cadastro: `s(...)`, `sp(...)`, `spell(...)` e `LibrarySpell(...)`.
+- [x] Corrigir a auditoria da CI para incluir todos os quatro construtores, não apenas `s(...)` e `sp(...)`.
+- [x] Confirmar 953 declarações estáticas e 953 IDs únicos na varredura completa atual.
+- [x] Comparar os 230 suplementos: todos possuem mecânica detalhada no registro ou em um complemento aplicado no pipeline do catálogo.
+- [x] Confirmar que as 94 entradas XGE possuem regras mecânicas individuais e mapeamento de classe completo.
+- [x] Corrigir Borrifo Ácido 2014: remover a falsa área em esfera e especificar a seleção de uma ou duas criaturas.
+- [x] Criar o campo estruturado `ritual`, preservar o dado na deduplicação, exibi-lo na ficha e permitir marcá-lo em magias personalizadas.
+- [x] Incluir busca por tempo de conjuração, alcance, componentes, duração, fonte e Ritual.
+- [ ] Confirmar CI Android, compilação, assinatura e empacotamento no commit atual.
