@@ -386,3 +386,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter uma única sequência de assinatura, compilação, verificação do APK e empacotamento.
 - [x] Preservar as verificações de Estrela Negra e das bibliotecas de magias.
 - [ ] Confirmar um workflow Android verde no commit corrigido.
+
+
+## Rodada 20 — corrigir as expressões da auditoria estática Python (9 de dezembro de 2026)
+
+- [x] Reparar a expressão interrompida de Animar Objetos.
+- [x] Restaurar a busca de Globo de Invulnerabilidade.
+- [x] Atualizar a assertion de Globo para exigir Concentração por 1 minuto.
+- [x] Manter as demais verificações e o fluxo único de build.
+- [ ] Confirmar a aprovação da auditoria estática e das etapas Android.
