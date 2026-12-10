@@ -3,6 +3,8 @@ name: Build EDM2.0 APK
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1" # Toda segunda-feira, 06:23 UTC (03:23 no horário de Brasília)
   push:
     branches: [main]
   pull_request:
