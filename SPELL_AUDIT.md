@@ -1342,3 +1342,10 @@ A alteração está restrita ao ID `5e-comando`. O registro `55-comando` da edi�
 Fontes de conferência: [D&D Beyond — Basic Rules 2014, Command](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#Command); [Boteco do RPG — Comando, SRD 5.1](https://botecodorpg.com.br/sistemas/dnd-5e/magias/comando).
 
 A validação de conteúdo foi feita por comparação textual com as fontes; a execução CI Android após este commit ainda precisa ser confirmada.
+
+
+## Revisão editorial — Estrela Negra (10 de dezembro de 2026)
+
+A ficha `supp-egw-darkstar` foi conferida com a descrição de *Dark Star* em *Explorer's Guide to Wildemount*. A regra de desintegração foi explicitada: quando o dano da magia reduz uma criatura a 0 PV, a criatura e tudo que estiver vestindo ou carregando são reduzidos a pó cinzento fino, com exceção dos itens mágicos. Permanecem registrados o raio máximo de 12 m, a escuridão mágica, o terreno difícil, o silêncio, a imunidade a dano trovejante para criaturas e objetos inteiramente dentro da esfera, a condição Surdo, a impossibilidade de conjurar magias com componente verbal e o dano de 8d10 de força com teste de Constituição para metade.
+
+Fonte consultada: [Explorer's Guide to Wildemount — descrição de Dark Star](https://fliphtml5.com/DnD5E/Explorers-Guide-To-Wildemount/Explorers_Guide_To_Wildemount/187/).
