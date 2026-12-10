@@ -379,3 +379,51 @@ Dream Flight, Innervate, Rescue, Shattering Star e Sigil of Chains foram compara
 Essas páginas são transcrições independentes, não o texto oficial licenciado do livro. A concordância registrada é limitada aos campos efetivamente comparados.
 
 **Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 26 fichas receberam pelo menos um ajuste mecânico/redacional nas fases documentadas; as 69 entradas já estão catalogadas, mas a auditoria mecânica integral ainda não terminou. A divergência de progressão de Eye Beam permanece pendente.
+
+## Fase 8 — conferência do 6º círculo
+
+**Data:** 10 de dezembro de 2026  
+**Escopo:** Azure Sweep, Combustion e Tranquility.
+
+As três fichas foram comparadas com as descrições independentes consultadas. Os pontos de regra examinados foram:
+
+- **Azure Sweep:** emanação de 9 m, escolha das criaturas que fazem o teste de Constituição, 7d8 de dano de força, redução de deslocamento de 6 m em falha durante a duração de 1 minuto e metade do dano em sucesso.
+- **Combustion:** duração de 1 minuto, imunidade a fogo, Vantagem em ataques mágicos, luz emitida e dano de 3d8 no fim de cada turno contra criaturas escolhidas na emanação de 1,5 m.
+- **Tranquility:** Concentração por até 1 minuto, Resistência a dano contundente/perfurante/cortante para criaturas escolhidas e cura de 2d8 + modificador como ação bônus para cada aliado na emanação.
+
+**Resultado:** não foi necessária alteração mecânica neste círculo nesta rodada.
+
+**Fontes secundárias consultadas:**
+- [Azure Sweep](https://www.mace-compendium.com/spells/azure-sweep/)
+- [Combustion](https://www.mace-compendium.com/spells/combustion/)
+- [Tranquility](https://www.mace-compendium.com/spells/tranquility/)
+
+## Fase 9 — conferência dos 7º, 8º e 9º círculos
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `11860641338ddf7fe0c08e7b86a9b8cb91264004`
+
+Quatro magias foram confrontadas com as transcrições independentes:
+
+| Magia | Resultado |
+|---|---|
+| Lay Waste | Ajustado para explicitar que a linha de 36 m se origina em você e segue na direção escolhida. Os dados de dano, teste de Destreza, dano pela metade em sucesso e teleporte ao final foram mantidos. |
+| Tree of Life | Forma Grande, deslocamento de 3 m que não pode ser reduzido, PV temporários, bônus de CA, imunidades a condições e aprimoramentos das magias conferidos; sem alteração. |
+| Apotheosis | Voo, resistências e aprimoramento de magias de cura/dano radiante por espaço dois níveis acima conferidos; sem alteração. |
+| Mass Polymorph (WoW) | Emanação, teste de Sabedoria, restrições por tipo de criatura, transformação em Besta ND 0, manutenção de PV/Dados de Vida, PV temporários, limitações anatômicas e equipamento fundido conferidos; sem alteração. |
+
+**Fontes secundárias consultadas:**
+- [Lay Waste](https://www.mace-compendium.com/spells/lay-waste/)
+- [Tree of Life](https://www.mace-compendium.com/spells/tree-of-life/)
+- [Apotheosis](https://www.mace-compendium.com/spells/apotheosis/)
+- [Mass Polymorph](https://www.mace-compendium.com/spells/mass-polymorph/)
+
+## Balanço acumulado das fases 1–9
+
+- **69 de 69 registros:** inventário por título, ID e círculo reconciliado anteriormente.
+- **18 magias:** metadados básicos comparados com o catálogo público do D&D Beyond.
+- **27 fichas distintas:** receberam ao menos um ajuste mecânico ou de redação nas fases documentadas.
+- **Eye Beam:** divergência de progressão em espaços superiores ainda aberta; a fonte secundária diz que o dano aumenta acima do 1º círculo, embora a magia seja de 2º. A ficha não foi alterada por suposição.
+- **Texto licenciado:** ainda não foi confrontado diretamente. As transcrições do Mace Compendium são fontes secundárias e não encerram a validação oficial.
+
+**Status:** os 69 registros estão presentes e a revisão avançou por todos os círculos; a auditoria mecânica integral e a confirmação final contra o livro licenciado continuam pendentes.
