@@ -377,3 +377,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Acrescentar verificações no workflow para o alias, classe, área, dano e efeito de silêncio de Estrela Negra.
 - [ ] Confirmar o resultado do workflow Android após o commit desta rodada.
 - [ ] Continuar a revisão editorial das demais fontes, conferindo separadamente os campos estruturados que realmente se aplicam a cada magia.
+
+
+## Rodada 19 — recuperação do workflow Android (9 de dezembro de 2026)
+
+- [x] Identificar por que a execução anterior terminou sem criar jobs.
+- [x] Remover os blocos duplicados e os fragmentos soltos após o fluxo completo.
+- [x] Manter uma única sequência de assinatura, compilação, verificação do APK e empacotamento.
+- [x] Preservar as verificações de Estrela Negra e das bibliotecas de magias.
+- [ ] Confirmar um workflow Android verde no commit corrigido.
