@@ -1251,7 +1251,7 @@ A contagem final ainda exige confirmação editorial no livro. Dungeon Mister de
 
 ## Metadados confirmáveis no índice público do D&D Beyond — 10 de dezembro de 2026
 
-A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculo, escola, componentes, tempo de conjuração, duração, alcance/área e resumo de salvaguarda/efeito. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
+A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculos, escolas, componentes, tempos, durações, alcances/áreas e resumo de salvaguarda/efeito. O recorte agora cobre 29 entradas distribuídas em sete listas de classe padrão. círculo, escola, componentes, tempo de conjuração, duração, alcance/área e resumo de salvaguarda/efeito. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
 
 | Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito listado |
 |---|---:|---|---|---|---|---|---|
@@ -1272,11 +1272,38 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 | Holy Nova | 4º | Evocação | V | 1 ação | Instantânea | Pessoal (30 pés) | Salvaguarda de Constituição; radiante |
 | Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
 
+| Consecration | 2º | Evocação | V | 1 ação | Concentração, até 1 minuto | Pessoal (15 pés) | Radiante |
+| Divine Shield | 4º | Abjuração | V | Reação | 1 rodada | Pessoal | — |
+| Guided Prayer | 3º | Evocação | V | Reação | Instantânea | Pessoal | — |
+| Explosive Trap | 5º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés (20 pés) | Salvaguarda de Destreza; fogo |
+| Freezing Trap | 1º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés | Salvaguarda de Constituição; Restrito |
+| Serpent Sting | 3º | Necromancia | V | Ação bônus | 1 minuto | Pessoal | Salvaguarda de Constituição; veneno |
+| Combustion | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (5 pés) | Fogo |
+| Flurry | 3º | Evocação | V, S | 1 ação | Instantânea | 120 pés | Ataque à distância; frio |
+| Frost Nova | 1º | Evocação | V, S | 1 ação | Instantânea | Pessoal (15 pés) | Salvaguarda de Constituição; frio |
+| Mass Polymorph | 9º | Transmutação | V, S, M | 1 ação | Concentração, até 1 hora | 120 pés | Salvaguarda de Sabedoria; controle |
+| Curse of Agony | 2º | Necromancia | V, S | 1 ação | 1 minuto | 30 pés | Salvaguarda de Constituição; psíquico |
+| Hand of Gul'dan | 3º | Conjuração | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
+| Rain of Fire | 3º | Evocação | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
+
 ### Fonte e limites
 
 - D&D Beyond — índice de magias de Feiticeiro (inclui entradas da lista de Evoker): https://www.dndbeyond.com/spells/class/6-sorcerer
 - D&D Beyond — índice de magias de Druida: https://www.dndbeyond.com/spells/class/3-druid
 - D&D Beyond — índice de magias de Clérigo: https://www.dndbeyond.com/spells/class/2-cleric
+- D&D Beyond — índice de magias de Paladino: https://www.dndbeyond.com/spells/class/4-paladin
+- D&D Beyond — índice de magias de Patrulheiro: https://www.dndbeyond.com/spells/class/5-ranger
+- D&D Beyond — índice de magias de Mago: https://www.dndbeyond.com/spells/class/8-wizard
+- D&D Beyond — índice de magias de Bruxo: https://www.dndbeyond.com/spells/class/7-warlock
+- D&D Beyond — índice geral de magias (inclui a ficha indexada de Mass Polymorph): https://www.dndbeyond.com/spells
 - A listagem pública é suficiente para confirmar esses metadados resumidos, mas não fornece o texto integral das descrições em todas as fichas. A abertura de fichas individuais redireciona ao produto e apresenta restrição de acesso do site. Não contornar a restrição nem preencher regras não exibidas.
 - Os valores originais do site são mantidos em pés nesta tabela para evitar arredondamento e confusão de área/raio. A coluna de efeito representa somente a categoria curta do índice, não a regra completa da magia.
 - Nenhuma dessas 16 fichas foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
+
+
+### Resultado da conferência de páginas por classe
+
+- **Sorcerer/Evoker, Druid, Cleric, Paladin, Ranger, Wizard e Warlock:** o índice público confirmou 29 entradas com metadados listados nesta seção.
+- **Mass Polymorph:** apareceu no índice geral, com metadados de 9º círculo, mas não foi localizado na listagem padrão de Wizard durante a busca. Mantido como discrepância de indexação, não como erro confirmado da ficha.
+- **Death Knight e Demon Hunter:** suas magias de opção/subclasse não aparecem nas listagens-base de Paladin e Ranger abertas nesta conferência. Isso não prova ausência no suplemento; significa apenas que as páginas públicas padrão de classe não expõem aquelas entradas exclusivas. Para esses dois grupos, a fonte necessária continua sendo a seção dedicada do livro.
+- A revisão individual das 10 magias de Death Knight e 13 de Demon Hunter ainda não foi concluída; não atribuir a elas metadados de uma magia comum só porque usam Paladino ou Patrulheiro como classe-base.

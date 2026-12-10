@@ -346,3 +346,10 @@ A execução de push **#48611411657** e a execução de pull request **#48611428
 - [Projeto-fonte v1.99 — execução #48611411657](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48611411657/artifacts/16435483195).
 
 O catálogo continua em 867 declarações e 867 IDs únicos. A PR #29 permanece aberta e sem merge na `main`; a branch está 81 commits à frente e zero atrás da base. O teste funcional em Android e a conferência editorial integral das magias WoW continuam pendentes.
+
+
+## Expansão da conferência de metadados WoW — 10 de dezembro de 2026
+
+A conferência pública foi ampliada de três para **sete listas de classe do D&D Beyond** e passou a registrar **29 entradas**. Os metadados resumidos de círculo, escola, componentes, conjuração, duração, alcance/área e salvaguarda/efeito foram confrontados nos índices de Sorcerer/Evoker, Druid, Cleric, Paladin, Ranger, Wizard e Warlock.
+
+A pesquisa identificou uma divergência de indexação: Mass Polymorph consta no índice geral como 9º círculo, mas não apareceu na página de lista padrão de Wizard. As listas comuns de Paladino e Patrulheiro também não expõem as magias exclusivas de Death Knight e Demon Hunter. Portanto, as 23 entradas exclusivas continuam pendentes de cotejo na seção dedicada do livro. Nenhuma regra completa foi inferida com base apenas nos resumos do índice.

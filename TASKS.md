@@ -436,8 +436,9 @@ Artefatos do workflow #48610715740:
 - [x] Confirmar o workflow de push #48611411657 no commit `3031a16e9ae1dbb07d4020a4a96167f20df44a20`: auditoria, Gradle, `compileReleaseKotlin`, APK assinado, verificação v2 e pacote-fonte concluídos.
 - [x] Confirmar o workflow pull_request #48611428996 no mesmo commit, com todos os passos do job `build` em sucesso.
 - [x] Publicar novos artefatos APK v1.99 e projeto-fonte v1.99 a partir do head atual.
-- [x] Conferir metadados de 16 magias em três listas públicas de classe do D&D Beyond: Sorcerer/Evoker, Druid e Cleric.
+- [x] Conferir metadados de 29 magias em sete listas públicas de classe do D&D Beyond: Sorcerer/Evoker, Druid, Cleric, Paladin, Ranger, Wizard e Warlock.
 - [x] Separar metadados indexados de texto completo da magia; nenhum efeito ou regra extensa foi inferido a partir de uma listagem abreviada.
+- [x] Cruzar os sete índices públicos de classe com as entradas-base e separar as exclusivas de subclasse; 29 linhas tiveram metadados públicos confirmados.
 - [ ] Confrontar os 67 nomes candidatos do suplemento WoW com o índice integral do livro e resolver a diferença de contagem 67/68/69.
 - [ ] Completar a revisão mecânica de cada magia com a fonte licenciada.
 - [ ] Testar o APK em dispositivo/emulador e a pesquisa, os filtros e a persistência de magias personalizadas.
