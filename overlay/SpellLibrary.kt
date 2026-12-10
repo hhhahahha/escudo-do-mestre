@@ -3104,7 +3104,7 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
     return listOf(
         // Truques
         s("supp-wow-arcanepulse", "Pulso Arcano", "Arcane Pulse", 0, "Evocação",
-            "1 ação", "Pessoal", "V, S", "1 rodada", "Filho da Noite, Mago",
+            "1 ação", "Pessoal", "V, S", "1 rodada", "Mago (linhagem Filho da Noite)",
             "Uma descarga arcana explode ao seu redor e desestabiliza criaturas próximas.",
             "Emanação de 3 m centrada em você", "1d8 de força", "Constituição",
             mechanics = "Cada criatura à sua escolha na emanação faz um teste de resistência de Constituição. Em falha, sofre 1d8 de dano de força e tem seu deslocamento reduzido em 3 m até o fim do próximo turno dela."),
@@ -3146,7 +3146,7 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
             "Emanação de 3 m centrada em você", "+1d4 de força nos acertos com ataques",
             mechanics = "Escolha aliados na emanação. Até o fim do seu próximo turno, quando uma criatura protegida acertar um ataque que use uma jogada de ataque, o ataque causa 1d4 de dano de força adicional."),
         s("supp-wow-entropicembrace", "Abraço Entrópico", "Entropic Embrace", 1, "Necromancia",
-            "1 reação (quando você rola o mesmo número nos dois dados de um teste de d20 com Vantagem ou Desvantagem)", "Pessoal", "V", "1 minuto", "Elfo do Vazio, Bruxo",
+            "1 reação (quando você rola o mesmo número nos dois dados de um teste de d20 com Vantagem ou Desvantagem)", "Pessoal", "V", "1 minuto", "Bruxo (linhagem Elfo do Vazio)",
             "A energia do Vazio envolve você e amplia sua resistência sobrenatural.",
             "Você", "1d4 necrótico adicional ou 1d4 de cura, uma vez por turno",
             mechanics = "Enquanto a magia durar, você obtém sucesso automático em testes de resistência de Constituição para manter Concentração e seu espaço fica Levemente Obscurecido. Uma vez em cada um dos seus turnos, quando causar dano a uma criatura, pode causar 1d4 de dano necrótico adicional a ela; ou, quando restaurar pontos de vida a uma criatura, pode restaurar 1d4 PV adicionais.",
