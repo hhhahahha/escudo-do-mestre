@@ -520,3 +520,14 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir o componente de Torre de Galder para fragmento de material de construção.
 - [x] Ampliar a assertion da CI para 66 componentes suplementares específicos.
 - [ ] Confirmar auditoria e build Android.
+
+## Rodada 40 — harmonização de variantes 5.5e e aliases por ID alternativo (9 de dezembro de 2026)
+- [x] Corrigir **Bolha Ácida (2024)** para atingir todas as criaturas na esfera de 1,5 m, cada uma com salvaguarda de Destreza; preservar separadamente a regra 2014 de escolher uma ou duas criaturas em **Borrifo Ácido**.
+- [x] Corrigir as classes da ficha redundante de **Fogo das Fadas** para Bardo e Druida.
+- [x] Corrigir a lista de classes da ficha redundante de **Luz do Dia** para Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro e completar sua descrição.
+- [x] Manter os IDs alternativos em vez de apagá-los, mas garantir aliases ingleses/PT-BR para que a busca continue funcionando em qualquer registro escolhido pela deduplicação.
+- [x] Cobrir com aliases os IDs alternativos de Detectar Magia, Boca Encantada, Relâmpago, Perdição, Visão no Escuro, Círculo da Morte, Dedo da Morte, Palavras de Poder, Parar o Tempo, Sinal de Esperança, Comunhão com a Natureza, Bordão Místico e Sexto Sentido.
+- [x] Ampliar a verificação estática da CI para exigir os aliases alternativos e proibir chaves duplicadas no mapa canônico.
+- [x] Reexecutar a auditoria completa do catálogo: 953 declarações e 953 IDs únicos; 230 aliases suplementares, 94 regras/classes XGE, 66 componentes específicos e 92 regras de progressão.
+- [ ] Obter CI Android verde no head mais recente, incluindo compilação, assinatura e empacotamento.
+- [ ] Testar pesquisa, fichas expandidas, rituais e magias personalizadas em dispositivo/emulador.
