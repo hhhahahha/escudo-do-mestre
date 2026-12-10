@@ -418,3 +418,8 @@ O texto mecânico de *Devastação Temporal* agora inclui as duas formas oficiai
 ## Atualização editorial — Comando 2014 (10 de dezembro de 2026)
 
 A ficha `5e-comando` foi completada com as restrições de alvo, o encerramento quando a ordem não pode ser cumprida, o comportamento de criaturas voadoras sob Parar e a proximidade exigida para múltiplos alvos em espaços superiores. A versão `55-comando` não foi alterada. A CI Android desta atualização ainda precisa ser confirmada.
+
+
+## Revisão de Estrela Negra — 10 de dezembro de 2026
+
+A regra de desintegração de Estrela Negra foi refinada para deixar explícito que a criatura e todos os itens que veste ou carrega viram pó cinzento, exceto itens mágicos. A CI recebeu uma assertion específica para impedir regressão desse detalhe. A alteração está na branch de revisão e aguarda o resultado do workflow Android do novo commit.
