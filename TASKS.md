@@ -538,3 +538,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Ajustar a busca do mapa `canonicalPtBrSpellNames` para aceitar a declaração com tipagem explícita.
 - [x] Preservar a verificação de IDs duplicados e aliases.
 - [ ] Confirmar CI estática, build Android e assinatura no novo head.
+
+
+## Correção da assertion do mapa canônico — 10 de dezembro de 2026
+
+- [x] Ajustar a busca do mapa `canonicalPtBrSpellNames` para aceitar a declaração com tipagem explícita.
+- [x] Preservar a verificação de IDs duplicados e aliases.
+- [ ] Confirmar CI estática, build Android e assinatura no novo head.
