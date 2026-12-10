@@ -1206,3 +1206,8 @@ A comparação da lista XGE revelou 94 registros suplementares XGE, mas a lista 
 ## 31. Aliases originais dos demais suplementos — 10 de dezembro de 2026
 
 Foram incluídos os títulos ingleses pesquisáveis de 54 entradas de Tasha's Cauldron of Everything, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Astral Adventurer's Guide, The Book of Many Things, Strixhaven: A Curriculum of Chaos, Icewind Dale: Rime of the Frostmaiden, Lost Laboratory of Kwalish, Planescape: Sigil and the Outlands e Eberron: Forge of the Artificer. Os títulos em português permanecem intactos. As listas de TCE, FTD, AI, AAG, SCC e LLK foram conferidas com índices públicos dos respectivos livros; BMT, IDRotF, GGR, Planescape e Eberron foram verificados contra listas e referências de seus suplementos. A cobertura será validada por assertion específica no workflow.
+
+
+## 32. Cobertura integral de aliases e regras de progressão — 10 de dezembro de 2026
+
+A auditoria comparou 230 IDs suplementares únicos com 230 pares de nomes PT-BR/inglês no mapa canônico, encontrando cobertura completa. Em seguida, comparou os 92 registros que trazem o placeholder de progressão em espaços superiores com as 92 entradas da tabela `verifiedSupplementUpcasting`; os conjuntos de IDs são idênticos. O CI passa a falhar para qualquer alias suplementar ausente ou regra de progressão genérica sem correspondência individual, assim como para uma regra órfã que não corresponda a um marcador.
