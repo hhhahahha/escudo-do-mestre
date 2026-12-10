@@ -387,9 +387,9 @@ jobs:
           if len(expected_extra_alias_ids) != 54 or expected_extra_alias_ids != actual_extra_alias_ids:
               missing_extra_aliases = sorted(expected_extra_alias_ids - actual_extra_alias_ids)
               raise SystemExit("Aliases em inglês ausentes nos demais suplementos: " + ", ".join(missing_extra_aliases))
-          all_supplement_ids = {
-              match[0] for match in re.findall(r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"', source, re.MULTILINE)
-          }
+          all_supplement_ids = set(
+              re.findall(r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"', source, re.MULTILINE)
+          )
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
@@ -426,13 +426,13 @@ jobs:
           if missing_upcasting:
               raise SystemExit("Magias XGE com progressão genérica sem regra própria: " + ", ".join(missing_upcasting))
 
-          all_higher_level_placeholders = {
-              match[0] for match in re.findall(
+          all_higher_level_placeholders = set(
+              re.findall(
                   r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"[^\n]*O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte\.',
                   source,
                   re.MULTILINE
               )
-          }
+          )
           if len(all_higher_level_placeholders) != 92 or all_higher_level_placeholders != up_ids:
               missing_progressions = sorted(all_higher_level_placeholders - up_ids)
               extra_progressions = sorted(up_ids - all_higher_level_placeholders)
