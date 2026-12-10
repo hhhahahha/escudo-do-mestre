@@ -1277,3 +1277,8 @@ Foram acrescentados aliases em inglês e nomes PT-BR para 41 IDs alternativos, i
 Fontes de conferência: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), especialmente *Acid Splash*, *Faerie Fire*, *Darkvision* e *Daylight*; [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), para *Acid Splash* 2014.
 
 A execução Android **#520** concluiu com compilação, verificação da assinatura e empacotamento bem-sucedidos em um commit anterior à harmonização destas variantes e aliases. O head atual ainda precisa de uma execução CI completa; esta rodada não foi integrada à `main`.
+
+
+## 39. Robustez da busca do mapa canônico — 10 de dezembro de 2026
+
+O workflow foi corrigido para localizar `canonicalPtBrSpellNames` sem pressupor que a declaração seja escrita diretamente como `= mapOf(`. Isso evita falha falsa quando a declaração usa tipo genérico explícito, sem alterar o mapa de nomes ou a lógica de busca.
