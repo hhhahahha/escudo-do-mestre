@@ -265,3 +265,29 @@ Mais quatro fichas foram ajustadas após comparação da transcrição secundár
 - [Divine Shield — D&D Compendium](https://mace-compendium.com/spells/divine-shield/)
 
 **Status acumulado:** 18 magias com metadados públicos oficiais comparados; 11 ajustes de texto mecânico aplicados nas fichas; uma divergência de progressão de Eye Beam permanece aberta; a auditoria integral das 69 magias ainda não está concluída.
+
+## Fase 4 — gatilhos de armadilha, dano em sucesso e áreas de efeito
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `e9e290898d8232ca998201a03a0104111334a9b0`
+
+Mais cinco magias receberam ajustes depois de comparar os textos completos disponíveis:
+
+| Magia | Problema | Alteração |
+|---|---|---|
+| Arcane Pulse | A redução de deslocamento não indicava o limite mínimo. | Acrescentado que o deslocamento não pode ser reduzido abaixo de 0 m. |
+| Fel Rush | A ficha só descrevia o dano em falha no teste de Destreza. | Incluído dano pela metade em sucesso, preservando o limite de uma aplicação por criatura/objeto por turno. |
+| Freezing Trap | Não explicitava que a magia termina quando a armadilha dispara, enquanto a condição Impedido pode durar até 1 minuto. | O gatilho agora encerra a magia; a criatura ativadora faz o teste e, em falha, fica Impedida por 1 minuto, encerrando a condição se sofrer dano. |
+| Eruption | A ficha não especificava que a esfera é centrada em um ponto escolhido dentro do alcance. | Área e descrição passaram a registrar o ponto de origem dentro do alcance. |
+| Sigil of Chains | A ficha usava o turno da criatura como fim dos efeitos e não dizia que o puxão ocorre em linha reta. | Os dois efeitos agora duram até o fim do próximo turno do conjurador; o puxão é em linha reta e a origem do sigilo é especificada. |
+
+**Fontes secundárias consultadas:**
+- [Arcane Pulse](https://www.mace-compendium.com/spells/arcane-pulse/)
+- [Fel Rush](https://www.mace-compendium.com/spells/fel-rush/)
+- [Freezing Trap](https://www.mace-compendium.com/spells/freezing-trap/)
+- [Eruption](https://www.mace-compendium.com/spells/eruption/)
+- [Sigil of Chains](https://www.mace-compendium.com/spells/sigil-of-chains/)
+
+Os textos acima são transcrições independentes do material WoW; não substituem o texto licenciado. Os campos de nível, escola, componentes, tempo, duração e alcance também foram conferidos com o catálogo público do D&D Beyond quando disponíveis.
+
+**Status acumulado até esta fase:** 18 magias comparadas com metadados públicos oficiais; 16 fichas receberam ao menos uma alteração mecânica/redacional em quatro lotes; a progressão de Eye Beam continua sem decisão porque a transcrição secundária diverge do nível-base da magia; a revisão completa das 69 magias permanece pendente.
