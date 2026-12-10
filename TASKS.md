@@ -492,3 +492,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Criar o campo estruturado `ritual`, preservar o dado na deduplicação, exibi-lo na ficha e permitir marcá-lo em magias personalizadas.
 - [x] Incluir busca por tempo de conjuração, alcance, componentes, duração, fonte e Ritual.
 - [ ] Confirmar CI Android, compilação, assinatura e empacotamento no commit atual.
+
+
+## Rodada 28 — completar componentes materiais das magias XGE (10 de dezembro de 2026)
+
+- [x] Criar tabela de 31 componentes específicos de XGE, substituindo os valores genéricos `V, S, M`.
+- [x] Registrar materiais de preço mínimo e componentes consumidos quando previsto.
+- [x] Aplicar os componentes durante a normalização do catálogo.
+- [x] Adicionar assertion para exigir os 31 IDs específicos e impedir o retorno de `V, S, M` sem descrição.
+- [ ] Confirmar auditoria, compilação Android, assinatura e empacotamento após o commit.
