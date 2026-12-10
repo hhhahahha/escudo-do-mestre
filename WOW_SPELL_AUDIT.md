@@ -484,3 +484,33 @@ Foram confrontadas quatro magias de mobilidade/controle com as transcrições in
 As páginas são transcrições independentes, não o texto licenciado oficial. Não alterei alcance, alvo ou teste quando os campos já estavam corretos.
 
 **Balanço acumulado atualizado:** 69 registros catalogados; 18 magias com metadados básicos comparados ao índice público oficial do D&D Beyond; 29 fichas distintas receberam pelo menos um ajuste mecânico/redacional nas fases documentadas; progressão de Eye Beam continua pendente de fonte licenciada. A auditoria integral das 69 magias continua em andamento.
+
+## Fase 12 — conferência final das fichas restantes do 3º círculo
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `42d3a6d131735c0925316899e77899f6bdfcae86`
+
+Foram confrontadas sete fichas restantes do 3º círculo com as transcrições independentes consultadas:
+
+| Magia | Resultado |
+|---|---|
+| Blistering Scales | Cinco escamas, +1 na CA, dano de 1d8 de fogo quando o alvo é atingido por ataque corpo a corpo e encerramento quando as escamas acabam: compatível. |
+| Demon Spikes | +2 na CA e 10 de dano perfurante ao atacante corpo a corpo a até 1,5 m: compatível. |
+| Flurry | Três projéteis, ataque mágico separado para cada um, 3d6 frio por acerto, condição Impedido em acerto crítico e um projétil adicional por espaço acima do 3º: compatível. |
+| Guided Prayer | Reação quando fica Sangrando ou recebe dano enquanto já está Sangrando; cura 8d4 + modificador e Vantagem no próximo ataque: compatível. |
+| Leeching Strike | Ação bônus depois de acertar ataque corpo a corpo ou desarmado; 3d8 necrótico adicional e cura de 3d4, com progressão correta: compatível. |
+| Regrowth | O catálogo não informava que o alvo precisava estar visível. Campo de alvo e descrição agora especificam uma criatura que você possa ver dentro do alcance. |
+| Remorseless Winter | A ficha atingia todas as criaturas na emanação. Agora apenas criaturas escolhidas pelo conjurador fazem o teste de Constituição e recebem o efeito de redução de deslocamento. |
+
+**Fontes secundárias consultadas:**
+- [Blistering Scales](https://www.mace-compendium.com/spells/blistering-scales/)
+- [Demon Spikes](https://www.mace-compendium.com/spells/demon-spikes/)
+- [Flurry](https://www.mace-compendium.com/spells/flurry/)
+- [Guided Prayer](https://www.mace-compendium.com/spells/guided-prayer/)
+- [Leeching Strike](https://www.mace-compendium.com/spells/leeching-strike/)
+- [Regrowth](https://www.mace-compendium.com/spells/regrowth/)
+- [Remorseless Winter](https://www.mace-compendium.com/spells/remorseless-winter/)
+
+As sete fichas foram comparadas em nível, escola, classe, tempo, alcance, componentes, duração, gatilhos, alvos, dano/cura, testes e progressão disponível na transcrição. As referências continuam sendo independentes e não substituem o texto licenciado.
+
+**Balanço acumulado:** 69 registros catalogados; 18 magias com metadados básicos comparados ao índice público oficial do D&D Beyond; 31 fichas distintas receberam pelo menos um ajuste mecânico/redacional nas fases documentadas. A divergência de progressão de Eye Beam continua sem solução por ausência de uma fonte primária licenciada acessível; a auditoria integral e a validação oficial das 69 magias ainda não estão concluídas.
