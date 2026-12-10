@@ -364,3 +364,8 @@ Foram preenchidos 31 componentes materiais anteriormente representados apenas po
 ## Componentes de suplementos adicionais — 10 de dezembro de 2026
 
 A tabela de componentes específicos cresceu de 31 para 61 entradas. Foram adicionados materiais de 12 magias de *Tasha's Cauldron of Everything*, nove de *Explorer's Guide to Wildemount*, três de *Fizban's Treasury of Dragons*, além de *Incite Greed*, *Create Spelljamming Helm*, *Borrowed Knowledge*, *Create Magen* e duas magias de Planescape. Componentes caros ou consumidos são explicitados, incluindo pérola de 100 PO, pó de ouro de 25 PO, cordão de platina de 250 PO, ampulheta de 5.000 PO, haste de cristal de 5.000 PO e chave de portal quebrada consumida. A CI agora exige 61 IDs distintos na tabela e rejeita componentes materiais genéricos.
+
+
+## Componentes de BMT, Strixhaven e Lost Laboratory — 10 de dezembro de 2026
+
+A tabela de componentes específicos passou de 61 para 66 entradas. Foram acrescentados materiais para Antagonizar (carta representando um ladino), Espírito da Morte (carta dourada de pelo menos 400 PO representando um avatar da Morte), Leque de Cartas (baralho), Murchar e Florescer (videira murcha torcida em laço) e Torre de Galder (fragmento de pedra, madeira ou outro material de construção). A CI exige agora 66 IDs específicos.
