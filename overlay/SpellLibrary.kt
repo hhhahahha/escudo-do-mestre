@@ -2886,7 +2886,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -5923,6 +5923,34 @@ private fun LibrarySpell.withEberronHomunculusStatBlock(): LibrarySpell = when (
             Golpe de Força: ataque corpo a corpo ou à distância; bônus igual ao seu modificador de ataque mágico; alcance 1,5 m ou 9 m; um alvo. Acerto: 1d6 + nível do espaço usado de dano de força.
             REAÇÕES
             Canalizar Magia: quando você conjura uma magia de alcance Toque enquanto o homúnculo está a até 36 m, ele entrega a magia por meio do toque.
+        """.trimIndent()
+    )
+    else -> this
+}
+
+
+private fun LibrarySpell.withDraconicSpiritStatBlock(): LibrarySpell = when (id) {
+    "supp-ftd-summondraconicspirit" -> copy(
+        components = "V, S, M (objeto com imagem de dragão gravada, avaliado em pelo menos 500 PO)",
+        description = "Você convoca um espírito dracônico, que surge em um espaço desocupado que você possa ver no alcance. Escolha uma família de dragão: cromática, de gema ou metálica. A família define a aparência e certas características do espírito. Ele desaparece quando chega a 0 PV ou quando a magia termina.",
+        areaOfEffect = "Cone de 9 m (Arma de Sopro)",
+        damageOrHealing = "Rasgar: 1d6 + 4 + nível do espaço de dano perfurante; Sopro: 2d6 de um tipo de dano ao qual o espírito tenha Resistência.",
+        savingThrow = "Destreza contra sua CD de magia; sucesso reduz o dano do Sopro à metade.",
+        attack = "Rasgar: ataque corpo a corpo com arma; bônus igual ao seu modificador de ataque mágico; alcance 3 m.",
+        mechanics = "O espírito é aliado seu e de seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece aos seus comandos verbais sem exigir ação; sem ordens, usa Esquivar e seu deslocamento para evitar perigo. Resistências Compartilhadas: ao invocá-lo, escolha um dos tipos de dano aos quais ele tem Resistência; você também recebe Resistência a esse tipo até a magia terminar. O Sopro usa um tipo de dano escolhido entre os tipos aos quais o espírito tem Resistência.",
+        higherLevels = "Com espaço de 6º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparecer no bloco de estatísticas.",
+        statBlock = """
+            Bloco de Estatísticas — Espírito Dracônico
+            Dragão Grande; neutro; CA 14 + nível do espaço (armadura natural); PV 50 + 10 por nível do espaço acima do 5º (Dados de Vida: d10 em quantidade igual ao nível do espaço); deslocamento 9 m, voo 18 m, natação 9 m.
+            FOR 19 (+4) | DES 14 (+2) | CON 17 (+3) | INT 10 (+0) | SAB 14 (+2) | CAR 14 (+2).
+            Resistências a dano — Cromático/Metálico: ácido, frio, fogo, elétrico, veneno. Gema: força, necrótico, psíquico, radiante, trovejante.
+            Imunidade a condições: Enfeitiçado, Amedrontado, Envenenado. Sentidos: visão às cegas 9 m; Visão no Escuro 18 m; Percepção passiva 12. Idiomas: Dracônico; compreende os idiomas que você fala. Desafio: —. Bônus de Proficiência: igual ao seu.
+            CARACTERÍSTICAS
+            Resistências Compartilhadas: ao invocar o dragão, escolha uma de suas Resistências a dano; você também recebe Resistência ao tipo escolhido enquanto a magia durar.
+            AÇÕES
+            Multiataque: realiza um número de ataques Rasgar igual à metade do nível do espaço, arredondada para baixo, e usa Arma de Sopro.
+            Rasgar: ataque corpo a corpo com arma; bônus igual ao seu modificador de ataque mágico; alcance 3 m, um alvo. Acerto: 1d6 + 4 + nível do espaço usado de dano perfurante.
+            Arma de Sopro: exala energia em um cone de 9 m. Cada criatura na área faz um teste de resistência de Destreza contra sua CD de magia; falha sofre 2d6 de dano de um tipo ao qual o espírito tenha Resistência (à sua escolha), sucesso sofre metade.
         """.trimIndent()
     )
     else -> this
