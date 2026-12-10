@@ -620,3 +620,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Preservar alcance, componentes, duração e salvaguarda já registrados.
 - [x] Adicionar verificação de CI contra o retorno da descrição antiga.
 - [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.
+
+
+## Rodada editorial — Criar Mortos-Vivos 2014 (10 de dezembro de 2026)
+
+- [x] Conferir a ficha com o texto oficial de 2014.
+- [x] Corrigir os componentes materiais e o custo por cadáver.
+- [x] Completar a restrição noturna, tipos/tamanhos dos alvos e quantidade inicial.
+- [x] Explicar comando por ação bônus, alcance de 36 m e duração de 24 horas.
+- [x] Explicar a renovação do controle sem criar novos mortos-vivos.
+- [x] Detalhar a progressão para espaços de 7º, 8º e 9º círculos.
+- [x] Preservar a ficha 2024 sem alterações.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.

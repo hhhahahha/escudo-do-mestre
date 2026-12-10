@@ -1356,3 +1356,10 @@ Fonte consultada: [Explorer's Guide to Wildemount — descrição de Dark Star](
 As descrições das entradas de catálogo das duas edições foram alinhadas ao texto oficial: a esfera afeta **cada criatura na área**, sem restringir o efeito a criaturas vivas. A redação antiga foi removida das três declarações encontradas no catálogo. As regras mecânicas existentes foram preservadas: 2014 causa 8d6 de dano necrótico e aumenta em 2d6 por nível de espaço acima do 6º; 2024 causa 8d8 e aumenta em 2d8 por nível acima do 6º. Alcance, componentes, duração, teste de Constituição e dano pela metade em sucesso também foram mantidos.
 
 Fontes: [D&D Beyond — Basic Rules 2014, Circle of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) · [D&D Beyond — Basic Rules 2024, Circle of Death](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+## Revisão editorial — Criar Mortos-Vivos 2014 (10 de dezembro de 2026)
+
+A ficha 2014 estava resumida demais e omitia partes essenciais da regra. Foram completados os componentes materiais (terra de sepultura, água salobra e uma ônix negra de 150 PO por cadáver), a restrição de conjuração noturna, os alvos (até três cadáveres de humanoides Médios ou Pequenos), a criação de Carniçais, o comando por ação bônus a até 36 m, a duração de controle de 24 horas e a renovação do controle sem animar novos cadáveres. A progressão foi explicitada para espaços de 7º, 8º e 9º círculos, preservando as opções de ghasts, wights e Múmias indicadas pela regra. A ficha 2024 não foi alterada nesta rodada.
+
+Fonte: [D&D Beyond — Basic Rules 2014, Create Undead](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).

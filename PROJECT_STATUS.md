@@ -428,3 +428,8 @@ A regra de desintegração de Estrela Negra foi refinada para deixar explícito 
 ## Revisão de Círculo da Morte 2014/2024 — 10 de dezembro de 2026
 
 Corrigidas três descrições redundantes do catálogo que diziam incorretamente que a magia atingia apenas criaturas vivas. Agora todas dizem que a esfera afeta todas as criaturas na área, em linha com os textos oficiais. As mecânicas e valores de dano distintos de 2014 (8d6/+2d6) e 2024 (8d8/+2d8) foram preservados. A CI recebeu uma assertion para impedir que a descrição restritiva volte a aparecer. A validação Android deste novo head ainda precisa ser concluída.
+
+
+## Revisão de Criar Mortos-Vivos 2014 — 10 de dezembro de 2026
+
+Completados os componentes materiais, condição de conjuração noturna, alvos válidos, quantidade inicial, comando, alcance de comando, duração de controle e regra de renovação. A progressão dos espaços de 7º a 9º círculos foi detalhada. A entrada independente 2024 permaneceu inalterada. Foram adicionadas assertions para componentes, alvos, duração e progressão; aguarda validação Android deste head.

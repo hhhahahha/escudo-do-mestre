@@ -111,6 +111,10 @@ jobs:
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
+          grep -Fq 'terra de sepultura, um pote com água salobra e uma ônix negra de 150 PO para cada cadáver' "$SPELLS" || { echo "::error::Componentes de Criar Mortos-Vivos 2014 incompletos"; exit 1; }
+          grep -Fq 'Conjurada somente à noite, esta magia anima até três cadáveres de humanoides Médios ou Pequenos' "$SPELLS" || { echo "::error::Alvos ou restrição noturna de Criar Mortos-Vivos ausentes"; exit 1; }
+          grep -Fq 'Cada Carniçal permanece sob seu controle por 24 horas' "$SPELLS" || { echo "::error::Duração do controle de Criar Mortos-Vivos ausente"; exit 1; }
+          grep -Fq 'Espaço de 9º círculo: seis Carniçais, três ghasts ou wights, ou duas Múmias.' "$SPELLS" || { echo "::error::Progressão de Criar Mortos-Vivos incompleta"; exit 1; }
           grep -Fq 'Uma esfera de energia negativa se expande a partir de um ponto escolhido dentro do alcance e afeta todas as criaturas na área.' "$SPELLS" || { echo "::error::Descrição de Círculo da Morte está ausente ou incorreta"; exit 1; }
           if grep -Fq 'criaturas vivas na área e drena sua vitalidade' "$SPELLS"; then echo "::error::Descrição antiga e restritiva de Círculo da Morte ainda existe"; exit 1; fi
           grep -Fq 'nextBatchStarterSpells(edition)' "$SPELLS"
