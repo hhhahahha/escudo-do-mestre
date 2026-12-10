@@ -460,3 +460,27 @@ Sete magias foram confrontadas com as transcrições independentes: Wrath, Azure
 - [Sigil of Flame](https://www.mace-compendium.com/spells/sigil-of-flame/)
 
 **Balanço acumulado:** 69 registros catalogados; 18 magias com metadados básicos comparados ao índice público oficial do D&D Beyond; 28 fichas distintas ajustadas nas fases documentadas. As 69 descrições ainda não foram validadas integralmente contra o texto licenciado. A divergência de progressão de Eye Beam continua aberta.
+
+## Fase 11 — mobilidade, forma selvagem e marca
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `c01cab9adff685da99491ca2efea3fe517b80562`
+
+Foram confrontadas quatro magias de mobilidade/controle com as transcrições independentes do Mace Compendium:
+
+| Magia | Resultado |
+|---|---|
+| Feral Prowl | Forma Selvagem sem consumir uso, Invisibilidade e encerramento ao atacar, causar dano, conjurar magia ou retornar à forma natural: campos compatíveis. Sem alteração. |
+| Roar of Ursoc | Forma Selvagem sem consumir uso e Desvantagem nos ataques contra alvos que não sejam o conjurador para criaturas que iniciem o turno a até 1,5 m: compatível. Sem alteração. |
+| Fiery Brand | Teste de Sabedoria, 3d10 de fogo, maldição, Resistência do conjurador ao dano causado pelo alvo e repetição do teste ao fim dos turnos: compatível. Sem alteração. |
+| Death Grip | Teste de Força, alvo visível e puxão até espaço desocupado a até 1,5 m: foi explicitado no texto PT-BR que o deslocamento ocorre em linha reta em direção ao conjurador. |
+
+**Fontes secundárias consultadas:**
+- [Feral Prowl](https://www.mace-compendium.com/spells/feral-prowl/)
+- [Roar of Ursoc](https://www.mace-compendium.com/spells/roar-of-ursoc/)
+- [Fiery Brand](https://www.mace-compendium.com/spells/fiery-brand/)
+- [Death Grip](https://www.mace-compendium.com/spells/death-grip/)
+
+As páginas são transcrições independentes, não o texto licenciado oficial. Não alterei alcance, alvo ou teste quando os campos já estavam corretos.
+
+**Balanço acumulado atualizado:** 69 registros catalogados; 18 magias com metadados básicos comparados ao índice público oficial do D&D Beyond; 29 fichas distintas receberam pelo menos um ajuste mecânico/redacional nas fases documentadas; progressão de Eye Beam continua pendente de fonte licenciada. A auditoria integral das 69 magias continua em andamento.
