@@ -501,3 +501,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Aplicar os componentes durante a normalização do catálogo.
 - [x] Adicionar assertion para exigir os 31 IDs específicos e impedir o retorno de `V, S, M` sem descrição.
 - [ ] Confirmar auditoria, compilação Android, assinatura e empacotamento após o commit.
+
+
+## Rodada 29 — componentes de Tasha, Wildemount e outros suplementos (10 de dezembro de 2026)
+
+- [x] Acrescentar 30 componentes específicos para TCE, EGW, FTD, AI, AAG, SCC, IDRotF e Planescape.
+- [x] Detalhar componentes das nove magias de invocação de Tasha e das outras magias TCE da lista.
+- [x] Corrigir requisitos de Dunamancia, incluindo pérola consumida de Favor da Fortuna, pó de ouro consumido de Objeto Imóvel, estrela de ferro de Vazio Voraz, cordão de platina consumido de Vínculo Essencial e ampulheta consumida de Devastação Temporal.
+- [x] Completar componentes de Criar Magen, Selo de Portal, Sentir Portais, Conhecimento Emprestado, Criar Leme de Navegação e magias de Fizban.
+- [x] Aumentar a assertion da CI para 61 componentes específicos, sem valores genéricos.
+- [ ] Confirmar a nova auditoria e o build Android.
