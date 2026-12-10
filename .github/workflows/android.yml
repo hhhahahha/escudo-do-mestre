@@ -111,6 +111,8 @@ jobs:
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
+          grep -Fq 'Uma esfera de energia negativa se expande a partir de um ponto escolhido dentro do alcance e afeta todas as criaturas na área.' "$SPELLS" || { echo "::error::Descrição de Círculo da Morte está ausente ou incorreta"; exit 1; }
+          if grep -Fq 'criaturas vivas na área e drena sua vitalidade' "$SPELLS"; then echo "::error::Descrição antiga e restritiva de Círculo da Morte ainda existe"; exit 1; fi
           grep -Fq 'nextBatchStarterSpells(edition)' "$SPELLS"
           grep -Fq 'additionalBatchStarterSpells(edition)' "$SPELLS"
           grep -Fq 'highCircleStarterSpells(edition)' "$SPELLS"

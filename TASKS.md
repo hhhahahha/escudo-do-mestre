@@ -610,3 +610,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Especificar que a desintegração também afeta tudo que a criatura veste e carrega, exceto itens mágicos.
 - [x] Acrescentar assertion de CI para a regra de desintegração.
 - [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.
+
+
+## Rodada editorial — Círculo da Morte 2014/2024 (10 de dezembro de 2026)
+
+- [x] Conferir o texto oficial de 2014 e 2024.
+- [x] Corrigir as três descrições que restringiam incorretamente o efeito a criaturas vivas.
+- [x] Preservar 8d6/+2d6 na versão 2014 e 8d8/+2d8 na versão 2024.
+- [x] Preservar alcance, componentes, duração e salvaguarda já registrados.
+- [x] Adicionar verificação de CI contra o retorno da descrição antiga.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no novo head.

@@ -423,3 +423,8 @@ A ficha `5e-comando` foi completada com as restrições de alvo, o encerramento 
 ## Revisão de Estrela Negra — 10 de dezembro de 2026
 
 A regra de desintegração de Estrela Negra foi refinada para deixar explícito que a criatura e todos os itens que veste ou carrega viram pó cinzento, exceto itens mágicos. A CI recebeu uma assertion específica para impedir regressão desse detalhe. A alteração está na branch de revisão e aguarda o resultado do workflow Android do novo commit.
+
+
+## Revisão de Círculo da Morte 2014/2024 — 10 de dezembro de 2026
+
+Corrigidas três descrições redundantes do catálogo que diziam incorretamente que a magia atingia apenas criaturas vivas. Agora todas dizem que a esfera afeta todas as criaturas na área, em linha com os textos oficiais. As mecânicas e valores de dano distintos de 2014 (8d6/+2d6) e 2024 (8d8/+2d8) foram preservados. A CI recebeu uma assertion para impedir que a descrição restritiva volte a aparecer. A validação Android deste novo head ainda precisa ser concluída.

@@ -1349,3 +1349,10 @@ A validação de conteúdo foi feita por comparação textual com as fontes; a e
 A ficha `supp-egw-darkstar` foi conferida com a descrição de *Dark Star* em *Explorer's Guide to Wildemount*. A regra de desintegração foi explicitada: quando o dano da magia reduz uma criatura a 0 PV, a criatura e tudo que estiver vestindo ou carregando são reduzidos a pó cinzento fino, com exceção dos itens mágicos. Permanecem registrados o raio máximo de 12 m, a escuridão mágica, o terreno difícil, o silêncio, a imunidade a dano trovejante para criaturas e objetos inteiramente dentro da esfera, a condição Surdo, a impossibilidade de conjurar magias com componente verbal e o dano de 8d10 de força com teste de Constituição para metade.
 
 Fonte consultada: [Explorer's Guide to Wildemount — descrição de Dark Star](https://fliphtml5.com/DnD5E/Explorers-Guide-To-Wildemount/Explorers_Guide_To_Wildemount/187/).
+
+
+## Revisão editorial — Círculo da Morte 2014/2024 (10 de dezembro de 2026)
+
+As descrições das entradas de catálogo das duas edições foram alinhadas ao texto oficial: a esfera afeta **cada criatura na área**, sem restringir o efeito a criaturas vivas. A redação antiga foi removida das três declarações encontradas no catálogo. As regras mecânicas existentes foram preservadas: 2014 causa 8d6 de dano necrótico e aumenta em 2d6 por nível de espaço acima do 6º; 2024 causa 8d8 e aumenta em 2d8 por nível acima do 6º. Alcance, componentes, duração, teste de Constituição e dano pela metade em sucesso também foram mantidos.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Circle of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells) · [D&D Beyond — Basic Rules 2024, Circle of Death](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
