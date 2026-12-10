@@ -1237,6 +1237,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-esguicho-prismatico" to ("Prismatic Spray" to "Rajada Prismática"),
     "5e-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
     "55-inverter-gravidade" to ("Reverse Gravity" to "Inverter a Gravidade"),
+    "5e-respingos-acidos" to ("Acid Splash" to "Borrifo Ácido"),
     "55-respingos-acidos" to ("Acid Splash" to "Bolha Ácida"),
     "55-bolha-acida" to ("Acid Splash" to "Bolha Ácida"),
     "5e-leque-de-cores" to ("Color Spray" to "Leque Cromático"),
