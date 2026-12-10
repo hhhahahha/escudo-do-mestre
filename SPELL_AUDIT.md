@@ -1201,3 +1201,8 @@ Foram adicionados títulos em inglês pesquisáveis para as 94 magias XGE presen
 ## 30. Sopro de Dragão — lacuna final da lista XGE (9 de dezembro de 2026)
 
 A comparação da lista XGE revelou 94 registros suplementares XGE, mas a lista do livro contém 95 magias. *Dragon's Breath* (Sopro de Dragão, p. 154) estava presente somente na biblioteca 2024 com ID `55-sopro`. Foi incluído o registro distinto de 2014 com ID `5e-sopro-de-dragao`, fonte XGE, ação para exalar, cone de 4,5 m, 3d6 de um dos cinco tipos de dano, salvaguarda de Destreza e +1d6 por nível do espaço acima do 2º. A ficha 2024 permanece separada e usa Ação Mágica para a exalação.
+
+
+## 31. Aliases originais dos demais suplementos — 10 de dezembro de 2026
+
+Foram incluídos os títulos ingleses pesquisáveis de 54 entradas de Tasha's Cauldron of Everything, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Astral Adventurer's Guide, The Book of Many Things, Strixhaven: A Curriculum of Chaos, Icewind Dale: Rime of the Frostmaiden, Lost Laboratory of Kwalish, Planescape: Sigil and the Outlands e Eberron: Forge of the Artificer. Os títulos em português permanecem intactos. As listas de TCE, FTD, AI, AAG, SCC e LLK foram conferidas com índices públicos dos respectivos livros; BMT, IDRotF, GGR, Planescape e Eberron foram verificados contra listas e referências de seus suplementos. A cobertura será validada por assertion específica no workflow.
