@@ -30,3 +30,11 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 ## Regra de manutenção
 
 Marcar uma tarefa como concluída somente depois de validar o resultado. Não declarar a biblioteca completa enquanto houver fontes oficiais pendentes ou conteúdo não revisado.
+
+
+## Rodada editorial — Devastação Temporal (10 de dezembro de 2026)
+
+- [x] Conferir a condição de reversão do envelhecimento na regra de *Time Ravage*.
+- [x] Incluir as duas opções oficiais de reversão: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo.
+- [x] Adicionar assertion no workflow para preservar a regra completa.
+- [ ] Executar a validação automatizada e a compilação Android desta branch.
