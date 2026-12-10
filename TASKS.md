@@ -695,3 +695,5 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Separar classe e linhagem na apresentação das duas entradas élficas.
 - [x] Adicionar teste CI para quantidade, IDs, aliases, distribuição por círculo e variantes de Mass Polymorph.
 - [ ] Revisar mecanicamente cada uma das 69 magias; não marcar uma ficha como correta apenas porque o título/nível foi encontrado.
+
+- [x] Atualizar a contagem global de suplementos após a inclusão do lote WoW: 230 registros anteriores + 69 registros WoW = 299 IDs suplementares distintos, cada um com alias PT-BR/inglês.
