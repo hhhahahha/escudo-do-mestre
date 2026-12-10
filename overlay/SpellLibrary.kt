@@ -35,6 +35,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Divider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -90,7 +91,8 @@ private data class LibrarySpell(
     val mechanics: String? = null,
     val higherLevels: String? = null,
     val englishName: String? = null,
-    val statBlock: String? = null
+    val statBlock: String? = null,
+    val ritual: Boolean = false
 )
 
 private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
@@ -488,7 +490,8 @@ private fun deduplicateSpellEntries(
             savingThrow = preferredEdition?.savingThrow ?: richer { it.savingThrow },
             attack = preferredEdition?.attack ?: richer { it.attack },
             mechanics = preferredEdition?.mechanics ?: richer { it.mechanics },
-            higherLevels = preferredEdition?.higherLevels ?: richer { it.higherLevels }
+            higherLevels = preferredEdition?.higherLevels ?: richer { it.higherLevels },
+            ritual = group.any { it.ritual }
         )
     }
 
@@ -1237,6 +1240,30 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
     "supp-frhof-wardaway" to ("Wardaway" to "Afastamento"),
 )
+
+private val explicitRitualSpellIds = setOf(
+    "supp-xge-ceremony",
+    "supp-xge-skywrite",
+    "supp-egw-wristpocket",
+    "supp-au-duelingground",
+    "supp-frhof-deryanshelpfulhomunculi",
+    "supp-efa-homunculusservant"
+)
+
+private fun LibrarySpell.withRitualMetadata(): LibrarySpell {
+    val markedAsRitual = ritual ||
+        castingTime.contains("ritual", ignoreCase = true) ||
+        id in explicitRitualSpellIds ||
+        attack?.contains("pode ser conjurada como ritual", ignoreCase = true) == true ||
+        mechanics?.contains("pode ser conjurada como ritual", ignoreCase = true) == true
+
+    return copy(
+        ritual = markedAsRitual,
+        attack = if (id == "supp-egw-wristpocket" &&
+            attack?.contains("pode ser conjurada como ritual", ignoreCase = true) == true
+        ) null else attack
+    )
+}
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
     val canonical = canonicalPtBrSpellNames[id] ?: return this
@@ -2859,7 +2886,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -6120,6 +6147,7 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                 Divider(color = SpellGold.copy(alpha = 0.18f))
                 Spacer(Modifier.height(9.dp))
                 SpellDetail("Tempo de conjuração", spell.castingTime)
+                if (spell.ritual) SpellDetail("Ritual", "Sim, pode ser conjurada como ritual")
                 SpellDetail("Alcance", spell.range)
                 SpellDetail("Componentes", spell.components)
                 SpellDetail("Duração", spell.duration)
@@ -6176,6 +6204,7 @@ private fun AddSpellDialog(edition: String, onDismiss: () -> Unit, onSave: (Libr
     var savingThrow by remember { mutableStateOf("") }
     var mechanics by remember { mutableStateOf("") }
     var higherLevels by remember { mutableStateOf("") }
+    var ritual by remember { mutableStateOf(false) }
     var description by remember { mutableStateOf("") }
     val validLevel = level.toIntOrNull()?.takeIf { it in 0..9 }
 
@@ -6191,6 +6220,10 @@ private fun AddSpellDialog(edition: String, onDismiss: () -> Unit, onSave: (Libr
                 SpellInput("Círculo (0 a 9)", level, { level = it.filter(Char::isDigit).take(1) })
                 SpellInput("Escola", school, { school = it })
                 SpellInput("Tempo de conjuração", castingTime, { castingTime = it })
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Checkbox(checked = ritual, onCheckedChange = { ritual = it })
+                    Text("Pode ser conjurada como ritual", color = SpellInk, fontSize = 12.sp)
+                }
                 SpellInput("Alcance", spellRange, { spellRange = it })
                 SpellInput("Componentes", components, { components = it })
                 SpellInput("Duração", duration, { duration = it })
@@ -6228,7 +6261,8 @@ private fun AddSpellDialog(edition: String, onDismiss: () -> Unit, onSave: (Libr
                             savingThrow = savingThrow.trim().ifBlank { null },
                             attack = attack.trim().ifBlank { null },
                             mechanics = mechanics.trim().ifBlank { null },
-                            higherLevels = higherLevels.trim().ifBlank { null }
+                            higherLevels = higherLevels.trim().ifBlank { null },
+                            ritual = ritual
                         )
                     )
                 }
