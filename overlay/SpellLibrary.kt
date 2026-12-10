@@ -533,11 +533,11 @@ private val supplementClassOverrides = mapOf(
     "supp-egw-pulsewave" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-ravenousvoid" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-sappingsting" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-sappingsting" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-temporalshunt" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-tetheressence" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-tetheressence" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-timeravage" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-wristpocket" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-wristpocket" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
 
     // Fizban's Treasury of Dragons
     "supp-ftd-ashardalonsstride" to "Artífice, Patrulheiro, Feiticeiro, Mago",
@@ -753,7 +753,7 @@ private val verifiedSupplementUpcasting = mapOf(
     "supp-frhof-elminsterseffulgentspheres" to "Você cria uma esfera cromática adicional por espaço acima do 6º.",
     "supp-frhof-laeralssilverlance" to "O dano de força aumenta em 1d10 por espaço acima do 3º.",
     "supp-frhof-sylunesviper" to "Os pontos de vida temporários aumentam em 5 e o dano da mordida aumenta em 1d6 por espaço acima do 3º.",
-    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo."
+    "supp-efa-homunculusservant" to "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do homúnculo.",
 
     // Forgotten Realms: Heroes of Faerûn
     "supp-frhof-spellfireflare" to "Você dispara um clarão adicional por espaço acima do 1º; cada clarão exige uma jogada de ataque separada.",
@@ -796,6 +796,70 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             damageOrHealing = "8d10 de dano de força",
             savingThrow = "Constituição; sucesso reduz o dano à metade",
             mechanics = "A esfera é preenchida por escuridão mágica e força gravitacional esmagadora. Sua área é Terreno Difícil. Visão no Escuro não permite enxergar através dela e luz não mágica não a ilumina. Nenhum som pode ser criado dentro da área nem atravessá-la. Criaturas e objetos inteiramente dentro da esfera são imunes a dano trovejante; criaturas nessa condição também ficam Surdas. Não é possível conjurar magias com componente verbal dentro da esfera. Uma criatura que entre na área pela primeira vez em um turno ou comece seu turno nela deve realizar um teste de resistência de Constituição: sofre 8d10 de dano de força se falhar, ou metade em caso de sucesso. Se esse dano reduzir a criatura a 0 PV, ela é desintegrada; seu corpo e tudo que estiver vestindo ou carregando, exceto itens mágicos, viram um monte de pó cinzento fino."
+        )
+        "supp-egw-fortunesfavor" -> result.copy(
+            components = "V, S, M (pérola branca de valor mínimo de 100 PO, consumida)",
+            damageOrHealing = "Uma rolagem adicional de d20, escolhendo qual resultado usar",
+            mechanics = "Você concede sorte latente a si mesmo ou a uma criatura voluntária que possa ver no alcance. Antes do fim da magia, o alvo pode encerrá-la em si mesmo para rolar um d20 adicional em uma jogada de ataque, teste de atributo ou teste de resistência e escolher qual dos dois resultados usar. Também pode fazê-lo quando uma jogada de ataque for feita contra ele, escolhendo entre o próprio d20 e o d20 do atacante. Se a rolagem original tiver Vantagem ou Desvantagem, isso é aplicado antes de rolar o d20 adicional."
+        )
+        "supp-egw-giftofalacrity" -> result.copy(
+            mechanics = "Você toca uma criatura voluntária. Durante 8 horas, ela soma 1d8 às próprias rolagens de iniciativa."
+        )
+        "supp-egw-gravityfissure" -> result.copy(
+            components = "V, S, M (um punhado de limalha de ferro)",
+            areaOfEffect = "Linha de 30 m de comprimento e 1,5 m de largura, originada em você; faixa adicional de 3 m de cada lado",
+            damageOrHealing = "8d8 de dano de força",
+            savingThrow = "Constituição; metade do dano em sucesso",
+            mechanics = "Você manifesta uma ravina de energia gravitacional em uma linha que parte de você. Cada criatura na linha faz um teste de resistência de Constituição, sofrendo 8d8 de dano de força se falhar, ou metade se obtiver sucesso. Cada criatura a até 3 m da linha, mas fora dela, também faz o teste; em falha, sofre 8d8 de dano e é puxada para dentro da linha."
+        )
+        "supp-egw-gravitysinkhole" -> result.copy(
+            components = "V, S, M (uma esfera de mármore negro)",
+            areaOfEffect = "Esfera de 6 m de raio",
+            damageOrHealing = "5d10 de dano de força",
+            savingThrow = "Constituição; sucesso reduz o dano à metade e evita ser puxado",
+            mechanics = "Uma esfera de força esmagadora surge em um ponto que você possa ver no alcance. Cada criatura na esfera faz um teste de resistência de Constituição. Em falha, sofre 5d10 de dano de força e é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo possível, mesmo que esteja no ar. Em sucesso, sofre metade do dano e não é puxada."
+        )
+        "supp-egw-immovableobject" -> result.copy(
+            components = "V, S, M (pó de ouro no valor mínimo de 25 PO, consumido)",
+            mechanics = "Você toca um objeto que pese até 4,5 kg e o fixa magicamente no lugar. Você e as criaturas que designar ao conjurar podem movê-lo normalmente. Você também pode definir uma senha: quando pronunciada a até 1,5 m do objeto, suprime a magia por 1 minuto. Se o objeto estiver fixado no ar, sustenta até 1.814 kg; peso maior o faz cair. Caso contrário, uma criatura pode usar uma ação para realizar um teste de Força contra sua CD de magia; em sucesso, move o objeto até 3 m."
+        )
+        "supp-egw-magnifygravity" -> result.copy(
+            areaOfEffect = "Esfera de 3 m de raio",
+            damageOrHealing = "2d8 de dano de força",
+            savingThrow = "Constituição; sucesso reduz o dano à metade e evita a redução do deslocamento",
+            mechanics = "A gravidade aumenta momentaneamente na esfera. Cada criatura na área quando a magia é conjurada faz um teste de resistência de Constituição. Em falha, sofre 2d8 de dano de força e tem seu deslocamento reduzido à metade até o fim do próximo turno. Em sucesso, sofre metade do dano e não tem o deslocamento reduzido. Até o início do seu próximo turno, mover ou apanhar um objeto na área que não esteja sendo vestido ou carregado exige sucesso em um teste de Força contra sua CD de magia."
+        )
+        "supp-egw-pulsewave" -> result.copy(
+            damageOrHealing = "6d6 de dano de força",
+            savingThrow = "Constituição; sucesso reduz o dano à metade e evita o deslocamento forçado",
+            mechanics = "Você cria uma pressão intensa em um cone de 9 m e escolhe se ela empurra ou puxa. Cada criatura na área faz um teste de resistência de Constituição. Em falha, sofre 6d6 de dano de força e é empurrada para longe de você ou puxada em sua direção por 4,5 m. Em sucesso, sofre metade do dano e não é deslocada. Objetos desprotegidos inteiramente no cone também são empurrados ou puxados por 4,5 m."
+        )
+        "supp-egw-realitybreak" -> result.copy(
+            components = "V, S, M (um prisma de cristal)",
+            damageOrHealing = "Conforme a tabela: 6d12 psíquico, 8d12 força ou 10d12 força/frio",
+            savingThrow = "Sabedoria para evitar o efeito; Destreza contra a Fenda Rasgante",
+            mechanics = "O alvo faz um teste de resistência de Sabedoria. Em falha, não pode realizar Reações enquanto a magia durar e, no início de cada um dos turnos dele, rola 1d10: 1–2, Visão do Reino Distante: sofre 6d12 de dano psíquico e fica Atordoado até o fim do turno; 3–5, Fenda Rasgante: faz um teste de Destreza, sofrendo 8d12 de dano de força em falha ou metade em sucesso; 6–8, Buraco de Minhoca: é teleportado com o que carrega para um espaço desocupado que você veja a até 9 m, sofre 10d12 de dano de força e cai Caído; 9–10, Frio do Vazio Sombrio: sofre 10d12 de dano de frio e fica Cego até o fim do turno. Ao final de cada turno, o alvo pode repetir o teste de Sabedoria, encerrando a magia sobre si em sucesso."
+        )
+        "supp-egw-sappingsting" -> result.copy(
+            damageOrHealing = "1d4 de dano necrótico",
+            savingThrow = "Constituição; falha causa dano e condição Caído",
+            mechanics = "Você drena a vitalidade de uma criatura que possa ver no alcance. Em falha no teste de resistência de Constituição, o alvo sofre 1d4 de dano necrótico e fica Caído. O dano aumenta para 2d4 no 5º nível, 3d4 no 11º nível e 4d4 no 17º nível."
+        )
+        "supp-egw-temporalshunt" -> result.copy(
+            mechanics = "Você conjura esta magia como reação quando uma criatura que possa ver faz uma jogada de ataque ou começa a conjurar uma magia. O alvo faz um teste de resistência de Sabedoria. Em falha, desaparece temporariamente, fazendo o ataque errar ou a magia ser desperdiçada. No início do próximo turno dele, reaparece no espaço de onde saiu ou no espaço desocupado mais próximo. O alvo não se lembra de você ter conjurado a magia nem de ter sido afetado."
+        )
+        "supp-egw-tetheressence" -> result.copy(
+            components = "V, S, M (um carretel de cordão de platina no valor mínimo de 250 PO, consumido)",
+            mechanics = "Duas criaturas que você possa ver no alcance fazem testes de resistência de Constituição, com Desvantagem se estiverem a até 9 m uma da outra. Qualquer uma pode escolher falhar voluntariamente. Se ao menos uma obtiver sucesso, a magia não produz efeito. Se ambas falharem, ficam ligadas magicamente pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV ou a magia terminar para uma delas, o vínculo termina para ambas."
+        )
+        "supp-egw-timeravage" -> result.copy(
+            components = "V, S, M (uma ampulheta com pó de diamante no valor mínimo de 5.000 PO, consumida)",
+            damageOrHealing = "10d12 de dano necrótico",
+            savingThrow = "Constituição; sucesso reduz o dano à metade e evita o envelhecimento",
+            mechanics = "Você acelera brutalmente o envelhecimento físico de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição, sofrendo 10d12 de dano necrótico em falha, ou metade em sucesso. Em falha, além do dano, envelhece até ter apenas 30 dias de vida antes de morrer de velhice. Nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. Restauração Maior conjurada com um espaço de 9º círculo pode reverter o envelhecimento e seus efeitos."
+        )
+        "supp-egw-wristpocket" -> result.copy(
+            mechanics = "Com um movimento do pulso, você faz desaparecer um objeto que esteja em sua mão. Apenas você pode estar segurando o objeto no momento da conjuração, e ele não pode pesar mais de 2,3 kg. O objeto é transportado para um espaço extradimensional e permanece lá durante a magia. Enquanto ela durar, você pode usar uma ação para trazer o objeto de volta à sua mão livre ou devolvê-lo ao espaço extradimensional. Quando a magia termina, qualquer objeto que ainda esteja guardado aparece no seu espaço, aos seus pés."
         )
         "supp-egw-ravenousvoid" -> result.copy(
             areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
