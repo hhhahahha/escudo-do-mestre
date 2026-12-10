@@ -257,8 +257,14 @@ jobs:
           from pathlib import Path
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          declared = re.findall(r'^\s*(?:s|sp)\(\s*"([^"]+)"', source, re.MULTILINE)
+          # Count every static catalog constructor, including the earlier spell()/LibrarySpell() batches.
+          declared = re.findall(
+              r'^\s*(?:LibrarySpell|spell|sp|s)\(\s*"([^"]+)"',
+              source,
+              re.MULTILINE,
+          )
           counts = collections.Counter(declared)
+          print(f"Auditoria global: {len(declared)} declarações de catálogo; {len(counts)} IDs únicos.")
           duplicates = sorted((spell_id, count) for spell_id, count in counts.items() if count > 1)
           if duplicates:
               print("::error::IDs de magias declarados mais de uma vez:")
