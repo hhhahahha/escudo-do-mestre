@@ -436,3 +436,8 @@ Completados os componentes materiais, condição de conjuração noturna, alvos 
 
 
 Ajuste posterior: a falha da CI foi localizada em uma assertion textual excessivamente específica, não em erro de Kotlin ou nas regras da magia. A assertion agora procura o trecho real dentro do campo de progressão; o componente material explicita os dois potes de argila.
+
+
+## Revisão de Catapulta — 10 de dezembro de 2026
+
+Corrigida a fonte bibliográfica (Elemental Evil Player's Companion, não XGE), completados dano, teste de Destreza, peso, trajetória e interação com objetos/superfícies. Corrigida a progressão de níveis superiores para +5 lb no peso máximo e +1d8 de dano por espaço acima do 1º. O ID histórico foi preservado por compatibilidade. A CI recebeu assertions para fonte, classes, dano e progressão.

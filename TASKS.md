@@ -636,3 +636,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 - [x] Corrigir assertion da CI que procurava o início errado da frase de progressão de 9º círculo.
 - [x] Especificar que ambos os recipientes dos componentes materiais são potes de argila.
+
+
+## Rodada editorial — Catapulta (10 de dezembro de 2026)
+
+- [x] Corrigir a fonte bibliográfica de XGE para Elemental Evil Player's Companion.
+- [x] Completar o peso permitido e a restrição a objetos não vestidos/carregados.
+- [x] Registrar trajetória de até 27 m e interação com superfícies sólidas.
+- [x] Registrar teste de Destreza e dano de 3d8 ao objeto e ao que ele atingir.
+- [x] Corrigir a progressão: +2,5 kg no peso máximo e +1d8 por círculo acima do 1º.
+- [x] Corrigir a assertion de componentes de Criar Mortos-Vivos para refletir os dois potes de argila.
+- [x] Adicionar assertions de CI para fonte, classes, dano e progressão de Catapulta.
+- [ ] Confirmar auditoria estática e compilação Android no novo head.

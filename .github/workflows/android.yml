@@ -111,7 +111,11 @@ jobs:
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
-          grep -Fq 'terra de sepultura, um pote com água salobra e uma ônix negra de 150 PO para cada cadáver' "$SPELLS" || { echo "::error::Componentes de Criar Mortos-Vivos 2014 incompletos"; exit 1; }
+          grep -Fq 'Elemental Evil Player' "$SPELLS" || { echo "::error::Fonte de Catapulta incorreta"; exit 1; }
+          grep -Fq '3d8 de dano contundente (objeto e alvo atingido)' "$SPELLS" || { echo "::error::Dano de Catapulta ausente"; exit 1; }
+          grep -Fq 'peso máximo do objeto aumenta em 2,5 kg e o dano aumenta em 1d8' "$SPELLS" || { echo "::error::Progressão de Catapulta incompleta"; exit 1; }
+          grep -Fq 'Feiticeiro, Mago, Artífice' "$SPELLS" || { echo "::error::Classes de Catapulta ausentes"; exit 1; }
+          grep -Fq 'terra de sepultura, um pote de argila com água salobra e uma ônix negra de 150 PO para cada cadáver' "$SPELLS" || { echo "::error::Componentes de Criar Mortos-Vivos 2014 incompletos"; exit 1; }
           grep -Fq 'Conjurada somente à noite, esta magia anima até três cadáveres de humanoides Médios ou Pequenos' "$SPELLS" || { echo "::error::Alvos ou restrição noturna de Criar Mortos-Vivos ausentes"; exit 1; }
           grep -Fq 'Cada Carniçal permanece sob seu controle por 24 horas' "$SPELLS" || { echo "::error::Duração do controle de Criar Mortos-Vivos ausente"; exit 1; }
           grep -Fq '9º círculo: seis Carniçais, três ghasts ou wights, ou duas Múmias.' "$SPELLS" || { echo "::error::Progressão de Criar Mortos-Vivos incompleta"; exit 1; }

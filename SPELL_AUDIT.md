@@ -1368,3 +1368,10 @@ Fonte: [D&D Beyond — Basic Rules 2014, Create Undead](https://www.dndbeyond.co
 ### Ajuste da validação CI — Criar Mortos-Vivos
 
 A primeira execução após a revisão falhou na etapa de auditoria estática porque uma assertion procurava a expressão “Espaço de 9º círculo” como se fosse o início do campo, mas a progressão está corretamente armazenada em um único texto iniciado por “Espaço de 7º círculo”. A assertion foi ajustada para verificar o trecho interno do 9º círculo. Também foi refinada a tradução do segundo pote material para deixar explícito que ele é de argila, conforme a fonte.
+
+
+## Revisão editorial — Catapulta (10 de dezembro de 2026)
+
+A entrada `supp-xge-catapult` foi corrigida. A magia não é de *Xanathar's Guide to Everything*: sua fonte é *Elemental Evil Player's Companion*. O ID foi mantido para preservar referências internas existentes. Foram completados o peso do objeto (1–5 lb, aproximadamente 0,5–2,5 kg), a exigência de não estar vestido ou carregado, o trajeto em linha reta de até 90 ft (27 m), a interrupção ao atingir uma superfície sólida, o teste de Destreza e o dano de 3d8 contundente tanto ao objeto quanto ao que ele atingir. A progressão foi corrigida: cada espaço acima do 1º aumenta o peso máximo em 5 lb (aprox. 2,5 kg) e o dano em 1d8. Classes registradas: Feiticeiro, Mago e Artífice.
+
+Fonte: [D&D Beyond — Catapult, Elemental Evil Player's Companion](https://www.dndbeyond.com/spells/2372-catapult).
