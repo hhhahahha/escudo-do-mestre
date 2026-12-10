@@ -353,3 +353,12 @@ O catálogo continua em 867 declarações e 867 IDs únicos. A PR #29 permanece 
 A conferência pública foi ampliada de três para **sete listas de classe do D&D Beyond** e passou a registrar **29 entradas**. Os metadados resumidos de círculo, escola, componentes, conjuração, duração, alcance/área e salvaguarda/efeito foram confrontados nos índices de Sorcerer/Evoker, Druid, Cleric, Paladin, Ranger, Wizard e Warlock.
 
 A pesquisa identificou uma divergência de indexação: Mass Polymorph consta no índice geral como 9º círculo, mas não apareceu na página de lista padrão de Wizard. As listas comuns de Paladino e Patrulheiro também não expõem as magias exclusivas de Death Knight e Demon Hunter. Portanto, as 23 entradas exclusivas continuam pendentes de cotejo na seção dedicada do livro. Nenhuma regra completa foi inferida com base apenas nos resumos do índice.
+
+
+## Reconciliação do inventário de magias WoW — 10 de dezembro de 2026
+
+A contagem foi ampliada de 67 para **69 registros candidatos**. As 67 entradas das listas de classe fecham em 10 Death Knight, 13 Demon Hunter e 44 das outras sete listas. O subtotal de 17 Sorcerer em uma tabela comunitária era incompatível com a própria lista nominal, que contém 16. A diferença até 69 é explicada por dois registros fora das listas comuns: **Arcane Pulse** e **Entropic Embrace**, ambos presentes no índice geral público do D&D Beyond e associados por referências comunitárias às linhagens Nightborne e Void Elf.
+
+O índice público confirma metadados resumidos de Arcane Pulse (truque, Evocação, V/S, ação, 1 rodada, pessoal 10 pés, Constituição/força) e Entropic Embrace (1º círculo, Necromancia, V, Reação*, 1 minuto, pessoal, necrótico). A classificação exata de acesso continua pendente: a discussão pública no D&D Beyond aponta possível conflito entre as linhagens élficas e as listas Wizard/Warlock. Mass Polymorph é uma reimpressão de Xanathar, portanto 69 registros não equivalem a 69 magias inéditas.
+
+Nenhuma dessas 69 entradas foi acrescentada ao Kotlin: os índices não fornecem texto mecânico integral suficiente para completar as fichas. O próximo trabalho é conferir os dois registros élficos e realizar o cotejo mecânico integral com o exemplar licenciado.
