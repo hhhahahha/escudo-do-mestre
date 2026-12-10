@@ -656,3 +656,6 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Ligar a progressão de Catapulta ao campo `higherLevels` do helper verificado.
 - [x] Incluir Artífice no mapeamento de classes de Catapulta.
 - [x] Corrigir o override para manter fonte, dano e mecânica consistentes com o registro.
+
+
+- [x] Alinhar assertions de Catapulta aos campos reais de dano e progressão do catálogo.

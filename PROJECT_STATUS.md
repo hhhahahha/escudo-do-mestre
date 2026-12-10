@@ -449,3 +449,6 @@ Ajuste de precisão: conversão de 1–5 lb para aproximadamente 0,45–2,27 kg 
 ## Correção estrutural de Catapulta e auditoria — 10 de dezembro de 2026
 
 A auditoria estática identificou que a progressão individualizada de Catapulta ainda estava marcada como progressão genérica no registro, mas não conectada ao campo `higherLevels` esperado pelo helper. O registro agora mantém o marcador no campo correto, e o mapa verificado fornece o texto individualizado. O override também corrige a fonte e as regras, e o mapa de classes inclui Artífice, Feiticeiro e Mago. O ID legado foi mantido para compatibilidade com referências internas.
+
+
+Ajuste de assertions da CI: as verificações agora conferem o valor de dano armazenado no campo mecânico e o texto efetivamente mantido no mapa de progressão. A lista de classes do registro-base também mantém as três classes documentadas, enquanto o helper continua derivando a lista final do mapa verificado.

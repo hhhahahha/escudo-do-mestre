@@ -1383,3 +1383,6 @@ A conversão das unidades imperiais foi refinada para maior precisão: 1–5 lb 
 ### Ajuste de integração — Catapulta
 
 A regra de progressão de Catapulta foi ligada ao campo de níveis superiores reconhecido pelo helper de dados suplementares. O mapa de classes também foi corrigido para incluir Artífice, além de Feiticeiro e Mago. O override fornece a mecânica detalhada e a fonte correta; o ID histórico `supp-xge-catapult` permanece estável para não quebrar referências.
+
+
+Ajuste de CI — Catapulta: as assertions foram alinhadas ao modelo de dados do catálogo, no qual o dano base fica no campo `damageOrHealing` e a progressão é fornecida pelo mapa `verifiedSupplementUpcasting`. Não houve mudança na regra; apenas na correspondência entre teste e campo armazenado.
