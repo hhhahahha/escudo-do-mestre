@@ -479,8 +479,8 @@ jobs:
           component_end = source.index("private val verifiedSupplementUpcasting", component_start)
           component_block = source[component_start:component_end]
           component_ids = set(re.findall(r'"(supp-xge-[^"]+)" to "([^"]+)"', component_block))
-          if len(component_ids) != 61:
-              raise SystemExit(f"Esperadas 61 correções de componentes suplementares; encontradas {len(component_ids)}.")
+          if len(component_ids) != 66:
+              raise SystemExit(f"Esperadas 66 correções de componentes suplementares; encontradas {len(component_ids)}.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente material XGE genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
