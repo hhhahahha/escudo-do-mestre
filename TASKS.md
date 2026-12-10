@@ -49,7 +49,7 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 - [ ] Revisar o cotejo editorial de magias suplementares com os livros licenciados e erratas; não considerar assertions textuais como substitutas da revisão mecânica.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
 - [ ] Instalar e testar o APK em dispositivo ou emulador.
-- [ ] Atualizar `main) somente depois da revisão editorial e funcional e da decisão explícita de integração.
+- [ ] Atualizar `main` somente depois da revisão editorial e funcional e da decisão explícita de integração.
 
 ## Regra de manutenção
 
