@@ -1297,3 +1297,32 @@ Foram adicionados componentes específicos para 14 magias de *Arcana Unleashed* 
 ## 42. Componentes finais e exceções dedicadas — 10 de dezembro de 2026
 
 A tabela de componentes específicos foi ampliada para 91 IDs únicos. A variante AU de *Wither and Bloom* recebeu uma entrada própria para a videira murcha torcida em laço, distinta da entrada de Strixhaven. O componente do Servo Homúnculo 2025 foi validado separadamente como gema ou cristal de pelo menos 100 PO, consumido. O workflow verifica tanto a contagem global quanto essas duas regras.
+
+## 43. Preservação de reedições com mudanças mecânicas — Arcana Unleashed (10 de dezembro de 2026)
+
+A comparação entre registros suplementares de mesmo nome revelou seis pares em que Arcana Unleashed apresenta uma versão atualizada de uma magia anteriormente publicada. A deduplicação anterior agrupava pelo título normalizado e poderia esconder a versão revisada. Os 12 IDs agora são preservados como variantes independentes e a origem aparece na ficha recolhida:
+
+- **Sesta Mágica:** a versão AU permite escolher uma criatura voluntária adicional por nível do espaço acima do 3º; a versão XGE não recebe essa progressão.
+- **Drenar Vitalidade:** XGE causa 4d8 em falha, depois 4d8 por Ação em turnos posteriores; AU causa 6d8 inicialmente e 2d8 em turnos posteriores como Ação Bônus, com a progressão da versão revisada.
+- **Dragão Ilusório:** a versão AU causa 6d6 no sopro (a versão XGE causa 7d6) e faz inimigos que falham na salvaguarda de Sabedoria soltarem o que estiverem segurando. O sopro usa cone de 18 m e salvaguarda de Inteligência; criaturas que identificam a ilusão têm Vantagem para resistir ao medo e ao sopro.
+- **Inundação de Energia Negativa:** XGE causa 5d12 e anima um zumbi que persegue a criatura visível mais próxima; AU causa 3d10 + 25 e um Humanoide morto por ela retorna como Zumbi que obedece a ordens verbais por 24 horas. A versão AU concede 3d10 PV temporários a Mortos-vivos.
+- **Palavra de Poder: Dor:** XGE mantém a duração indicada como Instantânea e seus efeitos próprios; AU tem duração de 1 minuto, causa 6d8 de dano de força e aplica Enfeitiçado a alvos com até 100 PV.
+- **Murchar e Florescer:** Strixhaven causa 2d6 de dano necrótico; AU causa 3d6 e esclarece que o modificador de conjuração é somado uma única vez à cura, mesmo quando a magia é aprimorada.
+
+**Invulnerabilidade** também aparece em XGE e AU, mas a mecânica é inalterada; permanece como uma única ficha consolidada. **Lâmina do Desastre** foi reeditada em Forgotten Realms: Heroes of Faerûn com regras 2024; a biblioteca 5.5e mantém sua preferência explícita pela versão 2024, em vez de misturar os dados de Tasha.
+
+A chave `spellDeduplicationKey` agora acrescenta o ID para as seis duplas independentes. A ficha recolhida mostra o suplemento de origem para que versões homônimas sejam distinguíveis. O workflow protege os 12 IDs, o conjunto de variantes e as regras essenciais da versão AU de Dragão Ilusório.
+
+### Integridade após a rodada
+
+- **953** declarações estáticas e **953 IDs únicos**, sem duplicatas, abrangendo `s(...)`, `sp(...)`, `spell(...)` e `LibrarySpell(...)`.
+- **496** aliases canônicos PT-BR/inglês, todos únicos.
+- **230/230** magias suplementares com alias.
+- **94/94** magias XGE com regra mecânica e mapeamento de classes individualizados.
+- **91** componentes materiais suplementares específicos.
+- **92** regras de progressão em espaços superiores.
+- Nenhum campo obrigatório vazio nos 953 registros.
+
+Referências de conferência para as mudanças de AU: [Enervation 2024](https://d20hero.online/2024/spells/enervation/), [Negative Energy Flood 2024](https://dnd2024.wikidot.com/spell%3Anegative-energy-flood), [Illusory Dragon AU](https://dnd.huijiwiki.com/wiki/%E6%B3%95%E6%9C%AF/Arcana_Unleashed/Illusory_Dragon), [Wither and Bloom AU](https://d20hero.online/2024/spells/wither-and-bloom/), [Catnap e progressão AU](https://hardcodex.com/artificer/?edition=2024&lang=en&spellbook=), [Power Word Pain AU](https://d20hero.online/2024/spells/power-word-pain/), e a análise de alterações nas reedições de AU em [Dungeon Mister](https://dungeonmister.com/guides/spells/spells-arcana-unleashed-dnd-2024/).
+
+A auditoria estática e a preparação da assinatura do workflow Android mais recente já passaram; a execução ainda está na etapa de compilação do APK. Não declarar o head validado até as etapas de compilação, verificação da assinatura e empacotamento terminarem com sucesso. Nenhuma integração à `main` foi feita.
