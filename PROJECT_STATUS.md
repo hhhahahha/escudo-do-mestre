@@ -398,3 +398,13 @@ A tabela de componentes específicos cresceu de 66 para 90 entradas. Foram compl
 ## Fechamento dos componentes materiais — 10 de dezembro de 2026
 
 A tabela de componentes específicos agora contém 91 entradas. A revisão final identificou que a variante de *Wither and Bloom* de *Arcana Unleashed* precisava do mesmo material específico da versão de Strixhaven: uma videira murcha torcida em laço. O Servo Homúnculo 2025 também foi protegido por teste dedicado para exigir uma gema ou cristal de pelo menos 100 PO consumido.
+
+## Atualização — variantes atualizadas de Arcana Unleashed preservadas (10 de dezembro de 2026)
+
+A deduplicação da biblioteca 5.5e agora preserva seis pares de versões de magias que aparecem tanto em fontes antigas quanto em Arcana Unleashed: Sesta Mágica, Drenar Vitalidade, Dragão Ilusório, Inundação de Energia Negativa, Palavra de Poder: Dor e Murchar e Florescer. As versões têm alterações mecânicas verificadas, então os 12 IDs são mantidos separadamente. A origem de cada versão aparece também na ficha recolhida.
+
+O Dragão Ilusório AU recebeu regras completas de soltura de objetos, medo, sopro de 6d6 em cone de 18 m, salvaguardas e identificação da ilusão. As progressões próprias de Sesta Mágica e Drenar Vitalidade foram mantidas na variante AU. Invulnerabilidade permanece unificada por não ter alteração mecânica; Lâmina do Desastre continua priorizando a versão 2024 de Forgotten Realms: Heroes of Faerûn no catálogo 5.5e.
+
+A estrutura atual permanece em **953 declarações/953 IDs únicos**, 496 aliases únicos, 230/230 suplementos com alias, 94/94 magias XGE com regras e classes individuais, 91 componentes materiais específicos e 92 progressões em espaços superiores. Não há campos obrigatórios vazios.
+
+A auditoria estática e a preparação de assinatura do workflow atual foram aprovadas; a compilação do APK ainda está em andamento. O head atual ainda não está validado até que compilação, verificação da assinatura e empacotamento terminem com sucesso. PR #30 continua aberta; nenhuma alteração foi mesclada à `main` ou publicada.
