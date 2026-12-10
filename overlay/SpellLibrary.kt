@@ -1377,6 +1377,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
 )
 
 private val explicitRitualSpellIds = setOf(
+    "5e-detectar",
     "supp-xge-ceremony",
     "supp-xge-skywrite",
     "supp-egw-wristpocket",
@@ -3044,7 +3045,7 @@ private fun starterSpells(edition: String): List<LibrarySpell> {
         LibrarySpell("5e-misseis", "Mísseis Mágicos", 1, "Evocação", "1 ação", "36 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Você cria três dardos de energia que atingem criaturas à sua escolha. Cada dardo causa dano de energia e acerta automaticamente.", source),
         LibrarySpell("5e-invisibilidade", "Invisibilidade", 2, "Ilusão", "1 ação", "Toque", "V, S, M", "Concentração, até 1 hora", "Bardo, Feiticeiro, Mago, Bruxo", "Você envolve uma criatura tocada, junto com o que ela veste e carrega, em um véu que a remove da visão comum. O alvo pode atravessar áreas vigiadas sem ser percebido visualmente, mas ações agressivas ou a conjuração de outra magia podem romper o efeito.", source),
         LibrarySpell("5e-curar", "Curar Ferimentos", 1, "Evocação", "1 ação", "Toque", "V, S", "Instantânea", "Bardo, Clérigo, Druida, Paladino, Patrulheiro", "Uma criatura tocada recupera pontos de vida. A cura aumenta quando a magia é conjurada usando um espaço de círculo superior.", source),
-        LibrarySpell("5e-detectar", "Detectar Magia", 1, "Adivinhação", "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos", "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago", "Você amplia sua percepção para reconhecer sinais de magia ao seu redor. A presença de energia arcana se torna perceptível e, ao observar uma criatura ou objeto que carregue magia, você pode identificar uma aura e reconhecer a escola associada a ela.", source)
+        LibrarySpell("5e-detectar", "Detectar Magia", 1, "Adivinhação", "1 ação ou ritual", "Pessoal", "V, S", "Concentração, até 10 minutos", "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Mago", "Você amplia sua percepção para reconhecer sinais de magia ao seu redor. A presença de energia arcana se torna perceptível e, ao observar uma criatura ou objeto que carregue magia, você pode identificar uma aura e reconhecer a escola associada a ela.", source)
     )
 }
 
@@ -3790,7 +3791,7 @@ private fun additionalBatchStarterSpells(edition: String): List<LibrarySpell> {
         s("5e-sono","Sono",1,"Encantamento","1 ação","27 m","V, S, M (areia fina, pétalas de rosa ou grilo)","1 minuto","Bardo, Feiticeiro, Mago","Você libera uma onda de magia onírica que alcança criaturas em uma área e tenta fazê-las adormecer. A energia afeta primeiro as criaturas mais frágeis, podendo deixar vários inimigos inconscientes antes que os mais resistentes sejam atingidos.",area="Esfera de 6 m de raio",fx="Role 5d8; o total é a soma de PV atuais de criaturas afetadas, começando pela de menos PV. A criatura fica Inconsciente até sofrer dano ou alguém usar uma ação para acordá-la. Mortos-vivos e imunes a Enfeitiçado não são afetados.",up="+2d8 por nível acima do 1º."),
         s("5e-aumentar-habilidade","Aprimorar Habilidade",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Feiticeiro","Você toca uma criatura e envolve uma de suas capacidades em energia transmutadora. A magia aprimora temporariamente uma habilidade específica, deixando o alvo mais preparado para tarefas físicas, sociais ou mentais que dependam daquela característica.",fx="Escolha uma das seis habilidades: o alvo tem Vantagem nos testes correspondentes. A opção Constituição também concede 2d6 PV temporários.",up="Afeta uma criatura adicional por nível acima do 2º."),
         s("5e-escuridao","Escuridão",2,"Evocação","1 ação","18 m","V, M (pele de morcego e piche ou carvão)","Concentração, até 10 minutos","Feiticeiro, Bruxo, Mago","Você cria uma esfera de escuridão mágica que se espalha ao redor do ponto escolhido. A treva bloqueia a visão comum e pode encobrir criaturas, objetos e passagens, dificultando que inimigos acompanhem movimentos ou atinjam alvos escondidos.",area="Esfera de 4,5 m de raio",fx="A escuridão se espalha ao redor de esquinas e bloqueia Visão no Escuro. Luz não mágica não a ilumina; luz mágica de 2º círculo ou inferior sobreposta é dissipada."),
-        s("5e-visao-no-escuro","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (cenoura seca ou ágata)","8 horas","Druida, Patrulheiro, Feiticeiro, Mago","Você concede a uma criatura voluntária a capacidade de enxergar em ambientes sem luz. O alvo passa a perceber formas e movimentos na escuridão, embora dependa de tons de cinza quando utiliza essa visão especial.",fx="O alvo recebe Visão no Escuro de 18 m e enxerga em tons de cinza na escuridão."),
+        s("5e-visao-no-escuro","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma pitada de cenoura seca ou uma ágata)","8 horas","Druida, Patrulheiro, Feiticeiro, Mago","Você concede a uma criatura voluntária a capacidade de enxergar em ambientes sem luz. O alvo passa a perceber formas e movimentos na escuridão, embora dependa de tons de cinza quando utiliza essa visão especial.",fx="O alvo recebe Visão no Escuro de 18 m e enxerga em tons de cinza na escuridão."),
         s("5e-rajada-de-vento","Lufada de Vento",2,"Evocação","1 ação","Pessoal","V, S, M (semente de leguminosa)","Concentração, até 1 minuto","Druida, Patrulheiro, Feiticeiro, Mago","Você cria uma corrente contínua de vento forte diante de si. A rajada dificulta o avanço de criaturas na direção contrária, dispersa gases e vapores e pode empurrar alvos que não consigam resistir à força do vendaval.",area="Linha de 18 m por 3 m",sv="Força; falha: empurrado 4,5 m.",fx="A linha é Terreno Difícil para quem se move contra o vento. A rajada dispersa gases e vapores e pode apagar chamas desprotegidas."),
         s("5e-reflexos","Reflexos",2,"Ilusão","1 ação","Pessoal","V, S","1 minuto","Feiticeiro, Mago","Você cria três duplicatas ilusórias de si mesmo que imitam seus movimentos e confundem quem tenta acertá-lo. Durante o combate, os ataques podem atingir uma cópia em vez do verdadeiro conjurador, e cada duplicata desaparece quando é atingida.",fx="Ataques podem atingir duplicatas em vez de você, conforme a rolagem da magia. Cada duplicata tem CA 10 + Destreza e desaparece quando atingida. Criaturas que não veem você não são afetadas."),
         s("5e-esfera-flamejante","Esfera Flamejante",2,"Conjuração","1 ação","18 m","V, S, M (sebo, enxofre e ferro em pó)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","Você cria uma esfera de fogo que rola pelo chão e obedece aos seus comandos. Ela pode avançar pelo campo, pressionar inimigos e ameaçar quem permanece próximo, mantendo uma fonte móvel de perigo enquanto você sustenta a magia.",area="Esfera de 1,5 m de raio",dm="2d6 de fogo.",sv="Destreza; metade em sucesso.",fx="Como ação bônus, mova a esfera até 9 m. Criaturas que terminem o turno a até 1,5 m fazem o teste.",up="+1d6 por nível acima do 2º.")
@@ -4056,8 +4057,8 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("5e-comunhao-com-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal",
             "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta aos espíritos da natureza para aprender sobre a região ao redor.",
-            area = "Até 4,5 km ao ar livre; alcance menor em ambientes subterrâneos.",
-            mechanics = "Você aprende até três fatos sobre terreno, água, plantas, minerais, animais, povos ou presenças sobrenaturais na região."),
+            area = "Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos. A magia não funciona onde a natureza foi substituída por construções, como masmorras ou povoados.",
+            mechanics = "Escolha até três fatos: terreno e corpos d'água; plantas, minerais, animais ou povos predominantes; celestiais, feéricos, ínferos, elementais ou mortos-vivos poderosos; influências de outros planos; ou edifícios. Você aprende os fatos escolhidos sobre a área da magia."),
         sp("5e-compulsao", "Compulsão", 4, "Encantamento", "1 ação", "9 m",
             "V, S", "Concentração, até 1 minuto", "Bardo",
             "Você força criaturas de sua escolha que possam ouvir você a se mover em uma direção.",
@@ -4543,8 +4544,8 @@ private fun nextSpellBatch7(edition: String): List<LibrarySpell> {
             "Você toca uma Besta voluntária e percebe o que ela percebe até a magia terminar.",
             rules="Enquanto estiver no mesmo plano de existência, você pode usar sua ação para ver pelos olhos da Besta e ouvir pelo que ela ouve, recebendo os benefícios de quaisquer sentidos especiais que ela possua. Durante esse período, você fica Cego e Surdo em relação aos seus próprios sentidos."),
         s("5e-farol-esperanca","Sinal de Esperança",3,"Abjuração","1 ação","9 m","V, S","Concentração, até 1 minuto","Clérigo",
-            "Sua magia concede esperança e vitalidade a criaturas escolhidas dentro do alcance.",
-            area="Até 3 criaturas que você possa ver.",
+            "Sua magia concede esperança e vitalidade a qualquer número de criaturas escolhidas dentro do alcance.",
+            area="Qualquer número de criaturas que você possa ver dentro do alcance.",
             rules="Os alvos têm Vantagem em testes de resistência de Sabedoria e em testes de resistência contra a morte. Além disso, recuperam o número máximo possível de pontos de vida sempre que receberem cura."),
         s("5e-duelo-compelido","Duelo Compelido",1,"Encantamento","1 ação bônus","9 m","V","Concentração, até 1 minuto","Paladino",
             "Você desafia uma criatura e tenta obrigar sua atenção a permanecer voltada para você. A magia dificulta que o alvo ataque outros adversários ou se afaste, criando uma oportunidade para proteger aliados e controlar a posição do confronto.",
@@ -5510,7 +5511,8 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             rules = "Enquanto a magia durar, você pode usar uma ação bônus para indicar uma direção horizontal em relação a você. Cada alvo Enfeitiçado deve usar o máximo possível do próprio deslocamento no próximo turno para seguir essa direção pelo caminho mais seguro. Depois de se mover assim, o alvo repete o teste de Sabedoria; em sucesso, a magia termina para ele."),
         s("55-comunhao-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta ao ambiente natural para obter informações sobre o território ao redor.",
-            rules = "Recebe conhecimento sobre terrenos, corpos d'água, plantas, animais, povos e influências sobrenaturais relevantes na região."),
+            area = "Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos. A magia não funciona onde a natureza foi substituída por construções, como castelos ou povoados.",
+            rules = "Escolha até três fatos: localizações de povoados e portais planares; uma criatura de ND 10 ou superior entre os tipos especificados; o tipo predominante de planta, mineral ou Besta; ou corpos d'água. Você aprende os fatos escolhidos sobre a área da magia."),
         s("55-contato-extraplanar", "Contato Extraplanar", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V", "1 minuto", "Bruxo, Mago",
             "Você estabelece contato mental com uma entidade de outro plano para obter conhecimento especializado.",
             save = "Inteligência; falha pode causar dano psíquico e impedir novas conjurações temporariamente.",
@@ -5643,7 +5645,8 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             rules = "Pode criar uma abertura, fechar uma passagem, formar degraus ou transformar a superfície em relevo, sem criar objetos de mecanismo complexo."),
         s("5e-comunhao-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta ao ambiente natural e obtém conhecimento sobre a região ao redor.",
-            rules = "A magia revela informações sobre terrenos, corpos d'água, plantas, animais, povos e influências sobrenaturais relevantes."),
+            area = "Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos. A magia não funciona onde a natureza foi substituída por construções, como masmorras ou povoados.",
+            rules = "Escolha até três fatos: terreno e corpos d'água; plantas, minerais, animais ou povos predominantes; celestiais, feéricos, ínferos, elementais ou mortos-vivos poderosos; influências de outros planos; ou edifícios. Você aprende os fatos escolhidos sobre a área da magia."),
         s("5e-contato-extraplanar", "Contato Extraplanar", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V", "1 minuto", "Bruxo, Mago",
             "Você estabelece contato mental com uma entidade de outro plano para obter conhecimento especializado.",
             save = "Inteligência; falha pode causar dano psíquico e impedir novas conjurações temporariamente.",
@@ -5686,7 +5689,8 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             rules = "O destino pode ser um plano específico ou um ponto de referência que você conheça. Um foco afinado ao plano pretendido é necessário."),
         s("5e-palavra-atordoar", "Palavra de Poder: Atordoar", 8, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo, Bruxo, Feiticeiro, Mago",
             "Você profere uma palavra de poder que atordoa uma criatura enfraquecida.",
-            rules = "Se o alvo tiver 150 PV ou menos, fica Atordoado; acima desse limite, a magia não produz efeito."),
+            save = "Constituição; a criatura Atordoada repete o teste ao final de cada turno, encerrando a condição em sucesso.",
+            rules = "Se o alvo tiver 150 PV ou menos, fica Atordoado; acima desse limite, a magia não produz efeito. A criatura Atordoada repete o teste de resistência de Constituição ao final de cada turno, encerrando a condição em sucesso."),
         s("5e-chuva-meteoros", "Chuva de Meteoros", 9, "Evocação", "1 ação", "1,6 km", "V, S", "Instantânea", "Feiticeiro, Mago",
             "Quatro meteoros flamejantes caem do céu e explodem em uma região escolhida.",
             area = "Quatro esferas de 12 m de raio", damage = "20d6 de fogo + 20d6 de concussão",
