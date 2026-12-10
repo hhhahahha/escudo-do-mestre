@@ -3402,10 +3402,11 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-respingos-acidos", "Borrifo Ácido", 0, "Conjuração", "1 ação", "18 m",
             "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Você arremessa uma bolha de ácido que explode ao alcançar o ponto escolhido. A substância se espalha em uma pequena área e pode atingir várias criaturas próximas, sendo útil para pressionar inimigos agrupados sem entrar em combate corpo a corpo.",
-            area = "Esfera de 1,5 m de raio; pode escolher duas criaturas a até 1,5 m uma da outra.",
-            damage = "1d6 de dano ácido",
-            save = "Destreza; falha: dano total.",
+            "Você lança uma bolha de ácido contra uma ou duas criaturas que possa ver no alcance. Se escolher duas criaturas, elas devem estar a até 1,5 m uma da outra.",
+            area = "Uma ou duas criaturas; se escolher duas, devem estar a até 1,5 m uma da outra.",
+            damage = "1d6 de dano ácido por alvo",
+            save = "Destreza; cada alvo faz seu próprio teste e sofre o dano em falha.",
+            rules = "A magia não exige jogada de ataque. Escolha uma criatura visível no alcance ou duas criaturas visíveis que estejam a até 1,5 m uma da outra. Cada alvo escolhido realiza seu próprio teste de resistência de Destreza; em falha, sofre 1d6 de dano ácido.",
             upcast = "Truque: 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17."
         ),
         spell(
