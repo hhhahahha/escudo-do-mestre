@@ -362,3 +362,11 @@ A contagem foi ampliada de 67 para **69 registros candidatos**. As 67 entradas d
 O índice público confirma metadados resumidos de Arcane Pulse (truque, Evocação, V/S, ação, 1 rodada, pessoal 10 pés, Constituição/força) e Entropic Embrace (1º círculo, Necromancia, V, Reação*, 1 minuto, pessoal, necrótico). A classificação exata de acesso continua pendente: a discussão pública no D&D Beyond aponta possível conflito entre as linhagens élficas e as listas Wizard/Warlock. Mass Polymorph é uma reimpressão de Xanathar, portanto 69 registros não equivalem a 69 magias inéditas.
 
 Nenhuma dessas 69 entradas foi acrescentada ao Kotlin: os índices não fornecem texto mecânico integral suficiente para completar as fichas. O próximo trabalho é conferir os dois registros élficos e realizar o cotejo mecânico integral com o exemplar licenciado.
+
+## Fechamento dos metadados públicos das listas WoW — 10 de dezembro de 2026
+
+A conferência dos índices públicos foi ampliada de **29 para 44 entradas**: todos os títulos candidatos das sete listas de classe padrão agora têm metadados resumidos registrados em `SPELL_AUDIT.md`. A divisão conferida é Evoker/Sorcerer 16, Druid 9, Cleric 6, Paladin 3, Ranger 3, Wizard 4 (com a ressalva de Mass Polymorph) e Warlock 3.
+
+Os 15 metadados acrescentados cobrem as dez entradas Evoker/Sorcerer que faltavam, Moonfire/Regrowth/Tranquility de Druid e Apotheosis/Void Eruption de Cleric. A tabela agora identifica a lista/classe e preserva componentes, conjuração, duração/concentração, alcance/área e categoria de salvaguarda/efeito tal como exibidos no índice, inclusive asteriscos não explicados.
+
+Arcane Pulse e Entropic Embrace continuam fora dessas 44 listas e aparecem em seção separada como registros ligados a linhagens élficas, com acesso a confirmar. A revisão mecânica integral e a inclusão no Kotlin continuam pendentes de consulta ao texto licenciado; nenhum resumo de índice foi tratado como descrição completa.
