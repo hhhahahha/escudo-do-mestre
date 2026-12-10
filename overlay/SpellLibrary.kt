@@ -5971,6 +5971,10 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 (search.isBlank() || spell.name.contains(search, true) ||
                     spell.englishName?.contains(search, true) == true ||
                     spell.school.contains(search, true) || spell.classes.contains(search, true) ||
+                    spell.castingTime.contains(search, true) || spell.range.contains(search, true) ||
+                    spell.components.contains(search, true) || spell.duration.contains(search, true) ||
+                    spell.source.contains(search, true) ||
+                    (spell.ritual && "ritual".contains(search, true)) ||
                     spell.description.contains(search, true) ||
                     listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
                         spell.attack, spell.mechanics, spell.higherLevels, spell.statBlock).any { it.contains(search, true) })
