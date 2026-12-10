@@ -187,6 +187,10 @@ jobs:
           grep -Fq '"supp-xge-ceremony"' "$SPELLS" || { echo "::error::Cerimônia não marcada como Ritual"; exit 1; }
           grep -Fq '"supp-egw-wristpocket"' "$SPELLS" || { echo "::error::Bolso Dimensional não marcado como Ritual"; exit 1; }
           grep -Fq 'attack = if (id == "supp-egw-wristpocket"' "$SPELLS" || { echo "::error::Ritual ainda pode aparecer incorretamente como Ataque"; exit 1; }
+          grep -Fq 'spell.castingTime.contains(search, true)' "$SPELLS" || { echo "::error::Busca por tempo de conjuração ausente"; exit 1; }
+          grep -Fq 'spell.components.contains(search, true)' "$SPELLS" || { echo "::error::Busca por componentes ausente"; exit 1; }
+          grep -Fq 'spell.duration.contains(search, true)' "$SPELLS" || { echo "::error::Busca por duração ausente"; exit 1; }
+          grep -Fq '(spell.ritual && "ritual".contains(search, true))' "$SPELLS" || { echo "::error::Busca pelo marcador Ritual ausente"; exit 1; }
           # Garantir que as cinco entradas repetidas da biblioteca 5.5e tenham uma única declaração canônica.
           for spell_id in 55-nuvem-incendiaria 55-tempestade-granizo 55-conjurar-elemental 55-telecinese 55-muralha-pedra; do
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
