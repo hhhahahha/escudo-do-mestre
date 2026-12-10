@@ -285,8 +285,8 @@ jobs:
               raise SystemExit(1)
 
           globe = re.search(r'^\s*sp\("5e-globo-invulnerabilidade".*', source, re.MULTILINE)
-          if not globe or '"1 minuto"' not in globe.group(0) or "Concentração" not in globe.group(0):
-              print("::error::Globo de Invulnerabilidade deve manter Concentração por 1 minuto")
+          if not globe or '"1 minuto"' not in globe.group(0) or "Concentração" in globe.group(0):
+              print("::error::Globo de Invulnerabilidade deve durar 1 minuto sem Concentração")
               raise SystemExit(1)
           PY
           # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
