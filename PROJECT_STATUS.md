@@ -354,3 +354,8 @@ A revisão das 230 magias suplementares encontrou regras mecânicas individualiz
 O modelo da biblioteca também recebeu um campo dedicado para **Ritual**, exibido separadamente na ficha expandida, preservado pela deduplicação, pesquisável e disponível no cadastro de magias personalizadas. A pesquisa da biblioteca passou a considerar também tempo de conjuração, alcance, componentes, duração e fonte.
 
 O commit está sendo submetido à CI Android. Compilação, assinatura e empacotamento só devem ser considerados confirmados após a conclusão verde do workflow. Nenhuma alteração foi mesclada à `main` nem publicada como versão.
+
+
+## Componentes específicos de XGE — 10 de dezembro de 2026
+
+Foram preenchidos 31 componentes materiais anteriormente representados apenas por `V, S, M`. A tabela separada preserva o tipo de componente e descreve o objeto exigido, custo mínimo e consumo quando aplicável. Exemplos: prata em pó consumida de Cerimônia, materiais e punhal valioso de Criar Homúnculo, pingente solar de Aurora, adamantina consumida de Invulnerabilidade, diamante consumido de Fortaleza Imponente e gaiola de prata de Cárcere da Alma. O workflow verifica a cobertura exata dos 31 IDs e bloqueia o retorno do marcador genérico.
