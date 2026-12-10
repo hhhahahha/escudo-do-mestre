@@ -1298,7 +1298,6 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
-    "55-chuva-de-meteoros" to ("Meteor Swarm" to "Chuva de Meteoros"),
     "55-palavra-de-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "55-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "5e-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
