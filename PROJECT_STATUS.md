@@ -319,3 +319,8 @@ A rodada 22 associa os títulos originais em inglês às 94 entradas de *Xanatha
 ## Completar lista XGE — Sopro de Dragão (9 de dezembro de 2026)
 
 A comparação da lista de magias de *Xanathar's Guide to Everything* com o catálogo encontrou a 95ª entrada: *Dragon's Breath* (Sopro de Dragão, p. 154). A biblioteca continha apenas a versão 2024 (ID `55-sopro`). Foi criada a entrada de D&D 5e 2014, com o ID `5e-sopro-de-dragao` e origem XGE, mantendo separada a entrada 2024. A versão 2024 agora especifica a Ação Mágica para exalar o cone, enquanto a versão 2014 usa uma ação. Foram adicionadas assertions para evitar que qualquer uma das versões desapareça ou perca seu alias.
+
+
+## Aliases em inglês para os demais suplementos — 10 de dezembro de 2026
+
+A rodada 24 adiciona o título original em inglês às 54 magias suplementares que ainda não tinham alias no mapa canônico. Os grupos abrangidos são TCE (21), FTD (7), GGR (1), AI (7), AAG (2), BMT (3), SCC (5), IDRotF (2), LLK (3), Planescape (2) e Eberron: Forge of the Artificer (1). Os rótulos PT-BR existentes foram preservados. Com os 94 aliases XGE, 15 EGW e demais aliases já existentes, o objetivo passa a ser cobertura de 230/230 IDs suplementares. O workflow agora verifica a cobertura exata dos 54 IDs destes grupos.
