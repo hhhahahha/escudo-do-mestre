@@ -473,6 +473,8 @@ jobs:
             exit 1
           }
 
+          grep -Fq 'A magia Desejo ou Restauração Maior conjurada com um espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.' "$SPELLS" || { echo "::error::Regra de reversão de Devastação Temporal incompleta"; exit 1; }
+
           # Rolagem direta a partir de expressoes dentro do texto da nota.
           grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
           grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
