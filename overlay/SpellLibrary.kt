@@ -660,6 +660,41 @@ private val supplementClassOverrides = mapOf(
     "supp-efa-homunculusservant" to "Artífice"
 )
 
+private val verifiedSupplementComponents = mapOf(
+    // Xanathar's Guide to Everything — requisitos materiais específicos.
+    "supp-xge-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
+    "supp-xge-aganazzarsscorcher" to "V, S, M (uma escama de dragão vermelho)",
+    "supp-xge-beastbond" to "V, S, M (um pouco de pelo enrolado em tecido)",
+    "supp-xge-ceremony" to "V, S, M (25 PO em prata em pó, consumidos pela magia)",
+    "supp-xge-createhomunculus" to "V, S, M (argila, cinzas e raiz de mandrágora, consumidos; punhal cravejado de joias de pelo menos 1.000 PO)",
+    "supp-xge-dawn" to "V, S, M (um pingente em forma de sol radiante de pelo menos 100 PO)",
+    "supp-xge-druidgrove" to "V, S, M (visco colhido com foice dourada sob a luz da lua cheia, consumido pela magia)",
+    "supp-xge-dustdevil" to "V, S, M (uma pitada de poeira)",
+    "supp-xge-eruptingearth" to "V, S, M (um pedaço de obsidiana)",
+    "supp-xge-infernalcalling" to "V, S, M (um rubi de pelo menos 999 PO)",
+    "supp-xge-infestation" to "V, S, M (uma pulga viva)",
+    "supp-xge-invulnerability" to "V, S, M (um pequeno pedaço de adamantina de pelo menos 500 PO, consumido)",
+    "supp-xge-maelstrom" to "V, S, M (papel ou folha em forma de funil)",
+    "supp-xge-masspolymorph" to "V, S, M (um casulo de lagarta)",
+    "supp-xge-maximiliansearthengrasp" to "V, S, M (uma miniatura de mão esculpida em argila)",
+    "supp-xge-melfsminutemeteors" to "V, S, M (salitre, enxofre e alcatrão de pinho moldados em uma conta)",
+    "supp-xge-mightyfortress" to "V, S, M (um diamante de pelo menos 500 PO, consumido)",
+    "supp-xge-shadowofmoil" to "V, S, M (um globo ocular de morto-vivo engastado em gema de pelo menos 150 PO)",
+    "supp-xge-snillocssnowballswarm" to "V, S, M (um pedaço de gelo ou uma pequena lasca de rocha branca)",
+    "supp-xge-soulcage" to "V, S, M (uma pequena gaiola de prata de 100 PO)",
+    "supp-xge-summongreaterdemon" to "V, S, M (um frasco de sangue de humanoide morto nas últimas 24 horas)",
+    "supp-xge-summonlesserdemons" to "V, S, M (um frasco de sangue de humanoide morto nas últimas 24 horas)",
+    "supp-xge-templeofthegods" to "V, S, M (um símbolo sagrado de pelo menos 5 PO)",
+    "supp-xge-tenserstransformation" to "V, S, M (alguns pelos de um touro)",
+    "supp-xge-tidalwave" to "V, S, M (uma gota de água)",
+    "supp-xge-transmuterock" to "V, S, M (argila e água)",
+    "supp-xge-vitriolicsphere" to "V, S, M (uma gota de bile de lesma gigante)",
+    "supp-xge-walloflight" to "V, S, M (um espelho de mão)",
+    "supp-xge-wallofsand" to "V, S, M (um punhado de areia)",
+    "supp-xge-wallofwater" to "V, S, M (uma gota de água)",
+    "supp-xge-waterysphere" to "V, S, M (uma gotícula de água)",
+)
+
 private val verifiedSupplementUpcasting = mapOf(
     // Xanathar's Guide to Everything
     "supp-xge-absorbelements" to "O dano adicional do próximo ataque corpo a corpo aumenta em 1d6 por espaço acima do 1º.",
@@ -2261,6 +2296,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
     }
 
     var result = copy(classes = verifiedClasses)
+    verifiedSupplementComponents[id]?.let { result = result.copy(components = it) }
     if (higherLevels == GENERIC_HIGHER_LEVELS_PLACEHOLDER) {
         result = result.copy(higherLevels = verifiedSupplementUpcasting[id])
     }
