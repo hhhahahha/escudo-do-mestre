@@ -212,16 +212,10 @@ jobs:
           from pathlib import Path
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          start = source.find("private val canonicalPtBrSpellNames = mapOf(")
-          end = source.find("\\n)\\n\\nprivate val explicitRitualSpellIds", start)
-          if start < 0 or end < 0:
+          match = re.search(r"private val canonicalPtBrSpellNames = mapOf\\((.*?)^\\)", source, re.MULTILINE | re.DOTALL)
+          if not match:
               raise SystemExit("::error::Mapa canônico de nomes PT-BR não encontrado")
-          alias_block = source[start:end]
-          keys = [
-              line.split('"', 2)[1]
-              for line in alias_block.splitlines()
-              if ' to (' in line and '"' in line
-          ]
+          keys = re.findall(r'^\\s*"([^"]+)"\\s*to\\s*\\(', match.group(1), re.MULTILINE)
           duplicates = sorted(key for key, count in collections.Counter(keys).items() if count > 1)
           if duplicates:
               raise SystemExit("::error::IDs repetidos no mapa de nomes: " + ", ".join(duplicates))
@@ -479,8 +473,8 @@ jobs:
           component_end = source.index("private val verifiedSupplementUpcasting", component_start)
           component_block = source[component_start:component_end]
           component_ids = set(re.findall(r'"(supp-xge-[^"]+)" to "([^"]+)"', component_block))
-          if len(component_ids) != 31:
-              raise SystemExit(f"Esperadas 31 correções de componentes XGE; encontradas {len(component_ids)}.")
+          if len(component_ids) != 61:
+              raise SystemExit(f"Esperadas 61 correções de componentes suplementares; encontradas {len(component_ids)}.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente material XGE genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
