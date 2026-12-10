@@ -1773,7 +1773,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         components = "V, S, M (uma ampulheta cheia de pó de diamante no valor mínimo de 5.000 PO; consumida)",
         damageOrHealing = "10d12 de dano necrótico; metade em sucesso",
         savingThrow = "Constituição; sucesso: metade do dano e sem envelhecimento acelerado",
-        mechanics = "Você força o corpo de uma criatura visível no alcance a sofrer envelhecimento acelerado. O alvo faz um teste de resistência de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice; nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. Um dos meios descritos pela fonte para encerrar esses efeitos e restaurar a idade anterior é Restauração Maior conjurada com espaço de 9º círculo."
+        mechanics = "Você força o corpo de uma criatura visível no alcance a sofrer envelhecimento acelerado. O alvo faz um teste de resistência de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice; nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo."
     )
     "supp-egw-wristpocket" -> copy(
         areaOfEffect = "Um objeto em sua mão, com peso máximo de 2,3 kg",
