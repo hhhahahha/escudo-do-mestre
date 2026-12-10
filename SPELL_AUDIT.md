@@ -1282,3 +1282,8 @@ A execução Android **#520** concluiu com compilação, verificação da assina
 ## 39. Robustez da busca do mapa canônico — 10 de dezembro de 2026
 
 O workflow foi corrigido para localizar `canonicalPtBrSpellNames` sem pressupor que a declaração seja escrita diretamente como `= mapOf(`. Isso evita falha falsa quando a declaração usa tipo genérico explícito, sem alterar o mapa de nomes ou a lógica de busca.
+
+
+## 40. Cobertura da tabela de componentes suplementares — 10 de dezembro de 2026
+
+A verificação automatizada foi corrigida para reconhecer todos os IDs de suplementos, não apenas XGE. Agora compara os 66 pares chave/valor e exige 66 IDs únicos, além de bloquear o marcador genérico de componentes. A mudança corrige a contagem do teste sem alterar os componentes cadastrados.
