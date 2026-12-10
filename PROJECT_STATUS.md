@@ -309,3 +309,8 @@ O primeiro build com jobs ativos identificou um erro de sintaxe no bloco Python 
 ## Correção da assertion de Globo de Invulnerabilidade — 9 de dezembro de 2026
 
 A execução CI mostrou que a assertion de teste introduzida durante a reparação do workflow estava invertida. O registro da magia já estava correto: duração de 1 minuto sem Concentração. Apenas a assertion foi corrigida; a ficha da magia não foi alterada.
+
+
+## Aliases em inglês para XGE — 9 de dezembro de 2026
+
+A rodada 22 associa os títulos originais em inglês às 94 entradas de *Xanathar's Guide to Everything* presentes na biblioteca. Os nomes exibidos em português foram preservados; o título inglês agora alimenta o campo `englishName`, usado pela busca e também exibido na ficha. A fonte de conferência dos nomes é a lista de magias e o capítulo 3 de *Xanathar's Guide to Everything*, disponível no índice oficial de D&D Beyond. A auditoria mecânica/classificação já estava coberta por regras individualizadas e mapeamento de classes; esta rodada é de descoberta e identificação.
