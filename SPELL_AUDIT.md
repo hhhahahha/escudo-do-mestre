@@ -115,3 +115,8 @@ A expansão crossover *D&D: World of Warcraft Gameplay Expansion* anuncia 60+ ma
 ## 8. Limites
 
 A contagem 485/566 descreve o catálogo estático após a deduplicação atual. Não prova que todos os suplementos oficiais tenham sido cobertos. Os textos em português são resumos mecânicos próprios, não transcrições integrais dos livros. A atualização desta branch ainda precisa passar pela compilação CI e revisão editorial antes de ser tratada como release pronta.
+
+
+## Correção individual — Devastação Temporal (10 de dezembro de 2026)
+
+A revisão da regra de *Time Ravage* identificou que o resumo mecânico mencionava apenas *Restauração Maior* de 9º círculo como forma de reverter o envelhecimento. A regra da fonte também permite que *Desejo* encerre os efeitos e restaure a idade anterior do alvo. O campo mecânico foi corrigido e uma assertion específica foi adicionada ao workflow para impedir que essa condição seja omitida novamente. A validação automatizada desta alteração ainda precisa ser executada.
