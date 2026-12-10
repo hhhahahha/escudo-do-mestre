@@ -339,3 +339,43 @@ A comparação das transcrições completas com o catálogo identificou cinco aj
 As referências acima são transcrições independentes do livro, não fontes oficiais da Wizards. Os metadados básicos foram cruzados com o índice público do D&D Beyond quando disponível. A conferência definitiva ainda depende do texto licenciado.
 
 **Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 24 magias receberam ao menos um ajuste de texto mecânico/redacional nos lotes documentados; a divergência de progressão de Eye Beam continua aberta; a auditoria integral das 69 magias ainda não foi concluída.
+
+## Fase 7 — conferência de magias do 5º círculo
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `00bed2b976d38d74240d8d5ccd8851e06de2dd54`
+
+Foram comparadas as descrições disponíveis para as oito magias WoW de 5º círculo:
+
+- Bonestorm
+- Dream Flight
+- Explosive Trap
+- Innervate
+- Rescue
+- Shattering Star
+- Sigil of Chains
+- Void Eruption
+
+### Correções aplicadas nesta fase
+
+| Magia | Diferença | Alteração |
+|---|---|---|
+| Explosive Trap | A categoria de tamanho para o empurrão estava como Grande ou menor. | Corrigida para Enorme ou menor, conforme a transcrição consultada. |
+| Void Eruption | A ficha não informava onde a esfera de 6 m de raio é centrada. | Campo de área e descrição agora especificam um ponto escolhido pelo conjurador dentro do alcance. |
+
+### Conferência das demais fichas deste círculo
+
+Dream Flight, Innervate, Rescue, Shattering Star e Sigil of Chains foram comparadas com as descrições independentes consultadas. Não foi aplicada alteração mecânica nessa rodada porque os campos examinados estavam compatíveis com essas transcrições.
+
+**Fontes secundárias consultadas:**
+- [Dream Flight](https://www.mace-compendium.com/spells/dream-flight/)
+- [Explosive Trap](https://www.mace-compendium.com/spells/explosive-trap/)
+- [Innervate](https://www.mace-compendium.com/spells/innervate/)
+- [Rescue](https://www.mace-compendium.com/spells/rescue/)
+- [Shattering Star](https://www.mace-compendium.com/spells/shattering-star/)
+- [Sigil of Chains](https://www.mace-compendium.com/spells/sigil-of-chains/)
+- [Void Eruption](https://www.mace-compendium.com/spells/void-eruption/)
+
+Essas páginas são transcrições independentes, não o texto oficial licenciado do livro. A concordância registrada é limitada aos campos efetivamente comparados.
+
+**Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 26 fichas receberam pelo menos um ajuste mecânico/redacional nas fases documentadas; as 69 entradas já estão catalogadas, mas a auditoria mecânica integral ainda não terminou. A divergência de progressão de Eye Beam permanece pendente.
