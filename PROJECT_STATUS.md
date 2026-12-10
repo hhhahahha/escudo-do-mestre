@@ -369,3 +369,12 @@ A tabela de componentes específicos cresceu de 31 para 61 entradas. Foram adici
 ## Componentes de BMT, Strixhaven e Lost Laboratory — 10 de dezembro de 2026
 
 A tabela de componentes específicos passou de 61 para 66 entradas. Foram acrescentados materiais para Antagonizar (carta representando um ladino), Espírito da Morte (carta dourada de pelo menos 400 PO representando um avatar da Morte), Leque de Cartas (baralho), Murchar e Florescer (videira murcha torcida em laço) e Torre de Galder (fragmento de pedra, madeira ou outro material de construção). A CI exige agora 66 IDs específicos.
+
+## Atualização — variantes 5.5e, aliases alternativos e auditoria integral (9 de dezembro de 2026)
+A revisão corrigiu **Bolha Ácida** 2024 para atingir todas as criaturas na esfera de 1,5 m, cada uma com salvaguarda de Destreza. A versão 2014, **Borrifo Ácido**, permanece separada e escolhe uma ou duas criaturas próximas, com teste individual. Também foram harmonizadas duas fichas redundantes: **Fogo das Fadas** agora lista Bardo e Druida, e **Luz do Dia** lista as cinco classes da fonte e descreve as duas formas de conjuração.
+
+Foram adicionados aliases ingleses e títulos PT-BR a 41 IDs alternativos, sem apagar os registros nem misturar as edições. A busca por nome original pode localizar as variantes mesmo quando a deduplicação escolhe outra declaração do mesmo feitiço. A CI verifica a presença desses aliases e impede chaves duplicadas no mapa.
+
+A conferência da fonte atual encontrou **953 declarações estáticas e 953 IDs únicos**, considerando os quatro construtores do catálogo. Os 230 suplementos têm aliases; as 94 magias XGE têm regras e classes individuais; há 66 componentes materiais suplementares específicos e 92 progressões em espaços superiores. Os 953 registros têm preenchidos os campos obrigatórios de nome, escola, tempo de conjuração, alcance, componentes, duração, classes e descrição.
+
+A CI Android #520 passou em um commit anterior ao lote mais recente. O head atual ainda precisa validar compilação, assinatura e empacotamento. A PR #30 permanece aberta; nenhuma alteração foi mesclada à `main` ou publicada como versão.
