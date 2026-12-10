@@ -1191,3 +1191,8 @@ A revisão da entrada **Estrela Negra (*Dark Star*)** confirmou que suas regras 
 Também foram adicionados aliases em inglês para as outras 14 magias do mesmo subconjunto: *Fortune's Favor*, *Gift of Alacrity*, *Gravity Fissure*, *Gravity Sinkhole*, *Immovable Object*, *Magnify Gravity*, *Pulse Wave*, *Ravenous Void*, *Reality Break*, *Sapping Sting*, *Temporal Shunt*, *Tether Essence*, *Time Ravage* e *Wristpocket*. O mapa canônico passa de 291 para **306 pares** inglês/PT-BR. Os nomes portugueses permanecem os títulos exibidos no catálogo; os nomes originais passam a ser pesquisáveis. Referências de conferência: a lista e a descrição de *Dark Star* em *Explorer's Guide to Wildemount*, p. 186–187, e a seção oficial de Dunamancia. A conferência literal final deve continuar respeitando o acesso ao livro licenciado.
 
 O workflow passa a proteger o alias, a classe, a área, o dano e a regra de silêncio de Estrela Negra. O build Android desta rodada ainda depende da execução da CI após o commit.
+
+
+## 29. Aliases originais das magias XGE — 9 de dezembro de 2026
+
+Foram adicionados títulos em inglês pesquisáveis para as 94 magias XGE presentes no catálogo. Os rótulos em português existentes foram preservados. A fonte de conferência dos nomes é a lista de magias e o capítulo 3 de *Xanathar's Guide to Everything*, disponível no índice oficial de D&D Beyond. A implementação usa o campo `englishName`, que participa do filtro de pesquisa e é mostrado abaixo do título da magia. O workflow verifica a cobertura exata de 94 IDs XGE no mapa canônico.
