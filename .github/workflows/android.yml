@@ -89,7 +89,10 @@ jobs:
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
           # Custom spells with the same name as official spells remain separate and selectable.
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
-          grep -Fq '(if (spell.custom) "custom:" else "official:") + spellIdentityKey(spell)' "$SPELLS"
+          grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
+          grep -Fq 'val identity = spellIdentityKey(spell)' "$SPELLS"
+          grep -Fq 'return origin + identity +' "$SPELLS"
+          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS"
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
