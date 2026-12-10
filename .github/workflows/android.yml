@@ -212,7 +212,7 @@ jobs:
           from pathlib import Path
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          canonical_start = source.find("private val canonicalPtBrSpellNames = mapOf(")
+          canonical_start = source.find("private val canonicalPtBrSpellNames")
           canonical_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", canonical_start)
           if canonical_start < 0 or canonical_end < 0:
               raise SystemExit("::error::Mapa canônico de nomes PT-BR não encontrado")
