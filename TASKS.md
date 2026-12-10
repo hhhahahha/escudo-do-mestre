@@ -427,3 +427,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter separada a versão 2024 e corrigir seu uso de Ação Mágica.
 - [x] Adicionar alias inglês próprio às duas entradas e assertions para proteger ambas.
 - [ ] Confirmar a nova auditoria e a compilação Android na CI.
+
+
+## Ajuste da verificação de Sopro de Dragão — CI
+
+- [x] Alterar a assertion para buscar o ID, nome, círculo e escola na linha em que são declarados, sem presumir que tempo e alcance estejam nessa mesma linha.
+- [x] Manter verificações separadas para alias inglês, ação da versão 2014 e Ação Mágica da versão 2024.
+- [ ] Confirmar CI verde após o ajuste.
