@@ -204,6 +204,20 @@ jobs:
           grep -Fq '"Bardo, Druida"' "$SPELLS" || { echo "::error::Lista de classes Bardo/Druida de Fogo das Fadas ausente"; exit 1; }
           grep -Fq '"55-luz-dia","Luz do Dia",3,"Evocação"' "$SPELLS" || { echo "::error::Registro auxiliar de Luz do Dia 5.5e ausente"; exit 1; }
           grep -Fq '"Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro"' "$SPELLS" || { echo "::error::Lista de classes completa de Luz do Dia ausente"; exit 1; }
+          # Segunda passagem: divergências restantes entre IDs alternativos da mesma magia.
+          grep -Fq 's("55-escudo-fogo","Escudo de Fogo",4,"Evocação","1 ação","Pessoal","V, S, M (fósforo ou um vagalume)","10 minutos","Druida, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Classes de Escudo de Fogo 2024 divergentes"; exit 1; }
+          grep -Fq 's("55-visao-noturna","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma cenoura seca)"' "$SPELLS" || { echo "::error::Componente de Visão no Escuro 2024 incorreto"; exit 1; }
+          grep -Fq 's("55-raio-guiador","Raio Guia",1,"Evocação","1 ação","36 m","V, S","1 rodada","Clérigo","Você lança um raio de luz contra uma criatura dentro do alcance.",damage="4d6 de dano radiante.",attack="Ataque mágico à distância."' "$SPELLS" || { echo "::error::Dano base de Raio Guia 2024 está misturado à progressão"; exit 1; }
+          grep -Fq 'up="O dano aumenta em 1d6 por nível do espaço acima do 1º."' "$SPELLS" || { echo "::error::Progressão de Raio Guia 2024 ausente"; exit 1; }
+          grep -Fq 's("5e-aumentar-habilidade","Aprimorar Habilidade",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Feiticeiro"' "$SPELLS" || { echo "::error::Lista de classes de Aprimorar Habilidade 2014 incorreta"; exit 1; }
+          grep -Fq 'Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º.' "$SPELLS" || { echo "::error::Progressão de Aprimorar Habilidade 2014 ausente na ficha alternativa"; exit 1; }
+          grep -Fq 'Você pode escolher uma criatura adicional para cada nível do espaço acima do 1º.' "$SPELLS" || { echo "::error::Progressão de Perdição 2024 ausente na ficha alternativa"; exit 1; }
+          grep -Fq 'Qualquer número de criaturas que você possa ver dentro do alcance.' "$SPELLS" || { echo "::error::Sinal de Esperança limita indevidamente o número de alvos"; exit 1; }
+          grep -Fq 'Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos.' "$SPELLS" || { echo "::error::Área de Comunhão com a Natureza não corresponde a 3 milhas/300 pés"; exit 1; }
+          grep -Fq 's("5e-palavra-atordoar", "Palavra de Poder: Atordoar"' "$SPELLS" || { echo "::error::Registro alternativo de Palavra de Poder: Atordoar ausente"; exit 1; }
+          grep -Fq 'save = "Constituição; a criatura Atordoada repete o teste ao final de cada turno, encerrando a condição em sucesso."' "$SPELLS" || { echo "::error::Salvaguarda recorrente de Palavra de Poder: Atordoar ausente"; exit 1; }
+          grep -Fq 'LibrarySpell("5e-detectar", "Detectar Magia", 1, "Adivinhação", "1 ação ou ritual"' "$SPELLS" || { echo "::error::Tempo ritual de Detectar Magia 2014 ausente"; exit 1; }
+          grep -Fq '"5e-detectar",' "$SPELLS" || { echo "::error::Metadado Ritual de Detectar Magia 2014 ausente"; exit 1; }
           # Proteger as correções individuais dos registros homônimos 2014/2024.
           grep -Fq 's("55-escudo-fogo","Escudo de Fogo",4,"Evocação","1 ação","Pessoal","V, S, M (fósforo ou um vagalume)","10 minutos","Druida, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Classes de Escudo de Fogo 2024 incompletas"; exit 1; }
           grep -Fq 's("55-visao-noturna","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma cenoura seca)"' "$SPELLS" || { echo "::error::Componente de Visão no Escuro 2024 incorreto"; exit 1; }
