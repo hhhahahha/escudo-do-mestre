@@ -29,7 +29,7 @@ A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e;
 
 Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
 
-A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
+A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia e a remoção das declarações redundantes no código. O lote WoW foi reconciliado em 69 registros na branch de integração; a revisão mecânica individual continua pendente.
 
 ## Revisão editorial em andamento
 
@@ -466,3 +466,10 @@ Correção de compilação: os registros XGE usam a assinatura local `s(..., are
 
 
 Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
+
+
+## World of Warcraft — atualização de 10 de dezembro de 2026
+
+A branch `validation/wow-audit-reconciliation-2026-12-10`, derivada da branch de integração do PR #30, contém 69 registros próprios `supp-wow-*`. A cobertura por título foi reconciliada: o levantamento independente lista 67 magias das listas de classe e o catálogo público do D&D Beyond também apresenta Arcane Pulse e Entropic Embrace, magias associadas às linhagens élficas. A contagem oficial do livro é 69.
+
+A nova rodada corrige a apresentação de classe/linhagem dessas duas magias e acrescenta assertions ao workflow para proteger os 69 registros, seus IDs, aliases e distribuição por círculo. Isso não equivale a validar o texto mecânico completo: alcance, componentes, duração, concentração, alvos, testes, ataques, efeitos, exceções e progressões das 69 fichas continuam em revisão. Esta branch ainda depende de integração e de CI bem-sucedida.
