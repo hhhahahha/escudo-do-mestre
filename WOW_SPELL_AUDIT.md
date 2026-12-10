@@ -241,3 +241,27 @@ Por isso, os sete ajustes estão registrados como **correções de melhor evidê
 - [Eye Beam](https://www.mace-compendium.com/spells/eye-beam/)
 
 **Status desta fase:** 18 fichas tiveram metadados públicos comparados; sete ajustes mecânicos/redacionais foram gravados no catálogo; uma divergência de progressão permanece explicitamente pendente; revisão integral das 69 magias ainda não concluída.
+
+## Fase 3 — revisão de área, seleção de alvos e efeitos persistentes
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `8f6640b345d32c550d0d63a95bc13e309d135ed0`
+
+Mais quatro fichas foram ajustadas após comparação da transcrição secundária integral com os campos do catálogo:
+
+| Magia | Problema identificado | Alteração |
+|---|---|---|
+| Death and Decay | Faltava indicar que a esfera se origina em um ponto no solo visível dentro do alcance. | Campo de área e descrição agora registram ponto de origem, raio de 6 m e alcance de 18 m. |
+| Consecration | O texto limitava o dano a criaturas hostis e disparava no início dos turnos do conjurador. | Agora aplica 1d8 radiante a criaturas escolhidas que comecem seus próprios turnos na emanação. |
+| Bonestorm | O texto restringia o teste de resistência às criaturas hostis. | Agora todas as criaturas na emanação fazem o teste, conforme a descrição consultada. |
+| Divine Shield | Faltava a regra sobre reduções de deslocamento já existentes. | Agora a ficha diz que as reduções atuais ficam suspensas durante a duração, além de impedir novas reduções. |
+
+**Limite de confiança:** esses quatro detalhes vêm da transcrição independente Mace Compendium, não do texto licenciado do livro. A correção alinha o catálogo à referência pública mais detalhada disponível, mas permanece sujeita à confirmação final pela fonte licenciada.
+
+**Fontes secundárias consultadas nesta fase:**
+- [Death and Decay — D&D Compendium](https://www.mace-compendium.com/spells/death-and-decay/)
+- [Consecration — D&D Compendium](https://www.mace-compendium.com/spells/consecration/)
+- [Bonestorm — D&D Compendium](https://www.mace-compendium.com/spells/bonestorm/)
+- [Divine Shield — D&D Compendium](https://mace-compendium.com/spells/divine-shield/)
+
+**Status acumulado:** 18 magias com metadados públicos oficiais comparados; 11 ajustes de texto mecânico aplicados nas fichas; uma divergência de progressão de Eye Beam permanece aberta; a auditoria integral das 69 magias ainda não está concluída.
