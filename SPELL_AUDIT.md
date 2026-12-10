@@ -1389,3 +1389,10 @@ Ajuste de CI — Catapulta: as assertions foram alinhadas ao modelo de dados do 
 
 
 A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.
+
+
+## Revisão estrutural — Sesta Mágica (10 de dezembro de 2026)
+
+A progressão individualizada já existia no mapa verificado (`+1 criatura voluntária por espaço acima do 3º`), mas o registro não encaminhava o marcador ao campo `higherLevels`. O marcador foi ligado ao argumento correto; o helper continua fornecendo a descrição mecânica completa da magia e agora também preenche a progressão exibida na seção “Em níveis superiores”.
+
+Fonte: *Xanathar's Guide to Everything*, Catnap.

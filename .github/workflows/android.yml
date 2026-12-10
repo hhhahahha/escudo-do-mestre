@@ -111,6 +111,7 @@ jobs:
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
+          grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
           grep -Fq 'Elemental Evil Player' "$SPELLS" || { echo "::error::Fonte de Catapulta incorreta"; exit 1; }
           grep -Fq '3d8 de dano contundente' "$SPELLS" || { echo "::error::Dano de Catapulta ausente"; exit 1; }
           grep -Fq 'peso máximo do objeto aumenta em aproximadamente 2,27 kg e o dano em 1d8' "$SPELLS" || { echo "::error::Progressão de Catapulta incompleta"; exit 1; }

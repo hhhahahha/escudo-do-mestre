@@ -455,3 +455,8 @@ Ajuste de assertions da CI: as verificações agora conferem o valor de dano arm
 
 
 A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.
+
+
+## Revisão de Sesta Mágica — 10 de dezembro de 2026
+
+Corrigida a ligação da progressão de espaços superiores: cada espaço acima do 3º permite afetar uma criatura voluntária adicional. A regra já existia no mapa verificado, mas o registro não a encaminhava ao campo de níveis superiores. Foi adicionada assertion de CI para impedir regressão.

@@ -662,3 +662,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 
 A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.
+
+
+## Rodada editorial — Sesta Mágica (10 de dezembro de 2026)
+
+- [x] Conferir a progressão oficial: +1 criatura voluntária por espaço acima do 3º.
+- [x] Ligar o marcador ao campo `higherLevels` para exibição no cartão da magia.
+- [x] Preservar a mecânica detalhada fornecida pelo helper verificado.
+- [x] Adicionar assertion de CI para a progressão individualizada.
