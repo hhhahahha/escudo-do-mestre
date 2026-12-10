@@ -456,3 +456,14 @@ Artefatos do workflow #48610715740:
 - [ ] Cotejar as regras integrais dos dois registros élficos com o exemplar licenciado e resolver sua disponibilidade.
 - [ ] Revisar alcance, componentes, concentração, salvaguardas, efeitos, exceções e progressões de cada um dos 69 registros com o texto licenciado.
 - [ ] Adicionar e validar fichas completas no Kotlin em lotes pequenos, sem placeholders e sem fundir versões.
+
+## Rodada 43 — metadados públicos das 44 listas de classe WoW (10 de dezembro de 2026)
+
+- [x] Conferir no índice oficial público os 15 títulos que faltavam na tabela de metadados.
+- [x] Completar os 16 metadados de Evoker/Sorcerer, os nove de Druid e os seis de Cleric; manter as listas de Paladin, Ranger, Wizard e Warlock já conferidas.
+- [x] Reestruturar a tabela com classe/lista, nome, círculo, escola, componentes, tempo, duração/concentração, alcance/área e salvaguarda/efeito.
+- [x] Preservar asteriscos e categorias abreviadas sem inferir o significado das condições ocultas.
+- [x] Marcar Mass Polymorph como associação provisória: consta no índice geral, mas não na lista padrão de Wizard.
+- [ ] Cotejar as 44 entradas com o texto licenciado para registrar efeitos completos, gatilhos, exceções, alvos e progressões.
+- [ ] Confirmar a classificação e o acesso de Arcane Pulse e Entropic Embrace pelas linhagens élficas.
+- [ ] Só depois da revisão integral, preparar a inclusão das fichas WoW no Kotlin em lotes pequenos e com validação CI.
