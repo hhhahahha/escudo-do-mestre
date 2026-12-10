@@ -953,6 +953,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-passagem-parede" to ("Passwall" to "Criar Passagem"),
     "5e-caminhar-vento" to ("Wind Walk" to "Caminhar no Vento"),
     "5e-tempestade-vinganca" to ("Storm of Vengeance" to "Tempestade da Vingança"),
+    "5e-sopro-de-dragao" to ("Dragon's Breath" to "Sopro de Dragão"),
     "55-sopro" to ("Dragon's Breath" to "Sopro de Dragão"),
     "55-hex" to ("Hex" to "Danação"),
     "55-golpe-divino" to ("Divine Smite" to "Destruição Divina"),
@@ -2883,7 +2884,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
         areaOfEffect = "Cone de 4,5 m, produzido pela criatura tocada",
         damageOrHealing = "3d6 de dano ácido, frio, fogo, elétrico ou veneno",
         savingThrow = "Destreza; metade do dano em sucesso.",
-        mechanics = "A criatura usa uma ação para exalar o elemento escolhido. A magia não concede um ataque extra automático ao conjurador.",
+        mechanics = "A criatura tocada pode realizar a Ação Mágica para exalar o elemento escolhido em um cone de 4,5 m. Cada criatura na área faz o teste de resistência de Destreza; sofre 3d6 de dano do tipo escolhido em falha ou metade em sucesso.",
         higherLevels = "+1d6 de dano por nível do espaço acima do 2º."
     )
     "55-hex" -> copy(
@@ -3084,6 +3085,18 @@ private fun extraStarterSpells(edition: String): List<LibrarySpell> {
             damage = "12d6 de dano de fogo na detonação; aumenta em 1d6 ao fim de cada turno completo em que não detonar.",
             save = "Destreza; falha: dano total. Sucesso: metade do dano.",
             rules = "A conta pode ser movida até 9 m com uma ação. Se for tocada ou atingida antes da detonação, a criatura envolvida faz o teste de resistência; a explosão incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
+        ),
+        spell(
+            "5e-sopro-de-dragao", "Sopro de Dragão", 2, "Transmutação",
+            "1 ação bônus", "Toque", "V, S, M (uma pimenta picante)", "Concentração, até 1 minuto",
+            "Feiticeiro, Mago",
+            "Você toca uma criatura voluntária e a imbui com o poder de expelir energia mágica pela boca, se ela possuir uma. Escolha ácido, frio, fogo, elétrico ou veneno. Até a magia terminar, a criatura pode usar uma ação para exalar a energia escolhida em um cone de 4,5 m.",
+            area = "Cone de 4,5 m, exalado pela criatura tocada",
+            damage = "3d6 de dano do tipo escolhido: ácido, frio, fogo, elétrico ou veneno",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "Cada criatura no cone faz o teste de resistência de Destreza. A criatura tocada, e não o conjurador, usa sua ação para exalar a energia. A magia exige que o alvo possua boca para expelir o sopro.",
+            upcast = "+1d6 de dano por nível do espaço acima do 2º.",
+            source = "Xanathar's Guide to Everything (XGE)"
         )
     )
 }
