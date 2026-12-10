@@ -1445,3 +1445,8 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 A contagem de cobertura foi reconciliada: o D&D Beyond declara oficialmente 69 magias; o guia independente detalha 67 magias de listas de classe; Arcane Pulse e Entropic Embrace aparecem no catálogo público do D&D Beyond e são discutidas como magias da seção de linhagens élficas. A branch de integração contém 69 registros `supp-wow-*` e 69 IDs distintos. O relatório individual com matriz dos 69 títulos está em [WOW_SPELL_AUDIT.md](WOW_SPELL_AUDIT.md).
 
 A correção de classe/linhagem para Arcane Pulse e Entropic Embrace e os testes de regressão estão nesta rodada. A auditoria mecânica integral das 69 fichas continua pendente, pois a listagem pública de nomes e metadados não substitui o texto licenciado completo.
+
+
+## Correção de contagem do inventário suplementar — 10 de dezembro de 2026
+
+As menções a **230 registros suplementares** nas rodadas anteriores descrevem corretamente a base antes do lote WoW, mas não são o total atual desta branch. A comparação direta do código atualizado encontrou **299 IDs suplementares distintos** e **299 aliases canônicos correspondentes**: os 230 registros anteriores mais 69 registros WoW. Não foram encontrados IDs sem alias, aliases órfãos ou IDs duplicados. O workflow foi atualizado para exigir 299 registros suplementares; a checagem separada dos 54 IDs dos grupos TCE/FTD/GGR/AI/AAG/BMT/SCC/IDRotF/LLK/SATO/EFA continua em vigor.
