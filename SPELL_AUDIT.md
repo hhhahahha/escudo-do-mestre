@@ -1248,3 +1248,8 @@ Foram substituídos 31 valores genéricos de componentes por descrições espec�
 ## 37. Componentes de TCE, EGW e suplementos associados — 10 de dezembro de 2026
 
 Foram acrescentados 30 componentes verificados além da tabela XGE: 12 entradas de *Tasha's Cauldron of Everything*, nove de *Explorer's Guide to Wildemount*, três de *Fizban's Treasury of Dragons*, e entradas de *Acquisitions Incorporated*, *Astral Adventurer's Guide*, *Strixhaven*, *Icewind Dale: Rime of the Frostmaiden* e Planescape. Os detalhes incluem materiais de preço mínimo e itens consumidos quando previsto na fonte. A CI compara o conjunto dos 61 IDs e proíbe que a tabela contenha apenas o marcador `V, S, M`.
+
+
+## 38. Componentes materiais de BMT, Strixhaven e Lost Laboratory — 10 de dezembro de 2026
+
+Foram adicionados cinco componentes verificados: os três de *The Book of Many Things*, o de *Wither and Bloom* em *Strixhaven: A Curriculum of Chaos* e o de *Galder's Tower* em *Lost Laboratory of Kwalish*. O teste de integridade da tabela de componentes foi atualizado para exigir 66 entradas distintas.
