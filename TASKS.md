@@ -472,3 +472,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Incluir as três famílias (cromática, de gema e metálica), Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro.
 - [x] Conectar o bloco à ficha expandida da magia e adicionar assertions no workflow.
 - [ ] Validar CI Android, assinatura e empacotamento do commit.
+
+
+## Correção da CI para as fichas TCE — 10 de dezembro de 2026
+
+- [x] Isolar a contagem dos campos Desafio e Bônus de Proficiência dentro de `withTashaSummonStatBlocks()`.
+- [x] Evitar que o bloco adicional de Espírito Dracônico seja contado como uma décima invocação de Tasha.
+- [x] Manter a exigência de exatamente nove blocos TCE.
+- [ ] Confirmar auditoria, compilação Android, assinatura e empacotamento no head atualizado.
