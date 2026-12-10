@@ -334,3 +334,8 @@ A biblioteca suplementar contém 230 IDs únicos e agora tem 230 aliases origina
 ## Servo Homúnculo — ficha completa de criatura (10 de dezembro de 2026)
 
 A magia de 2º círculo de *Eberron: Forge of the Artificer* recebeu uma descrição completa, componente material consumido (gema ou cristal de pelo menos 100 PO), regra de substituição e bloco de estatísticas próprio. O bloco inclui CA 13, PV 5 + 5 por nível do espaço, Dados de Vida d4, atributos, deslocamento terrestre/aéreo, imunidades, visão no escuro, telepatia, Evasão, Vínculo Mágico, Golpe de Força e a reação Canalizar Magia. O estatuto e os valores são específicos da magia de 2025 e não devem ser confundidos com o antigo Homúnculo Servo concedido pela infusão de Artífice de 2014.
+
+
+## Invocar Espírito Dracônico — ficha da criatura (10 de dezembro de 2026)
+
+A magia de 5º círculo de *Fizban's Treasury of Dragons* agora inclui o bloco completo do Espírito Dracônico, com escolha de família cromática, de gema ou metálica, resistências variáveis, CA e PV escaláveis, deslocamentos, atributos, imunidades, sentidos, idiomas, Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro. Os valores que dependem do espaço utilizado são expressos por fórmula, conforme a regra de espaços de 6º círculo ou superior.
