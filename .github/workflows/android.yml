@@ -217,6 +217,14 @@ jobs:
           grep -Fq 'Qualquer número de criaturas que você possa ver dentro do alcance.' "$SPELLS" || { echo "::error::Sinal de Esperança 2024 limita indevidamente o número de alvos"; exit 1; }
           grep -Fq 'Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos.' "$SPELLS" || { echo "::error::Área de Comunhão com a Natureza não corresponde a 3 milhas/300 pés"; exit 1; }
           grep -Fq 'Espírito Médio em um espaço desocupado que você possa ver dentro do alcance.' "$SPELLS" || { echo "::error::Área de Conjurar Feérico ausente na ficha alternativa"; exit 1; }
+          # Palavra de Poder: Dor tem duas versões de fontes diferentes; não devem ser deduplicadas.
+          grep -Fq '"supp-xge-powerwordpain"' "$SPELLS" || { echo "::error::Versão XGE de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"supp-au-powerwordpain"' "$SPELLS" || { echo "::error::Versão Arcana Unleashed de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"Instantânea", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração instantânea XGE não preservada"; exit 1; }
+          grep -Fq '"Até 1 minuto", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração da variante Arcana Unleashed não preservada"; exit 1; }
+          grep -Fq 'private val independentSpellVariantIds = setOf(' "$SPELLS" || { echo "::error::Lista de variantes independentes ausente"; exit 1; }
+          grep -Fq 'if (spell.id in independentSpellVariantIds) ":\${spell.id}" else ""' "$SPELLS" || { echo "::error::Chave de deduplicação não preserva variantes de fonte"; exit 1; }
+          grep -Fq 'if (spell.id in independentSpellVariantIds) {' "$SPELLS" || { echo "::error::Origem da variante não aparece na ficha recolhida"; exit 1; }
           # Garantir que variantes com IDs alternativos mantenham alias pesquisável e chave única.
           python3 - "$SPELLS" <<'PY'
           import collections
