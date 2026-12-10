@@ -324,3 +324,8 @@ A comparação da lista de magias de *Xanathar's Guide to Everything* com o cat�
 ## Aliases em inglês para os demais suplementos — 10 de dezembro de 2026
 
 A rodada 24 adiciona o título original em inglês às 54 magias suplementares que ainda não tinham alias no mapa canônico. Os grupos abrangidos são TCE (21), FTD (7), GGR (1), AI (7), AAG (2), BMT (3), SCC (5), IDRotF (2), LLK (3), Planescape (2) e Eberron: Forge of the Artificer (1). Os rótulos PT-BR existentes foram preservados. Com os 94 aliases XGE, 15 EGW e demais aliases já existentes, o objetivo passa a ser cobertura de 230/230 IDs suplementares. O workflow agora verifica a cobertura exata dos 54 IDs destes grupos.
+
+
+## Auditoria global de aliases e escalonamento — 10 de dezembro de 2026
+
+A biblioteca suplementar contém 230 IDs únicos e agora tem 230 aliases originais em inglês ligados aos nomes PT-BR. A revisão também comparou os 92 registros que usam o marcador genérico de progressão com o mapa de 92 regras individualizadas de espaço superior: os conjuntos coincidem exatamente, sem placeholders sem regra e sem regras de progressão órfãs. O workflow Android passa a impor ambas as igualdades.
