@@ -1264,40 +1264,54 @@ A contagem das listas de classe está reconciliada em 67 títulos: a soma 68 era
 
 ## Metadados confirmáveis no índice público do D&D Beyond — 10 de dezembro de 2026
 
-A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculos, escolas, componentes, tempos, durações, alcances/áreas e resumo de salvaguarda/efeito. O recorte agora cobre 29 entradas distribuídas em sete listas de classe padrão. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
+Os índices públicos do D&D Beyond agora permitem conferir **44 títulos candidatos** das sete listas de classe padrão: Evoker/Sorcerer (16), Druid (9), Cleric (6), Paladin (3), Ranger (3), Wizard (4) e Warlock (3). A tabela transcreve somente os campos resumidos exibidos no índice: círculo, escola, componentes, conjuração, duração/concentração, alcance/área e salvaguarda ou categoria de efeito. Ela não substitui o texto integral da magia.
 
-| Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito listado |
-|---|---:|---|---|---|---|---|---|
-| Azure Strike | 1º | Evocação | V, S | 1 ação | 1 rodada | 60 pés | Ataque à distância; força |
-| Ebon Might | 1º | Transmutação | V, S | 1 ação | Instantânea | Pessoal (10 pés) | Força |
-| Living Flame | 1º | Evocação | V | 1 ação | Instantânea | 60 pés | Ataque à distância; fogo |
-| Dream Breath | 2º | Abjuração | V, S | 1 ação | Instantânea | Pessoal (15 pés) | — |
-| Breath of Eons | 4º | Abjuração | V, S | 1 ação | Concentração, até 1 minuto | Pessoal | Força |
-| Azure Sweep | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (30 pés) | Salvaguarda de Constituição; força |
-| Wrath | Truque | Evocação | V, S | 1 ação | Instantânea | 60 pés | Ataque à distância; elétrico |
-| Feral Prowl | 2º | Transmutação | V | Ação bônus | 1 minuto | Pessoal | Invisível |
-| Roar of Ursoc | 2º | Transmutação | V | Ação bônus | 1 rodada | Pessoal | — |
-| Starfall | 4º | Evocação | V, S, M | 1 ação | 1 rodada | 120 pés (área indicada no índice) | Salvaguarda de Destreza; radiante |
-| Innervate | 5º | Transmutação | V | 1 ação | Instantânea | 30 pés | — |
-| Tree of Life | 8º | Transmutação | V, S | Ação bônus | 1 minuto | Pessoal | — |
-| Shadow Word: Pain | 1º | Necromancia | V | 1 ação | 1 minuto | 60 pés | Salvaguarda de Sabedoria; psíquico |
-| Prayer of Mending | 3º | Abjuração | V, M | 1 ação | 1 minuto | 60 pés | — |
-| Holy Nova | 4º | Evocação | V | 1 ação | Instantânea | Pessoal (30 pés) | Salvaguarda de Constituição; radiante |
-| Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
-| Consecration | 2º | Evocação | V | 1 ação | Concentração, até 1 minuto | Pessoal (15 pés) | Radiante |
-| Divine Shield | 4º | Abjuração | V | Reação* | 1 rodada | Pessoal | — |
-| Guided Prayer | 3º | Evocação | V | Reação* | Instantânea | Pessoal | — |
-| Explosive Trap | 5º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés (20 pés) | Salvaguarda de Destreza; fogo |
-| Freezing Trap | 1º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés | Salvaguarda de Constituição; Restrito |
-| Serpent Sting | 3º | Necromancia | V | Ação bônus* | 1 minuto | Pessoal | Salvaguarda de Constituição; veneno |
-| Combustion | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (5 pés) | Fogo |
-| Flurry | 3º | Evocação | V, S | 1 ação | Instantânea | 120 pés | Ataque à distância; frio |
-| Frost Nova | 1º | Evocação | V, S | 1 ação | Instantânea | Pessoal (15 pés) | Salvaguarda de Constituição; frio |
-| Mass Polymorph | 9º | Transmutação | V, S, M | 1 ação | Concentração, até 1 hora | 120 pés | Salvaguarda de Sabedoria; controle |
-| Curse of Agony | 2º | Necromancia | V, S | 1 ação | 1 minuto | 30 pés | Salvaguarda de Constituição; psíquico |
-| Hand of Gul'dan | 3º | Conjuração | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
-| Rain of Fire | 3º | Evocação | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
-
+| Classe/lista | Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito listado |
+|---|---|---:|---|---|---|---|---|---|
+| Evoker/Sorcerer | Azure Strike | 1º | Evocação | V, S | 1 ação | 1 rodada | 60 pés | Ataque à distância; força |
+| Evoker/Sorcerer | Ebon Might | 1º | Transmutação | V, S | 1 ação | Instantânea | Pessoal (10 pés) | Força |
+| Evoker/Sorcerer | Living Flame | 1º | Evocação | V | 1 ação | Instantânea | 60 pés | Ataque à distância; fogo |
+| Evoker/Sorcerer | Dream Breath | 2º | Abjuração | V, S | 1 ação | Instantânea | Pessoal (15 pés) | — |
+| Evoker/Sorcerer | Eruption | 2º | Evocação | V, S | 1 ação | Instantânea | 60 pés (20 pés) | Salvaguarda de Destreza; fogo |
+| Evoker/Sorcerer | Blistering Scales | 3º | Transmutação | V, S, M | Ação bônus | Concentração, até 1 minuto | 30 pés | Fogo |
+| Evoker/Sorcerer | Emerald Blossom | 3º | Conjuração | V, S | Ação bônus | Concentração, até 1 minuto | 60 pés (10 pés) | — |
+| Evoker/Sorcerer | Breath of Eons | 4º | Abjuração | V, S | 1 ação | Concentração, até 1 minuto | Pessoal | Força |
+| Evoker/Sorcerer | Emberstorm | 4º | Evocação | V, S | 1 ação | Instantânea | 60 pés (20 pés) | Salvaguarda de Constituição; fogo |
+| Evoker/Sorcerer | Time Dilation | 4º | Abjuração | V, S | Reação* | Instantânea | 60 pés | Todos (...) |
+| Evoker/Sorcerer | Upheaval | 4º | Evocação | V, S | 1 ação | Instantânea | 90 pés (20 pés*) | Salvaguarda de Destreza; contundente (...) |
+| Evoker/Sorcerer | Dream Flight | 5º | Abjuração | V, S | 1 ação | Concentração, até 1 minuto | Pessoal | — |
+| Evoker/Sorcerer | Rescue | 5º | Conjuração | V | Ação bônus | Instantânea | 120 pés | — |
+| Evoker/Sorcerer | Shattering Star | 5º | Evocação | V, S | 1 ação | Instantânea | 90 pés | Ataque à distância; força |
+| Evoker/Sorcerer | Azure Sweep | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (30 pés) | Salvaguarda de Constituição; força |
+| Evoker/Sorcerer | Lay Waste | 7º | Evocação | V | 1 ação | Instantânea | Pessoal (120 pés*) | Salvaguarda de Destreza; fogo |
+| Druid | Wrath | Truque | Evocação | V, S | 1 ação | Instantânea | 60 pés | Ataque à distância; elétrico |
+| Druid | Moonfire | 1º | Evocação | V | Ação bônus | 1 rodada | 60 pés | Salvaguarda de Destreza; radiante (...) |
+| Druid | Feral Prowl | 2º | Transmutação | V | Ação bônus | 1 minuto | Pessoal | Invisível |
+| Druid | Roar of Ursoc | 2º | Transmutação | V | Ação bônus | 1 rodada | Pessoal | — |
+| Druid | Regrowth | 3º | Abjuração | V | 1 ação | Concentração, até 1 minuto | 120 pés | — |
+| Druid | Starfall | 4º | Evocação | V, S, M | 1 ação | 1 rodada | 120 pés (área indicada no índice) | Salvaguarda de Destreza; radiante |
+| Druid | Innervate | 5º | Transmutação | V | 1 ação | Instantânea | 30 pés | — |
+| Druid | Tranquility | 6º | Abjuração | V | 1 ação | Concentração, até 1 minuto | Pessoal (60 pés) | — |
+| Druid | Tree of Life | 8º | Transmutação | V, S | Ação bônus | 1 minuto | Pessoal | — |
+| Cleric | Shadow Word: Pain | 1º | Necromancia | V | 1 ação | 1 minuto | 60 pés | Salvaguarda de Sabedoria; psíquico |
+| Cleric | Prayer of Mending | 3º | Abjuração | V, M | 1 ação | 1 minuto | 60 pés | — |
+| Cleric | Holy Nova | 4º | Evocação | V | 1 ação | Instantânea | Pessoal (30 pés) | Salvaguarda de Constituição; radiante |
+| Cleric | Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
+| Cleric | Void Eruption | 6º | Necromancia | V | Ação bônus | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Constituição; necrótico |
+| Cleric | Apotheosis | 9º | Transmutação | V | Ação bônus | 1 minuto | Pessoal | — |
+| Paladin | Consecration | 2º | Evocação | V | 1 ação | Concentração, até 1 minuto | Pessoal (15 pés) | Radiante |
+| Paladin | Guided Prayer | 3º | Evocação | V | Reação* | Instantânea | Pessoal | — |
+| Paladin | Divine Shield | 4º | Abjuração | V | Reação* | 1 rodada | Pessoal | — |
+| Ranger | Freezing Trap | 1º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés | Salvaguarda de Constituição; Restrito |
+| Ranger | Serpent Sting | 3º | Necromancia | V | Ação bônus* | 1 minuto | Pessoal | Salvaguarda de Constituição; veneno |
+| Ranger | Explosive Trap | 5º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés (20 pés) | Salvaguarda de Destreza; fogo |
+| Wizard | Frost Nova | 1º | Evocação | V, S | 1 ação | Instantânea | Pessoal (15 pés) | Salvaguarda de Constituição; frio |
+| Wizard | Flurry | 3º | Evocação | V, S | 1 ação | Instantânea | 120 pés | Ataque à distância; frio |
+| Wizard | Combustion | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (5 pés) | Fogo |
+| Wizard* | Mass Polymorph | 9º | Transmutação | V, S, M | 1 ação | Concentração, até 1 hora | 120 pés | Salvaguarda de Sabedoria; controle |
+| Warlock | Curse of Agony | 2º | Necromancia | V, S | 1 ação | 1 minuto | 30 pés | Salvaguarda de Constituição; psíquico |
+| Warlock | Hand of Gul'dan | 3º | Conjuração | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
+| Warlock | Rain of Fire | 3º | Evocação | V, S | 1 ação | Concentração, até 1 minuto | 120 pés (20 pés) | Salvaguarda de Destreza; fogo |
 ### Fonte e limites
 
 - D&D Beyond — índice de magias de Feiticeiro (inclui entradas da lista de Evoker): https://www.dndbeyond.com/spells/class/6-sorcerer
@@ -1308,11 +1322,11 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 - D&D Beyond — índice de magias de Mago: https://www.dndbeyond.com/spells/class/8-wizard
 - D&D Beyond — índice de magias de Bruxo: https://www.dndbeyond.com/spells/class/7-warlock
 - D&D Beyond — índice geral de magias (inclui a ficha indexada de Mass Polymorph): https://www.dndbeyond.com/spells
-- A listagem pública é suficiente para confirmar esses metadados resumidos, mas não fornece o texto integral das descrições em todas as fichas. A abertura de fichas individuais redireciona ao produto e apresenta restrição de acesso do site. Não contornar a restrição nem preencher regras não exibidas.
-- Os valores originais do site são mantidos em pés nesta tabela para evitar arredondamento e confusão de área/raio. A coluna de efeito representa somente a categoria curta do índice, não a regra completa da magia.
-- Os asteriscos em Reação* e Ação bônus* foram preservados como aparecem no índice; a linha resumida não expõe a condição associada, portanto ela não foi interpretada. A duração de Starfall foi corrigida para 1 rodada, conforme o índice público.
-- Nenhuma das 29 entradas da tabela foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
-
+- Os sete índices públicos agora permitem conferir os metadados resumidos das 44 entradas candidatas das listas de classe. Isso é cobertura de metadados do índice, não revisão de regra integral.
+- Asteriscos em Reação*, Ação bônus* e medidas com asterisco foram preservados tal como exibidos; o índice resumido não explica as condições associadas, então elas não foram interpretadas.
+- Mass Polymorph consta no índice geral como 9º círculo, mas não foi localizado na lista padrão de Wizard durante esta conferência. A linha “Wizard*” registra apenas a associação do inventário secundário, não disponibilidade confirmada na lista comum.
+- Os valores de alcance permanecem em pés; categorias como “Todos (...)” e descrições com reticências foram preservadas como aparecem no índice, sem expandi-las.
+- Nenhuma das 44 entradas da tabela foi adicionada ao Kotlin com base apenas nesses metadados. As duas entradas élficas adicionais são tratadas separadamente acima; texto integral, gatilhos, alvos, exceções e progressão ainda precisam de fonte licenciada.
 
 ### Resultado da conferência de páginas por classe
 
