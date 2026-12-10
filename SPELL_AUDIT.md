@@ -1196,3 +1196,8 @@ O workflow passa a proteger o alias, a classe, a área, o dano e a regra de sil�
 ## 29. Aliases originais das magias XGE — 9 de dezembro de 2026
 
 Foram adicionados títulos em inglês pesquisáveis para as 94 magias XGE presentes no catálogo. Os rótulos em português existentes foram preservados. A fonte de conferência dos nomes é a lista de magias e o capítulo 3 de *Xanathar's Guide to Everything*, disponível no índice oficial de D&D Beyond. A implementação usa o campo `englishName`, que participa do filtro de pesquisa e é mostrado abaixo do título da magia. O workflow verifica a cobertura exata de 94 IDs XGE no mapa canônico.
+
+
+## 30. Sopro de Dragão — lacuna final da lista XGE (9 de dezembro de 2026)
+
+A comparação da lista XGE revelou 94 registros suplementares XGE, mas a lista do livro contém 95 magias. *Dragon's Breath* (Sopro de Dragão, p. 154) estava presente somente na biblioteca 2024 com ID `55-sopro`. Foi incluído o registro distinto de 2014 com ID `5e-sopro-de-dragao`, fonte XGE, ação para exalar, cone de 4,5 m, 3d6 de um dos cinco tipos de dano, salvaguarda de Destreza e +1d6 por nível do espaço acima do 2º. A ficha 2024 permanece separada e usa Ação Mágica para a exalação.
