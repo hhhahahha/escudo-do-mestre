@@ -520,8 +520,8 @@ jobs:
           component_block = source[component_start:component_end]
           component_pairs = re.findall(r'"(supp-[^"]+)" to "([^"]+)"', component_block)
           component_ids = {spell_id for spell_id, _ in component_pairs}
-          if len(component_pairs) != 91 or len(component_ids) != 91:
-              raise SystemExit(f"Esperadas 91 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
+          if len(component_pairs) != 93 or len(component_ids) != 93:
+              raise SystemExit(f"Esperadas 93 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente suplementar genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
