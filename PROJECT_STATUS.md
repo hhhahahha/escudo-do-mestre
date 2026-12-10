@@ -441,3 +441,6 @@ Ajuste posterior: a falha da CI foi localizada em uma assertion textual excessiv
 ## Revisão de Catapulta — 10 de dezembro de 2026
 
 Corrigida a fonte bibliográfica (Elemental Evil Player's Companion, não XGE), completados dano, teste de Destreza, peso, trajetória e interação com objetos/superfícies. Corrigida a progressão de níveis superiores para +5 lb no peso máximo e +1d8 de dano por espaço acima do 1º. O ID histórico foi preservado por compatibilidade. A CI recebeu assertions para fonte, classes, dano e progressão.
+
+
+Ajuste de precisão: conversão de 1–5 lb para aproximadamente 0,45–2,27 kg e incremento de 5 lb para aproximadamente 2,27 kg por espaço superior.

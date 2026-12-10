@@ -648,3 +648,6 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir a assertion de componentes de Criar Mortos-Vivos para refletir os dois potes de argila.
 - [x] Adicionar assertions de CI para fonte, classes, dano e progressão de Catapulta.
 - [ ] Confirmar auditoria estática e compilação Android no novo head.
+
+
+- [x] Refinar conversões imperiais de Catapulta para valores métricos precisos (0,45–2,27 kg; +2,27 kg por espaço).

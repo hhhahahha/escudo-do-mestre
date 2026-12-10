@@ -1375,3 +1375,6 @@ A primeira execução após a revisão falhou na etapa de auditoria estática po
 A entrada `supp-xge-catapult` foi corrigida. A magia não é de *Xanathar's Guide to Everything*: sua fonte é *Elemental Evil Player's Companion*. O ID foi mantido para preservar referências internas existentes. Foram completados o peso do objeto (1–5 lb, aproximadamente 0,5–2,5 kg), a exigência de não estar vestido ou carregado, o trajeto em linha reta de até 90 ft (27 m), a interrupção ao atingir uma superfície sólida, o teste de Destreza e o dano de 3d8 contundente tanto ao objeto quanto ao que ele atingir. A progressão foi corrigida: cada espaço acima do 1º aumenta o peso máximo em 5 lb (aprox. 2,5 kg) e o dano em 1d8. Classes registradas: Feiticeiro, Mago e Artífice.
 
 Fonte: [D&D Beyond — Catapult, Elemental Evil Player's Companion](https://www.dndbeyond.com/spells/2372-catapult).
+
+
+A conversão das unidades imperiais foi refinada para maior precisão: 1–5 lb corresponde aproximadamente a 0,45–2,27 kg, e cada espaço superior acrescenta aproximadamente 2,27 kg ao peso máximo.
