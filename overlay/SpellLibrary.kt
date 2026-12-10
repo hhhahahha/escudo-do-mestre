@@ -543,11 +543,11 @@ private val supplementClassOverrides = mapOf(
     "supp-egw-pulsewave" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-ravenousvoid" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-sappingsting" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-sappingsting" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-temporalshunt" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-tetheressence" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-tetheressence" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-timeravage" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
-    "supp-egw-wristpocket" to "Mago (Dunamancia; outras classes com aprovação do Mestre)",
+    "supp-egw-wristpocket" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
 
     // Fizban's Treasury of Dragons
     "supp-ftd-ashardalonsstride" to "Artífice, Patrulheiro, Feiticeiro, Mago",
