@@ -1216,3 +1216,8 @@ A auditoria comparou 230 IDs suplementares únicos com 230 pares de nomes PT-BR/
 ## 33. Servo Homúnculo — bloco escalável da publicação de 2025 (10 de dezembro de 2026)
 
 A entrada `supp-efa-homunculusservant` estava resumida e não apresentava o bloco de estatísticas próprio. Foi completada com a regra do componente consumido, substituição de homúnculo anterior, descrição de aparência, escalonamento por nível do espaço e bloco com CA 13, PV 5 + 5 por nível, deslocamentos, atributos, imunidades, sentidos, telepatia, Evasão, Vínculo Mágico, Golpe de Força e Canalizar Magia. A implementação refere-se à magia publicada em *Eberron: Forge of the Artificer* (2025), não à infusão homônima de *Eberron: Rising from the Last War* (2019).
+
+
+## 34. Invocar Espírito Dracônico — bloco completo (10 de dezembro de 2026)
+
+A entrada `supp-ftd-summondraconicspirit` recebeu o bloco de estatísticas do livro *Fizban's Treasury of Dragons*: CA 14 + nível da magia, PV 50 + 10 por espaço acima do 5º, deslocamentos, atributos, resistências distintas por família dracônica, imunidades, sentidos, idiomas, Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro. A implementação usa as regras da versão publicada do livro e não a versão preliminar de Unearthed Arcana.
