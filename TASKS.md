@@ -402,3 +402,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Corrigir a verificação para exigir duração de 1 minuto sem Concentração.
 - [x] Manter intacto o registro mecânico da magia.
 - [ ] Reexecutar a auditoria e continuar com build/assinatura caso a etapa estática passe.
+
+
+## Rodada 22 — aliases pesquisáveis de Xanathar's Guide to Everything (9 de dezembro de 2026)
+
+- [x] Associar os títulos originais em inglês às 94 magias XGE do catálogo.
+- [x] Preservar os nomes em português já publicados na interface.
+- [x] Confirmar que a pesquisa usa o campo `englishName` e que o nome original também aparece na ficha.
+- [x] Acrescentar uma assertion para exigir os 94 aliases XGE e impedir lacunas ou repetições no mapa canônico.
+- [ ] Reexecutar CI Android após a atualização do catálogo.
