@@ -574,13 +574,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 ## Rodada 41 — preservar reedições com mudanças mecânicas em Arcana Unleashed (10 de dezembro de 2026)
 
-- [x] Identificar seis pares de magias que foram reeditadas em Arcana Unleashed com alterações reais de regra: Sesta Mágica, Drenar Vitalidade, Dragão Ilusório, Inundação de Energia Negativa, Palavra de Poder: Dor e Murchar e Florescer.
-- [x] Manter os 12 IDs separados na chave de deduplicação, impedindo que a ficha de uma fonte esconda a versão de outra.
-- [x] Exibir a fonte dessas variantes já na ficha recolhida, para distinguir as duas versões pelo nome e pela origem.
+- [x] Identificar cinco pares de magias que foram reeditadas em Arcana Unleashed com alterações reais de regra: Drenar Vitalidade, Dragão Ilusório, Inundação de Energia Negativa, Palavra de Poder: Dor e Murchar e Florescer.
+- [x] Manter os 10 IDs das cinco duplas separados na chave de deduplicação, impedindo que a ficha de uma fonte esconda a versão de outra.
+- [x] Exibir a fonte dessas cinco duplas já na ficha recolhida, para distinguir as duas versões pelo nome e pela origem.
 - [x] Completar Dragão Ilusório AU com o efeito de soltar objetos ao ficar Amedrontado, sopro de 6d6, cone de 18 m, salvaguardas e reconhecimento da ilusão.
-- [x] Preservar as progressões específicas de Sesta Mágica e Drenar Vitalidade de Arcana Unleashed.
+- [x] Consolidar Sesta Mágica, pois a progressão de alvos já existe em XGE e AU; incluir Artífice no mapeamento XGE, preservar a fonte combinada e completar o componente material (uma pitada de areia) nas duas entradas. Preservar a progressão atualizada de Drenar Vitalidade AU.
 - [x] Manter Invulnerabilidade unificada, pois a versão AU não altera a mecânica da versão XGE.
 - [x] Manter Lâmina do Desastre com preferência explícita pela ficha 2024 de Forgotten Realms: Heroes of Faerûn no catálogo 5.5e.
-- [x] Incluir assertions da CI para as seis duplas de variantes e detalhes do Dragão Ilusório AU.
-- [x] Revalidar a estrutura completa: 953 declarações/953 IDs únicos; 496 aliases sem repetição; 230/230 suplementos com alias; 94/94 XGE com regras e classes individuais; 91 componentes materiais; 92 progressões; nenhum campo obrigatório vazio.
+- [x] Incluir assertions da CI para as cinco duplas de variantes, a consolidação de Sesta Mágica e os detalhes do Dragão Ilusório AU.
+- [x] Revalidar a estrutura completa: 953 declarações/953 IDs únicos; 496 aliases sem repetição; 230/230 suplementos com alias; 94/94 XGE com regras e classes individuais; 93 componentes materiais; 92 progressões; nenhum campo obrigatório vazio.
 - [ ] Concluir CI Android no head mais recente, incluindo compilação, assinatura e empacotamento.
