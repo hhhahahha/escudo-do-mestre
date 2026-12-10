@@ -1253,3 +1253,27 @@ Foram acrescentados 30 componentes verificados além da tabela XGE: 12 entradas 
 ## 38. Componentes materiais de BMT, Strixhaven e Lost Laboratory — 10 de dezembro de 2026
 
 Foram adicionados cinco componentes verificados: os três de *The Book of Many Things*, o de *Wither and Bloom* em *Strixhaven: A Curriculum of Chaos* e o de *Galder's Tower* em *Lost Laboratory of Kwalish*. O teste de integridade da tabela de componentes foi atualizado para exigir 66 entradas distintas.
+
+## 39. Harmonização das variantes 5.5e e aliases alternativos — 9 de dezembro de 2026
+A revisão individual dos grupos com nomes repetidos encontrou registros antigos que seriam ocultados pela deduplicação por nome, mas ainda continham metadados divergentes. As correções preservam os IDs e mantêm as edições separadas.
+
+- **Bolha Ácida (2024):** a área continua sendo uma esfera de 1,5 m de raio, mas a regra foi corrigida para atingir todas as criaturas dentro dela. Cada criatura realiza seu próprio teste de Destreza e sofre 1d6 de dano ácido em falha. A ficha anterior limitava indevidamente a escolha a uma ou duas criaturas, regra que pertence à versão 2014.
+- **Borrifo Ácido (2014):** permanece com a regra própria da edição 2014: escolher uma criatura ou duas criaturas visíveis a até 1,5 m uma da outra; cada alvo realiza seu próprio teste de Destreza. Foi adicionado o alias original *Acid Splash* à ficha 2014, mantendo *Bolha Ácida* como o nome 2024.
+- **Fogo das Fadas (2024):** a ficha alternativa agora registra Bardo e Druida, em vez de somente Druida.
+- **Luz do Dia (2024):** a ficha alternativa agora registra as cinco classes da fonte: Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro. A descrição também contempla a conjuração em um ponto no alcance ou em um objeto, com a regra da luz solar e da dissipação de Escuridão.
+
+Foram acrescentados aliases em inglês e nomes PT-BR para 41 IDs alternativos, incluindo os registros de Detectar Magia, Boca Encantada, Relâmpago, Perdição, Visão no Escuro, Círculo da Morte, Dedo da Morte, Palavras de Poder, Parar o Tempo, Sinal de Esperança, Comunhão com a Natureza, Bordão Místico, Sexto Sentido e Borrifo Ácido. O mapa de aliases passa por uma assertion que exige os IDs alternativos e falha diante de chaves repetidas.
+
+### Integridade atual do catálogo
+
+- **953** declarações estáticas nos construtores `s(...)`, `sp(...)`, `spell(...)` e `LibrarySpell(...)`.
+- **953** IDs únicos, sem declarações duplicadas.
+- **230/230** registros suplementares com alias em inglês.
+- **94/94** magias XGE com regra mecânica individualizada e mapeamento de classes.
+- **66** componentes materiais suplementares especificados.
+- **92** regras individualizadas de progressão em espaços superiores.
+- Nenhum dos 953 registros apresenta lacuna nos campos obrigatórios de nome, escola, tempo de conjuração, alcance, componentes, duração, classes ou descrição.
+
+Fontes de conferência: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), especialmente *Acid Splash*, *Faerie Fire*, *Darkvision* e *Daylight*; [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), para *Acid Splash* 2014.
+
+A execução Android **#520** concluiu com compilação, verificação da assinatura e empacotamento bem-sucedidos em um commit anterior à harmonização destas variantes e aliases. O head atual ainda precisa de uma execução CI completa; esta rodada não foi integrada à `main`.
