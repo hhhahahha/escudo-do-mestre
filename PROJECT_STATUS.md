@@ -294,3 +294,8 @@ Não integrar na `main` até obter CI real aprovada e completar testes funcionai
 ## Atualização — metadados de Dunamancia (9 de dezembro de 2026)
 
 A branch de validação acrescenta os aliases originais em inglês às 15 magias de *Explorer's Guide to Wildemount*, elevando o mapa canônico de 291 para 306 pares inglês/PT-BR. O rótulo da subclasse de Estrela Negra foi corrigido para “Graviturgista”. As regras mecânicas completas já estavam presentes no helper; esta rodada também protege alias, classe, área, dano e silêncio com verificações do workflow. A compilação Android após este commit ainda precisa ser confirmada.
+
+
+## Correção do workflow Android — 9 de dezembro de 2026
+
+A execução após a rodada de metadados falhou antes de criar qualquer job. A inspeção encontrou duas cópias extras de etapas e fragmentos soltos após o primeiro fluxo completo. A branch foi corrigida para manter uma única definição de workflow, um job de build e uma sequência de assinatura, compilação, verificação e empacotamento. As verificações novas de Estrela Negra permanecem no fluxo. A correção precisa de nova execução CI para confirmar a validação.
