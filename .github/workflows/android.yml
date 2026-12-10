@@ -159,6 +159,10 @@ jobs:
           grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
           grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
           grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
+          grep -Fq '"5e-sopro-de-dragao", "Sopro de Dragão", 2, "Transmutação", "1 ação bônus", "Toque"' "$SPELLS" || { echo "::error::Versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq '"5e-sopro-de-dragao" to ("Dragon' "$SPELLS" || { echo "::error::Alias inglês da versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'A criatura tocada, e não o conjurador, usa sua ação para exalar a energia.' "$SPELLS" || { echo "::error::Regra de ação da versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'A criatura tocada pode realizar a Ação Mágica para exalar o elemento escolhido' "$SPELLS" || { echo "::error::Ação Mágica da versão 2024 de Sopro de Dragão ausente"; exit 1; }
           # Exigir os nove blocos de estatísticas das magias de invocação de Tasha.
           for spell_id in supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Bloco de estatísticas da invocação ausente: $spell_id"; exit 1; }
