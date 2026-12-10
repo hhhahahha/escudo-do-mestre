@@ -1144,36 +1144,48 @@ jobs:
           python3 - "$SPELLS" <<'PY'
           from collections import Counter
           from pathlib import Path
-          import re
           import sys
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          records = re.findall(
-              r'\\bs\\("(supp-wow-[a-z0-9]+)",\\s*"([^"]+)",\\s*"([^"]+)",\\s*(\\d+),',
-              source,
-          )
-          ids = [row[0] for row in records]
-          if len(records) != 69 or len(set(ids)) != 69:
+          wow_lines = [
+              line.strip()
+              for line in source.splitlines()
+              if line.strip().startswith('s("supp-wow-')
+          ]
+          ids = [line.split('"', 2)[1] for line in wow_lines]
+          if len(wow_lines) != 69 or len(set(ids)) != 69:
               raise SystemExit(
                   f"::error::World of Warcraft: esperados 69 registros/IDs únicos; "
-                  f"encontrados {len(records)} registros e {len(set(ids))} IDs."
+                  f"encontrados {len(wow_lines)} registros e {len(set(ids))} IDs."
               )
 
+          levels = []
+          for line in wow_lines:
+              parts = line.split(",", 4)
+              if len(parts) < 5:
+                  raise SystemExit(f"::error::Registro WoW malformado: {line}")
+              levels.append(int(parts[3].strip()))
           expected_levels = {0: 2, 1: 17, 2: 11, 3: 14, 4: 10, 5: 8, 6: 3, 7: 1, 8: 1, 9: 2}
-          actual_levels = Counter(int(row[3]) for row in records)
-          if dict(actual_levels) != expected_levels:
+          actual_levels = dict(Counter(levels))
+          if actual_levels != expected_levels:
               raise SystemExit(
-                  f"::error::Distribuição de círculos WoW divergente: {dict(actual_levels)}"
+                  f"::error::Distribuição de círculos WoW divergente: {actual_levels}"
               )
 
           alias_start = source.find("private val canonicalPtBrSpellNames")
           alias_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", alias_start)
           if alias_start < 0 or alias_end < 0:
               raise SystemExit("::error::Mapa de aliases canônicos não encontrado.")
-          aliases = re.findall(r'"(supp-wow-[^"]+)"\\s+to\\s+\\(', source[alias_start:alias_end])
-          if len(aliases) != 69 or len(set(aliases)) != 69:
+          alias_lines = [
+              line.strip()
+              for line in source[alias_start:alias_end].splitlines()
+              if '"supp-wow-' in line and ' to (' in line
+          ]
+          alias_ids = [line.split('"', 2)[1] for line in alias_lines]
+          if len(alias_ids) != 69 or len(set(alias_ids)) != 69:
               raise SystemExit(
-                  f"::error::Aliases WoW: esperados 69/69; encontrados {len(aliases)}/{len(set(aliases))}."
+                  f"::error::Aliases WoW: esperados 69/69; encontrados "
+                  f"{len(alias_ids)}/{len(set(alias_ids))}."
               )
 
           for required in (
