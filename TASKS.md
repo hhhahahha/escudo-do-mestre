@@ -545,3 +545,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Ajustar a busca do mapa `canonicalPtBrSpellNames` para aceitar a declaração com tipagem explícita.
 - [x] Preservar a verificação de IDs duplicados e aliases.
 - [ ] Confirmar CI estática, build Android e assinatura no novo head.
+
+
+## Correção da validação de componentes — 10 de dezembro de 2026
+
+- [x] Ampliar o padrão do teste para IDs `supp-*`, não somente `supp-xge-*`.
+- [x] Exigir 66 pares e 66 IDs únicos na tabela de componentes.
+- [x] Manter a proibição de valores materiais genéricos sem especificação.
+- [ ] Confirmar CI estática e build Android no head atualizado.
