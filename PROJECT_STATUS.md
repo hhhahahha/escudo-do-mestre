@@ -359,3 +359,8 @@ O commit está sendo submetido à CI Android. Compilação, assinatura e empacot
 ## Componentes específicos de XGE — 10 de dezembro de 2026
 
 Foram preenchidos 31 componentes materiais anteriormente representados apenas por `V, S, M`. A tabela separada preserva o tipo de componente e descreve o objeto exigido, custo mínimo e consumo quando aplicável. Exemplos: prata em pó consumida de Cerimônia, materiais e punhal valioso de Criar Homúnculo, pingente solar de Aurora, adamantina consumida de Invulnerabilidade, diamante consumido de Fortaleza Imponente e gaiola de prata de Cárcere da Alma. O workflow verifica a cobertura exata dos 31 IDs e bloqueia o retorno do marcador genérico.
+
+
+## Componentes de suplementos adicionais — 10 de dezembro de 2026
+
+A tabela de componentes específicos cresceu de 31 para 61 entradas. Foram adicionados materiais de 12 magias de *Tasha's Cauldron of Everything*, nove de *Explorer's Guide to Wildemount*, três de *Fizban's Treasury of Dragons*, além de *Incite Greed*, *Create Spelljamming Helm*, *Borrowed Knowledge*, *Create Magen* e duas magias de Planescape. Componentes caros ou consumidos são explicitados, incluindo pérola de 100 PO, pó de ouro de 25 PO, cordão de platina de 250 PO, ampulheta de 5.000 PO, haste de cristal de 5.000 PO e chave de portal quebrada consumida. A CI agora exige 61 IDs distintos na tabela e rejeita componentes materiais genéricos.
