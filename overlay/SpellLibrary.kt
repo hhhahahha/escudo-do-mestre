@@ -3437,7 +3437,7 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
             "1 ação", "18 m", "S", "Concentração, até 1 minuto", "Patrulheiro",
             "Uma armadilha invisível explode quando uma criatura se aproxima.",
             "Armadilha em um ponto no chão; explosão em esfera de 6 m de raio", "8d6 de fogo", "Destreza",
-            mechanics = "Uma armadilha invisível e intangível surge no chão no ponto escolhido. A primeira criatura que se aproximar a até 1,5 m a ativa, encerrando a magia. Cada criatura na esfera faz um teste de resistência de Destreza; em falha, sofre 8d6 de dano de fogo e, se for de tamanho Grande ou menor, é empurrada 6 m diretamente para longe da armadilha."),
+            mechanics = "Uma armadilha invisível e intangível surge no chão no ponto escolhido. A primeira criatura que se aproximar a até 1,5 m a ativa, encerrando a magia. Cada criatura na esfera faz um teste de resistência de Destreza; em falha, sofre 8d6 de dano de fogo e, se for de tamanho Enorme ou menor, é empurrada 6 m diretamente para longe da armadilha."),
         s("supp-wow-innervate", "Estimular", "Innervate", 5, "Transmutação",
             "1 ação", "9 m", "V", "Instantânea", "Druida",
             "Você concede a uma criatura uma reserva temporária de poder mágico.",
@@ -3461,10 +3461,10 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
         s("supp-wow-voideruption", "Erupção do Vazio", "Void Eruption", 5, "Necromancia",
             "1 ação bônus", "36 m", "V", "Concentração, até 1 minuto", "Clérigo",
             "Energia do Vazio explode em uma área e transforma você em uma forma sombria.",
-            "Esfera de 6 m de raio", "5d6 necrótico; Raio do Vazio causa 2d6 + modificador de conjuração",
+            "Esfera de 6 m de raio, centrada em um ponto à sua escolha dentro do alcance", "5d6 necrótico; Raio do Vazio causa 2d6 + modificador de conjuração",
             save = "Constituição",
             attack = "Ataque mágico à distância como ação bônus",
-            mechanics = "Cada criatura na esfera faz um teste de resistência de Constituição, sofrendo 5d6 de dano necrótico em falha ou metade em sucesso. Você assume uma forma do Vazio pela duração. Como ação bônus em seus turnos, pode lançar um Raio do Vazio contra uma criatura a até 18 m; faça um ataque mágico à distância, causando 2d6 + seu modificador de habilidade de conjuração de dano necrótico em um acerto. Enquanto estiver em penumbra ou escuridão, você tem a condição Invisível."),
+            mechanics = "Energia sombria do Vazio explode em uma esfera de 6 m de raio centrada em um ponto à sua escolha dentro do alcance. Cada criatura na esfera faz um teste de resistência de Constituição, sofrendo 5d6 de dano necrótico em falha ou metade em sucesso. Você assume uma forma do Vazio pela duração. Como ação bônus em seus turnos, pode lançar um Raio do Vazio contra uma criatura a até 18 m; faça um ataque mágico à distância, causando 2d6 + seu modificador de habilidade de conjuração de dano necrótico em um acerto. Enquanto estiver em penumbra ou escuridão, você tem a condição Invisível."),
 
         // 6º círculo
         s("supp-wow-azuresweep", "Varredura Azul", "Azure Sweep", 6, "Evocação",
