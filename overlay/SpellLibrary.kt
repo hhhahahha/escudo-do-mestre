@@ -723,6 +723,11 @@ private val verifiedSupplementComponents = mapOf(
     "supp-idrotf-createmagen" to "V, S, M (um frasco de mercúrio de 500 PO e um boneco humano em tamanho real, ambos consumidos; uma haste de cristal intrincada de pelo menos 1.500 PO, não consumida)",
     "supp-sato-gateseal" to "V, S, M (uma chave de portal quebrada, consumida)",
     "supp-sato-warpsense" to "V, S, M (uma folha de videira-navalha)",
+    "supp-bmt-antagonize" to "V, S, M (uma carta de baralho que represente um ladino)",
+    "supp-bmt-spiritofdeath" to "V, S, M (uma carta de baralho dourada, de pelo menos 400 PO, que represente um avatar da Morte)",
+    "supp-bmt-sprayofcards" to "V, S, M (um baralho de cartas)",
+    "supp-scc-witherandbloom" to "V, S, M (uma videira murcha torcida em um laço)",
+    "supp-llk-galderstower" to "V, S, M (um fragmento de pedra, madeira ou outro material de construção)",
 )
 
 private val verifiedSupplementUpcasting = mapOf(
