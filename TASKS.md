@@ -434,3 +434,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Alterar a assertion para buscar o ID, nome, círculo e escola na linha em que são declarados, sem presumir que tempo e alcance estejam nessa mesma linha.
 - [x] Manter verificações separadas para alias inglês, ação da versão 2014 e Ação Mágica da versão 2024.
 - [ ] Confirmar CI verde após o ajuste.
+
+
+## Rodada 24 — completar aliases originais dos demais suplementos (10 de dezembro de 2026)
+
+- [x] Identificar as 54 magias suplementares que ainda não tinham título original em inglês no mapa canônico.
+- [x] Adicionar aliases para Tasha's Cauldron of Everything, Fizban's Treasury of Dragons, Guildmasters' Guide to Ravnica, Acquisitions Incorporated, Astral Adventurer's Guide, The Book of Many Things, Strixhaven, Icewind Dale, Lost Laboratory of Kwalish, Planescape e Eberron: Forge of the Artificer.
+- [x] Preservar todos os títulos em português da interface.
+- [x] Ampliar a assertion Python para exigir correspondência exata dos IDs dessas 54 entradas.
+- [ ] Confirmar CI Android, assinatura e artefatos no commit mais recente.
