@@ -3594,10 +3594,10 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
         spell(
             "5e-comando", "Comando", 1, "Encantamento", "1 ação", "18 m",
             "V", "1 rodada", "Clérigo, Paladino",
-            "Você pronuncia uma ordem curta e investe nela poder mágico, tentando obrigar uma criatura a obedecer imediatamente. A palavra precisa ser compreendida pelo alvo e indicar uma ação que ele possa executar, permitindo interromper uma ameaça ou criar uma abertura.",
-            save = "Sabedoria; em falha, o alvo cumpre a ordem em seu próximo turno.",
-            rules = "Ordens típicas incluem Aproximar-se, Largar, Fugir, Deitar ou Parar. A ordem não pode causar dano direto ao alvo.",
-            upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º."
+            "Você pronuncia uma ordem de uma palavra para uma criatura que possa ver no alcance. O alvo deve ser bem-sucedido em uma salvaguarda de Sabedoria ou seguirá o comando no próximo turno.",
+            save = "Sabedoria; em falha, o alvo segue a ordem no próximo turno.",
+            rules = "A magia não afeta Mortos-vivos, criaturas que não entendam o idioma do conjurador ou alvos para os quais a ordem seja diretamente nociva. Você pode dar uma ordem diferente dos exemplos; nesse caso, o Mestre determina o comportamento do alvo. Se ele não puder cumprir a ordem, a magia termina. Exemplos: Aproximar-se (move-se pela rota mais curta e direta até você, encerrando o turno ao chegar a 1,5 m); Largar (solta o que estiver segurando e encerra o turno); Fugir (usa o turno para se afastar pelo meio mais rápido disponível); Prostrar-se (fica Caído e encerra o turno); Parar (não se move nem realiza ações. Uma criatura voadora permanece no ar se conseguir; se precisar se mover para continuar voando, percorre apenas a distância mínima necessária).",
+            upcast = "Afeta uma criatura adicional por nível do espaço acima do 1º; as criaturas devem estar a até 9 m umas das outras quando escolhidas."
         ),
         spell(
             "5e-fogo-das-fadas", "Fogo das Fadas", 1, "Evocação", "1 ação", "18 m",
