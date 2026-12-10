@@ -799,13 +799,13 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-egw-fortunesfavor" -> result.copy(
             components = "V, S, M (pérola branca de valor mínimo de 100 PO, consumida)",
-            damageOrHealing = "Uma rolagem adicional de d20, escolhendo qual resultado usar",
             mechanics = "Você concede sorte latente a si mesmo ou a uma criatura voluntária que possa ver no alcance. Antes do fim da magia, o alvo pode encerrá-la em si mesmo para rolar um d20 adicional em uma jogada de ataque, teste de atributo ou teste de resistência e escolher qual dos dois resultados usar. Também pode fazê-lo quando uma jogada de ataque for feita contra ele, escolhendo entre o próprio d20 e o d20 do atacante. Se a rolagem original tiver Vantagem ou Desvantagem, isso é aplicado antes de rolar o d20 adicional."
         )
         "supp-egw-giftofalacrity" -> result.copy(
             mechanics = "Você toca uma criatura voluntária. Durante 8 horas, ela soma 1d8 às próprias rolagens de iniciativa."
         )
         "supp-egw-gravityfissure" -> result.copy(
+            range = "Pessoal (linha de 30 m)",
             components = "V, S, M (um punhado de limalha de ferro)",
             areaOfEffect = "Linha de 30 m de comprimento e 1,5 m de largura, originada em você; faixa adicional de 3 m de cada lado",
             damageOrHealing = "8d8 de dano de força",
@@ -830,6 +830,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "A gravidade aumenta momentaneamente na esfera. Cada criatura na área quando a magia é conjurada faz um teste de resistência de Constituição. Em falha, sofre 2d8 de dano de força e tem seu deslocamento reduzido à metade até o fim do próximo turno. Em sucesso, sofre metade do dano e não tem o deslocamento reduzido. Até o início do seu próximo turno, mover ou apanhar um objeto na área que não esteja sendo vestido ou carregado exige sucesso em um teste de Força contra sua CD de magia."
         )
         "supp-egw-pulsewave" -> result.copy(
+            range = "Pessoal (cone de 9 m)",
             damageOrHealing = "6d6 de dano de força",
             savingThrow = "Constituição; sucesso reduz o dano à metade e evita o deslocamento forçado",
             mechanics = "Você cria uma pressão intensa em um cone de 9 m e escolhe se ela empurra ou puxa. Cada criatura na área faz um teste de resistência de Constituição. Em falha, sofre 6d6 de dano de força e é empurrada para longe de você ou puxada em sua direção por 4,5 m. Em sucesso, sofre metade do dano e não é deslocada. Objetos desprotegidos inteiramente no cone também são empurrados ou puxados por 4,5 m."
@@ -862,10 +863,11 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Com um movimento do pulso, você faz desaparecer um objeto que esteja em sua mão. Apenas você pode estar segurando o objeto no momento da conjuração, e ele não pode pesar mais de 2,3 kg. O objeto é transportado para um espaço extradimensional e permanece lá durante a magia. Enquanto ela durar, você pode usar uma ação para trazer o objeto de volta à sua mão livre ou devolvê-lo ao espaço extradimensional. Quando a magia termina, qualquer objeto que ainda esteja guardado aparece no seu espaço, aos seus pés."
         )
         "supp-egw-ravenousvoid" -> result.copy(
+            components = "V, S, M (uma pequena estrela de ferro com nove pontas)",
             areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
-            damageOrHealing = "5d10 de dano de energia (força)",
-            savingThrow = "Força",
-            mechanics = "Criaturas que começam o turno a até 30 m da esfera fazem teste de Força ou são puxadas em linha reta para o centro. Criaturas que entram na esfera pela primeira vez no turno ou começam o turno nela sofrem o dano e ficam impedidas. Uma criatura impedida pode gastar uma ação para tentar escapar com um teste de Força contra a CD da magia. Objetos não mágicos soltos são puxados para o centro; objetos não mágicos desprotegidos totalmente dentro da esfera são destruídos. Uma criatura reduzida a 0 PV pela magia é aniquilada, junto com seus itens não mágicos."
+            damageOrHealing = "5d10 de dano de força (ao entrar na esfera ou iniciar o turno nela)",
+            savingThrow = "Força (resiste à atração; não evita o dano dentro da esfera)",
+            mechanics = "Você cria uma esfera de força gravitacional destrutiva em um ponto que possa ver no alcance. A esfera e o espaço a até 30 m dela são Terreno Difícil. Objetos não mágicos inteiramente dentro dela são destruídos se não estiverem sendo vestidos ou carregados. Quando a esfera surge e no início de cada um dos seus turnos, objetos soltos a até 30 m são puxados para o centro. Uma criatura que comece o turno a até 30 m deve passar em um teste de Força ou é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo possível. Uma criatura que entre na esfera pela primeira vez em um turno ou comece o turno nela sofre 5d10 de dano de força e fica Contida enquanto permanecer na esfera; se ela estiver suspensa no ar, a criatura Contida paira dentro dela. Uma criatura pode usar uma ação para fazer um teste de Força contra sua CD de magia e encerrar essa condição em si mesma ou em outra criatura alcançável dentro da esfera. Uma criatura reduzida a 0 PV por esta magia é aniquilada, junto com os itens não mágicos que estiver vestindo ou carregando."
         )
         "supp-xge-lifetransference" -> result.copy(
             classes = "Clérigo, Mago",
