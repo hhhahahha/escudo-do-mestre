@@ -1,0 +1,153 @@
+# Auditoria dedicada — D&D: World of Warcraft Gameplay Expansion
+
+**Data:** 10 de dezembro de 2026  
+**Branch de trabalho:** `validation/wow-audit-reconciliation-2026-12-10`  
+**Branch-base:** `validation/supplement-audit-current-2026-12-09`  
+**Arquivo de catálogo:** `overlay/SpellLibrary.kt`  
+**Escopo desta rodada:** conciliação de cobertura por título, IDs e círculos; correção da classificação das duas magias de linhagem; criação de teste de regressão.  
+**Importante:** esta rodada **não declara concluída** a revisão mecânica de todas as 69 fichas.
+
+## Resultado executivo
+
+A contagem de 69 está agora reconciliada sem linhas fictícias:
+
+- A equipe de suporte do D&D Beyond declara que o livro contém **69 magias novas**.
+- O levantamento independente Dungeon Mister lista **67 magias das listas de classe** e discrimina a quantidade por círculo.
+- O catálogo público do D&D Beyond também lista **Arcane Pulse** e **Entropic Embrace**. A discussão específica sobre as novas magias identifica ambas na seção de magias das linhagens élficas.
+- A branch de integração contém exatamente **69 chamadas de registro `supp-wow-*` com 69 IDs distintos**: as 67 magias do levantamento de listas de classe mais as duas magias de linhagem.
+
+A diferença entre 67 e 69, portanto, não é preenchida por nomes inventados: são duas categorias de disponibilidade distintas. A soma por círculo no catálogo fica: 2 truques, 17 magias de 1º círculo, 11 de 2º, 14 de 3º, 10 de 4º, 8 de 5º, 3 de 6º, 1 de 7º, 1 de 8º e 2 de 9º, totalizando 69.
+
+## Evidências e grau de confiança
+
+| Questão | Evidência | Conclusão |
+|---|---|---|
+| Quantas magias o livro contém? | Publicação de suporte do D&D Beyond: 69 novas magias. | Confirmação oficial do total. |
+| Por que um guia independente conta 67? | Dungeon Mister detalha 67 magias distribuídas nas listas de classe e apresenta a distribuição por círculo. | É uma lista de magias de classe, não a cobertura integral das magias de linhagem. |
+| Quais duas completam o total? | O catálogo de magias do D&D Beyond exibe Arcane Pulse (truque) e Entropic Embrace (1º círculo); a discussão de D&D Beyond trata ambas como magias da seção Elf Spells. | Arcane Pulse e Entropic Embrace são as duas entradas de linhagem identificadas nesta reconciliação. |
+| O que é a versão WoW de Mass Polymorph? | A análise independente identifica Mass Polymorph como a única magia que retorna de uma edição anterior, com alterações em relação à versão de Xanathar. | Manter um registro WoW separado do registro XGE é correto. |
+
+**Limite das fontes:** o texto integral licenciado do livro não está disponível nas fontes públicas consultadas. Os índices e a análise externa permitem conferir presença, título e círculo; não substituem a comparação integral de alcance, componentes, duração, concentração, alvos, testes, ataques, efeitos, exceções e progressão.
+
+## Matriz de cobertura — 69 registros
+
+A coluna de classificação distingue as magias das listas de classe das duas magias de linhagem. “Título/nível reconciliado” não significa que a regra mecânica daquela ficha já foi validada contra o texto integral do livro.
+
+| Nº | ID interno | Círculo | Nome original | Nome PT-BR atual | Grupo | Status desta rodada |
+|---:|---|---:|---|---|---|---|
+| 1 | `supp-wow-arcanepulse` | Truque círculo | Arcane Pulse | Pulso Arcano | Linhagem | Título/nível reconciliado; mecânica pendente |
+| 2 | `supp-wow-wrath` | Truque círculo | Wrath | Ira | Classe | Título/nível reconciliado; mecânica pendente |
+| 3 | `supp-wow-azurestrike` | 1º círculo | Azure Strike | Golpe Azul | Classe | Título/nível reconciliado; mecânica pendente |
+| 4 | `supp-wow-chainsofice` | 1º círculo | Chains of Ice | Correntes de Gelo | Classe | Título/nível reconciliado; mecânica pendente |
+| 5 | `supp-wow-consumesoul` | 1º círculo | Consume Soul | Consumir Alma | Classe | Título/nível reconciliado; mecânica pendente |
+| 6 | `supp-wow-deathgrip` | 1º círculo | Death Grip | Aperto da Morte | Classe | Título/nível reconciliado; mecânica pendente |
+| 7 | `supp-wow-ebonmight` | 1º círculo | Ebon Might | Poder do Ébano | Classe | Título/nível reconciliado; mecânica pendente |
+| 8 | `supp-wow-entropicembrace` | 1º círculo | Entropic Embrace | Abraço Entrópico | Linhagem | Título/nível reconciliado; mecânica pendente |
+| 9 | `supp-wow-felrush` | 1º círculo | Fel Rush | Investida Vil | Classe | Título/nível reconciliado; mecânica pendente |
+| 10 | `supp-wow-freezingtrap` | 1º círculo | Freezing Trap | Armadilha Congelante | Classe | Título/nível reconciliado; mecânica pendente |
+| 11 | `supp-wow-frostnova` | 1º círculo | Frost Nova | Nova Gélida | Classe | Título/nível reconciliado; mecânica pendente |
+| 12 | `supp-wow-infernalstrike` | 1º círculo | Infernal Strike | Investida Infernal | Classe | Título/nível reconciliado; mecânica pendente |
+| 13 | `supp-wow-livingflame` | 1º círculo | Living Flame | Chama Viva | Classe | Título/nível reconciliado; mecânica pendente |
+| 14 | `supp-wow-moonfire` | 1º círculo | Moonfire | Fogo Lunar | Classe | Título/nível reconciliado; mecânica pendente |
+| 15 | `supp-wow-runestrike` | 1º círculo | Rune Strike | Golpe Rúnico | Classe | Título/nível reconciliado; mecânica pendente |
+| 16 | `supp-wow-scourgestrike` | 1º círculo | Scourge Strike | Golpe do Flagelo | Classe | Título/nível reconciliado; mecânica pendente |
+| 17 | `supp-wow-shadowwordpain` | 1º círculo | Shadow Word: Pain | Palavra Sombria: Dor | Classe | Título/nível reconciliado; mecânica pendente |
+| 18 | `supp-wow-throwglaive` | 1º círculo | Throw Glaive | Arremesso de Glaive | Classe | Título/nível reconciliado; mecânica pendente |
+| 19 | `supp-wow-vampiricblood` | 1º círculo | Vampiric Blood | Sangue Vampírico | Classe | Título/nível reconciliado; mecânica pendente |
+| 20 | `supp-wow-consecration` | 2º círculo | Consecration | Consagração | Classe | Título/nível reconciliado; mecânica pendente |
+| 21 | `supp-wow-curseofagony` | 2º círculo | Curse of Agony | Maldição da Agonia | Classe | Título/nível reconciliado; mecânica pendente |
+| 22 | `supp-wow-deathanddecay` | 2º círculo | Death and Decay | Morte e Decomposição | Classe | Título/nível reconciliado; mecânica pendente |
+| 23 | `supp-wow-dreambreath` | 2º círculo | Dream Breath | Sopro Onírico | Classe | Título/nível reconciliado; mecânica pendente |
+| 24 | `supp-wow-eruption` | 2º círculo | Eruption | Erupção Ígnea | Classe | Título/nível reconciliado; mecânica pendente |
+| 25 | `supp-wow-eyebeam` | 2º círculo | Eye Beam | Raio Ocular | Classe | Título/nível reconciliado; mecânica pendente |
+| 26 | `supp-wow-feralprowl` | 2º círculo | Feral Prowl | Espreita Feral | Classe | Título/nível reconciliado; mecânica pendente |
+| 27 | `supp-wow-fierybrand` | 2º círculo | Fiery Brand | Marca Flamejante | Classe | Título/nível reconciliado; mecânica pendente |
+| 28 | `supp-wow-frostscythe` | 2º círculo | Frostscythe | Foice Gélida | Classe | Título/nível reconciliado; mecânica pendente |
+| 29 | `supp-wow-roarofursoc` | 2º círculo | Roar of Ursoc | Rugido de Ursoc | Classe | Título/nível reconciliado; mecânica pendente |
+| 30 | `supp-wow-sigilofflame` | 2º círculo | Sigil of Flame | Sigilo de Chamas | Classe | Título/nível reconciliado; mecânica pendente |
+| 31 | `supp-wow-blisteringscales` | 3º círculo | Blistering Scales | Escamas Abrasadoras | Classe | Título/nível reconciliado; mecânica pendente |
+| 32 | `supp-wow-demonspikes` | 3º círculo | Demon Spikes | Espinhos Demoníacos | Classe | Título/nível reconciliado; mecânica pendente |
+| 33 | `supp-wow-emeraldblossom` | 3º círculo | Emerald Blossom | Flor Esmeralda | Classe | Título/nível reconciliado; mecânica pendente |
+| 34 | `supp-wow-flurry` | 3º círculo | Flurry | Rajada Gélida | Classe | Título/nível reconciliado; mecânica pendente |
+| 35 | `supp-wow-guidedprayer` | 3º círculo | Guided Prayer | Prece Guiada | Classe | Título/nível reconciliado; mecânica pendente |
+| 36 | `supp-wow-handofguldan` | 3º círculo | Hand of Gul'dan | Mão de Gul'dan | Classe | Título/nível reconciliado; mecânica pendente |
+| 37 | `supp-wow-leechingstrike` | 3º círculo | Leeching Strike | Golpe Sifonante | Classe | Título/nível reconciliado; mecânica pendente |
+| 38 | `supp-wow-metamorphosis` | 3º círculo | Metamorphosis | Metamorfose Demoníaca | Classe | Título/nível reconciliado; mecânica pendente |
+| 39 | `supp-wow-prayerofmending` | 3º círculo | Prayer of Mending | Oração da Recomposição | Classe | Título/nível reconciliado; mecânica pendente |
+| 40 | `supp-wow-rainoffire` | 3º círculo | Rain of Fire | Chuva de Fogo | Classe | Título/nível reconciliado; mecânica pendente |
+| 41 | `supp-wow-regrowth` | 3º círculo | Regrowth | Rebrota | Classe | Título/nível reconciliado; mecânica pendente |
+| 42 | `supp-wow-remorselesswinter` | 3º círculo | Remorseless Winter | Inverno Implacável | Classe | Título/nível reconciliado; mecânica pendente |
+| 43 | `supp-wow-serpentsting` | 3º círculo | Serpent Sting | Picada de Serpente | Classe | Título/nível reconciliado; mecânica pendente |
+| 44 | `supp-wow-soulreap` | 3º círculo | Soul Reap | Ceifar Alma | Classe | Título/nível reconciliado; mecânica pendente |
+| 45 | `supp-wow-breathofeons` | 4º círculo | Breath of Eons | Sopro dos Éons | Classe | Título/nível reconciliado; mecânica pendente |
+| 46 | `supp-wow-chaosnova` | 4º círculo | Chaos Nova | Nova do Caos | Classe | Título/nível reconciliado; mecânica pendente |
+| 47 | `supp-wow-collapsingstar` | 4º círculo | Collapsing Star | Estrela Colapsante | Classe | Título/nível reconciliado; mecânica pendente |
+| 48 | `supp-wow-divineshield` | 4º círculo | Divine Shield | Escudo Divino | Classe | Título/nível reconciliado; mecânica pendente |
+| 49 | `supp-wow-emberstorm` | 4º círculo | Emberstorm | Tempestade de Brasas | Classe | Título/nível reconciliado; mecânica pendente |
+| 50 | `supp-wow-holynova` | 4º círculo | Holy Nova | Nova Sagrada | Classe | Título/nível reconciliado; mecânica pendente |
+| 51 | `supp-wow-psychichorror` | 4º círculo | Psychic Horror | Horror Psíquico | Classe | Título/nível reconciliado; mecânica pendente |
+| 52 | `supp-wow-starfall` | 4º círculo | Starfall | Chuva Estelar | Classe | Título/nível reconciliado; mecânica pendente |
+| 53 | `supp-wow-timedilation` | 4º círculo | Time Dilation | Dilatação Temporal | Classe | Título/nível reconciliado; mecânica pendente |
+| 54 | `supp-wow-upheaval` | 4º círculo | Upheaval | Abalo | Classe | Título/nível reconciliado; mecânica pendente |
+| 55 | `supp-wow-bonestorm` | 5º círculo | Bonestorm | Tempestade Óssea | Classe | Título/nível reconciliado; mecânica pendente |
+| 56 | `supp-wow-dreamflight` | 5º círculo | Dream Flight | Voo Onírico | Classe | Título/nível reconciliado; mecânica pendente |
+| 57 | `supp-wow-explosivetrap` | 5º círculo | Explosive Trap | Armadilha Explosiva | Classe | Título/nível reconciliado; mecânica pendente |
+| 58 | `supp-wow-innervate` | 5º círculo | Innervate | Estimular | Classe | Título/nível reconciliado; mecânica pendente |
+| 59 | `supp-wow-rescue` | 5º círculo | Rescue | Resgate | Classe | Título/nível reconciliado; mecânica pendente |
+| 60 | `supp-wow-shatteringstar` | 5º círculo | Shattering Star | Estrela Estilhaçante | Classe | Título/nível reconciliado; mecânica pendente |
+| 61 | `supp-wow-sigilofchains` | 5º círculo | Sigil of Chains | Sigilo das Correntes | Classe | Título/nível reconciliado; mecânica pendente |
+| 62 | `supp-wow-voideruption` | 5º círculo | Void Eruption | Erupção do Vazio | Classe | Título/nível reconciliado; mecânica pendente |
+| 63 | `supp-wow-azuresweep` | 6º círculo | Azure Sweep | Varredura Azul | Classe | Título/nível reconciliado; mecânica pendente |
+| 64 | `supp-wow-combustion` | 6º círculo | Combustion | Combustão | Classe | Título/nível reconciliado; mecânica pendente |
+| 65 | `supp-wow-tranquility` | 6º círculo | Tranquility | Tranquilidade | Classe | Título/nível reconciliado; mecânica pendente |
+| 66 | `supp-wow-laywaste` | 7º círculo | Lay Waste | Devastação | Classe | Título/nível reconciliado; mecânica pendente |
+| 67 | `supp-wow-treeoflife` | 8º círculo | Tree of Life | Árvore da Vida | Classe | Título/nível reconciliado; mecânica pendente |
+| 68 | `supp-wow-apotheosis` | 9º círculo | Apotheosis | Apoteose | Classe | Título/nível reconciliado; mecânica pendente |
+| 69 | `supp-wow-masspolymorph` | 9º círculo | Mass Polymorph | Metamorfose em Massa (WoW) | Classe (variante de XGE) | Título/nível reconciliado; mecânica pendente |
+
+## Correção aplicada nesta rodada
+
+As duas magias de linhagem estavam representadas no campo `classes` como se a linhagem fosse uma classe:
+
+- `Arcane Pulse`: de `Filho da Noite, Mago` para `Mago (linhagem Filho da Noite)`.
+- `Entropic Embrace`: de `Elfo do Vazio, Bruxo` para `Bruxo (linhagem Elfo do Vazio)`.
+
+A alteração mantém o filtro textual pesquisável, mas não mistura espécie/linhagem com classe. A lista de classes e a restrição racial/linhagem ficam expressas de forma legível no cartão.
+
+Também permanece a desambiguação de `Mass Polymorph`: o registro WoW usa `supp-wow-masspolymorph` e o título `Metamorfose em Massa (WoW)`; o registro de Xanathar continua separado.
+
+## Próxima fase: auditoria mecânica individual
+
+Para cada uma das 69 magias, a próxima revisão deverá confrontar o registro do aplicativo com a fonte licenciada ou com os dados públicos oficiais disponíveis, registrando separadamente:
+
+1. nível, escola, classe e restrições de classe/linhagem;
+2. tempo, alcance, componentes e custos/consumo de materiais;
+3. duração, concentração e condições de encerramento;
+4. alvos, área, testes de resistência, ataques e tipos/quantidades de dano ou cura;
+5. efeitos completos, condições, imunidades, limites, exceções e ações exigidas;
+6. progressão por espaço de nível superior;
+7. nome PT-BR, homônimos, aliases e identidade em relação a registros de outras fontes.
+
+Cada campo receberá um status próprio: **confirmado**, **corrigir**, **incompleto** ou **fonte insuficiente**. Não remover nem fundir variantes só por terem nomes parecidos.
+
+## Testes de regressão adicionados
+
+O workflow Android passa a verificar:
+
+- exatamente 69 registros `supp-wow-*` e 69 IDs distintos;
+- distribuição por círculo `2/17/11/14/10/8/3/1/1/2`;
+- 69 aliases PT-BR/original no mapa canônico;
+- presença e classificação das duas magias de linhagem;
+- coexistência dos IDs WoW e XGE para Mass Polymorph.
+
+Essas verificações protegem a cobertura do catálogo, mas não substituem testes de regra por regra.
+
+## Fontes
+
+- [D&D Beyond — tópico oficial de suporte do livro; seção SPELLS declara 69 novas magias](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/245900-d-d-world-of-warcraft-issues-support-thread)
+- [D&D Beyond — catálogo público de magias; Arcane Pulse aparece como truque](https://www.dndbeyond.com/spells?filter-class=0&filter-level=0&filter-search=)
+- [D&D Beyond — catálogo público de magias; Entropic Embrace aparece como magia de 1º círculo](https://www.dndbeyond.com/spells?sort=casting-time)
+- [D&D Beyond — discussão sobre as magias Elf Spells e as linhagens Nightborne/Void Elf](https://www.dndbeyond.com/forums/dungeons-dragons-discussion/rules-game-mechanics/246337-spell-lists-for-the-new-wow-spells)
+- [Dungeon Mister — lista e análise das 67 magias das listas de classe, com distribuição por círculo](https://dungeonmister.com/guides/spells/spells-from-dnd-world-of-warcraft/)
+
+**Status final desta rodada:** cobertura por título reconciliada em 69 entradas; duas classificações de linhagem corrigidas; teste automático adicionado; revisão mecânica completa das 69 magias permanece pendente.
