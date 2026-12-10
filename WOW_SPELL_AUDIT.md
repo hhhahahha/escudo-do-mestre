@@ -313,3 +313,29 @@ A comparação de três magias de 3º círculo revelou omissões que alteravam a
 As regras completas dessas fontes são transcrições independentes. Permanecem sujeitas à conferência final com o texto licenciado do livro.
 
 **Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 19 magias receberam pelo menos um ajuste de texto mecânico/redacional nos lotes documentados; Eye Beam continua com uma divergência de progressão não resolvida; a auditoria integral das 69 magias permanece pendente.
+
+## Fase 6 — revisão das áreas e seleção de alvos do 4º círculo
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `9ba55b0eacedd291890fb7e53e2adfd4d6b81867`
+
+A comparação das transcrições completas com o catálogo identificou cinco ajustes:
+
+| Magia | Problema | Alteração |
+|---|---|---|
+| Collapsing Star | O texto não deixava claro que somente criaturas escolhidas pelo conjurador fazem o teste de Constituição. | A seleção do alvo foi corrigida e a origem da esfera agora exige um ponto visível dentro do alcance. |
+| Emberstorm | A ficha omitia que a esfera é centrada em um ponto escolhido dentro do alcance. | Campo de área e descrição agora especificam o ponto de origem escolhido. |
+| Holy Nova | O catálogo limitava o dano a criaturas hostis e tratava a cura como uma segunda escolha. | Agora criaturas escolhidas fazem o teste e sofrem dano radiante; todas as outras criaturas na emanação recuperam 3d6 PV. |
+| Starfall | A origem da coluna não estava descrita no campo de área. | Área e descrição agora deixam claro que o cilindro fica dentro do alcance, sem acrescentar exigência de visibilidade que a fonte não apresenta. |
+| Upheaval | O campo de área omitia que o cilindro se origina em um ponto no solo que o conjurador possa ver. | Campo e descrição agora registram o ponto no solo visível dentro do alcance; em sucesso, a criatura sofre apenas metade do dano. |
+
+**Fontes secundárias consultadas:**
+- [Collapsing Star](https://www.mace-compendium.com/spells/collapsing-star/)
+- [Emberstorm](https://www.mace-compendium.com/spells/emberstorm/)
+- [Holy Nova](https://www.mace-compendium.com/spells/holy-nova/)
+- [Starfall](https://www.mace-compendium.com/spells/starfall/)
+- [Upheaval](https://www.mace-compendium.com/spells/upheaval/)
+
+As referências acima são transcrições independentes do livro, não fontes oficiais da Wizards. Os metadados básicos foram cruzados com o índice público do D&D Beyond quando disponível. A conferência definitiva ainda depende do texto licenciado.
+
+**Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 24 magias receberam ao menos um ajuste de texto mecânico/redacional nos lotes documentados; a divergência de progressão de Eye Beam continua aberta; a auditoria integral das 69 magias ainda não foi concluída.
