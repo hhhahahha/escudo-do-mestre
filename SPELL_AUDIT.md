@@ -1287,3 +1287,8 @@ O workflow foi corrigido para localizar `canonicalPtBrSpellNames` sem pressupor 
 ## 40. Cobertura da tabela de componentes suplementares — 10 de dezembro de 2026
 
 A verificação automatizada foi corrigida para reconhecer todos os IDs de suplementos, não apenas XGE. Agora compara os 66 pares chave/valor e exige 66 IDs únicos, além de bloquear o marcador genérico de componentes. A mudança corrige a contagem do teste sem alterar os componentes cadastrados.
+
+
+## 41. Componentes de Arcana Unleashed e Forgotten Realms: Heroes of Faerûn — 10 de dezembro de 2026
+
+Foram adicionados componentes específicos para 14 magias de *Arcana Unleashed* e 10 de *Forgotten Realms: Heroes of Faerûn*. Materiais caros e consumidos estão descritos, incluindo os de Hindsight, Invulnerability, Iron Body, Death Armor, Deryan's Helpful Homunculi, Alustriel's Mooncloak e Elminster's Effulgent Spheres. Doomtide inclui, além de fuligem e enguia seca, a nota do requisito de três pérolas negras de Pandemônio consumidas para a modalidade de Magia de Círculo. O teste do workflow foi ampliado para 90 componentes únicos.
