@@ -250,7 +250,7 @@ jobs:
           grep -Fq '"supp-au-catnap" to "Você pode escolher uma criatura voluntária adicional por espaço acima do 3º."' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica AU ausente"; exit 1; }
           grep -Fq '"supp-xge-catnap" to "S, M (uma pitada de areia)"' "$SPELLS" || { echo "::error::Componente de Sesta Mágica XGE ausente"; exit 1; }
           grep -Fq '"supp-au-catnap" to "S, M (uma pitada de areia)"' "$SPELLS" || { echo "::error::Componente de Sesta Mágica AU ausente"; exit 1; }
-          grep -Fq '"Artífice" to librarySpellSlugSet("catnap")' "$SPELLS" || { echo "::error::Classe Artífice de Sesta Mágica XGE ausente"; exit 1; }
+          grep -Fq '"Artífice" to librarySpellSlugSet("catapult catnap")' "$SPELLS" || { echo "::error::Classe Artífice de Sesta Mágica XGE ausente"; exit 1; }
           grep -Fq 'source = preferredEdition?.source ?: group.map { it.source }.distinct().joinToString("; ")' "$SPELLS" || { echo "::error::Fontes de magias consolidadas não são preservadas"; exit 1; }
           grep -Fq '"supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º."' "$SPELLS" || { echo "::error::Progressão de Drenar Vitalidade AU ausente"; exit 1; }
           grep -Fq '"supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam."' "$SPELLS" || { echo "::error::Progressão de Inundação de Energia Negativa AU ausente"; exit 1; }

@@ -452,3 +452,6 @@ A auditoria estática identificou que a progressão individualizada de Catapulta
 
 
 Ajuste de assertions da CI: as verificações agora conferem o valor de dano armazenado no campo mecânico e o texto efetivamente mantido no mapa de progressão. A lista de classes do registro-base também mantém as três classes documentadas, enquanto o helper continua derivando a lista final do mapa verificado.
+
+
+A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.

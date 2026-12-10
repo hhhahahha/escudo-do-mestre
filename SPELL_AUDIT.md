@@ -1386,3 +1386,6 @@ A regra de progressão de Catapulta foi ligada ao campo de níveis superiores re
 
 
 Ajuste de CI — Catapulta: as assertions foram alinhadas ao modelo de dados do catálogo, no qual o dano base fica no campo `damageOrHealing` e a progressão é fornecida pelo mapa `verifiedSupplementUpcasting`. Não houve mudança na regra; apenas na correspondência entre teste e campo armazenado.
+
+
+A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.

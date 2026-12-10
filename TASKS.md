@@ -659,3 +659,6 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 
 - [x] Alinhar assertions de Catapulta aos campos reais de dano e progressão do catálogo.
+
+
+A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.
