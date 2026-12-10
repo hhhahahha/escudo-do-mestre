@@ -553,3 +553,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Exigir 66 pares e 66 IDs únicos na tabela de componentes.
 - [x] Manter a proibição de valores materiais genéricos sem especificação.
 - [ ] Confirmar CI estática e build Android no head atualizado.
+
+
+## Rodada 31 — completar componentes de Arcana Unleashed e Heroes of Faerûn (10 de dezembro de 2026)
+
+- [x] Acrescentar os 14 componentes materiais específicos das magias de *Arcana Unleashed* que estavam genéricos.
+- [x] Acrescentar os 10 componentes materiais de *Forgotten Realms: Heroes of Faerûn*.
+- [x] Registrar preço mínimo e consumo em componentes caros, incluindo Hindsight, Invulnerability, Iron Body, Death Armor e Deryan's Helpful Homunculi.
+- [x] Registrar a exigência adicional das três pérolas negras consumidas quando Doomtide é conjurada como Magia de Círculo.
+- [x] Ampliar a CI para exigir 90 pares e 90 IDs distintos.
+- [ ] Confirmar a nova auditoria e o build Android.
