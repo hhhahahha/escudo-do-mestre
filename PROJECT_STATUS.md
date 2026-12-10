@@ -304,3 +304,8 @@ A execução após a rodada de metadados falhou antes de criar qualquer job. A i
 ## Ajuste da auditoria Python na CI — 9 de dezembro de 2026
 
 O primeiro build com jobs ativos identificou um erro de sintaxe no bloco Python da auditoria estática: a expressão de busca de Animar Objetos estava truncada, e a verificação de Globo de Invulnerabilidade havia perdido sua expressão. Ambas foram recompostas. A assertion de Globo foi atualizada para a regra correta (Concentração por 1 minuto), evitando reintroduzir a verificação antiga. Novo workflow necessário para confirmar a etapa de auditoria, compilação, assinatura e empacotamento.
+
+
+## Correção da assertion de Globo de Invulnerabilidade — 9 de dezembro de 2026
+
+A execução CI mostrou que a assertion de teste introduzida durante a reparação do workflow estava invertida. O registro da magia já estava correto: duração de 1 minuto sem Concentração. Apenas a assertion foi corrigida; a ficha da magia não foi alterada.
