@@ -511,3 +511,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Completar componentes de Criar Magen, Selo de Portal, Sentir Portais, Conhecimento Emprestado, Criar Leme de Navegação e magias de Fizban.
 - [x] Aumentar a assertion da CI para 61 componentes específicos, sem valores genéricos.
 - [ ] Confirmar a nova auditoria e o build Android.
+
+
+## Rodada 30 — componentes de BMT, Strixhaven e Lost Laboratory (10 de dezembro de 2026)
+
+- [x] Corrigir os componentes de Antagonizar, Espírito da Morte e Leque de Cartas.
+- [x] Corrigir o componente de Murchar e Florescer para uma videira murcha torcida em laço.
+- [x] Corrigir o componente de Torre de Galder para fragmento de material de construção.
+- [x] Ampliar a assertion da CI para 66 componentes suplementares específicos.
+- [ ] Confirmar auditoria e build Android.
