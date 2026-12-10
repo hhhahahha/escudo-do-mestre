@@ -460,3 +460,6 @@ A assertion preexistente da classe Artífice foi atualizada para aceitar Catapul
 ## Revisão de Sesta Mágica — 10 de dezembro de 2026
 
 Corrigida a ligação da progressão de espaços superiores: cada espaço acima do 3º permite afetar uma criatura voluntária adicional. A regra já existia no mapa verificado, mas o registro não a encaminhava ao campo de níveis superiores. Foi adicionada assertion de CI para impedir regressão.
+
+
+Correção de compilação: os registros XGE usam a assinatura local `s(..., area, damage, save, rules, up)`, com cinco argumentos opcionais após a fonte. Catapulta e Sesta Mágica foram ajustadas a essa assinatura; a progressão fica no argumento `up`, e a mecânica detalhada de Catapulta continua sendo fornecida pelo override verificado.

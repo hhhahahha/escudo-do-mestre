@@ -670,3 +670,6 @@ A assertion preexistente da classe Artífice foi atualizada para aceitar Catapul
 - [x] Ligar o marcador ao campo `higherLevels` para exibição no cartão da magia.
 - [x] Preservar a mecânica detalhada fornecida pelo helper verificado.
 - [x] Adicionar assertion de CI para a progressão individualizada.
+
+
+Correção de compilação: os registros XGE usam a assinatura local `s(..., area, damage, save, rules, up)`, com cinco argumentos opcionais após a fonte. Catapulta e Sesta Mágica foram ajustadas a essa assinatura; a progressão fica no argumento `up`, e a mecânica detalhada de Catapulta continua sendo fornecida pelo override verificado.
