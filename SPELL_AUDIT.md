@@ -1292,3 +1292,8 @@ A verificação automatizada foi corrigida para reconhecer todos os IDs de suple
 ## 41. Componentes de Arcana Unleashed e Forgotten Realms: Heroes of Faerûn — 10 de dezembro de 2026
 
 Foram adicionados componentes específicos para 14 magias de *Arcana Unleashed* e 10 de *Forgotten Realms: Heroes of Faerûn*. Materiais caros e consumidos estão descritos, incluindo os de Hindsight, Invulnerability, Iron Body, Death Armor, Deryan's Helpful Homunculi, Alustriel's Mooncloak e Elminster's Effulgent Spheres. Doomtide inclui, além de fuligem e enguia seca, a nota do requisito de três pérolas negras de Pandemônio consumidas para a modalidade de Magia de Círculo. O teste do workflow foi ampliado para 90 componentes únicos.
+
+
+## 42. Componentes finais e exceções dedicadas — 10 de dezembro de 2026
+
+A tabela de componentes específicos foi ampliada para 91 IDs únicos. A variante AU de *Wither and Bloom* recebeu uma entrada própria para a videira murcha torcida em laço, distinta da entrada de Strixhaven. O componente do Servo Homúnculo 2025 foi validado separadamente como gema ou cristal de pelo menos 100 PO, consumido. O workflow verifica tanto a contagem global quanto essas duas regras.
