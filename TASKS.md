@@ -463,3 +463,12 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Separar esta versão de 2025 do antigo Homúnculo Servo da infusão de Artífice de 2014.
 - [x] Conectar o bloco à ficha expandida da magia e adicionar assertions no workflow.
 - [ ] Validar CI Android, assinatura e empacotamento do commit.
+
+
+## Rodada 27 — bloco de estatísticas de Invocar Espírito Dracônico (10 de dezembro de 2026)
+
+- [x] Completar componentes materiais e descrição de invocação de *Summon Draconic Spirit*.
+- [x] Adicionar bloco de estatísticas escalável por nível do espaço: CA, PV, Dados de Vida, deslocamentos, atributos, resistências, imunidades, sentidos e idiomas.
+- [x] Incluir as três famílias (cromática, de gema e metálica), Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro.
+- [x] Conectar o bloco à ficha expandida da magia e adicionar assertions no workflow.
+- [ ] Validar CI Android, assinatura e empacotamento do commit.
