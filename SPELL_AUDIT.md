@@ -1221,3 +1221,8 @@ A entrada `supp-efa-homunculusservant` estava resumida e não apresentava o bloc
 ## 34. Invocar Espírito Dracônico — bloco completo (10 de dezembro de 2026)
 
 A entrada `supp-ftd-summondraconicspirit` recebeu o bloco de estatísticas do livro *Fizban's Treasury of Dragons*: CA 14 + nível da magia, PV 50 + 10 por espaço acima do 5º, deslocamentos, atributos, resistências distintas por família dracônica, imunidades, sentidos, idiomas, Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro. A implementação usa as regras da versão publicada do livro e não a versão preliminar de Unearthed Arcana.
+
+
+## 35. Escopo da validação dos blocos TCE — 10 de dezembro de 2026
+
+A assertion dos nove blocos de invocação TCE foi ajustada para contar os campos de Desafio e Bônus de Proficiência exclusivamente dentro da função `withTashaSummonStatBlocks()`. Isso evita falso positivo causado por outras fichas de criatura, como o Espírito Dracônico, sem afrouxar a validação das nove invocações.
