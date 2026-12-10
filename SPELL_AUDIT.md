@@ -1331,3 +1331,14 @@ A auditoria estática e a preparação da assinatura do workflow Android mais re
 ## Revisão individual — Devastação Temporal (10 de dezembro de 2026)
 
 A conferência da regra de *Time Ravage* identificou que o texto mecânico mencionava apenas *Restauração Maior* de 9º círculo como forma de reverter o envelhecimento. A fonte também permite que *Desejo* encerre os efeitos e restaure a idade anterior do alvo. O campo mecânico foi completado e a CI recebeu uma assertion específica para impedir a omissão dessa opção. A alteração aguarda a execução do workflow no head atualizado.
+
+
+## Correção individual — Comando (D&D 5e/2014) — 10 de dezembro de 2026
+
+A comparação de **Comando** com as regras do SRD 5.1 encontrou omissões no resumo mecânico. A ficha agora registra que a magia não afeta mortos-vivos, criaturas que não entendem o idioma do conjurador ou alvos para os quais a ordem seja diretamente nociva; esclarece que a magia termina quando o alvo não consegue cumprir a ordem; detalha o comando Parar para criaturas voadoras; e especifica que alvos escolhidos com espaços superiores devem ficar a até 9 m uns dos outros. O exemplo antes chamado “Deitar” foi padronizado como **Prostrar-se** para corresponder ao efeito de deixar o alvo Caído.
+
+A alteração está restrita ao ID `5e-comando`. O registro `55-comando` da edição 2024 foi preservado sem mudanças, pois a redação e os comandos dessa versão são diferentes. A lista de classes (Clérigo e Paladino) e os campos de nível, alcance, componentes e duração foram mantidos.
+
+Fontes de conferência: [D&D Beyond — Basic Rules 2014, Command](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#Command); [Boteco do RPG — Comando, SRD 5.1](https://botecodorpg.com.br/sistemas/dnd-5e/magias/comando).
+
+A validação de conteúdo foi feita por comparação textual com as fontes; a execução CI Android após este commit ainda precisa ser confirmada.
