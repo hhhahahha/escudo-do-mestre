@@ -199,6 +199,11 @@ jobs:
           grep -Fq '"5e-respingos-acidos", "Borrifo Ácido"' "$SPELLS" || { echo "::error::Registro 2014 de Borrifo Ácido ausente"; exit 1; }
           grep -Fq 'Uma ou duas criaturas; se escolher duas, devem estar a até 1,5 m uma da outra.' "$SPELLS" || { echo "::error::Seleção correta de alvos de Borrifo Ácido ausente"; exit 1; }
           grep -Fq 'Cada alvo escolhido realiza seu próprio teste de resistência de Destreza' "$SPELLS" || { echo "::error::Salvaguarda individual de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Cada criatura na esfera de 1,5 m de raio centrada no ponto escolhido deve realizar um teste de resistência de Destreza' "$SPELLS" || { echo "::error::Regra da esfera de Bolha Ácida 5.5e ausente"; exit 1; }
+          grep -Fq '"55-fogo-fadas", "Fogo das Fadas"' "$SPELLS" || { echo "::error::Registro auxiliar de Fogo das Fadas 5.5e ausente"; exit 1; }
+          grep -Fq '"Bardo, Druida"' "$SPELLS" || { echo "::error::Lista de classes Bardo/Druida de Fogo das Fadas ausente"; exit 1; }
+          grep -Fq '"55-luz-dia","Luz do Dia",3,"Evocação"' "$SPELLS" || { echo "::error::Registro auxiliar de Luz do Dia 5.5e ausente"; exit 1; }
+          grep -Fq '"Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro"' "$SPELLS" || { echo "::error::Lista de classes completa de Luz do Dia ausente"; exit 1; }
           # Garantir que as cinco entradas repetidas da biblioteca 5.5e tenham uma única declaração canônica.
           for spell_id in 55-nuvem-incendiaria 55-tempestade-granizo 55-conjurar-elemental 55-telecinese 55-muralha-pedra; do
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
