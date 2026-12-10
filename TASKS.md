@@ -563,3 +563,11 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Registrar a exigência adicional das três pérolas negras consumidas quando Doomtide é conjurada como Magia de Círculo.
 - [x] Ampliar a CI para exigir 90 pares e 90 IDs distintos.
 - [ ] Confirmar a nova auditoria e o build Android.
+
+
+## Correção final dos componentes — AU Wither and Bloom e Servo Homúnculo (10 de dezembro de 2026)
+
+- [x] Incluir o material específico da variante Arcana Unleashed de Murchar e Florescer.
+- [x] Verificar que Servo Homúnculo usa gema ou cristal de pelo menos 100 PO, consumido.
+- [x] Atualizar a assertion geral para 91 componentes e criar verificações dedicadas para essas duas fichas.
+- [ ] Confirmar CI estática e build Android após a atualização.
