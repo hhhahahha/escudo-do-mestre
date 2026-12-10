@@ -226,7 +226,7 @@ jobs:
           if duplicates:
               raise SystemExit("::error::IDs repetidos no mapa de nomes: " + ", ".join(duplicates))
           required = (
-              "5e-detectar", "5e-detectar-magia", "5e-boca-encantada", "5e-boca-magica",
+              "5e-respingos-acidos", "5e-detectar", "5e-detectar-magia", "5e-boca-encantada", "5e-boca-magica",
               "55-relampago", "55-desventura", "55-perdicao", "55-visao-noturna",
               "5e-visao-no-escuro", "5e-visao-noturna", "55-circulo-da-morte",
               "55-circulo-morte", "5e-circulo-da-morte", "55-dedo-da-morte",
