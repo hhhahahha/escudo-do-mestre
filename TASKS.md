@@ -423,9 +423,21 @@ Observação de manutenção: o job também emitiu aviso não bloqueante de depr
 - [x] Corrigir a atribuição de Consume Soul para Demon Hunter e a grafia para Remorseless Winter.
 - [x] Registrar a divergência de contagem 67/68/69 para resolução no cotejo com o livro, sem inserir entradas especulativas.
 - [x] Confirmar workflow de push #48610715740 no commit `14332c55e22974df0df3af375433189e5bf0e27d`: build completo, `compileReleaseKotlin`, verificação do APK assinado e dois artefatos publicados.
-- [ ] Aguardar a conclusão do evento pull_request #48610723422; as etapas de compilação, verificação da assinatura e empacotamento já terminaram, falta apenas concluir o job/ação.
+- [x] Confirmar o evento pull_request #48610723422 concluído com sucesso, com compilação, assinatura e empacotamento.
 - [ ] Continuar a revisão editorial integral e o teste funcional no Android.
 
 Artefatos do workflow #48610715740:
 - APK v1.99: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16434429306
 - Projeto-fonte v1.99: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16435218247
+
+
+## Rodada 41 — metadados do índice oficial e validação completa do PR (10 de dezembro de 2026)
+
+- [x] Confirmar o workflow de push #48611411657 no commit `3031a16e9ae1dbb07d4020a4a96167f20df44a20`: auditoria, Gradle, `compileReleaseKotlin`, APK assinado, verificação v2 e pacote-fonte concluídos.
+- [x] Confirmar o workflow pull_request #48611428996 no mesmo commit, com todos os passos do job `build` em sucesso.
+- [x] Publicar novos artefatos APK v1.99 e projeto-fonte v1.99 a partir do head atual.
+- [x] Conferir metadados de 16 magias em três listas públicas de classe do D&D Beyond: Sorcerer/Evoker, Druid e Cleric.
+- [x] Separar metadados indexados de texto completo da magia; nenhum efeito ou regra extensa foi inferido a partir de uma listagem abreviada.
+- [ ] Confrontar os 67 nomes candidatos do suplemento WoW com o índice integral do livro e resolver a diferença de contagem 67/68/69.
+- [ ] Completar a revisão mecânica de cada magia com a fonte licenciada.
+- [ ] Testar o APK em dispositivo/emulador e a pesquisa, os filtros e a persistência de magias personalizadas.

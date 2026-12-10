@@ -307,7 +307,7 @@ A integração atual está na branch `integration/supplement-audit-main-2026-12-
 
 O workflow 408 terminou como falha, mas a consulta ao GitHub retornou zero jobs e zero check runs, sem logs de compilação. A inspeção do arquivo revelou conteúdo inválido depois do final do workflow: trechos soltos, comandos fora do bloco `run`, verificações antigas repetidas e uma assertion obsoleta para Globo de Invulnerabilidade. O arquivo foi reconstruído a partir do único fluxo completo, preservando suas verificações estáticas e as etapas de build, assinatura e empacotamento.
 
-A correção de estrutura foi enviada nesta branch. **Ainda não há build Android verde após esse reparo.** A próxima validação deve confirmar que o GitHub cria o job, obter seus logs e, então, distinguir falhas de auditoria, compilação Kotlin, segredo de assinatura ou empacotamento. O teste funcional em dispositivo Android e o cotejo editorial final de fontes licenciadas continuam pendentes.
+A correção de estrutura foi enviada nesta branch. **Naquele registro histórico ainda não havia build Android verde após o reparo.** A pendência foi posteriormente resolvida pelos workflows #48378740646, #48610715740 e #48611411657, todos concluídos com sucesso. O teste funcional em dispositivo Android e o cotejo editorial final de fontes licenciadas continuam pendentes.
 
 
 ## Atualização confirmada — 10 de dezembro de 2026
@@ -332,3 +332,17 @@ O workflow de push **#48610715740** no commit `14332c55e22974df0df3af375433189e5
 - [Projeto-fonte v1.99 — execução #48610715740](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16435218247).
 
 O inventário World of Warcraft foi corrigido para 10 magias Death Knight, 13 Demon Hunter e 44 nas sete listas restantes. Permanece uma divergência entre contagem nominal (67), subtotais publicados por classe (68) e uma ferramenta comunitária (69); a revisão final depende de cotejo licenciado.
+
+
+## Validação completa do head atual — 10 de dezembro de 2026
+
+A execução de push **#48611411657** e a execução de pull request **#48611428996** foram concluídas com sucesso no commit `3031a16e9ae1dbb07d4020a4a96167f20df44a20`. Ambas passaram pela auditoria estática, compilação Android, verificação da assinatura do APK e empacotamento dos artefatos.
+
+- Log do build: `compileReleaseKotlin` concluído; `BUILD SUCCESSFUL in 1m 19s`.
+- Assinatura APK v2: verificada como válida.
+- APK v1.99: 15.254.666 bytes; SHA-256 `3bc2e5c8b227ff7fe22aea76c64e047bb7c68c7b7b92675e3e168d92ed40e325`.
+- Projeto-fonte v1.99: 1.144.140 bytes; SHA-256 `a51badcd6967423214da4853b8ffca2716a689aa9668d6f6bec113ad08f5152d`.
+- [APK v1.99 — execução #48611411657](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48611411657/artifacts/16435323287).
+- [Projeto-fonte v1.99 — execução #48611411657](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48611411657/artifacts/16435483195).
+
+O catálogo continua em 867 declarações e 867 IDs únicos. A PR #29 permanece aberta e sem merge na `main`; a branch está 81 commits à frente e zero atrás da base. O teste funcional em Android e a conferência editorial integral das magias WoW continuam pendentes.

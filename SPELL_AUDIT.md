@@ -1173,7 +1173,7 @@ A revisão individual foi aprofundada contra o SRD 2014 em pontos que tinham per
 
 A anotação anterior desta auditoria que descrevia Globo de Invulnerabilidade como sem Concentração foi superada e está corrigida no catálogo. Fonte de conferência: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
 
-Estado estrutural da biblioteca: 867 chamadas de catálogo, nenhum ID repetido. Build Android no commit atual ainda pendente.
+Registro histórico: nesta fotografia o build Android ainda estava pendente. A pendência foi superada em 10/12/2026 pelo workflow #48378740646 e novamente validada nas execuções #48610715740 e #48611411657.
 
 ## Comparação da branch contextual e auditoria de componentes 2014/2024 — 9 de dezembro de 2026
 
@@ -1187,7 +1187,7 @@ Correções adicionais verificadas em fonte oficial:
 
 As assertions de CI foram atualizadas para rejeitar a mistura entre essas edições. Fontes: [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection), [Sunburst 2024](https://www.dndbeyond.com/spells/2619123-sunburst).
 
-Estado estático: 867 chamadas de catálogo, 867 IDs únicos e zero duplicatas. Build Android atual e teste funcional em dispositivo continuam pendentes.
+Estado da fotografia histórica: 867 chamadas, 867 IDs únicos e zero duplicatas. O build Android foi posteriormente concluído com sucesso nos workflows #48378740646, #48610715740 e #48611411657; o teste funcional em dispositivo continua pendente.
 
 
 ## Correção de verificação — Ressurreição Verdadeira 2014 (9 de dezembro de 2026)
@@ -1247,3 +1247,36 @@ A comparação dos nomes e classes confirma que as duas listas heroicas devem fi
 - Correção aplicada ao inventário: Consume Soul passa para Demon Hunter; Remorseless Winter substitui a grafia incorreta Relentless Winter.
 
 A contagem final ainda exige confirmação editorial no livro. Dungeon Mister declara 67 nomes, mas a soma de seus subtotais por classe chega a 68 porque Sorcerer aparece como 17, enquanto a lista nominal dessa classe tem 16. Uma ferramenta externa declara 69 sem discriminar os títulos adicionais. Não resolver essa divergência por adivinhação: manter como pendência até cotejo com a referência licenciada.
+
+
+## Metadados confirmáveis no índice público do D&D Beyond — 10 de dezembro de 2026
+
+A busca pública do D&D Beyond expõe campos estruturados para algumas magias WoW nas páginas de lista por classe. A tabela abaixo registra **somente** o que aparece no índice: círculo, escola, componentes, tempo de conjuração, duração, alcance/área e resumo de salvaguarda/efeito. Ela não substitui a descrição integral da magia, nem permite deduzir gatilhos, exceções, progressões ou texto mecânico não exibido.
+
+| Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito listado |
+|---|---:|---|---|---|---|---|---|
+| Azure Strike | 1º | Evocação | V, S | 1 ação | 1 rodada | 60 pés | Ataque à distância; força |
+| Ebon Might | 1º | Transmutação | V, S | 1 ação | Instantânea | Pessoal (10 pés) | Força |
+| Living Flame | 1º | Evocação | V | 1 ação | Instantânea | 60 pés | Ataque à distância; fogo |
+| Dream Breath | 2º | Abjuração | V, S | 1 ação | Instantânea | Pessoal (15 pés) | — |
+| Breath of Eons | 4º | Abjuração | V, S | 1 ação | Concentração, até 1 minuto | Pessoal | Força |
+| Azure Sweep | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (30 pés) | Salvaguarda de Constituição; força |
+| Wrath | Truque | Evocação | V, S | 1 ação | Instantânea | 60 pés | Ataque à distância; elétrico |
+| Feral Prowl | 2º | Transmutação | V | Ação bônus | 1 minuto | Pessoal | Invisível |
+| Roar of Ursoc | 2º | Transmutação | V | Ação bônus | 1 rodada | Pessoal | — |
+| Starfall | 4º | Evocação | V, S, M | 1 ação | Instantânea | 120 pés (área indicada no índice) | Salvaguarda de Destreza; radiante |
+| Innervate | 5º | Transmutação | V | 1 ação | Instantânea | 30 pés | — |
+| Tree of Life | 8º | Transmutação | V, S | Ação bônus | 1 minuto | Pessoal | — |
+| Shadow Word: Pain | 1º | Necromancia | V | 1 ação | 1 minuto | 60 pés | Salvaguarda de Sabedoria; psíquico |
+| Prayer of Mending | 3º | Abjuração | V, M | 1 ação | 1 minuto | 60 pés | — |
+| Holy Nova | 4º | Evocação | V | 1 ação | Instantânea | Pessoal (30 pés) | Salvaguarda de Constituição; radiante |
+| Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
+
+### Fonte e limites
+
+- D&D Beyond — índice de magias de Feiticeiro (inclui entradas da lista de Evoker): https://www.dndbeyond.com/spells/class/6-sorcerer
+- D&D Beyond — índice de magias de Druida: https://www.dndbeyond.com/spells/class/3-druid
+- D&D Beyond — índice de magias de Clérigo: https://www.dndbeyond.com/spells/class/2-cleric
+- A listagem pública é suficiente para confirmar esses metadados resumidos, mas não fornece o texto integral das descrições em todas as fichas. A abertura de fichas individuais redireciona ao produto e apresenta restrição de acesso do site. Não contornar a restrição nem preencher regras não exibidas.
+- Os valores originais do site são mantidos em pés nesta tabela para evitar arredondamento e confusão de área/raio. A coluna de efeito representa somente a categoria curta do índice, não a regra completa da magia.
+- Nenhuma dessas 16 fichas foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
