@@ -1326,3 +1326,8 @@ A chave `spellDeduplicationKey` agora acrescenta o ID para as cinco duplas indep
 Referências de conferência para as mudanças de AU: [Enervation 2024](https://d20hero.online/2024/spells/enervation/), [Negative Energy Flood 2024](https://dnd2024.wikidot.com/spell%3Anegative-energy-flood), [Illusory Dragon AU](https://dnd.huijiwiki.com/wiki/%E6%B3%95%E6%9C%AF/Arcana_Unleashed/Illusory_Dragon), [Wither and Bloom AU](https://d20hero.online/2024/spells/wither-and-bloom/), [Catnap e progressão AU](https://hardcodex.com/artificer/?edition=2024&lang=en&spellbook=), [Power Word Pain AU](https://d20hero.online/2024/spells/power-word-pain/), e a análise de alterações nas reedições de AU em [Dungeon Mister](https://dungeonmister.com/guides/spells/spells-arcana-unleashed-dnd-2024/).
 
 A auditoria estática e a preparação da assinatura do workflow Android mais recente já passaram; a execução ainda está na etapa de compilação do APK. Não declarar o head validado até as etapas de compilação, verificação da assinatura e empacotamento terminarem com sucesso. Nenhuma integração à `main` foi feita.
+
+
+## Revisão individual — Devastação Temporal (10 de dezembro de 2026)
+
+A conferência da regra de *Time Ravage* identificou que o texto mecânico mencionava apenas *Restauração Maior* de 9º círculo como forma de reverter o envelhecimento. A fonte também permite que *Desejo* encerre os efeitos e restaure a idade anterior do alvo. O campo mecânico foi completado e a CI recebeu uma assertion específica para impedir a omissão dessa opção. A alteração aguarda a execução do workflow no head atualizado.
