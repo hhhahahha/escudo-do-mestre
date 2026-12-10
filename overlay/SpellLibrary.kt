@@ -466,8 +466,13 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
 // An entry created by the user must never be hidden by an official spell with the same name.
 // These two Power Word Pain records are source-specific variants with different durations.
 private val independentSpellVariantIds = setOf(
-    "supp-xge-powerwordpain",
-    "supp-au-powerwordpain"
+    // Arcana Unleashed carries updated 2024 versions of spells from earlier supplements.
+    "supp-xge-catnap", "supp-au-catnap",
+    "supp-xge-enervation", "supp-au-enervation",
+    "supp-xge-illusorydragon", "supp-au-illusorydragon",
+    "supp-xge-negativeenergyflood", "supp-au-negativeenergyflood",
+    "supp-xge-powerwordpain", "supp-au-powerwordpain",
+    "supp-scc-witherandbloom", "supp-au-witherandbloom"
 )
 
 private fun spellDeduplicationKey(spell: LibrarySpell): String {
@@ -1511,7 +1516,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Uma criatura visível no alcance faz um teste de resistência de Destreza. Em falha, sofre 6d8 de dano necrótico; em sucesso, sofre metade do dano e a magia termina. Se falhar, enquanto mantiver a Concentração, você pode usar uma Ação Bônus em turnos posteriores para causar automaticamente mais 2d8 de dano necrótico ao alvo, sem novo teste. Sempre que a magia causa dano, você recupera PV iguais à metade do dano necrótico causado. A magia termina se o alvo sair do alcance, obtiver Cobertura Total ou a Concentração acabar."
     )
     "supp-au-illusorydragon" -> copy(
-        mechanics = mechanics ?: "Você manifesta um dragão ilusório sombrio em um espaço desocupado que possa ver. Criaturas hostis que o vejam quando ele aparece fazem um teste de resistência de Sabedoria ou ficam Amedrontadas. O dragão pode se mover e emitir um sopro ilusório que causa o tipo de dano escolhido; criaturas afetadas fazem o teste indicado pela magia. A ilusão pode ser reconhecida e perde eficácia contra criaturas que percebam sua natureza."
+        areaOfEffect = "Dragão sombrio Enorme; cone de 18 m para o sopro",
+        damageOrHealing = "6d6 de dano ácido, frio, fogo, elétrico, necrótico ou veneno",
+        savingThrow = "Sabedoria para evitar Amedrontado e soltar objetos; Inteligência contra o sopro, metade do dano em sucesso",
+        mechanics = "Você reúne sombras do Pendor das Sombras e cria um dragão sombrio Enorme em um espaço desocupado que possa ver no alcance. A ilusão ocupa seu espaço como uma criatura e é tangível, mas é Imune a todos os danos e condições. Quando surge, cada inimigo que possa vê-la faz um teste de resistência de Sabedoria; em falha, solta tudo o que estiver segurando e fica Amedrontado pela duração. Se uma criatura Amedrontada terminar o turno em um espaço sem linha de visão para o dragão, repete o teste, encerrando a condição em sucesso. Como Ação Bônus, você move a ilusão até 18 m; em qualquer ponto desse movimento, pode fazê-la exalar energia em um cone de 18 m. Cada criatura no cone faz um teste de resistência de Inteligência, sofrendo 6d6 de dano do tipo escolhido ao criar o dragão em falha ou metade em sucesso. Uma criatura pode usar a ação Estudar para examinar a ilusão e fazer um teste de Inteligência (Investigação) contra sua CD de magia. Em sucesso, enxerga através da imagem e tem Vantagem nas salvaguardas para encerrar o medo causado por ela e para resistir ao sopro."
     )
     "supp-au-powerwordpain" -> copy(
         damageOrHealing = "6d8 de dano de força",
