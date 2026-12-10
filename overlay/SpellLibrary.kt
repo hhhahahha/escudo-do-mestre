@@ -2859,7 +2859,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks().withMagenCreatureStatBlocks() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -5870,6 +5870,35 @@ private fun nextSpellBatch26(edition: String): List<LibrarySpell> {
         s("supp-frhof-wardaway", "Afastamento", 1, "Abjuração", "1 ação", "18 m", "V, S, M", "Instantânea", "Conforme a lista de classes da fonte oficial", "Uma força mágica desorienta uma criatura, causando dano e interferindo em sua concentração.", "Forgotten Realms: Heroes of Faerûn (2025)", null, "Energia", "Constituição", null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-efa-homunculusservant", "Servo Homúnculo", 2, "Conjuração", "1 hora", "3 m", "V, S, M", "Instantânea", "Conforme a lista de classes da fonte oficial", "Você cria ou invoca um homúnculo auxiliar que obedece a comandos simples.", "Eberron: Forge of the Artificer (2025)", null, null, null, "Pode ser conjurada como ritual.", "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte.")
     )
+}
+
+
+private fun LibrarySpell.withEberronHomunculusStatBlock(): LibrarySpell = when (id) {
+    "supp-efa-homunculusservant" -> copy(
+        castingTime = "1 hora ou ritual",
+        range = "3 m",
+        components = "V, S, M (gema ou cristal de pelo menos 100 PO, consumido)",
+        duration = "Instantânea",
+        description = "Você invoca um homúnculo especial em um espaço desocupado no alcance. Ele usa o bloco de estatísticas Servo Homúnculo. Se você já tiver um homúnculo criado por esta magia, o novo substitui o anterior. Você escolhe sua aparência, como uma ave mecânica, frascos alados ou pequenos caldeirões animados.",
+        damageOrHealing = "Golpe de Força: 1d6 + nível do espaço usado em dano de força.",
+        attack = "Ataque corpo a corpo ou à distância; bônus igual ao seu modificador de ataque mágico; alcance 1,5 m ou 9 m.",
+        mechanics = "Em combate, o homúnculo é aliado seu e de seus aliados. Ele compartilha sua iniciativa, mas age imediatamente depois de você. Obedece aos seus comandos sem exigir ação; sem ordens, usa Esquivar e seu deslocamento para evitar perigo. Canalizar Magia: quando você conjura uma magia de alcance Toque e o homúnculo está a até 36 m, ele pode entregar a magia por meio do toque.",
+        higherLevels = "Use o nível do espaço utilizado como nível da magia ao determinar os valores escaláveis no bloco de estatísticas.",
+        statBlock = """
+            Bloco de Estatísticas — Servo Homúnculo
+            Constructo Minúsculo; neutro; CA 13; PV 5 + 5 por nível do espaço usado (Dados de Vida: d4 em quantidade igual ao nível do espaço); deslocamento 6 m, voo 9 m.
+            FOR 4 (−3) | DES 15 (+2) | CON 12 (+1) | INT 10 (+0) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: veneno. Imunidade a condições: Exaustão, Envenenado. Sentidos: Visão no Escuro 18 m; Percepção passiva 10. Idiomas: telepatia 1,6 km, somente com você. Desafio: nenhum (0 XP); bônus de proficiência igual ao seu.
+            CARACTERÍSTICAS
+            Evasão: se for submetido a um efeito que permita teste de resistência de Destreza para sofrer apenas metade do dano, não sofre dano em sucesso e sofre apenas metade em falha. Não pode usar esta característica se estiver Incapacitado.
+            Vínculo Mágico: adiciona o nível do espaço usado a qualquer teste de atributo ou salvaguarda que realizar.
+            AÇÕES
+            Golpe de Força: ataque corpo a corpo ou à distância; bônus igual ao seu modificador de ataque mágico; alcance 1,5 m ou 9 m; um alvo. Acerto: 1d6 + nível do espaço usado de dano de força.
+            REAÇÕES
+            Canalizar Magia: quando você conjura uma magia de alcance Toque enquanto o homúnculo está a até 36 m, ele entrega a magia por meio do toque.
+        """.trimIndent()
+    )
+    else -> this
 }
 
 @Composable
