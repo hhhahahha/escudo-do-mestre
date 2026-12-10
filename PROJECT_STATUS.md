@@ -299,3 +299,8 @@ A branch de validação acrescenta os aliases originais em inglês às 15 magias
 ## Correção do workflow Android — 9 de dezembro de 2026
 
 A execução após a rodada de metadados falhou antes de criar qualquer job. A inspeção encontrou duas cópias extras de etapas e fragmentos soltos após o primeiro fluxo completo. A branch foi corrigida para manter uma única definição de workflow, um job de build e uma sequência de assinatura, compilação, verificação e empacotamento. As verificações novas de Estrela Negra permanecem no fluxo. A correção precisa de nova execução CI para confirmar a validação.
+
+
+## Ajuste da auditoria Python na CI — 9 de dezembro de 2026
+
+O primeiro build com jobs ativos identificou um erro de sintaxe no bloco Python da auditoria estática: a expressão de busca de Animar Objetos estava truncada, e a verificação de Globo de Invulnerabilidade havia perdido sua expressão. Ambas foram recompostas. A assertion de Globo foi atualizada para a regra correta (Concentração por 1 minuto), evitando reintroduzir a verificação antiga. Novo workflow necessário para confirmar a etapa de auditoria, compilação, assinatura e empacotamento.
