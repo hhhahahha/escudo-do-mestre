@@ -413,3 +413,8 @@ A auditoria estática e a preparação de assinatura do workflow atual foram apr
 ## Correção editorial — Devastação Temporal (10 de dezembro de 2026)
 
 O texto mecânico de *Devastação Temporal* agora inclui as duas formas oficiais de encerrar o envelhecimento e restaurar a idade anterior: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo. Foi adicionada uma assertion dedicada ao workflow. A correção está registrada, mas só será considerada validada após a CI do novo head.
+
+
+## Atualização editorial — Comando 2014 (10 de dezembro de 2026)
+
+A ficha `5e-comando` foi completada com as restrições de alvo, o encerramento quando a ordem não pode ser cumprida, o comportamento de criaturas voadoras sob Parar e a proximidade exigida para múltiplos alvos em espaços superiores. A versão `55-comando` não foi alterada. A CI Android desta atualização ainda precisa ser confirmada.
