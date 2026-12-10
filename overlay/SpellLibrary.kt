@@ -533,7 +533,7 @@ private val supplementClassOverrides = mapOf(
 
     // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
     // access for other spellcasters requires the DM's approval.
-    "supp-egw-darkstar" to "Mago (Graviturga; outras classes com aprovação do Mestre)",
+    "supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-fortunesfavor" to "Mago (Cronurgista ou Graviturgista; outras classes com aprovação do Mestre)",
     "supp-egw-giftofalacrity" to "Mago (Cronurgista; outras classes com aprovação do Mestre)",
     "supp-egw-gravityfissure" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
@@ -775,6 +775,22 @@ private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
+    // Explorer's Guide to Wildemount — manter o título original pesquisável.
+    "supp-egw-darkstar" to ("Dark Star" to "Estrela Negra"),
+    "supp-egw-fortunesfavor" to ("Fortune's Favor" to "Favor da Fortuna"),
+    "supp-egw-giftofalacrity" to ("Gift of Alacrity" to "Dádiva da Alacridade"),
+    "supp-egw-gravityfissure" to ("Gravity Fissure" to "Fissura Gravitacional"),
+    "supp-egw-gravitysinkhole" to ("Gravity Sinkhole" to "Sumidouro Gravitacional"),
+    "supp-egw-immovableobject" to ("Immovable Object" to "Objeto Imóvel"),
+    "supp-egw-magnifygravity" to ("Magnify Gravity" to "Ampliar Gravidade"),
+    "supp-egw-pulsewave" to ("Pulse Wave" to "Onda Pulsante"),
+    "supp-egw-ravenousvoid" to ("Ravenous Void" to "Vazio Voraz"),
+    "supp-egw-realitybreak" to ("Reality Break" to "Ruptura da Realidade"),
+    "supp-egw-sappingsting" to ("Sapping Sting" to "Ferroada Debilitante"),
+    "supp-egw-temporalshunt" to ("Temporal Shunt" to "Desvio Temporal"),
+    "supp-egw-tetheressence" to ("Tether Essence" to "Vínculo Essencial"),
+    "supp-egw-timeravage" to ("Time Ravage" to "Devastação Temporal"),
+    "supp-egw-wristpocket" to ("Wristpocket" to "Bolso Dimensional"),
     "5e-escudo" to ("Shield" to "Escudo"),
     "5e-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
     "5e-luzes-dancantes" to ("Dancing Lights" to "Luzes Dançantes"),
