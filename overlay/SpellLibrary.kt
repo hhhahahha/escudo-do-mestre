@@ -791,6 +791,12 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             savingThrow = "Constituição; sucesso reduz o dano da explosão à metade e evita a cegueira",
             mechanics = "A arma emite luz plena em um raio de 9 m e penumbra por mais 9 m, torna-se mágica se ainda não for e causa +2d8 radiante nos acertos. Como ação bônus, você pode encerrar a magia e fazer a arma emitir uma explosão: criaturas escolhidas que você veja a até 9 m da arma fazem teste de Constituição; falha causa 4d8 radiante e cegueira por 1 minuto. Uma criatura cega pode repetir o teste ao final de cada turno, encerrando a cegueira em sucesso."
         )
+        "supp-egw-darkstar" -> result.copy(
+            areaOfEffect = "Esfera de até 12 m de raio, centrada em um ponto a até 45 m",
+            damageOrHealing = "8d10 de dano de força",
+            savingThrow = "Constituição; sucesso reduz o dano à metade",
+            mechanics = "A esfera é preenchida por escuridão mágica e força gravitacional esmagadora. Sua área é Terreno Difícil. Visão no Escuro não permite enxergar através dela e luz não mágica não a ilumina. Nenhum som pode ser criado dentro da área nem atravessá-la. Criaturas e objetos inteiramente dentro da esfera são imunes a dano trovejante; criaturas nessa condição também ficam Surdas. Não é possível conjurar magias com componente verbal dentro da esfera. Uma criatura que entre na área pela primeira vez em um turno ou comece seu turno nela deve realizar um teste de resistência de Constituição: sofre 8d10 de dano de força se falhar, ou metade em caso de sucesso. Se esse dano reduzir a criatura a 0 PV, ela é desintegrada; seu corpo e tudo que estiver vestindo ou carregando, exceto itens mágicos, viram um monte de pó cinzento fino."
+        )
         "supp-egw-ravenousvoid" -> result.copy(
             areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
             damageOrHealing = "5d10 de dano de energia (força)",
