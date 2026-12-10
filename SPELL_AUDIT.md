@@ -1300,9 +1300,9 @@ A tabela de componentes específicos foi ampliada para 91 IDs únicos. A variant
 
 ## 43. Preservação de reedições com mudanças mecânicas — Arcana Unleashed (10 de dezembro de 2026)
 
-A comparação entre registros suplementares de mesmo nome revelou seis pares em que Arcana Unleashed apresenta uma versão atualizada de uma magia anteriormente publicada. A deduplicação anterior agrupava pelo título normalizado e poderia esconder a versão revisada. Os 12 IDs agora são preservados como variantes independentes e a origem aparece na ficha recolhida:
+A comparação entre registros suplementares de mesmo nome revelou cinco pares em que Arcana Unleashed apresenta uma versão com mudança mecânica relevante. A deduplicação anterior agrupava pelo título normalizado e poderia esconder a versão revisada. Os 10 IDs dessas cinco duplas agora são preservados como variantes independentes e a origem aparece na ficha recolhida:
 
-- **Sesta Mágica:** a versão AU permite escolher uma criatura voluntária adicional por nível do espaço acima do 3º; a versão XGE não recebe essa progressão.
+- **Sesta Mágica:** XGE e AU já permitem escolher uma criatura voluntária adicional por nível do espaço acima do 3º. As regras são equivalentes; as entradas foram consolidadas, a classe Artífice foi incluída no mapa XGE, a fonte combinada é preservada e ambas recebem o componente correto (uma pitada de areia).
 - **Drenar Vitalidade:** XGE causa 4d8 em falha, depois 4d8 por Ação em turnos posteriores; AU causa 6d8 inicialmente e 2d8 em turnos posteriores como Ação Bônus, com a progressão da versão revisada.
 - **Dragão Ilusório:** a versão AU causa 6d6 no sopro (a versão XGE causa 7d6) e faz inimigos que falham na salvaguarda de Sabedoria soltarem o que estiverem segurando. O sopro usa cone de 18 m e salvaguarda de Inteligência; criaturas que identificam a ilusão têm Vantagem para resistir ao medo e ao sopro.
 - **Inundação de Energia Negativa:** XGE causa 5d12 e anima um zumbi que persegue a criatura visível mais próxima; AU causa 3d10 + 25 e um Humanoide morto por ela retorna como Zumbi que obedece a ordens verbais por 24 horas. A versão AU concede 3d10 PV temporários a Mortos-vivos.
@@ -1311,7 +1311,7 @@ A comparação entre registros suplementares de mesmo nome revelou seis pares em
 
 **Invulnerabilidade** também aparece em XGE e AU, mas a mecânica é inalterada; permanece como uma única ficha consolidada. **Lâmina do Desastre** foi reeditada em Forgotten Realms: Heroes of Faerûn com regras 2024; a biblioteca 5.5e mantém sua preferência explícita pela versão 2024, em vez de misturar os dados de Tasha.
 
-A chave `spellDeduplicationKey` agora acrescenta o ID para as seis duplas independentes. A ficha recolhida mostra o suplemento de origem para que versões homônimas sejam distinguíveis. O workflow protege os 12 IDs, o conjunto de variantes e as regras essenciais da versão AU de Dragão Ilusório.
+A chave `spellDeduplicationKey` agora acrescenta o ID para as cinco duplas independentes. A ficha recolhida mostra o suplemento de origem para que versões homônimas sejam distinguíveis. Para registros equivalentes consolidados, a lista de fontes é combinada em vez de descartar uma das referências. O workflow protege os 10 IDs independentes, a consolidação de Sesta Mágica e as regras essenciais da versão AU de Dragão Ilusório.
 
 ### Integridade após a rodada
 
@@ -1319,7 +1319,7 @@ A chave `spellDeduplicationKey` agora acrescenta o ID para as seis duplas indepe
 - **496** aliases canônicos PT-BR/inglês, todos únicos.
 - **230/230** magias suplementares com alias.
 - **94/94** magias XGE com regra mecânica e mapeamento de classes individualizados.
-- **91** componentes materiais suplementares específicos.
+- **93** componentes materiais suplementares específicos.
 - **92** regras de progressão em espaços superiores.
 - Nenhum campo obrigatório vazio nos 953 registros.
 
