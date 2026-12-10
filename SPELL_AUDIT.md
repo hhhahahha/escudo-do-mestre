@@ -1243,3 +1243,8 @@ A validação Android do commit com a auditoria ampliada ainda precisa concluir.
 ## 36. Componentes materiais específicos das magias XGE — 10 de dezembro de 2026
 
 Foram substituídos 31 valores genéricos de componentes por descrições específicas de materiais conforme as entradas de *Xanathar's Guide to Everything*. A tabela registra valores mínimos e consumo quando previsto na fonte, incluindo Cerimônia, Criar Homúnculo, Aurora, Bosque Druídico, Invulnerabilidade, Fortaleza Imponente, Sombra de Moil, Cárcere da Alma, Invocar Demônio Maior, Invocar Demônios Menores e outras. A CI compara o conjunto dos 31 IDs e rejeita valores ainda iguais a `V, S, M`.
+
+
+## 37. Componentes de TCE, EGW e suplementos associados — 10 de dezembro de 2026
+
+Foram acrescentados 30 componentes verificados além da tabela XGE: 12 entradas de *Tasha's Cauldron of Everything*, nove de *Explorer's Guide to Wildemount*, três de *Fizban's Treasury of Dragons*, e entradas de *Acquisitions Incorporated*, *Astral Adventurer's Guide*, *Strixhaven*, *Icewind Dale: Rime of the Frostmaiden* e Planescape. Os detalhes incluem materiais de preço mínimo e itens consumidos quando previsto na fonte. A CI compara o conjunto dos 61 IDs e proíbe que a tabela contenha apenas o marcador `V, S, M`.
