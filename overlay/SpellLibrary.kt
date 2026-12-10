@@ -3139,7 +3139,7 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
             "1 ação bônus", "9 m", "V", "Instantânea", "Paladino (Cavaleiro da Morte)",
             "Uma força necrótica arrasta uma criatura em sua direção.",
             "1 criatura que você possa ver", null, "Força",
-            mechanics = "O alvo faz um teste de resistência de Força. Em falha, é puxado diretamente para o espaço desocupado mais próximo de você, terminando a até 1,5 m de você."),
+            mechanics = "O alvo faz um teste de resistência de Força. Em falha, é puxado em linha reta em sua direção até o espaço desocupado mais próximo a até 1,5 m de você."),
         s("supp-wow-ebonmight", "Poder do Ébano", "Ebon Might", 1, "Transmutação",
             "1 ação", "Pessoal", "V, S", "Instantânea", "Feiticeiro",
             "Você compartilha uma onda de poder arcano com aliados próximos.",
