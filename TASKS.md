@@ -411,3 +411,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Confirmar que a pesquisa usa o campo `englishName` e que o nome original também aparece na ficha.
 - [x] Acrescentar uma assertion para exigir os 94 aliases XGE e impedir lacunas ou repetições no mapa canônico.
 - [ ] Reexecutar CI Android após a atualização do catálogo.
+
+
+## Verificação da rodada 22 — correção do teste de aliases
+
+- [x] Corrigir o recuo do bloco Python que verifica os 94 aliases XGE.
+- [x] Confirmar 94 aliases no código e três blocos Python fechados corretamente.
+- [ ] Revalidar a CI com o workflow corrigido.
