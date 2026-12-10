@@ -383,3 +383,8 @@ A CI Android #520 passou em um commit anterior ao lote mais recente. O head atua
 ## Busca do mapa canônico na CI — 10 de dezembro de 2026
 
 Uma assertion antiga procurava a declaração literal `private val canonicalPtBrSpellNames = mapOf(`, mas o código declara o tipo do mapa explicitamente. O teste agora procura apenas o identificador da variável, mantendo a detecção de chaves duplicadas e a validação do conteúdo.
+
+
+## Correção da assertion de componentes — 10 de dezembro de 2026
+
+A execução apontou que a expressão de teste contava apenas IDs com prefixo XGE, embora a tabela contivesse componentes de outros suplementos. O padrão foi ampliado para todos os IDs `supp-*`, e a assertion agora exige 66 pares e 66 IDs distintos. O catálogo não foi alterado nesta correção.
