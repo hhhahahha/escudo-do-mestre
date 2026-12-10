@@ -1238,3 +1238,8 @@ Foi localizada uma lacuna real em **Borrifo Ácido (D&D 5e/2014)**: a ficha trat
 Também foi separado o atributo **Ritual** dos campos de Ataque e Efeitos. O modelo, a deduplicação, a ficha expandida, o cadastro de magias personalizadas e a busca foram ajustados para usar um booleano próprio. Magias cujo tempo já contém “ritual” são reconhecidas automaticamente; os suplementos com marcação ritual em campo legado recebem tratamento explícito. A CI agora protege o novo atributo e a pesquisa por campos mecânicos.
 
 A validação Android do commit com a auditoria ampliada ainda precisa concluir. A alteração permanece na branch de trabalho; não houve integração à `main`.
+
+
+## 36. Componentes materiais específicos das magias XGE — 10 de dezembro de 2026
+
+Foram substituídos 31 valores genéricos de componentes por descrições específicas de materiais conforme as entradas de *Xanathar's Guide to Everything*. A tabela registra valores mínimos e consumo quando previsto na fonte, incluindo Cerimônia, Criar Homúnculo, Aurora, Bosque Druídico, Invulnerabilidade, Fortaleza Imponente, Sombra de Moil, Cárcere da Alma, Invocar Demônio Maior, Invocar Demônios Menores e outras. A CI compara o conjunto dos 31 IDs e rejeita valores ainda iguais a `V, S, M`.
