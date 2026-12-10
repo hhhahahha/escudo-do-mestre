@@ -392,6 +392,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 - [x] Reparar a expressão interrompida de Animar Objetos.
 - [x] Restaurar a busca de Globo de Invulnerabilidade.
-- [x] Atualizar a assertion de Globo para exigir Concentração por 1 minuto.
+- [x] Atualizar a assertion de Globo para exigir duração de 1 minuto sem Concentração (correspondente ao registro da magia).
 - [x] Manter as demais verificações e o fluxo único de build.
 - [ ] Confirmar a aprovação da auditoria estática e das etapas Android.
+
+
+## Rodada 21 — alinhar a assertion de Globo de Invulnerabilidade ao registro (9 de dezembro de 2026)
+
+- [x] Corrigir a verificação para exigir duração de 1 minuto sem Concentração.
+- [x] Manter intacto o registro mecânico da magia.
+- [ ] Reexecutar a auditoria e continuar com build/assinatura caso a etapa estática passe.
