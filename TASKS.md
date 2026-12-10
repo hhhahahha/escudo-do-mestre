@@ -437,6 +437,7 @@ Artefatos do workflow #48610715740:
 - [x] Confirmar o workflow pull_request #48611428996 no mesmo commit, com todos os passos do job `build` em sucesso.
 - [x] Publicar novos artefatos APK v1.99 e projeto-fonte v1.99 a partir do head atual.
 - [x] Conferir metadados de 29 magias em sete listas públicas de classe do D&D Beyond: Sorcerer/Evoker, Druid, Cleric, Paladin, Ranger, Wizard e Warlock.
+- [x] Corrigir Starfall para duração de 1 rodada e preservar os marcadores de conjuração com asterisco em Divine Shield, Guided Prayer e Serpent Sting.
 - [x] Separar metadados indexados de texto completo da magia; nenhum efeito ou regra extensa foi inferido a partir de uma listagem abreviada.
 - [x] Cruzar os sete índices públicos de classe com as entradas-base e separar as exclusivas de subclasse; 29 linhas tiveram metadados públicos confirmados.
 - [ ] Confrontar os 67 nomes candidatos do suplemento WoW com o índice integral do livro e resolver a diferença de contagem 67/68/69.

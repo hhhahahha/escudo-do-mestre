@@ -1264,7 +1264,7 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 | Wrath | Truque | Evocação | V, S | 1 ação | Instantânea | 60 pés | Ataque à distância; elétrico |
 | Feral Prowl | 2º | Transmutação | V | Ação bônus | 1 minuto | Pessoal | Invisível |
 | Roar of Ursoc | 2º | Transmutação | V | Ação bônus | 1 rodada | Pessoal | — |
-| Starfall | 4º | Evocação | V, S, M | 1 ação | Instantânea | 120 pés (área indicada no índice) | Salvaguarda de Destreza; radiante |
+| Starfall | 4º | Evocação | V, S, M | 1 ação | 1 rodada | 120 pés (área indicada no índice) | Salvaguarda de Destreza; radiante |
 | Innervate | 5º | Transmutação | V | 1 ação | Instantânea | 30 pés | — |
 | Tree of Life | 8º | Transmutação | V, S | Ação bônus | 1 minuto | Pessoal | — |
 | Shadow Word: Pain | 1º | Necromancia | V | 1 ação | 1 minuto | 60 pés | Salvaguarda de Sabedoria; psíquico |
@@ -1273,11 +1273,11 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 | Psychic Horror | 4º | Encantamento | V, M | 1 ação | Instantânea | 30 pés | Salvaguarda de Sabedoria; psíquico |
 
 | Consecration | 2º | Evocação | V | 1 ação | Concentração, até 1 minuto | Pessoal (15 pés) | Radiante |
-| Divine Shield | 4º | Abjuração | V | Reação | 1 rodada | Pessoal | — |
-| Guided Prayer | 3º | Evocação | V | Reação | Instantânea | Pessoal | — |
+| Divine Shield | 4º | Abjuração | V | Reação* | 1 rodada | Pessoal | — |
+| Guided Prayer | 3º | Evocação | V | Reação* | Instantânea | Pessoal | — |
 | Explosive Trap | 5º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés (20 pés) | Salvaguarda de Destreza; fogo |
 | Freezing Trap | 1º | Evocação | S | 1 ação | Concentração, até 1 minuto | 60 pés | Salvaguarda de Constituição; Restrito |
-| Serpent Sting | 3º | Necromancia | V | Ação bônus | 1 minuto | Pessoal | Salvaguarda de Constituição; veneno |
+| Serpent Sting | 3º | Necromancia | V | Ação bônus* | 1 minuto | Pessoal | Salvaguarda de Constituição; veneno |
 | Combustion | 6º | Evocação | V, S | 1 ação | 1 minuto | Pessoal (5 pés) | Fogo |
 | Flurry | 3º | Evocação | V, S | 1 ação | Instantânea | 120 pés | Ataque à distância; frio |
 | Frost Nova | 1º | Evocação | V, S | 1 ação | Instantânea | Pessoal (15 pés) | Salvaguarda de Constituição; frio |
@@ -1298,6 +1298,7 @@ A busca pública do D&D Beyond expõe campos estruturados para algumas magias Wo
 - D&D Beyond — índice geral de magias (inclui a ficha indexada de Mass Polymorph): https://www.dndbeyond.com/spells
 - A listagem pública é suficiente para confirmar esses metadados resumidos, mas não fornece o texto integral das descrições em todas as fichas. A abertura de fichas individuais redireciona ao produto e apresenta restrição de acesso do site. Não contornar a restrição nem preencher regras não exibidas.
 - Os valores originais do site são mantidos em pés nesta tabela para evitar arredondamento e confusão de área/raio. A coluna de efeito representa somente a categoria curta do índice, não a regra completa da magia.
+- Os asteriscos em Reação* e Ação bônus* foram preservados como aparecem no índice; a linha resumida não expõe a condição associada, portanto ela não foi interpretada. A duração de Starfall foi corrigida para 1 rodada, conforme o índice público.
 - Nenhuma dessas 16 fichas foi ainda adicionada ao Kotlin com base apenas nestes metadados. O próximo passo é cotejar descrição completa, exceções, alvos, escalonamento e progressão no texto licenciado.
 
 
