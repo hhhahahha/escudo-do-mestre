@@ -388,3 +388,8 @@ Uma assertion antiga procurava a declaração literal `private val canonicalPtBr
 ## Correção da assertion de componentes — 10 de dezembro de 2026
 
 A execução apontou que a expressão de teste contava apenas IDs com prefixo XGE, embora a tabela contivesse componentes de outros suplementos. O padrão foi ampliado para todos os IDs `supp-*`, e a assertion agora exige 66 pares e 66 IDs distintos. O catálogo não foi alterado nesta correção.
+
+
+## Componentes de Arcana Unleashed e Heroes of Faerûn — 10 de dezembro de 2026
+
+A tabela de componentes específicos cresceu de 66 para 90 entradas. Foram completados os 14 materiais de *Arcana Unleashed* e os 10 de *Forgotten Realms: Heroes of Faerûn* que estavam genéricos. Os itens incluem terra de sepultura, ampulheta de 500 PO consumida, adamantina de 500 PO consumida, pó de diamante de 250 PO consumido, bandeira de seda de 100 PO, gemas pulverizadas de 100 PO consumidas, ônix de 50 PO consumido e a miniatura de mão de argila de Wardaway. Doomtide também registra o requisito adicional de três pérolas negras de Pandemônio consumidas quando conjurada como Magia de Círculo. A CI agora exige 90 pares e 90 IDs únicos.
