@@ -464,8 +464,18 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
 }
 
 // An entry created by the user must never be hidden by an official spell with the same name.
-private fun spellDeduplicationKey(spell: LibrarySpell): String =
-    (if (spell.custom) "custom:" else "official:") + spellIdentityKey(spell)
+// These two Power Word Pain records are source-specific variants with different durations.
+private val independentSpellVariantIds = setOf(
+    "supp-xge-powerwordpain",
+    "supp-au-powerwordpain"
+)
+
+private fun spellDeduplicationKey(spell: LibrarySpell): String {
+    val origin = if (spell.custom) "custom:" else "official:"
+    val identity = spellIdentityKey(spell)
+    return origin + identity +
+        if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""
+}
 
 private fun deduplicateSpellEntries(
     spells: List<LibrarySpell>
@@ -6309,6 +6319,9 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                 Column(Modifier.weight(1f)) {
                     Text(spell.name, color = SpellInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     spell.englishName?.let { Text(it, color = SpellMuted, fontSize = 9.sp) }
+                    if (spell.id in independentSpellVariantIds) {
+                        Text(spell.source, color = SpellMuted, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    }
                     Text(
                         (if (spell.level == 0) "Truque" else "${spell.level}º círculo") + " • ${spell.school} • ${spell.classes}",
                         color = SpellMuted, fontSize = 10.sp, maxLines = 2, overflow = TextOverflow.Ellipsis
