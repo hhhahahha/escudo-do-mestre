@@ -393,3 +393,8 @@ A execução apontou que a expressão de teste contava apenas IDs com prefixo XG
 ## Componentes de Arcana Unleashed e Heroes of Faerûn — 10 de dezembro de 2026
 
 A tabela de componentes específicos cresceu de 66 para 90 entradas. Foram completados os 14 materiais de *Arcana Unleashed* e os 10 de *Forgotten Realms: Heroes of Faerûn* que estavam genéricos. Os itens incluem terra de sepultura, ampulheta de 500 PO consumida, adamantina de 500 PO consumida, pó de diamante de 250 PO consumido, bandeira de seda de 100 PO, gemas pulverizadas de 100 PO consumidas, ônix de 50 PO consumido e a miniatura de mão de argila de Wardaway. Doomtide também registra o requisito adicional de três pérolas negras de Pandemônio consumidas quando conjurada como Magia de Círculo. A CI agora exige 90 pares e 90 IDs únicos.
+
+
+## Fechamento dos componentes materiais — 10 de dezembro de 2026
+
+A tabela de componentes específicos agora contém 91 entradas. A revisão final identificou que a variante de *Wither and Bloom* de *Arcana Unleashed* precisava do mesmo material específico da versão de Strixhaven: uma videira murcha torcida em laço. O Servo Homúnculo 2025 também foi protegido por teste dedicado para exigir uma gema ou cristal de pelo menos 100 PO consumido.
