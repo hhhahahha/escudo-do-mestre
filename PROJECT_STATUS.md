@@ -378,3 +378,8 @@ Foram adicionados aliases ingleses e títulos PT-BR a 41 IDs alternativos, sem a
 A conferência da fonte atual encontrou **953 declarações estáticas e 953 IDs únicos**, considerando os quatro construtores do catálogo. Os 230 suplementos têm aliases; as 94 magias XGE têm regras e classes individuais; há 66 componentes materiais suplementares específicos e 92 progressões em espaços superiores. Os 953 registros têm preenchidos os campos obrigatórios de nome, escola, tempo de conjuração, alcance, componentes, duração, classes e descrição.
 
 A CI Android #520 passou em um commit anterior ao lote mais recente. O head atual ainda precisa validar compilação, assinatura e empacotamento. A PR #30 permanece aberta; nenhuma alteração foi mesclada à `main` ou publicada como versão.
+
+
+## Busca do mapa canônico na CI — 10 de dezembro de 2026
+
+Uma assertion antiga procurava a declaração literal `private val canonicalPtBrSpellNames = mapOf(`, mas o código declara o tipo do mapa explicitamente. O teste agora procura apenas o identificador da variável, mantendo a detecção de chaves duplicadas e a validação do conteúdo.
