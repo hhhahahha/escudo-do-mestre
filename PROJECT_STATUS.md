@@ -320,3 +320,15 @@ A execução #48378740646 do GitHub Actions, associada ao commit `79a0b97ed9dc56
 - [Download do projeto-fonte no GitHub Actions](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48378740646/artifacts/16322673886).
 
 A auditoria estrutural confirma 867 declarações e 867 IDs únicos em `overlay/SpellLibrary.kt`. A PR #29 continua aberta, sem merge na `main`. Ainda pendem o teste funcional em dispositivo/emulador e a revisão editorial integral do suplemento *D&D: World of Warcraft Gameplay Expansion*. A seção correspondente de `SPELL_AUDIT.md` contém o inventário nominal preliminar e suas limitações.
+
+
+## Segundo build Android confirmado — 10 de dezembro de 2026
+
+O workflow de push **#48610715740** no commit `14332c55e22974df0df3af375433189e5bf0e27d` terminou com sucesso após as atualizações de documentação. O log confirma `compileReleaseKotlin`, `BUILD SUCCESSFUL`, verificação de assinatura APK v2 e geração dos artefatos.
+
+- APK `EDM2.0-APK-v1.99`: 15.254.670 bytes; SHA-256 `fbed0408b4d59541ca5f1960db648daf1b81b426b3413e5b4d4f52e12ec9d24c`.
+- Projeto-fonte `EDM2.0-PROJETO-FONTE-v1.99`: 1.144.140 bytes; SHA-256 `cac743f287a4b98cd710ea186926456f0073324c4fea03ee84f32d5e7fe951fb`.
+- [APK v1.99 — execução #48610715740](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16434429306).
+- [Projeto-fonte v1.99 — execução #48610715740](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16435218247).
+
+O inventário World of Warcraft foi corrigido para 10 magias Death Knight, 13 Demon Hunter e 44 nas sete listas restantes. Permanece uma divergência entre contagem nominal (67), subtotais publicados por classe (68) e uma ferramenta comunitária (69); a revisão final depende de cotejo licenciado.

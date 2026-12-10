@@ -406,9 +406,26 @@ Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://
 - [x] Confirmar que `apksigner verify --verbose` aprovou o esquema de assinatura APK v2.
 - [x] Confirmar os artefatos `EDM2.0-APK-v1.99` e `EDM2.0-PROJETO-FONTE-v1.99`; ambos ainda válidos no GitHub Actions.
 - [x] Conferir diretamente `overlay/SpellLibrary.kt`: 867 declarações iniciadas por `s(...)`/ `sp(...)`, 867 IDs distintos e nenhuma duplicata.
-- [x] Iniciar o inventário cruzado do suplemento oficial *D&D: World of Warcraft Gameplay Expansion*: 67 nomes candidatos listados em fontes públicas secundárias, distribuídos por nove grupos de classe.
-- [ ] Conferir os 67 nomes com o índice oficial do livro e separar magias, recursos de classe, variantes de nome e entradas não catalogáveis.
-- [ ] Completar a revisão mecânica individual com a fonte oficial; a página pública confirma 60+ magias, mas não expõe as descrições completas.
+- [x] Iniciar o inventário cruzado do suplemento *D&D: World of Warcraft Gameplay Expansion*: 67 nomes por nível/classe encontrados em fontes públicas secundárias.
+- [x] Corrigir o inventário: 10 magias do Death Knight, 13 do Demon Hunter e 44 das outras sete listas; mover Consume Soul para Demon Hunter e corrigir para Remorseless Winter.
+- [ ] Resolver divergência de contagem: um guia lista 67 nomes, mas subtotais publicados por classe somam 68; outra ferramenta declara 69 sem discriminar nomes.
+- [ ] Confirmar nomes, disponibilidade por classe/subclasse e total final no livro licenciado; a página oficial pública confirma 60+ magias, mas não expõe as descrições completas.
+- [ ] Completar revisão mecânica individual de todas as entradas a partir da referência licenciada.
 - [ ] Executar teste funcional em dispositivo/emulador e cotejo editorial final.
 
 Observação de manutenção: o job também emitiu aviso não bloqueante de depreciação do runtime Node.js 20 em `actions/upload-artifact@v4` e `gradle/actions/setup-gradle@v4`. Registrar atualização dessas actions como manutenção separada; não foi causa da falha anterior nem impediu o build atual.
+
+
+## Rodada 40 — correção do inventário WoW e segundo build verde (10 de dezembro de 2026)
+
+- [x] Revalidar a lista de candidatos do suplemento por fontes públicas independentes.
+- [x] Separar 10 magias exclusivas de Death Knight, 13 de Demon Hunter e 44 das outras sete listas.
+- [x] Corrigir a atribuição de Consume Soul para Demon Hunter e a grafia para Remorseless Winter.
+- [x] Registrar a divergência de contagem 67/68/69 para resolução no cotejo com o livro, sem inserir entradas especulativas.
+- [x] Confirmar workflow de push #48610715740 no commit `14332c55e22974df0df3af375433189e5bf0e27d`: build completo, `compileReleaseKotlin`, verificação do APK assinado e dois artefatos publicados.
+- [ ] Aguardar a conclusão do evento pull_request #48610723422; as etapas de compilação, verificação da assinatura e empacotamento já terminaram, falta apenas concluir o job/ação.
+- [ ] Continuar a revisão editorial integral e o teste funcional no Android.
+
+Artefatos do workflow #48610715740:
+- APK v1.99: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16434429306
+- Projeto-fonte v1.99: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48610715740/artifacts/16435218247

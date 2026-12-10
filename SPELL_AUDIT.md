@@ -1209,24 +1209,41 @@ A CI encontrou uma assertion textual que procurava “devolvendo-a à forma não
 
 A página oficial do produto informa **60+ novas magias** distribuídas no suplemento e lista 13 classes jogáveis. O índice público do livro identifica o capítulo de classes, mas o conteúdo completo das fichas não fica exposto na página pública consultada. Duas fontes públicas secundárias listam os títulos abaixo; são **candidatos de conferência**, não uma transcrição oficial nem confirmação de que todos sejam registros independentes de magia.
 
-- **Death Knight (11):** Chains of Ice; Death Grip; Rune Strike; Scourge Strike; Vampiric Blood; Death and Decay; Frostscythe; Leeching Strike; Relentless Winter; Bonestorm; Consume Soul.
-- **Demon Hunter (12):** Fel Rush; Infernal Strike; Throw Glaive; Eye Beam; Fiery Brand; Sigil of Flame; Demon Spikes; Metamorphosis; Soul Reap; Chaos Nova; Collapsing Star; Sigil of Chains.
-- **Druid (9):** Wrath; Moonfire; Feral Prowl; Roar / Roar of Ursoc (título a confirmar); Regrowth; Starfall; Innervate; Tranquility; Tree of Life.
-- **Evoker (16):** Azure Strike; Ebon Might; Living Flame; Dream Breath; Eruption; Blistering Scales; Emerald Blossom; Breath of Eons; Emberstorm (grafia a confirmar); Time Dilation; Upheaval; Dream Flight; Rescue; Shattering Star; Azure Sweep; Lay Waste.
+- **Death Knight — Paladino (10 exclusivas de Oath of the Ebon Blade):** Chains of Ice; Death Grip; Rune Strike; Scourge Strike; Vampiric Blood; Death and Decay; Frostscythe; Leeching Strike; Remorseless Winter; Bonestorm.
+- **Demon Hunter — Patrulheiro (13 exclusivas da opção Demon Hunter):** Consume Soul; Fel Rush; Infernal Strike; Throw Glaive; Eye Beam; Fiery Brand; Sigil of Flame; Demon Spikes; Metamorphosis; Soul Reap; Chaos Nova; Collapsing Star; Sigil of Chains.
+- **Druid (9):** Wrath; Moonfire; Feral Prowl; Roar of Ursoc; Regrowth; Starfall; Innervate; Tranquility; Tree of Life.
+- **Evoker — Feiticeiro/Sorcerer (16):** Azure Strike; Ebon Might; Living Flame; Dream Breath; Eruption; Blistering Scales; Emerald Blossom; Breath of Eons; Emberstorm; Time Dilation; Upheaval; Dream Flight; Rescue; Shattering Star; Azure Sweep; Lay Waste.
 - **Ranger (3):** Explosive Trap; Freezing Trap; Serpent Sting.
 - **Wizard (4):** Combustion; Flurry; Frost Nova; Mass Polymorph.
 - **Paladin (3):** Consecration; Divine Shield; Guided Prayer.
 - **Cleric (6):** Apotheosis; Holy Nova; Prayer of Mending; Psychic Horror; Shadow Word: Pain; Void Eruption.
 - **Warlock (3):** Curse of Agony; Hand of Gul'dan; Rain of Fire.
 
-**Conferência preliminar com o catálogo atual:** a busca literal desses títulos em `overlay/SpellLibrary.kt` não encontrou nenhum nome completo como entrada WoW. A única ocorrência ampla foi “Wrath” dentro do registro já existente de *Wrath of Nature*; isso não confirma a presença da magia WoW *Wrath*. Nenhuma das 67 fichas foi criada com base apenas nessa lista nominal.
+**Total do inventário por nomes:** 67 (10 Death Knight + 13 Demon Hunter + 44 nas outras sete listas).
 
-**Ambiguidades para resolver na fonte oficial:** “Roar” aparece como “Roar of Ursoc” em uma das listas; “Emberstorm” também aparece grafado “Ember Storm”; “Shadow Word: Pain” exige pontuação canônica. Confirmar esses nomes e eventuais diferenças de edição antes de atribuir IDs.
+**Correções feitas no inventário:** “Consume Soul” foi transferida para Demon Hunter; a lista de Death Knight fica com 10 magias. O nome correto é “Remorseless Winter”, não “Relentless Winter”. “Roar of Ursoc” e “Emberstorm” foram normalizados conforme as listas cruzadas; “Shadow Word: Pain” mantém a pontuação canônica.
+
+**Divergência de contagem a investigar:** a enumeração por nível e nome de Dungeon Mister totaliza 67, mas a tabela de subtotais por classe atribui 17 magias a Sorcerer; somada às demais classes, essa tabela resulta em 68. A lista nominal cruzada tem 16 para Evoker/Sorcerer e totaliza 67. Uma ferramenta comunitária diferente declara suportar 69 magias, sem publicar uma lista de diferenças. Portanto, 67 é a contagem provisória do inventário nominal, não uma confirmação oficial final.
+
+**Conferência preliminar com o catálogo atual:** a busca literal desses títulos em `overlay/SpellLibrary.kt` não encontrou nenhum nome completo como entrada WoW. A única ocorrência ampla foi “Wrath” dentro do registro já existente de *Wrath of Nature*; isso não confirma a presença da magia WoW *Wrath*. Nenhuma das 67 fichas foi criada com base apenas nessa lista nominal.
 
 **Fontes de referência:**
 - Produto oficial D&D Beyond: https://marketplace.dndbeyond.com/expansions/D6051000
 - Índice do livro no D&D Beyond: https://www.dndbeyond.com/sources/dnd/wow
-- Lista pública de magias por classes (vídeo): https://www.youtube.com/watch?v=R7Yr3tgOBOI
-- Lista pública das magias gerais por classe (vídeo): https://www.youtube.com/watch?v=t6jBN9wjZIk
+- Insight Check — lista por classes Death Knight, Demon Hunter, Druid e Evoker: https://www.youtube.com/watch?v=R7Yr3tgOBOI (26/10/2026).
+- Comrade Warners — lista por classes Druid, Evoker, Ranger, Wizard, Paladin, Cleric e Warlock: https://www.youtube.com/watch?v=t6jBN9wjZIk (03/11/2026).
+- Dungeon Mister — enumeração de 67 magias e lista por nível/classe: https://dungeonmister.com/guides/spells/spells-from-dnd-world-of-warcraft/ (03/11/2026).
+- Dungeon Mister — tabela das 10 magias Death Knight e nome “Remorseless Winter”: https://dungeonmister.com/guides/classes-in-dungeons-dragons/oath-of-the-ebon-blade-death-knight-dnd-2024/.
 
 **Próxima etapa:** conferir cada candidato com o texto oficial e registrar separadamente nome, edição, classe, círculo, tempo de conjuração, alcance, componentes, duração, concentração, salvaguarda/ataque, efeitos e progressão. Não preencher campos ausentes por inferência.
+
+
+### Revisão cruzada de nomes e disponibilidade por classe — 10 de dezembro de 2026
+
+A comparação dos nomes e classes confirma que as duas listas heroicas devem ficar separadas das listas comuns:
+- Death Knight usa Paladino como classe-base e recebe 10 magias ligadas a Oath of the Ebon Blade.
+- Demon Hunter usa Patrulheiro como classe-base e recebe 13 magias exclusivas da opção Demon Hunter.
+- As outras sete listas somam 44 nomes: Druid (9), Evoker/Sorcerer (16), Ranger (3), Wizard (4), Paladin (3), Cleric (6) e Warlock (3).
+- Correção aplicada ao inventário: Consume Soul passa para Demon Hunter; Remorseless Winter substitui a grafia incorreta Relentless Winter.
+
+A contagem final ainda exige confirmação editorial no livro. Dungeon Mister declara 67 nomes, mas a soma de seus subtotais por classe chega a 68 porque Sorcerer aparece como 17, enquanto a lista nominal dessa classe tem 16. Uma ferramenta externa declara 69 sem discriminar os títulos adicionais. Não resolver essa divergência por adivinhação: manter como pendência até cotejo com a referência licenciada.
