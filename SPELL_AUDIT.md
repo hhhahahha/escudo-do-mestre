@@ -1193,3 +1193,40 @@ Estado estático: 867 chamadas de catálogo, 867 IDs únicos e zero duplicatas. 
 ## Correção de verificação — Ressurreição Verdadeira 2014 (9 de dezembro de 2026)
 
 A CI encontrou uma assertion textual que procurava “devolvendo-a à forma não-morta-viva”, embora a ficha 2014 já registrasse corretamente “se a criatura era Morta-Viva, restaura sua forma não-morta-viva”. O conteúdo mecânico foi preservado; a verificação foi alinhada ao texto existente para detectar ausência real da regra sem exigir uma frase diferente.
+
+
+## Atualização de integridade e inventário WoW — 10 de dezembro de 2026
+
+### Integridade da branch de integração
+
+- Conferência direta de `overlay/SpellLibrary.kt`: **867 declarações de catálogo e 867 IDs únicos**, sem ID repetido. A contagem considera apenas linhas iniciadas por `s("...` ou `sp("...`, o mesmo critério da auditoria global do workflow.
+- O workflow #48378740646 terminou com sucesso no commit `79a0b97ed9dc566e6f7356d2e89377d733f338fa`. `compileReleaseKotlin` foi concluído e o Gradle registrou `BUILD SUCCESSFUL`.
+- `apksigner` confirmou a assinatura do APK pelo esquema v2.
+- Artefatos gerados: [APK v1.99](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48378740646/artifacts/16322064229) e [projeto-fonte v1.99](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48378740646/artifacts/16322673886).
+- Esta validação estrutural e de build não substitui teste funcional no Android nem revisão editorial do conteúdo.
+
+### D&D: World of Warcraft Gameplay Expansion — inventário preliminar
+
+A página oficial do produto informa **60+ novas magias** distribuídas no suplemento e lista 13 classes jogáveis. O índice público do livro identifica o capítulo de classes, mas o conteúdo completo das fichas não fica exposto na página pública consultada. Duas fontes públicas secundárias listam os títulos abaixo; são **candidatos de conferência**, não uma transcrição oficial nem confirmação de que todos sejam registros independentes de magia.
+
+- **Death Knight (11):** Chains of Ice; Death Grip; Rune Strike; Scourge Strike; Vampiric Blood; Death and Decay; Frostscythe; Leeching Strike; Relentless Winter; Bonestorm; Consume Soul.
+- **Demon Hunter (12):** Fel Rush; Infernal Strike; Throw Glaive; Eye Beam; Fiery Brand; Sigil of Flame; Demon Spikes; Metamorphosis; Soul Reap; Chaos Nova; Collapsing Star; Sigil of Chains.
+- **Druid (9):** Wrath; Moonfire; Feral Prowl; Roar / Roar of Ursoc (título a confirmar); Regrowth; Starfall; Innervate; Tranquility; Tree of Life.
+- **Evoker (16):** Azure Strike; Ebon Might; Living Flame; Dream Breath; Eruption; Blistering Scales; Emerald Blossom; Breath of Eons; Emberstorm (grafia a confirmar); Time Dilation; Upheaval; Dream Flight; Rescue; Shattering Star; Azure Sweep; Lay Waste.
+- **Ranger (3):** Explosive Trap; Freezing Trap; Serpent Sting.
+- **Wizard (4):** Combustion; Flurry; Frost Nova; Mass Polymorph.
+- **Paladin (3):** Consecration; Divine Shield; Guided Prayer.
+- **Cleric (6):** Apotheosis; Holy Nova; Prayer of Mending; Psychic Horror; Shadow Word: Pain; Void Eruption.
+- **Warlock (3):** Curse of Agony; Hand of Gul'dan; Rain of Fire.
+
+**Conferência preliminar com o catálogo atual:** a busca literal desses títulos em `overlay/SpellLibrary.kt` não encontrou nenhum nome completo como entrada WoW. A única ocorrência ampla foi “Wrath” dentro do registro já existente de *Wrath of Nature*; isso não confirma a presença da magia WoW *Wrath*. Nenhuma das 67 fichas foi criada com base apenas nessa lista nominal.
+
+**Ambiguidades para resolver na fonte oficial:** “Roar” aparece como “Roar of Ursoc” em uma das listas; “Emberstorm” também aparece grafado “Ember Storm”; “Shadow Word: Pain” exige pontuação canônica. Confirmar esses nomes e eventuais diferenças de edição antes de atribuir IDs.
+
+**Fontes de referência:**
+- Produto oficial D&D Beyond: https://marketplace.dndbeyond.com/expansions/D6051000
+- Índice do livro no D&D Beyond: https://www.dndbeyond.com/sources/dnd/wow
+- Lista pública de magias por classes (vídeo): https://www.youtube.com/watch?v=R7Yr3tgOBOI
+- Lista pública das magias gerais por classe (vídeo): https://www.youtube.com/watch?v=t6jBN9wjZIk
+
+**Próxima etapa:** conferir cada candidato com o texto oficial e registrar separadamente nome, edição, classe, círculo, tempo de conjuração, alcance, componentes, duração, concentração, salvaguarda/ataque, efeitos e progressão. Não preencher campos ausentes por inferência.

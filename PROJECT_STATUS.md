@@ -308,3 +308,15 @@ A integração atual está na branch `integration/supplement-audit-main-2026-12-
 O workflow 408 terminou como falha, mas a consulta ao GitHub retornou zero jobs e zero check runs, sem logs de compilação. A inspeção do arquivo revelou conteúdo inválido depois do final do workflow: trechos soltos, comandos fora do bloco `run`, verificações antigas repetidas e uma assertion obsoleta para Globo de Invulnerabilidade. O arquivo foi reconstruído a partir do único fluxo completo, preservando suas verificações estáticas e as etapas de build, assinatura e empacotamento.
 
 A correção de estrutura foi enviada nesta branch. **Ainda não há build Android verde após esse reparo.** A próxima validação deve confirmar que o GitHub cria o job, obter seus logs e, então, distinguir falhas de auditoria, compilação Kotlin, segredo de assinatura ou empacotamento. O teste funcional em dispositivo Android e o cotejo editorial final de fontes licenciadas continuam pendentes.
+
+
+## Atualização confirmada — 10 de dezembro de 2026
+
+A execução #48378740646 do GitHub Actions, associada ao commit `79a0b97ed9dc566e6f7356d2e89377d733f338fa` da branch `integration/supplement-audit-main-2026-12-09`, foi concluída com sucesso. O job `build` passou por auditoria estática, preparação de assinatura, configuração do Gradle, `compileReleaseKotlin`, geração do APK, verificação da assinatura, empacotamento do projeto-fonte e upload dos artefatos.
+
+- APK `EDM2.0-APK-v1.99`: 15.254.656 bytes; assinatura APK v2 verificada.
+- Projeto-fonte `EDM2.0-PROJETO-FONTE-v1.99`: 1.144.011 bytes.
+- [Download do APK no GitHub Actions](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48378740646/artifacts/16322064229).
+- [Download do projeto-fonte no GitHub Actions](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48378740646/artifacts/16322673886).
+
+A auditoria estrutural confirma 867 declarações e 867 IDs únicos em `overlay/SpellLibrary.kt`. A PR #29 continua aberta, sem merge na `main`. Ainda pendem o teste funcional em dispositivo/emulador e a revisão editorial integral do suplemento *D&D: World of Warcraft Gameplay Expansion*. A seção correspondente de `SPELL_AUDIT.md` contém o inventário nominal preliminar e suas limitações.

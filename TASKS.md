@@ -1,9 +1,10 @@
 # Quadro de continuidade
 
-**Revisado em:** 9 de dezembro de 2026  
+**Revisado em:** 10 de dezembro de 2026  
 **Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
-**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
+**Atualização de conteúdo em revisão:** `integration/supplement-audit-main-2026-12-09`  
 **Último build confirmado em `main`:** workflow #305, sucesso (v1.99)  
+**Último build da branch de integração:** workflow #48378740646, sucesso no commit `79a0b97ed9dc566e6f7356d2e89377d733f338fa`; APK assinado e projeto-fonte empacotado.  
 **Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após PR #20)
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
@@ -41,14 +42,14 @@ A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
 ## Próximas prioridades
 
-- [ ] Integrar/revisar a branch `spell-contextual-rules-dec-2026` e executar o workflow Android; confirmar build antes de declarar validação.
-- [ ] Continuar a revisão editorial da biblioteca 5.5e, confrontando classes, componentes, descrição, efeitos, exceções e progressões com as fontes de 2024.
-- [ ] Planejar e implementar a biblioteca oficial como pacote compacto opcional: download sob demanda, leitura offline, verificação de versão/hash, atualização atômica e remoção sem apagar magias personalizadas.
-- [ ] Separar os dados da biblioteca 5.5e do Kotlin/APK; validar tamanho real do pacote e testar download, falha de rede, atualização e remoção antes de publicar.
-- [ ] Remover 50 declarações redundantes na fonte 5e e 48 na fonte 5.5e, preservando dados completos e diferenças entre edições.
-- [ ] Auditar as 60+ magias anunciadas em *D&D: World of Warcraft Gameplay Expansion*, separando o conteúdo crossover.
+- [x] Validar a compilação Android da branch de integração no workflow #48378740646, incluindo `compileReleaseKotlin`.
+- [x] Verificar a assinatura do APK com `apksigner` (esquema v2 aprovado) e publicar os artefatos APK e projeto-fonte.
+- [x] Confirmar 867 declarações de catálogo e 867 IDs únicos no `overlay/SpellLibrary.kt`; a auditoria global do workflow impede reintroduzir IDs duplicados.
+- [ ] Auditar individualmente as 60+ magias de *D&D: World of Warcraft Gameplay Expansion*, usando o inventário preliminar de 67 nomes em `SPELL_AUDIT.md`; validar nome, classe, círculo, tempo, alcance, componentes, duração e regras na fonte oficial antes de cadastrar.
+- [ ] Revisar o cotejo editorial de magias suplementares com os livros licenciados e erratas; não considerar assertions textuais como substitutas da revisão mecânica.
 - [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência de magias personalizadas nas duas edições.
 - [ ] Instalar e testar o APK em dispositivo ou emulador.
+- [ ] Atualizar `main) somente depois da revisão editorial e funcional e da decisão explícita de integração.
 
 ## Regra de manutenção
 
@@ -396,3 +397,18 @@ Fonte de conferência: D&D Beyond, Basic Rules 2014, seção de magias: https://
 - [x] Confirmar que a regra já estava na ficha: “se a criatura era Morta-Viva, restaura sua forma não-morta-viva”.
 - [x] Corrigir a assertion para procurar a redação efetivamente usada no campo `rules`, sem alterar a mecânica.
 - [ ] Reexecutar a CI para localizar e corrigir eventuais falhas adicionais antes de compilação, assinatura e empacotamento.
+
+
+## Rodada 39 — validação Android concluída e início da auditoria World of Warcraft (10 de dezembro de 2026)
+
+- [x] Confirmar a execução #48378740646 no commit `79a0b97ed9dc566e6f7356d2e89377d733f338fa`: job `build` concluído com sucesso.
+- [x] Confirmar `compileReleaseKotlin` e `BUILD SUCCESSFUL` no log real do job.
+- [x] Confirmar que `apksigner verify --verbose` aprovou o esquema de assinatura APK v2.
+- [x] Confirmar os artefatos `EDM2.0-APK-v1.99` e `EDM2.0-PROJETO-FONTE-v1.99`; ambos ainda válidos no GitHub Actions.
+- [x] Conferir diretamente `overlay/SpellLibrary.kt`: 867 declarações iniciadas por `s(...)`/ `sp(...)`, 867 IDs distintos e nenhuma duplicata.
+- [x] Iniciar o inventário cruzado do suplemento oficial *D&D: World of Warcraft Gameplay Expansion*: 67 nomes candidatos listados em fontes públicas secundárias, distribuídos por nove grupos de classe.
+- [ ] Conferir os 67 nomes com o índice oficial do livro e separar magias, recursos de classe, variantes de nome e entradas não catalogáveis.
+- [ ] Completar a revisão mecânica individual com a fonte oficial; a página pública confirma 60+ magias, mas não expõe as descrições completas.
+- [ ] Executar teste funcional em dispositivo/emulador e cotejo editorial final.
+
+Observação de manutenção: o job também emitiu aviso não bloqueante de depreciação do runtime Node.js 20 em `actions/upload-artifact@v4` e `gradle/actions/setup-gradle@v4`. Registrar atualização dessas actions como manutenção separada; não foi causa da falha anterior nem impediu o build atual.
