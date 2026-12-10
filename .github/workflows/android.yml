@@ -228,6 +228,16 @@ jobs:
           grep -Fq 'private val independentSpellVariantIds = setOf(' "$SPELLS" || { echo "::error::Lista de variantes independentes ausente"; exit 1; }
           grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS" || { echo "::error::Chave de deduplicação não preserva variantes de fonte"; exit 1; }
           grep -Fq 'if (spell.id in independentSpellVariantIds) {' "$SPELLS" || { echo "::error::Origem da variante não aparece na ficha recolhida"; exit 1; }
+          # Preservar versões de retorno realmente atualizadas em Arcana Unleashed.
+          for variant_id in supp-xge-catnap supp-au-catnap supp-xge-enervation supp-au-enervation supp-xge-illusorydragon supp-au-illusorydragon supp-xge-negativeenergyflood supp-au-negativeenergyflood supp-scc-witherandbloom supp-au-witherandbloom; do
+            grep -Fq "\"$variant_id\"" "$SPELLS" || { echo "::error::Versão independente de suplemento ausente: $variant_id"; exit 1; }
+            grep -Fq "\"$variant_id\"" "$SPELLS" || exit 1
+          done
+          grep -Fq '6d6 de dano ácido, frio, fogo, elétrico, necrótico ou veneno' "$SPELLS" || { echo "::error::Dano atualizado do Dragão Ilusório AU ausente"; exit 1; }
+          grep -Fq 'solta tudo o que estiver segurando e fica Amedrontado' "$SPELLS" || { echo "::error::Efeito de soltar objetos do Dragão Ilusório AU ausente"; exit 1; }
+          grep -Fq '"supp-au-catnap" to "Você pode escolher uma criatura voluntária adicional por espaço acima do 3º."' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica AU ausente"; exit 1; }
+          grep -Fq '"supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º."' "$SPELLS" || { echo "::error::Progressão de Drenar Vitalidade AU ausente"; exit 1; }
+          grep -Fq '"supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam."' "$SPELLS" || { echo "::error::Progressão de Inundação de Energia Negativa AU ausente"; exit 1; }
           # Garantir que variantes com IDs alternativos mantenham alias pesquisável e chave única.
           python3 - "$SPELLS" <<'PY'
           import collections
