@@ -429,6 +429,14 @@ jobs:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
+          component_start = source.index("private val verifiedSupplementComponents")
+          component_end = source.index("private val verifiedSupplementUpcasting", component_start)
+          component_block = source[component_start:component_end]
+          component_ids = set(re.findall(r'"(supp-xge-[^"]+)" to "([^"]+)"', component_block))
+          if len(component_ids) != 31:
+              raise SystemExit(f"Esperadas 31 correções de componentes XGE; encontradas {len(component_ids)}.")
+          if ' to "V, S, M"' in component_block:
+              raise SystemExit("Ainda existe componente material XGE genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
           class_end = source.index("private val supplementClassOverrides", class_start)
           class_block = source[class_start:class_end]
