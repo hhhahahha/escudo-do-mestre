@@ -291,3 +291,25 @@ Mais cinco magias receberam ajustes depois de comparar os textos completos dispo
 Os textos acima são transcrições independentes do material WoW; não substituem o texto licenciado. Os campos de nível, escola, componentes, tempo, duração e alcance também foram conferidos com o catálogo público do D&D Beyond quando disponíveis.
 
 **Status acumulado até esta fase:** 18 magias comparadas com metadados públicos oficiais; 16 fichas receberam ao menos uma alteração mecânica/redacional em quatro lotes; a progressão de Eye Beam continua sem decisão porque a transcrição secundária diverge do nível-base da magia; a revisão completa das 69 magias permanece pendente.
+
+## Fase 5 — dano em área recorrente e cura em cadeia
+
+**Data:** 10 de dezembro de 2026  
+**Commit do catálogo:** `09743773e85da785cc7084f468eecac04ec17e7a`
+
+A comparação de três magias de 3º círculo revelou omissões que alteravam a resolução dos efeitos:
+
+| Magia | Ajuste |
+|---|---|
+| Hand of Gul'dan | A ficha agora informa metade do dano em sucesso tanto na explosão inicial quanto nos testes recorrentes, registra o ponto escolhido dentro do alcance e descreve os espíritos demoníacos que permanecem na área. |
+| Prayer of Mending | A cadeia de cura agora explica que cada aliado protegido só é curado quando sofre dano, que a proteção então salta para outro aliado escolhido e que o limite é de cinco curas no total. |
+| Rain of Fire | A ficha agora aplica metade do dano em sucessos nos testes iniciais e posteriores, registra os gatilhos de entrada/fim de turno/deslocamento da área e mantém o limite de um teste por criatura por turno. |
+
+**Fontes secundárias para comparação textual:**
+- [Hand of Gul'dan](https://mace-compendium.com/spells/hand-of-guldan/)
+- [Prayer of Mending](https://www.mace-compendium.com/spells/prayer-of-mending/)
+- [Rain of Fire](https://www.mace-compendium.com/spells/rain-of-fire/)
+
+As regras completas dessas fontes são transcrições independentes. Permanecem sujeitas à conferência final com o texto licenciado do livro.
+
+**Status acumulado:** 18 magias tiveram metadados públicos oficiais comparados; 19 magias receberam pelo menos um ajuste de texto mecânico/redacional nos lotes documentados; Eye Beam continua com uma divergência de progressão não resolvida; a auditoria integral das 69 magias permanece pendente.
