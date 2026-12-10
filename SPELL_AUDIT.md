@@ -1207,7 +1207,7 @@ A CI encontrou uma assertion textual que procurava “devolvendo-a à forma não
 
 ### D&D: World of Warcraft Gameplay Expansion — inventário preliminar
 
-A página oficial do produto informa **60+ novas magias** distribuídas no suplemento e lista 13 classes jogáveis. O índice público do livro identifica o capítulo de classes, mas o conteúdo completo das fichas não fica exposto na página pública consultada. Duas fontes públicas secundárias listam os títulos abaixo; são **candidatos de conferência**, não uma transcrição oficial nem confirmação de que todos sejam registros independentes de magia.
+A página oficial do produto informa **60+ novas magias** distribuídas no suplemento e lista 13 classes jogáveis. O índice público do livro identifica o capítulo de classes, mas o conteúdo integral das fichas não fica exposto na página pública consultada. O inventário foi separado em **67 títulos associados às listas de classe** e **2 títulos ligados a linhagens élficas**, totalizando 69 registros candidatos. A contagem é uma reconciliação de índices públicos, não um número exato declarado pela editora.
 
 - **Death Knight — Paladino (10 exclusivas de Oath of the Ebon Blade):** Chains of Ice; Death Grip; Rune Strike; Scourge Strike; Vampiric Blood; Death and Decay; Frostscythe; Leeching Strike; Remorseless Winter; Bonestorm.
 - **Demon Hunter — Patrulheiro (13 exclusivas da opção Demon Hunter):** Consume Soul; Fel Rush; Infernal Strike; Throw Glaive; Eye Beam; Fiery Brand; Sigil of Flame; Demon Spikes; Metamorphosis; Soul Reap; Chaos Nova; Collapsing Star; Sigil of Chains.
@@ -1219,23 +1219,36 @@ A página oficial do produto informa **60+ novas magias** distribuídas no suple
 - **Cleric (6):** Apotheosis; Holy Nova; Prayer of Mending; Psychic Horror; Shadow Word: Pain; Void Eruption.
 - **Warlock (3):** Curse of Agony; Hand of Gul'dan; Rain of Fire.
 
-**Total do inventário por nomes:** 67 (10 Death Knight + 13 Demon Hunter + 44 nas outras sete listas).
+**Total das listas de classe:** 67 títulos (10 Death Knight + 13 Demon Hunter + Druid 9 + Evoker/Sorcerer 16 + Ranger 3 + Wizard 4 + Paladin 3 + Cleric 6 + Warlock 3).
+
+**Dois registros adicionais ligados a linhagens élficas, fora das 67 listas de classe:**
+
+| Magia | Círculo | Escola | Componentes | Conjuração | Duração | Alcance/área | Salvaguarda/efeito do índice |
+|---|---:|---|---|---|---|---|---|
+| Arcane Pulse | Truque | Evocação | V, S | 1 ação | 1 rodada | Pessoal (10 pés) | Constituição; força |
+| Entropic Embrace | 1º | Necromancia | V | Reação* | 1 minuto | Pessoal | Necrótico |
+
+O índice público geral do D&D Beyond apresenta os dois registros com esses metadados resumidos. Referências comunitárias associam Arcane Pulse à linhagem Nightborne e Entropic Embrace à Void Elf. Contudo, uma discussão pública no D&D Beyond aponta ambiguidade de acesso: as magias aparecem associadas à seção de linhagens élficas, enquanto a marcação de lista de classe pode sugerir acesso por Wizard/Warlock. Até conferir o texto licenciado, ambas ficam classificadas como **linhagem/acesso a confirmar**, sem atribuição definitiva às listas comuns.
 
 **Correções feitas no inventário:** “Consume Soul” foi transferida para Demon Hunter; a lista de Death Knight fica com 10 magias. O nome correto é “Remorseless Winter”, não “Relentless Winter”. “Roar of Ursoc” e “Emberstorm” foram normalizados conforme as listas cruzadas; “Shadow Word: Pain” mantém a pontuação canônica.
 
-**Divergência de contagem a investigar:** a enumeração por nível e nome de Dungeon Mister totaliza 67, mas a tabela de subtotais por classe atribui 17 magias a Sorcerer; somada às demais classes, essa tabela resulta em 68. A lista nominal cruzada tem 16 para Evoker/Sorcerer e totaliza 67. Uma ferramenta comunitária diferente declara suportar 69 magias, sem publicar uma lista de diferenças. Portanto, 67 é a contagem provisória do inventário nominal, não uma confirmação oficial final.
+**Reconciliação das contagens:** a enumeração nominal por classe de Dungeon Mister totaliza 67, mas sua tabela de subtotais atribui 17 magias a Sorcerer e, por isso, soma 68. A lista nominal da própria matéria e a lista independente de Comrade Warners apresentam 16 títulos de Evoker/Sorcerer; a soma correta das listas de classe é 67. Uma ferramenta comunitária diferente declara suportar 69 magias, sem publicar uma lista completa. Os dois registros adicionais encontrados no índice geral do D&D Beyond explicam a diferença: 67 títulos de listas de classe + Arcane Pulse + Entropic Embrace = **69 registros candidatos**. Mass Polymorph é uma reimpressão de Xanathar, portanto 69 registros não equivalem a 69 magias inéditas. A página oficial do produto continua declarando apenas “60+”, sem publicar uma contagem exata.
 
-**Conferência preliminar com o catálogo atual:** a busca literal desses títulos em `overlay/SpellLibrary.kt` não encontrou nenhum nome completo como entrada WoW. A única ocorrência ampla foi “Wrath” dentro do registro já existente de *Wrath of Nature*; isso não confirma a presença da magia WoW *Wrath*. Nenhuma das 67 fichas foi criada com base apenas nessa lista nominal.
+**Conferência com o catálogo atual:** a busca literal dos 69 títulos em `overlay/SpellLibrary.kt` não encontrou fichas WoW completas. A única ocorrência ampla anterior de “Wrath” estava dentro do registro já existente de *Wrath of Nature*; isso não confirma a presença da magia WoW *Wrath*. Nenhuma das 69 fichas foi criada com base apenas em índices resumidos.
 
 **Fontes de referência:**
 - Produto oficial D&D Beyond: https://marketplace.dndbeyond.com/expansions/D6051000
 - Índice do livro no D&D Beyond: https://www.dndbeyond.com/sources/dnd/wow
+- Índice geral oficial de magias D&D Beyond — entradas Arcane Pulse e Entropic Embrace e seus metadados públicos: https://www.dndbeyond.com/spells
+- Discussão pública no D&D Beyond sobre acesso das magias élficas e possível conflito com listas de classe (12/11/2026): https://www.dndbeyond.com/forums/dungeons-dragons-discussion/rules-game-mechanics/246337-spell-lists-for-the-new-wow-spells
 - Insight Check — lista por classes Death Knight, Demon Hunter, Druid e Evoker: https://www.youtube.com/watch?v=R7Yr3tgOBOI (26/10/2026).
-- Comrade Warners — lista por classes Druid, Evoker, Ranger, Wizard, Paladin, Cleric e Warlock: https://www.youtube.com/watch?v=t6jBN9wjZIk (03/11/2026).
-- Dungeon Mister — enumeração de 67 magias e lista por nível/classe: https://dungeonmister.com/guides/spells/spells-from-dnd-world-of-warcraft/ (03/11/2026).
+- Comrade Warners — listas Druid, Evoker, Ranger, Wizard, Paladin, Cleric e Warlock: https://www.youtube.com/watch?v=t6jBN9wjZIk (03/11/2026).
+- Dungeon Mister — enumeração nominal e tabela por nível/classe; o subtotal de Sorcerer diverge da própria lista: https://dungeonmister.com/guides/spells/spells-from-dnd-world-of-warcraft/ (03/11/2026).
 - Dungeon Mister — tabela das 10 magias Death Knight e nome “Remorseless Winter”: https://dungeonmister.com/guides/classes-in-dungeons-dragons/oath-of-the-ebon-blade-death-knight-dnd-2024/.
+- DPRcalc — anúncio de suporte a 69 magias, sem lista nominal publicada (09/11/2026): https://www.patreon.com/DPRcalc/posts/dprcalc-now-new-174880372.
+- D&D Dice — referência comunitária sobre linhagens élficas e os dois títulos: https://dnddice.co/blog/world-of-warcraft-dnd-species/.
 
-**Próxima etapa:** conferir cada candidato com o texto oficial e registrar separadamente nome, edição, classe, círculo, tempo de conjuração, alcance, componentes, duração, concentração, salvaguarda/ataque, efeitos e progressão. Não preencher campos ausentes por inferência.
+**Próxima etapa:** cotejar Arcane Pulse e Entropic Embrace com as regras completas e esclarecer o conflito de acesso entre linhagem e lista de classe; depois, revisar mecanicamente os 69 registros com o texto licenciado. Não preencher regras ausentes por inferência.
 
 
 ### Revisão cruzada de nomes e disponibilidade por classe — 10 de dezembro de 2026
