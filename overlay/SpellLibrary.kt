@@ -752,6 +752,7 @@ private val verifiedSupplementComponents = mapOf(
     "supp-frhof-songalselementalsuffusion" to "V, S, M (uma pérola de pelo menos 100 PO)",
     "supp-frhof-sylunesviper" to "V, S, M (uma presa de cobra)",
     "supp-frhof-wardaway" to "V, S, M (uma miniatura de mão feita de argila)",
+    "supp-au-witherandbloom" to "V, S, M (uma videira murcha torcida em um laço)",
 )
 
 private val verifiedSupplementUpcasting = mapOf(
