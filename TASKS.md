@@ -785,3 +785,15 @@ Referências consultadas: D&D Beyond, “Master the Weave: 12 New High-Level Spe
 - [x] Corrigir Ressurreição 5.5e conforme as Basic Rules 2024, removendo o requisito de alma livre/disposta que não consta nessa versão.
 
 **Estado do código:** os lotes suplementares foram gravados nos commits `3561d8b` e `763f7a4`; Ressurreição 5.5e foi corrigida no commit `24412da`, na branch `validation/supplement-audit-current-2026-12-09`. O workflow #834 validava o commit anterior; é necessário aguardar o resultado do workflow iniciado para o novo head e conferir a auditoria estática, assinatura e APK antes de marcar a validação como concluída.
+
+## Rodada editorial complementar — fichas básicas de 7º círculo (11 de dezembro de 2026)
+
+- [x] Corrigir **Ressurreição** 5.5e: remover a exigência de alma livre e disposta, ausente nas Basic Rules 2024; preservar o limite de 100 anos, exclusão de morte por velhice ou condição de Morto-vivo, retorno com PV completos, penalidade progressiva de –4 em Testes de D20 e desgaste do conjurador quando o alvo está morto há 365 dias ou mais.
+- [x] Completar **Simulacro**: exigir criatura e pilha de gelo/neve do mesmo tamanho ao concluir a conjuração; registrar que é criatura Constructo, amigável, age no turno do conjurador, só pode recuperar PV por reparo durante Descanso Longo e é destruído se o conjurador lançar a magia novamente.
+- [x] Corrigir **Mansão Magnífica de Mordenkainen**: componente material correto (porta em miniatura de 15+ PO), porta de 1,5 m × 3 m, planta com até 50 cubos contíguos, banquete para 100 pessoas e regras dos 100 servos, objetos, acesso e expulsão ao fim.
+- [ ] Ainda concluir a varredura das demais fichas básicas filtradas no 7º círculo, antes de considerar o círculo encerrado.
+- [ ] Conferir a auditoria estática e o build Android no commit de código mais recente, incluindo assinatura e artefato APK.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Spell Descriptions”, entradas de Resurrection, Simulacrum e Mordenkainen's Magnificent Mansion: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** as três correções desta rodada foram gravadas no commit `b3f8f42`. O workflow #838 foi disparado para a correção anterior de Ressurreição (commit `24412da`); ainda não foi localizado um workflow associado ao commit `b3f8f42`. A validação do head atual permanece pendente e não deve ser confundida com o resultado de builds anteriores.
