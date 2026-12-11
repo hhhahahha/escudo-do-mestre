@@ -116,6 +116,11 @@ jobs:
           grep -Fq 'haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico' "$SPELLS" || { echo "::error::Componente de Transição Planar 2014 incompleto"; exit 1; }
           grep -Fq 'Ataque mágico corpo a corpo contra uma criatura involuntária.' "$SPELLS" || { echo "::error::Ataque para banir criatura involuntária com Transição Planar ausente"; exit 1; }
           grep -Fq 'a um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Destino do banimento de Transição Planar 2014 ausente"; exit 1; }
+          grep -Fq '"5e-esguicho-prismatico" -> copy(' "$SPELLS" || { echo "::error::Override de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '10d6 de dano de fogo, ácido, elétrico, veneno ou frio' "$SPELLS" || { echo "::error::Dano correto de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '6 — Índigo: em falha na salvaguarda inicial, fica Contida' "$SPELLS" || { echo "::error::Efeito índigo de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '7 — Violeta: em falha na salvaguarda inicial, fica Cega' "$SPELLS" || { echo "::error::Efeito violeta de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8' "$SPELLS" || { echo "::error::Resultado especial de Rajada Prismática 2014 ausente"; exit 1; }
           grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'um objeto visível que caiba inteiramente em um cubo de 3 m' "$SPELLS" || { echo "::error::Limite do objeto de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'Objeto associado (01–100 no alvo)' "$SPELLS" || { echo "::error::Tabela de Teletransporte 2014 sem objeto associado"; exit 1; }
