@@ -1847,3 +1847,10 @@ As versões 5.5e/2024 e os registros identificados como conteúdo 2025/2026 fora
 **Cobertura automatizada:** os 33 IDs locais/aliases esperados foram verificados no catálogo, cada um com uma declaração e nível 7. A CI Android **#1150** (run `48799723975`), no commit `f87216eb5760a68cfc221d84e69dfacc640ed99a`, concluiu com sucesso: auditoria estática, build do APK assinado, verificação da assinatura, empacotamento e salvamento do APK e do projeto-fonte.
 
 **Estado:** não foi encontrado registro 2014 adicional de 7º círculo fora do inventário acima nesta varredura. As 28 magias identificadas têm revisão mecânica individual registrada. A etapa continua aberta até a integração da branch/PR e a validação do estado integrado. Não houve teste de instalação em dispositivo físico.
+
+
+## Conferência de versão publicada — Transformação Dracônica (FTD, 11 de dezembro de 2026)
+
+A ficha já estava mecanicamente correta; a revisão não alterou seus valores. A comparação com a versão publicada em *Fizban's Treasury of Dragons* (p. 19) confirmou: conjuração com **1 ação bônus**, Concentração até 1 minuto, alcance Pessoal, estatueta de dragão de 500 PO, Visão às Cegas de 9 m, sopro em cone de 18 m com 6d8 de dano de força e deslocamento de voo de 18 m. A versão preliminar de Unearthed Arcana não deve ser usada no lugar do texto publicado.
+
+Foram acrescentadas assertions no workflow para conferir o tempo de conjuração e os valores de classe, cone, dano, visão e voo dentro do override específico de FTD, evitando que uma ocorrência de texto em outra magia satisfaça o teste. Referências: *Fizban's Treasury of Dragons*, p. 19; [índice de magias do D&D Beyond](https://www.dndbeyond.com/spells).

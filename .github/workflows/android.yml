@@ -216,6 +216,14 @@ jobs:
           grep -Fq 'Visão às Cegas de 9 m' "$SPELLS" || { echo "::error::Visão às Cegas de Draconic Transformation ausente"; exit 1; }
           grep -Fq 'Deslocamento de Voo de 18 m' "$SPELLS" || { echo "::error::Voo de Draconic Transformation ausente"; exit 1; }
           grep -Fq 'Ao conjurar a magia e, depois, como Ação Bônus em turnos posteriores' "$SPELLS" || { echo "::error::Ação Bônus do sopro de Draconic Transformation ausente"; exit 1; }
+          # Proteger a versão publicada de Draconic Transformation (Fizban), não a redação preliminar de UA.
+          grep -Fq 's("supp-ftd-draconictransformation", "Transformação Dracônica", 7, "Transmutação", "1 ação bônus", "Pessoal", "V, S, M", "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Tempo, alcance ou duração de Transformação Dracônica (FTD) incorretos"; exit 1; }
+          DRACONIC_TRANSFORMATION="$(sed -n '/"supp-ftd-draconictransformation" -> copy(/,/^    "supp-ftd-fizbansplatinumshield" -> copy(/p' "$SPELLS")"
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'classes = "Druida, Feiticeiro, Mago"' || { echo "::error::Classes de Transformação Dracônica (FTD) incorretas"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'areaOfEffect = "Cone de 18 m para o sopro de energia"' || { echo "::error::Cone de 18 m da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'damageOrHealing = "6d8 de dano de força"' || { echo "::error::Dano de 6d8 de força da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'Visão às Cegas de 9 m' || { echo "::error::Visão às Cegas da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'Deslocamento de Voo de 18 m' || { echo "::error::Voo de 18 m da versão publicada de Transformação Dracônica ausente"; exit 1; }
           grep -Fq '"5e-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter a Gravidade 2014 ausente"; exit 1; }
           grep -Fq 'Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima' "$SPELLS" || { echo "::error::Regra de ancoragem de Reverse Gravity 2014 ausente"; exit 1; }
           grep -Fq 'fica pairando e oscilando levemente durante a duração' "$SPELLS" || { echo "::error::Regra do topo do cilindro em Reverse Gravity 2014 ausente"; exit 1; }

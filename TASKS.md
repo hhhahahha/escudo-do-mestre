@@ -1217,3 +1217,11 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Validar o head da branch pela CI #1150 (run `48799723975`): APK compilado, assinatura verificada e pacote-fonte salvo.
 - [ ] Integrar a branch de auditoria após a integração de sua branch-base; executar/confirmar CI no estado integrado.
 - [ ] Só fechar formalmente a etapa depois da validação integrada. Não há ficha 2014 de 7º círculo identificada como sem revisão mecânica individual neste inventário.
+
+
+## Proteção adicional de versão — Transformação Dracônica (FTD)
+
+- [x] Conferir a ficha com a versão publicada de *Fizban's Treasury of Dragons*, sem usar o texto preliminar de UA.
+- [x] Confirmar Ação Bônus, Concentração de 1 minuto, componente de 500 PO, cone de 18 m, 6d8 de força, Visão às Cegas de 9 m e voo de 18 m.
+- [x] Acrescentar assertions específicas e limitadas ao override de Transformação Dracônica.
+- [ ] Confirmar a nova CI Android no head documental/mecânico atualizado.
