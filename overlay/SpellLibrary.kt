@@ -542,6 +542,7 @@ private val xgeClassSpellSlugs = linkedMapOf(
 )
 
 private val supplementClassOverrides = mapOf(
+    "supp-eepc-abidalzimshorridwilting" to "Feiticeiro, Mago",
     // Tasha's Cauldron of Everything
     "supp-tce-bladeofdisaster" to "Feiticeiro, Bruxo, Mago",
     "supp-tce-boomingblade" to "Artífice, Feiticeiro, Bruxo, Mago",
@@ -706,6 +707,8 @@ private val verifiedSupplementComponents = mapOf(
     "supp-au-catnap" to "S, M (uma pitada de areia)",
     // Xanathar's Guide to Everything — requisitos materiais específicos.
     "supp-xge-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
+    "supp-eepc-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
+    "supp-xge-maddeningdarkness" to "V, M (uma gota de piche misturada com uma gota de mercúrio)",
     "supp-xge-aganazzarsscorcher" to "V, S, M (uma escama de dragão vermelho)",
     "supp-xge-beastbond" to "V, S, M (um pouco de pelo enrolado em tecido)",
     "supp-xge-ceremony" to "V, S, M (25 PO em prata em pó, consumidos pela magia)",
@@ -935,6 +938,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
 
     // Xanathar's Guide to Everything — títulos originais pesquisáveis.
     "supp-xge-abidalzimshorridwilting" to ("Abi-Dalzim's Horrid Wilting" to "Definhamento Horrendo de Abi-Dalzim"),
+    "supp-eepc-abidalzimshorridwilting" to ("Abi-Dalzim's Horrid Wilting" to "Definhamento Horrendo de Abi-Dalzim"),
     "supp-xge-absorbelements" to ("Absorb Elements" to "Absorver Elementos"),
     "supp-xge-aganazzarsscorcher" to ("Aganazzar's Scorcher" to "Chama Escaldante de Aganazzar"),
     "supp-xge-beastbond" to ("Beast Bond" to "Vínculo Bestial"),
@@ -3258,8 +3262,14 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             components = "V, S, M (25 PO em moedas ou minerais equivalentes, consumidos)",
             mechanics = "Você invoca um elemental do ar Pequeno, sem forma definida, quase transparente, imune a todo dano e incapaz de interagir com criaturas ou objetos. Ele carrega um baú aberto e vazio, com interior de 90 cm por lado. Você deposita nele os itens que couberem e indica uma criatura viva que já tenha visto pessoalmente ou da qual possua parte do corpo. Ao fechar a tampa, baú e elemental reaparecem ao lado do destinatário. Se ele estiver em outro plano ou protegido contra detecção/localização mágica, o conteúdo reaparece no chão aos seus pés. O destinatário sabe o conteúdo e pode retirar os itens; somente ele pode abrir o baú. Quando o efeito termina, todo item não retirado reaparece aos seus pés. O elemental também desaparece se o destinatário ordenar que devolva os itens."
         )
-        "supp-xge-abidalzimshorridwilting" -> result.copy(
+        "supp-eepc-abidalzimshorridwilting" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC)",
+            areaOfEffect = "Cubo de 9 m de lado",
+            damageOrHealing = "12d8 necrótico; metade do dano em sucesso",
+            mechanics = "Todas as criaturas na área fazem um teste de Constituição. Construtos e mortos-vivos não são afetados; plantas e elementais da água fazem o teste com Desvantagem. Em falha, a criatura sofre 12d8 de dano necrótico; em sucesso, sofre metade. Plantas não mágicas comuns na área, como árvores e arbustos, murcham e morrem instantaneamente."
+        )
+        "supp-xge-abidalzimshorridwilting" -> result.copy(
+            source = "Xanathar's Guide to Everything (XGE)",
             areaOfEffect = "Cubo de 9 m de lado",
             damageOrHealing = "12d8 necrótico; metade do dano em sucesso",
             mechanics = "Todas as criaturas na área fazem um teste de Constituição. Construtos e mortos-vivos não são afetados; plantas e elementais da água fazem o teste com Desvantagem. Em falha, a criatura sofre 12d8 de dano necrótico; em sucesso, sofre metade. Plantas não mágicas comuns na área, como árvores e arbustos, murcham e morrem instantaneamente."
@@ -3420,6 +3430,8 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Parasitas surgem momentaneamente sobre uma criatura visível, que faz um teste de resistência de Constituição. Em falha, sofre 1d6 de dano venenoso e, se puder se mover e tiver deslocamento de pelo menos 1,5 m, move-se 1,5 m em uma direção aleatória. Role 1d4 para determinar norte, sul, leste ou oeste. Esse movimento não provoca ataques de oportunidade; se a direção estiver bloqueada, a criatura não se move. O dano aumenta nos níveis de personagem 5, 11 e 17."
         )
         "supp-xge-maddeningdarkness" -> result.copy(
+            source = "Xanathar's Guide to Everything (XGE)",
+            classes = "Bruxo, Mago",
             areaOfEffect = "Esfera de escuridão mágica com raio de 18 m",
             damageOrHealing = "8d8 psíquico; metade em sucesso",
             mechanics = "A escuridão mágica se espalha de um ponto escolhido e contorna esquinas. Criaturas com Visão no Escuro não conseguem enxergar através dela; luz não mágica e luz de magias de 8º círculo ou inferior não iluminam a área. Gritos, balbucios e risadas enlouquecidas são ouvidos dentro da esfera. Sempre que uma criatura começar seu turno na área, faz um teste de Sabedoria: sofre 8d8 de dano psíquico em falha ou metade em sucesso."
@@ -3489,6 +3501,8 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Até a magia terminar, seu movimento não provoca ataques de oportunidade. Uma vez antes de a magia acabar, você pode ter Vantagem em uma jogada de ataque com arma feita no seu turno. Se acertar, o ataque causa 1d8 adicional de dano de energia. Acerte ou erre, seu deslocamento de caminhada aumenta em 9 m até o fim desse turno."
         )
         "supp-xge-illusorydragon" -> result.copy(
+            source = "Xanathar's Guide to Everything (XGE)",
+            classes = "Mago",
             areaOfEffect = "Cone de 18 m projetado pelo dragão ilusório",
             damageOrHealing = "7d6 de ácido, frio, fogo, elétrico, necrótico ou veneno; metade em sucesso",
             mechanics = "Você cria um dragão sombrio Enorme em um espaço desocupado visível. Inimigos que o vejam quando ele aparece fazem um teste de Sabedoria ou ficam Amedrontados por 1 minuto; ao terminar o turno sem linha de visão do dragão, podem repetir o teste. Como ação bônus, mova o dragão até 18 m; durante o movimento, ele pode exalar energia em um cone de 18 m. Escolha o tipo de dano ao conjurar; cada criatura no cone faz teste de Inteligência, sofrendo 7d6 do tipo escolhido em falha ou metade em sucesso. O dragão ocupa espaço como uma criatura, mas ataques erram automaticamente; ele passa em todos os testes de resistência e é imune a dano e condições. Uma criatura pode usar uma ação para examinar a ilusão e fazer Inteligência (Investigação) contra sua CD; quem a identificar enxerga através dela e tem Vantagem contra o sopro."
@@ -3639,6 +3653,8 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Escolha até cinco criaturas que possa ver no alcance. Uma criatura involuntária faz um teste de resistência de Sabedoria; em sucesso, não é teleportada. Cada alvo afetado é transportado para um espaço desocupado que você possa ver a até 36 m de você. O espaço de destino deve estar sobre uma superfície ou piso capaz de sustentá-lo; se não houver um local desocupado adequado que você possa ver, a criatura não é transportada."
         )
         "supp-xge-mightyfortress" -> result.copy(
+            source = "Xanathar's Guide to Everything (XGE)",
+            classes = "Mago",
             components = "V, S, M (diamante no valor mínimo de 500 PO, consumido pela magia)",
             areaOfEffect = "Fortaleza de pedra em quadrado de 36,6 m de lado",
             mechanics = "Uma fortaleza de pedra emerge de um quadrado de terreno desocupado de 36,6 m de lado que você possa ver no alcance; não pode haver edifícios ou estruturas na área. Criaturas na área são erguidas sem sofrer dano enquanto a fortaleza sobe. A construção tem quatro torres de 6 m por 6 m e 9 m de altura, ligadas por muralhas de pedra de 24 m de comprimento, 0,3 m de espessura e 6 m de altura; você pode incluir até quatro portas de pedra. No interior há uma torre de menagem de 15 m por 15 m, com três andares e tetos de 3 m; você define a divisão dos cômodos, portas, decoração e mobília. O local contém alimentos para um banquete diário de nove pratos para até cem pessoas. Um séquito de cem servos invisíveis obedece às criaturas que você designar durante a conjuração. Mobília, alimentos e objetos criados pela magia viram poeira se forem retirados da fortaleza. Cada seção de pedra de 3 m por 3 m tem CA 15 e 30 PV por 2,5 cm de espessura, e é imune a dano venenoso e psíquico. A fortaleza dura sete dias ou até você conjurar esta magia em outro lugar; então afunda sem ferir quem estiver dentro. Conjurá-la no mesmo local a cada sete dias durante um ano torna-a permanente."
@@ -7232,6 +7248,7 @@ private fun nextSpellBatch25(edition: String): List<LibrarySpell> {
     )
     val entries = listOf(
         s("supp-xge-abidalzimshorridwilting", "Definhamento Horrendo de Abi-Dalzim", 8, "Necromancia", "1 ação", "45 m", "V, S, M", "Instantânea", "Conforme a lista de classes da fonte oficial", "Você extrai a umidade das criaturas numa grande área, causando dano necrótico devastador; plantas comuns também definham.", "Xanathar's Guide to Everything (XGE)", null, "Necrótico", "Constituição", null, null),
+        s("supp-eepc-abidalzimshorridwilting", "Definhamento Horrendo de Abi-Dalzim", 8, "Necromancia", "1 ação", "45 m", "V, S, M", "Instantânea", "Feiticeiro, Mago", "Você extrai a umidade das criaturas em um cubo de 9 m, causando dano necrótico; plantas não mágicas comuns também definham.", "Elemental Evil Player's Companion (EEPC)", "Cubo de 9 m de lado", "12d8 necrótico; metade do dano em sucesso", "Constituição", null, null),
         s("supp-xge-absorbelements", "Absorver Elementos", 1, "Abjuração", "1 reação", "Pessoal", "S", "Até 1 rodada", "Conforme a lista de classes da fonte oficial", "Como reação ao sofrer dano elemental, você absorve parte da energia, ganha resistência e fortalece seu próximo ataque corpo a corpo.", "Xanathar's Guide to Everything (XGE)", null, null, null, null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-xge-aganazzarsscorcher", "Chama Escaldante de Aganazzar", 2, "Evocação", "1 ação", "9 m", "V, S, M", "Instantânea", "Conforme a lista de classes da fonte oficial", "Uma linha de fogo irrompe de você e queima as criaturas atingidas.", "Xanathar's Guide to Everything (XGE)", null, "Fogo", "Destreza", null, "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."),
         s("supp-xge-beastbond", "Vínculo Bestial", 1, "Adivinhação", "1 ação", "Toque", "V, S, M", "Concentração, até 10 minutos", "Conforme a lista de classes da fonte oficial", "Você cria um elo telepático com uma besta aliada, facilitando a coordenação entre vocês.", "Xanathar's Guide to Everything (XGE)", null, null, null, null, null),
