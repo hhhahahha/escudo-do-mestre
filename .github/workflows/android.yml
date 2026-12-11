@@ -145,6 +145,16 @@ jobs:
           grep -Fq '7d10 de dano de fogo' "$SPELLS" || { echo "::error::Dano de Tempestade de Fogo incorreto"; exit 1; }
           grep -Fq '"55-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter Gravidade 2024 ausente"; exit 1; }
           grep -Fq 'Cilindro de 15 m de raio e 30 m de altura' "$SPELLS" || { echo "::error::Área de Inverter Gravidade incorreta"; exit 1; }
+          # Auditoria editorial do lote 6: cobertura PHB 2024 e Palavra Sagrada.
+          grep -Fq '"55-palavra-divina" -> copy(' "$SPELLS" || { echo "::error::Correção de Palavra Sagrada 2024 ausente"; exit 1; }
+          grep -Fq 'apenas se o alvo tiver 50 PV ou menos' "$SPELLS" || { echo "::error::Limite de PV de Palavra Sagrada ausente"; exit 1; }
+          grep -Fq 'Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores' "$SPELLS" || { echo "::error::Banimento planar de Palavra Sagrada incompleto"; exit 1; }
+          grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
+          grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
+          grep -Fq 'englishName = "Power Word Fortify"' "$SPELLS" || { echo "::error::Nome inglês de Power Word Fortify ausente"; exit 1; }
+          grep -Fq 'source = "Player\047s Handbook (2024)"' "$SPELLS" || { echo "::error::Fonte de Power Word Fortify incorreta"; exit 1; }
+          grep -Fq '120 pontos de vida temporários' "$SPELLS" || { echo "::error::Reserva de PV temporários de Power Word Fortify incorreta"; exit 1; }
+          grep -Fq 'até seis criaturas que possa ver dentro do alcance' "$SPELLS" || { echo "::error::Limite de alvos de Power Word Fortify incorreto"; exit 1; }
           # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
           grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
           grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
