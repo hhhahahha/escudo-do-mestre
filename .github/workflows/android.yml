@@ -91,8 +91,22 @@ jobs:
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
           grep -Fq 'val identity = spellIdentityKey(spell)' "$SPELLS"
-          grep -Fq 'return origin + identity +' "$SPELLS"
-          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS"
+          grep -Fq 'val editionScope = when {' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("55-") -> "2024:"' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("5e-") -> "2014:"' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("supp-") -> "source:" + spell.source.trim().lowercase() + ":"' "$SPELLS"
+          grep -Fq 'return origin + editionScope + identity +' "$SPELLS"
+          grep -Fq 'if (spell.id in independentSpellVariantIds)' "$SPELLS"
+          grep -Fq '.withReviewed2014NinthCircle()' "$SPELLS"
+          for spell_id in 5e-projecao-astral 5e-previsao 5e-portal 5e-aprisionamento 5e-cura-massa 5e-chuva-meteoros 5e-palavra-matar 5e-muralha-prismatica 5e-alterar-forma 5e-tempestade-vinganca 5e-parar-tempo 5e-polimorfia-verdadeira 5e-ressurreicao-verdadeira 5e-estranheza 5e-desejo; do
+            grep -Fq "$spell_id" "$SPELLS" || { echo "::error::Revisão PHB 2014 de 9º círculo ausente: $spell_id"; exit 1; }
+          done
+          for spell_id in supp-xge-invulnerability supp-xge-masspolymorph supp-xge-psychicscream supp-tce-bladeofdisaster supp-egw-ravenousvoid supp-egw-timeravage; do
+            grep -Fq "$spell_id" "$SPELLS" || { echo "::error::Revisão suplementar individual de 9º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'school = "Evocação"' "$SPELLS" || { echo "::error::Cura Completa em Massa 2014 precisa estar em Evocação"; exit 1; }
+          grep -Fq '500 PO por Dado de Vida do alvo' "$SPELLS" || { echo "::error::Custo de componente de Aprisionamento 2014 ausente"; exit 1; }
+          grep -Fq 'Ao final de cada turno de uma criatura Amedrontada' "$SPELLS" || { echo "::error::Gatilho da Encarnação Fantasmagórica 2014 incorreto"; exit 1; }
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
