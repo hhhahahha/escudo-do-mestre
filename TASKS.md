@@ -148,11 +148,13 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 
 ## Rodada 18 — completar a lista expandida de Paladino 2014 (11 de dezembro de 2026)
 
-- [x] Comparar a lista 2014 com a lista expandida que inclui suplementos oficiais contemplados pelo catálogo.
+- [x] Comparar a lista 2014 com a lista expandida de suplementos oficiais contemplados pelo catálogo (53 magias).
 - [x] Adicionar 16 magias ausentes no lote isolado `paladin2014SpellBatch`, carregado somente para a edição `5e`.
 - [x] Corrigir a atribuição de classe de Localizar Objeto, Proteção contra Veneno e Detectar Veneno e Doença para incluir Paladino.
+- [x] Corrigir a atribuição de classe de Repouso Tranquilo, Prece de Cura e Vínculo de Proteção para incluir Paladino nas opções adicionais de Tasha.
+- [x] Confirmar a classe Paladino nas três adições de Xanathar e nas duas magias novas de Tasha.
 - [x] Preservar a separação dos registros `5e-` e `55-`.
-- [x] Registrar a conferência em `PALADIN_2014_AUDIT.md`.
-- [x] Adicionar assertions do workflow para os 16 IDs e as três atribuições de classe.
+- [x] Registrar a conferência de 53 magias em `PALADIN_2014_AUDIT.md`.
+- [x] Adicionar assertions do workflow para os 53 IDs e as atribuições de classe corrigidas.
 - [ ] Executar a CI da pull request e confirmar compilação Kotlin, assinatura e APK.
 - [ ] Testar pesquisa PT-BR/inglês, filtro de classe e detalhes no dispositivo ou emulador.
