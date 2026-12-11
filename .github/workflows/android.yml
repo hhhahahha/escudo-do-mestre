@@ -112,6 +112,11 @@ jobs:
           grep -Fq 'local que não existe, por exemplo, um esconderijo visto por meio de uma ilusão' "$SPELLS" || { echo "::error::Definição de destino falso de Teleporte ausente"; exit 1; }
           grep -Fq 'aparece a 2d12 milhas do destino' "$SPELLS" || { echo "::error::Distância do resultado fora do alvo de Teleporte ausente"; exit 1; }
           grep -Fq 'novos contratempos podem ocorrer, causando dano adicional' "$SPELLS" || { echo "::error::Repetição de contratempo de Teleporte ausente"; exit 1; }
+          grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'um objeto visível que caiba inteiramente em um cubo de 3 m' "$SPELLS" || { echo "::error::Limite do objeto de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'Objeto associado (01–100 no alvo)' "$SPELLS" || { echo "::error::Tabela de Teletransporte 2014 sem objeto associado"; exit 1; }
+          grep -Fq 'Descrição (01–43 contratempo, 44–53 área semelhante, 54–73 fora do alvo, 74–100 no alvo)' "$SPELLS" || { echo "::error::Categoria Descrição de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'vários contratempos podem ocorrer, causando dano em cada um' "$SPELLS" || { echo "::error::Contratempos repetidos de Teletransporte 2014 ausentes"; exit 1; }
           grep -Fq 'rules="O formato geral do terreno permanece o mesmo. Você pode alterar a aparência de estruturas' "$SPELLS" || { echo "::error::Limite de formato do terreno em Miragem Arcana 2014 ausente"; exit 1; }
           grep -Fq '"55-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Override independente de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
