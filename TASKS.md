@@ -1535,3 +1535,13 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Cotejar os demais suplementos ainda sem revisão individual, incluindo outras fontes de D&D Beyond Drops e suplementos futuros, sem fundir nomes iguais de livros ou edições diferentes.
 - [ ] Confirmar CI Android completa no head que contém esta rodada ampliada.
 - [ ] Manter a biblioteca aberta até que toda a cobertura por livro, edição, círculo, alias e revisão mecânica individual seja revalidada; esta rodada não representa conclusão do projeto.
+
+
+## Cotejo individual — XGE 8º círculo e reimpressão EEPC (11 de dezembro de 2026)
+
+- [x] Completar o registro próprio de *Elemental Evil Player's Companion* para Definhamento Horrendo de Abi-Dalzim, com ID `supp-eepc-abidalzimshorridwilting`, sem reaproveitar o ID de XGE.
+- [x] Restaurar a origem do registro `supp-xge-abidalzimshorridwilting` para *Xanathar's Guide to Everything* (2017); a ficha EEPC passa a ter fonte e ID próprios.
+- [x] Conferir os quatro feitiços de 8º círculo do XGE: Definhamento Horrendo de Abi-Dalzim, Dragão Ilusório, Escuridão Enlouquecedora e Fortaleza Imponente.
+- [x] Manter fontes, componentes e classes específicas em cada ficha: Abi-Dalzim (Feiticeiro/Mago), Dragão Ilusório (Mago), Escuridão Enlouquecedora (Bruxo/Mago) e Fortaleza Imponente (Mago).
+- [x] Conferir os componentes específicos: esponja para Abi-Dalzim, piche e mercúrio para Escuridão Enlouquecedora e diamante de 500 PO consumido para Fortaleza Imponente.
+- [ ] Continuar a auditoria dos demais livros e entradas suplementares, reconciliando cada reimpressão por ID e origem antes de deduplicar.
