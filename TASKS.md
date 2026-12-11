@@ -971,3 +971,13 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift” e “Prismatic S
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** corrigido no commit `cda9939`; assertion CI registrada no commit `b6900bf`. A compilação e o APK deste head ainda não foram validados.
+
+
+### Ajuste pontual — Espada de Mordenkainen 2014 (11 de dezembro de 2026)
+- [x] Completar o componente material: espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO.
+- [x] Aplicar o detalhe somente ao ID `5e-espada-arcana`; preservar a descrição de componente própria da versão 2024.
+- [x] Adicionar assertion de CI para o componente 2014.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Mordenkainen’s Sword”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
+
+**Estado do código:** componente corrigido no commit `a590a5f`; assertion CI no commit `c1e02a5`.
