@@ -359,7 +359,7 @@ jobs:
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
           # Count every static catalog constructor, including the earlier spell()/LibrarySpell() batches.
           declared = re.findall(
-              r'^\s*(?:LibrarySpell|spell|sp|s)\(\s*"([^"]+)"',
+              r'^\s*(?:LibrarySpell|spell|sp|s|p)\(\s*"([^"]+)"',
               source,
               re.MULTILINE,
           )
@@ -524,7 +524,7 @@ jobs:
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
-          if len(all_supplement_ids) != 230 or all_supplement_ids != all_supplement_alias_ids:
+          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
@@ -641,6 +641,13 @@ jobs:
           grep -Fq '"5e-prece-cura" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Prece de Cura ausente da lista expandida de Paladino 2014"; exit 1; }
           grep -Fq '"5e-repouso-gentil" to "Clérigo, Paladino, Mago"' "$SPELLS" || { echo "::error::Repouso Tranquilo ausente da lista expandida de Paladino 2014"; exit 1; }
           grep -Fq '"5e-vinculo-protetor" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Vínculo Protetor ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-protecao-veneno" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Proteção contra Veneno ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-luz-dia" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Luz do Dia ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq "paladin2014SpellBatch(edition)" "$SPELLS" || { echo "::error::Lote de magias do Paladino 2014 não integrado ao catálogo"; exit 1; }
+          grep -Fq 'if (edition == "5.5e") return emptyList()' "$SPELLS" || { echo "::error::Separação entre Paladino 2014 e 5.5e ausente"; exit 1; }
+          for spell_id in 5e-detectar-bem-mal 5e-golpe-cauterizante 5e-golpe-trovejante 5e-golpe-colerico 5e-aura-vitalidade 5e-golpe-cegante 5e-manto-cruzado 5e-arma-elemental 5e-aura-vida 5e-aura-pureza 5e-golpe-atordoante 5e-golpe-banidor 5e-circulo-poder 5e-onda-destrutiva; do
+            grep -Fq "p(\"$spell_id\"" "$SPELLS" || { echo "::error::Magia ausente da lista complementar do Paladino 2014: $spell_id"; exit 1; }
+          done
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
