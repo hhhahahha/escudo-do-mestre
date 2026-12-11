@@ -89,7 +89,8 @@ private data class LibrarySpell(
     val attack: String? = null,
     val mechanics: String? = null,
     val higherLevels: String? = null,
-    val englishName: String? = null
+    val englishName: String? = null,
+    val statBlock: String? = null
 )
 
 private val spellCatalogCache = mutableMapOf<String, List<LibrarySpell>>()
@@ -460,26 +461,34 @@ private fun spellIdentityKey(spell: LibrarySpell): String {
     return spellIdentityAliases[normalized] ?: normalized
 }
 
+// An entry created by the user must never be hidden by an official spell with the same name.
+private fun spellDeduplicationKey(spell: LibrarySpell): String =
+    (if (spell.custom) "custom:" else "official:") + spellIdentityKey(spell)
+
 private fun deduplicateSpellEntries(
     spells: List<LibrarySpell>
 ): List<LibrarySpell> =
-    spells.groupBy { spellIdentityKey(it) }.values.map { group ->
+    spells.groupBy { spellDeduplicationKey(it) }.values.map { group ->
         val ranked = group.sortedByDescending { spell ->
             listOf(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
                 spell.attack, spell.mechanics, spell.higherLevels)
                 .count { !it.isNullOrBlank() } * 1000 + spell.description.length
         }
-        val best = ranked.first()
+        // FRHOF republishes Blade of Disaster with the 2024 rules.
+        // Prefer that record so the older Tasha mechanics are not merged into it.
+        val preferredEdition = group.firstOrNull { it.id == "supp-frhof-bladeofdisaster" }
+        val best = preferredEdition ?: ranked.first()
         fun richer(select: (LibrarySpell) -> String?): String? =
             group.mapNotNull(select).filter { it.isNotBlank() }.maxByOrNull { it.length }
         best.copy(
-            description = richer { it.description } ?: best.description,
-            areaOfEffect = richer { it.areaOfEffect },
-            damageOrHealing = richer { it.damageOrHealing },
-            savingThrow = richer { it.savingThrow },
-            attack = richer { it.attack },
-            mechanics = richer { it.mechanics },
-            higherLevels = richer { it.higherLevels }
+            source = preferredEdition?.source ?: best.source,
+            description = preferredEdition?.description ?: richer { it.description } ?: best.description,
+            areaOfEffect = preferredEdition?.areaOfEffect ?: richer { it.areaOfEffect },
+            damageOrHealing = preferredEdition?.damageOrHealing ?: richer { it.damageOrHealing },
+            savingThrow = preferredEdition?.savingThrow ?: richer { it.savingThrow },
+            attack = preferredEdition?.attack ?: richer { it.attack },
+            mechanics = preferredEdition?.mechanics ?: richer { it.mechanics },
+            higherLevels = preferredEdition?.higherLevels ?: richer { it.higherLevels }
         )
     }
 
@@ -512,7 +521,7 @@ private val supplementClassOverrides = mapOf(
     "supp-tce-summonbeast" to "Druida, Patrulheiro",
     "supp-tce-summoncelestial" to "Clérigo, Paladino",
     "supp-tce-summonconstruct" to "Artífice, Mago",
-    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago",
+    "supp-tce-summonelemental" to "Druida, Patrulheiro, Mago, Bruxo (Patrono Abissal; somente forma Água)",
     "supp-tce-summonfey" to "Druida, Patrulheiro, Bruxo, Mago",
     "supp-tce-summonfiend" to "Bruxo, Mago",
     "supp-tce-summonshadowspawn" to "Bruxo, Mago",
@@ -521,6 +530,14 @@ private val supplementClassOverrides = mapOf(
     "supp-tce-tashascausticbrew" to "Artífice, Feiticeiro, Mago",
     "supp-tce-tashasmindwhip" to "Feiticeiro, Mago",
     "supp-tce-tashasotherworldlyguise" to "Feiticeiro, Bruxo, Mago",
+
+    // Paladin additions from the 2014 rules and Tasha's expanded class list.
+    // These spells already exist in the 2014 catalog; only their class metadata was incomplete.
+    "5e-detectar-veneno-doenca" to "Clérigo, Druida, Paladino, Patrulheiro",
+    "5e-localizar-objeto" to "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago",
+    "5e-prece-cura" to "Clérigo, Paladino",
+    "5e-repouso-gentil" to "Clérigo, Paladino, Mago",
+    "5e-vinculo-protetor" to "Clérigo, Paladino",
 
     // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
     // access for other spellcasters requires the DM's approval.
@@ -843,6 +860,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-sem-rastros" to ("Pass without Trace" to "Passo Sem Rastro"),
     "55-casca-arvore" to ("Barkskin" to "Pele-Casca"),
     "55-tempestade-granizo" to ("Sleet Storm" to "Nevasca"),
+    "55-nuvem-incendiaria" to ("Incendiary Cloud" to "Nuvem Incendiária"),
     "55-golpe-brilhante" to ("Shining Smite" to "Destruição Radiante"),
     "55-conjurar-celestial" to ("Conjure Celestial" to "Invocar Celestial"),
     "55-conjurar-feerico" to ("Conjure Fey" to "Invocar Feérico"),
@@ -1056,7 +1074,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-spellfireflare" to ("Spellfire Flare" to "Clarão de Fogo Mágico"),
     "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
-    "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
+    "supp-frhof-wardaway" to ("Wardaway" to "Afastamento"),
 )
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
@@ -1187,108 +1205,859 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     )
 
 
-    "supp-frhof-alustrielsmooncloak" -> copy(
-        areaOfEffect = "Emanação de 6 m centrada em você",
-        damageOrHealing = "Recupera 4d10 + seu modificador de habilidade de conjuração",
-        mechanics = mechanics ?: "Luz da lua preenche uma emanação de 6 m com Penumbra. Enquanto estiver na área, você e seus aliados têm Meia Cobertura e Resistência a dano de frio, elétrico e radiante. Enquanto a magia durar, você pode usar uma das opções a seguir, encerrando a magia imediatamente: Libertação, como Reação quando falhar em uma salvaguarda para evitar ou encerrar Amedrontado, Agarrado ou Contido, você tem sucesso em vez disso; ou Alívio, como Ação Mágica, você ou um aliado na área recupera 4d10 PV + seu modificador de habilidade de conjuração."
+    // Tasha's Cauldron of Everything — revisão individual das 21 entradas do catálogo.
+    "supp-tce-bladeofdisaster" -> copy(
+        areaOfEffect = "Fenda planar de cerca de 0,9 m em espaço desocupado visível a até 18 m",
+        damageOrHealing = "4d12 de dano de força por acerto; 12d12 em acerto crítico",
+        attack = "Até dois ataques mágicos corpo a corpo por ativação; crítico com resultado 18–20",
+        mechanics = "Você cria uma fenda planar em forma de lâmina, com cerca de 0,9 m, em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Bônus após mover a lâmina até 9 m para outro espaço desocupado visível, faça até dois ataques mágicos corpo a corpo contra criaturas, objetos soltos ou estruturas a até 1,5 m dela. Cada acerto causa 4d12 de dano de força. Um resultado 18, 19 ou 20 no d20 é acerto crítico e causa 12d12 de dano de força no total. A lâmina atravessa barreiras sem danificá-las."
     )
-    "supp-frhof-elminsterseffulgentspheres" -> copy(
-        damageOrHealing = "3d6 de dano ácido, frio, fogo, elétrico ou trovejante por esfera",
-        attack = "Ataque mágico à distância como Ação Bônus; alcance de 36 m",
-        mechanics = mechanics ?: "Seis esferas cromáticas orbitam você por 1 hora. Quando sofrer dano ácido, frio, fogo, elétrico ou trovejante, você pode usar uma Reação e gastar uma esfera para obter Resistência ao tipo de dano que desencadeou a Reação até o início do seu próximo turno. Como Ação Bônus, você pode enviar uma esfera contra um alvo a até 36 m; faça um ataque mágico à distância. Em acerto, causa 3d6 de dano de um dos tipos permitidos, à sua escolha. A esfera é gasta mesmo se errar. A magia termina quando não restar nenhuma esfera."
+    "supp-tce-boomingblade" -> copy(
+        components = "S, M (uma arma corpo a corpo no valor de pelo menos 1 peça de prata)",
+        areaOfEffect = "Alvo a até 1,5 m; energia trovejante acompanha o alvo",
+        damageOrHealing = "Dano adicional de trovejante conforme o nível do personagem; veja a progressão",
+        attack = "Ataque corpo a corpo com uma arma usada na conjuração",
+        mechanics = "Você brandia a arma usada na conjuração e faz um ataque corpo a corpo com ela contra uma criatura a até 1,5 m. Em acerto, o alvo sofre os efeitos normais do ataque. Até o início do seu próximo turno, se o alvo se mover voluntariamente pelo menos 1,5 m, sofre dano trovejante adicional. O deslocamento involuntário não ativa esse dano."
+        ,higherLevels = "No 5º nível: +1d8 trovejante no ataque e 2d8 se o alvo se mover; no 11º nível: 2d8 no ataque e 3d8 ao se mover; no 17º nível: 3d8 no ataque e 4d8 ao se mover."
     )
-    "supp-frhof-doomtide" -> copy(
-        areaOfEffect = "Esfera de 6 m de raio",
-        damageOrHealing = "5d6 de dano psíquico",
-        savingThrow = "Sabedoria; metade do dano em sucesso",
-        mechanics = mechanics ?: "Você cria uma esfera de névoa escura de 6 m de raio, que é Escuridão mágica. Quando surge, cada criatura na área faz um teste de resistência de Sabedoria; também faz o teste quando a esfera entra no espaço dela, quando entra na esfera ou quando termina o turno dentro dela. Em falha, sofre 5d6 de dano psíquico e subtrai 1d6 de todas as salvaguardas até o fim do próximo turno dela. Em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a esfera se move 3 m para longe de você. Um vento forte dispersa a névoa e encerra a magia."
+    "supp-tce-dreamoftheblueveil" -> copy(
+        areaOfEffect = "Você e até oito criaturas voluntárias a até 6 m",
+        components = "V, S, M (um item mágico originário do mundo de destino ou uma criatura voluntária nascida nele)",
+        mechanics = "Você e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas e vivenciam visões de outro mundo do Plano Material. Se a magia completar toda a duração, cada participante atravessa uma cortina azul nas visões e é transportado física e mentalmente para esse mundo. Você precisa conhecer a existência do mundo de destino e possuir um item mágico originário dele; o destino será um local seguro a até 1,6 km de onde o item foi criado. Alternativamente, uma das criaturas afetadas pode ter nascido nesse mundo, e o destino será um local seguro a até 1,6 km do local de nascimento. Se um participante sofrer dano, a magia termina para ele e ele não é transportado. Se você sofrer dano, a magia termina para todos, sem transporte."
     )
-    "supp-frhof-laeralssilverlance" -> copy(
-        areaOfEffect = "Linha de 36 m de comprimento e 1,5 m de largura",
-        damageOrHealing = "3d10 de dano de força",
-        savingThrow = "Força; falha: fica Caída; sucesso: metade do dano",
-        mechanics = mechanics ?: "Energia prateada irrompe de você em uma linha de 36 m de comprimento e 1,5 m de largura. Cada criatura escolhida na linha faz um teste de resistência de Força. Em falha, sofre 3d10 de dano de força e fica Caída. Em sucesso, sofre metade do dano e não fica Caída."
+    "supp-tce-greenflameblade" -> copy(
+        components = "S, M (uma arma corpo a corpo no valor de pelo menos 1 peça de prata)",
+        areaOfEffect = "Alvo principal a até 1,5 m; segundo alvo a até 1,5 m do primeiro",
+        damageOrHealing = "Dano de fogo no segundo alvo igual ao modificador de conjuração; dano adicional no ataque principal a partir do 5º nível",
+        attack = "Ataque corpo a corpo com uma arma usada na conjuração",
+        mechanics = "Você brandia a arma usada na conjuração e faz um ataque corpo a corpo contra uma criatura a até 1,5 m. Em acerto, o alvo sofre os efeitos normais do ataque, e você pode fazer chamas verdes saltarem para outra criatura à sua escolha que possa ver a até 1,5 m do primeiro alvo. A segunda criatura sofre dano de fogo igual ao seu modificador de habilidade de conjuração (mínimo de 1)."
+        ,higherLevels = "No 5º nível: o ataque principal causa +1d8 de fogo e o segundo alvo sofre 1d8 + modificador de conjuração; no 11º nível, os valores passam a 2d8 e 2d8 + modificador; no 17º nível, 3d8 e 3d8 + modificador."
     )
-    "supp-frhof-cacophonicshield" -> copy(
-        areaOfEffect = "Emanação de 3 m centrada em você",
-        damageOrHealing = "3d6 de dano trovejante",
-        savingThrow = "Constituição; falha: fica Surdo até o início do seu próximo turno; sucesso: metade do dano",
-        mechanics = mechanics ?: "Reverberações trovejantes preenchem uma emanação de 3 m centrada em você. Quando a emanação entra no espaço de uma criatura, quando uma criatura entra nela ou termina o turno nela, a criatura faz um teste de resistência de Constituição. Em falha, sofre 3d6 de dano trovejante e fica Surda até o início do seu próximo turno. Em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. Ao conjurar, você pode designar criaturas que não serão afetadas. Você também tem Resistência a dano trovejante, e jogadas de ataque à distância contra você são feitas com Desvantagem."
+    "supp-tce-intellectfortress" -> copy(
+        areaOfEffect = "Você ou uma criatura voluntária a até 9 m; alvos adicionais devem ficar a até 9 m uns dos outros",
+        damageOrHealing = "Resistência a dano psíquico",
+        savingThrow = "Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma",
+        mechanics = "Você protege a si mesmo ou uma criatura voluntária que possa ver no alcance. Enquanto mantiver a Concentração, o alvo tem Resistência a dano psíquico e Vantagem em testes de resistência de Inteligência, Sabedoria e Carisma.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 3º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
     )
-    "supp-frhof-deatharmor" -> copy(
-        damageOrHealing = "2d4 de dano necrótico ao atacante",
-        mechanics = mechanics ?: "Uma aura escura envolve a criatura tocada durante 1 hora. O alvo tem Vantagem em Testes de Resistência contra a Morte. Uma vez por turno, quando uma criatura a até 1,5 m do alvo acerta o alvo com uma jogada de ataque corpo a corpo, o atacante sofre 2d4 de dano necrótico."
+    "supp-tce-lightninglure" -> copy(
+        areaOfEffect = "Uma criatura visível a até 4,5 m",
+        damageOrHealing = "1d8 de dano elétrico se o alvo terminar a puxada a até 1,5 m; aumenta por nível do personagem",
+        savingThrow = "Força; em falha, o alvo é puxado até 3 m em linha reta",
+        mechanics = "Você cria um chicote de energia elétrica contra uma criatura que possa ver a até 4,5 m. O alvo faz um teste de resistência de Força. Em falha, é puxado até 3 m em linha reta na sua direção; se terminar a puxada a até 1,5 m de você, sofre dano elétrico. Em sucesso, não é puxado nem sofre dano."
+        ,higherLevels = "O dano aumenta para 2d8 no 5º nível, 3d8 no 11º nível e 4d8 no 17º nível do personagem."
     )
-    "supp-frhof-dirge" -> copy(
+    "supp-tce-mindsliver" -> copy(
+        damageOrHealing = "1d6 de dano psíquico; aumenta por nível do personagem",
+        savingThrow = "Inteligência; em falha, sofre dano e subtrai 1d4 do próximo teste de resistência",
+        mechanics = "Você lança uma farpa de energia psíquica contra uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e subtrai 1d4 do próximo teste de resistência que fizer antes do fim do seu próximo turno. Em sucesso, não sofre dano nem penalidade."
+        ,higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+    )
+    "supp-tce-spiritshroud" -> copy(
+        areaOfEffect = "Efeitos contra criaturas a até 3 m de você",
+        damageOrHealing = "1d8 de dano radiante, necrótico ou frio adicional por acerto; aumenta com espaços superiores",
+        mechanics = "Espíritos intangíveis e invulneráveis flutuam ao seu redor. Enquanto mantiver a Concentração, seus ataques causam 1d8 de dano adicional quando acertam uma criatura a até 3 m de você; ao conjurar, escolha dano radiante, necrótico ou frio. Uma criatura que sofra esse dano não pode recuperar pontos de vida até o início do seu próximo turno. Além disso, uma criatura à sua escolha que você possa ver e que comece o turno a até 3 m de você tem seu deslocamento reduzido em 3 m até o início do próximo turno dela.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano adicional aumenta em 1d8 para cada dois níveis do espaço acima do 3º."
+    )
+    "supp-tce-summonaberration" -> copy(
+        areaOfEffect = "Um espírito aberrante em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um tentáculo em conserva e um globo ocular em frasco incrustado de platina, no valor mínimo de 400 PO)",
+        mechanics = "Você invoca um espírito aberrante corpóreo em um espaço desocupado visível no alcance. Escolha a forma Observador, Slaad ou Criatura Estelar; a forma determina características do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Ele obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonbeast" -> copy(
+        areaOfEffect = "Um espírito bestial em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma pena, um tufo de pelo e uma cauda de peixe dentro de uma bolota dourada de no mínimo 200 PO)",
+        mechanics = "Você invoca um espírito bestial corpóreo em um espaço desocupado visível no alcance. Escolha um ambiente: Ar, Terra ou Água; ele determina características do bloco de estatísticas e a aparência animal do espírito. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summoncelestial" -> copy(
+        areaOfEffect = "Um espírito celestial em forma angelical em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um relicário dourado no valor mínimo de 500 PO)",
+        mechanics = "Você invoca um espírito celestial corpóreo em forma angelical em um espaço desocupado visível no alcance. Escolha a forma Vingador ou Defensor; a escolha determina o ataque do espírito no bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 6º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonconstruct" -> copy(
+        areaOfEffect = "Um espírito construto em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma caixa ornamentada de pedra e metal no valor mínimo de 400 PO)",
+        mechanics = "Você invoca o espírito de um construto corpóreo em um espaço desocupado visível no alcance. Escolha o material: Argila, Metal ou Pedra; ele determina características do bloco de estatísticas. A aparência pode ser a de um golem ou modron, à sua escolha. O construto é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonelemental" -> copy(
+        areaOfEffect = "Um espírito elemental em espaço desocupado visível a até 27 m",
+        components = "V, S, M (ar, uma pedrinha, cinzas e água dentro de frasco com detalhes dourados no valor mínimo de 400 PO)",
+        mechanics = "Você invoca um espírito elemental corpóreo em um espaço desocupado visível no alcance. Escolha Ar, Terra, Fogo ou Água; a escolha determina características do bloco de estatísticas. O espírito é aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonfey" -> copy(
+        areaOfEffect = "Um espírito feérico em espaço desocupado visível a até 27 m",
+        components = "V, S, M (uma flor dourada no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito feérico corpóreo em um espaço desocupado visível no alcance. Escolha um estado de espírito: Furioso, Alegre ou Travesso; ele determina uma das características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonfiend" -> copy(
+        areaOfEffect = "Um espírito ínfero em espaço desocupado visível a até 27 m",
+        components = "V, S, M (sangue de humanoide dentro de frasco de rubi no valor mínimo de 600 PO)",
+        mechanics = "Você invoca um espírito ínfero corpóreo em um espaço desocupado visível no alcance. Escolha Demônio, Diabo ou Iugolote; a escolha determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 7º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonshadowspawn" -> copy(
+        areaOfEffect = "Um espírito das sombras em espaço desocupado visível a até 27 m",
+        components = "V, S, M (lágrimas dentro de frasco de cristal no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito sombrio corpóreo em um espaço desocupado visível no alcance. Escolha uma emoção: Fúria, Desespero ou Medo; ela determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-summonundead" -> copy(
+        areaOfEffect = "Um espírito morto-vivo em espaço desocupado visível a até 27 m",
+        components = "V, S, M (um crânio dourado no valor mínimo de 300 PO)",
+        mechanics = "Você invoca um espírito morto-vivo corpóreo em um espaço desocupado visível no alcance. Escolha a forma Fantasmagórica, Pútrida ou Esquelética; ela determina características do bloco de estatísticas. A criatura é aliada sua e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, use o nível do espaço nos valores correspondentes do bloco de estatísticas."
+    )
+    "supp-tce-swordburst" -> copy(
+        areaOfEffect = "Emanação de 1,5 m centrada em você",
+        damageOrHealing = "1d6 de dano de força; aumenta por nível do personagem",
+        savingThrow = "Destreza; falha: sofre o dano; sucesso: nenhum dano",
+        mechanics = "Lâminas espectrais formam um círculo momentâneo ao seu redor. Cada outra criatura a até 1,5 m de você faz um teste de resistência de Destreza; em falha, sofre dano de força. Em sucesso, não sofre dano."
+        ,higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+    )
+    "supp-tce-tashascausticbrew" -> copy(
+        areaOfEffect = "Linha de 9 m de comprimento e 1,5 m de largura, emanando de você",
+        components = "V, S, M (um pouco de alimento podre)",
+        damageOrHealing = "2d4 de dano ácido no início de cada turno do alvo coberto; aumenta com espaço superior",
+        savingThrow = "Destreza; falha: fica coberto de ácido",
+        mechanics = "Um jato de ácido emana de você em uma linha de 9 m por 1,5 m. Cada criatura na linha faz um teste de resistência de Destreza. Em falha, fica coberta de ácido pela duração ou até que uma criatura use uma ação para raspar ou lavar o ácido dela ou de outra criatura. Uma criatura coberta sofre 2d4 de dano ácido no início de cada um dos seus turnos. Em sucesso, não fica coberta nem sofre dano.",
+        higherLevels = "O dano aumenta em 2d4 por nível do espaço acima do 1º."
+    )
+    "supp-tce-tashasmindwhip" -> copy(
+        damageOrHealing = "3d6 de dano psíquico; metade em sucesso na salvaguarda",
+        savingThrow = "Inteligência; falha: perde a Reação e deve escolher entre movimento, ação ou Ação Bônus no próximo turno",
+        mechanics = "Você ataca psiquicamente uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência. Em falha, sofre 3d6 de dano psíquico, não pode realizar Reações até o fim do próximo turno dele e, no próximo turno, deve escolher entre realizar movimento, uma ação ou uma Ação Bônus, podendo fazer somente uma dessas opções. Em sucesso, sofre metade do dano e não sofre os demais efeitos.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º. As criaturas escolhidas devem ficar a até 9 m umas das outras."
+    )
+    "supp-tce-tashasotherworldlyguise" -> copy(
+        components = "V, S, M (um objeto gravado com o símbolo dos Planos Exteriores, no valor mínimo de 500 PO)",
+        damageOrHealing = "Imunidade a dano de fogo e veneno (Planos Inferiores) ou radiante e necrótico (Planos Superiores)",
+        mechanics = "Escolha a magia dos Planos Inferiores ou dos Planos Superiores e transforme-se. Enquanto durar, você recebe imunidade a dano de fogo e veneno e à condição Envenenado (Planos Inferiores), ou imunidade a dano radiante e necrótico e à condição Enfeitiçado (Planos Superiores). Asas espectrais concedem Deslocamento de Voo de 12 m. Você recebe +2 na CA; seus ataques com armas são mágicos e podem usar seu modificador de habilidade de conjuração no lugar de Força ou Destreza nas jogadas de ataque e dano. Ao realizar a ação Atacar, pode fazer dois ataques em vez de um, salvo se já tiver um recurso como Ataque Extra que permita mais de um ataque."
+    )
+
+
+    // Explorer's Guide to Wildemount — revisão individual das 15 entradas do catálogo.
+    "supp-egw-darkstar" -> copy(
+        areaOfEffect = "Esfera de até 12 m de raio centrada em um ponto no alcance",
+        components = "V, S, M (fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos)",
+        damageOrHealing = "8d10 de dano de força",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = "Você cria uma esfera de até 12 m de raio centrada em um ponto no alcance. A área é Escuridão Mágica e terreno difícil; Visão no Escuro não a atravessa e luz não mágica não a ilumina. Nenhum som pode ser criado ou atravessar a esfera; criaturas e objetos inteiramente dentro dela são imunes a dano trovejante, criaturas ficam Surdas e não podem conjurar magias com componente verbal. Uma criatura que entre na área pela primeira vez em um turno ou comece o turno nela faz um teste de resistência de Constituição, sofrendo 8d10 de dano de força em falha ou metade em sucesso. Uma criatura reduzida a 0 PV por esse dano é desintegrada, deixando pó fino; itens mágicos são preservados."
+    )
+    "supp-egw-fortunesfavor" -> copy(
+        components = "V, S, M (uma pérola branca no valor mínimo de 100 PO; consumida)",
+        mechanics = "Você concede sorte latente a si mesmo ou a uma criatura voluntária que possa ver no alcance. Antes do fim da magia, quando o alvo fizer uma jogada de ataque, teste de atributo ou teste de resistência, ele pode encerrar a magia sobre si e rolar um d20 adicional, escolhendo qual resultado usar. Alternativamente, quando uma jogada de ataque for feita contra o alvo, ele pode encerrar a magia sobre si e rolar um d20, escolhendo entre o resultado dele e o resultado do atacante. Se a rolagem original tiver Vantagem ou Desvantagem, o d20 adicional é rolado depois de aplicar esse benefício ou penalidade.",
+        higherLevels = "Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-egw-giftofalacrity" -> copy(
+        damageOrHealing = "1d8 adicional às rolagens de iniciativa",
+        mechanics = "Você toca uma criatura voluntária. Pela duração, ela pode adicionar 1d8 às próprias rolagens de iniciativa."
+    )
+    "supp-egw-gravityfissure" -> copy(
+        range = "Pessoal (linha de 30 m)",
+        areaOfEffect = "Linha de 30 m de comprimento e 1,5 m de largura; faixa adicional de 3 m em cada lado",
+        components = "V, S, M (um punhado de limalha de ferro)",
+        damageOrHealing = "8d8 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; criaturas na linha sofrem metade em sucesso; criaturas próximas sofrem dano e são puxadas em falha",
+        mechanics = "Você manifesta uma ravina de energia gravitacional em uma linha de 30 m de comprimento por 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Constituição, sofrendo 8d8 de dano de força em falha ou metade em sucesso. Cada criatura que esteja a até 3 m da linha, mas fora dela, também faz o teste; em falha, sofre 8d8 de dano de força e é puxada em direção à linha até entrar na área. Em sucesso, não sofre esse dano nem é puxada.",
+        higherLevels = "Com um espaço de 7º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 6º."
+    )
+    "supp-egw-gravitysinkhole" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio centrada em um ponto visível no alcance",
+        damageOrHealing = "5d10 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também puxa o alvo ao centro",
+        mechanics = "Uma esfera de força esmagadora de 6 m de raio surge em um ponto que você possa ver no alcance e atrai as criaturas dentro dela. Cada criatura na esfera faz um teste de resistência de Constituição. Em falha, sofre 5d10 de dano de força e é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo possível, mesmo que esteja no ar. Em sucesso, sofre metade do dano e não é puxada.",
+        higherLevels = "Com um espaço de 5º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 4º."
+    )
+    "supp-egw-immovableobject" -> copy(
+        components = "V, S, M (pó de ouro no valor mínimo de 25 PO; consumido)",
+        damageOrHealing = "Objeto de até 4,5 kg fixado no espaço; capacidade de carga conforme o nível do espaço",
+        savingThrow = "Teste de Força contra a CD da magia para mover o objeto; a CD aumenta com espaços superiores",
+        mechanics = "Você toca um objeto que pese no máximo 4,5 kg e o fixa magicamente no lugar. Você e as criaturas designadas durante a conjuração ainda podem movê-lo normalmente. Você também pode definir uma senha que, quando dita a até 1,5 m do objeto, suprime a magia por 1 minuto. Se estiver fixado no ar, o objeto pode sustentar até aproximadamente 1.814 kg; peso maior faz com que caia. Caso contrário, uma criatura pode usar uma ação para fazer um teste de Força contra sua CD de magia; em sucesso, move o objeto até 3 m.",
+        higherLevels = "Com espaço de 4º ou 5º círculo, a CD para mover o objeto aumenta em 5, ele pode sustentar até aproximadamente 3.629 kg e a duração passa a 24 horas. Com espaço de 6º círculo ou superior, a CD aumenta em 10, ele pode sustentar até aproximadamente 9.072 kg e o efeito torna-se permanente até ser dissipado."
+    )
+    "supp-egw-magnifygravity" -> copy(
+        areaOfEffect = "Esfera de 3 m de raio centrada em um ponto visível no alcance",
+        damageOrHealing = "2d8 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também reduz o deslocamento à metade",
+        mechanics = "A gravidade aumenta momentaneamente em uma esfera de 3 m de raio centrada em um ponto que você possa ver no alcance. Cada criatura na esfera quando a magia é conjurada faz um teste de resistência de Constituição. Em falha, sofre 2d8 de dano de força e tem o deslocamento reduzido à metade até o fim do próximo turno dela. Em sucesso, sofre metade do dano e não tem o deslocamento reduzido. Até o início do seu próximo turno, um objeto na área que não esteja vestido ou carregado exige um teste de Força bem-sucedido contra sua CD de magia para ser erguido ou movido.",
+        higherLevels = "Com um espaço de 2º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 1º."
+    )
+    "supp-egw-pulsewave" -> copy(
+        range = "Pessoal (cone de 9 m)",
+        areaOfEffect = "Cone de 9 m",
+        damageOrHealing = "6d6 de dano de força; aumenta com espaços superiores",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também desloca o alvo",
+        mechanics = "Você cria uma pressão intensa em um cone de 9 m e escolhe se ela puxa ou empurra. Cada criatura no cone faz um teste de resistência de Constituição. Em falha, sofre 6d6 de dano de força e é puxada até 4,5 m em sua direção ou empurrada até 4,5 m para longe de você, conforme a escolha feita ao conjurar. Em sucesso, sofre metade do dano e não é deslocada. Objetos soltos que estejam inteiramente no cone também são puxados ou empurrados até 4,5 m.",
+        higherLevels = "Com um espaço de 4º círculo ou superior, o dano aumenta em 1d6 e a distância de puxar ou empurrar aumenta em 1,5 m para cada nível do espaço acima do 3º."
+    )
+    "supp-egw-ravenousvoid" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e até 30 m ao redor",
+        components = "V, S, M (uma pequena estrela de ferro com nove pontas)",
+        damageOrHealing = "5d10 de dano de força ao entrar na esfera ou começar o turno nela",
+        savingThrow = "Força para resistir à atração; o dano e a condição Contido na esfera não concedem salvaguarda",
+        mechanics = "Você cria uma esfera de gravidade destrutiva de 6 m de raio em um ponto visível no alcance. A esfera e o espaço a até 30 m dela são terreno difícil. Objetos não mágicos inteiramente dentro da esfera são destruídos se não estiverem sendo vestidos ou carregados. Quando a esfera surge e no início de cada um dos seus turnos, objetos soltos a até 30 m são puxados para o centro. Uma criatura que comece o turno a até 30 m faz um teste de Força; em falha, é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo. Uma criatura que entre na esfera pela primeira vez em um turno ou comece o turno nela sofre 5d10 de dano de força e fica Contida enquanto permanecer na esfera. Uma criatura Contida pode usar uma ação para fazer um teste de Força contra sua CD de magia e encerrar a condição nela ou em outra criatura ao alcance dentro da esfera. Uma criatura reduzida a 0 PV é aniquilada junto com seus itens não mágicos vestidos ou carregados."
+    )
+    "supp-egw-realitybreak" -> copy(
+        components = "V, S, M (um prisma de cristal)",
+        damageOrHealing = "Tabela variável: 6d12 psíquico, 8d12 ou 10d12 de força, ou 10d12 de frio",
+        savingThrow = "Sabedoria para resistir ao efeito; Destreza contra a Fenda Rasgante (resultado 3–5)",
+        mechanics = "Você rompe as barreiras entre realidades e linhas temporais. O alvo faz um teste de resistência de Sabedoria. Em falha, não pode realizar Reações enquanto a magia durar e, no início de cada um dos turnos dele, rola 1d10 na tabela de efeitos: 1–2, Visão do Reino Distante: sofre 6d12 de dano psíquico e fica Atordoado até o fim do turno; 3–5, Fenda Rasgante: faz um teste de Destreza, sofrendo 8d12 de dano de força em falha ou metade em sucesso; 6–8, Buraco de Minhoca: é teleportado com o que veste e carrega até 9 m para um espaço desocupado visível à sua escolha, sofre 10d12 de dano de força e fica Caído; 9–10, Frio do Vazio Sombrio: sofre 10d12 de dano de frio e fica Cego até o fim do turno. Ao final de cada turno, o alvo pode repetir a salvaguarda de Sabedoria, encerrando a magia sobre si em sucesso."
+    )
+    "supp-egw-sappingsting" -> copy(
+        damageOrHealing = "1d4 de dano necrótico; aumenta por nível do personagem",
+        savingThrow = "Constituição; falha: sofre dano e fica Caído",
+        mechanics = "Você drena a vitalidade de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição. Em falha, sofre 1d4 de dano necrótico e fica Caído. Em sucesso, não sofre dano nem fica Caído.",
+        higherLevels = "O dano aumenta para 2d4 no 5º nível, 3d4 no 11º nível e 4d4 no 17º nível do personagem."
+    )
+    "supp-egw-temporalshunt" -> copy(
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver faz uma jogada de ataque ou começa a conjurar uma magia. O alvo faz um teste de resistência de Sabedoria. Em falha, desaparece para outro ponto no tempo, fazendo o ataque errar ou a magia ser desperdiçada. No início do próximo turno dele, reaparece onde estava ou no espaço desocupado mais próximo. O alvo não se lembra de você ter conjurado a magia nem de ter sido afetado.",
+        higherLevels = "Com um espaço de 6º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 5º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
+    )
+    "supp-egw-tetheressence" -> copy(
+        components = "V, S, M (um carretel de cordão de platina no valor mínimo de 250 PO; consumido)",
+        savingThrow = "Constituição; Desvantagem se as duas criaturas estiverem a até 9 m uma da outra; ambas precisam falhar",
+        mechanics = "Escolha duas criaturas que possa ver no alcance. Cada uma faz um teste de resistência de Constituição; se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem. Qualquer uma pode falhar voluntariamente. Se qualquer uma tiver sucesso, a magia não produz efeito. Se ambas falharem, ficam magicamente ligadas pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV, a magia termina para ambas; se terminar para uma, também termina para a outra."
+    )
+    "supp-egw-timeravage" -> copy(
+        components = "V, S, M (uma ampulheta cheia de pó de diamante no valor mínimo de 5.000 PO; consumida)",
+        damageOrHealing = "10d12 de dano necrótico; metade em sucesso",
+        savingThrow = "Constituição; sucesso: metade do dano e sem envelhecimento acelerado",
+        mechanics = "Você força o corpo de uma criatura visível no alcance a sofrer envelhecimento acelerado. O alvo faz um teste de resistência de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice; nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. Um dos meios descritos pela fonte para encerrar esses efeitos e restaurar a idade anterior é Restauração Maior conjurada com espaço de 9º círculo."
+    )
+    "supp-egw-wristpocket" -> copy(
+        areaOfEffect = "Um objeto em sua mão, com peso máximo de 2,3 kg",
+        attack = "Pode ser conjurada como Ritual",
+        mechanics = "Com um movimento do pulso, você faz desaparecer um objeto que esteja em sua mão. Somente você pode estar segurando o objeto, que não pode pesar mais de 2,3 kg; ele é transportado para um espaço extradimensional durante a duração. Enquanto a magia durar, você pode usar uma ação para trazer o objeto de volta à sua mão livre ou para devolvê-lo ao espaço extradimensional. Se ainda estiver guardado quando a magia terminar, o objeto aparece no seu espaço, aos seus pés."
+    )
+
+
+    // Fizban's Treasury of Dragons — revisão individual das sete entradas do catálogo.
+    "supp-ftd-ashardalonsstride" -> copy(
+        damageOrHealing = "1d6 de dano de fogo ao passar a até 1,5 m de criatura ou objeto não vestido/carregado; +1d6 por nível de espaço acima do 3º",
+        mechanics = "Chamas dracônicas irrompem de seus pés. Pela duração, seu deslocamento aumenta em 6 m e seu movimento não provoca Ataques de Oportunidade. Sempre que você passar a até 1,5 m de uma criatura ou objeto que não esteja sendo vestido ou carregado, o alvo sofre 1d6 de dano de fogo. Uma criatura ou objeto só pode sofrer esse dano uma vez por turno.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, seu deslocamento aumenta mais 1,5 m e o dano de fogo aumenta em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-ftd-draconictransformation" -> copy(
+        components = "V, S, M (uma estatueta de dragão no valor mínimo de 500 PO)",
+        areaOfEffect = "Cone de 18 m para o sopro de energia",
+        damageOrHealing = "6d8 de dano de força",
+        savingThrow = "Destreza; metade do dano em sucesso",
+        mechanics = "Você se transforma e recebe três benefícios enquanto mantiver a Concentração: Visão às Cegas de 9 m, que permite perceber criaturas invisíveis que não estejam escondidas e enxergar mesmo cego ou no escuro, desde que não haja Cobertura Total; Asas incorpóreas, que concedem Deslocamento de Voo de 18 m; e Arma de Sopro. Ao conjurar a magia e, depois, como Ação Bônus em turnos posteriores, você expele energia cintilante em um cone de 18 m. Cada criatura na área faz um teste de resistência de Destreza, sofrendo 6d8 de dano de força em falha ou metade em sucesso."
+    )
+    "supp-ftd-fizbansplatinumshield" -> copy(
+        components = "V, S, M (uma escama de dragão revestida de platina no valor mínimo de 500 PO)",
+        areaOfEffect = "Uma criatura a até 18 m; luz fraca em raio de 1,5 m",
+        damageOrHealing = "Resistência a ácido, frio, fogo, elétrico e veneno",
+        savingThrow = "Evasão: teste de Destreza que normalmente causa metade do dano em sucesso passa a não causar dano; em falha, causa metade",
+        mechanics = "Um campo de luz prateada envolve uma criatura à sua escolha no alcance, inclusive você, emitindo Luz Fraca em um raio de 1,5 m. Enquanto estiver protegida, a criatura recebe Meia Cobertura, Resistência a dano ácido, frio, fogo, elétrico e veneno, e Evasão: quando um efeito permitir teste de resistência de Destreza para sofrer metade do dano, a criatura não sofre dano em sucesso e sofre apenas metade em falha. Como Ação Bônus em turnos posteriores, você pode mover o campo para outra criatura a até 18 m dele."
+    )
+    "supp-ftd-nathairsmischief" -> copy(
+        areaOfEffect = "Cubo de 6 m de lado, movido até 3 m antes de cada rolagem",
+        components = "S, M (um pedaço de crosta de torta de maçã)",
+        savingThrow = "Tabela variável: Sabedoria, Destreza ou nenhum teste, conforme o resultado de 1d4",
+        mechanics = "Você preenche um cubo de 6 m de lado que possa ver no alcance com magia feérica e dracônica. Ao conjurar e no início de cada um dos seus turnos, role 1d4 para determinar o efeito; antes de rolar, você pode mover o cubo até 3 m. 1: cheiro de torta de maçã; cada criatura no cubo faz um teste de Sabedoria ou fica Enfeitiçada por você até o início do seu próximo turno. 2: buquês surgem e borrifam água; cada criatura faz um teste de Destreza ou fica Cega até o início do seu próximo turno. 3: risadas mágicas; cada criatura faz um teste de Sabedoria ou fica Incapacitada e usa todo o deslocamento para mover-se em direção aleatória até o início do seu próximo turno. 4: gotas de melaço tornam o cubo Terreno Difícil até o início do seu próximo turno."
+    )
+    "supp-ftd-raulothimspsychiclance" -> copy(
+        areaOfEffect = "Uma criatura visível ou nomeada a até 36 m",
+        damageOrHealing = "7d6 de dano psíquico; +1d6 por nível de espaço acima do 4º",
+        savingThrow = "Inteligência; sucesso: metade do dano e não fica Incapacitado",
+        mechanics = "Você lança uma lança cintilante de energia psíquica contra uma criatura que possa ver no alcance. Alternativamente, diga o nome de uma criatura; se ela estiver no alcance, torna-se o alvo mesmo que você não possa vê-la. Se o alvo nomeado estiver fora do alcance, a magia se dissipa sem efeito. O alvo faz um teste de resistência de Inteligência; em falha, sofre 7d6 de dano psíquico e fica Incapacitado até o início do seu próximo turno. Em sucesso, sofre metade do dano e não fica Incapacitado.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano aumenta em 1d6 para cada nível do espaço acima do 4º."
+    )
+    "supp-ftd-rimesbindingice" -> copy(
+        areaOfEffect = "Cone de 9 m",
+        components = "S, M (um frasco de água derretida)",
+        damageOrHealing = "3d8 de dano de frio; +1d8 por nível de espaço acima do 2º",
+        savingThrow = "Constituição; sucesso: metade do dano e não tem o deslocamento reduzido a 0",
+        mechanics = "Uma explosão de energia fria emana de você em um cone de 9 m. Cada criatura na área faz um teste de resistência de Constituição. Em falha, sofre 3d8 de dano de frio e fica presa por formações de gelo por 1 minuto, ou até ela ou outra criatura ao alcance usar uma ação para quebrar o gelo. Enquanto estiver presa, seu deslocamento é 0. Em sucesso, sofre metade do dano e não fica presa.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano de frio aumenta em 1d8 para cada nível do espaço acima do 2º."
+    )
+    "supp-ftd-summondraconicspirit" -> copy(
+        components = "V, S, M (um objeto com a imagem de um dragão gravada, no valor mínimo de 500 PO)",
+        areaOfEffect = "Um espírito dracônico Grande em espaço desocupado visível a até 18 m",
+        damageOrHealing = "PV do espírito: 50 + 10 para cada nível do espaço acima do 5º; ataque Rend: 1d6 + 4 + nível do espaço perfurante; sopro: 2d6",
+        savingThrow = "Destreza contra o sopro do espírito; metade do dano em sucesso",
+        mechanics = "Você invoca um espírito dracônico corpóreo em espaço desocupado visível no alcance. Escolha uma família: Cromática, Gema ou Metálica; ela determina resistências do bloco de estatísticas. O espírito é seu aliado e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina. Você escolhe uma resistência do espírito e também recebe Resistência a esse tipo de dano enquanto a magia durar.\n\n**Bloco de Estatísticas — Espírito Dracônico:** Dragão Grande e Neutro; CA 14 + nível do espaço (armadura natural); PV 50 + 10 para cada nível do espaço acima do 5º; Dados de Vida em d10 em quantidade igual ao nível do espaço; Deslocamento 9 m, Voo 18 m, Natação 9 m. FOR 19 (+4), DES 14 (+2), CON 17 (+3), INT 10 (+0), SAB 14 (+2), CAR 14 (+2). Resistências: Cromático/Metálico, ácido, frio, fogo, elétrico e veneno; Gema, força, necrótico, psíquico, radiante e trovejante. Imunidade às condições Enfeitiçado, Amedrontado e Envenenado. Sentidos: Visão às Cegas 9 m, Visão no Escuro 18 m, Percepção Passiva 12. Idiomas: Dracônico e compreende os idiomas que você fala. Proficiência igual ao seu bônus de proficiência. **Multiataque:** faz uma quantidade de ataques Rend igual à metade do nível do espaço, arredondada para baixo, e usa Sopro. **Rend:** ataque corpo a corpo usando seu modificador de ataque mágico, alcance 3 m, um alvo; acerto causa 1d6 + 4 + nível do espaço de dano perfurante. **Sopro:** cone de 9 m; cada criatura faz teste de Destreza contra sua CD de magia, sofrendo 2d6 de um tipo de dano ao qual o dragão tenha Resistência à escolha do conjurador em falha ou metade em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparece no bloco de estatísticas."
+    )
+
+
+    // Acquisitions Incorporated — revisão individual das sete entradas do catálogo.
+    "supp-ai-distortvalue" -> copy(
+        areaOfEffect = "Um objeto de até 30 cm de lado tocado",
+        mechanics = "Você altera a aparência de um objeto que não tenha mais de 30 cm de lado, fazendo seu valor percebido dobrar por meio de adornos e polimento ilusórios, ou cair à metade por meio de arranhões, amassados e outros defeitos ilusórios. Uma criatura que examine o objeto pode discernir seu valor verdadeiro com um teste de Inteligência (Investigação) contra sua CD para evitar suas magias.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o tamanho máximo do objeto aumenta em 30 cm para cada nível do espaço acima do 1º."
+    )
+    "supp-ai-fastfriends" -> copy(
+        areaOfEffect = "Um Humanoide que possa ver, ouvir e compreender você a até 9 m; alvos adicionais por espaço superior",
+        savingThrow = "Sabedoria; repetição se a tarefa puder causar dano ou contrariar atividades/desejos normais",
+        mechanics = "Escolha um Humanoide no alcance que possa ver e ouvir você e que possa compreendê-lo. O alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você e passa a realizar, de maneira amigável e da melhor forma possível, os serviços ou atividades que solicitar. Quando uma tarefa termina ou você encerra a tarefa atual, pode definir outra. Se a atividade puder causar dano ao alvo ou contrariar suas atividades e desejos normais, ele pode repetir o teste de Sabedoria para encerrar o efeito; faz esse teste com Vantagem se você ou seus companheiros estiverem lutando contra ele. Se a atividade resultar em morte certa, a magia termina. Quando a magia acaba, o alvo sabe que foi Enfeitiçado por você.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, escolha uma criatura adicional para cada nível do espaço acima do 3º."
+    )
+    "supp-ai-giftofgab" -> copy(
+        components = "V, S, R (taxa de 2 PO)",
+        areaOfEffect = "Criaturas escolhidas a até 1,5 m de você",
+        mechanics = "Você conjura esta magia como Reação quando fala com outra criatura. Escolha qualquer número de criaturas a até 1,5 m de você. Cada alvo esquece tudo o que você disse nos últimos 6 segundos e passa a lembrar que você disse exatamente as palavras pronunciadas como componente verbal da magia. Não há teste de resistência. A taxa de realeza de 2 PO deve estar com você para conjurar a magia; a regra geral de componentes de realeza aplica-se."
+    )
+    "supp-ai-incitegreed" -> copy(
+        components = "V, S, M (uma gema no valor mínimo de 50 PO)",
+        areaOfEffect = "Qualquer número de criaturas que possam ver você a até 9 m",
+        savingThrow = "Sabedoria; repetição ao final de cada turno do alvo",
+        mechanics = "Ao conjurar, apresente a gema usada como componente material e escolha qualquer número de criaturas no alcance que possam ver você. Cada alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você até a magia terminar ou até você ou seus companheiros fazerem algo nocivo contra ele. Enquanto Enfeitiçado, o alvo só pode usar seu deslocamento para se aproximar de você por um caminho seguro. Quando estiver a até 1,5 m de você, não pode se mover e apenas encara avidamente a gema. No final de cada um dos turnos do alvo, ele pode repetir o teste de Sabedoria, encerrando o efeito em sucesso."
+    )
+    "supp-ai-jimsglowingcoin" -> copy(
+        components = "S, M (uma moeda), R (taxa de 2 PO)",
+        areaOfEffect = "Criaturas escolhidas que você possa ver a até 9 m da moeda",
+        savingThrow = "Sabedoria; sucesso evita a distração",
+        mechanics = "Você arremessa a moeda usada como componente material para um ponto no alcance. A moeda brilha como se estivesse sob o efeito da magia Luz. Cada criatura à sua escolha que você possa ver a até 9 m da moeda faz um teste de resistência de Sabedoria; em falha, fica Distraída pela duração, sofrendo Desvantagem em testes de Sabedoria (Percepção) e em rolagens de Iniciativa. A taxa de realeza de 2 PO deve estar com você para conjurar a magia; a regra geral de componentes de realeza aplica-se."
+    )
+    "supp-ai-jimsmagicmissile" -> copy(
+        components = "V, S, R (taxa de 1 PO por nível do espaço)",
+        damageOrHealing = "Cada dardo causa 2d4 de dano de força; acerto crítico causa 5d4; resultado 1 em qualquer ataque causa 1 de dano de força por dardo ao conjurador",
+        attack = "Três ataques mágicos à distância separados, cada um contra uma criatura visível a até 36 m",
+        mechanics = "Você cria três dardos mágicos retorcidos e faz um ataque mágico à distância para cada dardo contra uma criatura que possa ver no alcance. Cada acerto causa 2d4 de dano de força. Em acerto crítico, o dardo causa 5d4 de dano de força, em vez de dobrar os dados normalmente. Se qualquer ataque dos dardos resultar em 1 no d20, todos os dardos erram seus alvos e explodem diante de você, causando 1 de dano de força por dardo a você. A taxa de realeza é de 1 PO por nível do espaço usado; você precisa ter o valor em mãos para conjurar a magia.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, cria um dardo adicional e a taxa de realeza aumenta em 1 PO para cada nível do espaço acima do 1º. A quantidade de dardos no total é igual ao nível do espaço + 2."
+    )
+    "supp-ai-motivationalspeech" -> copy(
+        areaOfEffect = "Até cinco criaturas que possam ouvir você a até 18 m",
+        damageOrHealing = "5 PV temporários por criatura; +5 PV temporários por nível de espaço acima do 3º",
+        mechanics = "Você dirige um discurso inspirador a até cinco criaturas no alcance que possam ouvi-lo. Cada criatura escolhida recebe 5 PV temporários e tem Vantagem em testes de resistência de Sabedoria enquanto a magia durar. Além disso, quando uma criatura afetada é atingida por um ataque, ela tem Vantagem na próxima jogada de ataque que fizer. Para cada criatura, a magia termina assim que ela perde os PV temporários concedidos por esta magia.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, os PV temporários concedidos aumentam em 5 para cada nível do espaço acima do 3º."
+    )
+
+
+    // Strixhaven: A Curriculum of Chaos — revisão individual das cinco magias do catálogo.
+    "supp-scc-borrowedknowledge" -> copy(
+        components = "V, S, M (um livro no valor mínimo de 25 PO)",
+        mechanics = "Você invoca conhecimentos de espíritos do passado. Escolha uma perícia na qual não tenha proficiência; pela duração, você passa a ter proficiência nela. A magia termina antecipadamente se você a conjurar novamente."
+    )
+    "supp-scc-kineticjaunt" -> copy(
+        damageOrHealing = "1d8 de dano de força se terminar o turno no espaço de outra criatura",
+        mechanics = "Você fortalece seu movimento com passos semelhantes a uma dança. Pela duração, seu deslocamento de caminhada aumenta em 3 m, seu movimento não provoca Ataques de Oportunidade e você pode atravessar o espaço de outras criaturas, que não conta como Terreno Difícil para você. Se terminar seu turno no espaço de outra criatura, você é deslocado para o último espaço desocupado que ocupou e sofre 1d8 de dano de força."
+    )
+    "supp-scc-silverybarbs" -> copy(
+        areaOfEffect = "Uma criatura que você possa ver a até 18 m e uma segunda criatura diferente que também possa ver no alcance",
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m obtém sucesso em uma jogada de ataque, teste de atributo ou teste de resistência. A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado. Em seguida, escolha uma criatura diferente que possa ver no alcance, inclusive você; ela tem Vantagem na próxima jogada de ataque, teste de atributo ou teste de resistência que fizer dentro de 1 minuto. Uma criatura só pode estar sob o benefício de uma única conjuração desta magia por vez."
+    )
+    "supp-scc-vortexwarp" -> copy(
+        areaOfEffect = "Uma criatura que você possa ver a até 27 m; destino desocupado e visível no alcance",
+        savingThrow = "Constituição; o alvo pode escolher falhar",
+        mechanics = "Você dobra o espaço ao redor de outra criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição, mas pode escolher falhar. Em falha, você o teleporta para um espaço desocupado à sua escolha que possa ver dentro do alcance. O espaço de destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo, sem que ele precise se espremer.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o alcance aumenta em 9 m para cada nível do espaço acima do 2º."
+    )
+    "supp-scc-witherandbloom" -> copy(
+        areaOfEffect = "Esfera de 3 m de raio centrada em um ponto no alcance",
+        components = "V, S, M (uma videira ressequida torcida em forma de laço)",
+        damageOrHealing = "2d6 de dano necrótico; uma criatura pode gastar e rolar Dados de Vida para recuperar PV iguais ao total rolado + seu modificador de habilidade de conjuração",
+        savingThrow = "Constituição; metade do dano necrótico em sucesso",
+        mechanics = "Você invoca morte e vida em uma esfera de 3 m de raio centrada em um ponto no alcance. Cada criatura à sua escolha na área faz um teste de resistência de Constituição, sofrendo 2d6 de dano necrótico em falha ou metade em sucesso. Vegetação não mágica na área murcha. Além disso, uma criatura à sua escolha na área pode gastar e rolar um de seus Dados de Vida não gastos para recuperar pontos de vida iguais ao resultado + seu modificador de habilidade de conjuração.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d6 e a quantidade de Dados de Vida que a criatura pode gastar e rolar para a cura aumenta em um para cada nível do espaço acima do 2º."
+    )
+
+
+    // The Book of Many Things — revisão individual das três magias do catálogo.
+    "supp-bmt-antagonize" -> copy(
+        components = "V, S, M (uma carta de baralho que represente um ladino)",
+        damageOrHealing = "4d4 de dano psíquico; +1d4 por nível de espaço acima do 3º",
+        savingThrow = "Sabedoria; em sucesso, metade do dano e nenhum ataque forçado",
+        mechanics = "Você sussurra palavras mágicas que provocam uma criatura à sua escolha no alcance. O alvo faz um teste de resistência de Sabedoria. Em falha, sofre 4d4 de dano psíquico e deve usar imediatamente sua Reação, se disponível, para realizar um ataque corpo a corpo contra outra criatura à sua escolha que você possa ver. Se não puder realizar esse ataque, por exemplo por não haver alvo ao alcance ou por não ter Reação disponível, em vez disso sofre Desvantagem na próxima jogada de ataque que fizer antes do início do seu próximo turno. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano aumenta em 1d4 para cada nível do espaço acima do 3º."
+    )
+    "supp-bmt-spiritofdeath" -> copy(
+        components = "V, S, M (uma carta de baralho dourada que represente um avatar da morte, no valor mínimo de 400 PO)",
+        areaOfEffect = "Um espírito ceifador em espaço desocupado visível a até 18 m; assombra uma criatura a até 3 m dele",
+        damageOrHealing = "PV do espírito: 40 + 10 para cada nível do espaço acima do 4º; foice: 1d8 + 3 + nível do espaço de dano necrótico",
+        savingThrow = "Sabedoria contra assombração: falha causa Amedrontado até o início do próximo turno da criatura",
+        mechanics = "Você invoca um espírito que personifica a morte em um espaço desocupado visível no alcance. Ele usa o bloco de estatísticas do Espírito Ceifador, desaparecendo quando chega a 0 PV ou quando a magia termina. É aliado seu e dos seus companheiros, compartilha sua iniciativa e age imediatamente depois de você. Obedece aos seus comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo.\n\n**Bloco de Estatísticas — Espírito Ceifador:** Morto-Vivo Médio e Neutro; CA 11 + nível do espaço (armadura natural); PV 40 + 10 para cada nível do espaço acima do 4º; Deslocamento 9 m, Voo 9 m (pairar). FOR 16 (+3), DES 16 (+3), CON 16 (+3), INT 16 (+3), SAB 16 (+3), CAR 16 (+3). Imunidades a dano necrótico e veneno; Imunidades às condições Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Visão no Escuro 18 m, Percepção Passiva 13. Idiomas: compreende os idiomas que você fala. Bônus de Proficiência igual ao seu. **Movimento Incorpóreo:** atravessa criaturas e objetos como se fossem Terreno Difícil; se terminar o turno dentro de um objeto, é deslocado ao espaço desocupado mais próximo e sofre 1d10 de dano de força para cada 1,5 m percorrido no deslocamento. **Multiataque:** realiza uma quantidade de ataques de Foice Ceifadora igual à metade do nível do espaço, arredondada para baixo. **Foice Ceifadora:** ataque corpo a corpo com seu modificador de ataque mágico e Vantagem, alcance 1,5 m, contra a criatura que estiver assombrada; acerto causa 1d8 + 3 + nível do espaço de dano necrótico. **Assombrar Criatura (Ação Bônus):** o espírito escolhe uma criatura que possa ver a até 3 m e começa a assombrá-la. Enquanto a criatura estiver assombrada, você e o espírito sentem sua direção e distância desde que esteja no mesmo plano. Se ela começar o turno a até 3 m do espírito, faz um teste de resistência de Sabedoria contra sua CD; em falha, fica Amedrontada até o início do próprio próximo turno. O alvo permanece assombrado até morrer, o espírito desaparecer ou o espírito usar esta ação novamente.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, use o nível do espaço em todos os lugares em que o nível da magia aparece no bloco de estatísticas do Espírito Ceifador."
+    )
+    "supp-bmt-sprayofcards" -> copy(
+        areaOfEffect = "Cone de 4,5 m",
+        components = "V, S, M (um baralho de cartas)",
+        damageOrHealing = "2d10 de dano de força; +1d10 por nível de espaço acima do 2º",
+        savingThrow = "Destreza; sucesso: metade do dano e não fica Cego",
+        mechanics = "Você lança um cone de 4,5 m de cartas espectrais. Cada criatura na área faz um teste de resistência de Destreza. Em falha, sofre 2d10 de dano de força e fica Cega até o final do próximo turno dela. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 2º."
+    )
+
+
+    // Guildmasters' Guide to Ravnica — Codificar Pensamentos.
+    "supp-ggr-encodethoughts" -> copy(
+        areaOfEffect = "Um fio de pensamento Minúsculo, sem peso e semissólido, criado em espaço desocupado a até 1,5 m",
+        mechanics = "Você extrai uma memória, ideia ou mensagem da própria mente e a transforma em um fio de pensamento luminoso. O fio surge em um espaço desocupado a até 1,5 m, como um objeto Minúsculo, sem peso e semissólido que pode ser segurado e carregado como uma fita, mas permanece imóvel se não for transportado. Se conjurar esta magia enquanto mantiver Concentração em uma magia ou habilidade que permita ler ou manipular pensamentos de outras criaturas, pode transformar os pensamentos ou memórias que estiver lendo, em vez dos seus próprios, em um fio. Se conjurar a magia enquanto segura um fio de pensamento, recebe imediatamente a memória, ideia ou mensagem nele contida. O fio persiste por até 8 horas ou até você conjurar esta magia novamente."
+    )
+
+    // Astral Adventurer's Guide — Bolha de Ar e Criar Leme de Navegação.
+    "supp-aag-airbubble" -> copy(
+        range = "18 m",
+        areaOfEffect = "Uma criatura voluntária que você possa ver no alcance; bolha espectral ao redor de uma cabeça",
+        mechanics = "Você cria um globo espectral de ar fresco ao redor da cabeça de uma criatura voluntária que possa ver no alcance. O ar dura até a magia terminar e permite que a criatura respire em ambientes sem ar. Se a criatura tiver mais de uma cabeça, o globo envolve apenas uma delas, o que é suficiente para evitar asfixia desde que todas compartilhem o mesmo sistema respiratório.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, cria dois globos adicionais para cada nível do espaço acima do 2º."
+    )
+    "supp-aag-createspelljamminghelm" -> copy(
+        components = "V, S, M (uma haste de cristal no valor mínimo de 5.000 PO; consumida)",
+        areaOfEffect = "Uma cadeira desocupada de tamanho Grande ou menor tocada",
+        mechanics = "Segurando a haste de cristal usada na conjuração, você toca uma cadeira desocupada de tamanho Grande ou menor. A haste desaparece, e a cadeira é transformada em um Leme de Spelljamming."
+    )
+
+    // Icewind Dale: Rime of the Frostmaiden — Criar Magen e Dedos Gélidos.
+    "supp-idrotf-createmagen" -> copy(
+        classes = "Mago",
+        components = "V, S, M (um frasco de mercúrio no valor de 500 PO e uma boneca humana em tamanho real recheada com cinzas ou pó; ambos consumidos; uma haste de cristal intrincada no valor mínimo de 1.500 PO, não consumida)",
+        mechanics = "Durante a conjuração, coloque o frasco de mercúrio no peito da boneca humana em tamanho real, costure-a e pingue seu próprio sangue sobre ela. Ao final da conjuração, toque a boneca com a haste de cristal; ela se transforma em um Magen vestido com as roupas que a boneca usava. Escolha um Demos Magen, Galvan Magen ou Hypnos Magen. O Magen obedece aos seus comandos sem questionar. Quando ele aparece, seu máximo de pontos de vida é reduzido em uma quantidade igual ao ND do Magen, com redução mínima de 1 PV. Essa redução só pode ser revertida pela magia Desejo."
+    )
+    "supp-idrotf-frostfingers" -> copy(
+        range = "Pessoal (cone de 4,5 m)",
+        areaOfEffect = "Cone de 4,5 m",
+        damageOrHealing = "2d8 de dano de frio; +1d8 por nível do espaço acima do 1º",
+        savingThrow = "Constituição; metade do dano em sucesso",
+        mechanics = "Uma rajada de frio congelante irrompe de seus dedos em um cone de 4,5 m. Cada criatura na área faz um teste de resistência de Constituição, sofrendo 2d8 de dano de frio em falha ou metade em sucesso. Líquidos não mágicos na área que não estejam sendo vestidos ou carregados congelam.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o dano aumenta em 1d8 para cada nível do espaço acima do 1º."
+    )
+
+    // Lost Laboratory of Kwalish — Bando de Familiares, Mensageiro Veloz e Torre de Galder.
+    "supp-llk-flockoffamiliars" -> copy(
+        areaOfEffect = "Três familiares espirituais; cada um usa as regras de Convocar Familiar",
+        mechanics = "Você invoca temporariamente três familiares espirituais em formas animais à sua escolha. Cada familiar usa as mesmas regras e opções de Convocar Familiar. Todos os familiares conjurados por esta magia devem ser do mesmo tipo: Celestial, Feérico ou Corruptor, à sua escolha. Se já possuir um familiar conjurado por Convocar Familiar ou por meio semelhante, esta magia invoca um familiar a menos. Os familiares podem comunicar-se telepaticamente com você e compartilhar seus sentidos visuais ou auditivos enquanto estiverem a até 1,6 km de você. Quando conjurar uma magia com alcance Toque, um dos familiares pode entregá-la como de costume; porém, você só pode conjurar uma magia de Toque através de um familiar por turno.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, invoca um familiar adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-llk-galdersspeedycourier" -> copy(
+        range = "3 m",
+        areaOfEffect = "Um elemental do ar Pequeno e um baú aberto com interior de 0,9 m de cada lado",
+        components = "V, S, M (25 PO em moedas ou bens minerais de valor equivalente; consumidos)",
+        mechanics = "Você invoca um Elemental do Ar Pequeno em um espaço no alcance. Ele é amorfo, quase transparente, imune a todo dano e incapaz de interagir com outras criaturas ou objetos. O elemental carrega um baú aberto e vazio, com interior de 0,9 m de cada lado. Enquanto a magia durar, você pode depositar no baú quantos objetos couberem e nomear uma criatura viva que já tenha encontrado e visto ao menos uma vez, ou da qual possua uma parte do corpo. Assim que a tampa é fechada, o elemental e o baú desaparecem e reaparecem adjacentes ao destinatário. Se o alvo estiver em outro plano ou protegido contra detecção ou localização mágica, o conteúdo reaparece no chão aos seus pés. O destinatário conhece o conteúdo e o tempo restante e decide se abre o baú; nenhuma outra criatura pode retirar os itens. Quando a duração acaba ou todos os itens são retirados, baú e elemental desaparecem. O elemental também desaparece se o destinatário ordenar que devolva os itens; qualquer item ainda no baú reaparece no chão aos seus pés.",
+        higherLevels = "Ao conjurar com um espaço de 8º círculo, pode enviar o baú a uma criatura em um plano de existência diferente do seu."
+    )
+    "supp-llk-galderstower" -> copy(
+        range = "9 m",
+        areaOfEffect = "Torre de dois andares; cada andar tem 3 m de altura e até 9,3 m²",
+        components = "V, S, M (um fragmento de pedra, madeira ou outro material de construção)",
+        mechanics = "Você conjura uma torre de dois andares feita de pedra, madeira ou material igualmente resistente. Ela pode ser redonda ou quadrada; cada andar tem 3 m de altura e até 9,3 m². O acesso entre os andares é feito por uma escada simples e uma escotilha. Ao conjurar, escolha para cada andar uma das formas: quarto com cama, cadeiras, baú e lareira mágica; estudo com mesas, livros, estantes, pergaminhos, tinta e penas; sala de jantar com mesa, cadeiras, lareira mágica, recipientes e utensílios; salão com sofás, poltronas, mesas laterais e escabelos; banheiro com privadas, banheiras, braseiro mágico e bancos de sauna; observatório com telescópio e mapas do céu; ou sala vazia. O interior permanece aquecido e seco independentemente das condições externas. Móveis e equipamentos criados pela magia se dissipam em fumaça se forem retirados da torre. Quando a duração termina, criaturas e objetos que não foram criados pela magia aparecem em segurança no chão do lado de fora, e a torre e seus móveis desaparecem. Você pode conjurar a magia novamente enquanto ela estiver ativa para manter a torre por mais 24 horas. Se conjurá-la diariamente durante um ano no mesmo local e com a mesma configuração, a torre torna-se permanente.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, a torre recebe um andar adicional para cada nível do espaço acima do 3º."
+    )
+
+    // Planescape: Sigil and the Outlands — Selo de Portal e Sentir Portais.
+    "supp-sato-gateseal" -> copy(
+        areaOfEffect = "Cubo de 9 m de lado, em ponto visível a até 18 m",
+        components = "V, S, M (uma chave de portal quebrada; consumida)",
+        mechanics = "Você reforça a estrutura planar em um cubo de 9 m de lado que possa ver no alcance. Os portais dentro da área se fecham e não podem ser abertos enquanto a magia durar. Magias e outros efeitos que permitam viagem planar ou abram portais, como Portal ou Transição Planar, falham quando usados para entrar na área protegida ou sair dela. O cubo permanece imóvel.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, a proteção dura até ser dissipada."
+    )
+    "supp-sato-warpsense" -> copy(
+        areaOfEffect = "Detecção de portais a até 9 m de você, inclusive portais inativos",
+        components = "V, S, M (uma folha de vinha-espinhosa, razorvine)",
+        savingThrow = "Teste de habilidade usando sua habilidade de conjuração, CD 15, para identificar o portal",
+        mechanics = "Pela duração, você sente a presença de portais planares a até 9 m de si, mesmo que estejam inativos. Se detectar um portal, pode usar uma ação para estudá-lo e fazer um teste de habilidade usando sua habilidade de conjuração, CD 15. Em sucesso, descobre o plano de destino do portal e a chave necessária para atravessá-lo; a magia termina. Em falha, não aprende nada e não pode estudar novamente aquele mesmo portal com esta conjuração. A magia atravessa a maioria das barreiras, mas é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma folha fina de chumbo ou 0,9 m de madeira ou terra."
+    )
+
+
+    // Arcana Unleashed — fechamento das 13 magias restantes do suplemento.
+    "supp-au-battlefamiliar" -> copy(
+        components = "V, S, M (um diamante no valor mínimo de 25 PO)",
+        areaOfEffect = "Um familiar de batalha em espaço desocupado visível a até 3 m",
+        damageOrHealing = "PV do familiar: 30 (Brutamontes) ou 20 (Voador/Rastreador), +5 por nível do espaço acima do 2º; Rend: 1d8 + 3 + nível do espaço de dano de força",
+        mechanics = "Você invoca um familiar de batalha em um espaço desocupado visível no alcance. Escolha o tipo Celestial, Feérico ou Corruptor e a forma Brutamontes, Voador ou Rastreador; a forma determina os traços do bloco de estatísticas. O familiar é aliado seu e dos seus companheiros, rola sua própria Iniciativa e age no próprio turno. Desaparece quando a magia termina, chega a 0 PV ou você morre; ao desaparecer, deixa no espaço qualquer coisa que estivesse vestindo ou carregando. Você só pode ter um Familiar de Batalha por vez; conjurar novamente substitui o anterior. Se já possuir um familiar de Convocar Familiar, você o fortalece em vez de criar outro: ele mantém tipo de criatura, tendência, PV, Dados de Vida e características concedidas por Convocar Familiar, mas suas demais estatísticas são substituídas pelo bloco de Familiar de Batalha. Ele recebe PV temporários iguais aos PV do familiar de batalha; a magia termina para ele quando esses PV temporários acabam e os PV temporários restantes desaparecem quando a magia termina.\n\n**Bloco de Estatísticas — Familiar de Batalha:** Celestial, Feérico ou Corruptor Médio e Neutro; CA 11 + nível do espaço (+2 adicional se Brutamontes); Iniciativa +3; PV 30 se Brutamontes ou 20 se Voador/Rastreador, +5 para cada nível do espaço acima do 2º; Deslocamento 12 m, Natação 9 m, Voo 9 m e pairar (Voador). FOR 16 (+3), DES 16 (+3), CON 12 (+1), INT 8 (−1), SAB 13 (+1), CAR 10 (+0). Imunidades às condições Enfeitiçado e Amedrontado. Percepção Passiva 11. Compreende os idiomas que você conhece. **Talento:** adiciona metade do nível do espaço, arredondada para baixo, a testes de atributo e salvaguardas. **Sobrevoo (Voador):** não provoca Ataques de Oportunidade ao voar para fora do alcance de um inimigo. **Multiataque:** realiza um número de ataques Rend igual à metade do nível do espaço, arredondada para baixo; pode substituir um ataque por Espreitar (Rastreador). **Rend:** ataque corpo a corpo com seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano de força. **Espreitar (Rastreador):** move-se até metade do deslocamento sem provocar Ataques de Oportunidade e pode Esconder-se ao final do movimento.",
+        higherLevels = "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas. Os PV aumentam em 5 para cada nível do espaço acima do 2º."
+    )
+    "supp-au-disruptivetune" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio centrada em um ponto visível a até 36 m",
+        savingThrow = "Constituição; falha: perde imediatamente a Concentração e tem Desvantagem em salvaguardas de Constituição para mantê-la enquanto a magia durar",
+        mechanics = "Uma melodia perturbadora preenche uma esfera de 6 m de raio centrada em um ponto à sua escolha no alcance. Cada criatura na esfera faz um teste de resistência de Constituição. Em falha, perde imediatamente a Concentração e tem Desvantagem em testes de resistência de Constituição para manter a Concentração enquanto a magia durar. Em sucesso, não sofre efeito."
+    )
+    "supp-au-duelingground" -> copy(
+        castingTime = "10 minutos ou Ritual",
+        range = "Toque",
+        areaOfEffect = "Esfera de 4,5 m de raio centrada em um ponto no chão que você toca",
+        components = "V, S, M (uma bandeira de seda no valor mínimo de 100 PO)",
+        mechanics = "Você cria um campo de duelo mágico delimitado por um círculo luminoso coberto de runas, em uma esfera de 4,5 m de raio centrada em um ponto do chão que você toca. Como parte da criação, designa duas criaturas voluntárias dentro da esfera como participantes. A magia termina antes da duração se qualquer criatura que não seja uma das participantes entrar na esfera. Se uma participante chegar a 0 PV enquanto estiver no campo, fica Estável e é teleportada para o espaço desocupado mais próximo fora dele. Se uma participante for alvo de um efeito que a mataria instantaneamente sem causar dano, ela não morre: fica com 0 PV, Inconsciente e Estável, e é teleportada para o espaço desocupado mais próximo fora do campo. Quando resta apenas uma participante no campo, runas correspondentes às do círculo brilham brevemente ao redor da cabeça dela como uma coroa.",
+        higherLevels = "Ao conjurar com espaço de 3º círculo ou superior, você pode designar uma criatura voluntária adicional para cada nível do espaço acima do 2º."
+    )
+    "supp-au-entrancingmirrors" -> copy(
+        areaOfEffect = "Até três criaturas que você possa ver a até 27 m",
+        damageOrHealing = "7d6 de dano psíquico; metade em sucesso",
+        savingThrow = "Inteligência; falha: sofre dano e fica Atordoado; sucesso: sofre apenas metade do dano",
+        mechanics = "Você cria dezenas de espelhos ilusórios para confundir até três criaturas à sua escolha que possa ver no alcance. Cada alvo faz um teste de resistência de Inteligência. Em falha, sofre 7d6 de dano psíquico e fica Atordoado; enquanto estiver Atordoado por esta magia, seu deslocamento também é reduzido à metade. Em sucesso, sofre apenas metade do dano. Um alvo Atordoado repete o teste de Inteligência ao final de cada um dos próprios turnos, encerrando a magia sobre si em sucesso."
+    )
+    "supp-au-festeringblast" -> copy(
+        range = "Pessoal (linha de 18 m por 3 m)",
+        areaOfEffect = "Linha de 18 m de comprimento e 3 m de largura",
+        damageOrHealing = "4d10 de dano necrótico inicial; 2d10 de dano venenoso no início de cada turno enquanto estiver Envenenado",
+        savingThrow = "Constituição; falha: sofre dano necrótico e fica Envenenado; sucesso: nenhum efeito",
+        mechanics = "Um jato de miasma irrompe de você em uma linha de 18 m por 3 m. Cada criatura na linha faz um teste de resistência de Constituição. Em falha, sofre 4d10 de dano necrótico e fica Envenenada pela duração. Uma criatura Envenenada por esta magia sofre 2d10 de dano venenoso no início de cada um dos próprios turnos. Ao final de cada um dos turnos dela, repete o teste de Constituição, encerrando a magia sobre si em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano necrótico inicial aumenta em 1d10 para cada nível do espaço acima do 4º; o dano venenoso recorrente não aumenta."
+    )
+    "supp-au-graveground" -> copy(
+        areaOfEffect = "Até quatro quadrados contíguos de 3 m de lado, organizados como você desejar",
+        damageOrHealing = "6d6 de dano necrótico; em falha, subtrai 1d6 de todas as rolagens de dano do alvo até o fim do próximo turno dele",
+        savingThrow = "Força; falha: dano e penalidade às rolagens de dano",
+        mechanics = "Mãos esqueléticas irrompem do chão em até quatro quadrados de 3 m de lado, organizados como você desejar; cada quadrado deve compartilhar pelo menos um lado com outro. A área torna-se Terreno Difícil para seus inimigos. Cada inimigo que estiver na área quando as mãos surgirem faz um teste de resistência de Força. Em falha, sofre 6d6 de dano necrótico e subtrai 1d6 de todas as próprias rolagens de dano até o fim do próximo turno. Um inimigo também faz esse teste quando entra na área ou termina o turno nela. Uma criatura só faz esse teste uma vez por turno.",
+        higherLevels = "Ao conjurar com espaço de 6º círculo ou superior, o dano necrótico aumenta em 1d6 para cada nível do espaço acima do 5º."
+    )
+    "supp-au-hindsight" -> copy(
+        castingTime = "10 minutos",
+        range = "150 m",
+        components = "V, S, M (uma ampulheta minúscula no valor mínimo de 500 PO; consumida)",
+        mechanics = "Você observa visões de acontecimentos ocorridos em qualquer ponto dentro do alcance durante os últimos dez anos. As visões passam inicialmente a uma velocidade aproximada de um dia por segundo. Enquanto mantiver a Concentração, você pode desacelerar, pausar, retroceder ou acelerar livremente as visões. A magia não altera o passado; ela permite observá-lo."
+    )
+    "supp-au-ironbody" -> copy(
+        components = "V, S, M (pó de diamante no valor mínimo de 250 PO; consumido)",
+        damageOrHealing = "Resistência a dano contundente, ígneo, perfurante e cortante; Imunidade a dano venenoso",
+        mechanics = "Uma criatura voluntária que você toca transforma-se em metal vivo. Enquanto a magia durar, o nível de Exaustão do alvo não pode aumentar; ele recebe Resistência a dano contundente, ígneo, perfurante e cortante, além de Imunidade a dano venenoso e às condições Paralisado, Petrificado e Envenenado. Se o alvo já estiver Paralisado, Petrificado ou Envenenado quando a magia for conjurada, essas condições terminam imediatamente."
+    )
+    "supp-au-reweavefate" -> copy(
+        range = "18 m",
+        damageOrHealing = "6d10 pontos de vida temporários se a nova rolagem for bem-sucedida",
+        attack = null,
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m falha em um Teste de d20. Você desfaz um fio do destino para oferecer outro resultado: a criatura repete o Teste de d20 com Vantagem e deve usar a nova rolagem. Se a nova rolagem for bem-sucedida, a criatura também recebe 6d10 pontos de vida temporários."
+    )
+    "supp-au-summonplant" -> copy(
+        range = "27 m",
+        components = "V, S, M (ervas no valor mínimo de 500 PO)",
+        areaOfEffect = "Um Espírito Vegetal Grande em espaço desocupado visível a até 27 m",
+        damageOrHealing = "PV do espírito: 50 + 10 para cada nível do espaço acima do 5º; Pancada: 1d10 + 3 + nível do espaço contundente; Nuvem de Esporos: 1d4 + nível do espaço venenoso",
+        mechanics = "Você invoca o espírito de uma planta animada em um espaço desocupado visível no alcance. Escolha Fungo, Árvore ou Trepadeira; a escolha determina características do bloco de estatísticas. O espírito é seu aliado e dos seus companheiros, compartilha sua Iniciativa e age imediatamente depois de você. Obedece a comandos verbais sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo. Desaparece ao chegar a 0 PV ou quando a magia termina.\n\n**Bloco de Estatísticas — Espírito Vegetal:** Planta Grande e Neutra; CA 11 + nível do espaço (+2 adicional se Árvore); Iniciativa +1; PV 50 + 10 para cada nível do espaço acima do 5º; Deslocamento 12 m, Escalada 12 m (Trepadeira). FOR 17 (+3), DES 13 (+1), CON 14 (+2), INT 10 (+0), SAB 13 (+1), CAR 10 (+0). Vulnerabilidade a fogo (Árvore) ou cortante (Fungo/Trepadeira). Percepção Passiva 11. Compreende os idiomas que você conhece. **Monstro de Cerco (Árvore):** causa dano dobrado a objetos e estruturas. **Multiataque:** realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo. **Pancada (Árvore/Trepadeira):** ataque corpo a corpo com seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano contundente. **Nuvem de Esporos (Fungo):** ataque corpo a corpo ou à distância com seu modificador de ataque mágico, alcance 1,5 m ou 9 m; acerto causa 1d4 + nível do espaço de dano venenoso e o alvo fica Envenenado até o fim do próximo turno dele. Se o alvo já estiver Envenenado, sofre 3d4 de dano venenoso adicional. **Desviar-se (Trepadeira, Ação Bônus):** o espírito realiza a ação Disparada ou Desengajar.",
+        higherLevels = "Use o nível do espaço no lugar do nível da magia nos valores do bloco de estatísticas do Espírito Vegetal."
+    )
+    "supp-au-uncertainfooting" -> copy(
+        areaOfEffect = "Até três criaturas visíveis a até 36 m",
+        components = "V, S, M (uma lente distorcida)",
+        savingThrow = "Inteligência; falha: deslocamento reduzido à metade e não pode realizar a ação Disparada",
+        mechanics = "Você cria obstáculos ilusórios, como pedras ou espinhos, para confundir até três criaturas que possa ver no alcance e atrapalhar seu movimento. Cada alvo faz um teste de resistência de Inteligência. Em falha, seu deslocamento é reduzido à metade e ele não pode realizar a ação Disparada enquanto a magia durar. Um alvo afetado repete o teste de Inteligência ao final de cada um dos próprios turnos, encerrando a magia sobre si em sucesso."
+    )
+    "supp-au-visionofelapsingeons" -> copy(
+        damageOrHealing = "10d12 de dano psíquico; cada falha em salvaguarda posterior também concede 1 nível de Exaustão",
+        savingThrow = "Inteligência; falha: sofre dano e fica Paralisado; repete no fim de cada turno",
+        mechanics = "Você engana uma criatura que possa ver no alcance, fazendo-a acreditar que está observando a si mesma e ao ambiente ao redor se desintegrando como se eras inteiras passassem em instantes. O alvo faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e fica Paralisado pela duração. Enquanto estiver Paralisado, repete o teste de Inteligência ao final de cada um dos próprios turnos; em falha, recebe 1 nível de Exaustão, e em sucesso a magia termina. A magia também termina antes se uma criatura a até 1,5 m do alvo usar uma ação para sacudi-lo e libertá-lo da ilusão."
+    )
+    "supp-au-zoneofamicability" -> copy(
+        range = "Pessoal (emanação de 18 m)",
         areaOfEffect = "Emanação de 18 m centrada em você",
-        damageOrHealing = "3d10 de dano necrótico",
-        savingThrow = "Constituição; falha: fica Caído; sucesso: metade do dano e deslocamento reduzido à metade",
-        mechanics = mechanics ?: "Poder mortal preenche uma emanação de 18 m centrada em você. Ao conjurar, você pode designar criaturas que não serão afetadas. As demais não podem recuperar pontos de vida dentro da emanação. Quando a emanação entra no espaço de uma criatura, quando uma criatura entra nela ou termina o turno nela, a criatura faz um teste de resistência de Constituição. Em falha, sofre 3d10 de dano necrótico e fica Caída. Em sucesso, sofre metade do dano e seu deslocamento é reduzido à metade. Uma criatura só faz esse teste uma vez por turno."
-    )
-    "supp-frhof-simbulssynostodweomer" -> copy(
-        damageOrHealing = "Cura igual à soma dos Dados de Vida gastos + seu modificador de habilidade de conjuração",
-        mechanics = mechanics ?: "Você imbui uma criatura tocada com energia curativa mágica por 1 hora. Sempre que o alvo conjurar uma magia usando um espaço de magia, ele pode imediatamente rolar uma quantidade de Dados de Vida não gastos igual ao nível do espaço utilizado e recuperar pontos de vida iguais ao resultado total + seu modificador de habilidade de conjuração. Os Dados de Vida rolados são gastos."
+        mechanics = "Uma zona mágica de amabilidade irradia de você em uma emanação de 18 m pela duração. Sempre que fizer um teste de atributo para influenciar uma criatura dentro da área, pode tratar qualquer resultado de 9 ou menos no d20 como 10. A magia não altera testes feitos para outros fins."
     )
 
 
+    // Forgotten Realms: Heroes of Faerûn — revisão individual das 19 entradas.
+    "supp-frhof-alustrielsmooncloak" -> copy(
+        range = "Pessoal (emanação de 6 m)",
+        areaOfEffect = "Emanação de 6 m centrada em você",
+        components = "V, S, M (uma pedra da lua no valor mínimo de 50 PO)",
+        damageOrHealing = "Meia Cobertura e Resistência a dano de frio, elétrico e radiante",
+        mechanics = "A luz do luar preenche uma emanação de 6 m centrada em você com Luz Fraca. Enquanto estiver na área, você e seus aliados recebem Meia Cobertura e Resistência a dano de frio, elétrico e radiante. Enquanto a magia durar, você pode usar uma das seguintes opções, encerrando a magia imediatamente: **Libertação:** quando falhar em uma salvaguarda para evitar ou encerrar as condições Amedrontado, Agarrado ou Contido, pode usar uma Reação para ser bem-sucedido em vez disso. **Trégua:** como Ação Mágica, você ou um aliado na área recupera pontos de vida iguais a 4d10 + seu modificador de habilidade de conjuração."
+    )
     "supp-frhof-backlash" -> copy(
-        damageOrHealing = "Reduz o dano recebido em 4d6 + seu modificador de habilidade de conjuração; causa 4d6 de dano de força ao agressor",
+        castingTime = "1 reação, que você realiza quando sofre dano",
+        range = "18 m",
+        damageOrHealing = "Reduz o dano do gatilho em 4d6 + seu modificador de habilidade de conjuração; o agressor pode sofrer 4d6 de dano de força",
         savingThrow = "Constituição; metade do dano de força em sucesso",
-        mechanics = mechanics ?: "Você conjura esta magia como Reação quando sofre dano. Reduza o dano desencadeador em 4d6 + seu modificador de habilidade de conjuração. Se uma criatura a até 18 m causou o dano, você pode forçá-la a fazer um teste de resistência de Constituição; em falha, sofre 4d6 de dano de força, ou metade em sucesso."
+        mechanics = "Você manifesta uma explosão de força defensiva quando sofre dano. Reduza o dano desencadeador em 4d6 + seu modificador de habilidade de conjuração. Se o dano tiver sido causado por uma criatura que você possa ver a até 18 m, pode forçá-la a fazer um teste de resistência de Constituição; em falha, sofre 4d6 de dano de força, ou metade em sucesso.",
+        higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, a redução do dano e o dano de força aumentam, cada um, em 1d6 para cada nível do espaço acima do 4º."
     )
     "supp-frhof-bladeofdisaster" -> copy(
-        areaOfEffect = "Fenda planar de 90 cm; alcance de conjuração de 18 m",
+        range = "18 m",
+        areaOfEffect = "Fenda planar em forma de lâmina, com 0,9 m de comprimento, em espaço escolhido no alcance",
         damageOrHealing = "10d6 de dano de força por acerto",
-        attack = "Até dois ataques mágicos corpo a corpo por ativação; crítico com resultado 18–20 no d20",
-        mechanics = mechanics ?: "Você cria uma fenda planar em forma de lâmina, com cerca de 90 cm, em um espaço desocupado visível no alcance. Ao conjurar, faça até dois ataques mágicos corpo a corpo contra criaturas ou objetos a até 1,5 m da lâmina. Em acerto, causa 10d6 de dano de força. A jogada é um acerto crítico com resultado 18, 19 ou 20 no d20. Em turnos posteriores, como Ação Bônus, você pode mover a lâmina até 18 m para um espaço desocupado visível e repetir até dois ataques. A fenda atravessa barreiras magicamente criadas sem causar dano a elas, inclusive Muralha de Força."
+        attack = "Até dois ataques mágicos corpo a corpo por ativação; acerto crítico com resultado 18–20 no d20",
+        mechanics = "Você cria uma fenda planar em forma de lâmina com 0,9 m de comprimento em um espaço à sua escolha dentro do alcance. Imediatamente, pode realizar até dois ataques mágicos corpo a corpo com a fenda, cada um contra uma criatura ou objeto a até 1,5 m dela. Em um acerto, o alvo sofre 10d6 de dano de força. O ataque é um Acerto Crítico se o resultado do d20 for 18 ou superior. Como Ação Bônus nos turnos posteriores, pode mover a fenda até 18 m e repetir os dois ataques, contra o mesmo alvo ou alvos diferentes. A lâmina atravessa qualquer barreira sem causar dano, inclusive barreiras criadas por magias como Muralha de Energia."
+    )
+    "supp-frhof-cacophonicshield" -> copy(
+        range = "Pessoal (emanação de 3 m)",
+        areaOfEffect = "Emanação de 3 m centrada em você",
+        damageOrHealing = "3d6 de dano trovejante; Resistência a dano trovejante para você",
+        savingThrow = "Constituição; metade do dano em sucesso; falha também causa Surdez até o início do próximo turno do conjurador",
+        mechanics = "Reverberações trovejantes formam uma emanação de 3 m centrada em você. Ao conjurar, escolha criaturas que não serão afetadas. Uma criatura hostil faz um teste de resistência de Constituição quando a emanação entra no espaço dela, quando ela entra na emanação ou quando termina o turno nela. Em falha, sofre 3d6 de dano trovejante e fica Surda até o início do seu próximo turno; em sucesso, sofre apenas metade do dano. Uma criatura só faz esse teste uma vez por turno. Enquanto a magia durar, você tem Resistência a dano trovejante, e as jogadas de ataque à distância contra você são feitas com Desvantagem.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano trovejante aumenta em 1d6 para cada nível do espaço acima do 3º."
     )
     "supp-frhof-conjureconstructs" -> copy(
-        areaOfEffect = "Grupo Médio de espíritos construtos em espaço desocupado visível no alcance",
-        damageOrHealing = "3d6 de dano de força ou 1d6 + modificador de conjuração em PV temporários",
+        range = "18 m",
+        components = "V, S, M (uma engrenagem de latão)",
+        areaOfEffect = "Espíritos construtos em um espaço desocupado visível no alcance",
+        damageOrHealing = "3d6 de dano de força ou 1d6 + modificador de conjuração em pontos de vida temporários",
         savingThrow = "Destreza; metade do dano de força em sucesso",
-        mechanics = mechanics ?: "Você invoca espíritos ordenados e intangíveis que aparecem como um grupo Médio de modrons ou outros Constructos em um espaço desocupado que possa ver no alcance. Ao conjurar e, nos turnos seguintes, usando uma Ação Mágica, comande os espíritos a escolher uma criatura ou objeto visível a até 1,5 m deles e produzir um efeito: Força Mecânica, em que o alvo faz um teste de resistência de Destreza e sofre 3d6 de dano de força em falha ou metade em sucesso; ou Proteção Ordenada, em que o alvo recebe 1d6 + seu modificador de habilidade de conjuração em PV temporários. Quando você se desloca no seu turno, também pode mover os espíritos até 9 m para um espaço desocupado visível."
+        mechanics = "Você invoca espíritos construtos organizados, que aparecem em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Mágica nos turnos posteriores, escolha uma criatura ou objeto a até 1,5 m dos espíritos e um dos efeitos: **Força Mecânica:** o alvo faz um teste de resistência de Destreza, sofrendo 3d6 de dano de força em falha ou metade em sucesso. **Proteção Ordenada:** o alvo recebe pontos de vida temporários iguais a 1d6 + seu modificador de habilidade de conjuração. Ao se mover no próprio turno, os espíritos podem ser deslocados até 9 m para um espaço desocupado visível."
+        ,higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano de força e os pontos de vida temporários concedidos aumentam, cada um, em 1d6 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-deatharmor" -> copy(
+        components = "V, S, M (uma ônix no valor mínimo de 50 PO; consumida)",
+        damageOrHealing = "2d4 de dano necrótico ao atacante corpo a corpo",
+        mechanics = "Você toca uma criatura, envolvendo-a em uma aura sombria. Enquanto a magia durar, o alvo tem Vantagem em Testes de Morte. Além disso, uma vez por turno, quando uma criatura a até 1,5 m acertar o alvo com um ataque corpo a corpo, o atacante sofre 2d4 de dano necrótico."
     )
     "supp-frhof-deryanshelpfulhomunculi" -> copy(
-        mechanics = mechanics ?: "Você invoca um grupo de espíritos auxiliares que permanece por 8 horas. Eles aparecem como homúnculos ou como outro Constructo à sua escolha, são Intangíveis e Invulneráveis e têm proficiência em Arcanismo e nas ferramentas de artesão usadas na conjuração. Se você estiver fabricando um item, os espíritos contam como um único assistente no processo e reduzem pela metade o tempo de fabricação."
+        castingTime = "1 ação ou Ritual",
+        range = "Pessoal",
+        components = "V, S, M (gemas em pó no valor mínimo de 100 PO, consumidas, e um conjunto de Ferramentas de Artesão nas quais você tenha proficiência)",
+        mechanics = "Você invoca um grupo de espíritos prestativos que permanecem pela duração. Eles aparecem como homúnculos ou como outro tipo de Construto à sua escolha; são incorpóreos, invulneráveis e têm proficiência em Arcanismo e no conjunto de Ferramentas de Artesão usado na conjuração. Se você estiver fabricando um item, os espíritos contam como um único assistente de fabricação e reduzem o tempo necessário à metade."
+    )
+    "supp-frhof-dirge" -> copy(
+        range = "Pessoal (emanação de 18 m)",
+        areaOfEffect = "Emanação de 18 m centrada em você",
+        damageOrHealing = "3d10 de dano necrótico; falha também deixa Caído",
+        savingThrow = "Constituição; metade do dano e deslocamento reduzido à metade em sucesso",
+        mechanics = "Você emite uma canção fúnebre numa emanação de 18 m. Ao conjurar, escolha criaturas que não serão afetadas. As demais criaturas na área não podem recuperar pontos de vida. Uma criatura faz um teste de resistência de Constituição quando a emanação entra no espaço dela, quando ela entra na emanação ou quando termina o turno nela. Em falha, sofre 3d10 de dano necrótico e fica Caída; em sucesso, sofre metade do dano e tem o deslocamento reduzido à metade até o início do próximo turno. Uma criatura só faz esse teste uma vez por turno. **Magia de Círculo:** com pelo menos dois conjuradores auxiliares, o tempo de conjuração passa a 1 minuto e a duração passa a Concentração, até 10 minutos. Cada auxiliar escolhido para o ritual deve gastar um espaço de magia de 4º círculo ou superior. Em uma Magia de Círculo, uma criatura que falhar na salvaguarda também recebe 1 nível de Exaustão; enquanto tiver Exaustão concedida dessa forma, um Descanso Longo não restaura seus PV nem reduz sua Exaustão."
+    )
+    "supp-frhof-doomtide" -> copy(
+        areaOfEffect = "Esfera de névoa de 6 m de raio centrada em um ponto visível no alcance",
+        components = "V, S, M (fuligem e uma enguia seca; na versão Magia de Círculo, também um fio com três pérolas negras de Pandemônio, consumido)",
+        damageOrHealing = "5d6 de dano psíquico; em falha, subtrai 1d6 das salvaguardas subsequentes até o fim do próximo turno",
+        savingThrow = "Sabedoria; metade do dano em sucesso, sem a penalidade",
+        mechanics = "Você cria uma esfera de névoa negra de 6 m de raio. A esfera é Escuridão Mágica. Cada criatura dentro dela quando surge faz um teste de resistência de Sabedoria, sofrendo 5d6 de dano psíquico em falha ou metade em sucesso; em falha, também subtrai 1d6 das próprias salvaguardas até o fim do próximo turno. Uma criatura faz esse teste novamente quando a esfera entra no espaço dela, quando entra na esfera ou quando termina o turno nela, mas só uma vez por turno. No início de cada um dos seus turnos, a esfera se move 3 m para longe de você. Um vento forte dispersa a névoa. **Magia de Círculo:** com pelo menos cinco conjuradores auxiliares, o alcance passa a 1 milha, a duração passa a Até ser Dissipada e a magia não exige Concentração. Cada auxiliar deve gastar um espaço de magia de 3º círculo ou superior; a versão de Círculo termina se qualquer participante auxiliar participar de outra Magia de Círculo de Maré da Ruína."
+    )
+    "supp-frhof-elminsterseffulgentspheres" -> copy(
+        components = "V, S, M (uma opala no valor mínimo de 1.000 PO)",
+        areaOfEffect = "Seis esferas cromáticas que orbitam você",
+        damageOrHealing = "3d6 de dano ácido, frio, fogo, elétrico ou trovejante por esfera lançada",
+        attack = "Ataque mágico à distância contra uma criatura a até 36 m",
+        mechanics = "Seis esferas cromáticas orbitam você pela duração. Como Reação quando sofre dano ácido, frio, fogo, elétrico ou trovejante, pode gastar uma esfera para obter Resistência ao tipo de dano desencadeador até o início do próximo turno. Como Ação Bônus, pode lançar uma esfera contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 3d6 de dano do tipo escolhido entre ácido, frio, fogo, elétrico ou trovejante. A esfera é gasta mesmo se o ataque errar. A magia termina quando não restar nenhuma esfera.",
+        higherLevels = "Ao conjurar com espaço de 7º círculo ou superior, cria uma esfera adicional para cada nível do espaço acima do 6º."
     )
     "supp-frhof-elminsterselusion" -> copy(
-        mechanics = mechanics ?: "Proteções arcanas envolvem você enquanto mantiver a Concentração. Você tem Vantagem em testes de resistência contra magias e efeitos mágicos. Além disso, sempre que tiver sucesso em um teste de resistência contra uma magia ou efeito mágico que normalmente causaria metade do dano em um sucesso, você não sofre dano algum."
+        mechanics = "Você envolve a si mesmo em proteções arcanas. Enquanto a magia durar, tem Vantagem em testes de resistência contra magias e outros efeitos mágicos. Além disso, quando for bem-sucedido em uma salvaguarda contra uma magia ou efeito mágico que normalmente causaria metade do dano em sucesso, em vez disso não sofre dano."
     )
     "supp-frhof-holystarofmystra" -> copy(
-        areaOfEffect = "Luz plena em 1,5 m e penumbra por mais 1,5 m",
-        damageOrHealing = "4d10 + modificador de conjuração de dano de força ou radiante",
-        attack = "Ataque mágico à distância como Ação Bônus; alcance de 36 m",
-        mechanics = mechanics ?: "Uma partícula luminosa flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Penumbra por mais 1,5 m. Enquanto a partícula existir, você tem Três Quartos de Cobertura. Quando conjura e, nos turnos seguintes, como Ação Bônus, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em acerto, causa 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Além disso, quando obtiver sucesso em uma salvaguarda contra uma magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie uma área de efeito, pode usar uma Reação para refletir a magia contra o conjurador original; ele faz a salvaguarda contra a magia usando a própria CD."
+        areaOfEffect = "Mote luminoso acima de você; ataque a até 36 m",
+        damageOrHealing = "4d10 + modificador de habilidade de conjuração de dano de força ou radiante",
+        attack = "Ataque mágico à distância como Ação Bônus",
+        mechanics = "Um mote luminoso flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Luz Fraca por mais 1,5 m. Ao conjurar e, depois, como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você recebe Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha você como único alvo e não crie uma área de efeito, pode usar uma Reação para refletir a magia contra o conjurador original; o conjurador passa a ser o alvo e faz a salvaguarda contra a CD da magia dele."
+    )
+    "supp-frhof-laeralssilverlance" -> copy(
+        range = "Pessoal (linha de 36 m por 1,5 m)",
+        areaOfEffect = "Linha de 36 m de comprimento e 1,5 m de largura",
+        components = "V, S, M (um broche de prata no valor mínimo de 250 PO)",
+        damageOrHealing = "3d10 de dano de força",
+        savingThrow = "Força; metade do dano em sucesso; falha também deixa Caído",
+        mechanics = "Uma lança prateada de energia atravessa uma linha de 36 m de comprimento por 1,5 m de largura que parte de você. Cada criatura à sua escolha na linha faz um teste de resistência de Força. Em falha, sofre 3d10 de dano de força e fica Caída; em sucesso, sofre metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, o dano aumenta em 1d10 para cada nível do espaço acima do 3º."
+    )
+    "supp-frhof-simbulssynostodweomer" -> copy(
+        mechanics = "Você imbui uma criatura tocada com energia curativa pela duração. Sempre que o alvo conjurar uma magia usando um espaço de magia, ele rola Dados de Vida não gastos em quantidade igual ao nível do espaço usado e recupera pontos de vida iguais ao total rolado + seu modificador de habilidade de conjuração. Os Dados de Vida rolados são gastos."
     )
     "supp-frhof-songalselementalsuffusion" -> copy(
+        range = "Pessoal (emanação de 4,5 m)",
         areaOfEffect = "Emanação de 4,5 m centrada em você",
-        damageOrHealing = "2d6 de dano ácido, frio, fogo, elétrico ou trovejante",
-        savingThrow = "Destreza; metade do dano em sucesso",
-        mechanics = mechanics ?: "Ao conjurar, escolha ácido, frio, fogo, elétrico ou trovejante; você recebe Resistência a esse tipo de dano. Você também ganha Deslocamento de Voo de 9 m e pode pairar. Quando conjura e no início de cada um dos seus turnos seguintes, libera um pulso elemental em uma emanação de 4,5 m centrada em você. Cada criatura escolhida na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano do tipo escolhido e fica Caída; em sucesso, sofre apenas metade do dano."
+        components = "V, S, M (uma pérola no valor mínimo de 100 PO)",
+        damageOrHealing = "2d6 de dano ácido, frio, fogo, elétrico ou trovejante; Resistência ao tipo escolhido",
+        savingThrow = "Destreza; metade do dano em sucesso, sem a condição Caído",
+        mechanics = "Você se imbui do poder elemental dos gênios. Ao conjurar, escolha um tipo de dano entre ácido, frio, fogo, elétrico ou trovejante; você recebe Resistência ao tipo escolhido. Ao conjurar e no início de cada um dos seus turnos subsequentes, libera um pulso elemental em uma emanação de 4,5 m centrada em você. Cada criatura à sua escolha na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano do tipo escolhido e fica Caída. Em sucesso, sofre apenas metade do dano. Você também recebe Deslocamento de Voo de 9 m e pode pairar. **Magia de Círculo:** com conjuração de 1 minuto e Concentração até 10 minutos, cada conjurador auxiliar permite escolher uma criatura adicional que também recebe os benefícios, até o máximo de nove criaturas adicionais. Cada auxiliar deve gastar um espaço de magia de 2º círculo ou superior."
     )
     "supp-frhof-spellfireflare" -> copy(
-        damageOrHealing = "2d10 de dano radiante por disparo",
-        attack = "Ataque mágico à distância; não concede benefício de Meia Cobertura ou Três Quartos de Cobertura",
-        mechanics = mechanics ?: "Você lança uma explosão de fogo mágico brilhante contra um alvo no alcance. Faça um ataque mágico à distância; o alvo não recebe benefício de Meia Cobertura nem de Três Quartos de Cobertura contra essa jogada. Em acerto, sofre 2d10 de dano radiante. A magia não exige teste de resistência."
+        range = "18 m",
+        damageOrHealing = "2d10 de dano radiante por clarão",
+        attack = "Ataque mágico à distância; o alvo não recebe os benefícios de Meia Cobertura ou Cobertura de Três Quartos",
+        mechanics = "Você dispara um clarão de Fogo Mágico contra uma criatura no alcance. Faça um ataque mágico à distância; o alvo não recebe os benefícios de Meia Cobertura nem de Cobertura de Três Quartos contra esse ataque. Em um acerto, sofre 2d10 de dano radiante.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, dispara um clarão adicional para cada nível do espaço acima do 1º. Cada clarão exige uma jogada de ataque separada e pode atingir o mesmo alvo ou alvos diferentes."
     )
     "supp-frhof-spellfirestorm" -> copy(
         areaOfEffect = "Cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance",
         damageOrHealing = "4d10 de dano radiante",
-        savingThrow = "Constituição; metade do dano em sucesso",
-        mechanics = mechanics ?: "Você conjura uma coluna de Fogo Mágico em um cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance. A área emite Luz Plena. Cada criatura dentro dela quando surge, que entre nela pela primeira vez em um turno ou que termine o turno nela faz um teste de resistência de Constituição; sofre 4d10 de dano radiante em falha ou metade em sucesso. Cada criatura só faz esse teste uma vez por turno. Além disso, sempre que uma criatura conjurar uma magia dentro do cilindro, deve fazer um teste de Constituição; em falha, a magia se dissipa sem efeito e a ação, Ação Bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. Ao conjurar, você pode designar criaturas que não serão afetadas."
+        savingThrow = "Constituição; metade do dano em sucesso; falha também pode dissipar uma magia conjurada dentro da área",
+        mechanics = "Você invoca uma coluna de Fogo Mágico em um cilindro de 6 m de raio e 6 m de altura, centrado em um ponto no alcance. O cilindro emite Luz Plena. Ao surgir, cada criatura à sua escolha na área faz um teste de resistência de Constituição, sofrendo 4d10 de dano radiante em falha ou metade em sucesso. Uma criatura também faz o teste quando entra no cilindro pela primeira vez em um turno ou termina o turno nele, mas só uma vez por turno. Enquanto estiver na área, sempre que uma criatura conjurar uma magia, deve passar em um teste de resistência de Constituição; em falha, a magia se dissipa sem efeito e a ação usada é desperdiçada, mas o espaço não é gasto. Ao conjurar, você pode designar criaturas que não serão afetadas. **Magia de Círculo:** um componente especial de safira-estrela azul no valor mínimo de 25.000 PO é consumido, o alcance passa a 1 milha e a magia deixa de exigir Concentração. Com 1–3 auxiliares, o cilindro tem 12 m de raio e altura e dura 1 hora; com 4–6 auxiliares, 18 m e 18 m por 8 horas; com 7 ou mais auxiliares, 30 m e 30 m por 24 horas. Cada auxiliar deve gastar um espaço de magia de 3º círculo ou superior. A versão de Círculo termina se um dos conjuradores auxiliares participar de outra Magia de Círculo de Tempestade de Fogo Mágico."
+        ,higherLevels = "Ao conjurar com espaço de 5º círculo ou superior, o dano radiante aumenta em 1d10 para cada nível do espaço acima do 4º."
     )
     "supp-frhof-sylunesviper" -> copy(
-        damageOrHealing = "15 PV temporários; mordida causa 1d6 de dano de força",
-        attack = "Ataque mágico à distância com a serpente; alcance de 15 m",
-        mechanics = mechanics ?: "Uma serpente espectral cintilante envolve seu corpo por 1 hora. Você recebe 15 PV temporários; a magia termina antes se ficar sem esses PV temporários. Você ganha Deslocamento de Escalada igual ao seu deslocamento normal. Como Ação Mágica, pode fazer a serpente morder uma criatura a até 15 m: faça um ataque mágico à distância. Em acerto, causa 1d6 de dano de força, e o alvo fica Envenenado até o início do seu próximo turno. Enquanto estiver Envenenado por esta magia, o alvo também fica Incapacitado."
+        components = "V, S, M (uma presa de serpente)",
+        damageOrHealing = "15 pontos de vida temporários; mordida causa 1d6 de dano de força e deixa Envenenado",
+        attack = "Ataque mágico à distância por meio da víbora, contra criatura a até 15 m",
+        mechanics = "Uma víbora espectral envolve você pela duração. Você recebe 15 pontos de vida temporários; a magia termina antecipadamente se perder todos esses PV temporários. Você também recebe Deslocamento de Escalada igual ao seu deslocamento normal. Como Ação Mágica, pode fazer a víbora atacar uma criatura a até 15 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 1d6 de dano de força e fica Envenenado até o início do seu próximo turno. Enquanto estiver Envenenado por este efeito, fica Incapacitado.",
+        higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, os PV temporários aumentam em 5 e o dano da mordida aumenta em 1d6 para cada nível do espaço acima do 3º."
     )
     "supp-frhof-wardaway" -> copy(
         components = "V, S, M (uma pequena mão de argila)",
-        damageOrHealing = "2d4 de dano de força",
-        savingThrow = "Constituição; Construtos e Mortos-Vivos têm sucesso automaticamente; metade do dano em sucesso",
-        mechanics = mechanics ?: "Você arremessa uma força mágica desorientadora contra uma criatura no alcance. O alvo faz um teste de resistência de Constituição; Construtos e Mortos-Vivos são automaticamente bem-sucedidos. Em falha, sofre 2d4 de dano de força, tem seu deslocamento reduzido à metade até o início do seu próximo turno e, no próximo turno, pode realizar apenas uma ação ou uma Ação Bônus, mas não ambas. Em sucesso, sofre apenas metade do dano."
+        damageOrHealing = "2d4 de dano de força; +2d4 por nível de espaço acima do 1º",
+        savingThrow = "Constituição; em sucesso, metade do dano e nenhum efeito adicional; Construtos e Mortos-vivos têm sucesso automaticamente",
+        mechanics = "Você lança uma força arcana contra uma criatura no alcance. O alvo faz um teste de resistência de Constituição; Construtos e Mortos-vivos são bem-sucedidos automaticamente. Em falha, sofre 2d4 de dano de força, tem o deslocamento reduzido à metade até o início do seu próximo turno e, no próximo turno, pode realizar uma ação ou uma Ação Bônus, mas não ambas. Em sucesso, sofre apenas metade do dano.",
+        higherLevels = "Ao conjurar com espaço de 2º círculo ou superior, o dano de força aumenta em 2d4 para cada nível do espaço acima do 1º."
     )
 
+    // Eberron: Forge of the Artificer — Servo Homúnculo.
+    "supp-efa-homunculusservant" -> copy(
+        castingTime = "1 hora ou Ritual",
+        range = "3 m",
+        components = "V, S, M (uma gema no valor mínimo de 100 PO)",
+        areaOfEffect = "Um Homúnculo Servo Minúsculo em espaço desocupado no alcance",
+        damageOrHealing = "PV: 5 + 5 por nível do espaço; Ataque Força: 1d6 + nível do espaço de dano de força",
+        attack = "Ataque Força corpo a corpo (alcance 1,5 m) ou à distância (alcance 9 m); bônus igual ao seu modificador de ataque mágico",
+        mechanics = "Você invoca um Homúnculo Servo especial em um espaço desocupado no alcance. Se já tiver um homúnculo criado por esta magia, ele é substituído pelo novo. Você escolhe a aparência. Ele é um aliado seu e dos seus aliados, compartilha sua Iniciativa e age imediatamente depois de você. Obedece aos seus comandos sem exigir ação; sem comando, usa Esquivar e se move para evitar perigo.\n\n**Bloco de Estatísticas — Homúnculo Servo:** Construto Minúsculo e Neutro; CA 13; PV 5 + 5 por nível do espaço; Deslocamento 6 m, Voo 9 m. FOR 4 (−3), DES 15 (+2), CON 12 (+1), INT 10 (+0), SAB 10 (+0), CAR 7 (−2). Imunidade a dano venenoso e às condições Exaustão e Envenenado. Sentidos: Visão no Escuro 18 m; Percepção Passiva 10. Idiomas: telepatia 1,6 km, que funciona apenas com você. **Evasão:** quando for submetido a um efeito que permita salvaguarda de Destreza para sofrer metade do dano, não sofre dano em sucesso e sofre apenas metade em falha; não pode usar essa característica se estiver Incapacitado. **Vínculo Mágico:** adiciona o nível do espaço da magia a qualquer teste de atributo ou salvaguarda que fizer. **Golpe de Força:** ataque corpo a corpo ou à distância usando seu modificador de ataque mágico; alcance corpo a corpo 1,5 m ou distância 9 m; acerto causa 1d6 + nível do espaço de dano de força. **Canalizar Magia (Reação):** quando você conjurar uma magia com alcance Toque e o homúnculo estiver a até 36 m, ele pode entregar a magia por meio do próprio toque.",
+        higherLevels = "Use o nível do espaço usado para a magia no lugar do nível da magia em todos os valores do bloco de estatísticas do Homúnculo Servo."
+    )
+
+    else -> this
+}
+
+
+private fun LibrarySpell.withTashaSummonStatBlocks(): LibrarySpell = when (id) {
+    "supp-tce-summonaberration" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Aberrante
+            Médio (aberração); CA 11 + nível do espaço (armadura natural); PV 40 + 10 por nível do espaço acima do 4º; deslocamento 9 m; voo 9 m (pairar, apenas Beholderkin).
+            FOR 16 (+3) | DES 10 (+0) | CON 15 (+2) | INT 16 (+3) | SAB 10 (+0) | CAR 6 (−2).
+            Imunidade a dano: psíquico. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Subcomum Profundo; compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Regeneração (apenas Slaad): recupera 5 PV no início do turno se tiver ao menos 1 PV.
+            Aura Sussurrante (apenas Star Spawn): no início de cada turno do espírito, cada criatura a até 1,5 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha sofre 2d6 de dano psíquico. Não funciona se o espírito estiver Incapacitado.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Garras (apenas Slaad): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano cortante. Uma criatura atingida não recupera PV até o início do próximo turno do espírito.
+            Raio Ocular (apenas Beholderkin): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+            Pancada Psíquica (apenas Star Spawn): ataque mágico corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano psíquico.
+        """.trimIndent()
+    )
+    "supp-tce-summonbeast" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Bestial
+            Pequeno (besta); CA 11 + nível do espaço (armadura natural); PV 20 (Ar) ou 30 (Terra/Água) + 5 por nível do espaço acima do 2º; deslocamento 9 m; escalada 9 m (Terra), voo 18 m (Ar) ou natação 9 m (Água).
+            FOR 18 (+4) | DES 11 (+0) | CON 16 (+3) | INT 4 (−3) | SAB 14 (+2) | CAR 5 (−3).
+            Sentidos: visão no escuro 18 m; Percepção passiva 12. Idiomas: compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Sobrevoo (apenas Ar): não provoca ataques de oportunidade ao sair do alcance de uma criatura voando.
+            Táticas de Matilha (Terra e Água): tem Vantagem no ataque contra uma criatura se ao menos um aliado do espírito estiver a até 1,5 m do alvo e não estiver Incapacitado.
+            Respiração Aquática (apenas Água): só consegue respirar debaixo d'água.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Dilacerar: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 4 + nível do espaço de dano perfurante.
+        """.trimIndent()
+    )
+    "supp-tce-summoncelestial" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Celestial
+            Grande (celestial); CA 11 + nível do espaço (armadura natural), ou +2 adicionais na forma Defensor; PV 40 + 10 por nível do espaço acima do 5º; deslocamento 9 m; voo 12 m.
+            FOR 16 (+3) | DES 14 (+2) | CON 16 (+3) | INT 10 (+0) | SAB 14 (+2) | CAR 16 (+3).
+            Resistência a dano: radiante. Imunidade a condições: Enfeitiçado e Amedrontado. Sentidos: visão no escuro 18 m; Percepção passiva 12. Idiomas: Celestial; compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Arco Radiante (apenas Vingador): ataque à distância usando seu modificador de ataque mágico, alcance 45/180 m; acerto causa 2d6 + 2 + nível do espaço de dano radiante.
+            Maça Radiante (apenas Defensor): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 3 + nível do espaço de dano radiante. Depois, o celestial escolhe a si mesmo ou uma criatura que veja a até 3 m do alvo; o escolhido recebe 1d10 PV temporários.
+            Toque Curativo (1/dia): toca outra criatura, que recupera magicamente 2d8 + nível do espaço PV.
+        """.trimIndent()
+    )
+    "supp-tce-summonconstruct" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Construto
+            Médio (construto); CA 13 + nível do espaço (armadura natural); PV 40 + 15 por nível do espaço acima do 4º; deslocamento 9 m.
+            FOR 18 (+4) | DES 10 (+0) | CON 18 (+4) | INT 14 (+2) | SAB 11 (+0) | CAR 5 (−3).
+            Resistência a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Incapacitado, Paralisado, Petrificado e Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Corpo Aquecido (apenas Metal): uma criatura que toque o construto ou o acerte com ataque corpo a corpo a até 1,5 m sofre 1d10 de dano de fogo.
+            Letargia Pétrea (apenas Pedra): quando uma criatura que o construto possa ver começa o turno a até 3 m dele, o construto pode forçá-la a fazer salvaguarda de Sabedoria contra sua CD de magia. Em falha, ela não pode usar Reações e tem o deslocamento reduzido à metade até o início do próximo turno.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Pancada: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 4 + nível do espaço de dano contundente.
+            Reação — Chicote Furioso (apenas Argila): quando sofre dano, faz um ataque de Pancada contra uma criatura aleatória a até 1,5 m. Se não houver criatura ao alcance, move-se até metade do deslocamento em direção a um inimigo que veja, sem provocar ataques de oportunidade.
+        """.trimIndent()
+    )
+    "supp-tce-summonelemental" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Elemental
+            Médio (elemental); CA 11 + nível do espaço (armadura natural); PV 50 + 10 por nível do espaço acima do 4º; deslocamento 12 m; escavação 12 m (Terra), voo 12 m com pairar (Ar) ou natação 12 m (Água).
+            FOR 18 (+4) | DES 15 (+2) | CON 17 (+3) | INT 4 (−3) | SAB 10 (+0) | CAR 16 (+3).
+            Resistências a dano: ácido (Água); elétrico e trovejante (Ar); perfurante e cortante (Terra). Imunidades a dano: venenoso; fogo (Fogo). Imunidade a condições: Exaustão, Amedrontado, Paralisado, Petrificado, Envenenado e Inconsciente. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Primordial; compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Forma Amorfa (Ar, Fogo e Água): consegue atravessar um espaço de até 2,5 cm de largura sem se espremer.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Pancada: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d10 + 4 + nível do espaço de dano contundente (Ar, Terra e Água) ou de fogo (Fogo).
+        """.trimIndent()
+    )
+    "supp-tce-summonfey" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Feérico
+            Pequeno (feérico); CA 12 + nível do espaço (armadura natural); PV 30 + 10 por nível do espaço acima do 3º; deslocamento 12 m.
+            FOR 13 (+1) | DES 16 (+3) | CON 14 (+2) | INT 14 (+2) | SAB 11 (+0) | CAR 16 (+3).
+            Imunidade a condições: Enfeitiçado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Silvestre; compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Espada Curta: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d6 + 3 + nível do espaço de dano perfurante e 1d6 de dano de força.
+            Ação Bônus — Passo Feérico: teleporta-se magicamente até 9 m para um espaço desocupado que possa ver e aplica o efeito da emoção escolhida:
+            Furioso: tem Vantagem na próxima jogada de ataque que fizer antes do fim do turno.
+            Alegre: força uma criatura que veja a até 3 m a fazer salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Enfeitiçada por você e pelo feérico por 1 minuto ou até sofrer dano.
+            Travesso: cria escuridão mágica em um cubo de 1,5 m situado a até 1,5 m do feérico; ela dura até o fim do próximo turno dele.
+        """.trimIndent()
+    )
+    "supp-tce-summonfiend" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Ínfero
+            Grande (ínfero); CA 12 + nível do espaço (armadura natural); PV 50 (Demônio), 40 (Diabo) ou 60 (Yugoloth) + 15 por nível do espaço acima do 6º; deslocamento 12 m; escalada 12 m (Demônio) ou voo 18 m (Diabo).
+            FOR 13 (+1) | DES 16 (+3) | CON 15 (+2) | INT 10 (+0) | SAB 10 (+0) | CAR 16 (+3).
+            Resistência a dano: fogo. Imunidade a dano: venenoso. Imunidade a condições: Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: Abissal e Infernal; telepatia 18 m. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Morte Explosiva (apenas Demônio): quando o ínfero chega a 0 PV ou a magia termina, explode. Cada criatura a até 3 m faz salvaguarda de Destreza contra sua CD de magia; em falha sofre 2d10 + nível do espaço de dano de fogo, ou metade em sucesso.
+            Visão Diabólica (apenas Diabo): escuridão mágica não prejudica sua visão no escuro.
+            Resistência à Magia: tem Vantagem nas salvaguardas contra magias e outros efeitos mágicos.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Mordida (apenas Demônio): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d12 + 3 + nível do espaço de dano necrótico.
+            Garras (apenas Yugoloth): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano cortante. Depois do ataque, acerte ou erre, teleporta-se até 9 m para um espaço desocupado que veja.
+            Arremessar Chamas (apenas Diabo): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 2d6 + 3 + nível do espaço de dano de fogo. Um objeto inflamável que não esteja sendo vestido ou carregado também pega fogo.
+        """.trimIndent()
+    )
+    "supp-tce-summonshadowspawn" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito das Sombras
+            Médio (monstruosidade); CA 11 + nível do espaço (armadura natural); PV 35 + 15 por nível do espaço acima do 3º; deslocamento 12 m.
+            FOR 13 (+1) | DES 16 (+3) | CON 15 (+2) | INT 4 (−3) | SAB 10 (+0) | CAR 16 (+3).
+            Resistência a dano: necrótico. Imunidade a condições: Amedrontado. Sentidos: visão no escuro 36 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Frenesi do Terror (apenas Fúria): tem Vantagem nas jogadas de ataque contra criaturas Amedrontadas.
+            Peso da Tristeza (apenas Desespero): uma criatura, exceto você, que comece o turno a até 1,5 m do espírito tem seu deslocamento reduzido em 6 m até o início do próximo turno dela.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Mão Gélida: ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d12 + 3 + nível do espaço de dano de frio.
+            Grito Aterrador (1/dia): cada criatura a até 9 m faz salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Amedrontada pelo espírito por 1 minuto. Pode repetir a salvaguarda ao fim de cada turno, encerrando o efeito em sucesso.
+            Ação Bônus — Furtividade Sombria (apenas Medo): enquanto estiver em penumbra ou escuridão, realiza a ação Esconder-se.
+        """.trimIndent()
+    )
+    "supp-tce-summonundead" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Espírito Morto-Vivo
+            Médio (morto-vivo); CA 11 + nível do espaço (armadura natural); PV 30 (Fantasmagórico/Pútrido) ou 20 (Esquelético) + 10 por nível do espaço acima do 3º; deslocamento 9 m; voo 12 m com pairar (Fantasmagórico).
+            FOR 12 (+1) | DES 16 (+3) | CON 15 (+2) | INT 4 (−3) | SAB 10 (+0) | CAR 9 (−1).
+            Imunidades a dano: necrótico e venenoso. Imunidade a condições: Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: visão no escuro 18 m; Percepção passiva 10. Idiomas: compreende os idiomas falados por você. Desafio: —. Bônus de Proficiência: igual ao seu.
+            Aura de Putrefação (apenas Pútrido): qualquer criatura, exceto você, que comece o turno a até 1,5 m do espírito faz salvaguarda de Constituição contra sua CD de magia; em falha, fica Envenenada até o início do próximo turno dela.
+            Passagem Incorpórea (apenas Fantasmagórico): atravessa criaturas e objetos como se fossem terreno difícil. Se terminar o turno dentro de um objeto, é deslocado para o espaço desocupado mais próximo e sofre 1d10 de dano de força para cada 1,5 m percorrido.
+            Ações — Multiataque: realiza um número de ataques igual à metade do nível do espaço, arredondada para baixo.
+            Toque Mortal (apenas Fantasmagórico): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d8 + 3 + nível do espaço de dano necrótico. O alvo faz salvaguarda de Sabedoria contra sua CD de magia; em falha, fica Amedrontado pelo morto-vivo até o fim do próximo turno dele.
+            Raio Sepulcral (apenas Esquelético): ataque mágico à distância usando seu modificador de ataque mágico, alcance 45 m; acerto causa 2d4 + 3 + nível do espaço de dano necrótico.
+            Garra Apodrecida (apenas Pútrido): ataque corpo a corpo usando seu modificador de ataque mágico, alcance 1,5 m; acerto causa 1d6 + 3 + nível do espaço de dano cortante. Se o alvo estiver Envenenado, faz salvaguarda de Constituição contra sua CD de magia; em falha, fica Paralisado até o fim do próximo turno dele.
+        """.trimIndent()
+    )
+    else -> this
+}
+
+
+
+
+private fun LibrarySpell.withMagenCreatureStatBlocks(): LibrarySpell = when (id) {
+    "supp-idrotf-createmagen" -> copy(
+        statBlock = """
+            Bloco de Estatísticas — Demos Magen
+            Construto Médio; tendência: sem tendência; CA 16 (cota de malha); PV 51 (6d8 + 24); deslocamento 9 m.
+            FOR 14 (+2) | DES 14 (+2) | CON 18 (+4) | INT 10 (+0) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala. Desafio 2 (450 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Ataque Múltiplo: realiza dois ataques corpo a corpo.
+            Espada Grande: ataque corpo a corpo com arma, +4 para acertar, alcance 1,5 m, um alvo; acerto causa 9 (2d6 + 2) de dano cortante.
+            Besta Leve: ataque à distância com arma, +4 para acertar, alcance 24/96 m, um alvo; acerto causa 6 (1d8 + 2) de dano perfurante.
+
+            Bloco de Estatísticas — Galvan Magen
+            Construto Médio; tendência: sem tendência; CA 14; PV 68 (8d8 + 32); deslocamento 9 m, voo 9 m (pairar).
+            FOR 10 (+0) | DES 18 (+4) | CON 18 (+4) | INT 12 (+1) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: elétrico e venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala. Desafio 3 (700 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Ataque Múltiplo: realiza dois ataques de Toque Eletrizante.
+            Toque Eletrizante: ataque mágico corpo a corpo, +6 para acertar, alcance 1,5 m, um alvo; o ataque tem Vantagem se o alvo estiver usando armadura de metal; acerto causa 7 (1d6 + 4) de dano elétrico.
+            Descarga Estática (Recarga 5–6): libera um relâmpago em uma linha de 18 m de comprimento e 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Destreza CD 14, com Desvantagem se estiver usando armadura de metal. Falha: 22 (4d10) de dano elétrico; sucesso: metade do dano.
+
+            Bloco de Estatísticas — Hypnos Magen
+            Construto Médio; tendência: sem tendência; CA 12; PV 34 (4d8 + 16); deslocamento 9 m.
+            FOR 10 (+0) | DES 14 (+2) | CON 18 (+4) | INT 14 (+2) | SAB 10 (+0) | CAR 7 (−2).
+            Imunidade a dano: venenoso. Imunidade a condições: Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção passiva 10. Idiomas: compreende os idiomas do criador, mas não fala; telepatia 9 m. Desafio 1 (200 XP); Bônus de Proficiência +2.
+            CARACTERÍSTICAS
+            Fim Ígneo: ao morrer, o corpo se desfaz em fogo e fumaça inofensivos, deixando no chão tudo o que vestia ou carregava.
+            Resistência à Magia: tem Vantagem em testes de resistência contra magias e outros efeitos mágicos.
+            Natureza Incomum: não precisa respirar, comer, beber ou dormir.
+            AÇÕES
+            Chicote Psíquico: escolhe uma criatura que possa ver a até 18 m. O alvo faz um teste de resistência de Sabedoria CD 12; em falha, sofre 11 (2d10) de dano psíquico.
+            Sugestão: conjura a magia Sugestão (CD 12), sem componentes materiais. O alvo deve ser uma criatura com a qual consiga se comunicar por telepatia. Se o alvo for bem-sucedido no teste de resistência, fica imune à Sugestão deste Magen pelas próximas 24 horas. A habilidade de conjuração é Inteligência.
+        """.trimIndent()
+    )
     else -> this
 }
 
@@ -1929,7 +2698,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     ddbDrops2026SpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withTashaSummonStatBlocks().withMagenCreatureStatBlocks() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
@@ -2711,42 +3480,42 @@ private fun highCircleStarterSpells(edition: String): List<LibrarySpell> {
                 sp("55-inverter-gravidade","Inverter Gravidade",7,"Transmutação","1 ação","30 m","V, S, M (pedra-ímã e limalha de ferro)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","A gravidade se inverte em um cilindro, fazendo criaturas e objetos desancorados caírem para cima.",area="Cilindro de 15 m de raio e 30 m de altura.",save="Destreza; sucesso: agarra um objeto fixo ao alcance e evita a queda para cima.",rules="Criaturas e objetos na área que não estejam ancorados ao chão caem para cima até o topo do cilindro. Ao encontrar teto ou objeto ancorado, atingem-no como em uma queda normal. Se alcançarem o topo sem atingir nada, ficam suspensos até a magia terminar; quando ela termina, caem para baixo."),
                         sp("55-dominar-monstro","Dominar Monstro",8,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 hora","Bardo, Feiticeiro, Bruxo, Mago","Você tenta enfeitiçar uma criatura que possa ver dentro do alcance.",save="Sabedoria; o alvo tem Vantagem se você ou seus aliados estiverem lutando contra ele.",rules="Em falha, o alvo fica Enfeitiçado. Sempre que sofrer dano, repete o teste de resistência, encerrando a magia em sucesso. Enquanto vocês estiverem no mesmo plano, você mantém um elo telepático. No seu turno, pode usar esse elo para emitir comandos sem gastar ação; o alvo faz o melhor possível para obedecer em seu turno. Se concluir uma ordem e não receber outra, age e se move como quiser, priorizando a própria proteção. Você pode comandar o alvo a usar uma Reação, mas também deve gastar sua própria Reação para isso.",up="Com espaço de 9º círculo, a Concentração pode durar até 8 horas."),
                 sp("55-terremoto","Terremoto",8,"Transmutação","1 ação","150 m","V, S, M (uma pedra fraturada)","Concentração, até 1 minuto","Clérigo, Druida, Feiticeiro","Você provoca um tremor violento no solo em um círculo centrado em um ponto no chão que possa ver.",area="Círculo de 30 m de raio; o solo torna-se Terreno Difícil.",save="Destreza; falha: Caído e Concentração interrompida.",rules="Quando conjura a magia e ao final de cada um dos seus turnos, cada criatura no chão na área faz o teste; em falha, fica Caída e perde a Concentração. No fim do turno em que conjura, abrem-se 1d6 fissuras em locais escolhidos por você, que não podem ficar sob estruturas. Cada fissura tem profundidade de 1d10 × 3 m, largura de 3 m e atravessa de uma borda da área à outra; criaturas no espaço da fissura fazem teste de Destreza ou caem nela. Uma criatura que tenha sucesso acompanha a borda enquanto ela se abre. Estruturas em contato com o solo sofrem 50 de dano contundente quando a magia é conjurada e no final de cada um dos seus turnos; ao chegar a 0 PV, desabam. Criaturas a até metade da altura da estrutura que desaba fazem teste de Destreza; em falha sofrem 12d6 contundente, ficam Caídas e Soterradas, precisando usar uma ação e superar Força (Atletismo) CD 20 para escapar. Em sucesso, sofrem metade do dano.",),
-        sp("55-explosao-solar","Explosão Solar",8,"Evocação","1 ação","45 m","V, S, M (um pedaço de pedra-do-sol)","Instantânea","Clérigo, Druida, Feiticeiro, Mago","Você concentra energia solar em uma esfera de luz intensa e a faz explodir sobre a região escolhida. O clarão irradia poder luminoso, fere criaturas atingidas e pode cegar temporariamente aqueles que não suportarem a intensidade da luz.",area="Esfera de 18 m de raio",damage="12d6 de dano radiante.",save="Constituição; metade do dano em sucesso.",rules="Em falha, a criatura também fica Cega por 1 minuto e repete o teste ao final de cada turno. A magia dissipa Escuridão criada por magia na área."),
+        sp("55-explosao-solar","Explosão Solar",8,"Evocação","1 ação","45 m","V, S, M (um pedaço de pedra-do-sol)","Instantânea","Clérigo, Druida, Feiticeiro, Mago","Você concentra energia solar em uma esfera de luz intensa e a faz explodir sobre a região escolhida. O clarão irradia poder luminoso, fere criaturas atingidas e pode cegar temporariamente aqueles que não suportarem a intensidade da luz.",area="Esfera de 18 m de raio",damage="12d6 de dano radiante.",save="Constituição; sucesso reduz o dano à metade e evita a cegueira.",rules="Em falha, a criatura também fica Cega por 1 minuto e repete o teste ao final de cada turno. A magia dissipa Escuridão criada por magia na área."),
         sp("55-palavra-de-poder-atordoar","Palavra de Poder: Atordoar",8,"Encantamento","1 ação","18 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago","Você profere uma palavra de poder que sobrecarrega a mente de uma criatura.",save="Constituição ao final de cada turno para encerrar Atordoado.",rules="Se o alvo tiver 150 PV ou menos, fica Atordoado. Acima desse limite, seu deslocamento se torna 0 até o início do seu próximo turno."),
         sp("55-chuva-de-meteoros","Chuva de Meteoros",9,"Evocação","1 ação","1,6 km","V, S","Instantânea","Feiticeiro, Mago","Você convoca quatro esferas flamejantes que caem do céu em pontos escolhidos dentro do alcance. Cada impacto explode em uma área, combinando calor e força devastadora para atingir grupos separados ou concentrar a destruição em uma região do campo de batalha.",area="Quatro esferas de 12 m de raio.",damage="20d6 de fogo + 20d6 de concussão.",save="Destreza; metade do dano em sucesso.",rules="Uma criatura dentro de mais de uma esfera sofre dano apenas uma vez. Objetos não mágicos desprotegidos também sofrem o dano."),
         sp("55-palavra-de-poder-matar","Palavra de Poder: Matar",9,"Encantamento","1 ação","18 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago","Você profere uma palavra que tenta encerrar a vida de uma criatura visível.",damage="Se o alvo tiver mais de 100 PV, sofre 12d12 de dano psíquico.",rules="Se o alvo tiver 100 PV ou menos, morre instantaneamente. Acima desse limite, sofre o dano psíquico indicado."),
         sp("55-parar-o-tempo","Parar o Tempo",9,"Transmutação","1 ação","Pessoal","V","Instantânea","Feiticeiro, Mago","Você interrompe brevemente o fluxo do tempo para todas as criaturas, exceto você.",rules="Você realiza 1d4 + 1 turnos consecutivos. A magia termina se uma ação ou efeito criado por você afetar outra criatura ou objeto vestido ou carregado por outra pessoa, ou se você se afastar mais de 300 m do ponto da conjuração."),
         sp("55-portao","Portão",9,"Conjuração","1 ação","18 m","V, S, M (diamante de pelo menos 5.000 PO)","Concentração, até 1 minuto","Clérigo, Feiticeiro, Bruxo, Mago","Você abre um portal que liga um espaço desocupado a um local preciso em outro plano.",area="Abertura circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção.",rules="O destino pode ser visto através do portal. A passagem tem frente e verso em cada plano, mas só pode ser atravessada pela frente; quem passa surge no espaço desocupado mais próximo do outro lado. Divindades e governantes planares podem impedir a abertura em sua presença ou domínio. Ao conjurar, você pode dizer o nome exato de uma criatura específica; pseudônimo, título ou apelido não funciona. Se ela estiver em outro plano, o portal abre perto dela e a transporta para o espaço desocupado mais próximo do seu lado. Isso não lhe dá controle sobre a criatura: ela não se torna sua aliada nem é obrigada a cooperar; pode ir embora, atacar ou ajudar, conforme o Mestre decidir."),
-        sp("55-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (diamantes de pelo menos 25.000 PO, consumidos)","Instantânea","Clérigo, Druida","Você restaura plenamente uma criatura morta há no máximo 200 anos, exceto se morreu de velhice.",damage="A criatura retorna com todos os PV.",rules="Fecha ferimentos, neutraliza venenos, cura contágios mágicos e remove maldições que a afetavam ao morrer. Pode recriar um corpo ausente e restaurar uma criatura que era morta-viva à forma não-morta-viva."),
+        sp("55-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (diamantes no valor de 25.000 PO ou mais, consumidos)","Instantânea","Clérigo, Druida","Você restaura plenamente uma criatura morta há no máximo 200 anos, exceto se morreu de velhice.",damage="A criatura retorna com todos os PV.",rules="Fecha todos os ferimentos, neutraliza qualquer veneno, cura contágios mágicos e remove quaisquer maldições que afetavam a criatura ao morrer. Substitui órgãos e membros danificados ou ausentes. Se o corpo original não existir, você deve pronunciar o nome da criatura; ela surge em um espaço desocupado à sua escolha a até 3 m de você. Se a criatura era Morta-Viva, retorna à forma não-morta-viva."),
         sp("55-erguer-mortos","Erguer os Mortos",5,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 500 PO, consumido)","Instantânea","Bardo, Clérigo, Paladino","Você canaliza energia vital para restaurar uma criatura que morreu recentemente. A magia pode trazer o alvo de volta à vida, mas o retorno é exigente e não apaga automaticamente as consequências da morte, ferimentos ou condições que ainda afetem o corpo.",damage="A criatura retorna com 1 PV.",rules="O alvo deve estar morto há no máximo 10 dias e não pode ter sido morto-vivo ao morrer. Neutraliza os venenos que o afetavam no momento da morte.")
     ) else listOf(
-        sp("5e-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você dá vida a até dez objetos não mágicos que não estejam sendo vestidos ou carregados.",rules="Objetos Médios contam como dois, Grandes como quatro e Enormes como oito. Cada objeto se torna uma criatura sob seu controle; como ação bônus, comande todos a até 150 m. Estatísticas e ataques variam conforme o tamanho.",up="Com espaço de 6º círculo ou superior, anime dois objetos adicionais por nível acima do 5º."),
+        sp("5e-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você dá vida a até dez objetos não mágicos que não estejam sendo vestidos ou carregados.",rules="Anime até dez objetos não mágicos não vestidos ou carregados. Objetos Médios contam como dois, Grandes como quatro e Enormes como oito. Cada um se torna uma criatura aliada até a magia terminar ou até chegar a 0 PV, compartilha sua iniciativa e age logo após você. Como ação bônus, comande qualquer quantidade a até 150 m; sem comando, defendem-se de criaturas hostis. Estatísticas: Miúdo, CA 18, 20 PV, ataque +8 (1d4 + 4), Força 4, Destreza 18; Pequeno, CA 16, 25 PV, +6 (1d8 + 2), Força 6, Destreza 14; Médio, CA 13, 40 PV, +5 (2d6 + 1), Força 10, Destreza 12; Grande, CA 10, 50 PV, +6 (2d10 + 2), Força 14, Destreza 10; Enorme, CA 10, 80 PV, +8 (2d12 + 4), Força 18, Destreza 6. Todos têm Constituição 10, Inteligência 3, Sabedoria 3, Carisma 1 e deslocamento 9 m. Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m; o bônus de ataque e o dano contundente são os indicados para o tamanho. Objetos sem membros locomotores voam 9 m e pairam; objetos fixados a superfícies têm deslocamento 0. Quando um objeto animado chega a 0 PV, retorna à forma original e o dano excedente é transferido ao objeto."),
         sp("5e-nuvem-mortifera","Nuvem Mortífera",5,"Conjuração","1 ação","36 m","V, S","Concentração, até 10 minutos","Feiticeiro, Mago","Você cria uma nuvem de gás tóxico amarelo-esverdeado que se espalha pelo espaço e ameaça quem permanecer dentro dela. A névoa obscurece a região e envenena criaturas expostas, podendo deslocar-se conforme as condições do ambiente.",area="Esfera de 6 m de raio, que se move 3 m para longe de você no início de cada turno.",damage="5d8 de dano de veneno quando a criatura começa o turno na nuvem.",save="Constituição; metade do dano em sucesso.",rules="A nuvem é Pesadamente Obscurecida e mais pesada que o ar.",up="+1d8 de dano por nível do espaço acima do 5º."),
-        sp("5e-imobilizar-monstro","Imobilizar Monstro",5,"Encantamento","1 ação","27 m","V, S, M (peça reta de ferro)","Concentração, até 1 minuto","Bardo, Feiticeiro, Bruxo, Mago","Você tenta paralisar uma criatura que possa ver, interrompendo seus movimentos por meio de magia. Se o alvo não resistir, seu corpo fica incapaz de se mover e ele se torna vulnerável a ataques próximos, enquanto a concentração sustenta o efeito.",save="Sabedoria; falha: Paralisado.",rules="O alvo repete o teste ao final de cada turno. Ataques a até 1,5 m são acertos críticos se acertarem.",up="Afeta uma criatura adicional por nível do espaço acima do 5º."),
-        sp("5e-telecinese","Telecinese",5,"Transmutação","1 ação","18 m","V, S","Concentração, até 10 minutos","Feiticeiro, Mago","Você manipula criaturas ou objetos à distância usando a força da mente. Pode mover um alvo pelo ar, deslocar objetos pesados ou exercer pressão contínua sobre algo que esteja ao alcance, ajustando a força e o controle conforme a natureza do alvo.",rules="A cada ação, escolha uma criatura Enorme ou menor ou um objeto visível. Contra criatura, faça teste de conjuração oposto a Força; em sucesso, mova-a até 9 m e ela fica Contida até o fim do seu próximo turno. Pode mover objeto de até 450 kg."),
+        sp("5e-imobilizar-monstro","Imobilizar Monstro",5,"Encantamento","1 ação","27 m","V, S, M (uma pequena peça reta de ferro)","Concentração, até 1 minuto","Bardo, Feiticeiro, Bruxo, Mago","Você tenta paralisar uma criatura que possa ver, interrompendo seus movimentos por meio de magia. Se o alvo não resistir, seu corpo fica incapaz de se mover e ele se torna vulnerável a ataques próximos, enquanto a concentração sustenta o efeito.",save="Sabedoria; falha: Paralisado.",rules="O alvo repete o teste ao final de cada turno. Ataques a até 1,5 m são acertos críticos se acertarem.",up="Afeta uma criatura adicional por nível do espaço acima do 5º."),
+        sp("5e-telecinese","Telecinese",5,"Transmutação","1 ação","18 m","V, S","Concentração, até 10 minutos","Feiticeiro, Mago","Você manipula criaturas ou objetos à distância usando a força da mente. Pode mover um alvo pelo ar, deslocar objetos pesados ou exercer pressão contínua sobre algo que esteja ao alcance, ajustando a força e o controle conforme a natureza do alvo.",rules="Ao conjurar e como sua ação em cada rodada, escolha uma criatura ou objeto que possa ver no alcance; pode manter o alvo ou escolher outro. Criatura: tente mover uma criatura Enorme ou menor fazendo um teste de habilidade com seu atributo de conjuração, contestado pelo teste de Força dela. Se vencer, mova-a até 9 m em qualquer direção, inclusive para cima, sem ultrapassar o alcance; ela fica Impedida pelo agarrão telecinético até o fim do seu próximo turno, e uma criatura erguida fica suspensa no ar. Nos turnos seguintes, use sua ação para repetir o teste e manter o agarrão. Objeto: pode mover um objeto de até 450 kg até 9 m em qualquer direção; se não estiver sendo vestido ou carregado, o movimento é automático. Se estiver sendo vestido ou carregado, faça o teste de habilidade com seu atributo de conjuração contestado pelo teste de Força de quem o carrega. Você também pode manipular objetos com precisão, como abrir portas e recipientes, guardar ou retirar itens de recipientes abertos e despejar líquidos de frascos."),
         sp("5e-muralha-forca","Muralha de Força",5,"Evocação","1 ação","36 m","V, S, M (pó de gema transparente triturada)","Concentração, até 10 minutos","Mago","Uma parede invisível de força surge em uma orientação escolhida.",area="Domo ou esfera de até 3 m de raio, ou dez painéis contíguos de 3 m × 3 m.",rules="A parede tem 6 mm de espessura, impede a passagem física e não pode ser destruída por meios comuns. Desintegrar a destrói."),
-        sp("5e-muralha-pedra","Muralha de Pedra",5,"Evocação","1 ação","36 m","V, S, M (bloco de granito)","Concentração, até 10 minutos","Druida, Mago","Você faz surgir uma parede de pedra sólida em pontos escolhidos, formando uma barreira duradoura que pode proteger aliados, dividir uma área ou bloquear uma passagem. Os segmentos podem ser organizados em diferentes formatos, permitindo adaptar a construção às necessidades do terreno.",area="Até dez painéis contíguos de 3 m × 3 m, com 15 cm de espessura.",rules="Criaturas na área quando surge podem fazer teste de Destreza para evitar ficar presas. Se mantiver a concentração por toda a duração, a parede se torna permanente."),
+        sp("5e-muralha-pedra","Muralha de Pedra",5,"Evocação","1 ação","36 m","V, S, M (bloco de granito)","Concentração, até 10 minutos","Druida, Mago","Você faz surgir uma parede de pedra sólida em pontos escolhidos, formando uma barreira duradoura que pode proteger aliados, dividir uma área ou bloquear uma passagem. Os segmentos podem ser organizados em diferentes formatos, permitindo adaptar a construção às necessidades do terreno.",area="Dez painéis contíguos de 3 m × 3 m e 15 cm de espessura; alternativamente, painéis de 3 m × 6 m com 7,5 cm de espessura.",rules="Se a parede atravessar o espaço de uma criatura ao surgir, ela é empurrada para um dos lados, à sua escolha. Se uma criatura ficar cercada por todos os lados pela parede ou pela parede e outra superfície sólida, pode fazer um teste de Destreza; em sucesso, usa sua Reação para se mover até seu deslocamento e sair do cerco. A parede precisa se fundir e ter apoio sólido em pedra existente; pode formar rampas ou pontes. Para vãos maiores que 6 m, reduza pela metade o tamanho de cada painel para criar apoios. Cada painel tem CA 15 e 30 PV por polegada de espessura; reduzir um painel a 0 PV o destrói e pode derrubar painéis conectados, a critério do Mestre. Se mantiver Concentração durante toda a duração, a parede se torna permanente e não pode ser dissipada; caso contrário, desaparece quando a magia termina."),
         sp("5e-relampago-encadeado","Relâmpago em Cadeia",6,"Evocação","1 ação","45 m","V, S, M (pelo, haste de âmbar, vidro ou cristal e três pinos de prata)","Instantânea","Feiticeiro, Mago","Um raio atinge um alvo e salta para outras criaturas próximas.",damage="10d8 de dano elétrico por alvo.",save="Destreza; metade do dano em sucesso.",rules="O raio inicial salta para até três alvos adicionais a até 9 m do primeiro.",up="Um alvo adicional por nível do espaço acima do 6º."),
         sp("5e-circulo-da-morte","Círculo da Morte",6,"Necromancia","1 ação","45 m","V, S, M (pérola negra triturada de 500 PO)","Instantânea","Feiticeiro, Bruxo, Mago","Você concentra energia necrótica em um ponto e a libera em uma esfera mortal ao redor dele. A onda atinge criaturas vivas na área e drena sua vitalidade, tornando a magia especialmente perigosa contra grupos reunidos em um mesmo espaço.",area="Esfera de 18 m de raio",damage="8d6 de dano necrótico.",save="Constituição; metade em sucesso.",up="+2d6 por nível acima do 6º."),
-        sp("5e-desintegrar","Desintegrar",6,"Transmutação","1 ação","18 m","V, S, M (pedra-ímã e pó)","Instantânea","Feiticeiro, Mago","Um raio verde atinge criatura, objeto ou criação de força mágica.",damage="10d6 + 40 de dano de força.",save="Destreza; metade em sucesso.",rules="Se reduzir uma criatura a 0 PV, ela e seus pertences não mágicos viram pó. Objetos Grandes ou menores e criações de força são destruídos automaticamente.",up="+3d6 por nível acima do 6º."),
-        sp("5e-globo-invulnerabilidade","Globo de Invulnerabilidade",6,"Abjuração","1 ação","Pessoal","V, S, M (conta de vidro)","Concentração, até 1 minuto","Feiticeiro, Mago","Uma barreira imóvel envolve você e bloqueia magias de baixo círculo.",area="Esfera de 3 m de raio centrada em você.",rules="Magias de 5º círculo ou inferior conjuradas de fora não afetam criaturas ou objetos dentro da esfera."),
-        sp("5e-raio-solar","Raio Solar",6,"Evocação","1 ação","Pessoal","V, S, M (lente de aumento)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","Você concentra luz solar em um feixe brilhante que irrompe de sua mão e percorre uma linha extensa. A energia radiante fere criaturas atingidas e pode cegá-las temporariamente, tornando a magia especialmente eficaz contra inimigos reunidos diante de você.",area="Linha de 18 m por 1,5 m",damage="6d8 de dano radiante.",save="Constituição; metade em sucesso.",rules="Criaturas que falham ficam Cegas até o início do seu próximo turno. Você pode criar outro feixe como ação em turnos seguintes."),
+        sp("5e-desintegrar","Desintegrar",6,"Transmutação","1 ação","18 m","V, S, M (pedra-ímã e pó)","Instantânea","Feiticeiro, Mago","Um raio verde atinge criatura, objeto ou criação de força mágica.",damage="10d6 + 40 de dano de força.",save="Destreza; sucesso: nenhum dano.",rules="Uma criatura faz um teste de resistência de Destreza; em falha, sofre 10d6 + 40 de dano de força, e, se esse dano a reduzir a 0 PV, ela e tudo o que veste ou carrega, exceto itens mágicos, são reduzidos a pó cinzento. Ela só pode ser restaurada por Ressurreição Verdadeira ou Desejo. Objetos não mágicos Grandes ou menores e criações de força mágica são desintegrados automaticamente; para objetos Enormes ou maiores, a magia desintegra apenas uma porção de 3 m cúbicos. Itens mágicos não são afetados.",up="+3d6 por nível acima do 6º."),
+        sp("5e-globo-invulnerabilidade","Globo de Invulnerabilidade",6,"Abjuração","1 ação","Pessoal","V, S, M (uma conta de vidro ou cristal que se estilhaça quando a magia termina)","Concentração, até 1 minuto","Feiticeiro, Mago","Uma barreira imóvel envolve você e bloqueia magias de baixo círculo.",area="Esfera de 3 m de raio centrada em você.",rules="A barreira é imóvel. Magias de 5º círculo ou inferior conjuradas de fora não afetam criaturas ou objetos dentro dela, mesmo quando usam um espaço de magia superior; a área interna também é excluída das áreas dessas magias. Ao conjurar com um espaço de 7º círculo ou superior, a barreira bloqueia magias de um círculo adicional por nível acima do 6º."),
+        sp("5e-raio-solar","Raio Solar",6,"Evocação","1 ação","Pessoal","V, S, M (lente de aumento)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","Você concentra luz solar em um feixe brilhante que irrompe de sua mão e percorre uma linha extensa. A energia radiante fere criaturas atingidas e pode cegá-las temporariamente, tornando a magia especialmente eficaz contra inimigos reunidos diante de você.",area="Linha de 18 m por 1,5 m",damage="6d8 de dano radiante.",save="Constituição; sucesso: metade do dano e evita a cegueira. Mortos-Vivos e Limos têm Desvantagem.",rules="Uma criatura que falhe fica Cega até o início do seu próximo turno. A luz é luz solar. Enquanto mantiver Concentração, você pode usar uma ação em um turno posterior para criar outra linha de luz."),
         sp("5e-bola-fogo-retardada","Bola de Fogo Retardada",7,"Evocação","1 ação","45 m","V, S, M (guano de morcego e enxofre)","Concentração, até 1 minuto","Feiticeiro, Mago","Você cria uma conta de fogo que permanece suspensa e acumula energia enquanto aguarda sua detonação. Pode manter a esfera sob controle e liberar a explosão no momento escolhido, aumentando o perigo da descarga conforme o tempo de espera permitido pela magia.",area="Esfera de 6 m de raio",damage="12d6 de fogo inicial; +1d6 ao fim de cada turno, até 22d6.",save="Destreza; metade em sucesso.",rules="A conta pode ser tocada ou arremessada. Quando a magia termina, explode no ponto em que estiver."),
         sp("5e-eterealidade","Eterealidade",7,"Transmutação","1 ação","Pessoal","V, S","Até 8 horas","Bardo, Clérigo, Feiticeiro, Bruxo, Mago","Você atravessa os limites do mundo material e assume uma forma no Plano Etéreo, onde pode observar o plano de origem sem interagir normalmente com ele. A magia permite explorar regiões inacessíveis e atravessar obstáculos físicos, mas exige atenção ao tempo e às condições para retornar.",rules="Você entra na Fronteira Etérea, move-se em qualquer direção e vê o plano de origem em tons de cinza. Não pode afetar nem ser afetado por criaturas do plano material e pode atravessar objetos sólidos."),
-        sp("5e-tempestade-fogo","Tempestade de Fogo",7,"Evocação","1 ação","45 m","V, S","Instantânea","Clérigo, Druida, Feiticeiro","Você invoca uma tempestade de chamas que cobre a região escolhida e faz o fogo irromper em colunas intensas. A magia atinge uma grande área, contorna certas proteções e transforma o terreno em uma zona de destruição ardente.",area="Até dez cubos de 3 m.",damage="7d10 de dano de fogo.",save="Destreza; metade em sucesso.",rules="Os cubos podem ser organizados como desejar, desde que cada um esteja apoiado em uma superfície ou adjacente a outro cubo."),
+        sp("5e-tempestade-fogo","Tempestade de Fogo",7,"Evocação","1 ação","45 m","V, S","Instantânea","Clérigo, Druida, Feiticeiro","Você invoca uma tempestade de chamas que cobre a região escolhida e faz o fogo irromper em colunas intensas. A magia atinge uma grande área, contorna certas proteções e transforma o terreno em uma zona de destruição ardente.",area="Até dez cubos de 3 m.",damage="7d10 de dano de fogo.",save="Destreza; metade em sucesso.",rules="Organize os cubos como desejar, mas cada cubo deve compartilhar ao menos uma face com outro cubo. O fogo também danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados. Você pode escolher que a vida vegetal na área não seja afetada."),
         sp("5e-dedo-da-morte","Dedo da Morte",7,"Necromancia","1 ação","18 m","V, S","Instantânea","Feiticeiro, Bruxo, Mago","Você lança energia necrótica contra uma criatura que possa ver.",damage="7d8 + 30 de dano necrótico.",save="Constituição; metade em sucesso.",rules="Um humanoide morto por esta magia se ergue no início do seu próximo turno como Zumbi sob seu controle permanente."),
         sp("5e-gaiola-forca","Gaiola de Força",7,"Evocação","1 ação","30 m","V, S, M (pó de rubi de 1.500 PO, consumido)","1 hora","Bardo, Bruxo, Mago","Uma prisão invisível de força mágica surge ao redor da área escolhida.",area="Gaiola de até 6 m de lado ou caixa sólida de até 3 m de lado.",rules="A caixa sólida impede matéria; a gaiola possui barras. Teleporte ou viagem planar exige teste de resistência de Carisma."),
         sp("5e-mudanca-plano","Mudança de Plano",7,"Conjuração","1 ação","Toque","V, S, M (haste bifurcada de 250 PO, sintonizada a um plano)","Instantânea","Clérigo, Druida, Feiticeiro, Bruxo, Mago","Você e criaturas voluntárias tocam uma haste e atravessam para outro plano.",rules="Uma criatura involuntária exige ataque mágico corpo a corpo e teste de resistência de Carisma para evitar ser enviada ao plano escolhido."),
         sp("5e-esguicho-prismatico","Esguicho Prismático",7,"Evocação","1 ação","Pessoal","V, S","Instantânea","Bardo, Feiticeiro, Mago","Você libera oito raios de luz colorida em um cone diante de si. Cada feixe manifesta uma energia diferente e pode produzir efeitos variados sobre as criaturas atingidas, fazendo da magia uma ofensiva imprevisível que combina diferentes formas de dano e debilitamento.",area="Cone de 18 m",damage="O raio vermelho, laranja, amarelo ou azul pode causar 10d6 de dano do tipo correspondente.",save="O teste varia conforme a cor: Destreza, Constituição ou outros efeitos.",rules="Role 1d8 para cada criatura na área; o resultado determina cor e efeito: dano elemental, veneno, contenção, cegueira ou banimento."),
-        sp("5e-inverter-gravidade","Inverter Gravidade",7,"Transmutação","1 ação","30 m","V, S, M (pedra-ímã e limalha de ferro)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","A gravidade se inverte em um cilindro e faz criaturas e objetos caírem para cima.",area="Cilindro de 15 m de raio e 30 m de altura.",save="Destreza para agarrar um objeto fixo e evitar a queda para cima.",rules="Criaturas e objetos não ancorados sobem até o topo. Quando a magia termina, caem de volta."),
-        sp("5e-dominar-monstro","Dominar Monstro",8,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 hora","Bardo, Feiticeiro, Bruxo, Mago","Você tenta assumir o controle mental de uma criatura que possa ver, estabelecendo uma ligação telepática que permite transmitir comandos. O alvo pode resistir à influência, mas, enquanto estiver dominado, suas ações podem ser direcionadas conforme as instruções que receber.",save="Sabedoria; Vantagem se você ou seus aliados estiverem lutando contra ela.",rules="Em falha, fica Enfeitiçada. Dano recebido permite repetir o teste. Você mantém elo telepático no mesmo plano e pode dar comandos mentais."),
-        sp("5e-terremoto","Terremoto",8,"Transmutação","1 ação","150 m","V, S, M (terra, rocha e argila)","Concentração, até 1 minuto","Clérigo, Druida, Feiticeiro","Você provoca um tremor violento no solo ao redor do ponto escolhido. A terra se rompe, estruturas podem sofrer danos e criaturas na região precisam lidar com o terreno instável, que pode abrir fissuras e derrubar aqueles que não mantiverem o equilíbrio.",area="Círculo de 30 m de raio.",save="Destreza; falha: Caído. Constituição para manter concentração conforme a situação.",rules="A área se torna Terreno Difícil. Fissuras podem engolir criaturas e estruturas podem sofrer dano e desabar."),
-        sp("5e-nuvem-incendiaria","Nuvem Incendiária",8,"Conjuração","1 ação","45 m","V, S","Concentração, até 1 minuto","Feiticeiro, Mago","Uma nuvem de fumaça incandescente envolve a área e queima criaturas.",area="Esfera de 6 m de raio.",damage="10d8 de dano de fogo ao começar o turno na nuvem.",save="Constituição; metade em sucesso.",rules="A nuvem é Pesadamente Obscurecida e se move 3 m para longe de você no início de cada turno."),
+        sp("5e-inverter-gravidade","Inverter a Gravidade",7,"Transmutação","1 ação","30 m","V, S, M (pedra-ímã e limalha de ferro)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago","A gravidade se inverte em um cilindro e faz criaturas e objetos caírem para cima.",area="Cilindro de 15 m de raio e 30 m de altura.",save="Destreza; sucesso: a criatura pode agarrar um objeto fixo que alcance e evitar a queda para cima.",rules="Criaturas e objetos que não estejam ancorados ao chão caem para cima até o topo do cilindro. Se encontrarem um teto ou objeto fixo, atingem-no como em uma queda normal. Se alcançarem o topo sem atingir nada, ficam suspensos até a magia terminar; então caem de volta."),
+        sp("5e-dominar-monstro","Dominar Monstro",8,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 hora","Bardo, Feiticeiro, Bruxo, Mago","Você tenta assumir o controle mental de uma criatura que possa ver, estabelecendo uma ligação telepática que permite transmitir comandos. O alvo pode resistir à influência, mas, enquanto estiver dominado, suas ações podem ser direcionadas conforme as instruções que receber.",save="Sabedoria; Vantagem se você ou seus aliados estiverem lutando contra ela.",rules="Em falha, o alvo fica Enfeitiçado. Enquanto vocês estiverem no mesmo plano, há um elo telepático que permite emitir comandos sem gastar ação; o alvo faz o melhor possível para obedecer em seu turno. Se concluir uma ordem e não receber outra, age como quiser e prioriza a própria proteção. Você pode usar sua ação para assumir controle total e preciso do alvo até o fim do seu próximo turno; durante esse período, ele realiza apenas as ações escolhidas por você e não faz nada que você não permita. Também pode fazê-lo usar uma Reação, mas isso exige gastar sua própria Reação. Sempre que sofrer dano, o alvo repete o teste de resistência e encerra a magia em sucesso.",up="Com espaço de 9º círculo, a duração da Concentração passa a 8 horas."),
+        sp("5e-terremoto","Terremoto",8,"Evocação","1 ação","150 m","V, S, M (terra, rocha e argila)","Concentração, até 1 minuto","Clérigo, Druida, Feiticeiro","Você provoca um tremor violento no solo ao redor do ponto escolhido. A terra se rompe, estruturas podem sofrer danos e criaturas na região precisam lidar com o terreno instável, que pode abrir fissuras e derrubar aqueles que não mantiverem o equilíbrio.",area="Círculo de 30 m de raio.",save="Destreza para evitar ficar Caído ou cair em fissuras; Constituição para manter Concentração de criaturas no chão.",rules="O solo na área torna-se Terreno Difícil. Cada criatura no chão que esteja Concentrando faz um teste de Constituição; em falha, perde a Concentração. Quando a magia é conjurada e ao final de cada um dos seus turnos enquanto mantiver a Concentração, cada criatura no chão faz um teste de Destreza; em falha, fica Caída. No início do seu próximo turno, abrem-se 1d6 fissuras em locais determinados pelo Mestre; cada uma tem profundidade de 1d10 × 3 m, largura de 3 m e atravessa a área de uma borda à outra. Uma criatura no local de uma fissura faz um teste de Destreza ou cai nela; em sucesso, acompanha a borda enquanto ela se abre. Uma fissura sob uma estrutura faz com que ela desabe automaticamente. Estruturas em contato com o solo sofrem 50 de dano contundente quando a magia é conjurada e no início de cada um dos seus turnos até a magia terminar. Quando uma estrutura chega a 0 PV, desaba. Criaturas a até metade da altura da estrutura fazem um teste de Destreza; em falha, sofrem 5d6 de dano contundente, ficam Caídas e Soterradas nos escombros, exigindo uma ação e um teste de Força (Atletismo) CD 20 para escapar. Em sucesso, sofrem metade do dano e não ficam Caídas nem Soterradas."),
+        sp("5e-nuvem-incendiaria","Nuvem Incendiária",8,"Conjuração","1 ação","45 m","V, S","Concentração, até 1 minuto","Feiticeiro, Mago","Uma nuvem de fumaça incandescente envolve a área e queima criaturas.",area="Esfera de 6 m de raio.",damage="10d8 de dano de fogo quando a nuvem surge, quando a criatura entra na área pela primeira vez em um turno ou quando termina o turno nela.",save="Destreza; metade do dano em sucesso.",rules="A nuvem é Pesadamente Obscurecida, espalha-se ao redor de esquinas e dura enquanto mantiver a Concentração ou até que um vento de velocidade moderada ou maior (pelo menos 16 km/h) a disperse. Quando surge, cada criatura na área faz o teste de Destreza; também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela. No início de cada um dos seus turnos, a nuvem se move 3 m diretamente para longe de você em uma direção à sua escolha."),
         sp("5e-palavra-poder-atordoar","Palavra de Poder: Atordoar",8,"Encantamento","1 ação","18 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago","Você profere uma palavra de poder que sobrecarrega a mente de uma criatura.",save="Constituição ao final de cada turno para encerrar Atordoado.",rules="Se o alvo tiver 150 PV ou menos, fica Atordoado; acima desse limite, nada acontece."),
         sp("5e-portao","Portão",9,"Conjuração","1 ação","18 m","V, S, M (diamante de 5.000 PO)","Concentração, até 1 minuto","Clérigo, Feiticeiro, Mago","Você abre um portal que liga um espaço desocupado a um local preciso em outro plano.",area="Abertura circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção.",rules="A passagem tem frente e verso em cada plano, mas só pode ser atravessada pela frente; quem passa surge no espaço desocupado mais próximo do outro lado. Divindades e governantes planares podem impedir a abertura em sua presença ou domínio. Ao conjurar, você pode dizer o nome exato de uma criatura específica; pseudônimo, título ou apelido não funciona. Se ela estiver em outro plano, o portal abre perto dela e a puxa para o espaço desocupado mais próximo do seu lado. Isso não lhe dá controle ou poder especial sobre a criatura: ela não se torna sua aliada nem é obrigada a cooperar; pode ir embora, atacar ou ajudar, conforme o Mestre decidir."),
         sp("5e-enxame-meteoros","Enxame de Meteoros",9,"Evocação","1 ação","1,6 km","V, S","Instantânea","Feiticeiro, Mago","Você invoca meteoros flamejantes que despencam em quatro pontos escolhidos. Cada esfera explode ao atingir o solo, espalhando fogo e impacto em áreas distintas, permitindo devastar uma região ampla ou separar a ofensiva entre diferentes grupos de inimigos.",area="Quatro esferas de 12 m de raio.",damage="20d6 de fogo + 20d6 de concussão.",save="Destreza; metade em sucesso.",rules="Uma criatura dentro de mais de uma esfera sofre dano apenas uma vez."),
         sp("5e-palavra-poder-matar","Palavra de Poder: Matar",9,"Encantamento","1 ação","18 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago","Você profere uma palavra que tenta encerrar a vida de uma criatura visível.",rules="Se o alvo tiver 100 PV ou menos, morre instantaneamente. Acima desse limite, não sofre efeito."),
-        sp("5e-parar-tempo","Parar o Tempo",9,"Transmutação","1 ação","Pessoal","V","Instantânea","Feiticeiro, Mago","Você interrompe brevemente o fluxo do tempo para todas as criaturas, exceto você.",rules="Você realiza 1d4 + 1 turnos consecutivos. A magia termina se uma ação ou efeito seu afetar outra criatura ou objeto vestido ou carregado por outra pessoa."),
+        sp("5e-parar-tempo","Parar o Tempo",9,"Transmutação","1 ação","Pessoal","V","Instantânea","Feiticeiro, Mago","Você interrompe brevemente o fluxo do tempo para todas as criaturas, exceto você.",rules="Você realiza 1d4 + 1 turnos consecutivos, usando ações e deslocamento normalmente. A magia termina se uma ação sua ou qualquer efeito criado por você afetar outra criatura ou um objeto vestido ou carregado por outra pessoa. Também termina se você se afastar mais de 305 m do local em que a conjurou."),
         sp("5e-erguer-mortos","Erguer os Mortos",5,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 500 PO, consumido)","Instantânea","Bardo, Clérigo, Paladino","Você canaliza energia vital para restaurar uma criatura que morreu recentemente. A magia pode trazer o alvo de volta à vida, mas o retorno é exigente e não apaga automaticamente as consequências da morte, ferimentos ou condições que ainda afetem o corpo.",damage="A criatura retorna com 1 PV.",rules="O alvo deve estar morto há no máximo 10 dias e não pode ter sido morto-vivo ao morrer. Neutraliza venenos que o afetavam no momento da morte.")
     )
 }
@@ -2800,7 +3569,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Clérigo, Paladino, Feiticeiro, Bruxo, Mago",
             "Você tenta remover uma criatura que possa ver do plano em que se encontra, enviando-a temporariamente para um semiplano inofensivo ou para seu plano de origem. O efeito pode retirar um inimigo decisivo do combate ou devolver uma criatura extraplanar ao lugar de onde veio.",
             save = "Carisma; falha: o alvo é banido.",
-            mechanics = "Uma criatura nativa de outro plano retorna ao seu plano natal. Uma criatura nativa do plano atual é enviada a um semiplano inofensivo e fica Incapacitada. Se a concentração durar toda a duração, o banimento se torna permanente para uma criatura de outro plano."),
+            mechanics = "Uma criatura nativa de outro plano retorna ao seu plano natal. Uma criatura nativa do plano atual é enviada a um semiplano inofensivo e fica Incapacitada. Se a Concentração durar toda a duração, o banimento se torna permanente para uma criatura de outro plano. Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina."),
         sp("55-sinal-de-esperanca", "Sinal de Esperança", 3, "Abjuração", "1 ação", "9 m",
             "V, S", "Concentração, até 1 minuto", "Clérigo",
             "Você concede esperança e resistência espiritual a criaturas escolhidas.",
@@ -2839,7 +3608,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "V, S, M (foco de pelo menos 100 PO)", "Concentração, até 10 minutos",
             "Bardo, Clérigo, Feiticeiro, Mago",
             "Você cria um sensor invisível em um local familiar ou que consiga descrever com precisão. Por meio dele, pode observar ou escutar o ambiente à distância, usando a percepção remota para investigar uma sala, vigiar uma passagem ou reconhecer perigos antes de chegar.",
-            mechanics = "Você escolhe ouvir ou ver através do sensor. Ele permanece no local durante a duração, não pode ser atacado nem interagir com o ambiente e só transmite o sentido escolhido."),
+            mechanics = "Você escolhe ouvir ou ver através do sensor. Ele permanece no local durante a duração, não pode ser atacado nem interagir com o ambiente e só transmite o sentido escolhido. O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo."),
         sp("55-nuvem-mortifera", "Nuvem Mortífera", 5, "Conjuração", "1 ação", "36 m",
             "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
             "Você cria uma nuvem tóxica de gás amarelo-esverdeado que se espalha pelo espaço e obscurece a visão. Criaturas expostas ao vapor sofrem os efeitos do veneno, enquanto a nuvem pode avançar pelo ambiente conforme as condições do vento.",
@@ -2856,7 +3625,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("55-comunhao", "Comunhão", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal",
             "V, S, M (incenso e água benta ou profana)", "1 minuto", "Clérigo",
             "Você entra em contato com sua divindade ou um representante divino e faz perguntas.",
-            mechanics = "Faça até três perguntas que possam ser respondidas com Sim ou Não. Você recebe uma resposta verdadeira. Conjurações repetidas antes de um descanso longo podem resultar em ausência de resposta."),
+            mechanics = "Faça até três perguntas que possam ser respondidas com Sim ou Não. Você recebe uma resposta verdadeira dentro do conhecimento da entidade contatada. Conjurações repetidas antes de um Descanso Longo podem resultar em ausência de resposta."),
         sp("55-comunhao-com-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal",
             "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta aos espíritos da natureza para aprender sobre a região ao redor.",
@@ -2891,7 +3660,8 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Clérigo, Paladino, Feiticeiro, Bruxo, Mago",
             "Você tenta enviar uma criatura que possa ver para outro plano.",
             save = "Carisma; falha: o alvo é banido.",
-            mechanics = "Uma criatura nativa de outro plano retorna ao seu plano natal. Uma criatura nativa do plano atual é enviada a um semiplano inofensivo e fica Incapacitada. Se a concentração durar toda a duração, o banimento se torna permanente para uma criatura de outro plano."),
+            mechanics = "Uma criatura nativa do plano atual é enviada a um semiplano inofensivo e fica Incapacitada; permanece lá até a magia terminar, quando reaparece no espaço que deixou ou no espaço desocupado mais próximo. Uma criatura nativa de outro plano retorna ao seu plano natal; se a magia terminar antes de 1 minuto, reaparece no espaço que deixou ou no espaço desocupado mais próximo. Se a Concentração durar o minuto completo, a criatura extraplanar não retorna.",
+            higher = "Com espaço de 5º círculo ou superior, afeta uma criatura adicional para cada nível do espaço acima do 4º."),
         sp("5e-sinal-de-esperanca", "Sinal de Esperança", 3, "Abjuração", "1 ação", "9 m",
             "V, S", "Concentração, até 1 minuto", "Clérigo",
             "Você concede esperança e resistência espiritual a criaturas escolhidas.",
@@ -2905,10 +3675,10 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("5e-tentaculos-negros", "Tentáculos Negros", 4, "Conjuração", "1 ação", "27 m",
             "V, S, M (um tentáculo de polvo ou lula)", "Concentração, até 1 minuto", "Mago",
             "Tentáculos negros cobrem o solo e agarram criaturas numa área.",
-            area = "Quadrado de 6 m de lado.",
-            damage = "3d6 de dano de concussão no início do turno de uma criatura Enredada na área.",
-            save = "Destreza; falha: condição Enredado.",
-            mechanics = "Uma criatura Enredada pode usar uma ação para fazer teste de Força ou Destreza contra sua CD e se libertar."),
+            area = "Quadrado de 6 m de lado; a área é Terreno Difícil.",
+            damage = "3d6 de dano de concussão em falha no teste de Destreza.",
+            save = "Destreza; falha: sofre dano e fica Impedido.",
+            mechanics = "Uma criatura que entre na área pela primeira vez em um turno ou comece seu turno nela faz o teste de Destreza. Em falha, sofre o dano e fica Impedida pelos tentáculos até a magia terminar. Uma criatura Impedida pode usar uma ação para fazer um teste de Força ou Destreza contra sua CD de magia; em sucesso, liberta-se."),
         sp("5e-murchar", "Murchar", 4, "Necromancia", "1 ação", "9 m",
             "V, S", "Instantânea", "Druida, Feiticeiro, Bruxo, Mago",
             "Energia necrótica resseca a vitalidade de uma criatura visível.",
@@ -2919,7 +3689,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("5e-piscar", "Piscar", 3, "Transmutação", "1 ação", "Pessoal",
             "V, S", "1 minuto", "Feiticeiro, Mago",
             "Você desloca seu corpo intermitentemente para o Plano Etéreo e retorna ao Plano Material de maneira imprevisível. Essa oscilação dificulta que inimigos o atinjam e pode fazer você desaparecer por instantes, embora não permita escolher livremente o momento de cada retorno.",
-            mechanics = "Ao final de cada turno seu, role 1d20. Com 11 ou mais, desaparece até o início do próximo turno e surge no Plano Etéreo. Retorna a um espaço desocupado a até 3 m do ponto onde desapareceu."),
+            mechanics = "Ao final de cada turno seu, role 1d20. Com 11 ou mais, desaparece do plano atual e surge no Plano Etéreo; se já estiver no Plano Etéreo, a magia falha e a conjuração é desperdiçada. No início do próximo turno e quando a magia termina enquanto você está no Plano Etéreo, retorna a um espaço desocupado que possa ver a até 3 m do espaço de onde desapareceu. Se não houver espaço livre nesse alcance, surge no espaço desocupado mais próximo, escolhido aleatoriamente em caso de empate. Você pode encerrar a magia usando uma ação. Enquanto está no Plano Etéreo, vê e ouve o Plano Material em tons de cinza até 18 m; só pode afetar e ser afetado por criaturas no Plano Etéreo. Criaturas fora dele não podem perceber nem interagir com você, salvo se tiverem uma capacidade que permita isso."),
         sp("5e-desfoque", "Desfoque", 2, "Ilusão", "1 ação", "Pessoal",
             "V", "Concentração, até 1 minuto", "Feiticeiro, Mago",
             "Seu corpo fica visualmente distorcido, dificultando que criaturas acertem você.",
@@ -2932,20 +3702,20 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             save = "Destreza; metade em sucesso.",
             mechanics = "Como ação, chama outro raio no mesmo ponto ou em outro sob a nuvem. Ao ar livre durante tempestade, o dano aumenta em 1d10.",
             higher = "+1d10 por nível acima do 3º."),
-        sp("5e-clarividencia", "Clarividência", 3, "Adivinhação", "10 minutos", "1,5 km",
-            "V, S, M (foco de pelo menos 100 PO)", "Concentração, até 10 minutos",
+        sp("5e-clarividencia", "Clarividência", 3, "Adivinhação", "10 minutos", "1,6 km",
+            "V, S, M (foco de pelo menos 100 PO: chifre com joias para audição ou olho de vidro para visão)", "Concentração, até 10 minutos",
             "Bardo, Clérigo, Feiticeiro, Mago",
             "Você cria um sensor invisível em um local familiar ou que consiga descrever com precisão. Por meio dele, pode observar ou escutar o ambiente à distância, usando a percepção remota para investigar uma sala, vigiar uma passagem ou reconhecer perigos antes de chegar.",
-            mechanics = "Você escolhe ouvir ou ver através do sensor. Ele permanece no local durante a duração, não pode ser atacado nem interagir com o ambiente e transmite o sentido escolhido."),
+            mechanics = "Você cria um sensor invisível em um local familiar (que já visitou ou viu) ou em um local evidente, mesmo que desconhecido, como atrás de uma porta, ao redor de uma esquina ou em um bosque. O sensor permanece no lugar durante a duração e não pode ser atacado nem receber interação. Ao conjurar, escolha visão ou audição; você usa esse sentido como se estivesse no espaço do sensor e pode trocar entre eles usando uma ação. Uma criatura que consiga ver o sensor, como alguém sob Ver o Invisível ou Visão Verdadeira, vê um orbe luminoso e intangível do tamanho de um punho."),
         sp("5e-leque-colorido", "Leque de Cores", 1, "Ilusão", "1 ação", "Pessoal",
             "V, S, M (pó colorido ou areia)", "Instantânea", "Feiticeiro, Mago",
             "Você libera um clarão de cores intensas em um cone diante de si. A explosão luminosa sobrecarrega a visão das criaturas próximas e pode deixá-las incapacitadas de enxergar por um breve período, criando uma oportunidade para escapar ou avançar.",
             area = "Cone de 4,5 m.",
             mechanics = "Role 6d10. O total é a quantidade de PV atuais de criaturas que a magia pode afetar, começando pela criatura com menos PV. Criaturas afetadas ficam Cegas até o final do próximo turno."),
         sp("5e-comunhao", "Comunhão", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal",
-            "V, S, M (incenso e água benta ou profana)", "1 minuto", "Clérigo",
+            "V, S, M (incenso e um frasco de água benta ou profana)", "1 minuto", "Clérigo",
             "Você entra em contato com sua divindade ou representante divino e faz perguntas.",
-            mechanics = "Faça até três perguntas que possam ser respondidas com Sim ou Não. Você recebe uma resposta verdadeira. Conjurações repetidas antes de um descanso longo podem resultar em ausência de resposta."),
+            mechanics = "Você contata sua divindade ou um representante divino e faz até três perguntas que possam ser respondidas com Sim ou Não; deve fazê-las antes do fim da magia. Recebe uma resposta correta para cada pergunta. Seres divinos não são necessariamente oniscientes: uma pergunta além do conhecimento da entidade pode receber a resposta Incerto. Quando uma resposta de uma palavra puder induzir a erro ou contrariar os interesses da entidade, o Mestre pode responder com uma frase curta. Se conjurar a magia duas ou mais vezes antes de concluir seu próximo Descanso Longo, há uma chance cumulativa de 25% para cada conjuração após a primeira de não receber resposta; o Mestre faz essa rolagem em segredo."),
         sp("5e-comunhao-com-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal",
             "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta aos espíritos da natureza para aprender sobre a região ao redor.",
@@ -2954,16 +3724,18 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("5e-compulsao", "Compulsão", 4, "Encantamento", "1 ação", "9 m",
             "V, S", "Concentração, até 1 minuto", "Bardo",
             "Você força criaturas de sua escolha que possam ouvir você a se mover em uma direção.",
-            save = "Sabedoria; falha: usa o máximo possível de deslocamento na direção indicada.",
-            mechanics = "Como ação bônus, escolha uma direção horizontal. Cada criatura afetada deve mover-se nessa direção pelo caminho mais seguro; pode agir antes de mover-se. Ao final de cada turno, pode repetir o teste."),
+            save = "Sabedoria; criaturas que não podem ser Enfeitiçadas têm sucesso automático; em sucesso, não são afetadas; em falha, usam o máximo possível de deslocamento na direção indicada.",
+            mechanics = "Criaturas escolhidas que você possa ver no alcance e que possam ouvir você fazem um teste de resistência de Sabedoria; uma criatura incapaz de ser Enfeitiçada tem sucesso automático. Enquanto a magia durar, você pode usar uma Ação Bônus em cada turno para escolher uma direção horizontal. Cada alvo afetado deve usar o máximo possível do próprio deslocamento para seguir essa direção no próximo turno, podendo realizar sua ação antes de se mover. Depois de se mover, pode repetir o teste de Sabedoria para encerrar o efeito. A criatura não é obrigada a entrar em um perigo obviamente mortal, como fogo ou um abismo, mas provoca Ataques de Oportunidade ao se mover na direção indicada."),
         sp("5e-conjurar-animais", "Conjurar Animais", 3, "Conjuração", "1 ação", "18 m",
             "V, S", "Concentração, até 1 hora", "Druida, Patrulheiro",
             "Você invoca espíritos que assumem a forma de bestas e lutam sob seu comando.",
-            mechanics = "Escolha uma besta de ND 2 ou menor; duas de ND 1 ou menor; quatro de ND 1/2 ou menor; ou oito de ND 1/4 ou menor. As criaturas surgem em espaços desocupados, rolam iniciativa e obedecem a comandos verbais."),
+            mechanics = "Espíritos feéricos assumem formas de bestas e surgem em espaços desocupados que você possa ver no alcance. Escolha uma opção: uma besta de ND 2 ou menor; duas bestas de ND 1 ou menor; quatro bestas de ND 1/2 ou menor; ou oito bestas de ND 1/4 ou menor. Cada besta também é considerada Feérica e desaparece ao chegar a 0 PV ou quando a magia termina. As criaturas são amistosas a você e seus companheiros. Role iniciativa para elas como um grupo, que tem seus próprios turnos. Elas obedecem a quaisquer comandos verbais que você der, sem exigir ação; sem comandos, defendem-se de criaturas hostis, mas não realizam ações.",
+            higher = "Com espaço de 5º círculo, escolha duas vezes a quantidade de criaturas indicada pela opção. Com espaço de 7º círculo, escolha três vezes a quantidade. Com espaço de 9º círculo, escolha quatro vezes a quantidade."),
         sp("5e-conjurar-elemental", "Conjurar Elemental", 5, "Conjuração", "1 minuto", "27 m",
-            "V, S, M (incenso e barro, enxofre ou água)", "Concentração, até 1 hora", "Druida, Mago",
+            "V, S, M (incenso queimando para ar, argila mole para terra, enxofre e fósforo para fogo, ou água e areia para água)", "Concentração, até 1 hora", "Druida, Mago",
             "Você invoca um elemental em um espaço desocupado dentro do alcance.",
-            mechanics = "O elemental obedece a comandos verbais e age em seu turno. Se a concentração for quebrada, ele não desaparece e pode se tornar hostil."),
+            mechanics = "Escolha uma área de ar, terra, fogo ou água que preencha um cubo de 3 m dentro do alcance. Um elemental apropriado à área escolhida, de ND 5 ou menor, aparece em um espaço desocupado a até 3 m dela. Ele desaparece ao chegar a 0 PV ou quando a magia termina. O elemental é amistoso a você e seus companheiros, rola iniciativa e possui seus próprios turnos. Obedece aos comandos verbais que você emitir, sem exigir ação; sem comandos, defende-se de criaturas hostis, mas não realiza ações. Se sua Concentração for quebrada, o elemental não desaparece: você perde o controle, ele se torna hostil e pode atacar. Um elemental sem controle não pode ser dispensado e desaparece uma hora depois de ter sido invocado. O Mestre possui as estatísticas do elemental.",
+            higher = "Ao conjurar com espaço de 6º círculo ou superior, o ND máximo do elemental aumenta em 1 para cada nível do espaço acima do 5º."),
         sp("5e-conjurar-seres-floresta", "Conjurar Seres da Floresta", 4, "Conjuração", "1 ação", "18 m",
             "V, S, M (baga de azevinho por criatura)", "Concentração, até 1 hora", "Druida, Patrulheiro",
             "Você invoca criaturas feéricas em espaços desocupados que possa ver.",
@@ -2985,7 +3757,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             mechanics = "Ao criar, a água aparece no recipiente ou cai como chuva. Ao destruir, remove o mesmo volume ou dissipa neblina."),
                 sp("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você anima objetos não mágicos e os transforma em Constructos aliados que agem sob seu comando.",area="Quantidade máxima igual ao seu modificador de conjuração: Médio ou menor conta como 1; Grande, 2; Enorme, 3. O objeto não pode ser usado, carregado, fixado a uma superfície ou Colossal.",damage="Esmagar: Pequeno/Médio ou menor 1d4 + 3; Grande 2d6 + 3 + modificador de conjuração; Enorme 2d12 + 3 + modificador de conjuração, dano de Força.",attack="Ataque corpo a corpo; bônus igual ao seu modificador de ataque mágico, alcance 1,5 m.",mechanics="Cada objeto cria pernas e usa o bloco de estatísticas Objeto Animado; CA 15, deslocamento 9 m, PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme), Imunidades a dano de veneno e psíquico e às condições Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção às Cegas 9 m e Percepção passiva 6; compreende os idiomas que você conhece. Atributos: For 16 (+3), Des 10 (+0), Con 10 (+0), Int 3 (-4), Sab 3 (-4), Car 1 (-5); Bônus de Proficiência igual ao seu. São aliados seus e de seus aliados, compartilham sua iniciativa e agem imediatamente depois de você. Com uma ação bônus, comande mentalmente qualquer quantidade deles a até 150 m, emitindo a mesma ordem para todos ou ordens específicas. Sem comando, usam Esquivar e só se movem para evitar dano. Ao chegar a 0 PV, cada um retorna à forma de objeto e o dano excedente é transferido ao objeto.",higher="O dano de Pancada aumenta por nível acima do 5º: +1d4 para objeto Médio ou menor, +1d6 para Grande ou +1d12 para Enorme."),
                 sp("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)","Instantânea","Clérigo, Mago","Você anima uma pilha de ossos ou cadáver de um Humanoide Médio ou Pequeno como morto-vivo.",mechanics="Ossos se tornam um Esqueleto; um cadáver se torna um Zumbi. Em cada um de seus turnos, você pode usar uma ação bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 18 m; pode comandar várias ao mesmo tempo, dando a mesma ordem. Você define a ação e o movimento do próximo turno ou dá uma ordem geral. Sem ordens, a criatura usa Esquivar e só se move para evitar dano; uma ordem continua sendo seguida até a tarefa terminar. A criatura obedece por 24 horas; depois disso, deixa de seguir comandos. Para manter o controle por mais 24 horas, conjure a magia nela novamente antes do fim do prazo; isso reafirma o controle de até quatro criaturas animadas por esta magia, em vez de criar uma nova.",higher="Você anima ou reafirma o controle sobre duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente."),
-                sp("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",mechanics="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.")
+                sp("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",mechanics="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.",higher="O nível do espaço usado define as estatísticas: CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível. Com espaço de 4º círculo ou superior, a montaria também recebe deslocamento de voo de 18 m.")
     )
 }
 
@@ -3075,7 +3847,6 @@ private fun nextSpellBatch3(edition: String): List<LibrarySpell> {
         s("55-prece-cura","Prece de Cura",2,"Abjuração","10 minutos","9 m","V","Instantânea","Clérigo, Paladino","Você pronuncia uma prece restauradora para um grupo que permanece próximo durante a conjuração.",damage="Cada criatura afetada recupera 2d8 PV.",rules="Até cinco criaturas escolhidas que permaneçam dentro do alcance durante toda a conjuração recebem os benefícios de um Descanso Curto e recuperam 2d8 PV. Uma criatura não pode receber esta magia novamente até terminar um Descanso Longo.",up="+1d8 de cura por nível do espaço acima do 2º."),
         s("55-sugestao","Sugestão",2,"Encantamento","1 ação","9 m","V, M (uma gota de mel)","Concentração, até 8 horas","Bardo, Feiticeiro, Bruxo, Mago","Você sugere uma atividade a uma criatura que possa ver, ouvir e compreender você.",save="Sabedoria; falha: o alvo fica Enfeitiçado e segue a sugestão.",rules="A atividade deve ser descrita em até 25 palavras, parecer possível e não envolver algo que obviamente causaria dano ao alvo ou a seus aliados. O alvo Enfeitiçado tenta cumprir a sugestão da melhor forma possível. A magia termina para ele se você ou seus aliados causarem dano a ele, ou quando concluir a atividade."),
         s("55-zona-verdade","Zona da Verdade",2,"Encantamento","1 ação","18 m","V, S","10 minutos","Bardo, Clérigo, Paladino","Você cria uma área encantada na qual criaturas precisam enfrentar a influência da magia ao tentar mentir deliberadamente. A zona não obriga ninguém a falar, mas dificulta afirmações falsas e pode tornar interrogatórios e negociações mais confiáveis.",area="Esfera de 4,5 m de raio centrada em um ponto dentro do alcance.",save="Carisma; falha: a criatura não pode falar uma mentira deliberada enquanto estiver na área.",rules="Uma criatura que entra na área pela primeira vez em um turno ou começa seu turno nela faz o teste. Você sabe se cada criatura teve sucesso ou falhou; a criatura afetada pode se recusar a responder ou ser evasiva."),
-        s("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",rules="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. Seu Ataque Esmagador corpo a corpo usa seu bônus de ataque mágico e causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Uma vez por Descanso Longo, como ação bônus, o Celestial pode curar uma criatura a até 1,5 m em 2d8 + nível do espaço PV; o Feérico pode teleportar você e a montaria até 18 m; o Corruptor pode forçar uma criatura visível a até 18 m a fazer teste de Sabedoria ou ficar Amedrontada até o fim do seu próximo turno.",up="O nível do espaço usado define as estatísticas: CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível. Com espaço de 4º círculo ou superior, a montaria também recebe deslocamento de voo de 18 m.")
     ) else listOf(
         s("5e-protecao-bem-mal","Proteção contra o Bem e o Mal",1,"Abjuração","1 ação","Toque","V, S, M (água benta ou prata e ferro, consumidos conforme o foco)","Concentração, até 10 minutos","Clérigo, Druida, Paladino, Bruxo, Mago","Você protege uma criatura voluntária contra tipos específicos de criaturas sobrenaturais.",rules="Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos têm Desvantagem nas jogadas de ataque contra o alvo. O alvo não pode ser Enfeitiçado, Amedrontado ou Possuído por essas criaturas. Se já estiver sob um desses efeitos, tem Vantagem em novos testes de resistência contra ele."),
         s("5e-detectar-veneno-doenca","Detectar Veneno e Doença",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (uma folha de teixo)","Concentração, até 10 minutos","Clérigo, Druida, Patrulheiro","Você sente a presença de venenos, criaturas venenosas ou peçonhentas e doenças próximas.",area="Raio de 9 m centrado em você.",rules="Você sente a localização e identifica o tipo de veneno, criatura ou doença. Barreiras físicas podem bloquear a detecção."),
@@ -3797,8 +4568,6 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
         s("55-embotamento","Embotamento",8,"Encantamento","1 ação","45 m","V, S, M (argola de chaves sem chaves)","Instantânea","Bardo, Druida, Bruxo, Mago","Você atinge a mente de uma criatura visível com uma explosão psíquica.",damage="10d12 psíquico; metade em sucesso.",save="Inteligência; falha: dano total e não pode conjurar magias nem realizar a ação Mágica.",rules="Em falha, repete o teste após 30 dias. Restauração Maior ou Curar encerram o efeito."),
         s("55-criar-mortos-vivos","Criar Mortos-Vivos",6,"Necromancia","1 minuto","3 m","V, S, M (ônix negro de 150 PO por cadáver)","Instantânea","Clérigo, Bruxo, Mago","Você anima até três cadáveres humanoides como Carniçais sob seu controle.",rules="Só pode ser conjurada à noite. Comande-os como ação bônus a até 36 m; obedecem por 24 horas. Repetir a magia antes do fim desse prazo mantém o controle.",up="Espaço de 7º: quatro Carniçais. 8º: cinco Carniçais ou dois Carniçais Grandes ou Aparições. 9º: seis Carniçais, três Carniçais Grandes ou Aparições, ou dois Múmias."),
         s("55-encontrar-caminho","Encontrar o Caminho",6,"Adivinhação","1 minuto","Pessoal","V, S, M (instrumentos de adivinhação de 100 PO)","Concentração, até 1 dia","Bardo, Clérigo, Druida","Você sente a rota física mais direta até um local que nomear.",rules="Você precisa conhecer o destino. A magia falha para destinos em outro plano, em movimento ou vagos. No mesmo plano, sabe distância e direção e sempre identifica o caminho mais direto."),
-        s("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (sangue, carne e pó de osso)","Instantânea","Clérigo, Mago","Você anima ossos ou um cadáver humanoide Médio ou Pequeno como servo morto-vivo.",rules="Ossos viram Esqueleto; cadáver vira Zumbi. Comande mentalmente como ação bônus a até 18 m. Obedecem por 24 horas; conjure novamente antes do prazo para manter o controle.",up="Anima ou reafirma controle sobre dois mortos-vivos adicionais por nível do espaço acima do 3º."),
-        s("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você desperta movimento em objetos não mágicos próximos, transformando-os em aliados temporários. Cada objeto passa a se mover e atacar sob seu comando, usando seu formato e material como recursos para pressionar adversários ou proteger uma área.",rules="Anime até dez objetos Pequenos ou menores, ou menos objetos de tamanho maior. Eles agem na sua iniciativa e obedecem seus comandos; sem ordens, defendem-se de criaturas hostis."),
         s("55-barreira-laminas","Barreira de Lâminas",6,"Evocação","1 ação","27 m","V, S","Concentração, até 10 minutos","Clérigo","Você cria uma parede vertical de lâminas giratórias de energia mágica.",area="Parede de até 30 m de comprimento e 6 m de altura, ou anel de 18 m de diâmetro.",damage="6d10 cortante.",save="Destreza; metade em sucesso.",rules="A parede concede cobertura total. Uma criatura sofre dano ao entrar na área pela primeira vez no turno ou começar seu turno nela."),
         s("55-acalmar-emocoes","Acalmar Emoções",2,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 minuto","Bardo, Clérigo","Você projeta uma influência tranquilizadora sobre as criaturas na área, reduzindo reações emocionais extremas. Pode suprimir temporariamente o medo ou o encantamento que já esteja afetando os alvos, ou fazê-los enxergar criaturas hostis com indiferença.",area="Esfera de 6 m de raio.",save="Carisma; o alvo pode escolher falhar.",rules="Em falha, suprima efeitos de Enfeitiçado ou Amedrontado, ou torne o alvo Indiferente a criaturas hostis. A indiferença termina se for atacado, sofrer dano de magia ou testemunhar um aliado sofrer dano. Efeitos suprimidos retornam se ainda durarem."),
         s("55-cone-frio","Cone de Frio",5,"Evocação","1 ação","Pessoal","V, S, M (pequeno cone de cristal ou vidro)","Instantânea","Feiticeiro, Mago","Você reúne frio sobrenatural nas mãos e o libera em uma explosão cônica diante de si. O ar congela ao avançar, atingindo criaturas na trajetória com uma onda intensa de gelo e deixando o ambiente marcado pela queda brusca de temperatura.",area="Cone de 18 m.",damage="8d8 de frio.",save="Constituição; metade em sucesso.",rules="Uma criatura morta por esta magia vira uma estátua congelada até descongelar.",up="+1d8 por nível do espaço acima do 5º."),
@@ -3811,7 +4580,12 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
             damage="O máximo de PV de cada participante aumenta em 2d10, e ele recupera a mesma quantidade de PV.",
             rules="O banquete aparece em uma superfície dentro de um cubo desocupado de 3 m adjacente a você. Leva 1 hora para ser consumido e desaparece ao fim desse período; os benefícios só começam quando a hora termina. Até doze criaturas podem participar. Durante 24 horas, cada participante tem Resistência a dano de veneno e Imunidade às condições Amedrontado e Envenenado. Seu máximo de PV aumenta em 2d10 e ele recupera a mesma quantidade de PV."),
         s("55-aprisionamento","Aprisionamento",9,"Abjuração","1 minuto","9 m","V, S, M (representação do alvo e componentes específicos)","Até ser dissipada","Mago","Você cria uma prisão mágica para conter uma criatura visível.",save="Sabedoria; sucesso: a criatura resiste.",rules="Escolha Enterro, Correntes, Prisão Cercada, Contenção Mínima (aprisiona em uma gema) ou Sono (sono profundo). O alvo só escapa nas condições específicas do método ou por meios mágicos poderosos. Cada método exige componentes caros próprios."),
-        s("55-nuvem-incendiaria","Nuvem Incendiária",8,"Conjuração","1 ação","45 m","V, S","Concentração, até 1 minuto","Feiticeiro, Mago","Você cria uma nuvem de fumaça densa e brasas incandescentes que envolve uma região. A cortina obscurece a visão e queima quem permanece em seu interior, enquanto se desloca gradualmente pelo campo de batalha durante a conjuração.",area="Nuvem de raio e altura de 6 m.",damage="10d8 fogo.",save="Destreza; metade em sucesso.",rules="A nuvem é Pesadamente Obscurecida. Criaturas sofrem dano ao começar o turno nela. No início de cada turno, a nuvem se move 3 m para longe de você."),
+        s("55-nuvem-incendiaria", "Nuvem Incendiária", 8, "Conjuração", "1 ação", "45 m", "V, S", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
+            "Uma nuvem de brasas e fumaça gira em uma esfera, obscurecendo fortemente a área e queimando as criaturas que permanecem nela.",
+            area = "Esfera de 6 m de raio centrada em um ponto no alcance.",
+            damage = "10d8 de dano de fogo; metade em sucesso.",
+            save = "Destreza; metade do dano em sucesso.",
+            rules = "A área fica Pesadamente Obscurecida. A nuvem dura até o fim da magia ou até ser dispersada por vento forte. Quando surge, cada criatura na esfera faz o teste de resistência; também faz o teste quando a esfera se move para o espaço dela, quando entra na esfera ou quando termina o turno nela. Cada criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m para longe de você em uma direção à sua escolha."),
         s("55-mansao-magnifica","Mansão Magnífica",7,"Conjuração","1 minuto","90 m","V, S, M (portal em miniatura de marfim, prata e ouro, 15 PO)","24 horas","Bardo, Mago","Você conjura uma morada extradimensional luxuosa com entrada em um ponto escolhido.",rules="Até 100 criaturas podem entrar por uma porta brilhante. A mansão contém mobiliário, comida e servos espectrais. Quando termina, os ocupantes são expelidos para espaços desocupados próximos à entrada."),
         s("55-mente-em-branco","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege a mente de uma criatura contra invasões e leituras.",rules="O alvo fica imune a dano psíquico, efeitos que leiam pensamentos ou emoções, magias de Adivinhação e à condição Enfeitiçado. Sua localização não pode ser revelada por meios mágicos."),
         s("55-mover-terra","Mover Terra",6,"Transmutação","2 horas","36 m","V, S, M (lâmina de ferro e mistura de solos)","Concentração, até 2 horas","Druida, Feiticeiro, Mago","Você remodela terra, areia ou argila dentro da área escolhida, deslocando o material e alterando a forma do terreno. A magia pode abrir depressões, erguer elevações ou preparar uma região para construção, mas não manipula pedra sólida nem transforma o solo em outro material.",area="Área quadrada de até 12 m de lado e 12 m de profundidade.",rules="Eleve, abaixe ou desloque o terreno, criando fossos, colinas e valas. A alteração é lenta e não causa dano direto, mas pode prender criaturas ou alterar seu caminho.")
@@ -3981,10 +4755,10 @@ private fun nextSpellBatch15(edition: String): List<LibrarySpell> {
             "Você convoca elementais menores que surgem em um espaço desocupado dentro do alcance.",
             area="Cubo de 3 m de lado.",
             rules="Escolha ar, terra, fogo ou água. Role 2d4 para determinar a quantidade de elementais de ND 1/2 ou inferior, 1d4 para ND 1 ou convoque um elemental de ND 2 ou inferior. O Mestre escolhe as criaturas. Elas desaparecem quando chegam a 0 PV ou quando a magia termina e obedecem a seus comandos verbais."),
-        s("5e-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (diamantes no valor mínimo de 25.000 PO, consumidos)","Instantânea","Clérigo, Druida",
+        s("5e-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (um pouco de água benta e diamantes no valor mínimo de 25.000 PO, consumidos)","Instantânea","Clérigo, Druida",
             "Você restaura à vida uma criatura morta há no máximo 200 anos, desde que ela não tenha morrido de velhice.",
             damage="O alvo retorna com todos os pontos de vida.",
-            rules="A alma precisa estar livre e disposta. A magia fecha ferimentos, neutraliza venenos, cura doenças e maldições não mágicas que afetavam a criatura ao morrer e restaura partes do corpo perdidas. Se não houver corpo, você pode criar um novo."),
+            rules="A alma precisa estar livre e disposta. A magia fecha todos os ferimentos, neutraliza venenos, cura todas as doenças e remove quaisquer maldições que afetavam a criatura ao morrer. Substitui órgãos e membros danificados ou ausentes e, se a criatura era Morta-Viva, restaura sua forma não-morta-viva. Se o corpo original não existir, você deve pronunciar o nome da criatura; ela surge em um espaço desocupado à sua escolha a até 3 m de você."),
         s("5e-santuario-privado","Santuário Particular",4,"Abjuração","10 minutos","36 m","V, S, M (folha fina de chumbo, vidro opaco, algodão ou tecido e pó de crisólita)","24 horas","Mago",
             "Você protege uma área contra espionagem mágica e determinadas formas de percepção.",
             area="Cubo de até 30 m de lado.",
@@ -4152,19 +4926,19 @@ private fun nextSpellBatch17(edition: String): List<LibrarySpell> {
             damage="6d8 de dano radiante.",
             save="Constituição; falha: dano total e condição Cego até o início do seu próximo turno. Sucesso: metade do dano.",
             rules="Enquanto a magia durar, você pode usar uma ação Mágica para criar outra linha radiante. Um ponto de luz acima de você emite Luz Plena em um raio de 9 m e Penumbra por mais 9 m; essa luz é considerada luz solar."),
-        s("55-telecinese","Telecinese",5,"Transmutação","1 ação","18 m","V, S","Concentração, até 10 minutos","Feiticeiro, Mago",
-            "Você manipula criaturas ou objetos à distância usando a força da mente. Pode erguer e deslocar alvos, mantê-los suspensos ou exercer pressão contínua sobre eles, ajustando a força e o controle conforme o peso e a resistência do que deseja mover.",
-            save="Força; criaturas ou objetos vestidos/carregados podem resistir.",
-            rules="Ao conjurar e como ação Mágica em turnos posteriores, escolha uma criatura ou objeto Enorme ou menor visível no alcance. Criatura: em falha no teste de Força, mova-a até 9 m em qualquer direção; ela fica Contida até o fim do seu próximo turno e, se suspensa no ar, cai ao fim desse turno salvo se falhar novamente. Objeto não vestido nem carregado move-se automaticamente até 9 m; objeto vestido ou carregado exige teste de Força do portador. Ao trocar de alvo, o efeito anterior termina."),
+        s("55-telecinese", "Telecinese", 5, "Transmutação", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
+            "Você move ou manipula criaturas e objetos à distância usando apenas a força do pensamento.",
+            save = "Força para criaturas ou objetos vestidos/carregados.",
+            rules = "Quando conjura a magia e, nos turnos seguintes, como Ação Mágica, escolha uma criatura ou objeto Enorme ou menor que possa ver no alcance. Pode afetar o mesmo alvo a cada rodada ou escolher outro; ao trocar de alvo, o efeito anterior termina. Criatura: o alvo faz um teste de resistência de Força; em falha, você o move até 9 m em qualquer direção dentro do alcance, ele fica Contido até o fim do seu próximo turno e, se for erguido no ar, permanece suspenso. Ele cai ao fim do seu próximo turno, a menos que você use esta opção nele novamente e ele falhe no teste. Objeto: um objeto não vestido nem carregado é movido automaticamente até 9 m. Se estiver vestido ou carregado, o portador faz um teste de Força; em falha, você puxa o objeto e o move até 9 m. Você também pode exercer controle preciso, como manipular uma ferramenta simples, abrir uma porta ou recipiente, guardar ou retirar um objeto de um recipiente aberto ou despejar o conteúdo de um frasco."),
         s("55-muralha-forca","Muralha de Força",5,"Evocação","1 ação","36 m","V, S, M (fragmento de vidro)","Concentração, até 10 minutos","Mago",
             "Uma parede invisível de força surge em uma orientação escolhida.",
             area="Domo ou esfera de até 3 m de raio, ou superfície plana com dez painéis contíguos de 3 m × 3 m.",
             rules="A parede tem 6 mm de espessura. Se surgir atravessando o espaço de uma criatura, ela é empurrada para um dos lados, à sua escolha. Nada atravessa fisicamente a parede; ela é imune a dano e não pode ser dissipada por Dissipar Magia. Desintegrar destrói a parede instantaneamente. Ela também se estende ao Plano Etéreo e bloqueia passagem etérea."),
-        s("55-muralha-pedra","Muralha de Pedra",5,"Evocação","1 ação","36 m","V, S, M (cubo de granito)","Concentração, até 10 minutos","Druida, Feiticeiro, Mago",
-            "Uma muralha não mágica de pedra sólida surge em uma forma escolhida.",
-            area="Dez painéis contíguos de 3 m × 3 m e 15 cm de espessura; alternativamente, painéis de 3 m × 6 m com 7,5 cm de espessura.",
-            save="Destreza; sucesso: a criatura cercada pode usar a Reação para mover-se até seu deslocamento e escapar do fechamento.",
-            rules="A parede deve fundir-se a pedra existente para receber suporte, mas pode formar pontes e rampas. Criaturas no espaço da parede são empurradas para um dos lados, à sua escolha. Cada painel tem CA 15, 30 PV por 2,5 cm de espessura e Imunidade a dano de veneno e psíquico. Mantida a Concentração por toda a duração, a parede torna-se permanente e não pode ser dissipada."),
+        s("55-muralha-pedra", "Muralha de Pedra", 5, "Evocação", "1 ação", "36 m", "V, S, M (um cubo de granito)", "Concentração, até 10 minutos", "Druida, Feiticeiro, Mago",
+            "Uma muralha não mágica de pedra sólida surge em um ponto escolhido no alcance, formada por painéis contíguos que podem ser moldados.",
+            area = "Dez painéis contíguos de 3 m × 3 m e 15 cm de espessura; alternativamente, painéis de 3 m × 6 m com 7,5 cm de espessura.",
+            save = "Destreza; se obtiver sucesso ao ficar completamente cercada, a criatura pode usar a Reação para se mover até seu deslocamento e sair do cerco.",
+            rules = "Se a muralha cortar o espaço de uma criatura quando surgir, ela é empurrada para um dos lados, à sua escolha. Se uma criatura ficar cercada por todos os lados pela muralha ou pela muralha e outra superfície sólida, pode fazer o teste de Destreza; em sucesso, usa a Reação para se mover até seu deslocamento e deixar o cerco. A muralha pode ter qualquer forma, não precisa ser vertical nem repousar sobre uma fundação firme, mas deve fundir-se e ser sustentada solidamente por pedra existente; pode formar pontes ou rampas. Se criar um vão maior que 6 m, reduza pela metade o tamanho dos painéis para criar apoios. Você pode moldar ameias simples. Cada painel tem CA 15, 30 PV por 2,5 cm de espessura e Imunidade a dano venenoso e psíquico. Um painel reduzido a 0 PV é destruído e pode causar o colapso dos painéis conectados, a critério do Mestre. Se mantiver a Concentração durante toda a duração, a muralha torna-se permanente e não pode ser dissipada."),
         s("55-mudanca-plano","Transição Planar",7,"Conjuração","1 ação","Toque","V, S, M (haste metálica bifurcada de pelo menos 250 PO, sintonizada a um plano)","Instantânea","Clérigo, Druida, Feiticeiro, Bruxo, Mago",
             "Você e um grupo voluntário atravessam para outro plano de existência.",
             area="Você e até oito criaturas voluntárias que deem as mãos em círculo.",
@@ -4371,37 +5145,15 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("55-nublar", "Nublar", 2, "Ilusão", "1 ação", "Pessoal", "V", "Concentração, até 1 minuto", "Feiticeiro, Mago",
             "Sua imagem se torna instável e difícil de acompanhar, fazendo ataques parecerem atravessar uma silhueta imprecisa.",
             rules = "Ataques contra você têm Desvantagem. Uma criatura que não dependa da visão ou consiga perceber ilusões ignora esse benefício."),
-        s("55-clarividencia", "Clarividência", 3, "Adivinhação", "10 minutos", "1,6 km", "V, S, M (um foco de pelo menos 100 PO)", "Concentração, até 10 minutos", "Bardo, Clérigo, Feiticeiro, Mago",
-            "Você cria um sensor invisível em um local conhecido ou evidente dentro do alcance e recebe informações sensoriais daquele ponto.",
-            rules = "Escolha visão ou audição ao conjurar. O sensor pode ser percebido por uma criatura que o veja ou detecte."),
-                s("55-conjurar-animais", "Conjurar Animais", 3, "Conjuração", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos", "Druida, Patrulheiro",
-            "Espíritos da natureza surgem como uma matilha espectral e intangível de animais em um espaço desocupado que você possa ver dentro do alcance.",
-            area = "Matilha Grande em espaço desocupado dentro do alcance.",
-            damage = "3d10 de dano cortante.",
-            save = "Destreza; falha: dano total.",
-            rules = "Quando você se move em seu turno, também pode mover a matilha até 9 m para um espaço desocupado que possa ver. Quando a matilha se move para até 3 m de uma criatura que você possa ver, ou quando uma criatura visível entra em um espaço a até 3 m dela ou termina o turno ali, você pode forçar o teste de Destreza. Cada criatura só faz o teste uma vez por turno. Você tem Vantagem em testes de resistência de Força enquanto estiver a até 1,5 m da matilha.",
-            up = "+1d10 de dano por nível do espaço acima do 3º."),
         s("55-convocar-relampagos", "Convocar Relâmpagos", 3, "Conjuração", "1 ação", "36 m", "V, S", "Concentração, até 10 minutos", "Druida",
             "Uma nuvem de tempestade surge acima de você e descarrega relâmpagos contra pontos escolhidos na área.",
             area = "Cilindro de 18 m de altura e 18 m de raio", damage = "Dano elétrico conforme o espaço usado",
             save = "Destreza; sucesso reduz o dano à metade.",
             rules = "Você pode usar uma ação em turnos posteriores para invocar outro relâmpago enquanto mantiver a Concentração."),
-        s("55-piscar", "Piscar", 3, "Transmutação", "1 ação", "Pessoal", "V, S", "1 minuto", "Feiticeiro, Mago",
-            "Você oscila entre o Plano Material e o Plano Etéreo, desaparecendo e reaparecendo de forma imprevisível.",
-            rules = "Ao fim de cada turno, role 1d20. Com 11 ou mais, você desaparece até o início do próximo turno e retorna em espaço desocupado próximo."),
         s("55-rogar-maldicao", "Rogar Maldição", 3, "Necromancia", "1 ação", "Toque", "V, S", "Concentração, até 1 minuto", "Bardo, Clérigo, Mago",
             "Você toca uma criatura e a submete a uma maldição que enfraquece uma de suas capacidades.",
             save = "Sabedoria; sucesso evita a maldição.",
             rules = "Escolha o efeito da maldição conforme a descrição da magia. A maldição exige Concentração nesta versão resumida."),
-        s("55-tempestade-granizo", "Tempestade de Granizo", 3, "Conjuração", "1 ação", "45 m", "V, S, M (uma pitada de poeira e algumas gotas de água)", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
-            "Uma tempestade de chuva congelante e granizo atinge uma área, obscurecendo a visão e dificultando o deslocamento.",
-            area = "Cilindro de 6 m de raio e 6 m de altura", damage = "5d6 de dano de concussão na conjuração",
-            save = "Destreza; sucesso reduz o dano inicial à metade.",
-            rules = "A área torna-se terreno difícil e as criaturas podem cair ao chão. A magia exige Concentração."),
-        s("55-banimento", "Banimento", 4, "Abjuração", "1 ação", "18 m", "V, S, M (um item desagradável ao alvo)", "Concentração, até 1 minuto", "Clérigo, Paladino, Feiticeiro, Bruxo, Mago",
-            "Você tenta expulsar uma criatura para outro plano de existência, removendo-a temporariamente do combate.",
-            save = "Carisma; falha: o alvo desaparece.",
-            rules = "Se o alvo for nativo de outro plano, pode ser enviado para lá. Se for nativo do plano atual, retorna quando a magia termina."),
         s("55-malogro", "Malogro", 4, "Necromancia", "1 ação", "9 m", "V, S", "Instantânea", "Druida, Feiticeiro, Bruxo, Mago",
             "Energia necrótica drena a vitalidade de uma criatura que você possa ver.",
             damage = "8d8 de dano necrótico; plantas e criaturas vegetais sofrem efeito ampliado.",
@@ -4410,29 +5162,13 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("55-movimentacao-livre", "Movimentação Livre", 4, "Abjuração", "1 ação", "Toque", "V, S, M (uma tira de couro)", "1 hora", "Bardo, Clérigo, Druida, Patrulheiro",
             "Você toca uma criatura e a protege de efeitos que restringem seus movimentos.",
             rules = "O alvo ignora terreno difícil não mágico e tem benefícios contra efeitos que o paralisem, restrinjam ou reduzam seu deslocamento. A magia também permite mover-se e atacar normalmente debaixo d'água."),
-                s("55-tentaculos-negros", "Tentáculos Negros", 4, "Conjuração", "1 ação", "27 m", "V, S, M (um tentáculo de polvo ou lula)", "Concentração, até 1 minuto", "Mago",
-            "Tentáculos negros cobrem o solo e agarram criaturas numa área.",
-            area = "Quadrado de 6 m de lado.",
-            damage = "3d6 de dano contundente quando a criatura falha no teste de resistência.",
-            save = "Força; falha: sofre dano e fica Contida.",
-            rules = "A área é Terreno Difícil. Cada criatura na área faz o teste quando a magia surge, ao entrar nela ou ao terminar o turno nela; cada criatura só faz esse teste uma vez por turno. Em falha, sofre 3d6 de dano contundente e fica Contida até a magia terminar. Uma criatura Contida pode usar uma ação para fazer um teste de Força (Atletismo) contra sua CD de magia e encerrar a condição em sucesso."),
                 s("55-compulsao", "Compulsão", 4, "Encantamento", "1 ação", "9 m", "V, S", "Concentração, até 1 minuto", "Bardo",
             "Você encanta criaturas visíveis à sua escolha dentro do alcance e as conduz em uma direção.",
             save = "Sabedoria; falha: condição Enfeitiçado.",
             rules = "Enquanto a magia durar, você pode usar uma ação bônus para indicar uma direção horizontal em relação a você. Cada alvo Enfeitiçado deve usar o máximo possível do próprio deslocamento no próximo turno para seguir essa direção pelo caminho mais seguro. Depois de se mover assim, o alvo repete o teste de Sabedoria; em sucesso, a magia termina para ele."),
-        s("55-comunhao", "Comunhão", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S, M (incenso e água benta)", "1 minuto", "Clérigo",
-            "Você entra em contato com sua divindade ou intermediário divino e faz perguntas que podem ser respondidas com sim ou não.",
-            rules = "Você pode fazer até três perguntas. A entidade responde corretamente dentro do conhecimento que possui."),
         s("55-comunhao-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta ao ambiente natural para obter informações sobre o território ao redor.",
             rules = "Recebe conhecimento sobre terrenos, corpos d'água, plantas, animais, povos e influências sobrenaturais relevantes na região."),
-                s("55-conjurar-elemental", "Conjurar Elemental", 5, "Conjuração", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos", "Druida, Mago",
-            "Você conjura um espírito Grande e intangível dos Planos Elementais em um espaço desocupado dentro do alcance. Escolha ar (Elétrico), terra (Trovejante), fogo (Fogo) ou água (Frio); o elemento determina o tipo de dano.",
-            area = "Espírito Grande em um espaço desocupado dentro do alcance.",
-            damage = "8d8 de dano do tipo escolhido; 4d8 em testes repetidos que falham.",
-            save = "Destreza; falha: dano total e condição Contido. Sucesso: não fica Contido e não sofre dano.",
-            rules = "Quando uma criatura que você possa ver entra no espaço do espírito ou começa o turno a até 1,5 m dele, você pode forçá-la a fazer o teste, desde que o espírito não esteja contendo outra criatura. Em falha, sofre 8d8 e fica Contida até a magia terminar. No início de cada um dos turnos da criatura Contida, ela repete o teste; em falha, sofre 4d8 adicionais, e em sucesso deixa de ficar Contida.",
-            up = "+2d8 de dano por nível do espaço acima do 5º."),
         s("55-contato-extraplanar", "Contato Extraplanar", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V", "1 minuto", "Bruxo, Mago",
             "Você estabelece contato mental com uma entidade de outro plano para obter conhecimento especializado.",
             save = "Inteligência; falha pode causar dano psíquico e impedir novas conjurações temporariamente.",
@@ -4444,9 +5180,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             "Você tenta paralisar uma criatura que consiga ver dentro do alcance.",
             save = "Sabedoria; falha: condição Paralisado.",
             rules = "O alvo repete o teste de resistência ao final de cada turno, encerrando o efeito em caso de sucesso."),
-        s("55-muralha-pedra", "Muralha de Pedra", 5, "Evocação", "1 ação", "36 m", "V, S, M (um pequeno bloco de granito)", "Concentração, até 10 minutos", "Druida, Feiticeiro, Mago",
-            "Uma muralha de pedra sólida surge em um ponto escolhido, podendo ser formada por painéis conectados.",
-            area = "Até dez painéis de pedra", rules = "A muralha pode ser moldada para criar barreiras, pontes ou rampas. Se mantida durante toda a duração, torna-se permanente."),
                 s("55-nevoa-mortal", "Névoa Mortal", 5, "Conjuração", "1 ação", "36 m", "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
             "Você cria uma esfera de névoa amarelo-esverdeada tóxica que obscurece a visão e se desloca lentamente.",
             area = "Esfera de 6 m de raio",
@@ -4457,9 +5190,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("55-reviver-mortos", "Reviver os Mortos", 5, "Necromancia", "1 hora", "Toque", "V, S, M (um diamante de 500 PO, consumido)", "Instantânea", "Bardo, Clérigo, Paladino",
             "Você devolve a vida a uma criatura morta recentemente, desde que seu corpo esteja disponível.",
             rules = "A magia não pode restaurar criaturas mortas há mais de dez dias e não restaura membros ausentes."),
-        s("55-telecinese", "Telecinese", 5, "Transmutação", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
-            "Você move criaturas ou objetos à distância usando apenas a força da mente.",
-            rules = "Você pode mover um objeto, agarrar uma criatura ou disputar o controle de um objeto carregado. O alvo pode resistir conforme a modalidade escolhida."),
         s("55-circulo-morte", "Círculo da Morte", 6, "Necromancia", "1 ação", "45 m", "V, S, M (pó de pérola negra no valor de pelo menos 500 PO)", "Instantânea", "Feiticeiro, Bruxo, Mago",
             "Energia necrótica se expande a partir de um ponto escolhido e atinge todas as criaturas em uma grande esfera.",
             area = "Esfera de 18 m de raio centrada em um ponto no alcance", damage = "8d8 de dano necrótico",
@@ -4471,12 +5201,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             damage = "10d8 de dano elétrico", save = "Destreza; sucesso reduz o dano à metade.",
             rules = "Após atingir o primeiro alvo, o raio pode saltar para até três criaturas adicionais dentro da distância indicada.",
             up = "+1 alvo adicional por nível do espaço acima do 6º."),
-                s("55-desintegrar", "Desintegrar", 6, "Transmutação", "1 ação", "18 m", "V, S, M (pedra-ímã e pó)", "Instantânea", "Feiticeiro, Mago",
-            "Você dispara um raio verde contra uma criatura, objeto não mágico ou criação de força mágica.",
-            damage = "10d6 + 40 de dano de força.",
-            save = "Destreza; falha: dano total. Sucesso: nenhum dano.",
-            rules = "Uma criatura faz teste de Destreza. Se o dano reduzir seus PV a 0, ela e tudo que veste ou carrega que não seja mágico são desintegrados em pó cinzento; só pode ser restaurada por Ressurreição Verdadeira ou Desejo. Um objeto não mágico Grande ou menor ou uma criação de força mágica é desintegrado automaticamente. Se o objeto for Enorme ou maior, a magia desintegra apenas uma porção de 3 m cúbicos.",
-            up = "+3d6 de dano por nível do espaço acima do 6º."),
                 s("55-globo-invulnerabilidade", "Globo de Invulnerabilidade", 6, "Abjuração", "1 ação", "Pessoal", "V, S, M (uma conta de vidro)", "Concentração, até 1 minuto", "Feiticeiro, Mago",
             "Uma barreira imóvel e cintilante surge ao seu redor e protege a área contra magias de círculo inferior.",
             area = "Emanação de 3 m centrada em você.",
@@ -4486,11 +5210,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             "Energia necrótica atravessa o corpo de uma criatura, podendo matá-la instantaneamente.",
             damage = "7d8 + 30 de dano necrótico", save = "Constituição; sucesso reduz o dano à metade.",
             rules = "Um humanoide morto por esta magia pode erguer-se posteriormente como zumbi sob seu controle."),
-                s("55-inverter-gravidade", "Inverter a Gravidade", 7, "Transmutação", "1 ação", "30 m", "V, S, M (pedra-ímã e limalha de ferro)", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
-            "A gravidade se inverte em um cilindro, fazendo criaturas e objetos desancorados caírem para cima.",
-            area = "Cilindro de 15 m de raio e 30 m de altura.",
-            save = "Destreza; sucesso: agarra um objeto fixo ao alcance e evita a queda para cima.",
-            rules = "Criaturas e objetos na área que não estejam ancorados ao chão caem para cima até o topo do cilindro. Ao encontrar teto ou objeto ancorado, atingem-no como em uma queda normal. Se alcançarem o topo sem atingir nada, ficam suspensos até a magia terminar; quando ela termina, caem para baixo."),
                 s("55-jaula-forca", "Jaula de Força", 7, "Evocação", "1 ação", "30 m", "V, S, M (pó de rubi no valor de 1.500 PO ou mais, consumido)", "1 hora", "Bardo, Bruxo, Mago",
             "Uma prisão invisível e imóvel de força mágica surge ao redor de uma área escolhida dentro do alcance; você escolhe formato de jaula ou caixa sólida.",
             area = "Jaula: cubo de até 6 m de lado, com barras de 1,3 cm separadas por 1,3 cm. Caixa sólida: cubo de até 3 m de lado.",
@@ -4501,30 +5220,10 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             damage = "7d10 de dano de fogo.",
             save = "Destreza; falha: dano total. Sucesso: metade do dano.",
             rules = "Cada criatura na área faz o teste de resistência. Objetos inflamáveis na área que não estejam sendo vestidos ou carregados começam a queimar."),
-                        s("55-dominar-monstro", "Dominar Monstro", 8, "Encantamento", "1 ação", "18 m", "V, S", "Concentração, até 1 hora", "Bardo, Feiticeiro, Bruxo, Mago",
-            "Você tenta enfeitiçar uma criatura que possa ver dentro do alcance.",
-            save = "Sabedoria; o alvo tem Vantagem se você ou seus aliados estiverem lutando contra ele.",
-            rules = "Em falha, o alvo fica Enfeitiçado. Sempre que sofrer dano, repete o teste de resistência, encerrando a magia em sucesso. Enquanto vocês estiverem no mesmo plano, você mantém um elo telepático. No seu turno, pode usar esse elo para emitir comandos sem gastar ação; o alvo faz o melhor possível para obedecer em seu turno. Se concluir uma ordem e não receber outra, age e se move como quiser, priorizando a própria proteção. Você pode comandar o alvo a usar uma Reação, mas também deve gastar sua própria Reação para isso.",
-            up = "Com espaço de 9º círculo, a Concentração pode durar até 8 horas."),
-        s("55-nuvem-incendiaria", "Nuvem Incendiária", 8, "Conjuração", "1 ação", "45 m", "V, S", "Concentração, até 1 minuto", "Feiticeiro, Mago",
-            "Uma nuvem de fumaça ardente e brasas ocupa uma área e causa queimaduras a criaturas próximas.",
-            area = "Esfera de 6 m de raio", damage = "10d8 de dano de fogo",
-            save = "Destreza; sucesso reduz o dano à metade.",
-            rules = "A nuvem obscurece fortemente a visão e pode ser movida pelo conjurador com uma ação bônus."),
                 s("55-palavra-poder-atordoar", "Palavra de Poder: Atordoar", 8, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo, Bruxo, Feiticeiro, Mago",
             "Você profere uma palavra de poder que sobrecarrega a mente de uma criatura.",
             save = "Constituição; a criatura Atordoada repete o teste ao final de cada turno, encerrando a condição em sucesso.",
             rules = "Se o alvo tiver 150 PV ou menos, fica Atordoado. Se tiver mais de 150 PV, seu deslocamento se torna 0 até o início do seu próximo turno."),
-        s("55-explosao-solar", "Explosão Solar", 8, "Evocação", "1 ação", "45 m", "V, S, M (fogo e um pedaço de pedra solar)", "Instantânea", "Clérigo, Druida, Feiticeiro, Mago",
-            "Uma luz solar intensa explode em uma área, queimando criaturas e cegando as que não resistirem.",
-            area = "Esfera de 18 m de raio", damage = "12d6 de dano radiante",
-            save = "Constituição; sucesso reduz o dano à metade e evita a cegueira.",
-            rules = "Criaturas que falham também ficam cegas por 1 minuto e repetem o teste ao final de cada turno."),
-                s("55-terremoto", "Terremoto", 8, "Transmutação", "1 ação", "150 m", "V, S, M (uma pedra fraturada)", "Concentração, até 1 minuto", "Clérigo, Druida, Feiticeiro",
-            "Você provoca um tremor violento no solo em um círculo centrado em um ponto no chão que possa ver.",
-            area = "Círculo de 30 m de raio; o solo torna-se Terreno Difícil.",
-            save = "Destreza; falha: Caído e Concentração interrompida.",
-            rules = "Quando conjura a magia e ao final de cada um dos seus turnos, cada criatura no chão na área faz o teste; em falha, fica Caída e perde a Concentração. No fim do turno em que conjura, abrem-se 1d6 fissuras em locais escolhidos por você, que não podem ficar sob estruturas. Cada fissura tem profundidade de 1d10 × 3 m, largura de 3 m e atravessa de uma borda da área à outra; criaturas no espaço da fissura fazem teste de Destreza ou caem nela. Uma criatura que tenha sucesso acompanha a borda enquanto ela se abre. Estruturas em contato com o solo sofrem 50 de dano contundente quando a magia é conjurada e no final de cada um dos seus turnos; ao chegar a 0 PV, desabam. Criaturas a até metade da altura da estrutura que desaba fazem teste de Destreza; em falha sofrem 12d6 contundente, ficam Caídas e Soterradas, precisando usar uma ação e superar Força (Atletismo) CD 20 para escapar. Em sucesso, sofrem metade do dano."),
         s("55-chuva-meteoros", "Chuva de Meteoros", 9, "Evocação", "1 ação", "1,6 km", "V, S", "Instantânea", "Feiticeiro, Mago",
             "Quatro meteoros flamejantes caem do céu e explodem em uma região escolhida.",
             area = "Quatro esferas de 12 m de raio", damage = "20d6 de fogo + 20d6 de concussão",
@@ -4562,21 +5261,12 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-nublar", "Nublar", 2, "Ilusão", "1 ação", "Pessoal", "V", "Concentração, até 1 minuto", "Feiticeiro, Mago",
             "Sua imagem se torna instável e difícil de acompanhar, fazendo ataques parecerem atravessar uma silhueta imprecisa.",
             rules = "Ataques contra você têm Desvantagem. Uma criatura que não dependa da visão ou consiga perceber ilusões ignora esse benefício."),
-        s("5e-clarividencia", "Clarividência", 3, "Adivinhação", "10 minutos", "1,6 km", "V, S, M (um foco de pelo menos 100 PO)", "Concentração, até 10 minutos", "Bardo, Clérigo, Feiticeiro, Mago",
-            "Você cria um sensor invisível em um local conhecido ou evidente e recebe informações sensoriais daquele ponto.",
-            rules = "Escolha visão ou audição ao conjurar. O sensor pode ser percebido por criaturas que consigam detectá-lo."),
-        s("5e-conjurar-animais", "Conjurar Animais", 3, "Conjuração", "1 ação", "18 m", "V, S", "Concentração, até 1 hora", "Druida, Patrulheiro",
-            "Você invoca espíritos que assumem formas animais e lutam ao seu lado.",
-            rules = "As criaturas conjuradas surgem em espaços desocupados que você possa ver e obedecem aos seus comandos verbais."),
         s("5e-convocar-relampagos", "Convocar Relâmpagos", 3, "Conjuração", "1 ação", "36 m", "V, S", "Concentração, até 10 minutos", "Druida",
             "Uma nuvem de tempestade aparece acima de você e descarrega relâmpagos em pontos escolhidos.",
             area = "Cilindro de 18 m de altura e 18 m de raio", damage = "3d10 de dano elétrico",
             save = "Destreza; sucesso reduz o dano à metade.",
             rules = "Você pode usar uma ação em turnos posteriores para invocar outro relâmpago enquanto mantiver a Concentração.",
             up = "+1d10 de dano por nível do espaço acima do 3º."),
-        s("5e-piscar", "Piscar", 3, "Transmutação", "1 ação", "Pessoal", "V, S", "1 minuto", "Feiticeiro, Mago",
-            "Você oscila entre o Plano Material e o Plano Etéreo, desaparecendo e reaparecendo de forma imprevisível.",
-            rules = "Ao fim de cada turno, role 1d20. Com 11 ou mais, você desaparece até o início do próximo turno e retorna em espaço desocupado próximo."),
         s("5e-rogar-maldicao", "Rogar Maldição", 3, "Necromancia", "1 ação", "Toque", "V, S", "Concentração, até 1 minuto", "Bardo, Clérigo, Mago",
             "Você toca uma criatura e a submete a uma maldição que enfraquece uma de suas capacidades.",
             save = "Sabedoria; sucesso evita o efeito.",
@@ -4591,10 +5281,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             area = "Esfera de 4,5 m de raio", damage = "3d8 de dano radiante ou necrótico",
             save = "Sabedoria; sucesso reduz o dano à metade.",
             rules = "A área ao redor de você é terreno difícil para criaturas hostis."),
-        s("5e-banimento", "Banimento", 4, "Abjuração", "1 ação", "18 m", "V, S, M (um item desagradável ao alvo)", "Concentração, até 1 minuto", "Clérigo, Paladino, Feiticeiro, Bruxo, Mago",
-            "Você tenta expulsar uma criatura para outro plano de existência, removendo-a temporariamente do combate.",
-            save = "Carisma; falha: o alvo desaparece.",
-            rules = "Se o alvo for nativo de outro plano, pode ser enviado para lá. Se for nativo do plano atual, retorna quando a magia termina."),
         s("5e-malogro", "Malogro", 4, "Necromancia", "1 ação", "9 m", "V, S", "Instantânea", "Druida, Feiticeiro, Bruxo, Mago",
             "Energia necrótica drena a vitalidade de uma criatura que você possa ver.",
             damage = "8d8 de dano necrótico", save = "Constituição; sucesso reduz o dano à metade.",
@@ -4606,11 +5292,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-movimentacao-livre", "Movimentação Livre", 4, "Abjuração", "1 ação", "Toque", "V, S, M (uma tira de couro)", "1 hora", "Bardo, Clérigo, Druida, Patrulheiro",
             "Você protege uma criatura contra efeitos que prendem, paralisam ou reduzem seu deslocamento.",
             rules = "O alvo ignora terreno difícil não mágico e pode se mover e atacar normalmente debaixo d'água."),
-        s("5e-tentaculos-negros", "Tentáculos Negros", 4, "Conjuração", "1 ação", "27 m", "V, S, M (um tentáculo de polvo ou lula)", "Concentração, até 1 minuto", "Mago",
-            "Tentáculos negros surgem em uma área, agarrando e esmagando criaturas.",
-            area = "Quadrado de 6 m", damage = "3d6 de dano de concussão por turno",
-            save = "Destreza; falha: condição Impedido.",
-            rules = "A área é terreno difícil. Uma criatura impedida pode usar sua ação para tentar escapar."),
         s("5e-dominar-besta", "Dominar Besta", 4, "Encantamento", "1 ação", "18 m", "V, S", "Concentração, até 1 minuto", "Druida, Feiticeiro",
             "Você tenta controlar mentalmente uma besta que possa ver.",
             save = "Sabedoria; falha: condição Enfeitiçado e controle mental.",
@@ -4618,36 +5299,16 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-moldar-rochas", "Moldar Rochas", 4, "Transmutação", "1 ação", "Toque", "V, S, M (argila macia)", "Instantânea", "Clérigo, Druida, Mago",
             "Você molda um bloco de pedra em qualquer forma que se adapte ao material e ao volume disponíveis.",
             rules = "Pode criar uma abertura, fechar uma passagem, formar degraus ou transformar a superfície em relevo, sem criar objetos de mecanismo complexo."),
-        s("5e-compulsao", "Compulsão", 4, "Encantamento", "1 ação", "9 m", "V, S", "Concentração, até 1 minuto", "Bardo",
-            "Você emite uma ordem que influencia o comportamento de criaturas que possam ouvir e compreender você.",
-            save = "Sabedoria; sucesso evita o efeito.",
-            rules = "As criaturas afetadas usam seu movimento para seguir a direção indicada por você em cada turno."),
-        s("5e-animar-objetos", "Animar Objetos", 5, "Transmutação", "1 ação", "36 m", "V, S", "Concentração, até 1 minuto", "Bardo, Feiticeiro, Mago",
-            "Você anima objetos não mágicos desocupados e os transforma em criaturas sob seu comando.",
-            rules = "Escolha até dez objetos de tamanho apropriado. Como ação bônus, você pode comandar qualquer quantidade deles."),
-        s("5e-comunhao", "Comunhão", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S, M (incenso e água benta)", "1 minuto", "Clérigo",
-            "Você consulta sua divindade ou um intermediário divino, fazendo perguntas que podem ser respondidas com sim ou não.",
-            rules = "Você pode fazer até três perguntas. A entidade responde dentro do conhecimento que possui."),
         s("5e-comunhao-natureza", "Comunhão com a Natureza", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V, S", "Instantânea", "Druida, Patrulheiro",
             "Você se conecta ao ambiente natural e obtém conhecimento sobre a região ao redor.",
             rules = "A magia revela informações sobre terrenos, corpos d'água, plantas, animais, povos e influências sobrenaturais relevantes."),
-        s("5e-conjurar-elemental", "Conjurar Elemental", 5, "Conjuração", "1 minuto", "27 m", "V, S, M (ar, água, fogo ou terra)", "Concentração, até 1 hora", "Druida, Mago",
-            "Você invoca um espírito elemental que assume uma forma física e luta ao seu lado.",
-            rules = "A criatura obedece aos seus comandos verbais e age conforme seu perfil de elemental."),
         s("5e-contato-extraplanar", "Contato Extraplanar", 5, "Adivinhação", "1 minuto (ritual)", "Pessoal", "V", "1 minuto", "Bruxo, Mago",
             "Você estabelece contato mental com uma entidade de outro plano para obter conhecimento especializado.",
             save = "Inteligência; falha pode causar dano psíquico e impedir novas conjurações temporariamente.",
             rules = "Faça até cinco perguntas. As respostas são curtas e podem ser enigmáticas."),
-        s("5e-imobilizar-monstro", "Imobilizar Monstro", 5, "Encantamento", "1 ação", "27 m", "V, S, M (uma pequena peça reta de ferro)", "Concentração, até 1 minuto", "Bardo, Bruxo, Feiticeiro, Mago",
-            "Você tenta paralisar uma criatura que consiga ver dentro do alcance.",
-            save = "Sabedoria; falha: condição Paralisado.",
-            rules = "O alvo repete o teste ao final de cada turno, encerrando a magia em caso de sucesso."),
         s("5e-muralha-energia", "Muralha de Energia", 5, "Evocação", "1 ação", "36 m", "V, S, M (um fragmento de vidro)", "Concentração, até 10 minutos", "Mago",
             "Uma barreira invisível e indestrutível de força surge em uma orientação escolhida por você.",
             rules = "A muralha pode formar painéis, uma cúpula ou uma esfera. Nada físico atravessa a barreira, que também se estende ao Plano Etéreo."),
-        s("5e-muralha-pedra", "Muralha de Pedra", 5, "Evocação", "1 ação", "36 m", "V, S, M (um pequeno bloco de granito)", "Concentração, até 10 minutos", "Druida, Feiticeiro, Mago",
-            "Uma muralha de pedra sólida surge em um ponto escolhido, podendo ser formada por painéis conectados.",
-            area = "Até dez painéis de pedra", rules = "Pode ser moldada para criar barreiras, pontes ou rampas. Se mantida durante toda a duração, torna-se permanente."),
         s("5e-nevoa-mortal", "Névoa Mortal", 5, "Conjuração", "1 ação", "36 m", "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
             "Você cria uma nuvem tóxica que se espalha pelo ambiente e envenena criaturas que permanecem nela.",
             area = "Esfera de 6 m de raio", damage = "5d8 de dano de veneno por turno",
@@ -4656,9 +5317,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-reviver-mortos", "Reviver os Mortos", 5, "Necromancia", "1 hora", "Toque", "V, S, M (um diamante de 500 PO, consumido)", "Instantânea", "Bardo, Clérigo, Paladino",
             "Você devolve a vida a uma criatura morta recentemente, desde que seu corpo esteja disponível.",
             rules = "A magia não pode restaurar criaturas mortas há mais de dez dias e não restaura membros ausentes."),
-        s("5e-telecinese", "Telecinésia", 5, "Transmutação", "1 ação", "18 m", "V, S", "Concentração, até 10 minutos", "Feiticeiro, Mago",
-            "Você move criaturas ou objetos à distância usando apenas a força da mente.",
-            rules = "Você pode mover um objeto, agarrar uma criatura ou disputar o controle de um objeto carregado."),
         s("5e-criar-mortos-vivos", "Criar Mortos-Vivos", 6, "Necromancia", "1 minuto", "3 m", "V, S, M (um pote de argila com água salgada e ônix negro)", "Instantânea", "Clérigo, Bruxo, Mago",
             "Você transforma cadáveres em servos mortos-vivos que obedecem aos seus comandos.",
             rules = "O tipo e a quantidade de mortos-vivos dependem do círculo do espaço de magia utilizado."),
@@ -4671,13 +5329,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             "Um raio salta de um alvo para outras criaturas próximas, atingindo vários inimigos com eletricidade.",
             damage = "10d8 de dano elétrico", save = "Destreza; sucesso reduz o dano à metade.",
             rules = "Após atingir o primeiro alvo, o raio pode saltar para até três criaturas adicionais dentro da distância indicada."),
-        s("5e-desintegrar", "Desintegrar", 6, "Transmutação", "1 ação", "18 m", "V, S, M (ímã e pó)", "Instantânea", "Feiticeiro, Mago",
-            "Um raio verde atinge uma criatura ou objeto e pode transformar a matéria em pó.",
-            damage = "10d6 + 40 de dano de força", save = "Destreza; sucesso evita o dano.",
-            rules = "Uma criatura reduzida a 0 PV pelo dano é desintegrada. O efeito também pode destruir objetos e barreiras conforme os limites da magia."),
-        s("5e-globo-invulnerabilidade", "Globo de Invulnerabilidade", 6, "Abjuração", "1 ação", "Pessoal", "V, S, M (uma conta de vidro)", "Concentração, até 1 minuto", "Feiticeiro, Mago",
-            "Uma esfera protetora surge ao seu redor e bloqueia efeitos mágicos de baixo círculo que tentem atravessá-la.",
-            area = "Esfera de 3 m de raio", rules = "Magias de 5º círculo ou inferior não atravessam a barreira. Magias de círculos superiores podem ultrapassá-la conforme a diferença de nível."),
         s("5e-dedo-morte", "Dedo da Morte", 7, "Necromancia", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Bruxo, Mago",
             "Energia necrótica atravessa o corpo de uma criatura, podendo matá-la instantaneamente.",
             damage = "7d8 + 30 de dano necrótico", save = "Constituição; sucesso reduz o dano à metade.",
@@ -4685,35 +5336,15 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-forma-eterea", "Forma Etérea", 7, "Transmutação", "1 ação", "Pessoal", "V, S", "Até 8 horas", "Bardo, Clérigo, Feiticeiro, Bruxo, Mago",
             "Você atravessa o Véu e passa ao Plano Etéreo, podendo mover-se por obstáculos do Plano Material.",
             rules = "Enquanto estiver no Plano Etéreo, você não pode afetar nem ser afetado por criaturas do Plano Material, salvo exceções da regra."),
-        s("5e-inverter-gravidade", "Inverter a Gravidade", 7, "Transmutação", "1 ação", "30 m", "V, S, M (ímã e limalha de ferro)", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
-            "A gravidade se inverte em uma área, fazendo criaturas e objetos caírem em direção ao teto.",
-            area = "Cilindro de 15 m de raio e 30 m de altura", save = "Destreza; sucesso permite agarrar uma superfície fixa.",
-            rules = "Criaturas e objetos sem apoio caem para cima e permanecem suspensos até a magia terminar ou encontrarem uma superfície."),
         s("5e-jaula-forca", "Jaula de Força", 7, "Evocação", "1 ação", "30 m", "V, S, M (pó de rubi no valor de 1.500 PO)", "1 hora", "Bardo, Bruxo, Mago",
             "Uma prisão invisível de força envolve uma área ou criatura, impedindo a passagem física e a fuga por meios comuns.",
             area = "Cubo de 6 m ou cela de 3 m", rules = "A barreira bloqueia matéria e magia de transporte e não pode ser danificada."),
-        s("5e-tempestade-fogo", "Tempestade de Fogo", 7, "Evocação", "1 ação", "45 m", "V, S", "Instantânea", "Clérigo, Druida, Feiticeiro",
-            "Colunas de chamas descem sobre uma grande área e incineram criaturas e objetos inflamáveis.",
-            area = "Área de até dez cubos de 3 m", damage = "7d10 de dano de fogo",
-            save = "Destreza; sucesso reduz o dano à metade."),
         s("5e-viagem-planar", "Viagem Planar", 7, "Conjuração", "1 ação", "Toque", "V, S, M (bastão metálico bifurcado)", "Instantânea", "Clérigo, Druida, Feiticeiro, Bruxo, Mago",
             "Você e criaturas voluntárias próximas são transportados para outro plano de existência.",
             rules = "O destino pode ser um plano específico ou um ponto de referência que você conheça. Um foco afinado ao plano pretendido é necessário."),
-        s("5e-dominar-monstro", "Dominar Monstro", 8, "Encantamento", "1 ação", "18 m", "V, S", "Concentração, até 1 hora", "Bardo, Feiticeiro, Bruxo, Mago",
-            "Você tenta assumir o controle mental de uma criatura que consiga ver.",
-            save = "Sabedoria; falha: condição Enfeitiçado e controle mental.",
-            rules = "O alvo recebe ordens telepáticas suas e pode repetir a resistência sempre que sofrer dano."),
-        s("5e-nuvem-incendiaria", "Nuvem Incendiária", 8, "Conjuração", "1 ação", "45 m", "V, S", "Concentração, até 1 minuto", "Feiticeiro, Mago",
-            "Uma nuvem de fumaça ardente e brasas ocupa uma área e causa queimaduras a criaturas próximas.",
-            area = "Esfera de 6 m de raio", damage = "10d8 de dano de fogo",
-            save = "Destreza; sucesso reduz o dano à metade."),
         s("5e-palavra-atordoar", "Palavra de Poder: Atordoar", 8, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo, Bruxo, Feiticeiro, Mago",
             "Você profere uma palavra de poder que atordoa uma criatura enfraquecida.",
             rules = "Se o alvo tiver 150 PV ou menos, fica Atordoado; acima desse limite, a magia não produz efeito."),
-        s("5e-terremoto", "Terremoto", 8, "Evocação", "1 ação", "150 m", "V, S, M (um pouco de terra)", "Concentração, até 1 minuto", "Clérigo, Druida, Feiticeiro",
-            "Um tremor intenso sacode o solo em uma grande área e ameaça derrubar criaturas e estruturas.",
-            area = "Área de 30 m de raio", save = "Destreza; falha: condição Caído.",
-            rules = "O terreno torna-se difícil, estruturas podem sofrer danos e fissuras podem se abrir."),
         s("5e-chuva-meteoros", "Chuva de Meteoros", 9, "Evocação", "1 ação", "1,6 km", "V, S", "Instantânea", "Feiticeiro, Mago",
             "Quatro meteoros flamejantes caem do céu e explodem em uma região escolhida.",
             area = "Quatro esferas de 12 m de raio", damage = "20d6 de fogo + 20d6 de concussão",
@@ -4721,9 +5352,6 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
         s("5e-palavra-matar", "Palavra de Poder: Matar", 9, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo, Bruxo, Feiticeiro, Mago",
             "Você pronuncia uma palavra de poder que encerra a vida de uma criatura enfraquecida.",
             rules = "Se o alvo tiver 100 PV ou menos, morre; acima desse limite, a magia não produz efeito."),
-        s("5e-parar-tempo", "Parar o Tempo", 9, "Transmutação", "1 ação", "Pessoal", "V", "Instantânea", "Feiticeiro, Mago",
-            "Você interrompe brevemente o fluxo temporal para todas as criaturas, exceto você.",
-            rules = "Você recebe 1d4 + 1 turnos consecutivos. A magia termina se uma ação sua afetar outra criatura ou um objeto carregado por ela."),
         s("5e-portal", "Portal", 9, "Conjuração", "1 ação", "18 m", "V, S, M (diamante de pelo menos 5.000 PO)", "Concentração, até 1 minuto", "Clérigo, Feiticeiro, Mago",
             "Você abre um portal para outro plano ou local, criando uma passagem circular no espaço.",
             area = "Abertura circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção",
@@ -4766,22 +5394,11 @@ private fun nextSpellBatch23(edition: String): List<LibrarySpell> {
         s("55-sexto-sentido", "Sexto Sentido", 9, "Adivinhação", "1 minuto", "Toque", "V, S, M (uma pena de beija-flor)", "8 horas", "Bardo, Druida, Bruxo, Mago",
             "Você toca uma criatura e concede a ela uma percepção sobrenatural dos acontecimentos futuros.",
             rules = "O alvo não pode ser surpreendido, tem Vantagem em jogadas de ataque, testes de habilidade e testes de resistência, e ataques contra ele têm Desvantagem."),
-        s("55-ressurreicao-verdadeira", "Ressurreição Verdadeira", 9, "Necromancia", "1 hora", "Toque", "V, S, M (água benta e diamantes no valor de 25.000 PO, consumidos)", "Instantânea", "Clérigo, Druida",
-            "Você restaura a vida de uma criatura que morreu há até duzentos anos, recriando seu corpo se necessário.",
-            rules = "A magia pode restaurar partes do corpo ausentes, encerrar venenos e doenças não mágicas e devolver a criatura à vida com todos os pontos de vida.")
     ) else listOf(
         s("5e-marca-cacador", "Marca do Caçador", 1, "Adivinhação", "1 ação bônus", "27 m", "V", "Concentração, até 1 hora", "Patrulheiro",
             "Você marca uma criatura que possa ver como sua presa, mantendo sua atenção presa ao alvo.",
             damage = "+1d6 de dano adicional quando você acerta o alvo com um ataque usando arma.",
             rules = "Você também tem Vantagem em testes de Sabedoria (Percepção ou Sobrevivência) para encontrá-lo. Se o alvo chegar a 0 PV, você pode transferir a marca com uma ação bônus."),
-        s("5e-criar-comida-agua", "Criar Comida e Água", 3, "Conjuração", "1 ação", "9 m", "V, S", "Instantânea", "Clérigo, Druida, Paladino",
-            "Você cria alimento simples e água potável suficientes para sustentar um grupo por um dia.",
-            rules = "A comida é insípida, mas nutritiva. A água é limpa e não desaparece se armazenada em recipientes."),
-        s("5e-raio-solar", "Raio Solar", 6, "Evocação", "1 ação", "Pessoal", "V, S, M (uma lente de aumento)", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
-            "Um feixe de luz solar intensa sai de você e queima criaturas em uma linha, podendo cegá-las.",
-            area = "Linha de 18 m por 1,5 m", damage = "6d8 de dano radiante",
-            save = "Constituição; sucesso reduz o dano à metade e evita a cegueira.",
-            rules = "Enquanto mantiver a Concentração, você pode usar uma ação para criar outra linha de luz.")
     )
 }
 
@@ -5127,7 +5744,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                     spell.school.contains(search, true) || spell.classes.contains(search, true) ||
                     spell.description.contains(search, true) ||
                     listOfNotNull(spell.areaOfEffect, spell.damageOrHealing, spell.savingThrow,
-                        spell.attack, spell.mechanics, spell.higherLevels).any { it.contains(search, true) })
+                        spell.attack, spell.mechanics, spell.higherLevels, spell.statBlock).any { it.contains(search, true) })
         }
     }
 
@@ -5236,8 +5853,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 showAddDialog = false
                 search = ""
                 selectedLevel = null
-                expandedId = deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
-                    .firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id
+                expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id
             }
         )
     }
@@ -5312,6 +5928,11 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                 spell.mechanics?.takeIf { it.isNotBlank() }?.let {
                     Spacer(Modifier.height(5.dp))
                     Text("Efeitos e regras", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Text(it, color = SpellInk, fontSize = 12.sp, lineHeight = 18.sp)
+                }
+                spell.statBlock?.takeIf { it.isNotBlank() }?.let {
+                    Spacer(Modifier.height(7.dp))
+                    Text("Bloco de Estatísticas", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                     Text(it, color = SpellInk, fontSize = 12.sp, lineHeight = 18.sp)
                 }
                 spell.higherLevels?.takeIf { it.isNotBlank() }?.let {
