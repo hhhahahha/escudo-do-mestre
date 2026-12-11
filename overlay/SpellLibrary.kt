@@ -549,6 +549,14 @@ private val supplementClassOverrides = mapOf(
     "supp-tce-tashasmindwhip" to "Feiticeiro, Mago",
     "supp-tce-tashasotherworldlyguise" to "Feiticeiro, Bruxo, Mago",
 
+    // Paladin additions from the 2014 rules and Tasha's expanded class list.
+    // These spells already exist in the 2014 catalog; only their class metadata was incomplete.
+    "5e-detectar-veneno-doenca" to "Clérigo, Druida, Paladino, Patrulheiro",
+    "5e-localizar-objeto" to "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago",
+    "5e-prece-cura" to "Clérigo, Paladino",
+    "5e-repouso-gentil" to "Clérigo, Paladino, Mago",
+    "5e-vinculo-protetor" to "Clérigo, Paladino",
+
     // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
     // access for other spellcasters requires the DM's approval.
     "supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)",
