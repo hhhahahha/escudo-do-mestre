@@ -912,7 +912,7 @@ jobs:
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
-          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
+          if len(all_supplement_ids) != 300 or all_supplement_ids != all_supplement_alias_ids:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
@@ -921,7 +921,7 @@ jobs:
           component_block = source[component_start:component_end]
           component_pairs = re.findall(r'"(supp-[^"]+)" to "([^"]+)"', component_block)
           component_ids = {spell_id for spell_id, _ in component_pairs}
-          if len(component_pairs) != 93 or len(component_ids) != 93:
+          if len(component_pairs) != 95 or len(component_ids) != 95:
               raise SystemExit(f"Esperadas 93 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente suplementar genérico sem especificação.")
