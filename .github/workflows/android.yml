@@ -149,6 +149,17 @@ jobs:
           grep -Fq '"55-palavra-divina" -> copy(' "$SPELLS" || { echo "::error::Correção de Palavra Sagrada 2024 ausente"; exit 1; }
           grep -Fq 'apenas se o alvo tiver 50 PV ou menos' "$SPELLS" || { echo "::error::Limite de PV de Palavra Sagrada ausente"; exit 1; }
           grep -Fq 'Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores' "$SPELLS" || { echo "::error::Banimento planar de Palavra Sagrada incompleto"; exit 1; }
+          grep -Fq 'estatueta do alvo no valor mínimo de 5.000 PO' "$SPELLS" || { echo "::error::Componente de Aprisionamento 2024 incorreto"; exit 1; }
+          grep -Fq 'fica imune a esta magia por 24 horas' "$SPELLS" || { echo "::error::Imunidade após sucesso em Aprisionamento ausente"; exit 1; }
+          grep -Fq 'não pode ser localizado ou percebido por magias de Adivinhação' "$SPELLS" || { echo "::error::Proteções de Aprisionamento incompletas"; exit 1; }
+          grep -Fq 'gatilho observável para encerrar a magia' "$SPELLS" || { echo "::error::Gatilho de encerramento de Aprisionamento ausente"; exit 1; }
+          grep -Fq 'Dissipar Magia só encerra a prisão se for conjurada com espaço de 9º círculo' "$SPELLS" || { echo "::error::Regra de dissipação de Aprisionamento incompleta"; exit 1; }
+          grep -Fq 'Ao assumir cada forma, recebe PV temporários iguais aos PV da forma' "$SPELLS" || { echo "::error::PV temporários por transformação de Alterar Forma ausentes"; exit 1; }
+          grep -Fq 'Objeto em criatura: a criatura pode ter tamanho igual ou menor que o objeto e ND 9 ou inferior' "$SPELLS" || { echo "::error::Limites de objeto em criatura de Polimorfia Total ausentes"; exit 1; }
+          grep -Fq 'A muralha é opaca, tem CA 10 e emite Luz Plena a 30 m' "$SPELLS" || { echo "::error::Propriedades básicas de Muralha Prismática incompletas"; exit 1; }
+          grep -Fq 'Dissipar Magia só pode afetar a camada violeta' "$SPELLS" || { echo "::error::Interação de Muralha Prismática com Dissipar Magia ausente"; exit 1; }
+          grep -Fq 'Você distribui até 700 PV de cura' "$SPELLS" || { echo "::error::Reserva de cura de Cura Completa em Massa incorreta"; exit 1; }
+          grep -Fq 'criaturas que possa ver no alcance' "$SPELLS" || { echo "::error::Seleção de alvos de Cura Completa em Massa incompleta"; exit 1; }
           grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
           grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
           grep -Fq 'englishName = "Power Word Fortify"' "$SPELLS" || { echo "::error::Nome inglês de Power Word Fortify ausente"; exit 1; }
