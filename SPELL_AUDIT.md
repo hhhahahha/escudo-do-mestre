@@ -1604,3 +1604,16 @@ A CI agora exige `Concentração, até 1 minuto` e bloqueia a antiga frase que d
 Fonte: [D&D Beyond — Mordenkainen's Sword (Player's Handbook 2024)](https://www.dndbeyond.com/spells/2619118-mordenkainens-sword).
 
 **Estado:** correção de código em `847a338`, assertion em `b2078fd`, documentação nesta branch; a conclusão da CI Android do head atualizado permanece pendente.
+
+
+## Conferência de cobertura por classe — 7º círculo 2024 (11 de dezembro de 2026)
+
+A lista de magias de 7º círculo das seis classes foi comparada com as entradas da biblioteca 5.5e. A checagem não encontrou ficha básica ausente nem classe faltando no conjunto auditado. Totais nas listas oficiais: **Bardo 12; Clérigo 8; Druida 6; Feiticeiro 8; Bruxo 4; Mago 13**. As listas se sobrepõem, portanto a soma representa atribuições de classe e não magias únicas.
+
+Uma dúvida específica sobre **Símbolo** foi resolvida: o registro `55-simbolo` já declara Bardo, Clérigo, Druida e Mago. A classe Druida não estava faltando, e a ficha não precisou de alteração. **Palavra de Poder: Fortificar** também está presente como `55-palavra-de-poder-fortificar`, com classes Bardo e Clérigo, registrada separadamente a partir do *Player's Handbook* 2024. As entradas 2014 não foram alteradas durante esta comparação.
+
+A CI agora protege a presença de Druida em Símbolo 2024 e a entrada de Palavra de Poder: Fortificar. Esta rodada é uma validação de cobertura por classe; não modifica as regras mecânicas das magias.
+
+Fontes oficiais: [D&D Beyond Basic Rules 2024 — Character Classes](https://www.dndbeyond.com/sources/dnd/br-2024/character-classes), seções “Level 7 Bard/Cleric/Druid/Sorcerer/Warlock/Wizard Spells”; *Player's Handbook* 2024, p. 306, “Power Word Fortify”.
+
+**Estado:** nenhuma alteração de dados de classe necessária. Assertions CI registradas no commit `e6a0609`; execução Android do head com a correção de Concentração da Espada de Mordenkainen e essas novas assertions ainda em andamento.
