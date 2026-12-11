@@ -2372,3 +2372,17 @@ Fontes de cotejo: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/so
 Os treze registros são mantidos por origem: AU 2026, FRHOF 2025 e D&D Beyond Drops junho de 2026. Eles não entram na contagem 2014. A lista antiga de XGE/TCE/EGW e as versões 2014 de magias de mesmo nome continuam intactas. Restam cotejos de outros suplementos e variantes, e a CI do head ampliado ainda precisa validar extração, build, assinatura e empacotamento.
 
 Fontes de cotejo: D&D Beyond, *Arcana Unleashed* e artigo oficial de magias de alto círculo; *Forgotten Realms: Heroes of Faerûn*; *D&D Beyond Drops* de junho de 2026. Para os blocos de regras individuais, consultar as páginas de referência listadas no diff e as transcrições resumidas das mecânicas.
+
+
+## Reimpressão separada — *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*
+
+**Definhamento Horrendo de Abi-Dalzim** aparece em *Elemental Evil Player's Companion* (EEPC, 2015) e foi reimpresso em *Xanathar's Guide to Everything* (XGE, 2017). A biblioteca agora mantém duas fichas independentes: `supp-eepc-abidalzimshorridwilting` e `supp-xge-abidalzimshorridwilting`. Ambas preservam o texto mecânico (cubo de 9 m, salvaguarda de Constituição, 12d8 necrótico, imunidade de Constructos/Mortos-vivos e Desvantagem para plantas/elementais da água), mas exibem o livro correto. A chave de deduplicação usa a origem, portanto não funde as reimpressões.
+
+### XGE — magias de 8º círculo cotejadas
+
+- **Definhamento Horrendo de Abi-Dalzim:** 1 ação, 45 m, V/S/M (pedaço de esponja), cubo de 9 m; Con, 12d8 necrótico, metade em sucesso. Construtos e mortos-vivos não são afetados; plantas e elementais da água rolam com Desvantagem; plantas não mágicas comuns definham e morrem.
+- **Dragão Ilusório:** Mago; 1 ação, 36 m, S, Concentração até 1 minuto. Dragão sombrio Enorme, medo em salvaguarda de Sabedoria, movimento de 18 m como Ação Bônus, sopro em cone de 18 m (7d6 do tipo escolhido, salvaguarda de Inteligência), resistência completa à interação física, investigação para discernir a ilusão.
+- **Escuridão Enlouquecedora:** Bruxo/Mago; 1 ação, 45 m, V/M (gota de piche misturada com gota de mercúrio), Concentração até 10 minutos; esfera de escuridão de 18 m de raio que contorna esquinas, não atravessada por Visão no Escuro nem iluminada por luz não mágica ou magias até 8º; criaturas que começam o turno na área fazem teste de Sabedoria, 8d8 psíquico ou metade.
+- **Fortaleza Imponente:** Mago; 1 minuto, 1,6 km; V/S/M (diamante de 500 PO consumido), duração instantânea com estrutura de 7 dias; fortaleza de pedra em área quadrada de 36,6 m, quatro torres, muralhas, até quatro portas, torre de menagem de três andares, servos invisíveis, mobiliário/alimentos que viram pó ao sair; CA 15 e 30 PV por 2,5 cm para seções de pedra; permanência após conjurar no mesmo local semanalmente por um ano.
+
+Fontes consultadas: *Xanathar's Guide to Everything*, pp. 157 e 160–162; *Elemental Evil Player's Companion*, p. 15; D&D Beyond, fichas legadas de Abi-Dalzim, Dragão Ilusório e Escuridão Enlouquecedora.
