@@ -135,6 +135,10 @@ O build #310 confirmou que a duplicação de declarações foi eliminada, mas fa
 A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
 
 
+## Comparação com a página de referência — suplementos de Paladino (11 de dezembro de 2026)
+
+A página apresentada na conversa lista 47 magias e não inclui sete opções de suplementos que fazem parte da lista expandida adotada pelo projeto: **Repouso Tranquilo, Prece de Cura, Vínculo Protetor, Sudário Espiritual, Encontrar Montaria Superior, Arma Sagrada e Invocar Celestial**. Cerimônia já está presente na página. As sete opções estão incluídas na branch `fix/paladin-phb-2014-spells-2026-12-10`, elevando a lista correta a 53. A entrada “Trovoada” foi distinguida de Destruição Trovejante: Onda Trovejante não integra a lista geral de Paladino 2014.
+
 ## Conclusão da segunda auditoria — Paladino 2014 (11 de dezembro de 2026)
 
 A conferência cruzada da lista expandida foi concluída: **53/53 magias corretas**, sem magia faltante, indevida ou duplicada dentro do escopo. A composição foi confirmada como 45 do PHB 2014, três de Xanathar e cinco do recurso opcional de Tasha. *Warding Bond* (Vínculo de Proteção) permanece corretamente atribuído ao Paladino pela opção *Additional Paladin Spells* de Tasha; *Zone of Truth* é Zona da Verdade e não deve ser confundida com *Sanctuary* (Santuário), que permanece fora da lista de Paladino. Os testes estáticos do workflow foram reforçados para proteger essa distinção.
