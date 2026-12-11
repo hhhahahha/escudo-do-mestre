@@ -3530,12 +3530,12 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Você cria uma fogueira mágica no chão, ocupando um cubo de 1,5 m. Uma criatura no espaço quando a magia é conjurada faz um teste de Destreza; em falha, sofre 1d8 de dano de fogo. A criatura também repete o teste quando entra no espaço pela primeira vez em um turno ou termina o turno nele. A fogueira incendeia objetos inflamáveis na área que não estejam sendo vestidos ou carregados. O dano aumenta nos níveis de personagem 5, 11 e 17."
         )
         "supp-xge-frostbite" -> result.copy(
-            source = "Elemental Evil Player's Companion (EEPC)",
+            source = "Xanathar's Guide to Everything (XGE)",
             damageOrHealing = "1d6 de frio; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17",
             mechanics = "Uma criatura visível faz um teste de resistência de Constituição. Em falha, sofre 1d6 de dano de frio e tem Desvantagem na próxima jogada de ataque com arma que realizar antes do fim do próximo turno dela. O dano aumenta nos níveis de personagem 5, 11 e 17."
         )
         "supp-xge-gust" -> result.copy(
-            source = "Elemental Evil Player's Companion (EEPC)",
+            source = "Xanathar's Guide to Everything (XGE)",
             mechanics = "Escolha um dos efeitos em um ponto visível dentro do alcance: uma criatura Média ou menor escolhida faz teste de Força ou é empurrada até 1,5 m para longe de você; um objeto solto que não esteja sendo segurado ou carregado e pese até 2,3 kg é empurrado até 3 m para longe de você, sem força para causar dano; ou você cria um efeito sensorial inofensivo com o ar, como farfalhar folhas, bater uma veneziana ou agitar roupas."
         )
         "supp-xge-tidalwave" -> result.copy(
@@ -3551,15 +3551,16 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Você cria uma explosão de som trovejante, audível a até 30 m. Cada criatura dentro do alcance, exceto você, faz um teste de resistência de Constituição; em falha, sofre 1d6 de dano trovejante. O dano aumenta nos níveis de personagem 5, 11 e 17."
         )
         "supp-xge-investitureofflame" -> result.copy(
-            source = "Elemental Evil Player's Companion (EEPC)",
+            source = "Xanathar's Guide to Everything (XGE)",
             areaOfEffect = "Emanação de luz de 9 m; linha de fogo de 4,57 m por 1,52 m",
             damageOrHealing = "1d10 de fogo por aproximação; linha de fogo causa 4d8",
             mechanics = "Chamas cobrem seu corpo sem feri-lo, emitindo Luz Plena em 9 m e Penumbra por mais 9 m. Você fica imune a dano de fogo e resistente a dano de frio. Uma criatura que se aproxime a até 1,5 m de você pela primeira vez em um turno ou termine o turno nessa distância sofre 1d10 de dano de fogo. Como ação, você pode projetar uma linha de fogo de 4,57 m de comprimento e 1,52 m de largura; criaturas nela fazem teste de Destreza, sofrendo 4d8 de dano de fogo em falha ou metade em sucesso."
         )
         "supp-xge-immolation" -> result.copy(
-            source = "Elemental Evil Player's Companion (EEPC)",
+            source = "Xanathar's Guide to Everything (XGE)",
             damageOrHealing = "8d6 de fogo inicial; 4d6 no fim dos turnos em que o alvo falhar no teste",
-            mechanics = "Uma criatura visível faz teste de Destreza. Em falha, sofre 8d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m. No fim de cada turno dela, repete o teste: em falha, sofre 4d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia matar o alvo, ele é reduzido a cinzas."
+            savingThrow = "Destreza; sucesso inicial reduz o dano à metade e evita as chamas; sucesso no teste ao fim do turno encerra a magia",
+            mechanics = "Uma criatura visível faz um teste de resistência de Destreza. Em falha, sofre 8d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m; em sucesso, sofre metade do dano e não começa a queimar. No fim de cada turno do alvo em chamas, ele repete o teste: em falha, sofre 4d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia reduzir o alvo a 0 PV, ele é transformado em cinzas."
         )
         "supp-xge-dawn" -> result.copy(
             areaOfEffect = "Raio de 18 m centrado em um ponto dentro do alcance",
@@ -3792,11 +3793,12 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             mechanics = "Você toca uma aljava contendo flechas ou virotes. Enquanto mantiver a Concentração, até 12 munições retiradas dessa aljava ficam envolvidas em magia. Quando uma criatura é atingida por um ataque com arma à distância usando uma dessas munições, sofre 1d6 de dano de fogo adicional; a magia naquela munição termina quando o ataque acerta ou erra. A magia termina quando 12 munições forem retiradas da aljava ou quando sua duração acabar."
         )
         "supp-xge-iceknife" -> result.copy(
-            source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
-            areaOfEffect = "Explosão de raio de 1,5 m centrada no alvo",
+            source = "Xanathar's Guide to Everything (XGE)",
+            components = "S, M (uma gota de água ou um pedaço de gelo)",
+            areaOfEffect = "Explosão com raio de 1,5 m ao redor do alvo",
             damageOrHealing = "1d10 perfurante no acerto; 2d6 frio na explosão; metade em sucesso",
             attack = "Ataque mágico à distância",
-            mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m dele fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso."
+            mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m dele fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso. O dano de frio aumenta em 1d6 por nível do espaço acima do 1º."
         )
         "supp-xge-infernalcalling" -> result.copy(
             components = "V, S, M (rubi no valor mínimo de 999 PO)",
@@ -4654,10 +4656,22 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
     val eepcEntries = xgeEntries
         .filterNot { it.id == "supp-xge-abidalzimshorridwilting" }
         .map { spell ->
-            spell.copy(
+            val eepc = spell.copy(
                 id = spell.id.replaceFirst("supp-xge-", "supp-eepc-"),
                 source = "Elemental Evil Player's Companion (EEPC)"
             )
+            when (spell.id) {
+                "supp-xge-iceknife" -> eepc.copy(
+                    areaOfEffect = "Raio de 1,5 m centrado no ponto onde o fragmento de gelo explodiu",
+                    mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m do ponto onde o gelo explodiu fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso. O dano de frio aumenta em 1d6 por nível do espaço acima do 1º."
+                )
+                "supp-xge-immolation" -> eepc.copy(
+                    damageOrHealing = "7d6 de fogo inicial; 3d6 no fim dos turnos em que o alvo falhar no teste",
+                    savingThrow = "Destreza; sucesso inicial reduz o dano à metade e evita as chamas; sucesso no teste ao fim do turno encerra a magia",
+                    mechanics = "Uma criatura visível faz um teste de resistência de Destreza. Em falha, sofre 7d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m; em sucesso, sofre metade do dano e não começa a queimar. No fim de cada turno do alvo em chamas, ele repete o teste: em falha, sofre 3d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia reduzir o alvo a 0 PV, ele é transformado em cinzas."
+                )
+                else -> eepc
+            }
         }
     // Abi-Dalzim already has an explicit EEPC declaration and source-specific review above.
     return normalizedXge + eepcEntries
