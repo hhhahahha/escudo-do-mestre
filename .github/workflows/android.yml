@@ -112,6 +112,10 @@ jobs:
           grep -Fq 'local que não existe, por exemplo, um esconderijo visto por meio de uma ilusão' "$SPELLS" || { echo "::error::Definição de destino falso de Teleporte ausente"; exit 1; }
           grep -Fq 'aparece a 2d12 milhas do destino' "$SPELLS" || { echo "::error::Distância do resultado fora do alvo de Teleporte ausente"; exit 1; }
           grep -Fq 'novos contratempos podem ocorrer, causando dano adicional' "$SPELLS" || { echo "::error::Repetição de contratempo de Teleporte ausente"; exit 1; }
+          grep -Fq '"5e-mudanca-plano", "5e-viagem-planar" -> copy(' "$SPELLS" || { echo "::error::Override de Transição Planar 2014 ausente"; exit 1; }
+          grep -Fq 'haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico' "$SPELLS" || { echo "::error::Componente de Transição Planar 2014 incompleto"; exit 1; }
+          grep -Fq 'Ataque mágico corpo a corpo contra uma criatura involuntária.' "$SPELLS" || { echo "::error::Ataque para banir criatura involuntária com Transição Planar ausente"; exit 1; }
+          grep -Fq 'a um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Destino do banimento de Transição Planar 2014 ausente"; exit 1; }
           grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'um objeto visível que caiba inteiramente em um cubo de 3 m' "$SPELLS" || { echo "::error::Limite do objeto de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'Objeto associado (01–100 no alvo)' "$SPELLS" || { echo "::error::Tabela de Teletransporte 2014 sem objeto associado"; exit 1; }
