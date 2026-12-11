@@ -106,6 +106,10 @@ jobs:
           done
           grep -Fq 'school = "Evocação"' "$SPELLS" || { echo "::error::Cura Completa em Massa 2014 precisa estar em Evocação"; exit 1; }
           grep -Fq '500 PO por Dado de Vida do alvo' "$SPELLS" || { echo "::error::Custo de componente de Aprisionamento 2014 ausente"; exit 1; }
+          grep -Fq 'O Mestre precisa concordar que ela é razoável e tem probabilidade de ocorrer' "$SPELLS" || { echo "::error::Condição de libertação de Aprisionamento 2014 incorreta"; exit 1; }
+          grep -Fq 'título, descrição ou apelido não bastam' "$SPELLS" || { echo "::error::Identificação de criatura no Portal 2014 incorreta"; exit 1; }
+          grep -Fq 'o alvo encolhe até 2,5 cm' "$SPELLS" || { echo "::error::Contenção Mínima de Aprisionamento 2014 incorreta"; exit 1; }
+          grep -Fq 'Vento e chuva contam como distração severa para manter Concentração' "$SPELLS" || { echo "::error::Distração da Tempestade da Vingança ausente"; exit 1; }
           grep -Fq 'Ao final de cada turno de uma criatura Amedrontada' "$SPELLS" || { echo "::error::Gatilho da Encarnação Fantasmagórica 2014 incorreto"; exit 1; }
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
