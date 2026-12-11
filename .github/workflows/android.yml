@@ -109,6 +109,21 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
+          grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
+          grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
+          grep -Fq 'move a espada até 9 m' "$SPELLS" || { echo "::error::Movimento de Espada Arcana 2024 incorreto"; exit 1; }
+          grep -Fq 'O dano-base aumenta em 1d6 por nível do espaço acima do 7º' "$SPELLS" || { echo "::error::Progressão de Bola de Fogo Retardada 2024 ausente"; exit 1; }
+          grep -Fq 'Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido' "$SPELLS" || { echo "::error::Explosão por colisão de Bola de Fogo Retardada ausente"; exit 1; }
+          grep -Fq '55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Override de Gaiola de Força 2024 ausente"; exit 1; }
+          grep -Fq 'A prisão também se estende ao Plano Etéreo e bloqueia viagem etérea' "$SPELLS" || { echo "::error::Regra etérea de Gaiola de Força ausente"; exit 1; }
+          grep -Fq 'A magia não pode ser dissipada por Dissipar Magia' "$SPELLS" || { echo "::error::Imunidade a Dissipar Magia de Gaiola de Força ausente"; exit 1; }
+          grep -Fq '50 cubos contíguos de 3 m de lado' "$SPELLS" || { echo "::error::Planta da Mansão Magnífica incompleta"; exit 1; }
+          grep -Fq 'Cem servos quase transparentes' "$SPELLS" || { echo "::error::Servos da Mansão Magnífica ausentes"; exit 1; }
+          grep -Fq 'uma pilha de gelo ou neve do mesmo tamanho' "$SPELLS" || { echo "::error::Material de criação do Simulacro incompleto"; exit 1; }
+          grep -Fq 'move-la até 18 m e fazê-la gesticular' "$SPELLS" || { echo "::error::Controle de Projetar Imagem incompleto"; exit 1; }
+          grep -Fq 'teste de Sabedoria (Percepção) contra a CD das suas magias' "$SPELLS" || { echo "::error::Detecção do glifo de Símbolo incompleta"; exit 1; }
+          grep -Fq 'deve mover-se pelo menos 9 m para longe do glifo' "$SPELLS" || { echo "::error::Efeito Medo de Símbolo incompleto"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
