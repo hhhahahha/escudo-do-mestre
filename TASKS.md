@@ -875,3 +875,19 @@ Fontes oficiais: [D&D Beyond — Basic Rules 2014, Forcecage e Delayed Blast Fir
 Fonte oficial: D&D Beyond Basic Rules 2024, “Forcecage”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** commit `313a66a` na branch `validation/supplement-audit-current-2026-12-09`. A alteração corrige duas entradas 5.5e com traduções alternativas; build e auditoria estática deste head ainda pendentes.
+
+
+## Revisão mecânica — Teleporte 5.5e (11 de dezembro de 2026)
+
+- [x] Confirmar os dados-base de *Teleport* 2024: 7º círculo, Conjuração, ação, alcance de 10 pés (3 m), V, instantânea e classes Bardo/Feiticeiro/Mago.
+- [x] Manter a restrição de destino conhecido no mesmo plano e as opções de até oito criaturas voluntárias visíveis ou um objeto Grande ou menor não segurado/carregado por criatura não voluntária.
+- [x] Completar as definições de familiaridade: círculo permanente com sequência de sigilos conhecida; objeto do destino possuído há no máximo seis meses; local muito familiar; visto casualmente; visto uma vez ou descrito; destino falso/inexistente.
+- [x] Explicitar todos os intervalos da tabela 1d100 e os resultados de contratempo, área semelhante, fora do alvo e no alvo.
+- [x] Completar o contratempo com 3d10 de dano de força por criatura transportada ou objeto-alvo e nova rolagem, permitindo contratempos sucessivos; fora do alvo, detalhar 2d12 milhas e as oito direções.
+- [x] Adicionar assertions à CI para proteger as definições de familiaridade, os resultados e a repetição de contratempos.
+- [ ] Executar e confirmar a CI Android no head atualizado, incluindo auditoria estática, compilação, assinatura e empacotamento.
+- [ ] Prosseguir com as demais fichas básicas de 7º círculo antes de encerrar a auditoria do círculo.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Teleport”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (consultado em 11/12/2026).
+
+**Estado do código:** revisão gravada no commit `22c4dc5` (CI e documentação incluídas). O build Android do head atualizado ainda precisa ser verificado.
