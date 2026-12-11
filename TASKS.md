@@ -158,6 +158,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Fazer segunda auditoria cruzada: confirmar 45 magias do PHB 2014, três de Xanathar e cinco de Tasha (53 no total), sem faltantes, inclusões indevidas ou duplicações.
 - [x] Confirmar que Vínculo de Proteção (*Warding Bond*) é adição opcional válida de Tasha para Paladino.
 - [x] Separar Zona da Verdade (*Zone of Truth*) de Santuário (*Sanctuary*) e reforçar as assertions do workflow para impedir atribuição incorreta.
+- [x] Comparar a página de referência de 47 entradas e identificar as sete magias suplementares não exibidas: Repouso Tranquilo, Prece de Cura, Vínculo Protetor, Sudário Espiritual, Encontrar Montaria Superior, Arma Sagrada e Invocar Celestial.
+- [x] Confirmar Cerimônia já presente na página e separar Onda Trovejante de Destruição Trovejante; Onda Trovejante não é magia geral de Paladino.
+- [x] Acrescentar assertion de CI para impedir Onda Trovejante na lista geral de Paladino 2014.
+
 
 - [x] Adicionar assertions do workflow para os 53 IDs e as atribuições de classe corrigidas.
 - [ ] Executar a CI da pull request e confirmar compilação Kotlin, assinatura e APK.
