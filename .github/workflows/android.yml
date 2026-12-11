@@ -137,6 +137,11 @@ jobs:
           grep -Fq 'uma vez por turno' "$SPELLS" || { echo "::error::Limite por turno de Conjure Vermin ausente"; exit 1; }
           grep -Fq 'limalhas metálicas e uma pitada de fósforo' "$SPELLS" || { echo "::error::Componentes de Searing Orb incorretos"; exit 1; }
           grep -Fq '2 peças de prata, consumidas' "$SPELLS" || { echo "::error::Componente de Bolster from Death incorreto"; exit 1; }
+          grep -Fq 'withSeparatedEepcReprints()' "$SPELLS" || { echo "::error::Separação estrutural EEPC/XGE ausente"; exit 1; }
+          grep -Fq 'replaceFirst("supp-xge-", "supp-eepc-")' "$SPELLS" || { echo "::error::Geração de IDs EEPC independentes ausente"; exit 1; }
+          grep -Fq "Xanathar's Guide to Everything (XGE)" "$SPELLS" || { echo "::error::Fonte XGE independente ausente"; exit 1; }
+          grep -Fq "Elemental Evil Player's Companion (EEPC)" "$SPELLS" || { echo "::error::Fonte EEPC independente ausente"; exit 1; }
+          grep -Fq 'supp-xge-whirlwind' "$SPELLS" || { echo "::error::Lista das 43 reimpressões EEPC/XGE incompleta"; exit 1; }
           grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Xanathar's Guide to Everything (XGE)\"" "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
