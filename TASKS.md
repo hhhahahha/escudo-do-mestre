@@ -891,3 +891,16 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Forcecage”: https://www.dndbeyo
 Fonte oficial: D&D Beyond Basic Rules 2024, “Teleport”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (consultado em 11/12/2026).
 
 **Estado do código:** revisão gravada no commit `22c4dc5` (CI e documentação incluídas). O build Android do head atualizado ainda precisa ser verificado.
+
+
+## Revisão comparativa — Miragem Arcana 2014/2024 (11 de dezembro de 2026)
+
+- [x] Comparar a redação da magia nas Basic Rules 2014 e 2024.
+- [x] Corrigir somente `5e-miragem-arcana`: acrescentar a restrição de que o formato geral do terreno permanece o mesmo.
+- [x] Preservar a ficha `55-miragem-arcana` sem essa restrição, pois ela não consta na redação de 2024.
+- [x] Adicionar assertions à CI para proteger a limitação de 2014 e a existência do override independente de 2024.
+- [ ] Confirmar a CI Android no head atualizado e continuar o cotejo das demais magias do 7º círculo.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Mirage Arcane”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Mirage Arcane”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** correção da ficha 2014 e assertions de CI gravadas na branch de auditoria. O build do head que inclui esta alteração ainda precisa ser concluído.
