@@ -1770,3 +1770,16 @@ A assertion CI foi alterada para exigir a referência aos pés e a equivalência
 Fonte oficial: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); a mesma redação consta no SRD 5.1.
 
 **Estado:** correção no commit `3e72bff`; assertion CI no commit `35980f8`; novo build Android pendente.
+
+
+## Revisão comparativa — Teleport / Teleporte 2024 (11 de dezembro de 2026)
+
+A ficha `55-teletransporte` já possuía um override mecânico completo: tabela de familiaridade (círculo permanente, objeto vinculado, muito familiar, visto casualmente, visto uma vez/descrição e destino falso), intervalos de 1d100, contratempo com 3d10 de dano de força e repetição da rolagem, área semelhante, fora do alvo a 2d12 milhas com direção por d8 e chegada no alvo. Esses detalhes foram conferidos com as Basic Rules 2024 e não foram duplicados.
+
+A revisão encontrou uma imprecisão de tradução na restrição do objeto-alvo. O texto dizia que ele não poderia estar “vestido ou carregado” por criatura não voluntária. A regra oficial diz que o objeto não pode estar **segurado ou carregado** por criatura não voluntária. A expressão foi corrigida no override 2024, mantendo o limite de objeto Grande ou menor e sem alterar o alcance ou as classes. A entrada 2014 não foi modificada.
+
+A CI passou a exigir a formulação correta e falhar se a frase antiga reaparecer.
+
+Fonte: [D&D Beyond — Basic Rules 2024, Teleport](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** texto corrigido no commit `cc6c59c`; assertion CI no commit `0b8c6f3`; build do head atualizado pendente.
