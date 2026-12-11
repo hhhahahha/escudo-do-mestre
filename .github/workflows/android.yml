@@ -123,6 +123,8 @@ jobs:
           grep -Fq '8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8' "$SPELLS" || { echo "::error::Resultado especial de Rajada Prismática 2014 ausente"; exit 1; }
           grep -Fq '"5e-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Componente específico de Espada de Mordenkainen 2014 ausente"; exit 1; }
           grep -Fq 'uma espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO' "$SPELLS" || { echo "::error::Materiais da miniatura de Mordenkainen's Sword 2014 incompletos"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada de Mordenkainen 2024 deve exigir Concentração por até 1 minuto"; exit 1; }
+          if sed -n '/"55-espada-arcana" -> copy(/,/^    "55-encontrar-montaria" -> copy(/p' "$SPELLS" | grep -Fq 'A magia não exige Concentração'; then echo "::error::Espada de Mordenkainen 2024 não pode remover Concentração"; exit 1; fi
           grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'um objeto visível que caiba inteiramente em um cubo de 3 m' "$SPELLS" || { echo "::error::Limite do objeto de Teletransporte 2014 ausente"; exit 1; }
           grep -Fq 'Objeto associado (01–100 no alvo)' "$SPELLS" || { echo "::error::Tabela de Teletransporte 2014 sem objeto associado"; exit 1; }
