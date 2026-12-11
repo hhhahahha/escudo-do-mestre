@@ -1518,3 +1518,25 @@ Referência de regras: [D&D 2024 Wiki — Teleport](https://dnd2024.wikidot.com/
 - **Redemoinho:** área, movimento, sucção de objetos, dano, contenção, elevação e escape.
 
 As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Everything*; não foram convertidas em versões 2024 do Livro do Jogador.
+
+
+## Revisão editorial — magias de 7º círculo, lote 5 (11 de dezembro de 2026)
+
+**Escopo:** oito fichas D&D 2024 conferidas com as descrições oficiais das *Basic Rules 2024*. Os registros 2014 permanecem separados.
+
+- **Ressurreição:** retorno com todos os PV; neutralização de venenos, fechamento de feridas e restauração de partes ausentes; penalidade inicial de −4 em testes de D20, reduzida após cada Descanso Longo; custo adicional para o conjurador quando a morte ocorreu há 365 dias ou mais.
+- **Refugiar (*Sequester*):** condição Invisível, proteção contra Adivinhação/detecção/observação mágica, animação suspensa de criaturas, ausência de envelhecimento e necessidades vitais, condição de término em até 1,6 km e encerramento ao sofrer dano.
+- **Eterealidade:** movimento e percepção na Fronteira Etérea, restrição de interação entre planos, retorno ao espaço correspondente, dano por deslocamento se o espaço estiver ocupado e encerramento imediato quando conjurada em plano incompatível.
+- **Transição Planar:** grupo de até oito criaturas voluntárias de mãos dadas; destino planar descrito em termos gerais ou sequência conhecida de Círculo de Teletransporte; acomodação em espaços próximos se o círculo não comportar o grupo.
+- **Rajada Prismática:** cone de 18 m, oito resultados possíveis por alvo, cinco raios de dano elemental, progressão de Contido para Petrificado no raio índigo, cegueira/teleporte no violeta e dois raios no resultado especial.
+- **Dedo da Morte:** salvaguarda de Constituição, 7d8 + 30 necrótico e criação de Zumbi quando um Humanoide morre pela magia.
+- **Tempestade de Fogo:** até dez cubos contíguos de 3 m, 7d10 de fogo, salvaguarda de Destreza e incêndio de objetos inflamáveis desprotegidos.
+- **Inverter a Gravidade:** cilindro de 15 m de raio por 30 m de altura, salvaguarda de Destreza para agarrar apoio fixo, colisões no teto, suspensão no topo e queda ao término.
+
+### Proteção automatizada
+- [x] Assertions de CI para os oito overrides e seus principais valores, gatilhos, condições e áreas.
+- [x] Overrides aplicados somente aos IDs da edição 2024.
+- [ ] Executar CI Android completa no head atualizado; compilação, assinatura e empacotamento ainda não estão confirmados.
+- [ ] Testar as fichas no aplicativo em dispositivo/emulador.
+
+**Fontes oficiais:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), seções *Etherealness*, *Finger of Death*, *Fire Storm*, *Plane Shift*, *Prismatic Spray*, *Resurrection*, *Reverse Gravity* e *Sequester*.
