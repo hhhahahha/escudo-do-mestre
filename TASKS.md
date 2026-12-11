@@ -1121,3 +1121,12 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Spells”, listas de magias do Ba
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Etherealness”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`. Build deste head pendente.
+
+ 
+## Rodada editorial — magias de 7º círculo 2014, lote inicial
+
+- [x] Corrigir Conjurar Celestial: conjuração de 1 minuto e progressão para ND 5 com espaço de 9º círculo.
+- [x] Completar comando, iniciativa e turnos próprios do Celestial.
+- [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014.
+- [x] Adicionar assertions de CI para tempo de conjuração, progressão e regras de toque.
+- [ ] Confirmar CI Android completa no head atualizado.
