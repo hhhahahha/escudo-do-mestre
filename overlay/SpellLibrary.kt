@@ -1057,6 +1057,22 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-frhof-spellfirestorm" to ("Spellfire Storm" to "Tempestade de Fogo Mágico"),
     "supp-frhof-sylunesviper" to ("Sylune's Viper" to "Víbora de Syluné"),
     "supp-frhof-wardaway" to ("Ward Away" to "Afastamento"),
+    "5e-detectar-bem-mal" to ("Detect Evil and Good" to "Detectar o Bem e o Mal"),
+    "5e-golpe-abrassador" to ("Searing Smite" to "Destruição Cauterizante"),
+    "5e-golpe-trovejante" to ("Thunderous Smite" to "Destruição Trovejante"),
+    "5e-golpe-irado" to ("Wrathful Smite" to "Destruição Irada"),
+    "5e-auxilio" to ("Aid" to "Auxílio"),
+    "5e-aura-vitalidade" to ("Aura of Vitality" to "Aura de Vitalidade"),
+    "5e-golpe-cegante" to ("Blinding Smite" to "Destruição Cegante"),
+    "5e-manto-cruzado" to ("Crusader's Mantle" to "Manto do Cruzado"),
+    "5e-luz-do-dia" to ("Daylight" to "Luz do Dia"),
+    "5e-arma-elemental" to ("Elemental Weapon" to "Arma Elemental"),
+    "5e-aura-vida" to ("Aura of Life" to "Aura de Vida"),
+    "5e-aura-pureza" to ("Aura of Purity" to "Aura de Pureza"),
+    "5e-golpe-atordoante" to ("Staggering Smite" to "Destruição Atordoante"),
+    "5e-golpe-banidor" to ("Banishing Smite" to "Destruição Banidora"),
+    "5e-circulo-poder" to ("Circle of Power" to "Círculo de Poder"),
+    "5e-onda-destrutiva" to ("Destructive Wave" to "Onda Destrutiva"),
 )
 
 private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
@@ -1892,6 +1908,161 @@ private fun ddbDrops2026SpellBatch(edition: String): List<LibrarySpell> {
     )
 }
 
+
+/**
+ * Magias de Paladino da edição 2014 que faltavam no catálogo.
+ * Mantido fora da edição 5.5e para preservar as diferenças de regras.
+ */
+private fun paladin2014SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5e") return emptyList()
+
+    val source = "Player's Handbook (2014), resumo mecânico em português"
+    fun s(
+        id: String, name: String, level: Int, school: String, time: String, range: String,
+        components: String, duration: String, description: String,
+        area: String? = null, damage: String? = null, save: String? = null,
+        attack: String? = null, mechanics: String? = null, higher: String? = null
+    ) = LibrarySpell(
+        id = id, name = name, level = level, school = school, castingTime = time,
+        range = range, components = components, duration = duration, classes = "Paladino",
+        description = description, source = source, areaOfEffect = area,
+        damageOrHealing = damage, savingThrow = save, attack = attack,
+        mechanics = mechanics, higherLevels = higher
+    )
+
+    return listOf(
+        s(
+            "5e-detectar-bem-mal", "Detectar o Bem e o Mal", 1, "Adivinhação",
+            "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos",
+            "Você amplia sua percepção para detectar presenças sobrenaturais próximas e sinais de consagração ou profanação.",
+            area = "Raio de 9 m centrado em você.",
+            mechanics = "Você sabe se há Aberração, Celestial, Elemental, Fada, Corruptor ou Morto-Vivo a até 9 m e conhece a localização de cada presença. Também detecta locais ou objetos consagrados ou profanados magicamente. A detecção é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal comum ou uma fina folha de chumbo."
+        ),
+        s(
+            "5e-golpe-abrassador", "Destruição Cauterizante", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Você envolve sua próxima armação corpo a corpo em chamas mágicas que podem incendiar o alvo atingido.",
+            damage = "1d6 de dano de fogo adicional no acerto; 1d6 de fogo recorrente em falha na salvaguarda.",
+            save = "Constituição; sucesso no início do turno encerra as chamas.",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, o ataque causa 1d6 de dano de fogo adicional e o alvo fica em chamas. No início de cada turno dele, faz a salvaguarda; em falha, sofre 1d6 de dano de fogo, e em sucesso a magia termina. O alvo ou uma criatura adjacente pode usar uma ação para apagar as chamas.",
+            higher = "+1d6 de dano de fogo no acerto por nível do espaço acima do 1º."
+        ),
+        s(
+            "5e-golpe-trovejante", "Destruição Trovejante", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Você concentra uma explosão de trovão no próximo golpe corpo a corpo que acertar.",
+            damage = "2d6 de dano trovejante adicional.",
+            save = "Força; falha: empurrado 3 m e Caído (Grande ou menor).",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, causa 2d6 de dano trovejante adicional. O alvo faz uma salvaguarda de Força; em falha, é empurrado até 3 m para longe e fica Caído se for Grande ou menor. O estrondo pode ser ouvido a até 90 m.",
+            higher = "+1d6 de dano trovejante por nível do espaço acima do 1º."
+        ),
+        s(
+            "5e-golpe-irado", "Destruição Irada", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Você canaliza fúria psíquica no próximo golpe corpo a corpo, aterrorizando a criatura atingida.",
+            damage = "1d6 de dano psíquico adicional.",
+            save = "Sabedoria; falha: Amedrontado.",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, causa 1d6 de dano psíquico adicional. Se o alvo for uma criatura, faz uma salvaguarda de Sabedoria ou fica Amedrontado por você até a magia terminar. Enquanto estiver Amedrontado, pode usar uma ação para fazer um teste de Sabedoria contra sua CD de magia e encerrar o efeito em caso de sucesso."
+        ),
+        s(
+            "5e-auxilio", "Auxílio", 2, "Abjuração",
+            "1 ação", "9 m", "V, S, M (uma tira de tecido branco)", "8 horas",
+            "Sua magia fortalece até três criaturas, elevando tanto seus pontos de vida atuais quanto seus pontos de vida máximos.",
+            damage = "Até três criaturas recebem +5 PV atuais e máximos.",
+            mechanics = "Escolha até três criaturas dentro do alcance. O máximo de pontos de vida e os pontos de vida atuais de cada alvo aumentam em 5 pela duração.",
+            higher = "+5 PV atuais e máximos por nível do espaço acima do 2º."
+        ),
+        s(
+            "5e-aura-vitalidade", "Aura de Vitalidade", 3, "Evocação",
+            "1 ação", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Uma aura restauradora emana de você e permite direcionar energia curativa a uma criatura próxima.",
+            area = "Emanação de 9 m a partir de você.",
+            damage = "Cura de 2d6 PV por ativação.",
+            mechanics = "Enquanto a aura durar, você pode usar uma ação bônus para fazer uma criatura à sua escolha dentro da emanação recuperar 2d6 pontos de vida."
+        ),
+        s(
+            "5e-golpe-cegante", "Destruição Cegante", 3, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Luz radiante explode no próximo golpe corpo a corpo que acertar, podendo cegar o alvo.",
+            damage = "3d8 de dano radiante adicional.",
+            save = "Constituição; falha: Cego até obter sucesso em uma salvaguarda ao fim do turno.",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, causa 3d8 de dano radiante adicional. O alvo faz uma salvaguarda de Constituição ou fica Cego até a magia terminar. Uma criatura Cega por este efeito repete a salvaguarda ao final de cada turno, encerrando o efeito em caso de sucesso.",
+            higher = "+1d8 de dano radiante por nível do espaço acima do 3º."
+        ),
+        s(
+            "5e-manto-cruzado", "Manto do Cruzado", 3, "Evocação",
+            "1 ação", "Pessoal", "V, S", "Concentração, até 1 minuto",
+            "Você emana poder sagrado que imbui os ataques com armas de seus aliados com energia radiante.",
+            area = "Emanação de 9 m a partir de você.",
+            damage = "+1d4 de dano radiante em ataques com armas.",
+            mechanics = "Enquanto durar, você e as criaturas amigáveis na emanação causam 1d4 de dano radiante adicional sempre que acertarem uma criatura com um ataque usando arma."
+        ),
+        s(
+            "5e-luz-do-dia", "Luz do Dia", 3, "Evocação",
+            "1 ação", "18 m", "V, S", "1 hora",
+            "Você cria uma esfera de luz mágica intensa que ilumina a área e pode dissipar escuridão mágica menos poderosa.",
+            area = "Esfera de 18 m de raio de luz plena e mais 18 m de penumbra.",
+            mechanics = "A esfera emite Luz Plena em 18 m e Penumbra por mais 18 m. Se qualquer parte da área se sobrepuser a uma área de escuridão criada por uma magia de 3º círculo ou inferior, a magia que criou a escuridão é dissipada."
+        ),
+        s(
+            "5e-arma-elemental", "Arma Elemental", 3, "Transmutação",
+            "1 ação", "Toque", "V, S", "Concentração, até 1 hora",
+            "Você transforma uma arma não mágica em uma arma mágica carregada com um elemento escolhido.",
+            damage = "+1 nas jogadas de ataque e +1d4 de dano do tipo elemental escolhido.",
+            mechanics = "Escolha ácido, frio, fogo, elétrico ou trovejante. A arma se torna mágica e recebe +1 nas jogadas de ataque e +1d4 de dano do tipo escolhido.",
+            higher = "Espaço de 5º ou 6º círculo: bônus de +2 nas jogadas de ataque e +2d4 de dano. Espaço de 7º círculo ou superior: bônus de +3 e +3d4 de dano."
+        ),
+        s(
+            "5e-aura-vida", "Aura de Vida", 4, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Uma aura protetora impede a redução dos pontos de vida máximos e ajuda criaturas vivas à beira da morte.",
+            area = "Emanação de 9 m a partir de você.",
+            mechanics = "Você e as criaturas amigáveis na emanação recebem Resistência a dano necrótico e não podem ter seus pontos de vida máximos reduzidos. Quando uma criatura viva não hostil com 0 PV começa seu turno na emanação, recupera 1 PV."
+        ),
+        s(
+            "5e-aura-pureza", "Aura de Pureza", 4, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Uma aura purificadora protege você e seus aliados contra venenos e diversas condições debilitantes.",
+            area = "Emanação de 9 m a partir de você.",
+            mechanics = "Você e as criaturas amigáveis na emanação recebem Resistência a dano de veneno e Vantagem em salvaguardas contra efeitos que causem as condições Cego, Enfeitiçado, Surdo, Amedrontado, Paralisado, Envenenado ou Atordoado."
+        ),
+        s(
+            "5e-golpe-atordoante", "Destruição Atordoante", 4, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "O próximo golpe corpo a corpo provoca uma onda psíquica que desorienta gravemente o alvo.",
+            damage = "4d6 de dano psíquico adicional.",
+            save = "Sabedoria; falha: Desvantagem em ataques e testes de atributo, sem Reações.",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, causa 4d6 de dano psíquico adicional. O alvo faz uma salvaguarda de Sabedoria; em falha, até o fim do próximo turno dele, tem Desvantagem nas jogadas de ataque e nos testes de atributo e não pode realizar Reações.",
+            higher = "+1d6 de dano psíquico por nível do espaço acima do 4º."
+        ),
+        s(
+            "5e-golpe-banidor", "Destruição Banidora", 5, "Abjuração",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Energia de força envolve seu próximo golpe corpo a corpo e pode banir o alvo atingido.",
+            damage = "5d10 de dano de força adicional.",
+            mechanics = "Na próxima vez que acertar com um ataque corpo a corpo com arma, causa 5d10 de dano de força adicional. Se o ataque reduzir o alvo a 50 PV ou menos, ele é banido. Uma criatura nativa de outro plano retorna ao plano de origem; uma criatura nativa do plano atual é enviada a um semiplano inofensivo, onde fica Incapacitada. Quando a magia termina, reaparece no espaço que deixou ou no espaço desocupado mais próximo.",
+            higher = "+1d10 de dano de força por nível do espaço acima do 5º."
+        ),
+        s(
+            "5e-circulo-poder", "Círculo de Poder", 5, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Você cria uma aura de proteção que fortalece as defesas mágicas de seus aliados.",
+            area = "Emanação de 9 m a partir de você.",
+            mechanics = "Você e as criaturas amigáveis na emanação têm Vantagem em salvaguardas contra magias e outros efeitos mágicos. Quando uma criatura afetada obtém sucesso em uma salvaguarda contra um efeito que normalmente causaria metade do dano, ela não sofre dano; em caso de falha, sofre apenas metade."
+        ),
+        s(
+            "5e-onda-destrutiva", "Onda Destrutiva", 5, "Evocação",
+            "1 ação", "Pessoal", "V", "Instantânea",
+            "Você golpeia o solo e libera uma onda de energia devastadora que atinge as criaturas escolhidas ao seu redor.",
+            area = "Criaturas escolhidas em um raio de 9 m.",
+            damage = "5d6 de dano trovejante e 5d6 de dano radiante ou necrótico.",
+            save = "Constituição; falha: Caído e dano total; sucesso: metade do dano.",
+            mechanics = "Cada criatura escolhida por você a até 9 m faz uma salvaguarda de Constituição. Em falha, sofre 5d6 de dano trovejante e 5d6 de dano radiante ou necrótico (à sua escolha) e fica Caída. Em sucesso, sofre metade do dano e não fica Caída."
+        )
+    )
+}
+
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -1927,7 +2098,8 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch24(edition) +
                     nextSpellBatch25(edition) +
                     nextSpellBatch26(edition) +
-                    ddbDrops2026SpellBatch(edition)
+                    ddbDrops2026SpellBatch(edition) +
+                    paladin2014SpellBatch(edition)
 
             deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
@@ -3029,8 +3201,8 @@ private fun nextSpellBatch2(edition: String): List<LibrarySpell> {
         s("5e-passo-longo","Passos Longos",1,"Transmutação","1 ação","Toque","V, S, M (pitada de terra)","1 hora","Druida, Patrulheiro, Mago","Você toca uma criatura e amplia magicamente a extensão de seus passos, permitindo que ela percorra mais terreno a cada movimento. O efeito é simples, mas útil em perseguições, travessias e combates nos quais alguns metros extras podem decidir a posição.",rules="O deslocamento do alvo aumenta em 3 m durante a duração."),
         s("5e-bom-fruto","Bom Fruto",1,"Transmutação","1 ação","Toque","V, S, M (ramo de visco)","Instantânea","Druida, Patrulheiro","Você faz surgir até dez frutos encantados, cada um carregado com uma pequena reserva de energia restauradora. Os frutos podem ser distribuídos ao grupo, consumidos quando necessário e também oferecem alimento suficiente para sustentar uma criatura durante um dia.",damage="Cada fruto restaura 1 PV.",rules="Uma criatura pode usar uma ação para comer um fruto, que também fornece nutrição suficiente para um dia."),
         s("5e-sem-rastros","Passos sem Pegadas",2,"Abjuração","1 ação","Pessoal","V, S, M (cinzas de visco e ramo de pinheiro)","Concentração, até 1 hora","Druida, Patrulheiro","Você envolve a si mesmo e seus companheiros em uma camada de silêncio e ocultação natural. O grupo deixa menos sinais da própria passagem e se torna mais difícil de rastrear, facilitando deslocamentos discretos por ambientes selvagens ou áreas vigiadas.",rules="Escolha criaturas a até 9 m. Elas recebem +10 em testes de Destreza (Furtividade), não podem ser rastreadas por meios não mágicos e não deixam pegadas ou vestígios."),
-        s("5e-localizar-objeto","Localizar Objeto",2,"Adivinhação","1 ação","Pessoal","V, S, M (galho bifurcado)","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Patrulheiro, Mago","Você sente a direção de um objeto familiar ou específico que consiga descrever.",rules="Se estiver a até 300 m, você sente sua direção. Pode localizar um objeto específico visto de perto ou o objeto mais próximo de um tipo descrito. Chumbo bloqueia a magia."),
-        s("5e-protecao-veneno","Proteção contra Veneno",2,"Abjuração","1 ação","Toque","V, S","1 hora","Clérigo, Druida, Patrulheiro","Você toca uma criatura e neutraliza o veneno que já esteja agindo em seu corpo. Depois, uma proteção residual fortalece o organismo do alvo contra novas toxinas e reduz a ameaça de danos causados por venenos durante a duração.",rules="Se o alvo estiver Envenenado, neutralize o veneno. Durante a duração, tem Vantagem em testes para evitar ou encerrar Envenenado e Resistência a dano de veneno."),
+        s("5e-localizar-objeto","Localizar Objeto",2,"Adivinhação","1 ação","Pessoal","V, S, M (galho bifurcado)","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago","Você sente a direção de um objeto familiar ou específico que consiga descrever.",rules="Se estiver a até 300 m, você sente sua direção. Pode localizar um objeto específico visto de perto ou o objeto mais próximo de um tipo descrito. Chumbo bloqueia a magia."),
+        s("5e-protecao-veneno","Proteção contra Veneno",2,"Abjuração","1 ação","Toque","V, S","1 hora","Clérigo, Druida, Paladino, Patrulheiro","Você toca uma criatura e neutraliza o veneno que já esteja agindo em seu corpo. Depois, uma proteção residual fortalece o organismo do alvo contra novas toxinas e reduz a ameaça de danos causados por venenos durante a duração.",rules="Se o alvo estiver Envenenado, neutralize o veneno. Durante a duração, tem Vantagem em testes para evitar ou encerrar Envenenado e Resistência a dano de veneno."),
         s("5e-silencio","Silêncio",2,"Ilusão","1 ação ou ritual","36 m","V, S","Concentração, até 10 minutos","Bardo, Clérigo, Patrulheiro","Você cria uma esfera na qual nenhum som pode ser criado ou atravessar.",area="Esfera de 6 m de raio.",rules="Criaturas e objetos inteiramente na esfera são imunes a dano trovejante e ficam surdos. Não é possível conjurar magias com componente verbal na área."),
         s("5e-crescimento-espinhos","Crescer Espinhos",2,"Transmutação","1 ação","45 m","V, S, M (sete espinhos afiados)","Concentração, até 10 minutos","Druida, Patrulheiro","O solo se transforma em terreno coberto de espinhos camuflados.",area="Círculo de 6 m de raio.",damage="2d4 de dano perfurante para cada 1,5 m percorrido na área.",rules="A área se torna Terreno Difícil. Uma criatura que não tenha visto a magia ser conjurada precisa superar Percepção contra sua CD para reconhecer o perigo."),
         s("5e-respiracao-aquatica","Respirar na Água",3,"Transmutação","1 ação ou ritual","9 m","V, S, M (pequeno caniço ou palha)","24 horas","Druida, Patrulheiro, Mago","Você concede a até dez criaturas voluntárias a capacidade de respirar debaixo d'água.",rules="As criaturas afetadas mantêm também seu modo normal de respiração."),
@@ -3078,7 +3250,7 @@ private fun nextSpellBatch3(edition: String): List<LibrarySpell> {
         s("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",rules="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. Seu Ataque Esmagador corpo a corpo usa seu bônus de ataque mágico e causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Uma vez por Descanso Longo, como ação bônus, o Celestial pode curar uma criatura a até 1,5 m em 2d8 + nível do espaço PV; o Feérico pode teleportar você e a montaria até 18 m; o Corruptor pode forçar uma criatura visível a até 18 m a fazer teste de Sabedoria ou ficar Amedrontada até o fim do seu próximo turno.",up="O nível do espaço usado define as estatísticas: CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível. Com espaço de 4º círculo ou superior, a montaria também recebe deslocamento de voo de 18 m.")
     ) else listOf(
         s("5e-protecao-bem-mal","Proteção contra o Bem e o Mal",1,"Abjuração","1 ação","Toque","V, S, M (água benta ou prata e ferro, consumidos conforme o foco)","Concentração, até 10 minutos","Clérigo, Druida, Paladino, Bruxo, Mago","Você protege uma criatura voluntária contra tipos específicos de criaturas sobrenaturais.",rules="Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos têm Desvantagem nas jogadas de ataque contra o alvo. O alvo não pode ser Enfeitiçado, Amedrontado ou Possuído por essas criaturas. Se já estiver sob um desses efeitos, tem Vantagem em novos testes de resistência contra ele."),
-        s("5e-detectar-veneno-doenca","Detectar Veneno e Doença",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (uma folha de teixo)","Concentração, até 10 minutos","Clérigo, Druida, Patrulheiro","Você sente a presença de venenos, criaturas venenosas ou peçonhentas e doenças próximas.",area="Raio de 9 m centrado em você.",rules="Você sente a localização e identifica o tipo de veneno, criatura ou doença. Barreiras físicas podem bloquear a detecção."),
+        s("5e-detectar-veneno-doenca","Detectar Veneno e Doença",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (uma folha de teixo)","Concentração, até 10 minutos","Clérigo, Druida, Paladino, Patrulheiro","Você sente a presença de venenos, criaturas venenosas ou peçonhentas e doenças próximas.",area="Raio de 9 m centrado em você.",rules="Você sente a localização e identifica o tipo de veneno, criatura ou doença. Barreiras físicas podem bloquear a detecção."),
         s("5e-purificar-alimentos","Purificar Alimentos e Bebidas",1,"Transmutação","1 ação ou ritual","3 m","V, S","Instantânea","Clérigo, Druida, Paladino","Você libera uma onda de energia purificadora sobre alimentos e bebidas não mágicos dentro da área escolhida. A magia remove contaminações comuns, venenos e doenças presentes nesses mantimentos, tornando-os seguros para consumo.",area="Esfera de 1,5 m de raio centrada em um ponto dentro do alcance.",rules="Todos os alimentos e bebidas não mágicos na área ficam livres de veneno e doença."),
         s("5e-escudo-fe","Escudo da Fé",1,"Abjuração","1 ação bônus","18 m","V, S, M (pequeno pergaminho com texto sagrado)","Concentração, até 10 minutos","Clérigo, Paladino","Um campo cintilante envolve uma criatura escolhida dentro do alcance.",rules="O alvo recebe +2 de bônus na Classe de Armadura durante a duração."),
         s("5e-arma-magica","Arma Mágica",2,"Transmutação","1 ação bônus","Toque","V, S","Concentração, até 1 hora","Paladino, Patrulheiro, Mago","Você toca uma arma não mágica e a transforma temporariamente em arma mágica.",rules="A arma recebe +1 nas jogadas de ataque e dano. O efeito termina se você conjurar esta magia novamente.",up="Espaço de 4º ou 5º círculo: bônus +2. Espaço de 6º círculo ou superior: bônus +3."),
