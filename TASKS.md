@@ -1135,3 +1135,19 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 Fonte oficial: D&D Beyond Basic Rules 2014, “Simulacrum”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Simulacrum”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** regra 2014 no commit `07ea0d8`; assertions CI no commit `47405da`. Build deste head pendente.
+
+
+## Revisão mecânica — Conjurar Celestial 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir a ficha 2014 com a descrição oficial de *Conjure Celestial*.
+- [x] Completar o desaparecimento quando a criatura chega a 0 PV ou quando a magia termina.
+- [x] Registrar que o Celestial é Amigável a você e seus companheiros, rola iniciativa própria e possui turnos próprios.
+- [x] Especificar comandos verbais sem custo de ação, desde que não contrariem o alinhamento; sem ordens, defende-se de criaturas hostis, mas não realiza outras ações.
+- [x] Registrar que as estatísticas são fornecidas pelo Mestre e que um espaço de 9º círculo eleva o limite a ND 5.
+- [x] Preservar a mecânica independente de Conjurar Celestial 2024.
+- [x] Adicionar assertions CI para comandos/alinhamento e progressão de 9º círculo.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Conjure Celestial”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Conjure Celestial”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** regra 2014 no commit `fb39bc0`; assertions CI no commit `4dd1d4c`. Build deste head pendente.
