@@ -1078,3 +1078,30 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Mordenkainen's Magnificent Mans
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Symbol”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Symbol”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** correção 2014 no commit `c27b5cc`; assertions CI no commit `c8ce5bf`. Build deste head pendente.
+
+
+## Revisão mecânica — Projetar Imagem 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir *Project Image* 2014 no texto das Basic Rules 2014.
+- [x] Completar a ficha `5e-projetar-imagem`: mover a cópia e fazê-la gesticular/falar/comportar-se com uma Ação; alternar os sentidos com Ação Bônus; ficar Cego e Surdo em relação ao próprio ambiente enquanto usa os sentidos da cópia; a cópia imita perfeitamente os maneirismos do conjurador.
+- [x] Adicionar o teste de Inteligência (Investigação) contra a CD de magia para que uma criatura examinando a cópia perceba a ilusão, enxergue através dela e ouça seus sons como ocos.
+- [x] Preservar a ficha 2024 `55-projetar-imagem`, que já possui seus próprios detalhes de Ação Mágica e Estudar, sem importar os termos de ação de 2014.
+- [x] Adicionar assertions CI para proteger a Ação Bônus, cegueira/surdez, Investigação e imitação de maneirismos.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Project Image”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; lista de magias do Bardo 2014 na mesma fonte, que confirma a entrada de 7º círculo.
+
+**Estado do código:** correção em `f0e30cd`; assertions CI em `8bc309c`. Build deste head pendente.
+
+## Conferência de cobertura por classe — magias básicas de 7º círculo 2014 (11 de dezembro de 2026)
+
+- [x] Comparar as listas oficiais de Bardo, Clérigo, Druida, Feiticeiro, Bruxo e Mago com os registros 2014 da biblioteca.
+- [x] Confirmar que as fichas existentes cobrem todas as magias listadas nas seis classes e que as classes atribuídas correspondem às listas oficiais.
+- [x] Confirmar que *Etherealness* não é magia de Druida nessa lista; que *Conjure Celestial* é exclusiva de Clérigo; e que *Symbol* não está na lista de Druida.
+- [x] Confirmar que *Reverse Gravity* está nas listas de Druida, Feiticeiro e Mago; *Plane Shift* aparece em Clérigo, Druida, Feiticeiro, Bruxo e Mago; e *Finger of Death* aparece em Feiticeiro, Bruxo e Mago.
+- [x] Não alterar classes na biblioteca, pois não foram encontradas lacunas ou atribuições extras nesta comparação.
+- [ ] Continuar a auditoria mecânica individual das fichas remanescentes e validar a CI do head atual.
+
+**Contagem por lista oficial:** Bardo 9; Clérigo 8; Druida 5; Feiticeiro 8; Bruxo 4; Mago 14. As listas se sobrepõem; a soma de atribuições não representa magias únicas.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Spells”, listas de magias do Bardo, Clérigo, Druida, Feiticeiro, Bruxo e Mago: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
