@@ -100,7 +100,7 @@ jobs:
           grep -Fq 'spellMatchesNameAlias(spell, search)' "$SPELLS" || { echo "::error::Filtro de busca não consulta aliases de nomes"; exit 1; }
           grep -Fq '"5e-gaiola-forca", "5e-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2014 ausente"; exit 1; }
           grep -Fq 'components = "V, S, M (pó de rubi no valor de pelo menos 1.500 PO)"' "$SPELLS" || { echo "::error::Componente de Forcecage 2014 deve manter o pó de rubi não consumido"; exit 1; }
-          grep -Fq '"5e-bola-fogo-retardada" -> copy(' "$SPELLS" || { echo "::error::Regras completas de Delayed Blast Fireball 2014 ausentes"; exit 1; }
+          grep -Fq '"5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(' "$SPELLS" || { echo "::error::Regras completas de Delayed Blast Fireball 2014 ausentes"; exit 1; }
           grep -Fq '"55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2024 ausente"; exit 1; }
           grep -Fq 'components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)"' "$SPELLS" || { echo "::error::Componente consumido de Forcecage 2024 ausente"; exit 1; }
           grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override de Teleporte 2024 ausente"; exit 1; }
@@ -125,6 +125,12 @@ jobs:
           grep -Fq '8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8' "$SPELLS" || { echo "::error::Resultado especial de Rajada Prismática 2014 ausente"; exit 1; }
           grep -Fq '"5e-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Componente específico de Espada de Mordenkainen 2014 ausente"; exit 1; }
           grep -Fq 'uma espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO' "$SPELLS" || { echo "::error::Materiais da miniatura de Mordenkainen's Sword 2014 incompletos"; exit 1; }
+          grep -Fq '"5e-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Regra de ataque inicial de Espada Arcana 2014 ausente"; exit 1; }
+          grep -Fq 'Quando aparece, você faz um ataque mágico corpo a corpo' "$SPELLS" || { echo "::error::Ataque imediato de Espada Arcana 2014 ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para mover a espada até 6 m' "$SPELLS" || { echo "::error::Movimento e ataque recorrente da Espada Arcana 2014 ausentes"; exit 1; }
+          grep -Fq '"5e-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Correção mecânica de Ressurreição 2014 ausente"; exit 1; }
+          grep -Fq 'não remove doenças mágicas, maldições ou efeitos semelhantes' "$SPELLS" || { echo "::error::Limite de cura de Ressurreição 2014 ausente"; exit 1; }
+          grep -Fq 'Se a criatura estava morta há um ano ou mais' "$SPELLS" || { echo "::error::Provação adicional de Ressurreição 2014 ausente"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada de Mordenkainen 2024 deve exigir Concentração por até 1 minuto"; exit 1; }
           if sed -n '/"55-espada-arcana" -> copy(/,/^    "55-encontrar-montaria" -> copy(/p' "$SPELLS" | grep -Fq 'A magia não exige Concentração'; then echo "::error::Espada de Mordenkainen 2024 não pode remover Concentração"; exit 1; fi
           grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
@@ -190,6 +196,68 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq 'três falhas fazem a criatura virar pedra permanentemente' "$SPELLS" || { echo "::error::Petrificação de Prismatic Spray 2014 ausente"; exit 1; }
+          grep -Fq 'um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Banimento aleatório de Plane Shift 2014 ausente"; exit 1; }
+          grep -Fq 'o espaço que ocupa naquele momento' "$SPELLS" || { echo "::error::Retorno ao espaço correspondente de Etherealness 2014 ausente"; exit 1; }
+          grep -Fq 'Discórdia (Constituição; em falha' "$SPELLS" || { echo "::error::Salvaguarda de Discord 2014 incorreta ou ausente"; exit 1; }
+          grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Regra de desvio de Teleport 2014 ausente"; exit 1; }
+          grep -Fq 'Qualquer dano também encerra o efeito' "$SPELLS" || { echo "::error::Encerramento por dano de Sequester 2014 ausente"; exit 1; }
+          grep -Fq 'ser do tipo Constructo, possuir metade do máximo de PV' "$SPELLS" || { echo "::error::Simulacrum 2014 sem tipo Constructo ou metade dos PV"; exit 1; }
+          grep -Fq '20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limite de morte de Divine Word 2014 ausente"; exit 1; }
+          sed -n '/"supp-xge-crownofstars" -> copy(/,/^    "supp-xge-powerwordpain" -> copy(/p' "$SPELLS" | grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' || { echo "::error::Coroa Estelar deve pertencer a Feiticeiro, Bruxo e Mago"; exit 1; }
+          sed -n '/"supp-xge-powerwordpain" -> copy(/,/^    "supp-xge-templeofthegods" -> copy(/p' "$SPELLS" | grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' || { echo "::error::Palavra de Poder: Dor deve pertencer a Feiticeiro, Bruxo e Mago"; exit 1; }
+          sed -n '/"supp-xge-templeofthegods" -> copy(/,/^    "supp-xge-whirlwind" -> copy(/p' "$SPELLS" | grep -Fq 'classes = "Clérigo"' || { echo "::error::Templo dos Deuses deve pertencer apenas à lista geral de Clérigo"; exit 1; }
+          grep -Fq 's("supp-xge-powerwordpain", "Palavra de Poder: Dor", 7, "Encantamento", "1 ação", "18 m", "V", "Instantânea"' "$SPELLS" || { echo "::error::Palavra de Poder: Dor 2014 deve manter duração Instantânea"; exit 1; }
+          if sed -n '/"supp-xge-powerwordpain" -> copy(/,/^    "supp-xge-templeofthegods" -> copy(/p' "$SPELLS" | grep -Fq 'duration ='; then echo "::error::O efeito recorrente de Power Word Pain não deve alterar a duração Instantânea da magia"; exit 1; fi
+          grep -Fq 'classes = "Clérigo"' "$SPELLS" || { echo "::error::Lista de classes de Templo dos Deuses incorreta"; exit 1; }
+          grep -Fq '"supp-xge-whirlwind" -> copy(' "$SPELLS" || { echo "::error::Override de classes de Redemoinho ausente"; exit 1; }
+          sed -n '/"supp-xge-whirlwind" -> copy(/,/^    "supp-au-auraofevasion" -> copy(/p' "$SPELLS" | grep -Fq 'classes = "Druida, Feiticeiro, Mago"' || { echo "::error::Redemoinho 2014 deve incluir Druida, Feiticeiro e Mago conforme errata"; exit 1; }
+          grep -Fq '"supp-tce-dreamoftheblueveil" -> copy(' "$SPELLS" || { echo "::error::Override de Dream of the Blue Veil ausente"; exit 1; }
+          grep -Fq 'classes = "Bardo, Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Classes de Dream of the Blue Veil incompletas"; exit 1; }
+          grep -Fq 'e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas' "$SPELLS" || { echo "::error::Alvos e duração de Dream of the Blue Veil ausentes"; exit 1; }
+          grep -Fq 'o destino será um local seguro a até 1,6 km do local de nascimento' "$SPELLS" || { echo "::error::Alternativa de destino por nascimento em Dream of the Blue Veil ausente"; exit 1; }
+          grep -Fq '"supp-egw-tetheressence" -> copy(' "$SPELLS" || { echo "::error::Override de Tether Essence ausente"; exit 1; }
+          grep -Fq 'classes = "Mago (Cronurgia, Graviturgia)"' "$SPELLS" || { echo "::error::Acesso de Tether Essence deve ficar restrito às tradições de Mago apropriadas"; exit 1; }
+          grep -Fq 'se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem' "$SPELLS" || { echo "::error::Desvantagem de Tether Essence a curta distância ausente"; exit 1; }
+          grep -Fq 'Se qualquer uma tiver sucesso, a magia não produz efeito' "$SPELLS" || { echo "::error::Condição de falha dupla de Tether Essence ausente"; exit 1; }
+          grep -Fq 'Se qualquer uma chegar a 0 PV, a magia termina para ambas' "$SPELLS" || { echo "::error::Encerramento de Tether Essence ao chegar a 0 PV ausente"; exit 1; }
+          grep -Fq '"supp-ftd-draconictransformation" -> copy(' "$SPELLS" || { echo "::error::Override de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'classes = "Druida, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Classes de Draconic Transformation incorretas"; exit 1; }
+          grep -Fq 'Visão às Cegas de 9 m' "$SPELLS" || { echo "::error::Visão às Cegas de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'Deslocamento de Voo de 18 m' "$SPELLS" || { echo "::error::Voo de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'Ao conjurar a magia e, depois, como Ação Bônus em turnos posteriores' "$SPELLS" || { echo "::error::Ação Bônus do sopro de Draconic Transformation ausente"; exit 1; }
+          # Proteger a versão publicada de Draconic Transformation (Fizban), não a redação preliminar de UA.
+          grep -Fq 's("supp-ftd-draconictransformation", "Transformação Dracônica", 7, "Transmutação", "1 ação bônus", "Pessoal", "V, S, M", "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Tempo, alcance ou duração de Transformação Dracônica (FTD) incorretos"; exit 1; }
+          DRACONIC_TRANSFORMATION="$(sed -n '/"supp-ftd-draconictransformation" -> copy(/,/^    "supp-ftd-fizbansplatinumshield" -> copy(/p' "$SPELLS")"
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'classes = "Druida, Feiticeiro, Mago"' || { echo "::error::Classes de Transformação Dracônica (FTD) incorretas"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'areaOfEffect = "Cone de 18 m para o sopro de energia"' || { echo "::error::Cone de 18 m da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'damageOrHealing = "6d8 de dano de força"' || { echo "::error::Dano de 6d8 de força da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'Visão às Cegas de 9 m' || { echo "::error::Visão às Cegas da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          printf '%s\n' "$DRACONIC_TRANSFORMATION" | grep -Fq 'Deslocamento de Voo de 18 m' || { echo "::error::Voo de 18 m da versão publicada de Transformação Dracônica ausente"; exit 1; }
+          grep -Fq '"5e-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter a Gravidade 2014 ausente"; exit 1; }
+          grep -Fq 'Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima' "$SPELLS" || { echo "::error::Regra de ancoragem de Reverse Gravity 2014 ausente"; exit 1; }
+          grep -Fq 'fica pairando e oscilando levemente durante a duração' "$SPELLS" || { echo "::error::Regra do topo do cilindro em Reverse Gravity 2014 ausente"; exit 1; }
+          grep -Fq 'Uma criatura de um tipo escolhido que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas.' "$SPELLS" || { echo "::error::Proteção de entrada de Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1)' "$SPELLS" || { echo "::error::Bônus de cura do Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'Desintegrar a destrói instantaneamente' "$SPELLS" || { echo "::error::Interação com Disintegrate em Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'Sete orbes luminosos aparecem e orbitam sua cabeça por até 1 hora' "$SPELLS" || { echo "::error::Sete orbes de Crown of Stars ausentes"; exit 1; }
+          grep -Fq '4d12 de dano radiante' "$SPELLS" || { echo "::error::Dano de Crown of Stars ausente"; exit 1; }
+          grep -Fq 'uma criatura imune à condição Enfeitiçado não é afetada' "$SPELLS" || { echo "::error::Imunidade a Enfeitiçado em Power Word Pain ausente"; exit 1; }
+          grep -Fq 'seu deslocamento máximo é 3 m' "$SPELLS" || { echo "::error::Redução de deslocamento em Power Word Pain ausente"; exit 1; }
+          grep -Fq 'é arremessada a 3d6 × 3 m em uma direção aleatória' "$SPELLS" || { echo "::error::Regra de escape e arremesso de Whirlwind ausente"; exit 1; }
+          grep -Fq 'sobe 1,5 m, até chegar ao topo, e acompanha o movimento do redemoinho' "$SPELLS" || { echo "::error::Elevação e movimento de criatura contida em Whirlwind ausentes"; exit 1; }
+          grep -Fq 'O alvo recupera 4d8 + 15 Pontos de Vida' "$SPELLS" || { echo "::error::Cura inicial de Regenerate 2014 ausente"; exit 1; }
+          grep -Fq 'recupera 1 Ponto de Vida no início de cada turno' "$SPELLS" || { echo "::error::Cura recorrente de Regenerate 2014 ausente"; exit 1; }
+          grep -Fq 'Partes do corpo decepadas' "$SPELLS" || { echo "::error::Regeneração de partes do corpo em Regenerate ausente"; exit 1; }
+          grep -Fq 'parecer, soar, cheirar e até parecer ao tato outro tipo de terreno' "$SPELLS" || { echo "::error::Elementos sensoriais de Mirage Arcane 2014 ausentes"; exit 1; }
+          grep -Fq 'Visão da Verdade revela o terreno real, mas os demais elementos da ilusão continuam presentes e podem ser tocados' "$SPELLS" || { echo "::error::Interação de Truesight com Mirage Arcane 2014 ausente"; exit 1; }
+          grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
+          grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
+          grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
+          grep -Fq '"5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(' "$SPELLS" || { echo "::error::IDs alternativos de Bola de Fogo Retardada 2014 não compartilham a regra completa"; exit 1; }
+          grep -Fq 'Se uma criatura tocar a conta antes disso, deve fazer um teste de Destreza' "$SPELLS" || { echo "::error::Regra de toque de Bola de Fogo Retardada 2014 incompleta"; exit 1; }
+          test "$(sed -n '/private fun LibrarySpell.withCompletedSpellRules()/,/^private fun /p' "$SPELLS" | grep -Fc '"5e-bola-fogo-retardada"')" -eq 1 || { echo "::error::Bola de Fogo Retardada 2014 tem override repetido"; exit 1; }
+          test "$(sed -n '/private fun LibrarySpell.withCompletedSpellRules()/,/^private fun /p' "$SPELLS" | grep -Fc '"5e-conjurar-celestial"')" -eq 1 || { echo "::error::Conjurar Celestial 2014 tem override repetido"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
@@ -470,6 +538,33 @@ jobs:
                   print(f"::error::Ficha 2014 duplicada ou ausente: {spell_id}")
                   raise SystemExit(1)
 
+          audited_2014_seventh_ids = (
+              "5e-bola-fogo-controlavel", "5e-bola-fogo-retardada",
+              "5e-eterealidade", "5e-tempestade-fogo", "5e-dedo-da-morte",
+              "5e-gaiola-forca", "5e-mudanca-plano", "5e-esguicho-prismatico",
+              "5e-inverter-gravidade", "5e-espada-arcana", "5e-conjurar-celestial",
+              "5e-regeneracao", "5e-teletransporte", "5e-ressurreicao",
+              "5e-sequestro", "5e-simulacro", "5e-simbolo", "5e-miragem-arcana",
+              "5e-mansao-magnifica", "5e-projetar-imagem", "5e-palavra-divina",
+              "5e-dedo-morte", "5e-forma-eterea", "5e-jaula-forca", "5e-viagem-planar",
+              "supp-xge-crownofstars", "supp-xge-powerwordpain",
+              "supp-xge-templeofthegods", "supp-xge-whirlwind",
+              "supp-tce-dreamoftheblueveil", "supp-egw-tetheressence",
+              "supp-ftd-draconictransformation", "supp-idrotf-createmagen",
+          )
+          if len(audited_2014_seventh_ids) != 33:
+              raise SystemExit("::error::Inventário de IDs 2014 do 7º círculo deve conter 33 IDs locais/aliases.")
+          for spell_id in audited_2014_seventh_ids:
+              declaration = re.findall(
+                  r'^\s*(?:s|sp|spell)\(\s*"' + re.escape(spell_id) + r'"\s*,\s*"[^"]+"\s*,\s*7\s*,',
+                  source,
+                  re.MULTILINE,
+              )
+              if len(declaration) != 1:
+                  print(f"::error::ID de 7º círculo 2014 ausente, duplicado ou com círculo incorreto: {spell_id}")
+                  raise SystemExit(1)
+          print("Cobertura 2014: 28 magias distintas, 33 IDs locais/aliases, todas declaradas uma vez no 7º círculo.")
+
           required_rules = (
               "Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m",
               "teste de habilidade com seu atributo de conjuração, contestado pelo teste de Força",
@@ -554,6 +649,15 @@ jobs:
           done
           grep -Fq 'uma haste de cristal no valor mínimo de 5.000 PO; consumida' "$SPELLS" || { echo "::error::Componente de Criar Leme de Navegação ausente"; exit 1; }
           grep -Fq 'Essa redução só pode ser revertida pela magia Desejo' "$SPELLS" || { echo "::error::Regra de redução de PV de Criar Magen ausente"; exit 1; }
+          grep -Fq '"supp-idrotf-createmagen" to "Mago"' "$SPELLS" || { echo "::error::Acesso de classe de Criar Magen deve ser Mago"; exit 1; }
+          grep -Fq '"supp-idrotf-createmagen" to "V, S, M (um frasco de mercúrio de 500 PO e um boneco humano em tamanho real, ambos consumidos; uma haste de cristal intrincada de pelo menos 1.500 PO, não consumida)"' "$SPELLS" || { echo "::error::Componentes de Criar Magen incompletos"; exit 1; }
+          grep -Fq 'Escolha um Demos Magen, Galvan Magen ou Hypnos Magen' "$SPELLS" || { echo "::error::Escolha dos três tipos de Magen ausente"; exit 1; }
+          grep -Fq 'seu máximo de pontos de vida é reduzido em uma quantidade igual ao ND do Magen, com redução mínima de 1 PV' "$SPELLS" || { echo "::error::Custo de pontos de vida de Criar Magen ausente"; exit 1; }
+          grep -Fq 'PV 51 (6d8 + 24)' "$SPELLS" || { echo "::error::PV do Demos Magen incorretos"; exit 1; }
+          grep -Fq 'PV 68 (8d8 + 32)' "$SPELLS" || { echo "::error::PV do Galvan Magen incorretos"; exit 1; }
+          grep -Fq 'PV 34 (4d8 + 16)' "$SPELLS" || { echo "::error::PV do Hypnos Magen incorretos"; exit 1; }
+          grep -Fq 'telepatia 9 m' "$SPELLS" || { echo "::error::Telepatia do Hypnos Magen ausente"; exit 1; }
+          grep -Fq 'Sugestão: conjura a magia Sugestão (CD 12)' "$SPELLS" || { echo "::error::Ação Sugestão do Hypnos Magen ausente"; exit 1; }
           for magen_name in 'Bloco de Estatísticas — Demos Magen' 'Bloco de Estatísticas — Galvan Magen' 'Bloco de Estatísticas — Hypnos Magen'; do
             grep -Fq "$magen_name" "$SPELLS" || { echo "::error::Ficha de criatura ausente em Criar Magen: $magen_name"; exit 1; }
           done

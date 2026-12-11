@@ -1685,7 +1685,7 @@ Fonte oficial: [D&D Beyond — Basic Rules 2014, Project Image](https://www.dndb
 
 ## Conferência de cobertura por classe — 7º círculo 2014 (11 de dezembro de 2026)
 
-A lista de 7º círculo foi cotejada para as seis classes conjuradoras da tabela oficial: **Bardo (9), Clérigo (8), Druida (5), Feiticeiro (8), Bruxo (4) e Mago (14)**. Os registros da biblioteca cobrem as listas e as atribuições de classe correspondem ao índice oficial. Exemplos que poderiam provocar falsas correções foram verificados individualmente: *Etherealness* não está na lista de Druida; *Conjure Celestial* é exclusiva de Clérigo; *Symbol* não está na lista de Druida; *Reverse Gravity* está na lista de Druida, Feiticeiro e Mago; *Plane Shift* está em Clérigo, Druida, Feiticeiro, Bruxo e Mago; e *Finger of Death* está em Feiticeiro, Bruxo e Mago. Nenhuma classe precisou ser adicionada ou removida nesta etapa.
+As listas gerais do núcleo PHB 2014 foram cotejadas para as seis classes conjuradoras: **Bardo (9), Clérigo (8), Druida (5), Feiticeiro (8), Bruxo (4) e Mago (14)**. Essa contagem se refere às listas do núcleo, sem somar magias suplementares. Em separado, a errata da 5ª impressão de *Princes of the Apocalypse* acrescenta *Redemoinho* à lista de Feiticeiro, mantendo o registro XGE como Druida, Feiticeiro e Mago. Exemplos que poderiam provocar falsas correções foram verificados individualmente: *Etherealness* não está na lista de Druida; *Conjure Celestial* é exclusiva de Clérigo; *Symbol* não está na lista de Druida; *Reverse Gravity* está na lista de Druida, Feiticeiro e Mago; *Plane Shift* está em Clérigo, Druida, Feiticeiro, Bruxo e Mago; e *Finger of Death* está em Feiticeiro, Bruxo e Mago. Nenhuma atribuição do núcleo PHB precisou ser adicionada ou removida nesta comparação; as extensões de suplementos foram auditadas em suas seções próprias.
 
 As listas têm sobreposição, então a soma das quantidades por classe não é a contagem de magias únicas. Esta é uma verificação de cobertura e classificação, não substitui o cotejo mecânico individual das fichas.
 
@@ -1705,6 +1705,155 @@ A CI agora exige o override comum às duas variantes 2014, o encerramento volunt
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Etherealness](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`; build Android deste head pendente.
+
+ 
+## Revisão mecânica — 7º círculo 2014, lote inicial (11 de dezembro de 2026)
+
+- **Conjurar Celestial:** corrigido o tempo de conjuração para 1 minuto; incluída a progressão para Celestial de ND 5 ao usar espaço de 9º círculo; completados iniciativa, turnos próprios e comandos.
+- **Bola de Fogo Retardada:** as duas declarações locais (`5e-bola-fogo-retardada` e `5e-bola-fogo-controlavel`) agora compartilham a regra de toque, teste de Destreza, arremesso, explosão ao atingir criatura/objeto e progressão de dano.
+
+A auditoria das demais fichas 2014 continua separada das versões 2024.
+
+
+## Conferência complementar — regras centrais de 7º círculo 2014
+
+Conferidas as interações mais fáceis de truncar nas fichas de Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina. Não foi necessária alteração de regra nesse grupo; foram adicionadas assertions para preservar os efeitos e salvaguardas.
+
+
+## Ajuste de listas de classe — suplementos XGE de 7º círculo
+
+- **Coroa Estelar:** Feiticeiro, Bruxo e Mago.
+- **Palavra de Poder: Dor:** Feiticeiro, Bruxo e Mago.
+- **Templo dos Deuses:** Clérigo.
+- **Redemoinho:** Druida e Mago.
+
+Removidos os placeholders genéricos de classe das quatro fichas.
+
+
+## Revisão mecânica — 7º círculo 2014, lote adicional (11 de dezembro de 2026)
+
+- **Espada Arcana (*Mordenkainen's Sword*):** completado o ataque mágico corpo a corpo imediato quando a espada aparece; em cada turno, a Ação Bônus permite movê-la até 6 m e repetir o ataque. Dano de 3d10 de força.
+- **Ressurreição (*Resurrection*):** corrigida a ficha para o texto 2014: retorno com todos os PV, cura de venenos e doenças normais, preservação de doenças mágicas e maldições, restauração de partes do corpo e penalidade inicial de –4 reduzida em 1 a cada Descanso Longo. Preservada também a provação adicional quando a criatura estava morta há um ano ou mais: até concluir um Descanso Longo, o conjurador não pode conjurar magias e tem Desvantagem em ataques, testes de habilidade e testes de resistência.
+- **Cárcere de Energia (*Forcecage*):** conferida novamente; dimensões, empurrão de criaturas parcialmente contidas, teste de Carisma para teleporte/viagem planar, bloqueio do Plano Etéreo e imunidade a Dissipar Magia já estavam corretos.
+- **Isolamento (*Sequester*):** conferido novamente; alvo voluntário, invisibilidade, proteção contra Adivinhação/vidência, animação suspensa sem envelhecimento, condição de término a até 1,6 km e encerramento por dano já estavam registrados.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Mordenkainen's Sword e Resurrection](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [SRD 5.1 — Forcecage e Sequester](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf).
+
+Assertions específicas adicionadas ao workflow Android para o ataque inicial e recorrente da Espada Arcana, limites de Ressurreição e presença da provação adicional por tempo morto de um ano ou mais. A validação completa do novo head ainda está pendente.
+
+
+## Revisão mecânica — 7º círculo 2014, continuação e suplementos XGE (11 de dezembro de 2026)
+
+### Magias do núcleo 2014
+
+- **Inverter a Gravidade (*Reverse Gravity*):** completado o texto mecânico: cilindro de 15 m de raio e 30 m de altura; objetos e criaturas não ancorados caem para cima; salvaguarda de Destreza permite agarrar objeto fixo; colisão com teto/obstáculo sólido; criaturas e objetos que chegam ao topo sem colisão ficam pairando; ao fim, caem para baixo.
+- **Tempestade de Fogo (*Fire Storm*):** conferida; até dez cubos de 3 m conectados por faces, 7d10 de fogo, metade em sucesso, dano a objetos e ignição de objetos inflamáveis não vestidos/carregados; vida vegetal pode ser poupada.
+- **Dedo da Morte (*Finger of Death*):** conferido; 7d8 + 30 necrótico, salvaguarda de Constituição para metade e Humanoide morto pela magia se ergue no início do próximo turno como Zumbi permanentemente sob comando verbal.
+- **Regeneração (*Regenerate*):** conferida; 4d8 + 15 PV iniciais, 1 PV no início de cada turno durante 1 hora, partes decepadas restauradas após 2 minutos e recolocação instantânea se a parte for mantida junto ao coto.
+- **Miragem Arcana (*Mirage Arcane*):** conferida; terreno de até 1 milha quadrada por 10 dias, forma geral do terreno preservada, estruturas podem ser alteradas/acrescentadas, criaturas não são disfarçadas ou criadas, elementos sensoriais podem alterar a mobilidade, peças ilusórias removidas desaparecem e Visão da Verdade revela o terreno real sem eliminar os demais elementos táteis da ilusão.
+
+### Suplementos — Xanathar's Guide to Everything
+
+- **Coroa Estelar (*Crown of Stars*):** sete orbes, ataque mágico à distância como Ação Bônus a até 36 m, 4d12 radiante, orbe gasto mesmo em erro, efeitos de iluminação conforme a quantidade restante e +2 orbes por nível do espaço acima do 7º.
+- **Palavra de Poder: Dor (*Power Word Pain*):** só afeta alvo com até 100 PV e não afeta criatura imune a Enfeitiçado; deslocamento máximo de 3 m, Desvantagem em ataques/testes/salvaguardas exceto Constituição, teste de Constituição para conseguir conjurar e repetição no fim de cada turno.
+- **Templo dos Deuses (*Temple of the Gods*):** templo em cubo desocupado de até 36 m por lado, duração de 24 horas, porta controlada pelas criaturas designadas, tipos de criatura repelidos por salvaguarda de Carisma, penalidade de 1d4 para ataques/testes/salvaguardas de criaturas afetadas no interior, proteção contra Adivinhação, bônus de cura por modificador de Sabedoria, bloqueio físico/etéreo, imunidade a Dissipar Magia e Campo Antimagia e destruição por Desintegrar.
+- **Redemoinho (*Whirlwind*):** cilindro de 3 m de raio e 9 m de altura, movimento de até 9 m com ação, sucção de objetos Médios ou menores soltos, teste recorrente de Destreza por turno para dano 10d6 contundente, salvaguarda de Força para evitar Contido, elevação de 1,5 m por turno e teste de Força ou Destreza para escapar e ser arremessado a 3d6 × 3 m.
+
+A única alteração de regra nesta rodada foi o override explícito de Inverter a Gravidade; as demais fichas já continham os efeitos cotejados e foram preservadas. O workflow Android agora protege os pontos críticos deste lote com assertions de regressão.
+
+Fontes centrais: [D&D Beyond — Basic Rules 2014, Finger of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Fire Storm](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Reverse Gravity e Resurrection](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Regenerate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Suplemento: Xanathar's Guide to Everything, cap. 3, pp. 166–171; índices e textos auxiliares de consulta: [Crown of Stars](https://dnd5e.wikidot.com/spell:crown-of-stars), [Power Word Pain](https://dnd5e.wikidot.com/spell:power-word-pain), [Temple of the Gods](https://dnd-portal.com/spells/temple-of-the-gods/) e [Whirlwind](https://www.dndbeyond.com/spells/2409-whirlwind).
+
+**Estado:** override e assertions registrados; CI Android completa do novo head pendente. A auditoria total de 7º círculo 2014 permanece aberta até cobrir também os registros 2014 de outros suplementos que constam no catálogo.
+
+
+## Revisão mecânica — 7º círculo 2014, suplementos TCE / EGW / FTD (11 de dezembro de 2026)
+
+Foram revisadas as três magias suplementares restantes identificadas nesta rodada como conteúdo de regras 2014:
+
+- **Sonho do Véu Azul (*Dream of the Blue Veil*, Tasha's Cauldron of Everything):** classes corrigidas para Bardo, Feiticeiro, Bruxo e Mago. Mantidos tempo de conjuração de 10 minutos, alcance de 6 m, duração de 6 horas, até oito criaturas voluntárias, componente de item mágico originário do mundo de destino ou criatura voluntária nascida nele, transporte físico e mental ao completar a duração, destino seguro a até 1,6 km da origem do item/nascimento e encerramento individual por dano (ou geral se o conjurador sofrer dano).
+- **Vínculo Essencial (*Tether Essence*, Explorer's Guide to Wildemount):** acesso corrigido para Mago das tradições Cronurgia ou Graviturgia, sem atribuir a magia à lista geral de todas as classes. Confirmados alcance de 18 m, concentração até 1 hora, cordão de platina de 250 PO consumido, salvaguardas de Constituição com Desvantagem quando as criaturas estão a até 9 m, possibilidade de falha voluntária, efeito nulo se qualquer teste tiver sucesso, compartilhamento idêntico de dano e cura e encerramento para ambas se uma chegar a 0 PV ou a magia terminar para uma.
+- **Transformação Dracônica (*Draconic Transformation*, Fizban's Treasury of Dragons):** classes corrigidas para Druida, Feiticeiro e Mago. Confirmados conjuração com Ação Bônus, Concentração até 1 minuto, estatueta de dragão de 500 PO, Visão às Cegas de 9 m, Voo de 18 m e sopro em cone de 18 m que causa 6d8 de força (metade com sucesso em Destreza), disponível na conjuração e como Ação Bônus nos turnos posteriores.
+
+As três fichas já continham a maior parte das regras específicas; as alterações desta rodada corrigem sobretudo o acesso por classe e a apresentação do escopo de cada lista. Foram adicionadas assertions automatizadas para classes, alvos, condições de salvaguarda, encerramento e habilidades de Transformação Dracônica.
+
+Referências: [D&D Beyond — Dream of the Blue Veil](https://www.dndbeyond.com/posts/916-spell-spotlight-dream-of-the-blue-veil); [D&D Beyond — Spell Spotlight: Dunamancy / Tether Essence](https://www.dndbeyond.com/posts/757-spell-spotlight-dunamancy); [D&D Beyond — Druid spells / Draconic Transformation](https://www.dndbeyond.com/spells/class/3-druid); [D&D Beyond — Sorcerer spells / Draconic Transformation](https://www.dndbeyond.com/spells/class/6-sorcerer); [D&D Beyond — suporte de Explorer's Guide to Wildemount e lista de magias das subclasses de Mago](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/59558-support-thread-explorers-guide-to-wildemount).
+
+**Estado:** correções e assertions registradas; CI Android do head mais recente pendente. A auditoria total continua aberta até revisar os demais registros de círculo 7 e confirmar sua edição/fonte, sem incluir como 2014 conteúdo 2024/5.5e.
+
+
+## Revisão mecânica — Criar Magen e reconciliação de suplementos 2014 (11 de dezembro de 2026)
+
+- **Criar Magen (*Create Magen*, Icewind Dale: Rime of the Frostmaiden):** confirmado como magia de 7º círculo de Transmutação, conjuração de 1 hora, alcance Toque e lista de Mago. Componentes conferidos: frasco de mercúrio de 500 PO e boneco humano em tamanho real, ambos consumidos; haste de cristal intrincada de pelo menos 1.500 PO, não consumida. A ficha registra os três resultados possíveis (Demos, Galvan e Hypnos Magen), o comando irrestrito e a redução do máximo de PV do conjurador em valor igual ao ND do Magen, mínimo 1 PV, revertida apenas por Desejo.
+- Os três blocos de estatísticas exibidos dentro da ficha foram comparados individualmente: **Demos Magen** (CA 16, 51 PV, ND 2, espada grande/besta leve); **Galvan Magen** (CA 14, 68 PV, ND 3, voo, imunidade a elétrico/veneno e Descarga Estática); **Hypnos Magen** (CA 12, 34 PV, ND 1, telepatia de 9 m, Chicote Psíquico e Sugestão CD 12). Os dados principais, características e ações já estavam corretos; nenhuma alteração do bloco foi necessária.
+- O workflow foi ampliado com assertions para classe, componente, escolha de Magen, custo permanente de PV e campos/ações dos três blocos.
+
+### Inventário da edição 2014 — 7º círculo
+
+A reconciliação atual do catálogo identifica **28 magias distintas** no escopo 2014:
+- 20 magias do núcleo PHB 2014 (25 IDs locais, incluindo cinco pares de IDs/aliases para variantes com o mesmo nome inglês).
+- 4 magias de *Xanathar's Guide to Everything*.
+- 1 de *Tasha's Cauldron of Everything* (Sonho do Véu Azul).
+- 1 de *Explorer's Guide to Wildemount* (Vínculo Essencial).
+- 1 de *Fizban's Treasury of Dragons* (Transformação Dracônica).
+- 1 de *Icewind Dale: Rime of the Frostmaiden* (Criar Magen).
+
+Registros novos de fontes 2025/2026 não foram contados como 2014: *Forgotten Realms: Heroes of Faerûn* e *Arcana Unleashed* aparecem identificados no catálogo como conteúdo 5.5e; *Void Star* (D&D Beyond Drops, junho de 2026) fica separado para reconciliação de edição/fonte própria. Não foram fundidos registros com regras de outra edição.
+
+**Estado:** os 28 registros 2014 identificados foram individualmente cotejados e suas pendências/correções desta rodada estão documentadas. A auditoria do 7º círculo continua aberta para uma verificação final de cobertura, deduplicação, metadados e CI do último head; não declarar concluída enquanto essa reconciliação final não passar.
+
+
+## Errata de classe — Redemoinho e conferência de Palavra de Poder: Dor (11 de dezembro de 2026)
+
+- **Redemoinho (*Whirlwind*, XGE):** classe corrigida de Druida/Mago para **Druida, Feiticeiro e Mago**. A errata oficial da 5ª impressão de *Princes of the Apocalypse*, apêndice B, acrescenta explicitamente Redemoinho como magia de 7º círculo à lista de Feiticeiro. A regra mecânica do feitiço permanece inalterada.
+- **Palavra de Poder: Dor (*Power Word Pain*, XGE):** confirmadas as listas gerais de Feiticeiro, Bruxo e Mago. A menção em listas de opções de subclasse/acesso especial não deve ser confundida com inclusão na lista geral de magias de Clérigo; não foi adicionada a classe Clérigo ao registro principal.
+- Assertions CI adicionadas/ajustadas para exigir as três classes corretas de Redemoinho, conforme a errata, e conservar a separação da lista geral de Palavra de Poder: Dor.
+
+Fonte oficial: [D&D Beyond — Princes of the Apocalypse, Sage Advice & Errata, Appendix B: Sorcerer Spells](https://www.dndbeyond.com/sources/dnd/sae/princes-of-the-apocalypse). Referência de classe para Palavra de Poder: Dor: [índice de magia XGE](https://dnd5e.wikidot.com/spell:power-word-pain) e [página do spell em Fandom, com Learned By](https://dnd-5e.fandom.com/wiki/Power_Word_Pain).
+
+**Estado:** correção de classe registrada; CI Android no novo head pendente.
+
+
+## Proteção de cobertura do inventário 2014 — 7º círculo
+
+O workflow Android agora exige os **33 IDs locais/aliases** que representam as **28 magias distintas** auditadas: 25 IDs do núcleo PHB (incluindo aliases/variantes de nome) e oito registros suplementares (XGE, TCE, EGW, FTD e IDRotF). Cada ID precisa ter exatamente uma declaração de catálogo e nível 7. A checagem foi executada contra o conteúdo atual e encontrou os 33 IDs, sem ausências ou círculos incorretos.
+
+A execução #1137 concluiu com sucesso, incluindo build Android, assinatura do APK, verificação da assinatura e pacote-fonte. A nova asserção de cobertura está na execução #1142; o head mais recente de documentação e tarefas está sendo revalidado na execução #1144. A auditoria continua aberta até a CI do head atual concluir.
+
+
+## Detalhe de duração — Palavra de Poder: Dor 2014
+
+*Power Word Pain* mantém **duração Instantânea**, conforme Xanathar's Guide to Everything, mesmo que o efeito de dor permaneça até o alvo obter sucesso numa salvaguarda de Constituição ao fim de um turno. A duração não deve ser alterada para “1 minuto”; o término por salvaguarda está descrito no efeito, não no campo de duração. A ficha já mantinha o campo correto; o workflow agora exige a duração Instantânea e reprova uma sobrescrita de duração no override mecânico.
+
+Fonte de conferência: [texto de Power Word Pain, Xanathar's Guide to Everything](https://dnd5e.wikidot.com/spell:power-word-pain) e [reprodução da página 163](https://dnd-spells.com/spell/power-word-pain).
+
+
+## Reconciliação final do inventário — 7º círculo 2014 (11 de dezembro de 2026)
+
+A varredura do catálogo Kotlin foi repetida incluindo as duas formas de declaração usadas pelo projeto (`s(...)` e `sp(...)`), além dos overrides compartilhados. O inventário 2014 fecha em **28 magias distintas**:
+
+**PHB 2014 — 20 magias**
+- Espada Arcana; Conjurar Celestial; Bola de Fogo Retardada; Palavra Divina; Forma Etérea; Dedo da Morte; Tempestade de Fogo; Jaula de Força/Cárcere de Energia; Mansão Magnífica; Miragem Arcana.
+- Transição Planar; Rajada Prismática; Regeneração; Projetar Imagem; Ressurreição; Isolamento; Simulacro; Símbolo; Teletransporte; Inverter a Gravidade.
+
+**Suplementos 2014 — 8 magias**
+- *Xanathar's Guide to Everything*: Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho.
+- *Tasha's Cauldron of Everything*: Sonho do Véu Azul.
+- *Explorer's Guide to Wildemount*: Vínculo Essencial.
+- *Fizban's Treasury of Dragons*: Transformação Dracônica.
+- *Icewind Dale: Rime of the Frostmaiden*: Criar Magen.
+
+As versões 5.5e/2024 e os registros identificados como conteúdo 2025/2026 foram excluídos desta contagem. As variantes locais e aliases permanecem preservados, sem fundir regras de edições diferentes.
+
+**Cobertura automatizada:** os 33 IDs locais/aliases esperados foram verificados no catálogo, cada um com uma declaração e nível 7. A CI Android **#1150** (run `48799723975`), no commit `f87216eb5760a68cfc221d84e69dfacc640ed99a`, concluiu com sucesso: auditoria estática, build do APK assinado, verificação da assinatura, empacotamento e salvamento do APK e do projeto-fonte.
+
+**Estado:** não foi encontrado registro 2014 adicional de 7º círculo fora do inventário acima nesta varredura. As 28 magias identificadas têm revisão mecânica individual registrada. A etapa continua aberta até a integração da branch/PR e a validação do estado integrado. Não houve teste de instalação em dispositivo físico.
+
+
+## Conferência de versão publicada — Transformação Dracônica (FTD, 11 de dezembro de 2026)
+
+A ficha já estava mecanicamente correta; a revisão não alterou seus valores. A comparação com a versão publicada em *Fizban's Treasury of Dragons* (p. 19) confirmou: conjuração com **1 ação bônus**, Concentração até 1 minuto, alcance Pessoal, estatueta de dragão de 500 PO, Visão às Cegas de 9 m, sopro em cone de 18 m com 6d8 de dano de força e deslocamento de voo de 18 m. A versão preliminar de Unearthed Arcana não deve ser usada no lugar do texto publicado.
+
+Foram acrescentadas assertions no workflow para conferir o tempo de conjuração e os valores de classe, cone, dano, visão e voo dentro do override específico de FTD, evitando que uma ocorrência de texto em outra magia satisfaça o teste. Referências: *Fizban's Treasury of Dragons*, p. 19; [índice de magias do D&D Beyond](https://www.dndbeyond.com/spells).
 
 
 ## Revisão individual — Simulacrum / Simulacro 2014 e 2024 (11 de dezembro de 2026)

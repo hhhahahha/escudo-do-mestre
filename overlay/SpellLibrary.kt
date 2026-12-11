@@ -1535,6 +1535,14 @@ private fun LibrarySpell.withCanonicalPtBrName(): LibrarySpell {
 }
 
 private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
+    // Mordenkainen's Sword 2014: the sword attacks once when it appears, then can be moved and attack again with a bonus action.
+    "5e-espada-arcana" -> copy(
+        mechanics = "Uma espada em forma de plano de força surge em um espaço desocupado que você possa ver dentro do alcance e permanece pela duração. Quando aparece, você faz um ataque mágico corpo a corpo contra um alvo à sua escolha a até 1,5 m da espada; em um acerto, causa 3d10 de dano de força. Em cada um dos seus turnos, você pode usar uma Ação Bônus para mover a espada até 6 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro."
+    )
+    // Resurrection 2014: retain the additional ordeal when the creature has been dead for at least one year.
+    "5e-ressurreicao" -> copy(
+        mechanics = "Toque uma criatura morta há no máximo 100 anos, que não tenha morrido de velhice nem seja Morto-Vivo. Se a alma estiver livre e disposta, ela retorna com todos os PV. A magia neutraliza venenos e cura doenças normais que afetavam a criatura ao morrer, mas não remove doenças mágicas, maldições ou efeitos semelhantes; se não forem removidos antes, continuam a afetá-la. Fecha feridas mortais e restaura partes do corpo ausentes. Voltar da morte é uma provação: o alvo sofre –4 em jogadas de ataque, testes de resistência e testes de habilidade. A cada Descanso Longo concluído, essa penalidade diminui em 1 até desaparecer. Se a criatura estava morta há um ano ou mais, até você concluir um Descanso Longo não pode conjurar magias e tem Desvantagem em todas as jogadas de ataque, testes de habilidade e testes de resistência."
+    )
     "5e-repreensao-infernal" -> copy(
         mechanics = "Você conjura esta magia como Reação quando uma criatura que você possa ver a até 18 m causa dano a você. A criatura que causou o dano faz um teste de Destreza; sofre 2d10 de dano de fogo em falha ou metade em sucesso."
     )
@@ -1543,6 +1551,10 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     )
     "5e-tempestade-fogo" -> copy(
         mechanics = "A área pode ser formada por até dez cubos de 3 m, organizados como você desejar, desde que cada cubo compartilhe ao menos uma face com outro. Cada criatura na área faz o teste de Destreza e sofre 7d10 de dano de fogo em falha ou metade em sucesso. A magia danifica objetos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados; você pode escolher deixar a vida vegetal ilesa.",
+    )
+    "5e-inverter-gravidade" -> copy(
+        savingThrow = "Destreza; a criatura pode agarrar um objeto fixo ao seu alcance e evitar a queda para cima.",
+        mechanics = "A gravidade se inverte em um cilindro de 15 m de raio e 30 m de altura, centrado em um ponto dentro do alcance. Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima e chegam ao topo do cilindro quando a magia é conjurada. Uma criatura pode fazer um teste de resistência de Destreza para agarrar um objeto fixo que alcance e evitar essa queda. Se uma criatura ou objeto atingir uma superfície sólida, como um teto, colide com ela como em uma queda normal. Quem alcançar o topo sem colidir fica pairando e oscilando levemente durante a duração. Quando a magia termina, os afetados caem de volta para baixo."
     )
     "5e-nuvem-incendiaria" -> copy(
         mechanics = "A nuvem se espalha ao redor de esquinas e deixa a área Pesadamente Obscurecida. Quando aparece, cada criatura nela faz o teste de Destreza; também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela. Em falha, sofre 10d8 de dano de fogo; em sucesso, metade. Uma criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m em uma direção à sua escolha, afastando-se de você. Um vento moderado ou mais forte dispersa a nuvem."
@@ -1584,15 +1596,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         savingThrow = "Carisma, somente ao tentar escapar por teletransporte ou viagem interplanar.",
         mechanics = "Uma prisão imóvel e Invisível de força mágica surge ao redor da área escolhida. Escolha a forma de jaula, com barras de 1,3 cm espaçadas 1,3 cm e até 6 m de lado, ou a forma de caixa sólida, até 3 m de lado. Uma criatura completamente dentro da área fica presa; criaturas parcialmente dentro ou grandes demais são empurradas para fora até ficarem completamente fora. Na forma de caixa, a barreira sólida impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora; a configuração de jaula usa barras com intervalos. A criatura não pode sair por meios não mágicos. Para sair por teletransporte ou viagem interplanar, deve realizar um teste de resistência de Carisma: em sucesso, pode sair; em falha, não sai e desperdiça o uso da magia ou efeito. A prisão também se estende ao Plano Etéreo, bloqueando viagem etérea. Dissipar Magia não encerra a prisão."
     )
-    "5e-bola-fogo-retardada" -> copy(
-        components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
-        areaOfEffect = "Esfera de 6 m de raio",
-        damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
-        savingThrow = "Destreza; sucesso reduz à metade o dano total acumulado.",
-        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
-        mechanics = "Um raio amarelo sai do seu dedo e se condensa em uma conta luminosa no ponto escolhido dentro do alcance. A conta permanece ali enquanto você mantiver a Concentração. Quando a magia termina, porque sua Concentração é quebrada ou porque você decide encerrá-la, a conta explode em uma esfera de 6 m de raio; a explosão se espalha ao redor de esquinas. Cada criatura na área faz um teste de resistência de Destreza; em falha, sofre o dano de fogo acumulado, e em sucesso, metade. O dano-base é 12d6 e aumenta em 1d6 ao final de cada um dos seus turnos enquanto a conta não detonar. Se uma criatura tocar a conta antes disso, deve fazer um teste de Destreza: em falha, a magia termina imediatamente e a conta explode; em sucesso, pode arremessá-la até 12 m. Quando a conta arremessada atinge uma criatura ou objeto sólido, a magia termina e ela explode. O fogo também danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
-    )
-    "55-gaiola-de-forca", "55-jaula-forca" -> copy(
+        "55-gaiola-de-forca", "55-jaula-forca" -> copy(
         englishName = "Forcecage",
         name = "Cárcere de Energia",
         components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)",
@@ -1601,7 +1605,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         savingThrow = "Carisma, somente ao tentar escapar por teletransporte ou viagem planar.",
         mechanics = "Uma prisão imóvel e Invisível de força mágica surge ao redor da área escolhida. Escolha jaula (cubo de até 6 m de lado, barras de 1,3 cm espaçadas 1,3 cm) ou caixa sólida (cubo de até 3 m de lado). Criaturas completamente dentro ficam presas; as parcialmente dentro ou grandes demais são empurradas para fora até ficarem totalmente fora. Na caixa sólida, a barreira impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora; a jaula usa barras com intervalos. A criatura não pode sair por meios não mágicos. Para escapar por teletransporte ou viagem planar, faz teste de Carisma: em sucesso, pode sair; em falha, não sai e desperdiça a magia ou efeito. A prisão se estende ao Plano Etéreo e bloqueia viagem etérea. Dissipar Magia não a encerra."
     )
-    "5e-bola-fogo-retardada" -> copy(
+    "5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(
         components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
         areaOfEffect = "Esfera de 6 m de raio",
         damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
@@ -1656,6 +1660,12 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
     )
+
+        "5e-conjurar-celestial" -> copy(
+        castingTime = "1 minuto",
+        higherLevels = "Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor.",
+        mechanics = "Você invoca um Celestial de ND 4 ou menor em um espaço desocupado que possa ver dentro do alcance. Ele desaparece ao chegar a 0 PV ou quando a magia termina. O Celestial é amigável a você e aos seus companheiros. Role iniciativa para ele: possui seus próprios turnos e obedece a comandos verbais que não violem seu alinhamento, sem exigir ação sua. Se não receber comandos, defende-se de criaturas hostis, mas não realiza outras ações. O Mestre possui as estatísticas do Celestial."
+    )
     else -> this
 }
 
@@ -1663,6 +1673,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
 private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when (id) {
     // Xanathar's Guide to Everything — fichas suplementares de 7º círculo.
     "supp-xge-crownofstars" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
         description = "Sete orbes estelares orbitam sua cabeça. Você pode lançar cada orbe contra um alvo à distância, causando dano radiante.",
         areaOfEffect = "Alvo: uma criatura ou objeto visível a até 36 m; luz emitida pelos orbes restantes",
         damageOrHealing = "4d12 de dano radiante por acerto",
@@ -1671,17 +1682,20 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao usar um espaço de 8º círculo ou superior, cria dois orbes adicionais por nível do espaço acima do 7º."
     )
     "supp-xge-powerwordpain" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
         description = "Uma palavra de poder inflige dor incapacitante a uma criatura enfraquecida, dificultando seus movimentos, ações e conjuração.",
         savingThrow = "Constituição: ao tentar conjurar uma magia e no fim de cada turno enquanto estiver sob o efeito.",
         mechanics = "Escolha uma criatura que possa ver no alcance. Se ela tiver 100 PV ou menos, fica sob dor incapacitante; uma criatura imune à condição Enfeitiçado não é afetada. Se tiver mais de 100 PV, nada acontece. Enquanto sofrer a dor, seu deslocamento máximo é 3 m e ela tem Desvantagem em jogadas de ataque, testes de atributo e salvaguardas, exceto salvaguardas de Constituição. Sempre que tentar conjurar uma magia, primeiro deve passar em um teste de resistência de Constituição; em falha, a conjuração falha e a magia é desperdiçada. No fim de cada um dos turnos dela, pode repetir o teste de Constituição; em sucesso, a dor termina."
     )
     "supp-xge-templeofthegods" -> copy(
+        classes = "Clérigo",
         description = "Você ergue um templo mágico dedicado ao símbolo sagrado usado na conjuração, protegendo o interior e favorecendo a recuperação de quem estiver dentro.",
         areaOfEffect = "Cubo desocupado de até 36 m de lado",
         savingThrow = "Carisma para criaturas dos tipos escolhidos que tentem entrar no templo.",
         mechanics = "O templo surge no solo que você possa ver, dentro do alcance, em um espaço desocupado que caiba em um cubo de até 36 m de lado. É dedicado à divindade, panteão ou filosofia representada pelo símbolo sagrado usado na conjuração e permanece por 24 horas. Você define sua aparência; o interior é fechado por piso, paredes e teto, com uma porta e quantas janelas desejar. Apenas você e as criaturas designadas na conjuração podem abrir ou fechar a porta. O interior é um espaço aberto, com um ídolo ou altar em uma extremidade. Você decide se há iluminação e se ela é Luz Plena ou Penumbra; o cheiro de incenso queimando preenche o templo e a temperatura é amena. Escolha um ou mais tipos entre Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos. Uma criatura de um tipo escolhido que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas. Mesmo se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e salvaguardas enquanto estiver dentro. Sensores criados por magias de Adivinhação não podem aparecer no templo, e criaturas em seu interior não podem ser alvos de magias de Adivinhação. Sempre que uma criatura dentro recuperar PV por uma magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). A estrutura é feita de força mágica opaca que se estende ao Plano Etéreo, bloqueando viagem etérea; nada atravessa fisicamente seu exterior. Dissipar Magia não a afeta, e Campo Antimagia não suprime seus efeitos; Desintegrar a destrói instantaneamente. Conjurar o templo no mesmo local diariamente durante um ano torna o efeito permanente."
     )
     "supp-xge-whirlwind" -> copy(
+        classes = "Druida, Feiticeiro, Mago",
         description = "Um redemoinho móvel suga objetos soltos, fere criaturas e pode prendê-las no ar enquanto atravessa o terreno.",
         components = "V, M (um pedaço de palha)",
         areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura",
@@ -1799,6 +1813,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         ,higherLevels = "No 5º nível: +1d8 trovejante no ataque e 2d8 se o alvo se mover; no 11º nível: 2d8 no ataque e 3d8 ao se mover; no 17º nível: 3d8 no ataque e 4d8 ao se mover."
     )
     "supp-tce-dreamoftheblueveil" -> copy(
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
         areaOfEffect = "Você e até oito criaturas voluntárias a até 6 m",
         components = "V, S, M (um item mágico originário do mundo de destino ou uma criatura voluntária nascida nele)",
         mechanics = "Você e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas e vivenciam visões de outro mundo do Plano Material. Se a magia completar toda a duração, cada participante atravessa uma cortina azul nas visões e é transportado física e mentalmente para esse mundo. Você precisa conhecer a existência do mundo de destino e possuir um item mágico originário dele; o destino será um local seguro a até 1,6 km de onde o item foi criado. Alternativamente, uma das criaturas afetadas pode ter nascido nesse mundo, e o destino será um local seguro a até 1,6 km do local de nascimento. Se um participante sofrer dano, a magia termina para ele e ele não é transportado. Se você sofrer dano, a magia termina para todos, sem transporte."
@@ -1998,6 +2013,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Com um espaço de 6º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 5º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
     )
     "supp-egw-tetheressence" -> copy(
+        classes = "Mago (Cronurgia, Graviturgia)",
         components = "V, S, M (um carretel de cordão de platina no valor mínimo de 250 PO; consumido)",
         savingThrow = "Constituição; Desvantagem se as duas criaturas estiverem a até 9 m uma da outra; ambas precisam falhar",
         mechanics = "Escolha duas criaturas que possa ver no alcance. Cada uma faz um teste de resistência de Constituição; se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem. Qualquer uma pode falhar voluntariamente. Se qualquer uma tiver sucesso, a magia não produz efeito. Se ambas falharem, ficam magicamente ligadas pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV, a magia termina para ambas; se terminar para uma, também termina para a outra."
@@ -2022,6 +2038,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, seu deslocamento aumenta mais 1,5 m e o dano de fogo aumenta em 1d6 para cada nível do espaço acima do 3º."
     )
     "supp-ftd-draconictransformation" -> copy(
+        classes = "Druida, Feiticeiro, Mago",
         components = "V, S, M (uma estatueta de dragão no valor mínimo de 500 PO)",
         areaOfEffect = "Cone de 18 m para o sopro de energia",
         damageOrHealing = "6d8 de dano de força",

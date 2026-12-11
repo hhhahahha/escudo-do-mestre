@@ -1122,6 +1122,110 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 
 **Estado do código:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`. Build deste head pendente.
 
+ 
+## Rodada editorial — magias de 7º círculo 2014, lote inicial
+
+- [x] Corrigir Conjurar Celestial: conjuração de 1 minuto e progressão para ND 5 com espaço de 9º círculo.
+- [x] Completar comando, iniciativa e turnos próprios do Celestial.
+- [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014 e remover o override duplicado.
+- [x] Adicionar assertions de CI para tempo de conjuração, progressão e regras de toque.
+- [x] Confirmar CI Android completa no head atualizado pela execução #1150.
+
+
+- [x] Adicionar testes de regressão para Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina 2014.
+
+
+- [x] Substituir listas genéricas pelas classes oficiais de Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho (XGE).
+- [x] Adicionar assertions de CI para as quatro listas de classe.
+
+
+## Revisão mecânica — 7º círculo 2014, lote adicional
+
+- [x] Completar ataque inicial e ataque recorrente da Espada Arcana 2014, incluindo movimento de 6 m e dano de 3d10 de força.
+- [x] Corrigir Ressurreição 2014 e preservar a provação adicional quando a criatura estava morta há um ano ou mais.
+- [x] Revalidar Cárcere de Energia e Isolamento sem alterações, pois as regras já estavam completas.
+- [x] Adicionar assertions de regressão ao workflow Android.
+- [ ] Confirmar CI Android completa no head atualizado.
+- [ ] Continuar a auditoria mecânica das demais fichas 2014 de 7º círculo.
+
+
+## Revisão mecânica — 7º círculo 2014, continuação e XGE
+
+- [x] Completar o override individual de Inverter a Gravidade 2014.
+- [x] Conferir Tempestade de Fogo, Dedo da Morte, Regeneração e Miragem Arcana 2014.
+- [x] Revisar individualmente Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho de Xanathar.
+- [x] Adicionar assertions de CI para cilindro invertido, dano/efeitos das magias centrais e mecânicas especiais das quatro magias XGE.
+- [ ] Confirmar CI Android completa do head atualizado.
+- [ ] Continuar a auditoria individual dos demais registros de 7º círculo de suplementos 2014 presentes no catálogo.
+
+
+## Revisão mecânica — 7º círculo 2014, TCE / EGW / FTD
+
+- [x] Corrigir classes de Sonho do Véu Azul para Bardo, Feiticeiro, Bruxo e Mago.
+- [x] Corrigir acesso de Vínculo Essencial para Mago (Cronurgia ou Graviturgia).
+- [x] Corrigir classes de Transformação Dracônica para Druida, Feiticeiro e Mago.
+- [x] Conferir condições de transporte, dano compartilhado, salvaguardas, encerramento, visão, voo e sopro.
+- [x] Adicionar assertions de CI para as três fichas suplementares.
+- [ ] Confirmar CI Android completa do head atualizado.
+- [ ] Terminar a reconciliação de todos os registros do 7º círculo por edição e fonte.
+
+
+## Revisão mecânica — Criar Magen / inventário 2014 de 7º círculo
+
+- [x] Conferir classe, círculo, escola, conjuração, alcance, componentes e redução de PV de Criar Magen.
+- [x] Revisar os blocos de Demos Magen, Galvan Magen e Hypnos Magen, incluindo CA, PV, atributos, imunidades, características, ações e ND.
+- [x] Adicionar assertions de CI para os dados principais da magia e dos três blocos.
+- [x] Reconciliar fontes do catálogo: 20 magias PHB, quatro XGE e uma magia de cada fonte TCE, EGW, FTD e IDRotF (28 magias distintas 2014).
+- [ ] Fazer conferência final de cobertura/IDs/aliases e classificação de edição dos registros 7º círculo.
+- [ ] Confirmar CI Android completa no head mais recente.
+- [ ] Só encerrar a auditoria depois da reconciliação final e validação.
+
+
+## Errata de classe — Redemoinho / Palavra de Poder: Dor
+
+- [x] Aplicar a errata oficial da 5ª impressão de Princes of the Apocalypse: Redemoinho também pertence à lista de Feiticeiro 2014.
+- [x] Ajustar assertion para exigir Druida, Feiticeiro e Mago em Redemoinho.
+- [x] Confirmar que Palavra de Poder: Dor permanece na lista geral de Feiticeiro, Bruxo e Mago; acesso de subclasse não altera a lista geral.
+- [x] Confirmar CI Android completa após as correções de classe e duração: CI #1150 passou.
+
+
+- [x] Reconciliar *Redemoinho* como Druida, Feiticeiro e Mago após errata oficial de *Princes of the Apocalypse*, mantendo a distinção entre listas centrais PHB e adições de suplementos.
+- [x] Confirmar que *Void Star* e outros registros novos de 2026 são carregados apenas na biblioteca 5.5e e não entram na contagem 2014.
+
+
+## Proteção de cobertura — 7º círculo 2014
+
+- [x] Adicionar ao workflow a lista dos 33 IDs/aliases do inventário 2014.
+- [x] Exigir exatamente uma declaração de catálogo por ID e nível 7.
+- [x] Conferir estaticamente os 33 IDs no catálogo atual; nenhum ausente ou em círculo incorreto.
+- [x] CI #1137 passou: compilação Android, assinatura/verificação do APK e pacote-fonte.
+- [x] Confirmar CI #1150 no head atualizado: cobertura, compilação, assinatura/verificação do APK e pacote-fonte concluídos.
+- [ ] Só então realizar o encerramento formal da auditoria.
+
+
+- [x] Preservar a duração Instantânea de Palavra de Poder: Dor 2014, mesmo com efeito de dor que termina após salvaguarda bem-sucedida.
+- [x] Adicionar assertion para impedir que o override mecânico altere o campo de duração.
+- [x] Validar a assertion de duração Instantânea de Palavra de Poder: Dor na CI #1150.
+
+
+## Ponto de controle — auditoria do 7º círculo 2014 (11 de dezembro de 2026)
+
+- [x] Reconciliar o inventário: 20 magias PHB 2014 + 8 suplementares = 28 magias distintas.
+- [x] Conferir os 33 IDs locais/aliases e exigir declaração única no nível 7.
+- [x] Proteger classes corrigidas de Redemoinho, Coroa Estelar, Palavra de Poder: Dor e Templo dos Deuses.
+- [x] Proteger a duração Instantânea de Palavra de Poder: Dor.
+- [x] Validar o head da branch pela CI #1150 (run `48799723975`): APK compilado, assinatura verificada e pacote-fonte salvo.
+- [ ] Integrar a branch de auditoria após a integração de sua branch-base; executar/confirmar CI no estado integrado.
+- [ ] Só fechar formalmente a etapa depois da validação integrada. Não há ficha 2014 de 7º círculo identificada como sem revisão mecânica individual neste inventário.
+
+
+## Proteção adicional de versão — Transformação Dracônica (FTD)
+
+- [x] Conferir a ficha com a versão publicada de *Fizban's Treasury of Dragons*, sem usar o texto preliminar de UA.
+- [x] Confirmar Ação Bônus, Concentração de 1 minuto, componente de 500 PO, cone de 18 m, 6d8 de força, Visão às Cegas de 9 m e voo de 18 m.
+- [x] Acrescentar assertions específicas e limitadas ao override de Transformação Dracônica.
+- [ ] Confirmar a nova CI Android no head documental/mecânico atualizado.
+
 
 ## Revisão mecânica — Simulacro 2014/2024 (11 de dezembro de 2026)
 
