@@ -919,3 +919,20 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Mirage Arcane”: https://www.d
 Fonte oficial: D&D Beyond Basic Rules 2014, “Teleport”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
 
 **Estado do código:** ficha 2014 e assertions gravadas na branch de auditoria; a CI do head atualizado ainda está pendente.
+
+
+## Revisão mecânica — Transição Planar 2014/2024 (11 de dezembro de 2026)
+
+- [x] Cotejar a ficha de 2014 com as Basic Rules 2014 e comparar a mudança de redação da edição 2024.
+- [x] Completar a viagem voluntária de 2014: conjurador e até oito criaturas voluntárias de mãos dadas em círculo; destino indicado em termos gerais, com chegada em ou próximo dele.
+- [x] Completar a alternativa de Círculo de Teletransporte: exige conhecer a sequência de sigilos; se o círculo for pequeno, o grupo aparece nos espaços desocupados mais próximos.
+- [x] Restaurar a opção de banir criatura involuntária em 2014: ataque mágico corpo a corpo; em acerto, salvaguarda de Carisma; em falha, destino aleatório no plano escolhido, com retorno por meios próprios.
+- [x] Corrigir os dois IDs históricos 2014 (`5e-mudanca-plano` e `5e-viagem-planar`) pelo mesmo complemento, sem fundir IDs.
+- [x] Preservar `55-mudanca-plano` como a versão 2024: transporte voluntário apenas, sem a opção de banimento de criatura involuntária.
+- [x] Completar o componente de 2014: haste metálica bifurcada de pelo menos 250 PO, sintonizada a um plano específico.
+- [x] Adicionar assertions de CI para o ataque, a salvaguarda e o destino do banimento 2014.
+- [ ] Confirmar CI Android do head atual e continuar a auditoria das demais magias do 7º círculo.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Plane Shift”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** complemento mecânico e assertions registrados na branch de auditoria; CI Android do head atualizado ainda não confirmada.
