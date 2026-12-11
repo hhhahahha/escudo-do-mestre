@@ -1567,3 +1567,12 @@ A CI passou a exigir o dano-base 7d10, a existência da entrada 2024 e a ausênc
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado da alteração:** código no commit `cda9939`; proteção CI no commit `b6900bf`; registro desta auditoria gravado na branch de trabalho. Workflow Android ainda não confirmado para o head final.
+
+
+## Correção de componente — Mordenkainen’s Sword 2014 (11 de dezembro de 2026)
+
+A conferência da ficha `5e-espada-arcana` encontrou um componente material resumido em excesso. A versão 2014 especifica uma espada em miniatura de platina **com empunhadura e pomo de cobre e zinco**, no valor de 250 PO. O helper agora repõe essa descrição completa apenas na edição 2014. O componente simplificado próprio da ficha 2024 `55-espada-arcana` não foi alterado.
+
+A CI recebeu uma assertion para evitar a perda desse detalhe. Fonte: [D&D Beyond — Basic Rules 2014, Mordenkainen’s Sword](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
+
+Código gravado no commit `a590a5f`; assertion de CI no commit `c1e02a5`. O build Android do head atualizado continua pendente de execução confirmada.
