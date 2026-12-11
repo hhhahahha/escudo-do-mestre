@@ -1552,6 +1552,10 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "5e-tempestade-fogo" -> copy(
         mechanics = "A área pode ser formada por até dez cubos de 3 m, organizados como você desejar, desde que cada cubo compartilhe ao menos uma face com outro. Cada criatura na área faz o teste de Destreza e sofre 7d10 de dano de fogo em falha ou metade em sucesso. A magia danifica objetos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados; você pode escolher deixar a vida vegetal ilesa.",
     )
+    "5e-inverter-gravidade" -> copy(
+        savingThrow = "Destreza; a criatura pode agarrar um objeto fixo ao seu alcance e evitar a queda para cima.",
+        mechanics = "A gravidade se inverte em um cilindro de 15 m de raio e 30 m de altura, centrado em um ponto dentro do alcance. Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima e chegam ao topo do cilindro quando a magia é conjurada. Uma criatura pode fazer um teste de resistência de Destreza para agarrar um objeto fixo que alcance e evitar essa queda. Se uma criatura ou objeto atingir uma superfície sólida, como um teto, colide com ela como em uma queda normal. Quem alcançar o topo sem colidir fica pairando e oscilando levemente durante a duração. Quando a magia termina, os afetados caem de volta para baixo."
+    )
     "5e-nuvem-incendiaria" -> copy(
         mechanics = "A nuvem se espalha ao redor de esquinas e deixa a área Pesadamente Obscurecida. Quando aparece, cada criatura nela faz o teste de Destreza; também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela. Em falha, sofre 10d8 de dano de fogo; em sucesso, metade. Uma criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m em uma direção à sua escolha, afastando-se de você. Um vento moderado ou mais forte dispersa a nuvem."
     )
