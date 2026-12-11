@@ -547,3 +547,15 @@ Portanto, o head com as correções mecânicas já tem build validado em #949. A
 As duas declarações 2014 de Dedo da Morte, `5e-dedo-da-morte` e `5e-dedo-morte`, receberam um override compartilhado para garantir que a deduplicação mantenha o texto completo: Humanoide morto pela magia ergue-se no início do próximo turno como Zumbi, permanentemente sob o comando do conjurador e obedecendo às ordens verbais da melhor forma possível. As fichas 2024 não foram alteradas.
 
 Código: `4515185`; assertions CI: `a244fac`. O workflow #973 (run `48784443100`) foi iniciado para este head. A execução #957 (run `48784155558`), que testa as assertions da cobertura de classes, já passou pela auditoria estática e preparou Gradle/assinatura; no último estado consultado, a construção do APK permanecia em andamento. O workflow #949 continua sendo a última execução totalmente concluída com sucesso para a correção de Concentração da Espada de Mordenkainen; ele antecede a nova correção de Dedo da Morte.
+
+
+## Continuidade da auditoria de 7º círculo — 11 de dezembro de 2026 (segunda rodada)
+
+Duas fichas 2014 receberam correções mecânicas após comparação com fontes oficiais, mantendo os registros 2024 independentes:
+
+- **Regeneração:** componente 2014 corrigido para roda de orações e água benta; acrescentada a regra de que uma parte decepada disponível pode ser unida instantaneamente ao coto, além da regeneração após 2 minutos. O registro 2024 manteve apenas a roda de orações e a regra própria da edição.
+- **Mansão Magnífica:** componente 2014 corrigido para portal em miniatura esculpido em marfim, mármore polido e colher minúscula de prata, cada item de pelo menos 5 PO. A mecânica foi ampliada para entrada, planta, servos, tarefas, limites e expulsão de objetos ao final. A versão 2024 mantém a porta em miniatura de 15+ PO.
+
+As assertions CI correspondentes foram adicionadas. A execução #983 (run `48784832055`), iniciada para as correções de Regeneração, passou pela auditoria estática, preparo de assinatura e Gradle; no último estado consultado, a construção do APK estava em andamento. A execução #991 (run `48785003127`), disparada após as assertions para Mansão Magnífica, foi iniciada e ainda está no início do fluxo. Não declarar o head final validado até a conclusão da compilação, verificação de assinatura, empacotamento e salvamento dos artefatos.
+
+As correções anteriores de Dedo da Morte 2014 e as assertions de cobertura por classe do 7º círculo foram validadas com sucesso em #973 e #957, respectivamente. Nenhum desses resultados substitui o build das correções posteriores de Regeneração e Mansão Magnífica.
