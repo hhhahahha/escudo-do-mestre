@@ -1740,3 +1740,27 @@ Removidos os placeholders genéricos de classe das quatro fichas.
 Fontes: [D&D Beyond — Basic Rules 2014, Mordenkainen's Sword e Resurrection](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [SRD 5.1 — Forcecage e Sequester](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf).
 
 Assertions específicas adicionadas ao workflow Android para o ataque inicial e recorrente da Espada Arcana, limites de Ressurreição e presença da provação adicional por tempo morto de um ano ou mais. A validação completa do novo head ainda está pendente.
+
+
+## Revisão mecânica — 7º círculo 2014, continuação e suplementos XGE (11 de dezembro de 2026)
+
+### Magias do núcleo 2014
+
+- **Inverter a Gravidade (*Reverse Gravity*):** completado o texto mecânico: cilindro de 15 m de raio e 30 m de altura; objetos e criaturas não ancorados caem para cima; salvaguarda de Destreza permite agarrar objeto fixo; colisão com teto/obstáculo sólido; criaturas e objetos que chegam ao topo sem colisão ficam pairando; ao fim, caem para baixo.
+- **Tempestade de Fogo (*Fire Storm*):** conferida; até dez cubos de 3 m conectados por faces, 7d10 de fogo, metade em sucesso, dano a objetos e ignição de objetos inflamáveis não vestidos/carregados; vida vegetal pode ser poupada.
+- **Dedo da Morte (*Finger of Death*):** conferido; 7d8 + 30 necrótico, salvaguarda de Constituição para metade e Humanoide morto pela magia se ergue no início do próximo turno como Zumbi permanentemente sob comando verbal.
+- **Regeneração (*Regenerate*):** conferida; 4d8 + 15 PV iniciais, 1 PV no início de cada turno durante 1 hora, partes decepadas restauradas após 2 minutos e recolocação instantânea se a parte for mantida junto ao coto.
+- **Miragem Arcana (*Mirage Arcane*):** conferida; terreno de até 1 milha quadrada por 10 dias, forma geral do terreno preservada, estruturas podem ser alteradas/acrescentadas, criaturas não são disfarçadas ou criadas, elementos sensoriais podem alterar a mobilidade, peças ilusórias removidas desaparecem e Visão da Verdade revela o terreno real sem eliminar os demais elementos táteis da ilusão.
+
+### Suplementos — Xanathar's Guide to Everything
+
+- **Coroa Estelar (*Crown of Stars*):** sete orbes, ataque mágico à distância como Ação Bônus a até 36 m, 4d12 radiante, orbe gasto mesmo em erro, efeitos de iluminação conforme a quantidade restante e +2 orbes por nível do espaço acima do 7º.
+- **Palavra de Poder: Dor (*Power Word Pain*):** só afeta alvo com até 100 PV e não afeta criatura imune a Enfeitiçado; deslocamento máximo de 3 m, Desvantagem em ataques/testes/salvaguardas exceto Constituição, teste de Constituição para conseguir conjurar e repetição no fim de cada turno.
+- **Templo dos Deuses (*Temple of the Gods*):** templo em cubo desocupado de até 36 m por lado, duração de 24 horas, porta controlada pelas criaturas designadas, tipos de criatura repelidos por salvaguarda de Carisma, penalidade de 1d4 para ataques/testes/salvaguardas de criaturas afetadas no interior, proteção contra Adivinhação, bônus de cura por modificador de Sabedoria, bloqueio físico/etéreo, imunidade a Dissipar Magia e Campo Antimagia e destruição por Desintegrar.
+- **Redemoinho (*Whirlwind*):** cilindro de 3 m de raio e 9 m de altura, movimento de até 9 m com ação, sucção de objetos Médios ou menores soltos, teste recorrente de Destreza por turno para dano 10d6 contundente, salvaguarda de Força para evitar Contido, elevação de 1,5 m por turno e teste de Força ou Destreza para escapar e ser arremessado a 3d6 × 3 m.
+
+A única alteração de regra nesta rodada foi o override explícito de Inverter a Gravidade; as demais fichas já continham os efeitos cotejados e foram preservadas. O workflow Android agora protege os pontos críticos deste lote com assertions de regressão.
+
+Fontes centrais: [D&D Beyond — Basic Rules 2014, Finger of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Fire Storm](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Reverse Gravity e Resurrection](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [Regenerate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells). Suplemento: Xanathar's Guide to Everything, cap. 3, pp. 166–171; índices e textos auxiliares de consulta: [Crown of Stars](https://dnd5e.wikidot.com/spell:crown-of-stars), [Power Word Pain](https://dnd5e.wikidot.com/spell:power-word-pain), [Temple of the Gods](https://dnd-portal.com/spells/temple-of-the-gods/) e [Whirlwind](https://www.dndbeyond.com/spells/2409-whirlwind).
+
+**Estado:** override e assertions registrados; CI Android completa do novo head pendente. A auditoria total de 7º círculo 2014 permanece aberta até cobrir também os registros 2014 de outros suplementos que constam no catálogo.
