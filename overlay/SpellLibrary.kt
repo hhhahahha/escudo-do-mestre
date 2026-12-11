@@ -487,8 +487,14 @@ private val independentSpellVariantIds = setOf(
 private fun spellDeduplicationKey(spell: LibrarySpell): String {
     val origin = if (spell.custom) "custom:" else "official:"
     val identity = spellIdentityKey(spell)
-    return origin + identity +
-        if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""
+    val editionScope = when {
+        spell.id.startsWith("55-") -> "2024:"
+        spell.id.startsWith("5e-") -> "2014:"
+        spell.id.startsWith("supp-") -> "source:" + spell.source.trim().lowercase() + ":"
+        else -> ""
+    }
+    return origin + editionScope + identity +
+        if (spell.id in independentSpellVariantIds) ":" + spell.id else ""
 }
 
 private fun deduplicateSpellEntries(
@@ -1900,10 +1906,12 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
 
     // Tasha's Cauldron of Everything — revisão individual das 21 entradas do catálogo.
     "supp-tce-bladeofdisaster" -> copy(
+        source = "Tasha's Cauldron of Everything (TCE)",
+        classes = "Feiticeiro, Bruxo, Mago",
         areaOfEffect = "Fenda planar de cerca de 0,9 m em espaço desocupado visível a até 18 m",
         damageOrHealing = "4d12 de dano de força por acerto; 12d12 em acerto crítico",
         attack = "Até dois ataques mágicos corpo a corpo por ativação; crítico com resultado 18–20",
-        mechanics = "Você cria uma fenda planar em forma de lâmina, com cerca de 0,9 m, em um espaço desocupado visível no alcance. Ao conjurar e, depois, como Ação Bônus após mover a lâmina até 9 m para outro espaço desocupado visível, faça até dois ataques mágicos corpo a corpo contra criaturas, objetos soltos ou estruturas a até 1,5 m dela. Cada acerto causa 4d12 de dano de força. Um resultado 18, 19 ou 20 no d20 é acerto crítico e causa 12d12 de dano de força no total. A lâmina atravessa barreiras sem danificá-las.",
+        mechanics = "Você cria uma fenda planar em forma de lâmina, com cerca de 0,9 m, em um espaço desocupado visível no alcance. Ao conjurar, faz até dois ataques mágicos corpo a corpo contra criaturas, objetos soltos ou estruturas a até 1,5 m da lâmina. Cada acerto causa 4d12 de dano de força; resultado 18–20 no d20 é acerto crítico e causa 12d12 no total. Em cada turno posterior, pode usar uma Ação Bônus para mover a lâmina até 9 m a um espaço desocupado visível e fazer até dois ataques novamente. A lâmina atravessa qualquer barreira sem causar dano a ela, inclusive Muralha de Energia."
     )
     "supp-tce-boomingblade" -> copy(
         components = "S, M (uma arma corpo a corpo no valor de pelo menos 1 peça de prata)",
@@ -2091,11 +2099,16 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Com um espaço de 4º círculo ou superior, o dano aumenta em 1d6 e a distância de puxar ou empurrar aumenta em 1,5 m para cada nível do espaço acima do 3º.",
     )
     "supp-egw-ravenousvoid" -> copy(
-        areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e até 30 m ao redor",
+        source = "Explorer's Guide to Wildemount (EGW)",
+        classes = "Mago (Graviturgista; outras classes com aprovação do Mestre)",
+        castingTime = "1 ação",
+        range = "305 m",
         components = "V, S, M (uma pequena estrela de ferro com nove pontas)",
-        damageOrHealing = "5d10 de dano de força ao entrar na esfera ou começar o turno nela",
-        savingThrow = "Força para resistir à atração; o dano e a condição Contido na esfera não concedem salvaguarda",
-        mechanics = "Você cria uma esfera de gravidade destrutiva de 6 m de raio em um ponto visível no alcance. A esfera e o espaço a até 30 m dela são terreno difícil. Objetos não mágicos inteiramente dentro da esfera são destruídos se não estiverem sendo vestidos ou carregados. Quando a esfera surge e no início de cada um dos seus turnos, objetos soltos a até 30 m são puxados para o centro. Uma criatura que comece o turno a até 30 m faz um teste de Força; em falha, é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo. Uma criatura que entre na esfera pela primeira vez em um turno ou comece o turno nela sofre 5d10 de dano de força e fica Contida enquanto permanecer na esfera. Uma criatura Contida pode usar uma ação para fazer um teste de Força contra sua CD de magia e encerrar a condição nela ou em outra criatura ao alcance dentro da esfera. Uma criatura reduzida a 0 PV é aniquilada junto com seus itens não mágicos vestidos ou carregados.",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Esfera de 6 m de raio; terreno difícil na esfera e em até 30 m ao redor",
+        damageOrHealing = "5d10 de dano de força ao entrar na esfera pela primeira vez no turno ou começar o turno nela",
+        savingThrow = "Força para resistir à atração; sem salvaguarda contra o dano e a condição Contido na esfera",
+        mechanics = "Você cria uma esfera de gravidade destrutiva de 6 m de raio em um ponto visível no alcance. A esfera e toda a área a até 30 m dela são terreno difícil. Objetos não mágicos inteiramente dentro da esfera são destruídos se não estiverem sendo vestidos ou carregados. Quando a esfera surge e no início de cada um dos seus turnos, objetos soltos a até 30 m são puxados para o centro e terminam no espaço desocupado mais próximo possível dele. Uma criatura que comece o turno a até 30 m faz um teste de Força; em falha, é puxada em linha reta para o centro, terminando no espaço desocupado mais próximo possível. Uma criatura que entre na esfera pela primeira vez em um turno ou comece o turno nela sofre 5d10 de dano de força e fica Contida enquanto estiver nela. Se a esfera estiver no ar, a criatura Contida paira dentro dela. Uma criatura pode usar uma ação para fazer um teste de Força contra sua CD de magia e encerrar essa condição em si mesma ou em outra criatura que possa alcançar dentro da esfera. Uma criatura reduzida a 0 PV pela magia é aniquilada junto com os itens não mágicos que estiver vestindo ou carregando."
     )
     "supp-egw-realitybreak" -> copy(
         components = "V, S, M (um prisma de cristal)",
@@ -2120,10 +2133,15 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Escolha duas criaturas que possa ver no alcance. Cada uma faz um teste de resistência de Constituição; se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem. Qualquer uma pode falhar voluntariamente. Se qualquer uma tiver sucesso, a magia não produz efeito. Se ambas falharem, ficam magicamente ligadas pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV, a magia termina para ambas; se terminar para uma, também termina para a outra.",
     )
     "supp-egw-timeravage" -> copy(
+        source = "Explorer's Guide to Wildemount (EGW)",
+        classes = "Mago (Cronurgista; outras classes com aprovação do Mestre)",
+        castingTime = "1 ação",
+        range = "27 m",
         components = "V, S, M (uma ampulheta cheia de pó de diamante no valor mínimo de 5.000 PO; consumida)",
+        duration = "Instantânea",
         damageOrHealing = "10d12 de dano necrótico; metade em sucesso",
         savingThrow = "Constituição; sucesso: metade do dano e sem envelhecimento acelerado",
-        mechanics = "Você força o corpo de uma criatura visível no alcance a sofrer envelhecimento acelerado. O alvo faz um teste de resistência de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice; nesse estado, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência, e seu deslocamento de caminhada é reduzido à metade. A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.",
+        mechanics = "Você escolhe uma criatura visível no alcance e acelera violentamente seu envelhecimento. O alvo faz um teste de Constituição; sofre 10d12 de dano necrótico em falha ou metade em sucesso. Em falha, também envelhece até lhe restarem apenas 30 dias antes de morrer de velhice, fica com Desvantagem em jogadas de ataque, testes de atributo e testes de resistência e tem o deslocamento de caminhada reduzido à metade. Desejo ou Restauração Maior conjurada com espaço de 9º círculo encerra esses efeitos e restaura a idade anterior do alvo."
     )
     "supp-egw-wristpocket" -> copy(
         areaOfEffect = "Um objeto em sua mão, com peso máximo de 2,3 kg",
@@ -2645,6 +2663,143 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     // Mordenkainen's Sword 2014 — preserve the exact miniature's material detail.
     "5e-espada-arcana" -> copy(
         components = "V, S, M (uma espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO)",
+    )
+
+    // Xanathar's Guide to Everything — three 9th-level spells, audited separately from PHB and later revisions.
+    "supp-xge-invulnerability" -> copy(
+        source = "Xanathar's Guide to Everything (XGE)",
+        classes = "Mago",
+        components = "V, S, M (um pequeno fragmento de adamantina no valor mínimo de 500 PO, consumido)",
+        areaOfEffect = "Você",
+        damageOrHealing = "Imunidade a todo dano durante a duração",
+        mechanics = "Durante a Concentração, você fica Imune a todo dano. A imunidade termina quando a magia acaba ou sua Concentração é interrompida."
+    )
+    "supp-xge-masspolymorph" -> copy(
+        source = "Xanathar's Guide to Everything (XGE)",
+        classes = "Bardo, Feiticeiro, Mago",
+        components = "V, S, M (um casulo de lagarta)",
+        areaOfEffect = "Até dez criaturas visíveis a até 36 m",
+        damageOrHealing = "PV temporários iguais aos PV da forma de Besta escolhida",
+        savingThrow = "Sabedoria; metamorfos involuntários são bem-sucedidos automaticamente",
+        mechanics = "Escolha até dez criaturas que possa ver no alcance; cada alvo involuntário faz um teste de Sabedoria, e um metamorfo é bem-sucedido automaticamente. Cada alvo assume a forma de uma Besta que você tenha visto, com ND igual ou inferior ao do alvo (ou metade do nível do alvo, se não tiver ND); as formas podem ser iguais ou diferentes. As estatísticas, inclusive atributos mentais, são substituídas, mas o alvo conserva seus PV, tendência e personalidade. Ele recebe PV temporários iguais aos PV da nova forma; esses PV temporários não podem ser substituídos por PV temporários de outra fonte. O alvo retorna à forma normal quando perde todos esses PV temporários, morre ou a magia termina. A nova forma limita as ações possíveis: o alvo não pode falar, conjurar magias nem realizar ações que exijam mãos ou fala. O equipamento se funde à forma e não pode ser ativado, usado, empunhado nem oferecer benefícios."
+    )
+    "supp-xge-psychicscream" -> copy(
+        source = "Xanathar's Guide to Everything (XGE)",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        components = "S",
+        areaOfEffect = "Até dez criaturas que você possa ver a até 27 m",
+        damageOrHealing = "14d6 de dano psíquico; metade em sucesso",
+        savingThrow = "Inteligência; falha: dano total e Atordoado; sucesso: metade e não fica Atordoado",
+        mechanics = "Escolha até dez criaturas que possa ver no alcance; criaturas com Inteligência 2 ou inferior não são afetadas. Cada alvo faz um teste de Inteligência. Em falha, sofre 14d6 de dano psíquico e fica Atordoado; em sucesso, sofre metade do dano e não fica Atordoado. Se o dano matar o alvo e ele tiver cabeça, ela explode. Uma criatura Atordoada pode repetir o teste de Inteligência ao final de cada um de seus turnos; em sucesso, a condição termina."
+    )
+
+    else -> this
+}
+
+
+
+/** Individual PHB 2014 ninth-level review; deliberately does not touch 2024 or supplement editions. */
+private fun LibrarySpell.withReviewed2014NinthCircle(): LibrarySpell = when (id) {
+    "5e-projecao-astral" -> copy(
+        source = "Player's Handbook (2014)",
+        components = "V, S, M (por criatura: um jacinto no valor mínimo de 1.000 PO e uma barra de prata ricamente entalhada no valor mínimo de 100 PO; tudo consumido)",
+        areaOfEffect = "Você e até oito criaturas voluntárias a até 3 m",
+        mechanics = "Você e até oito criaturas voluntárias projetam suas formas astrais no Plano Astral. A magia falha e o espaço é gasto se você já estiver nesse plano. Cada corpo material fica Inconsciente em animação suspensa, sem precisar de alimento ou ar e sem envelhecer. Cada forma astral reproduz as estatísticas e posses da criatura e permanece ligada ao corpo por um cordão prateado; se um efeito declarar que o corta, alma e corpo são separados e a criatura morre. A forma astral pode atravessar portais do Plano Astral para outros planos. Ao entrar em outro plano ou retornar ao plano em que a magia foi conjurada, corpo e posses viajam pelo cordão, permitindo que a criatura retorne ao corpo. Dano e efeitos que atinjam a forma astral não afetam o corpo material nem persistem depois do retorno. A criatura pode encerrar a magia com uma ação; Dissipar Magia contra o corpo ou a forma astral também a encerra para aquela criatura, assim como chegar a 0 PV em qualquer uma das formas."
+    )
+    "5e-previsao" -> copy(
+        source = "Player's Handbook (2014)",
+        areaOfEffect = "Uma criatura voluntária tocada",
+        savingThrow = null,
+        mechanics = "O alvo não pode ser Surpreendido e tem Vantagem em jogadas de ataque, testes de atributo e testes de resistência. Outras criaturas têm Desvantagem nas jogadas de ataque contra ele. Se esta magia for conjurada novamente sobre o alvo antes do fim da duração, a conjuração anterior termina."
+    )
+    "5e-portal" -> copy(
+        source = "Player's Handbook (2014)",
+        areaOfEffect = "Portal circular de 1,5 m a 6 m de diâmetro entre planos",
+        mechanics = "Você abre um portal circular ligando um espaço desocupado que possa ver dentro do alcance a um local exato em outro plano. Escolha a orientação do portal; cada lado tem frente e verso, e somente atravessar pela frente transporta a criatura ou objeto. Quem atravessar surge no espaço desocupado mais próximo do destino. Divindades e governantes planares podem impedir a abertura do portal em sua presença ou domínio. Ao conjurar, você pode pronunciar o nome verdadeiro de uma criatura específica em outro plano; um título, apelido ou pseudônimo não basta. Nesse caso, o portal surge nas proximidades dela e a puxa para o espaço desocupado mais próximo do lado do conjurador. A criatura não fica sob seu controle."
+    )
+    "5e-aprisionamento" -> copy(
+        source = "Player's Handbook (2014)",
+        classes = "Bruxo, Mago",
+        components = "V, S, M (representação em velino ou estatueta esculpida à semelhança do alvo; mais componente especial da modalidade escolhida, no valor mínimo de 500 PO por Dado de Vida do alvo)",
+        areaOfEffect = "Uma criatura visível a até 9 m; escolha uma das cinco modalidades de prisão",
+        savingThrow = "Sabedoria; sucesso: o alvo não é aprisionado e fica imune a novas conjurações desta magia feitas pelo mesmo conjurador",
+        mechanics = "O alvo faz um teste de Sabedoria. Em falha, fica preso e não precisa respirar, comer ou beber, não envelhece e não pode ser localizado nem percebido por magias de Adivinhação. Enterro: uma esfera de força o encerra muito abaixo da terra; nada atravessa a esfera e nenhum teletransporte ou viagem planar entra ou sai. Correntes: correntes finas e preciosas o prendem e impedem seu deslocamento. Prisão Cercada: uma prisão em miniatura de jade o transporta para um semiplano protegido contra teletransporte e viagem planar. Contenção Mínima: somente uma criatura Pequena ou menor pode ser reduzida a 2,5 cm e encerrada em uma gema transparente indestrutível; a luz atravessa a gema, mas nada mais. Sono: ervas soporíferas raras fazem o alvo dormir, sem possibilidade de acordá-lo. Ao conjurar, escolha uma condição observável para encerrar a prisão; ela deve ocorrer ou ser visível a até 1,6 km do alvo. Dissipar Magia só encerra o efeito quando conjurada com espaço de 9º círculo e dirigida à prisão ou ao componente especial. Um mesmo componente especial só pode manter uma prisão por vez; reutilizá-lo liberta o alvo anterior."
+    )
+    "5e-cura-massa" -> copy(
+        source = "Player's Handbook (2014)",
+        school = "Evocação",
+        areaOfEffect = "Qualquer número de criaturas que você possa ver a até 18 m",
+        damageOrHealing = "Até 700 PV distribuídos entre as criaturas escolhidas",
+        mechanics = "Distribua até 700 pontos de vida entre qualquer número de criaturas que você possa ver no alcance. A magia também cura todas as doenças e remove as condições Cego e Surdo dos alvos. Não afeta Mortos-vivos nem Constructos."
+    )
+    "5e-chuva-meteoros", "5e-enxame-meteoros" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Chuva de Meteoros",
+        englishName = "Meteor Swarm",
+        areaOfEffect = "Quatro esferas de 12 m de raio, centradas em pontos visíveis no alcance",
+        damageOrHealing = "20d6 de fogo + 20d6 contundente; metade de cada tipo em sucesso",
+        savingThrow = "Destreza; sucesso reduz o dano total à metade",
+        mechanics = "Escolha até quatro pontos que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em um desses pontos faz um teste de Destreza e sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. A magia também danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
+    )
+    "5e-palavra-matar" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Palavra de Poder: Matar",
+        englishName = "Power Word Kill",
+        areaOfEffect = "Uma criatura visível a até 18 m",
+        damageOrHealing = "Morte instantânea se o alvo tiver 100 PV ou menos",
+        mechanics = "Você pronuncia uma palavra de poder que obriga uma criatura visível no alcance a morrer se ela tiver 100 pontos de vida ou menos. Se tiver mais de 100 PV, a magia não produz efeito."
+    )
+    "5e-muralha-prismatica" -> copy(
+        source = "Player's Handbook (2014)",
+        areaOfEffect = "Parede vertical de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura, ou esfera de até 9 m de diâmetro",
+        damageOrHealing = "Até 10d6 de dano por camada; tipo determinado pela cor",
+        savingThrow = "Destreza para cada camada; Constituição para a camada índigo; Sabedoria para a camada violeta",
+        mechanics = "A parede opaca emite Luz Plena a até 30 m e Penumbra por mais 30 m. Você e criaturas designadas ao conjurar podem atravessá-la sem dano. Outra criatura que veja a parede e se aproxime a até 6 m, ou comece o turno nessa distância, faz um teste de Constituição ou fica Cega por 1 minuto. A parede tem sete camadas; ao tentar atravessá-la ou alcançar através dela, a criatura enfrenta cada camada restante em sequência e faz um teste de Destreza para cada uma. Vermelha: 10d6 fogo (metade em sucesso), bloqueia ataques à distância não mágicos e é destruída por 25 pontos de dano de frio. Laranja: 10d6 ácido, bloqueia ataques à distância mágicos e é destruída por vento forte. Amarela: 10d6 elétrico e é destruída por 60 pontos de dano de força. Verde: 10d6 veneno e é destruída por Passwall ou magia equivalente de nível igual ou superior que abra passagem em superfície sólida. Azul: 10d6 frio e é destruída por 25 pontos de dano de fogo. Índigo: em falha, deixa Contido; no fim de cada turno, o alvo faz teste de Constituição; três sucessos encerram o efeito, mas três falhas o petrificam permanentemente. Enquanto existir, magias não atravessam essa camada; luz plena de Luz do Dia ou magia equivalente de nível igual ou superior a destrói. Violeta: em falha, deixa Cego; no início do próximo turno do conjurador, o alvo faz teste de Sabedoria; sucesso encerra a cegueira, falha o transporta para outro plano. Dissipar Magia ou magia equivalente de nível igual ou superior que encerre efeitos mágicos destrói essa camada. As camadas só podem ser destruídas em ordem, da vermelha à violeta; uma camada destruída permanece ausente até a magia terminar. Campo Antimagia não afeta a parede e Dissipar Magia só pode destruir a camada violeta."
+    )
+    "5e-alterar-forma" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Alterar Forma",
+        englishName = "Shapechange",
+        components = "V, S, M (um diadema de jade no valor mínimo de 1.500 PO, que deve ser colocado sobre sua cabeça antes da conjuração)",
+        areaOfEffect = "Você; forma de uma criatura que tenha visto",
+        mechanics = "Você assume a forma média de uma criatura cujo ND seja igual ou inferior ao seu nível; ela não pode ser Constructo nem Morto-vivo e você precisa ter visto aquele tipo de criatura ao menos uma vez. A forma é um exemplar comum, sem níveis de classe nem característica Conjuração. Suas estatísticas são substituídas pelas da forma, exceto tendência e valores de Inteligência, Sabedoria e Carisma. Você mantém suas proficiências em perícias e salvaguardas e recebe também as da criatura; quando houver sobreposição, use o bônus mais alto. Você não pode usar ações lendárias nem ações de covil. Assume os PV e Dados de Vida da nova forma; ao reverter, volta aos PV que tinha antes, e dano excedente de uma redução a 0 PV passa para a forma normal. Mantém características de classe, espécie e outras fontes que a nova anatomia permita usar; só fala se a criatura puder falar e só usa sentidos especiais que ela também possua. Seu equipamento pode cair, fundir-se ou ser vestido pela nova forma, sem mudar de tamanho; itens fundidos não funcionam. Como ação, pode assumir outra forma que obedeça às mesmas restrições; se a nova forma tiver mais PV que a atual, seus PV não aumentam."
+    )
+    "5e-tempestade-vinganca" -> copy(
+        source = "Player's Handbook (2014)",
+        areaOfEffect = "Nuvem de 110 m de raio, até cerca de 1.500 m acima de você",
+        damageOrHealing = "2d6 trovejante inicial; 1d6 ácido na 2ª rodada; 10d6 elétrico por raio na 3ª; 2d6 contundente na 4ª; 1d6 frio nas rodadas 5–10",
+        savingThrow = "Constituição no efeito inicial; Destreza contra cada raio",
+        mechanics = "Uma nuvem de tempestade surge sobre um ponto visível a até 1,6 km e se espalha por um raio de 110 m; o ponto deve estar a até 1.500 m acima de você. Quando surge, criaturas sob ela fazem teste de Constituição; em falha sofrem 2d6 de dano trovejante e ficam Surdas por 5 minutos. Até a magia terminar, no seu turno você produz um efeito da sequência: 2ª rodada, chuva ácida causa 1d6 de dano ácido a cada criatura e objeto sob a nuvem; 3ª rodada, seis raios atingem seis criaturas ou objetos diferentes, cada alvo faz teste de Destreza e sofre 10d6 elétrico em falha ou metade em sucesso; 4ª rodada, granizo causa 2d6 contundente a cada criatura sob a nuvem; 5ª a 10ª rodadas, chuva e vento tornam a área terreno difícil e pesadamente obscurecida, cada criatura nela sofre 1d6 de dano de frio no início do turno e ataques com armas à distância ficam impossíveis. Vento de 32 a 80 km/h dispersa a chuva, a névoa e outros efeitos atmosféricos da magia."
+    )
+    "5e-parar-tempo" -> copy(
+        source = "Player's Handbook (2014)",
+        mechanics = "Você realiza 1d4 + 1 turnos consecutivos enquanto o tempo fica parado para todas as outras criaturas; pode usar ações e deslocamento normalmente. A magia termina se uma ação ou efeito criado durante esses turnos afetar uma criatura diferente de você ou um objeto vestido ou carregado por outra pessoa. Também termina se você se afastar mais de 305 m do ponto em que a conjurou."
+    )
+    "5e-polimorfia-verdadeira" -> copy(
+        source = "Player's Handbook (2014)",
+        areaOfEffect = "Uma criatura ou objeto não mágico visível a até 9 m",
+        savingThrow = "Sabedoria; sucesso evita a transformação. Metamorfos são imunes ao efeito de transformação",
+        mechanics = "Escolha uma criatura ou objeto não mágico visível no alcance. Um metamorfo e uma criatura com 0 PV não são afetados; uma criatura involuntária pode passar em um teste de Sabedoria para resistir. Criatura em criatura: a nova forma pode ser qualquer tipo de criatura com ND igual ou inferior ao do alvo (ou nível, se ele não tiver ND); todas as estatísticas, inclusive atributos mentais, são substituídas, mas tendência e personalidade permanecem. O alvo assume os PV da nova forma; ao reverter, recupera os PV anteriores, e dano excedente de uma redução a 0 PV passa para a forma normal. Ações possíveis dependem da nova anatomia; não pode falar, conjurar magias nem realizar ações que exijam mãos ou fala, a menos que a forma permita. O equipamento se funde e não pode ser usado. Objeto em criatura: o objeto não pode estar vestido ou carregado; a criatura escolhida não pode ser maior que o objeto nem ter ND acima de 9. Ela fica Amigável a você e aos seus companheiros e age nos seus turnos, sob suas ordens; quando a transformação se torna permanente, você perde o controle direto. Criatura em objeto: o objeto não pode ser maior que a criatura, que se transforma junto com o que veste e carrega; as estatísticas passam a ser as do objeto e a criatura não se lembra do período nessa forma. A transformação termina se o alvo morrer ou chegar a 0 PV; manter Concentração durante toda a hora torna o efeito permanente até ser dissipado."
+    )
+    "5e-ressurreicao-verdadeira" -> copy(
+        source = "Player's Handbook (2014)",
+        components = "V, S, M (uma aspersão de água benta e diamantes no valor mínimo de 25.000 PO; tudo consumido)",
+        areaOfEffect = "Uma criatura morta há no máximo 200 anos, que não tenha morrido de velhice",
+        mechanics = "Toque uma criatura morta há no máximo 200 anos, desde que não tenha morrido de velhice. Se a alma estiver livre e disposta, ela retorna com todos os PV. A magia fecha feridas, neutraliza venenos, cura doenças e remove maldições que afetavam a criatura quando morreu; restaura órgãos e membros danificados ou ausentes. Uma criatura Morta-viva retorna à forma que tinha antes de morrer. Se o corpo original não existir, você pronuncia o nome da criatura e ela surge em um espaço desocupado à sua escolha a até 3 m de você."
+    )
+    "5e-estranheza" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Encarnação Fantasmagórica",
+        englishName = "Weird",
+        areaOfEffect = "Esfera de 9 m de raio centrada em um ponto no alcance",
+        damageOrHealing = "4d10 de dano psíquico ao falhar nos testes repetidos; nenhum dano na salvaguarda inicial",
+        savingThrow = "Sabedoria; falha inicial deixa Amedrontado; repetição no fim de cada turno",
+        mechanics = "Criaturas na esfera fazem um teste de Sabedoria. Em falha, ficam Amedrontadas pela duração. Ao final de cada turno de uma criatura Amedrontada, ela repete o teste; em falha, sofre 4d10 de dano psíquico. Em sucesso, a magia termina para aquela criatura."
+    )
+    "5e-desejo" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Desejo",
+        englishName = "Wish"
     )
     else -> this
 }
@@ -4069,7 +4224,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
