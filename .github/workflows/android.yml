@@ -109,6 +109,12 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override da tabela de Teleporte 2024 ausente"; exit 1; }
+          grep -Fq 'círculo permanente ou objeto vinculado, 01–00 no alvo' "$SPELLS" || { echo "::error::Resultado de círculo/objeto vinculado de Teleporte ausente"; exit 1; }
+          grep -Fq '01–05 contratempo, 06–13 área similar, 14–24 fora do alvo, 25–00 no alvo' "$SPELLS" || { echo "::error::Tabela para destino muito familiar de Teleporte incompleta"; exit 1; }
+          grep -Fq '01–43, 44–53, 54–73, 74–00' "$SPELLS" || { echo "::error::Tabela de destino visto uma vez de Teleporte incompleta"; exit 1; }
+          grep -Fq '2d12 milhas em direção aleatória, determinada por 1d8' "$SPELLS" || { echo "::error::Regra de desvio de Teleporte incompleta"; exit 1; }
+          grep -Fq 'cada criatura transportada ou o objeto sofre 3d10 de dano de força' "$SPELLS" || { echo "::error::Dano de contratempo de Teleporte ausente"; exit 1; }
           # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
           grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
           grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
