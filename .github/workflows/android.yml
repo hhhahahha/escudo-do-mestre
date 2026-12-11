@@ -127,6 +127,12 @@ jobs:
           grep -Fq 'o resultado do dado em 20' "$SPELLS" || { echo "::error::Momento de Presciência AU sem substituição de rolagem"; exit 1; }
           grep -Fq 'ambos os danos aumentam em 1d12' "$SPELLS" || { echo "::error::Progressão da Estrela do Vazio DDB ausente"; exit 1; }
           grep -Fq 'dano de força ou radiante' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra FRHOF sem escolha de dano"; exit 1; }
+          grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
+          grep -Fq 'source = "Elemental Evil Player\'s Companion (EEPC)"' "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
+          grep -Fq 'source = "Xanathar\'s Guide to Everything (XGE)"' "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
+          for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
+          done
           grep -Fq 'Ao final de cada turno de uma criatura Amedrontada' "$SPELLS" || { echo "::error::Gatilho da Encarnação Fantasmagórica 2014 incorreto"; exit 1; }
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
