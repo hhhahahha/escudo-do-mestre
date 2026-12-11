@@ -723,3 +723,14 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Manter o texto conciso e alinhado à referência da Wiki.
 - [x] Adicionar assertions de CI para a tabela e os efeitos principais.
 - [ ] Confirmar a CI completa deste commit.
+
+
+## Rodada editorial — magias suplementares de 7º círculo, lote 4
+
+- [x] Completar Coroa Estelar (XGE).
+- [x] Completar Palavra de Poder: Dor (XGE).
+- [x] Completar Templo dos Deuses (XGE).
+- [x] Completar Redemoinho (XGE).
+- [x] Preservar a identificação da fonte suplementar e suas regras próprias.
+- [x] Adicionar assertions de CI para os principais valores e efeitos.
+- [ ] Confirmar CI Android completa no head atualizado.
