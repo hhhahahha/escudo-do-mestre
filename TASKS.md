@@ -829,7 +829,7 @@ Referências: D&D 2024 *Player's Handbook*, p. 306; lista de magias de 7º círc
 - [x] Remover a substituição anterior que apagava `higherLevels`.
 - [x] Corrigir a regra para até três criaturas voluntárias por nível do espaço acima do 7º, **incluindo o conjurador**, todas a até 3 m dele no momento da conjuração.
 - [x] Corrigir a redação da ficha básica e do complemento de regras para que ambos apresentem o mesmo limite e não contem três alvos adicionais além do conjurador.
-- [ ] Validar o código mais recente no workflow #862 (inclui Eterealidade e Templo dos Deuses) antes de marcar a compilação e a assinatura como concluídas.
+- [x] Validar o código mais recente no workflow #862: auditoria estática, compilação do APK assinado, verificação da assinatura, empacotamento e salvamento dos artefatos concluídos com sucesso.
 
 Fonte oficial: D&D Beyond Basic Rules 2024, “Etherealness”, seção “Using a Higher-Level Spell Slot”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
@@ -840,8 +840,10 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Etherealness”, seção “Using
 - [x] Completar os detalhes do interior que faltavam na ficha: espaço aberto com ídolo ou altar, escolha entre Luz Plena ou Penumbra, aroma de incenso queimando e temperatura amena.
 - [x] Registrar a dedicação do templo à divindade, panteão ou filosofia representada pelo símbolo sagrado usado como componente.
 - [x] Preservar os efeitos já conferidos: controle da porta, tipos de criaturas repelidos, salvaguarda de Carisma, penalidade de 1d4, bloqueio contra Adivinhação, cura adicional, força opaca que se estende ao Etéreo, exceções de Dissipar Magia/Campo Antimagia e destruição por Desintegrar.
-- [ ] Confirmar o build e a assinatura no workflow #862, disparado pelo commit `9444316`.
+- [x] Confirmar o build e a assinatura no workflow #862, disparado pelo commit `9444316`; auditoria estática, APK assinado, verificação da assinatura, empacotamento e salvamento do APK/projeto-fonte concluídos com sucesso.
 
 Referência da ficha: *Xanathar's Guide to Everything*, “Temple of the Gods”, p. 167; texto conferido em referência integral da magia.
 
 **Estado do código:** correção gravada no commit `9444316`. O workflow #862 está em execução para o código que inclui esta alteração, a correção de Aura de Evasão e a progressão correta de Eterealidade.
+
+**Validação do head de código — concluída:** commit `9444316a9305e7873cc7725871de20c2515b7ae5`, workflow Android #862, resultado `success`. Todas as etapas passaram, incluindo auditoria estática, construção do APK assinado, checagem da assinatura e empacotamento. A auditoria editorial do 7º círculo permanece aberta para o cotejo das fichas restantes; build aprovado não equivale a auditoria de regras encerrada.
