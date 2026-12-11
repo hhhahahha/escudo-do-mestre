@@ -747,9 +747,9 @@ Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-de
 - [x] Atualizar Espada de Mordenkainen 2024 para 4d12 + modificador de conjuração, alcance de 27 m, componente de 250 PO, ação bônus para mover e atacar e sem Concentração.
 - [x] Adicionar Inverter a Gravidade 2024 (ID 55-inverter-gravidade), ausente na biblioteca 5.5e, com cilindro, salvaguarda e retorno da queda.
 - [x] Executar auditoria estática do projeto (etapa “Extrair e auditar EDM2.0” passou nos workflows #822 e #823), conferir a unicidade do novo ID `55-inverter-gravidade` e revisar o diff; remover a declaração duplicada da correção de Jaula de Força.
-- [ ] Confirmar compilação Android, assinatura do APK e empacotamento do projeto-fonte no workflow da nova revisão.
+- [x] Confirmar compilação Android, assinatura do APK e empacotamento do projeto-fonte: workflows #822 (push) e #823 (pull_request) concluíram com sucesso, incluindo construção do APK assinado, verificação da assinatura e salvamento dos artefatos.
 - [ ] Prosseguir com as demais magias do 7º círculo, priorizando as entradas suplementares cujos metadados e regras contextualizadas ainda precisam de cotejo individual.
 
 Fonte oficial usada para a revisão das regras básicas de 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial, Divine Word, Finger of Death, Forcecage, Mirage Arcane, Mordenkainen's Sword, Plane Shift, Prismatic Spray, Regenerate, Resurrection, Reverse Gravity, Sequester, Simulacrum, Symbol, Teleport e Etherealness).
 
-Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e. A validação do novo head ainda está pendente; o build #813 confirmou o commit anterior, não esta rodada.
+Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e. Auditoria estática, compilação Android, verificação da assinatura e empacotamento foram concluídos com sucesso nos workflows #822 e #823. O APK foi gerado e a assinatura foi verificada; ainda não houve teste de instalação em dispositivo físico.
