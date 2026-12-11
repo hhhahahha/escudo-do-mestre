@@ -1740,3 +1740,25 @@ A conferência da ficha original confirmou que o componente material é um fragm
 - [ ] Testar busca, abertura e exibição das dez fichas no aplicativo.
 
 **Fonte primária:** [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A lista de magias revisadas/novas do PHB 2024 foi cruzada com [a atualização oficial do Player's Handbook 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024).
+
+## Revisão mecânica — 9º círculo 2024, lote 2: magias do PHB sem revisão editorial recente
+
+**Escopo:** seis magias de 9º círculo do PHB 2024 que não estavam entre as dez entradas novas/revisadas destacadas no resumo oficial de mudanças.
+
+| Magia | Resultado |
+|---|---|
+| Projeção Astral | **Corrigido:** duração até ser dissipada; componente consumido por alvo (jacinta 1.000+ PO e barra de prata 100+ PO); animação suspensa, cordão prateado, transição entre planos, término individual e encerramento por Ação Mágica. |
+| Sexto Sentido (Foresight) | **Corrigido:** vantagem em todos os Testes de D20, desvantagem nos ataques contra o alvo e término antecipado se a magia for conjurada novamente; removida a regra antiga de não poder ser Surpreendido como efeito separado. |
+| Portal (Gate) | Metadados e regras de 2024 rechecados: alcance, componente, duração, abertura, orientação, frente/verso, governantes planares e transporte da criatura nomeada estavam corretos. |
+| Chuva de Meteoros | **Corrigido:** criatura em mais de uma esfera sofre o efeito apenas uma vez; objetos não mágicos desprotegidos também sofrem dano e pegam fogo se inflamáveis. |
+| Parar o Tempo | **Corrigido:** encerramento também considera efeitos criados durante os turnos extras, objetos vestidos ou carregados por outras pessoas e distância superior a 1.000 pés. |
+| Ressurreição Verdadeira | **Corrigido:** removida a água benta do componente; agora exige diamantes de 25.000+ PO consumidos. Completada a regra para criar novo corpo em espaço desocupado a até 10 pés, dizendo o nome da criatura. |
+
+- [x] Rechecadas individualmente as seis fichas.
+- [x] Corrigidas Projeção Astral, Sexto Sentido, Chuva de Meteoros, Parar o Tempo e Ressurreição Verdadeira.
+- [x] Reconfirmado Portal sem ajuste mecânico.
+- [x] Assertions específicas de CI adicionadas.
+- [ ] Confirmar CI Android do novo head.
+- [ ] Testar as fichas no aplicativo.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
