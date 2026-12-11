@@ -1467,3 +1467,11 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 - **Sussurros Dissonantes (`55-sussurros`):** a salvaguarda agora explicita o efeito integral em falha: 3d6 de dano psíquico e uso imediato da Reação, se disponível, para mover-se o mais longe possível do conjurador pelo caminho mais seguro. Em sucesso, sofre apenas metade do dano.
 - A CI agora protege expressamente a disponibilidade da Reação e a distância máxima do movimento.
 - Fonte: [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers).
+
+
+### Correção adicional confirmada na mesma rodada — Orbe Cromático (2024)
+
+- **Orbe Cromático (`55-orbe-cromatico`):** completada a regra de ricochete. Após saltar para um novo alvo, a esfera não pode saltar novamente com espaço de 1º círculo; a conjuração precisa usar espaço de 2º ou superior. Nesses casos, o limite de saltos é igual ao nível do espaço gasto. Cada salto exige novo ataque e nova rolagem de dano, e uma mesma criatura não pode ser atingida duas vezes pela conjuração.
+- A progressão de dano (+1d8 por nível acima do 1º) foi preservada.
+- A CI passou a verificar tanto a trava de 2º círculo quanto o limite de saltos por nível do espaço.
+- Fonte: [D&D Beyond — Basic Rules 2024, Chromatic Orb](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChromaticOrb).
