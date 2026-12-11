@@ -802,8 +802,9 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Spell Descriptions”, entradas d
 
 - [x] Conferir que **Projetar Imagem** já possuía registro 5.5e; não criar um ID duplicado.
 - [x] Completar a ficha existente com local previamente visto, alcance, desaparecimento ao sofrer dano, visão e audição através da cópia, movimento de 18 m com Ação Mágica, fala/gestos/comportamento e teste de Estudar (Inteligência/Investigação) para discernir a ilusão.
+- [x] Rever a regra de **Aura de Evasão** após cotejo da fonte: restringir o efeito de dano a efeitos que normalmente permitem metade do dano em sucesso e registrar que criaturas Incapacitadas não recebem seus benefícios.
 - [ ] Continuar a auditoria das outras fichas básicas de 7º círculo que ainda precisem de cotejo.
-- [ ] Validar o head mais recente com auditoria estática, compilação e assinatura do APK.
+- [ ] Validar o head mais recente com auditoria estática, compilação e assinatura do APK; o workflow #854 está em execução para o commit `c1871a7`.
 
 Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
@@ -820,4 +821,4 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dnd
 
 Referências: D&D 2024 *Player's Handbook*, p. 306; lista de magias de 7º círculo do Bardo nas Basic Rules 2024; registro de Power Word Fortify em *Player's Handbook* (2024).
 
-**Estado do código:** inclusão gravada no commit `af7b4d4`; o workflow Android #850 foi iniciado para esse commit. A validação desse head ainda está em andamento.
+**Estado do código:** inclusão gravada no commit `af7b4d4`. O workflow Android #850 concluiu com sucesso a auditoria estática, compilação, assinatura, verificação do APK e empacotamento do projeto-fonte. A validação #850 corresponde ao código naquele commit, anterior ao ajuste posterior de Aura de Evasão.
