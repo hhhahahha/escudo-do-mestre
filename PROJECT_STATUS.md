@@ -135,6 +135,10 @@ O build #310 confirmou que a duplicação de declarações foi eliminada, mas fa
 A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
 
 
+## Conclusão da segunda auditoria — Paladino 2014 (11 de dezembro de 2026)
+
+A conferência cruzada da lista expandida foi concluída: **53/53 magias corretas**, sem magia faltante, indevida ou duplicada dentro do escopo. A composição foi confirmada como 45 do PHB 2014, três de Xanathar e cinco do recurso opcional de Tasha. *Warding Bond* (Vínculo de Proteção) permanece corretamente atribuído ao Paladino pela opção *Additional Paladin Spells* de Tasha; *Zone of Truth* é Zona da Verdade e não deve ser confundida com *Sanctuary* (Santuário), que permanece fora da lista de Paladino. Os testes estáticos do workflow foram reforçados para proteger essa distinção.
+
 ## Atualização de 11 de dezembro de 2026 — Paladino 2014
 
 A branch `fix/paladin-phb-2014-spells-2026-12-10` completa a lista expandida de Paladino 2014 adotada pelo catálogo: **53 magias**, distribuídas em 16 do 1º círculo, 11 do 2º, 11 do 3º, 7 do 4º e 8 do 5º. O escopo cobre a lista geral do *Player's Handbook* 2014, as três adições de *Xanathar's Guide to Everything* e as cinco opções adicionais de classe de *Tasha's Cauldron of Everything*, sem incorporar magias de juramento ou Unearthed Arcana e sem misturar os registros da edição 2024.
