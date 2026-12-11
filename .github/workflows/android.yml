@@ -129,6 +129,9 @@ jobs:
           grep -Fq 'rules="O formato geral do terreno permanece o mesmo. Você pode alterar a aparência de estruturas' "$SPELLS" || { echo "::error::Limite de formato do terreno em Miragem Arcana 2014 ausente"; exit 1; }
           grep -Fq '"55-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Override independente de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
+          grep -Fq 'sofre 7d10 de dano de fogo em falha ou metade em sucesso.' "$SPELLS" || { echo "::error::Dano-base de Tempestade de Fogo 2014 ausente"; exit 1; }
+          if sed -n '/"5e-tempestade-fogo" -> copy(/,/^    "5e-nuvem-incendiaria" -> copy(/p' "$SPELLS" | grep -Fq 'higherLevels'; then echo "::error::Tempestade de Fogo 2014 não possui progressão em níveis superiores"; exit 1; fi
+          grep -Fq 's("55-tempestade-fogo", "Tempestade de Fogo", 7' "$SPELLS" || { echo "::error::Entrada independente de Tempestade de Fogo 2024 ausente"; exit 1; }
           grep -Fq 'EDM2.0 v1.99' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
