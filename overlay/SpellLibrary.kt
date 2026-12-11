@@ -2466,6 +2466,14 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     )
 
 
+    // Etherealness 2014 — apply the full original-plane interaction and return rules to both legacy aliases.
+    "5e-eterealidade", "5e-forma-eterea" -> copy(
+        name = "Eterealidade",
+        englishName = "Etherealness",
+        description = "Você entra na Fronteira Etérea, na região em que o Plano Etéreo se sobrepõe ao plano em que está.",
+        mechanics = "Você permanece na Fronteira Etérea pela duração ou até usar sua ação para encerrar a magia. Pode mover-se em qualquer direção; cada metro de movimento vertical custa um metro adicional. Você vê e ouve o plano de origem em tons de cinza, sem enxergar além de 18 m. No Plano Etéreo, só pode afetar e ser afetado por outras criaturas que também estejam nele; criaturas fora dele não podem percebê-lo nem interagir com você, salvo se uma habilidade especial ou magia permitir. Você ignora objetos e efeitos que não estejam no Plano Etéreo e pode atravessar objetos que vê no plano de origem. Quando a magia termina, retorna imediatamente ao plano de origem no espaço que ocupa naquele momento. Se esse espaço estiver ocupado por um objeto sólido ou criatura, é deslocado para o espaço desocupado mais próximo que possa ocupar e sofre dano de força igual ao dobro, em metros, da distância percorrida. A magia não produz efeito se for conjurada enquanto você estiver no Plano Etéreo ou em um plano que não faça fronteira com ele."
+    )
+
     // Plane Shift 2014 — retain the involuntary banishment option removed in 2024.
     "5e-mudanca-plano", "5e-viagem-planar" -> copy(
         name = "Transição Planar",
