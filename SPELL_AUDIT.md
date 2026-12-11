@@ -1509,3 +1509,16 @@ Nenhum ID foi alterado e nenhuma outra magia foi modificada nesta rodada. A CI a
 Fontes: [D&D Beyond — Basic Rules 2014, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 A correção e as assertions foram gravadas na branch de auditoria; o resultado de compilação e assinatura do APK para o novo head continua pendente.
+
+
+## Revisão individual — Teleport 2014 (11 de dezembro de 2026)
+
+A ficha `5e-teletransporte` estava resumida e reutilizava um critério de tamanho de objeto que pertence à versão 2024. A revisão corrigiu o alvo 2014: pode-se transportar um único objeto visível que caiba inteiramente em um cubo de 10 pés (aproximadamente 3 m), desde que não esteja sendo segurado ou carregado por uma criatura não voluntária.
+
+A tabela 2014 agora distingue **Círculo permanente**, **Objeto associado**, **Muito familiar**, **Visto casualmente**, **Visto uma vez**, **Descrição** e **Destino falso**, cada qual com seus intervalos próprios. Para **Fora do alvo**, a distância passou a ser 1d10 × 1d10 por cento da distância que seria percorrida, em direção aleatória determinada por 1d8 (norte, nordeste, leste, sudeste, sul, sudoeste, oeste ou noroeste). O **Contratempo** causa 3d10 de dano de força em cada criatura transportada ou no objeto-alvo e exige nova rolagem da tabela; ele pode ocorrer repetidamente.
+
+A ficha `55-teletransporte` continua independente: mantém o limite de objeto Grande ou menor e o desvio de 2d12 milhas da versão 2024. Nenhum ID foi alterado. A CI agora protege a tabela e os resultados específicos de 2014.
+
+Fonte: [D&D Beyond — Basic Rules 2014, Teleport](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
+
+A alteração de conteúdo e as assertions foram gravadas na branch de auditoria; build e assinatura do APK do head atualizado ainda precisam ser confirmados.
