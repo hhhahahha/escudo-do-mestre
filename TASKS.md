@@ -699,3 +699,4 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [ ] Continuar a revisão individual de regras por lotes, cobrindo separadamente 2014, 2024 e suplementos.
 
 - [x] Completar o efeito de Sussurros Dissonantes 2024: reação apenas se disponível e movimento tão distante quanto possível pelo caminho mais seguro.
+- [x] Completar Orbe Cromático 2024: trava de ricochete em espaço de 2º círculo ou superior e máximo de saltos igual ao nível do espaço.
