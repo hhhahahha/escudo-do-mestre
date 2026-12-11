@@ -1438,3 +1438,30 @@ A auditoria ficou restrita ao suplemento *D&D: World of Warcraft Gameplay Expans
 **Limite da conferência:** a contagem oficial de 69 foi confirmada pelo D&D Beyond; a relação pública de títulos e metadados foi usada para a conferência de cobertura. A revisão literal de cada regra contra a cópia licenciada do livro continua sendo uma etapa editorial distinta e não é declarada concluída nesta auditoria.
 
 Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/235481-d-d-world-of-warcraft-gameplay-expansion); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
+
+ 
+## Auditoria mecânica comparativa — Forcecage e Delayed Blast Fireball (11 de dezembro de 2026)
+
+### Forcecage — edição 2014
+
+A ficha foi corrigida para duração de **1 hora sem Concentração** e componente de **pó de rubi no valor de 1.500 PO, não consumido**. O registro agora distingue a jaula (cubo de até 6 m de lado, barras de cerca de 1,3 cm com intervalos semelhantes) da caixa sólida (cubo de até 3 m). A ficha descreve o tratamento de criaturas totalmente ou parcialmente dentro da área, a impossibilidade de saída não mágica, o teste de Carisma ao tentar teletransporte/viagem interplanar, a extensão ao Plano Etéreo e a regra de que *Dissipar Magia* não encerra a prisão.
+
+### Forcecage — edição 2024
+
+A ficha permanece distinta: **Concentração até 1 hora** e pó de rubi de **1.500 PO ou mais, consumido**. O texto mecânico da jaula e da caixa foi completado sem importar a duração ou o custo de componente de 2014.
+
+### Delayed Blast Fireball — edição 2014
+
+A ficha agora descreve o raio amarelo e a conta que permanece durante a Concentração, o dano-base de 12d6 e o aumento de 1d6 ao final de cada turno enquanto não detona, a explosão em esfera de 6 m que se espalha ao redor de esquinas, a salvaguarda de Destreza, a interação de toque/arremesso e o impacto da conta contra criaturas ou objetos sólidos. Também registra o dano a objetos, a ignição de objetos inflamáveis não vestidos ou carregados e o aumento do dano-base por espaços acima do 7º.
+
+### Delayed Blast Fireball — edição 2024
+
+A ficha **Bola de Fogo Adiável** permanece independente da ficha 2014 e conserva a regra 2024 para a conta arremessada: a magia termina e explode quando a conta entra no espaço de uma criatura ou colide com um objeto sólido.
+
+### Identidade e pesquisa
+
+A deduplicação continua a agrupar nomes equivalentes dentro de cada edição, sem fundir as regras de 2014 e 2024. O campo de busca também consulta os aliases de identidade, permitindo encontrar a ficha por “Gaiola”, “Jaula”, “Cárcere”, “Retardada” ou “Adiável”, mesmo quando a tela exibe apenas o título canônico.
+
+**Validação:** foram adicionadas assertions de CI para os overrides de cada edição, os componentes materiais distintos e a procura por nomes alternativos. O resultado de build/CI deste commit ainda será verificado separadamente.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Forcecage](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2014, Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).

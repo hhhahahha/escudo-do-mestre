@@ -847,3 +847,18 @@ Referência da ficha: *Xanathar's Guide to Everything*, “Temple of the Gods”
 **Estado do código:** correção gravada no commit `9444316`. O workflow #862 está em execução para o código que inclui esta alteração, a correção de Aura de Evasão e a progressão correta de Eterealidade.
 
 **Validação do head de código — concluída:** commit `9444316a9305e7873cc7725871de20c2515b7ae5`, workflow Android #862, resultado `success`. Todas as etapas passaram, incluindo auditoria estática, construção do APK assinado, checagem da assinatura e empacotamento. A auditoria editorial do 7º círculo permanece aberta para o cotejo das fichas restantes; build aprovado não equivale a auditoria de regras encerrada.
+
+ 
+## Auditoria mecânica de Forcecage e Delayed Blast Fireball — 11 de dezembro de 2026
+
+- [x] Consolidar **Gaiola de Força**, **Jaula de Força** e **Cárcere de Energia** como aliases pesquisáveis de *Forcecage*, sem misturar as regras entre edições.
+- [x] Corrigir **Forcecage 2014**: duração de 1 hora sem Concentração; pó de rubi de 1.500 PO não consumido; registrar jaula/caixa, empurrão de criaturas parcialmente dentro, salvaguarda de Carisma para teletransporte/viagem interplanar, bloqueio etéreo e impossibilidade de dissipar.
+- [x] Corrigir **Forcecage 2024**: Concentração até 1 hora e pó de rubi de pelo menos 1.500 PO consumido; preservar as mesmas distinções mecânicas de jaula e caixa.
+- [x] Completar **Bola de Fogo Retardada 2014** com o acúmulo de dano por turno, explosão ao encerrar Concentração, toque, salvaguarda e arremesso da conta, impacto, propagação ao redor de esquinas, dano a objetos e ignição, além do aprimoramento por espaço superior.
+- [x] Manter a versão 2024 **Bola de Fogo Adiável** separada da redação 2014, preservando a regra de impacto quando a conta arremessada entra no espaço de uma criatura.
+- [x] Fazer a busca aceitar os nomes alternativos mesmo depois que a deduplicação escolhe uma única ficha exibida.
+- [x] Adicionar verificações estáticas ao workflow Android para impedir regressões dessas distinções.
+- [ ] Concluir a auditoria editorial das demais fichas de 7º círculo; esta rodada não encerra a fila completa.
+- [ ] Confirmar CI do commit desta rodada (auditoria estática, compilação, assinatura e empacotamento).
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).

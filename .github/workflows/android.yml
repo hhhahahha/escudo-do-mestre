@@ -96,6 +96,13 @@ jobs:
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
+          grep -Fq 'private fun spellMatchesNameAlias(spell: LibrarySpell, query: String): Boolean' "$SPELLS" || { echo "::error::Busca por títulos alternativos após deduplicação ausente"; exit 1; }
+          grep -Fq 'spellMatchesNameAlias(spell, search)' "$SPELLS" || { echo "::error::Filtro de busca não consulta aliases de nomes"; exit 1; }
+          grep -Fq '"5e-gaiola-forca", "5e-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2014 ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (pó de rubi no valor de pelo menos 1.500 PO)"' "$SPELLS" || { echo "::error::Componente de Forcecage 2014 deve manter o pó de rubi não consumido"; exit 1; }
+          grep -Fq '"5e-bola-fogo-retardada" -> copy(' "$SPELLS" || { echo "::error::Regras completas de Delayed Blast Fireball 2014 ausentes"; exit 1; }
+          grep -Fq '"55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2024 ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)"' "$SPELLS" || { echo "::error::Componente consumido de Forcecage 2024 ausente"; exit 1; }
           grep -Fq 'EDM2.0 v1.99' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
@@ -289,7 +296,9 @@ jobs:
               "55-sinal-de-esperanca", "55-farol-esperanca", "5e-sinal-de-esperanca",
               "5e-farol-esperanca", "55-comunhao-com-natureza", "55-comunhao-natureza",
               "5e-comunhao-com-natureza", "5e-comunhao-natureza", "5e-clava-magica",
-              "55-sexto-sentido", "55-fogo-fadas", "55-luz-dia"
+              "55-sexto-sentido", "55-fogo-fadas", "55-luz-dia",
+              "5e-gaiola-forca", "5e-jaula-forca", "55-gaiola-de-forca", "55-jaula-forca",
+              "5e-bola-fogo-retardada", "55-bola-fogo-retardada", "55-bola-fogo-adiavel"
           )
           missing = sorted(set(required) - set(keys))
           if missing:

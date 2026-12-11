@@ -466,3 +466,8 @@ Correção de compilação: os registros XGE usam a assinatura local `s(..., are
 
 
 Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
+
+ 
+## Atualização da auditoria do 7º círculo — 11 de dezembro de 2026
+
+A revisão mecânica comparativa de *Forcecage* e *Delayed Blast Fireball* foi aplicada às duas edições. Corrigidas as diferenças de duração e consumo do componente material de *Forcecage* 2014/2024; completadas as regras de *Delayed Blast Fireball* 2014; preservada a regra de impacto de *Bola de Fogo Adiável* 2024. Os títulos alternativos continuam agrupados como uma única magia por edição e agora também são reconhecidos pela busca após a deduplicação. O workflow recebeu verificações estáticas para as distinções. A auditoria restante das demais magias de 7º círculo continua aberta até o cotejo individual das fichas restantes.
