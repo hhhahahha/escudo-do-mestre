@@ -125,6 +125,26 @@ jobs:
           grep -Fq '01–43, 44–53, 54–73, 74–00' "$SPELLS" || { echo "::error::Tabela de destino visto uma vez de Teleporte incompleta"; exit 1; }
           grep -Fq '2d12 milhas em direção aleatória, determinada por 1d8' "$SPELLS" || { echo "::error::Regra de desvio de Teleporte incompleta"; exit 1; }
           grep -Fq 'cada criatura transportada ou o objeto sofre 3d10 de dano de força' "$SPELLS" || { echo "::error::Dano de contratempo de Teleporte ausente"; exit 1; }
+          # Auditoria mecânica de magias adicionais de 7º círculo 2024 — lote 5.
+          grep -Fq '"55-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Override de Ressurreição 2024 ausente"; exit 1; }
+          grep -Fq 'a penalidade diminui em 1 até chegar a 0' "$SPELLS" || { echo "::error::Penalidade progressiva de Ressurreição ausente"; exit 1; }
+          grep -Fq '365 dias ou mais' "$SPELLS" || { echo "::error::Custo de conjuração de Ressurreição após 365 dias ausente"; exit 1; }
+          grep -Fq '"55-sequestro" -> copy(' "$SPELLS" || { echo "::error::Override de Refugiar ausente"; exit 1; }
+          grep -Fq 'não envelhece e não precisa de alimento, água ou ar' "$SPELLS" || { echo "::error::Suspensão vital de Refugiar incompleta"; exit 1; }
+          grep -Fq '"55-eterealidade" -> copy(' "$SPELLS" || { echo "::error::Override de Eterealidade 2024 ausente"; exit 1; }
+          grep -Fq 'não faça fronteira com ele' "$SPELLS" || { echo "::error::Limite planar de Eterealidade ausente"; exit 1; }
+          grep -Fq '"55-mudanca-plano" -> copy(' "$SPELLS" || { echo "::error::Override de Transição Planar 2024 ausente"; exit 1; }
+          grep -Fq 'até oito criaturas voluntárias que deem as mãos em círculo' "$SPELLS" || { echo "::error::Limite de alvos de Transição Planar incompleto"; exit 1; }
+          grep -Fq '"55-esguicho-prismatico" -> copy(' "$SPELLS" || { echo "::error::Override de Rajada Prismática 2024 ausente"; exit 1; }
+          grep -Fq 'três sucessos encerram a condição, três falhas o deixam Petrificado' "$SPELLS" || { echo "::error::Raio índigo de Rajada Prismática incompleto"; exit 1; }
+          grep -Fq 'o alvo é teletransportado para outro plano escolhido pelo Mestre' "$SPELLS" || { echo "::error::Raio violeta de Rajada Prismática incompleto"; exit 1; }
+          grep -Fq '"55-dedo-morte" -> copy(' "$SPELLS" || { echo "::error::Override de Dedo da Morte 2024 ausente"; exit 1; }
+          grep -Fq '7d8 + 30 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Dedo da Morte incorreto"; exit 1; }
+          grep -Fq 'ergue-se como Zumbi no início do seu próximo turno' "$SPELLS" || { echo "::error::Zumbi de Dedo da Morte ausente"; exit 1; }
+          grep -Fq '"55-tempestade-fogo" -> copy(' "$SPELLS" || { echo "::error::Override de Tempestade de Fogo 2024 ausente"; exit 1; }
+          grep -Fq '7d10 de dano de fogo' "$SPELLS" || { echo "::error::Dano de Tempestade de Fogo incorreto"; exit 1; }
+          grep -Fq '"55-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter Gravidade 2024 ausente"; exit 1; }
+          grep -Fq 'Cilindro de 15 m de raio e 30 m de altura' "$SPELLS" || { echo "::error::Área de Inverter Gravidade incorreta"; exit 1; }
           # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
           grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
           grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
