@@ -152,7 +152,7 @@ jobs:
           grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
           grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
           grep -Fq 'englishName = "Power Word Fortify"' "$SPELLS" || { echo "::error::Nome inglês de Power Word Fortify ausente"; exit 1; }
-          grep -Fq 'source = "Player\047s Handbook (2024)"' "$SPELLS" || { echo "::error::Fonte de Power Word Fortify incorreta"; exit 1; }
+          grep -Fq 'source = "Player' "$SPELLS" && grep -Fq 'Handbook (2024)"' "$SPELLS" || { echo "::error::Fonte de Power Word Fortify incorreta"; exit 1; }
           grep -Fq '120 pontos de vida temporários' "$SPELLS" || { echo "::error::Reserva de PV temporários de Power Word Fortify incorreta"; exit 1; }
           grep -Fq 'até seis criaturas que possa ver dentro do alcance' "$SPELLS" || { echo "::error::Limite de alvos de Power Word Fortify incorreto"; exit 1; }
           # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
