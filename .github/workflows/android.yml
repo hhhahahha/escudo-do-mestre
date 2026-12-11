@@ -110,6 +110,8 @@ jobs:
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override da tabela de Teleporte 2024 ausente"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada Arcana 2024 deve exigir Concentração"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 hora"' "$SPELLS" || { echo "::error::Gaiola de Força 2024 deve exigir Concentração"; exit 1; }
           grep -Fq 'círculo permanente ou objeto vinculado, 01–00 no alvo' "$SPELLS" || { echo "::error::Resultado de círculo/objeto vinculado de Teleporte ausente"; exit 1; }
           grep -Fq '01–05 contratempo, 06–13 área similar, 14–24 fora do alvo, 25–00 no alvo' "$SPELLS" || { echo "::error::Tabela para destino muito familiar de Teleporte incompleta"; exit 1; }
           grep -Fq '01–43, 44–53, 54–73, 74–00' "$SPELLS" || { echo "::error::Tabela de destino visto uma vez de Teleporte incompleta"; exit 1; }
