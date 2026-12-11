@@ -118,6 +118,15 @@ jobs:
           grep -Fq '1,5 m do alvo usar uma ação para sacudi-lo' "$SPELLS" || { echo "::error::Visão das Eras Passageiras sem ação de libertação"; exit 1; }
           grep -Fq '12d10 de dano psíquico' "$SPELLS" || { echo "::error::Lamento da Banshee AU sem dano"; exit 1; }
           grep -Fq '10d6 de dano de força por acerto' "$SPELLS" || { echo "::error::Lâmina do Desastre FRHOF sem dano distinto de TCE"; exit 1; }
+          for spell_id in supp-au-auraofevasion supp-au-fracturedawareness supp-au-powerwordpain supp-au-reweavefate supp-au-transfix supp-ddb-voidstar supp-frhof-simbulssynostodweomer supp-frhof-holystarofmystra supp-au-entrancingmirrors supp-au-illusorydragon supp-au-ironbody supp-au-lightningring supp-au-momentofprescience; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Cotejo individual de suplemento 5.5e de 7º/8º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '12d10 de dano psíquico' "$SPELLS" || { echo "::error::Percepção Fraturada AU sem dano/condição"; exit 1; }
+          grep -Fq '6d10 PV temporários' "$SPELLS" || { echo "::error::Recompor o Destino AU sem PV temporários"; exit 1; }
+          grep -Fq '3d6 de dano elétrico + 3d6 trovejante' "$SPELLS" || { echo "::error::Anel Relampejante AU sem dano da emanação"; exit 1; }
+          grep -Fq 'o resultado do dado em 20' "$SPELLS" || { echo "::error::Momento de Presciência AU sem substituição de rolagem"; exit 1; }
+          grep -Fq 'ambos os danos aumentam em 1d12' "$SPELLS" || { echo "::error::Progressão da Estrela do Vazio DDB ausente"; exit 1; }
+          grep -Fq 'dano de força ou radiante' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra FRHOF sem escolha de dano"; exit 1; }
           grep -Fq 'Ao final de cada turno de uma criatura Amedrontada' "$SPELLS" || { echo "::error::Gatilho da Encarnação Fantasmagórica 2014 incorreto"; exit 1; }
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
