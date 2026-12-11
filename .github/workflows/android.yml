@@ -161,7 +161,7 @@ jobs:
               "5e-localizar-objeto", "5e-protecao-veneno", "5e-detectar-veneno-doenca",
               "5e-repouso-gentil", "5e-prece-cura", "5e-vinculo-protetor", "5e-zona-verdade",
           ):
-              line = next((row for row in source.splitlines() if f'"{spell_id}"' in row), "")
+              line = next((row for row in source.splitlines() if f's("{spell_id}"' in row or f'LibrarySpell("{spell_id}"' in row), "")
               if not line or "Paladino" not in line:
                   raise SystemExit(f"::error::Paladino ausente na lista de classes de {spell_id}")
 
