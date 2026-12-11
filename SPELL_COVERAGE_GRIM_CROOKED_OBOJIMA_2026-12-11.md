@@ -12,7 +12,7 @@ Arquivo confrontado: overlay/SpellLibrary.kt
 | The Crooked Moon Part One | 40 | 40 | 0 | 40 |
 | Obojima: Tales from the Tall Grass | 50 | 50 | 0 | 50 |
 
-**181 títulos de magias e 10 Shadowsteel Curses foram localizados e comparados.** Os 10 curses são conteúdo próprio de Grim Hollow, mas não devem ser contabilizados automaticamente como magias conjuráveis da biblioteca. Há três colisões de nome/trecho que não devem ser confundidas com cobertura: Tremor (o catálogo tem Earth Tremor, de outra fonte), Summon Plant (o catálogo contém uma variante de Arcana Unleashed) e Gift (aparece apenas em Gift of Alacrity/Gift of Gab). Essas colisões exigem comparação mecânica e de fonte antes de qualquer deduplicação.
+**191 títulos de magias foram localizados e comparados: 91 magias comuns e 10 Shadowsteel Curses de Grim Hollow, mais 40 de The Crooked Moon e 50 de Obojima.** O D&D Beyond classifica Shadowsteel Curses como um novo tipo de magia e as identifica com a tag Curse; portanto, elas pertencem à biblioteca de magias, com essa categoria preservada. Há três colisões de nome/trecho que não devem ser confundidas com cobertura: Tremor (o catálogo tem Earth Tremor, de outra fonte), Summon Plant (o catálogo contém uma variante de Arcana Unleashed) e Gift (aparece apenas em Gift of Alacrity/Gift of Gab). Essas colisões exigem comparação mecânica e de fonte antes de qualquer deduplicação.
 
 Grim Hollow apresenta divergência documental: a página oficial de suporte e a página de produto do D&D Beyond anunciam 102 magias, mas o índice de capítulo acessível apresenta 91 entradas de magia e 10 Shadowsteel Curses. O 102º título não foi identificado na lista acessível; permanece pendente de conferência com o compêndio completo da publicação. A auditoria não inventa nem presume qual seria esse título.
 
@@ -111,13 +111,13 @@ Fontes:
 - Shadowsteel Curses identificadas separadamente: 10.
 - The Crooked Moon identificadas: 40.
 - Obojima identificadas: 50.
-- Total de títulos de magias nominalmente comparados: 181.
-- Total de curses identificadas fora da contagem de magias: 10.
+- Total de títulos de magias nominalmente comparados: 191.
+- Shadowsteel Curses: 10, classificadas como magias com tag Curse pelo D&D Beyond.
 - Correspondências confirmadas no catálogo para essas fontes: 0.
-- Ausências prováveis entre os títulos de magias identificados: 181.
-- Discrepância de fonte pendente: Grim Hollow anuncia 102 magias, mas a lista acessível fornece 91 magias e 10 curses; a diferença não está reconciliada.
+- Ausências prováveis entre os títulos de magias identificados: 191.
+- Discrepância de fonte pendente: Grim Hollow anuncia 102 magias, mas o índice acessível apresenta 91 magias comuns + 10 Shadowsteel Curses = 101; falta identificar um título.
 
-Os totais não equivalem a 181 entradas novas definitivas. Reimpressões, variantes de edição e colisões de nome devem ser resolvidas na conferência mecânica.
+Os totais não equivalem a 191 entradas novas definitivas. Reimpressões, variantes de edição e colisões de nome devem ser resolvidas na conferência mecânica.
 
 ## 5. Próxima etapa
 
@@ -138,8 +138,8 @@ A lista de títulos não fornece conteúdo suficiente para cadastrar fichas comp
 
 Campos a conferir em cada entrada: círculo, escola, tempo de conjuração, alcance, componentes (incluindo preço/consumo), duração/concentração, classes, área, dano/cura, salvaguarda/ataque, efeitos, condições, exceções e progressão em espaços superiores.
 
-Regra de separação:
-- Grim Hollow: manter as magias separadas dos 10 Shadowsteel Curses; identificar o título que falta na contagem anunciada antes de fechar a cobertura.
+Regra de classificação:
+- Grim Hollow: incluir as 10 Shadowsteel Curses na biblioteca de magias, preservando a tag/categoria Curse. O D&D Beyond as classifica como um novo tipo de magia. Identificar o título que falta na contagem anunciada antes de fechar a cobertura.
 - The Crooked Moon: registrar a edição efetivamente fornecida; não presumir que versões 2014 e 2024 sejam mecanicamente idênticas.
 - Obojima: usar a fonte *Tales from the Tall Grass*; não misturar com *Tales from Yatamon*, publicação distinta.
 
