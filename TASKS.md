@@ -1133,3 +1133,7 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 
 
 - [x] Adicionar testes de regressão para Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina 2014.
+
+
+- [x] Substituir listas genéricas pelas classes oficiais de Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho (XGE).
+- [x] Adicionar assertions de CI para as quatro listas de classe.
