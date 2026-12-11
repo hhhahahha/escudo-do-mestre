@@ -705,3 +705,15 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [ ] Rodar CI Android e testar pesquisa/detalhes das fichas importadas.
 
 **Estado atual:** pesquisa e documentação atualizadas; overlay/SpellLibrary.kt ainda não recebeu registros dessas três fontes. As páginas oficiais acessíveis confirmam contagens e parte dos metadados, mas as descrições individuais e campos essenciais estão protegidos por acesso ao conteúdo. Não inserir fichas incompletas, regras inferidas ou placeholders. Continuar a pesquisa em fontes públicas autorizadas, sem depender de arquivos do usuário.
+
+
+## Rodada 12 — saneamento de registros sem fonte mecânica (11/12/2026)
+
+- [x] Reinspecionar o arquivo completo `overlay/SpellLibrary.kt` na branch de auditoria para localizar placeholders de Grim Hollow, The Crooked Moon e Obojima.
+- [x] Confirmar que não existem registros, stubs ou IDs dessas três fontes no catálogo atual; portanto, não havia fichas incompletas desses suplementos a apagar.
+- [x] Preservar `Summon Plant` de Arcana Unleashed: é um registro de outra fonte, não um placeholder de Grim Hollow.
+- [x] Corrigir o relatório de cobertura para distinguir títulos catalogados em índices de fichas efetivamente importadas.
+- [ ] Importar as magias desses livros somente após obter descrições mecânicas completas e verificáveis; comparar versões 2014/2024 antes de decidir se há variantes distintas.
+- [ ] Resolver a divergência de contagem de Grim Hollow (102 anunciadas versus 101 títulos atualmente localizados) com o compêndio completo, sem inventar o título ausente.
+
+**Resultado desta rodada:** nenhum registro foi removido de `SpellLibrary.kt`, pois a inspeção não encontrou placeholders dessas fontes. Nenhum código Kotlin foi alterado nesta rodada; a alteração é documental. Não foi disparado build Android, pois não houve mudança de código. A compilação continua exigindo uma execução própria antes de qualquer declaração de validação do APK.
