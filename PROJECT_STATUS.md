@@ -483,3 +483,8 @@ A revisão da biblioteca 5.5e avançou para o 8º círculo. Foram atualizadas se
 O workflow Android agora contém assertions específicas para os pontos críticos do lote. A CI #1113 (run `48793617279`) já validou com sucesso as alterações anteriores de revisão de 7º círculo 2024, incluindo auditoria estática, build do APK assinado, verificação, empacotamento e salvamento dos artefatos. O novo lote 8º círculo aguarda sua própria execução CI; não herda a validação anterior.
 
 A auditoria mecânica do 7º círculo 2024 está coberta pelos lotes 2–6 e validada na CI #1113; continuam pendentes testes de busca/exibição no aplicativo. A revisão do 8º círculo permanece aberta.
+
+
+### CI do lote 1 — correção de assertions (11 de dezembro de 2026)
+
+A execução #1153 falhou na etapa de auditoria estática antes da compilação do APK. A causa foi estritamente textual: duas assertions de Clone e Controlar o Clima esperavam as frases sem a letra inicial maiúscula, embora o catálogo estivesse correto. As assertions foram alinhadas à capitalização efetiva. A regra mecânica das seis fichas não foi alterada. A nova CI ainda precisa passar pela auditoria estática, build, assinatura e empacotamento.

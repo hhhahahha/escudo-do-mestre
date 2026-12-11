@@ -1581,3 +1581,8 @@ As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Ev
 - [ ] Prosseguir a revisão mecânica individual das demais magias de 8º círculo.
 
 **Fontes oficiais:** [D&D Beyond — Animal Shapes e Antimagic Field](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Antipathy/Sympathy](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Clone](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Control Weather](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Mind Blank](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+### Ajuste da CI do lote 1 — 8º círculo 2024
+
+A execução #1153 parou na auditoria estática porque duas assertions de texto de Clone e Controlar o Clima não respeitavam a capitalização inicial das frases no catálogo. As regras mecânicas não foram alteradas nesta correção; somente as strings esperadas dos testes foram alinhadas ao conteúdo efetivo. A nova execução deve validar novamente todas as assertions antes de compilar o APK.

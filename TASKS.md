@@ -775,3 +775,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Preservar os registros 2014 sem alteração.
 - [ ] Validar CI Android completa no novo head.
 - [ ] Prosseguir para o próximo lote de magias 8º círculo 2024.
+
+
+- [x] Corrigir as duas assertions de texto que falharam por capitalização (Clone e Controlar o Clima).
+- [ ] Reexecutar CI Android completa para o lote 1 de 8º círculo 2024.
