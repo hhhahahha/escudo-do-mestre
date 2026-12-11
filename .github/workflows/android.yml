@@ -663,7 +663,7 @@ jobs:
           )
           missing = [
               spell_id for spell_id in paladin_ids
-              if not re.search(r'\\bp\\(\\s*"' + re.escape(spell_id) + r'"', batch)
+              if not re.search(r'\bp\(\s*"' + re.escape(spell_id) + r'"', batch)
           ]
           if missing:
               raise SystemExit("Magias ausentes da lista complementar do Paladino 2014: " + ", ".join(missing))
