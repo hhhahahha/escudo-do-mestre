@@ -144,3 +144,25 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter 20 overrides de Arcana Unleashed e 291 equivalências inglês/PT-BR.
 - [ ] Integrar a branch e confirmar novo build Android, assinatura e artefatos.
 - [ ] Prosseguir à revisão individual dos demais suplementos.
+
+
+## Rodada 18 — completar a lista expandida de Paladino 2014 (11 de dezembro de 2026)
+
+- [x] Comparar a lista 2014 com a lista expandida de suplementos oficiais contemplados pelo catálogo (53 magias).
+- [x] Adicionar 16 magias ausentes no lote isolado `paladin2014SpellBatch`, carregado somente para a edição `5e`.
+- [x] Corrigir a atribuição de classe de Localizar Objeto, Proteção contra Veneno e Detectar Veneno e Doença para incluir Paladino.
+- [x] Corrigir a atribuição de classe de Repouso Tranquilo, Prece de Cura e Vínculo de Proteção para incluir Paladino nas opções adicionais de Tasha.
+- [x] Confirmar a classe Paladino nas três adições de Xanathar e nas duas magias novas de Tasha.
+- [x] Preservar a separação dos registros `5e-` e `55-`.
+- [x] Registrar a conferência de 53 magias em `PALADIN_2014_AUDIT.md`.
+- [x] Fazer segunda auditoria cruzada: confirmar 45 magias do PHB 2014, três de Xanathar e cinco de Tasha (53 no total), sem faltantes, inclusões indevidas ou duplicações.
+- [x] Confirmar que Vínculo de Proteção (*Warding Bond*) é adição opcional válida de Tasha para Paladino.
+- [x] Separar Zona da Verdade (*Zone of Truth*) de Santuário (*Sanctuary*) e reforçar as assertions do workflow para impedir atribuição incorreta.
+- [x] Comparar a página de referência de 47 entradas e identificar as sete magias suplementares não exibidas: Repouso Tranquilo, Prece de Cura, Vínculo Protetor, Sudário Espiritual, Encontrar Montaria Superior, Arma Sagrada e Invocar Celestial.
+- [x] Confirmar Cerimônia já presente na página e separar Onda Trovejante de Destruição Trovejante; Onda Trovejante não é magia geral de Paladino.
+- [x] Acrescentar assertion de CI para impedir Onda Trovejante na lista geral de Paladino 2014.
+
+
+- [x] Adicionar assertions do workflow para os 53 IDs e as atribuições de classe corrigidas.
+- [ ] Executar a CI da pull request e confirmar compilação Kotlin, assinatura e APK.
+- [ ] Testar pesquisa PT-BR/inglês, filtro de classe e detalhes no dispositivo ou emulador.

@@ -134,6 +134,59 @@ jobs:
           grep -Fq 'nextSpellBatch24(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch25(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch26(edition)' "$SPELLS"
+          grep -Fq 'paladin2014SpellBatch(edition)' "$SPELLS"
+          grep -Fq 'if (edition != "5e") return emptyList()' "$SPELLS"
+          # Lista geral 2014 (PHB), expansões opcionais de Xanathar e Tasha; sem Oath Spells.
+          for paladin_id in \
+            5e-bencao supp-xge-ceremony 5e-comando 5e-duelo-compelido 5e-curar \
+            5e-detectar-bem-mal 5e-detectar 5e-detectar-veneno-doenca 5e-favor-divino 5e-heroismo \
+            5e-protecao-bem-mal 5e-purificar-alimentos 5e-golpe-abrassador 5e-escudo-fe \
+            5e-golpe-trovejante 5e-golpe-irado 5e-auxilio 5e-marca-incandescente \
+            5e-encontrar-montaria 5e-repouso-gentil 5e-restauracao-menor 5e-localizar-objeto \
+            5e-arma-magica 5e-prece-cura 5e-protecao-veneno 5e-vinculo-protetor 5e-zona-verdade \
+            5e-aura-vitalidade 5e-golpe-cegante 5e-criar-comida-agua 5e-manto-cruzado \
+            5e-luz-do-dia 5e-dissipar-magia 5e-arma-elemental 5e-circulo-magico \
+            5e-remover-maldicao 5e-reviver supp-tce-spiritshroud 5e-aura-vida 5e-aura-pureza \
+            5e-banimento 5e-protecao-morte supp-xge-findgreatersteed 5e-localizar-criatura \
+            5e-golpe-atordoante 5e-golpe-banidor 5e-circulo-poder 5e-onda-destrutiva \
+            5e-dissipar-bem-mal 5e-geas supp-xge-holyweapon 5e-reviver-mortos supp-tce-summoncelestial; do
+            grep -Fq "\"$paladin_id\"" "$SPELLS" || { echo "::error::Magia de Paladino 2014 ausente: $paladin_id"; exit 1; }
+          done
+          python3 - "$SPELLS" <<'PY'
+          import sys
+          from pathlib import Path
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          for spell_id in (
+              "5e-localizar-objeto", "5e-protecao-veneno", "5e-detectar-veneno-doenca",
+              "5e-repouso-gentil", "5e-prece-cura", "5e-vinculo-protetor", "5e-zona-verdade",
+          ):
+              line = next((row for row in source.splitlines() if f's("{spell_id}"' in row or f'LibrarySpell("{spell_id}"' in row), "")
+              if not line or "Paladino" not in line:
+                  raise SystemExit(f"::error::Paladino ausente na lista de classes de {spell_id}")
+
+          if '"Paladino" to librarySpellSlugSet("ceremony findgreatersteed holyweapon")' not in source:
+              raise SystemExit("::error::Atribuições de Paladino das três magias de Xanathar ausentes.")
+          for spell_id, classes in (
+              ("supp-tce-spiritshroud", "Clérigo, Paladino, Bruxo, Mago"),
+              ("supp-tce-summoncelestial", "Clérigo, Paladino"),
+          ):
+              if f'"{spell_id}" to "{classes}"' not in source:
+                  raise SystemExit(f"::error::Atribuição de Paladino ausente: {spell_id}")
+
+          zone_line = next((row for row in source.splitlines() if '"5e-zona-verdade"' in row and 's(' in row), "")
+          sanctuary_line = next((row for row in source.splitlines() if '"5e-santuario"' in row and 's(' in row), "")
+          if not zone_line or "Paladino" not in zone_line:
+              raise SystemExit("::error::Zona da Verdade deve permanecer na lista de Paladino.")
+          if not sanctuary_line or "Paladino" in sanctuary_line:
+              raise SystemExit("::error::Santuário não deve ser atribuído à lista geral de Paladino.")
+
+          source_lines = source.splitlines()
+          thunderwave_index = next((i for i, row in enumerate(source_lines) if '"5e-onda-trovejante", "Onda Trovejante"' in row), -1)
+          thunderwave_record = " ".join(source_lines[thunderwave_index:thunderwave_index + 12]) if thunderwave_index >= 0 else ""
+          if not thunderwave_record or "Paladino" in thunderwave_record:
+              raise SystemExit("::error::Onda Trovejante não deve ser atribuída à lista geral de Paladino 2014.")
+          PY
           grep -Fq 'withCanonicalPtBrName' "$SPELLS"
           grep -Fq 'withCompletedSupplementMechanics' "$SPELLS"
           grep -Fq '"5e-aceleracao" to ("Haste" to "Celeridade")' "$SPELLS"
