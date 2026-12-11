@@ -491,3 +491,8 @@ A execução #1153 falhou na etapa de auditoria estática antes da compilação 
 
 
 A execução #1154 falhou ainda na auditoria estática por uma terceira divergência de capitalização em uma assertion de Limpar a Mente. A ficha está com o efeito presente; somente o texto esperado do teste foi corrigido. É necessário revalidar a auditoria, build e artefatos em nova execução.
+
+
+### Resultado final da CI — 8º círculo 2024, lote 1
+
+A execução #1155 (run `48807207345`, commit `6c955f7`) concluiu com sucesso. Auditoria estática, configuração do Gradle, compilação do APK assinado, verificação de assinatura, empacotamento e salvamento do APK/projeto-fonte passaram. A primeira leva de seis magias de 8º círculo 2024 está validada pelo pipeline Android. Permanecem pendentes a revisão das demais fichas do círculo e os testes funcionais de busca/exibição no aplicativo.

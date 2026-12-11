@@ -773,13 +773,18 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Completar Limpar a Mente: imunidades, proteção de alinhamento, informação, observação e controle.
 - [x] Adicionar assertions de CI para os seis registros.
 - [x] Preservar os registros 2014 sem alteração.
-- [ ] Validar CI Android completa no novo head.
+- [x] Validar CI Android completa no novo head pela execução #1155 (auditoria, build, assinatura e pacote-fonte).
 - [ ] Prosseguir para o próximo lote de magias 8º círculo 2024.
 
 
 - [x] Corrigir as duas assertions de texto que falharam por capitalização (Clone e Controlar o Clima).
-- [ ] Reexecutar CI Android completa para o lote 1 de 8º círculo 2024.
+- [x] Reexecutar CI Android completa para o lote 1 de 8º círculo 2024: sucesso na #1155.
 
 
 - [x] Ajustar a assertion de Limpar a Mente à capitalização exata da ficha.
-- [ ] Reexecutar CI Android do lote 1 de 8º círculo 2024 após a última correção de teste.
+- [x] Reexecutar CI Android do lote 1 de 8º círculo 2024 após a última correção de teste: sucesso na #1155.
+
+
+- [x] Confirmar CI #1155 com auditoria estática, build do APK, verificação da assinatura e empacotamento dos artefatos.
+- [ ] Auditar as demais magias 2024 de 8º círculo, em lotes mecânicos individuais.
+- [ ] Testar busca e exibição das seis fichas no aplicativo.

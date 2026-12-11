@@ -1589,3 +1589,13 @@ A execução #1153 parou na auditoria estática porque duas assertions de texto 
 
 
 A execução #1154 ainda parou na auditoria estática, agora por uma terceira assertion que procurava a frase de Limpar a Mente com inicial minúscula. O catálogo contém o efeito completo; a verificação foi alinhada à capitalização efetiva do texto. Nenhuma regra foi modificada neste ajuste.
+
+
+### Resultado da CI — lote 1 de 8º círculo 2024
+
+- [x] Auditoria estática: sucesso.
+- [x] Compilação do APK assinado: sucesso.
+- [x] Verificação do APK e assinatura: sucesso.
+- [x] Empacotamento e salvamento dos artefatos: sucesso.
+- [x] Execução #1155, run `48807207345`, head `6c955f7`.
+- [ ] Revisar mecanicamente as demais fichas do 8º círculo e executar teste funcional no aplicativo.
