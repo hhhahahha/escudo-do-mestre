@@ -152,6 +152,8 @@ jobs:
           grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Dano da versão XGE de Imolação incorreto"; exit 1; }
           grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS" || { echo "::error::Área da explosão de Faca de Gelo EEPC incorreta"; exit 1; }
           grep -Fq 'a até 1,5 m dele' "$SPELLS" || { echo "::error::Redação XGE da área de Faca de Gelo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou pedaço de gelo)' "$SPELLS" || { echo "::error::Componente EEPC de Faca de Gelo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Componente XGE de Faca de Gelo ausente"; exit 1; }
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
           done
