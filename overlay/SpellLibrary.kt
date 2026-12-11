@@ -1633,8 +1633,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Um redemoinho surge em um ponto no solo que você possa ver no alcance. Ele forma um cilindro de 3 m de raio e 9 m de altura. Até a magia terminar, você pode usar sua ação para mover o redemoinho até 9 m pelo solo. Ele suga objetos Médios ou menores que não estejam presos a algo nem sejam vestidos ou carregados. Uma criatura faz salvaguarda de Destreza na primeira vez em cada turno que entrar no redemoinho ou quando ele entrar no espaço dela, inclusive quando surge; sofre 10d6 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhar também faz salvaguarda de Força; em falha, fica Contida no redemoinho. No início de cada turno enquanto estiver Contida, sobe 1,5 m, até chegar ao topo, e acompanha o movimento do redemoinho. Quando a magia termina, cai, a menos que consiga permanecer no ar. Uma criatura Contida pode usar uma ação para fazer um teste de Força ou Destreza contra sua CD de magia; em sucesso, deixa de ficar Contida e é arremessada a 3d6 × 3 m em uma direção aleatória."
     )
     "supp-au-auraofevasion" -> copy(
-        areaOfEffect = areaOfEffect ?: "Emanação de 9 m centrada em você",
-        mechanics = mechanics ?: "Você e as criaturas aliadas escolhidas na emanação têm Vantagem em testes de resistência de Destreza. Quando uma criatura protegida é bem-sucedida no teste, não sofre dano; quando falha, sofre apenas metade do dano."
+        description = "Uma aura protetora envolve você e aliados próximos, tornando-os muito mais capazes de evitar efeitos perigosos.",
+        areaOfEffect = "Emanação de 9 m centrada em você",
+        savingThrow = "Destreza; sucesso: nenhum dano; falha: metade do dano.",
+        mechanics = "Enquanto mantiver a Concentração, você e seus aliados dentro da emanação têm Vantagem em salvaguardas de Destreza. Quando uma criatura protegida é bem-sucedida em uma salvaguarda de Destreza, não sofre dano; quando falha, sofre apenas metade do dano."
     )
     "supp-au-detonate" -> copy(
         damageOrHealing = damageOrHealing ?: "Dano de fogo na explosão inicial e na explosão secundária",
@@ -1646,7 +1648,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Você distorce o espaço em uma esfera de 18 m de raio. Quando uma criatura entra na área ou termina o turno nela, você pode afetá-la. Contra uma criatura hostil, imponha um teste de resistência de Inteligência; em falha, ela sofre dano psíquico e a esfera funciona como terreno difícil para ela. Em vez disso, quando a criatura for aliada, você pode aumentar temporariamente o deslocamento dela em 6 m."
     )
     "supp-au-fracturedawareness" -> copy(
-        mechanics = mechanics ?: "Uma criatura faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e fica com Desvantagem em todos os testes de d20 por 1 minuto. A criatura pode repetir o teste de resistência ao final de cada um dos turnos dela; enquanto estiver sob o efeito, faz essa tentativa com Desvantagem."
+        description = "Visões incompatíveis de futuros possíveis invadem a mente de uma criatura, causando dano psíquico e prejudicando seus testes.",
+        damageOrHealing = "12d10 de dano psíquico; metade em sucesso.",
+        savingThrow = "Inteligência; sucesso inicial: metade do dano e a magia termina; falha: dano total e Desvantagem em Testes de D20. O alvo repete a salvaguarda no fim de cada turno.",
+        mechanics = "Escolha uma criatura que possa ver no alcance. Ela faz uma salvaguarda de Inteligência. Em falha, sofre 12d10 de dano psíquico e tem Desvantagem em Testes de D20 pela duração. Em sucesso, sofre metade do dano e a magia termina imediatamente. Uma criatura afetada repete a salvaguarda no fim de cada um dos seus turnos; em sucesso, a magia termina para ela."
     )
     "supp-au-lightningring" -> copy(
         areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
@@ -1692,9 +1697,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Você reúne sombras do Pendor das Sombras e cria um dragão sombrio Enorme em um espaço desocupado que possa ver no alcance. A ilusão ocupa seu espaço como uma criatura e é tangível, mas é Imune a todos os danos e condições. Quando surge, cada inimigo que possa vê-la faz um teste de resistência de Sabedoria; em falha, solta tudo o que estiver segurando e fica Amedrontado pela duração. Se uma criatura Amedrontada terminar o turno em um espaço sem linha de visão para o dragão, repete o teste, encerrando a condição em sucesso. Como Ação Bônus, você move a ilusão até 18 m; em qualquer ponto desse movimento, pode fazê-la exalar energia em um cone de 18 m. Cada criatura no cone faz um teste de resistência de Inteligência, sofrendo 6d6 de dano do tipo escolhido ao criar o dragão em falha ou metade em sucesso. Uma criatura pode usar a ação Estudar para examinar a ilusão e fazer um teste de Inteligência (Investigação) contra sua CD de magia. Em sucesso, enxerga através da imagem e tem Vantagem nas salvaguardas para encerrar o medo causado por ela e para resistir ao sopro."
     )
     "supp-au-powerwordpain" -> copy(
+        description = "Uma palavra de poder causa dor e pode enfeitiçar uma criatura, limitando seus movimentos e atrapalhando suas conjurações.",
         damageOrHealing = "6d8 de dano de força",
-        savingThrow = "Constituição para encerrar a condição Enfeitiçado ao fim do turno ou evitar a dissipação de uma magia conjurada",
-        mechanics = mechanics ?: "Uma criatura visível no alcance sofre 6d8 de dano de força. Se tiver 100 PV ou menos, também fica Enfeitiçada por até 1 minuto; se tiver mais de 100 PV, sofre apenas o dano. Enquanto Enfeitiçada, seu deslocamento não pode exceder 3 m e ela tem Desvantagem em testes de d20, exceto salvaguardas de Constituição. Quando tenta conjurar uma magia, deve primeiro passar em um teste de resistência de Constituição; em falha, a magia se dissipa sem efeito e a ação, ação bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. No fim de cada turno, o alvo repete o teste de Constituição, encerrando o efeito em sucesso."
+        savingThrow = "Constituição ao tentar conjurar uma magia e no fim de cada turno enquanto estiver Enfeitiçado.",
+        mechanics = "Escolha uma criatura que possa ver no alcance. Ela sofre 6d8 de dano de força. Se tiver 100 PV ou menos, também fica Enfeitiçada pela duração; se tiver mais de 100 PV, sofre apenas o dano. Enquanto Enfeitiçada, seu deslocamento máximo é 3 m e ela tem Desvantagem em Testes de D20, exceto salvaguardas de Constituição. Quando tenta conjurar uma magia, primeiro deve passar em uma salvaguarda de Constituição; em falha, a magia se dissipa sem efeito e a ação, Ação Bônus ou Reação usada é desperdiçada, mas o espaço de magia não é gasto. No fim de cada turno dela, o alvo repete a salvaguarda de Constituição; em sucesso, a magia termina para ele."
     )
 
     "supp-au-invulnerability" -> copy(
@@ -1712,9 +1718,11 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Escolha criaturas na esfera de 3 m de raio. Cada alvo faz um teste de resistência de Constituição; sofre 3d6 de dano necrótico em falha ou metade em sucesso. Plantas não mágicas na área murcham. Você também escolhe uma criatura na área para gastar um Dado de Vida não gasto; ela rola o dado e recupera PV iguais ao resultado + seu modificador de habilidade de conjuração. O modificador é adicionado apenas uma vez, mesmo quando a magia é aprimorada."
     )
     "supp-au-transfix" -> copy(
-        savingThrow = "Carisma; falha: fica Enfeitiçado e Incapacitado",
-        damageOrHealing = "4d8 de dano psíquico quando o alvo se aproxima a 1,5 m ou termina o turno nessa distância",
-        mechanics = mechanics ?: "Escolha uma criatura visível no alcance. Ela faz um teste de resistência de Carisma; em falha, fica Enfeitiçada e Incapacitada pela sua presença sobrenatural. Enquanto estiver afetada, se entrar a até 1,5 m de você ou terminar o turno nessa distância, sofre 4d8 de dano psíquico. O efeito dura enquanto você mantiver a Concentração, até o limite indicado pela magia."
+        description = "Sua aparência se torna sobrenaturalmente fascinante, atraindo uma criatura e deixando-a vulnerável enquanto tenta se aproximar.",
+        savingThrow = "Carisma; falha: fica Enfeitiçado e Incapacitado; antes de entrar em terreno nocivo, pode repetir a salvaguarda.",
+        damageOrHealing = "4d8 de dano psíquico se o alvo terminar o turno a até 1,5 m de você.",
+        mechanics = "Sua aparência se torna sobrenatural e atraente pela duração. Escolha uma criatura que possa ver a até 18 m; ela faz uma salvaguarda de Carisma. Em falha, fica Enfeitiçada. Enquanto estiver Enfeitiçada, também fica Incapacitada e, se estiver a mais de 1,5 m de você, move-se no turno dela pelo caminho mais direto para tentar chegar a até 1,5 m. Esse movimento não evita Ataques de Oportunidade. Se terminar o turno a até 1,5 m de você, sofre 4d8 de dano psíquico. Antes de se mover para terreno nocivo, como lava ou um fosso, repete a salvaguarda de Carisma; em sucesso, a magia termina para ela. Nos turnos seguintes, você pode usar uma Ação Mágica para escolher outra criatura; não pode escolher novamente uma criatura que tenha sido bem-sucedida em uma salvaguarda contra esta conjuração.",
+        higherLevels = "O dano psíquico aumenta em 1d8 por nível do espaço acima do 7º."
     )
 
 
@@ -2224,10 +2232,12 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Uma criatura voluntária que você toca transforma-se em metal vivo. Enquanto a magia durar, o nível de Exaustão do alvo não pode aumentar; ele recebe Resistência a dano contundente, ígneo, perfurante e cortante, além de Imunidade a dano venenoso e às condições Paralisado, Petrificado e Envenenado. Se o alvo já estiver Paralisado, Petrificado ou Envenenado quando a magia for conjurada, essas condições terminam imediatamente."
     )
     "supp-au-reweavefate" -> copy(
+        description = "Como Reação ao fracasso de uma criatura próxima em um Teste de D20, você altera seu destino e oferece uma nova chance.",
         range = "18 m",
-        damageOrHealing = "6d10 pontos de vida temporários se a nova rolagem for bem-sucedida",
+        damageOrHealing = "6d10 pontos de vida temporários se a nova rolagem for bem-sucedida.",
+        savingThrow = null,
         attack = null,
-        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m falha em um Teste de d20. Você desfaz um fio do destino para oferecer outro resultado: a criatura repete o Teste de d20 com Vantagem e deve usar a nova rolagem. Se a nova rolagem for bem-sucedida, a criatura também recebe 6d10 pontos de vida temporários."
+        mechanics = "Você conjura esta magia como Reação quando uma criatura que possa ver a até 18 m falha em um Teste de D20. A criatura pode repetir o teste com Vantagem e deve usar o novo resultado. Se a nova rolagem for bem-sucedida, ela também recebe 6d10 pontos de vida temporários."
     )
     "supp-au-summonplant" -> copy(
         range = "27 m",
