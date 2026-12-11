@@ -1641,11 +1641,11 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         englishName = "Mordenkainen's Sword",
         range = "27 m",
         components = "V, S, M (uma espada em miniatura no valor mínimo de 250 PO)",
-        duration = "1 minuto",
+        duration = "Concentração, até 1 minuto",
         description = "Você cria uma espada espectral que flutua no alcance e ataca quando você a comanda.",
         damageOrHealing = "4d12 + seu modificador de conjuração de dano de força por acerto.",
         attack = "Ataque mágico corpo a corpo.",
-        mechanics = "Quando a espada aparece, faça um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela. Em acerto, causa 4d12 + seu modificador de conjuração de dano de força. Nos turnos seguintes, você pode usar uma Ação Bônus para mover a espada até 9 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro. A magia não exige Concentração."
+        mechanics = "Quando a espada aparece, faça um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela. Em acerto, causa 4d12 + seu modificador de conjuração de dano de força. Nos turnos seguintes, você pode usar uma Ação Bônus para mover a espada até 9 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro. A magia exige Concentração durante até 1 minuto."
     )
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
