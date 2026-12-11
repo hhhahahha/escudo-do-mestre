@@ -774,7 +774,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para os seis registros.
 - [x] Preservar os registros 2014 sem alteração.
 - [x] Validar CI Android completa no novo head pela execução #1155 (auditoria, build, assinatura e pacote-fonte).
-- [ ] Prosseguir para o próximo lote de magias 8º círculo 2024.
+- [x] Prosseguir para o próximo lote de magias 8º círculo 2024: lote 4 concluído; a revisão individual do círculo está registrada abaixo.
 
 
 - [x] Corrigir as duas assertions de texto que falharam por capitalização (Clone e Controlar o Clima).
@@ -786,7 +786,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 
 - [x] Confirmar CI #1155 com auditoria estática, build do APK, verificação da assinatura e empacotamento dos artefatos.
-- [ ] Auditar as demais magias 2024 de 8º círculo, em lotes mecânicos individuais.
+- [x] Auditar individualmente as 18 magias do PHB 2024 de 8º círculo; incluir as seis entradas suplementares já catalogadas na rechecagem.
 - [ ] Testar busca e exibição das seis fichas no aplicativo.
 
 
@@ -821,8 +821,22 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Estrela Sagrada de Mystra: ataque de 4d10 + modificador, cobertura e reflexão de magia.
 - [x] Classificar Tree of Life como WoW e manter XGE/EGW como entradas legadas 2014.
 - [x] Adicionar assertions específicas ao workflow de auditoria.
-- [ ] Confirmar CI Android do lote 3.
+- [x] Confirmar CI Android do lote 3: execução #1162 (run `48813804439`) concluída com sucesso.
 - [ ] Testar as entradas no aplicativo.
 
 
 - [x] Preencher no campo próprio o componente material de Espelhos Fascinantes: fragmento de espelho.
+
+
+
+## Auditoria mecânica — 8º círculo 2024, lote 4: rechecagem individual
+
+- [x] Reabrir e conferir individualmente as 18 magias do PHB 2024, inclusive as cinco fichas do lote 2 antes descritas como sem alterações.
+- [x] Campo Antimagia: acrescentar supressão das propriedades mágicas de itens mágicos.
+- [x] Controlar o Clima: completar estágios das tabelas de precipitação, temperatura e vento; incluir mudança de direção do vento.
+- [x] Aura Sagrada: preencher o campo estruturado de salvaguarda de Constituição.
+- [x] Revalidar Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária.
+- [x] Rechecagem cruzada das seis magias suplementares 2024 do lote 3.
+- [x] Adicionar assertions de CI para os pontos corrigidos e as regras críticas rechecadas.
+- [ ] Confirmar CI Android do novo commit do lote 4.
+- [ ] Testar busca, abertura e exibição de todas as fichas no aplicativo Android.
