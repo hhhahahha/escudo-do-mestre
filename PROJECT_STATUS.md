@@ -524,3 +524,19 @@ A auditoria avançou para as magias de suplementos 2024: cinco entradas de *Arca
 
 
 Correção adicional no lote 3: Espelhos Fascinantes agora registra também no campo `components` o fragmento de espelho, além de descrevê-lo na ficha. Assertion de CI já presente.
+
+
+## Atualização — rechecagem individual do 8º círculo 2024, lote 4 (11 de dezembro de 2026)
+
+A revisão individual reabriu as **18 magias do Player's Handbook 2024** e cruzou novamente as seis entradas suplementares 2024 de 8º círculo já presentes no catálogo. As fichas de 2014 permaneceram separadas.
+
+Três ajustes foram aplicados ao catálogo:
+- **Campo Antimagia:** agora explicita que propriedades mágicas de itens mágicos não funcionam na emanação nem em qualquer coisa dentro dela.
+- **Controlar o Clima:** agora apresenta os estágios das tabelas de precipitação, temperatura e vento; a mudança avança ou recua apenas um estágio por vez, e a direção do vento também pode ser alterada.
+- **Aura Sagrada:** a salvaguarda de Constituição do efeito contra Corruptores e Mortos-vivos também foi registrada no campo estruturado próprio.
+
+Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária foram reabertas e conferidas individualmente; não exigiram alteração de regra. As outras fichas dos lotes anteriores também foram rechecadas contra as descrições de 2024. As seis entradas suplementares — Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência, Dragão Ilusório e Estrela Sagrada de Mystra — foram novamente cotejadas. XGE/EGW 2014 e o conteúdo *Tree of Life* de World of Warcraft continuam fora do conjunto 2024.
+
+O workflow recebeu novas assertions para impedir regressões nos três ajustes e nos detalhes críticos das fichas rechecadas. **A CI do lote suplementar 3 foi confirmada com sucesso** na execução #1162 (run 48813804439), incluindo auditoria estática, build do APK assinado, verificação da assinatura e empacotamento. O novo commit do lote 4 ainda precisa de sua própria execução CI; testes funcionais no aplicativo Android continuam pendentes.
+
+Fonte primária do PHB 2024: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
