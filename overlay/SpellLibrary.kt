@@ -716,6 +716,7 @@ private val verifiedSupplementComponents = mapOf(
     "supp-xge-maximiliansearthengrasp" to "V, S, M (uma miniatura de mão esculpida em argila)",
     "supp-xge-melfsminutemeteors" to "V, S, M (salitre, enxofre e alcatrão de pinho moldados em uma conta)",
     "supp-xge-mightyfortress" to "V, S, M (um diamante de pelo menos 500 PO, consumido)",
+    "supp-xge-maddeningdarkness" to "V, M (uma gota de piche misturada a uma gota de mercúrio)",
     "supp-xge-shadowofmoil" to "V, S, M (um globo ocular de morto-vivo engastado em gema de pelo menos 150 PO)",
     "supp-xge-snillocssnowballswarm" to "V, S, M (um pedaço de gelo ou uma pequena lasca de rocha branca)",
     "supp-xge-soulcage" to "V, S, M (uma pequena gaiola de prata de 100 PO)",
