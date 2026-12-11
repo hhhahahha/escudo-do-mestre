@@ -3035,6 +3035,168 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         mechanics = "Você alcança o futuro que deseja e o traz ao presente. Quando falhar em um teste de D20, pode transformar o resultado do dado em 20. Quando for atingido por um ataque, pode transformar o resultado do dado do ataque em 1. Os modificadores são aplicados separadamente ao novo resultado."
     )
 
+
+    // D&D Beyond Drops — May 2026.
+    "supp-ddb-buzzingbee" -> copy(
+        source = "D&D Beyond Drops (maio de 2026)",
+        classes = "Druida, Patrulheiro, Feiticeiro, Mago",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S, M (mel)",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Uma criatura visível a até 36 m",
+        mechanics = "Uma abelha espectral acompanha uma criatura que você possa ver no alcance. Enquanto a abelha estiver a até 0,9 m do alvo, ele tem Desvantagem em testes de Sabedoria (Percepção), Destreza (Furtividade) e testes de Constituição para manter Concentração, e não pode se beneficiar da condição Invisível. A abelha acompanha o alvo; se ele sair do alcance da magia ou a magia terminar, ela desaparece."
+    )
+    "supp-ddb-insidiousrhythm" -> copy(
+        source = "D&D Beyond Drops (maio de 2026)",
+        classes = "Bardo",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Uma criatura visível a até 36 m; +1 alvo por espaço acima do 1º",
+        savingThrow = "Sabedoria; repetição no fim de cada turno",
+        mechanics = "Um ritmo insidioso invade a mente de uma criatura visível no alcance. O alvo faz um teste de Sabedoria; em falha, tem Desvantagem em testes de Inteligência e em testes de Constituição para manter Concentração. Ao final de cada turno, repete o teste, encerrando a magia sobre si em sucesso."
+    )
+    "supp-ddb-leomundsbelaborment" -> copy(
+        source = "D&D Beyond Drops (maio de 2026)",
+        classes = "Bardo, Feiticeiro, Mago",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "V",
+        duration = "Até 1 minuto",
+        areaOfEffect = "Esfera de 3 m de raio centrada em um ponto no alcance",
+        savingThrow = "Inteligência; repetição no fim de cada turno",
+        mechanics = "Você profere uma afirmação provocadora que leva criaturas na área a discutir o assunto. Uma criatura que não compreenda um idioma seu ou tenha Inteligência inferior a 3 é bem-sucedida automaticamente. Em falha, fica Enfeitiçada e, enquanto durar a condição, seu deslocamento é 0, fica Cega e Surda em relação a todas as criaturas exceto você e outras criaturas afetadas, e usa seus turnos para discutir a afirmação. Ao final de cada turno, repete o teste de Inteligência; em sucesso, a magia termina para ela."
+    )
+    "supp-ddb-stickstosnakes" -> copy(
+        source = "D&D Beyond Drops (maio de 2026)",
+        classes = "Clérigo, Druida, Patrulheiro",
+        castingTime = "1 ação",
+        range = "27 m",
+        components = "V, S, M (casca de árvore e escamas de serpente)",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Até quatro gravetos ou pedaços de madeira não mágicos do tamanho de um bordão",
+        savingThrow = "Carisma, opcional para uma criatura segurando um objeto escolhido",
+        mechanics = "Até quatro gravetos ou pedaços de madeira não mágicos de tamanho semelhante a um bordão que você veja no alcance transformam-se em cobras venenosas. Uma criatura segurando um objeto escolhido pode fazer um teste de Carisma; em sucesso, impede a transformação daquele objeto. As cobras são aliadas e agem logo após seu turno na iniciativa. Como Ação Bônus, você pode comandá-las mentalmente se estiverem a até 150 m; sem ordens, elas se Esquivam e evitam perigos. Quando uma cobra chega a 0 PV, volta a ser o objeto original, e o dano excedente é transferido ao objeto."
+    )
+
+    // D&D Beyond Drops — June 2026, with the August 2026 corrections applied.
+    "supp-ddb-searingorb" -> copy(
+        source = "D&D Beyond Drops (junho de 2026)",
+        classes = "Clérigo, Paladino",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "S, M (enxofre e fósforo)",
+        duration = "Instantânea",
+        areaOfEffect = "Explosão de 3 m de raio centrada no alvo do ataque",
+        damageOrHealing = "3d4 de dano radiante no acerto; +1d4 por espaço acima do 2º",
+        attack = "Ataque mágico à distância",
+        savingThrow = "Constituição; falha: Cego até o fim do próximo turno",
+        mechanics = "Você dispara um orbe incandescente contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 3d4 de dano radiante. O orbe explode, acertando ou errando. O alvo do ataque e cada criatura a até 3 m dele fazem um teste de Constituição; em falha, ficam Cegos até o fim do próximo turno. O dano radiante aumenta em 1d4 por espaço acima do 2º."
+    )
+    "supp-ddb-tortoiseshell" -> copy(
+        source = "D&D Beyond Drops (junho de 2026), errata de agosto de 2026",
+        classes = "Artífice, Druida, Patrulheiro",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Uma criatura voluntária tocada",
+        mechanics = "Você envolve uma criatura voluntária em proteção rígida. Enquanto o alvo permanecer no mesmo lugar, recebe +3 na CA. Depois que se mover, seja usando deslocamento, ação, Ação Bônus ou Reação, o bônus passa a +1 até o início do próximo turno dele. A redação desta ficha incorpora o esclarecimento da errata de agosto de 2026."
+    )
+
+    // D&D Beyond Drops — September 2026.
+    "supp-ddb-feigninterest" -> copy(
+        source = "D&D Beyond Drops (setembro de 2026)",
+        classes = "Mago",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V",
+        duration = "1 hora",
+        areaOfEffect = "Você",
+        mechanics = "Você assume uma aparência convincente de atenção e interesse, ocultando sua verdadeira falta de envolvimento. Uma criatura que use a ação Buscar para examinar seu comportamento pode perceber o disfarce com um teste de Sabedoria (Intuição) contra sua CD de magia."
+    )
+    "supp-ddb-quickclothier" -> copy(
+        source = "D&D Beyond Drops (setembro de 2026)",
+        classes = "Artífice, Bardo, Mago",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (um conjunto de roupas)",
+        duration = "24 horas",
+        areaOfEffect = "Um conjunto de roupas não mágicas, não vestido e de valor até 15 PO",
+        mechanics = "Você altera a aparência de um conjunto de roupas não mágicas que não esteja sendo vestido. A magia não altera armaduras, roupas mágicas ou peças com valor superior a 15 PO. Quando a duração termina, as roupas retornam à aparência original."
+    )
+    "supp-ddb-conjuretools" -> copy(
+        source = "D&D Beyond Drops (setembro de 2026)",
+        classes = "Artífice, Bardo, Patrulheiro, Mago",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "V, S",
+        duration = "8 horas",
+        areaOfEffect = "Um conjunto de Ferramentas de Artesão à sua escolha em espaço desocupado",
+        mechanics = "Você conjura um conjunto de Ferramentas de Artesão à sua escolha em um espaço desocupado no alcance e recebe proficiência com elas enquanto a magia durar. Itens fabricados com as ferramentas permanecem depois que a magia termina. As ferramentas desaparecem se você conjurar esta magia novamente, se ficarem a mais de 3 m de você ou quando a duração terminar. Se conjurada com um espaço de 3º círculo, o trabalho de fabricação pode ser concluído na metade do tempo normal, como se duas pessoas trabalhassem nele."
+    )
+    "supp-ddb-pinkyswear" -> copy(
+        source = "D&D Beyond Drops (setembro de 2026)",
+        classes = "Bardo, Paladino, Mago",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "24 horas",
+        areaOfEffect = "Uma criatura tocada; promessa de até 25 palavras",
+        mechanics = "Você declara a uma criatura uma promessa de até 25 palavras que se compromete a cumprir, selando-a magicamente com um toque. Se quebrar conscientemente a promessa durante a duração, o alvo saberá imediatamente, caso esteja a até 1,6 km de você. Você então começa a queimar e sofre 1 ponto de dano de fogo no início de cada um de seus turnos."
+    )
+
+    // D&D Beyond Drops — May/August 2026. August errata clarifies the extra effects.
+    "supp-ddb-astralflood" -> copy(
+        source = "D&D Beyond Drops (maio de 2026), errata de agosto de 2026",
+        classes = "Bardo, Clérigo, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S, M (água e prata em pó)",
+        duration = "Instantânea",
+        areaOfEffect = "Cone de 9 m",
+        damageOrHealing = "4d10 de dano de frio ou radiante; +1d10 por espaço acima do 3º",
+        savingThrow = "Destreza; sucesso: metade do dano, sem efeito adicional",
+        mechanics = "Você libera uma torrente de energia astral em um cone de 9 m e escolhe dano de frio ou radiante. Cada criatura na área faz um teste de Destreza. Em falha, sofre 4d10 do tipo escolhido e o efeito adicional correspondente: frio impõe Desvantagem no próximo teste de D20 antes do fim do próximo turno; radiante deixa o alvo Cego até o fim do próximo turno. Em sucesso, sofre metade do dano e não recebe o efeito adicional. O efeito de Cego não depende de distância adicional além da área do cone. O dano aumenta em 1d10 por espaço acima do 3º."
+    )
+
+    // D&D Beyond Drops — December 2026.
+    "supp-ddb-bolsterfromdeath" -> copy(
+        source = "D&D Beyond Drops (dezembro de 2026)",
+        classes = "Clérigo, Druida, Feiticeiro, Bruxo",
+        castingTime = "1 Ação Bônus",
+        range = "Toque",
+        components = "V, S, M (2 PO, consumidas)",
+        duration = "10 minutos",
+        areaOfEffect = "Você; cadáver de criatura morta há no máximo 1 minuto",
+        damageOrHealing = "15 PV temporários; +2d6 necrótico uma vez por rodada",
+        mechanics = "Você toca o cadáver de uma criatura que tenha morrido no último minuto; Constructos e Mortos-vivos não podem ser usados. Você recebe 15 PV temporários. Pela duração, seu deslocamento aumenta em 4,5 m e você tem Vantagem em testes de resistência de Força, Destreza e Constituição. Uma vez por rodada, quando acerta um ataque, causa 2d6 de dano necrótico adicional. A magia termina se você ficar sem os PV temporários concedidos. Por espaço acima do 3º, os PV temporários aumentam em 5 e o dano adicional aumenta em 1d6."
+    )
+    "supp-ddb-chillingfog" -> copy(
+        source = "D&D Beyond Drops (dezembro de 2026)",
+        classes = "Clérigo, Druida, Patrulheiro",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Concentração, até 10 minutos",
+        areaOfEffect = "Emanação de 6 m centrada em você; +3 m por espaço acima do 3º",
+        mechanics = "Uma emanação de névoa fria com raio de 6 m acompanha você. Ao conjurar, escolha as criaturas que conseguem enxergar normalmente dentro da névoa; para todas as demais, a área é fortemente obscurecida. Todas as criaturas dentro da área recebem Resistência a dano de fogo. O raio da emanação aumenta em 3 m por espaço acima do 3º."
+    )
+    "supp-ddb-conjurevermin" -> copy(
+        source = "D&D Beyond Drops (dezembro de 2026)",
+        classes = "Druida, Patrulheiro",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V, S",
+        duration = "Concentração, até 10 minutos",
+        areaOfEffect = "Enxame espiritual Grande; alcance de gatilho de 1,5 m",
+        damageOrHealing = "3d10 de dano perfurante; +1d10 por espaço acima do 4º",
+        savingThrow = "Destreza; sucesso: metade do dano e sem Envenenado",
+        mechanics = "Você convoca espíritos pestilentos que formam um enxame Grande de insetos, roedores ou morcegos em um espaço desocupado que possa ver. Você recebe Meia Cobertura enquanto estiver a até 1,5 m do enxame e pode movê-lo até 4,5 m quando se desloca no seu turno. Quando uma criatura que você veja entra no espaço do enxame ou começa o turno a até 1,5 m dele, pode ser forçada a fazer um teste de Destreza. Em falha, sofre 3d10 de dano perfurante e fica Envenenada até o início do próximo turno; em sucesso, sofre metade do dano. Cada criatura só faz esse teste uma vez por turno. O dano aumenta em 1d10 por espaço acima do 4º."
+    )
+
     else -> this
 }
 
