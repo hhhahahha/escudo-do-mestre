@@ -4,7 +4,7 @@ name: Build EDM2.0 APK
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, fix/spell-library-content-audit-2026-12-09]
+    branches: [main, fix/spell-library-content-audit-2026-12-09, validation/supplement-audit-current-2026-12-09]
   push:
     branches: [main, 'integration/**', 'validation/**']
 
