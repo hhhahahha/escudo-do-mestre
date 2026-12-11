@@ -180,6 +180,10 @@ jobs:
               raise SystemExit("::error::Zona da Verdade deve permanecer na lista de Paladino.")
           if not sanctuary_line or "Paladino" in sanctuary_line:
               raise SystemExit("::error::Santuário não deve ser atribuído à lista geral de Paladino.")
+
+          thunderwave_line = next((row for row in source.splitlines() if '"5e-onda-trovejante"' in row and 'spell(' in row), "")
+          if not thunderwave_line or "Paladino" in thunderwave_line:
+              raise SystemExit("::error::Onda Trovejante não deve ser atribuída à lista geral de Paladino 2014.")
           PY
           grep -Fq 'withCanonicalPtBrName' "$SPELLS"
           grep -Fq 'withCompletedSupplementMechanics' "$SPELLS"
