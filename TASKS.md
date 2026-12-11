@@ -749,3 +749,15 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions específicas de CI para as oito fichas.
 - [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
 - [ ] Testar as fichas expandidas no aplicativo em dispositivo/emulador.
+
+
+## Rodada editorial — magias de 7º círculo, lote 6 (11 de dezembro de 2026)
+
+- [x] Adicionar Palavra de Poder: Fortalecer (*Power Word Fortify*) ao catálogo 5.5e, com origem PHB 2024 e ID exclusivo.
+- [x] Registrar 120 PV temporários distribuídos entre até seis alvos.
+- [x] Corrigir Palavra Sagrada: tabela limitada a alvos com 50 PV ou menos.
+- [x] Preservar o banimento planar de Palavra Sagrada independentemente dos PV atuais.
+- [x] Conferir Conjurar Celestial, Regeneração e Miragem Arcana contra as descrições de 2024; nenhuma alteração mecânica necessária.
+- [x] Adicionar assertions de CI para os campos críticos do lote.
+- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [ ] Testar busca e exibição de Palavra de Poder: Fortalecer no aplicativo.
