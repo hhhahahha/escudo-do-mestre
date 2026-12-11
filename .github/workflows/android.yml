@@ -135,6 +135,8 @@ jobs:
           grep -Fq 'errata de agosto de 2026' "$SPELLS" || { echo "::error::Errata de agosto dos Drops não registrada"; exit 1; }
           grep -Fq 'Uma criatura que você veja entra no espaço do enxame' "$SPELLS" || { echo "::error::Gatilho de Conjure Vermin ausente"; exit 1; }
           grep -Fq 'uma vez por turno' "$SPELLS" || { echo "::error::Limite por turno de Conjure Vermin ausente"; exit 1; }
+          grep -Fq 'limalhas metálicas e uma pitada de fósforo' "$SPELLS" || { echo "::error::Componentes de Searing Orb incorretos"; exit 1; }
+          grep -Fq '2 peças de prata, consumidas' "$SPELLS" || { echo "::error::Componente de Bolster from Death incorreto"; exit 1; }
           grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Xanathar's Guide to Everything (XGE)\"" "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
