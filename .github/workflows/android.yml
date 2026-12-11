@@ -268,7 +268,7 @@ jobs:
           grep -Fq 'Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido' "$SPELLS" || { echo "::error::Explosão por colisão de Bola de Fogo Retardada ausente"; exit 1; }
           grep -Fq '55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Override de Gaiola de Força 2024 ausente"; exit 1; }
           grep -Fq 'A prisão também se estende ao Plano Etéreo e bloqueia viagem etérea' "$SPELLS" || { echo "::error::Regra etérea de Gaiola de Força ausente"; exit 1; }
-          grep -Fq 'A magia não pode ser dissipada por Dissipar Magia' "$SPELLS" || { echo "::error::Imunidade a Dissipar Magia de Gaiola de Força ausente"; exit 1; }
+          grep -Fq 'Dissipar Magia não a encerra' "$SPELLS" || { echo "::error::Imunidade a Dissipar Magia de Gaiola de Força ausente"; exit 1; }
           grep -Fq '50 cubos contíguos de 3 m de lado' "$SPELLS" || { echo "::error::Planta da Mansão Magnífica incompleta"; exit 1; }
           grep -Fq 'Cem servos quase transparentes' "$SPELLS" || { echo "::error::Servos da Mansão Magnífica ausentes"; exit 1; }
           grep -Fq 'uma pilha de gelo ou neve do mesmo tamanho' "$SPELLS" || { echo "::error::Material de criação do Simulacro incompleto"; exit 1; }
