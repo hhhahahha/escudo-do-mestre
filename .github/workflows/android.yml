@@ -109,6 +109,14 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq '"supp-xge-crownofstars" -> copy(' "$SPELLS" || { echo "::error::Regras de Coroa Estelar ausentes"; exit 1; }
+          grep -Fq '4d12 de dano radiante por acerto' "$SPELLS" || { echo "::error::Dano de Coroa Estelar incorreto"; exit 1; }
+          grep -Fq '"supp-xge-powerwordpain" -> copy(' "$SPELLS" || { echo "::error::Regras de Palavra de Poder: Dor ausentes"; exit 1; }
+          grep -Fq '100 PV ou menos sofre dor incapacitante' "$SPELLS" || { echo "::error::Limite de PV de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"supp-xge-templeofthegods" -> copy(' "$SPELLS" || { echo "::error::Regras de Templo dos Deuses ausentes"; exit 1; }
+          grep -Fq 'símbolo sagrado no valor mínimo de 5 PO' "$SPELLS" || { echo "::error::Componente de Templo dos Deuses incompleto"; exit 1; }
+          grep -Fq '"supp-xge-whirlwind" -> copy(' "$SPELLS" || { echo "::error::Regras de Redemoinho ausentes"; exit 1; }
+          grep -Fq '10d6 de dano contundente' "$SPELLS" || { echo "::error::Dano de Redemoinho incorreto"; exit 1; }
           grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override da tabela de Teleporte 2024 ausente"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada Arcana 2024 deve exigir Concentração"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 hora"' "$SPELLS" || { echo "::error::Gaiola de Força 2024 deve exigir Concentração"; exit 1; }
