@@ -1548,8 +1548,8 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
     )
     "55-conjurar-celestial" -> copy(
-        higherLevels = null,
-        mechanics = "Ao conjurar, escolha para cada criatura que você possa ver no cilindro se ela recebe Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 radiante, sucesso: metade). O cilindro emite Luz Plena. Em cada um dos seus turnos, quando você se mover, pode mover o cilindro até 9 m. A escolha de luz é feita para as criaturas visíveis que estão no cilindro quando a magia é conjurada; a descrição oficial não cria novos gatilhos de dano ou cura para criaturas que entrem depois."
+        higherLevels = "+1d12 para a cura e para o dano por nível do espaço acima do 7º.",
+        mechanics = "O espírito se manifesta como um cilindro de luz de 3 m de raio e 12 m de altura, centrado em um ponto no alcance. Para cada criatura que você possa ver no cilindro quando ele surge, escolha Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 de dano radiante, sucesso: metade). O cilindro emite Luz Plena. Até a magia terminar, quando você se mover no seu turno, também pode mover o cilindro até 9 m. Sempre que o cilindro se mover para o espaço de uma criatura que você possa ver, ou quando uma criatura que você possa ver entrar no cilindro ou terminar o turno nele, você pode banhá-la em uma das luzes. Uma criatura só pode ser afetada por esta magia uma vez por turno."
     )
     "55-dedo-morte" -> copy(
         damageOrHealing = "7d8 + 30 de dano necrótico",
@@ -1574,7 +1574,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         mechanics = "Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias; a magia não disfarça, oculta nem cria criaturas. A ilusão inclui efeitos visuais, audíveis, táteis e olfativos, podendo transformar terreno normal em Terreno Difícil ou o contrário. Partes do terreno ilusório removidas da área desaparecem imediatamente. Visão da Verdade revela o terreno real, mas os outros elementos sensoriais da ilusão permanecem."
     )
     "55-eterealidade" -> copy(
-        higherLevels = "Para cada nível do espaço acima do 7º, você pode afetar até três criaturas voluntárias no total, incluindo você; todas devem estar a até 3 m de você quando conjurar."
+        higherLevels = null
     )
     "55-teletransporte" -> copy(
         damageOrHealing = "Contratempo: 3d10 de dano de força para cada criatura transportada ou para o objeto-alvo.",
