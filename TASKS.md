@@ -852,3 +852,15 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para os campos e regras críticas.
 - [ ] Confirmar CI Android do novo commit.
 - [ ] Testar busca, abertura e exibição das dez fichas no aplicativo Android.
+
+## Auditoria mecânica — 9º círculo 2024, lote 2
+
+- [x] Projeção Astral: corrigir duração, componentes por alvo, consumo, cordão astral, transição planar e término.
+- [x] Sexto Sentido: substituir regra antiga por Vantagem em todos os Testes de D20 e término antecipado por nova conjuração.
+- [x] Portal: reabrir e confirmar metadados e mecânica 2024.
+- [x] Chuva de Meteoros: corrigir sobreposição das esferas e dano/incêndio em objetos não mágicos.
+- [x] Parar o Tempo: completar término por efeitos e objetos vestidos/carregados, além do limite de distância.
+- [x] Ressurreição Verdadeira: corrigir componente e completar criação de novo corpo.
+- [x] Adicionar assertions de CI para os detalhes críticos.
+- [ ] Confirmar CI Android do novo commit.
+- [ ] Testar busca, abertura e exibição das fichas no aplicativo Android.
