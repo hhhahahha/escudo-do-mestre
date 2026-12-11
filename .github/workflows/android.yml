@@ -134,6 +134,8 @@ jobs:
           grep -Fq '"55-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Override independente de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 's("55-simbolo","Símbolo",7,"Abjuração","1 minuto","Toque","V, S, M (diamante em pó no valor mínimo de 1.000 PO, consumido)","Até ser dissipada ou acionada","Bardo, Clérigo, Druida, Mago"' "$SPELLS" || { echo "::error::Símbolo 2024 deve permanecer na lista de Druida, além de Bardo, Clérigo e Mago"; exit 1; }
+          grep -Fq '"5e-dedo-da-morte", "5e-dedo-morte" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Dedo da Morte precisam compartilhar a regra completa"; exit 1; }
+          grep -Fq 'permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder' "$SPELLS" || { echo "::error::Controle permanente e ordens verbais de Dedo da Morte 2014 ausentes"; exit 1; }
           grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
           grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
           grep -Fq '50 ou menos: Surda por 1 minuto; 40 ou menos: Surda e Cega por 10 minutos; 30 ou menos: Cega, Surda e Atordoada por 1 hora; 20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limiares de Palavra Divina 2014 incorretos ou incompletos"; exit 1; }
