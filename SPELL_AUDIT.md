@@ -1438,3 +1438,25 @@ A auditoria ficou restrita ao suplemento *D&D: World of Warcraft Gameplay Expans
 **Limite da conferência:** a contagem oficial de 69 foi confirmada pelo D&D Beyond; a relação pública de títulos e metadados foi usada para a conferência de cobertura. A revisão literal de cada regra contra a cópia licenciada do livro continua sendo uma etapa editorial distinta e não é declarada concluída nesta auditoria.
 
 Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/235481-d-d-world-of-warcraft-gameplay-expansion); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
+
+
+## Revisão editorial integral das regras — lote inicial (11 de dezembro de 2026)
+
+**Escopo desta rodada:** conferência de registros da biblioteca 5.5e contra as descrições oficiais de *D&D 2024 Basic Rules*, limitada a Hex, Destruição Divina e à distinção com Favor Divino. Este lote registra somente os achados verificados; não representa a conclusão da revisão das 1.022 declarações do catálogo.
+
+### Correções confirmadas
+
+- **Danação (*Hex*, ID `55-hex`):** corrigida a escola de Necromancia para Encantamento; especificado o componente material (olho de newt petrificado); completada a progressão de duração que faltava para espaço de 2º círculo (4 horas). Permanecem 8 horas para espaços de 3º/4º e 24 horas para 5º ou superior.
+- **Destruição Divina (*Divine Smite*, ID `55-golpe-divino`):** removida a sobrescrita incorreta que transformava esta magia em Favor Divino. O registro agora corresponde à magia de 1º círculo de Evocação: ação bônus imediatamente após acertar com arma corpo a corpo ou Golpe Desarmado, componente V, duração instantânea, +2d8 radiante (+1d8 contra corruptor ou morto-vivo) e +1d8 por nível do espaço acima do 1º.
+- **Favor Divino (*Divine Favor*, ID `55-favor-divino`):** preservado como registro separado de Transmutação, com bônus de ação, duração de 1 minuto e +1d4 radiante nos acertos com armas. Isso impede a colisão entre duas magias distintas.
+
+### Validação adicionada
+
+- [x] Conferir escolas, gatilho, componentes, duração e dano contra o índice oficial 2024.
+- [x] Criar assertions de CI para a escola de Hex, seu componente e todos os níveis da progressão.
+- [x] Criar assertions de CI para gatilho, escola, duração e dano de Destruição Divina.
+- [x] Proteger o registro independente de Favor Divino.
+- [ ] Executar CI Android, compilação, assinatura e empacotamento no commit desta rodada.
+- [ ] Prosseguir com o próximo lote de magias; as demais entradas 2014/2024 e suplementos ainda não foram revisadas integralmente.
+
+**Fontes oficiais de consulta:** [D&D Beyond — Hex (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Hex); [D&D Beyond — Divine Favor e Divine Smite (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DivineSmite).
