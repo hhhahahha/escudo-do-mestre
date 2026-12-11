@@ -1604,6 +1604,34 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
 
 
 private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when (id) {
+    // Xanathar's Guide to Everything — fichas suplementares de 7º círculo.
+    "supp-xge-crownofstars" -> copy(
+        description = "Sete orbes estelares orbitam sua cabeça. Você pode lançar cada orbe contra um alvo à distância, causando dano radiante.",
+        areaOfEffect = "Alvo: uma criatura ou objeto visível a até 36 m; luz emitida pelos orbes restantes",
+        damageOrHealing = "4d12 de dano radiante por acerto",
+        attack = "Ataque mágico à distância, usando uma Ação Bônus; o orbe é gasto mesmo se errar",
+        mechanics = "Sete orbes luminosos aparecem e orbitam sua cabeça por até 1 hora. Como Ação Bônus, escolha uma criatura ou objeto a até 36 m e faça um ataque mágico à distância; em acerto, causa 4d12 de dano radiante. O orbe é gasto, independentemente de acertar. A magia termina antecipadamente quando o último orbe é gasto. Com quatro ou mais orbes restantes, eles emitem Luz Plena em 9 m e Penumbra por mais 9 m; com um a três orbes restantes, emitem apenas Penumbra em 9 m.",
+        higherLevels = "Ao usar um espaço de 8º círculo ou superior, cria dois orbes adicionais por nível do espaço acima do 7º."
+    )
+    "supp-xge-powerwordpain" -> copy(
+        description = "Uma palavra de poder inflige dor incapacitante a uma criatura enfraquecida, dificultando seus movimentos, ações e conjuração.",
+        savingThrow = "Constituição: ao tentar conjurar uma magia e no fim de cada turno enquanto estiver sob o efeito.",
+        mechanics = "Escolha uma criatura que possa ver no alcance. Se ela tiver 100 PV ou menos, fica sob dor incapacitante; uma criatura imune à condição Enfeitiçado não é afetada. Se tiver mais de 100 PV, nada acontece. Enquanto sofrer a dor, seu deslocamento máximo é 3 m e ela tem Desvantagem em jogadas de ataque, testes de atributo e salvaguardas, exceto salvaguardas de Constituição. Sempre que tentar conjurar uma magia, primeiro deve passar em um teste de resistência de Constituição; em falha, a conjuração falha e a magia é desperdiçada. No fim de cada um dos turnos dela, pode repetir o teste de Constituição; em sucesso, a dor termina."
+    )
+    "supp-xge-templeofthegods" -> copy(
+        description = "Você ergue um templo mágico dedicado ao símbolo sagrado usado na conjuração, protegendo o interior e favorecendo a recuperação de quem estiver dentro.",
+        areaOfEffect = "Cubo desocupado de até 36 m de lado",
+        savingThrow = "Carisma para criaturas dos tipos escolhidos que tentem entrar no templo.",
+        mechanics = "O templo surge no solo em um espaço desocupado que caiba em um cubo de até 36 m de lado e permanece por 24 horas. Você define a aparência; o interior é fechado por piso, paredes e teto, com uma porta e quantas janelas desejar. Apenas você e as criaturas designadas na conjuração podem abrir ou fechar a porta. Escolha um ou mais tipos entre Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos. Uma criatura escolhida que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas. Mesmo se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e salvaguardas enquanto estiver dentro. Sensores criados por magias de Adivinhação não podem aparecer no templo, e criaturas em seu interior não podem ser alvos de magias de Adivinhação. Sempre que uma criatura dentro recuperar PV por uma magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). A estrutura é feita de força opaca que se estende ao Plano Etéreo: nada atravessa fisicamente o exterior, e viagem etérea não permite entrar. Dissipar Magia e Campo Antimagia não a afetam; Desintegrar a destrói instantaneamente. Conjurar o templo no mesmo local diariamente durante um ano torna o efeito permanente."
+    )
+    "supp-xge-whirlwind" -> copy(
+        description = "Um redemoinho móvel suga objetos soltos, fere criaturas e pode prendê-las no ar enquanto atravessa o terreno.",
+        components = "V, M (um pedaço de palha)",
+        areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura",
+        damageOrHealing = "10d6 de dano contundente",
+        savingThrow = "Destreza para evitar o dano; Força para evitar ficar Contido; teste de Força ou Destreza para escapar.",
+        mechanics = "Um redemoinho surge em um ponto no solo que você possa ver no alcance. Ele forma um cilindro de 3 m de raio e 9 m de altura. Até a magia terminar, você pode usar sua ação para mover o redemoinho até 9 m pelo solo. Ele suga objetos Médios ou menores que não estejam presos a algo nem sejam vestidos ou carregados. Uma criatura faz salvaguarda de Destreza na primeira vez em cada turno que entrar no redemoinho ou quando ele entrar no espaço dela, inclusive quando surge; sofre 10d6 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhar também faz salvaguarda de Força; em falha, fica Contida no redemoinho. No início de cada turno enquanto estiver Contida, sobe 1,5 m, até chegar ao topo, e acompanha o movimento do redemoinho. Quando a magia termina, cai, a menos que consiga permanecer no ar. Uma criatura Contida pode usar uma ação para fazer um teste de Força ou Destreza contra sua CD de magia; em sucesso, deixa de ficar Contida e é arremessada a 3d6 × 3 m em uma direção aleatória."
+    )
     "supp-au-auraofevasion" -> copy(
         areaOfEffect = areaOfEffect ?: "Emanação de 9 m centrada em você",
         mechanics = mechanics ?: "Você e as criaturas aliadas escolhidas na emanação têm Vantagem em testes de resistência de Destreza. Quando uma criatura protegida é bem-sucedida no teste, não sofre dano; quando falha, sofre apenas metade do dano."
