@@ -1690,3 +1690,18 @@ A lista de 7º círculo foi cotejada para as seis classes conjuradoras da tabela
 As listas têm sobreposição, então a soma das quantidades por classe não é a contagem de magias únicas. Esta é uma verificação de cobertura e classificação, não substitui o cotejo mecânico individual das fichas.
 
 Fonte oficial: [D&D Beyond — Basic Rules 2014, Spell Lists](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), listas de magias de 7º círculo nas seções das seis classes.
+
+
+## Revisão comparativa — Etherealness / Eterealidade 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 estava incompleta: descrevia a entrada na Fronteira Etérea e a visão em tons de cinza, mas não registrava o encerramento voluntário com ação, a interação restrita a criaturas do Plano Etéreo, a impossibilidade de percepção/interação por criaturas de fora sem recurso especial, a passagem através de objetos e efeitos que não estejam no Etéreo, nem a regra completa de retorno. Foi criado um override comum às duas declarações legadas `5e-eterealidade` e `5e-forma-eterea`, preservando seus IDs e unificando a mecânica para que a deduplicação não selecione um resumo mais fraco.
+
+A ficha agora declara que o conjurador pode encerrar a magia com uma ação; mover-se verticalmente custa o dobro do movimento; vê e ouve o plano de origem em tons de cinza até 18 m; só afeta e é afetado por criaturas que estejam no Plano Etéreo; criaturas de fora não o percebem nem interagem sem habilidade especial/magia; ignora objetos e efeitos que não estejam no Etéreo e atravessa os objetos do plano de origem. Quando a magia termina, retorna ao espaço correspondente; se estiver ocupado, é deslocado para o espaço desocupado mais próximo e sofre dano de força igual ao dobro da distância percorrida. Também foi mantida a regra de que não funciona se conjurada no Plano Etéreo ou em plano que não faça fronteira com ele.
+
+A ficha 2024 `55-eterealidade` permanece independente. A redação 2024 não inclui o encerramento voluntário com ação; portanto, a alteração 2014 não foi aplicada a ela. A progressão de espaços superiores que permite até três criaturas voluntárias por nível acima do 7º já estava registrada nas duas edições e foi preservada.
+
+A CI agora exige o override comum às duas variantes 2014, o encerramento voluntário, a regra de ignorar objetos/efeitos e o dano ao retornar em espaço ocupado.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Etherealness](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`; build Android deste head pendente.
