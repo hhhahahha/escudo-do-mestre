@@ -154,6 +154,9 @@ jobs:
           grep -Fq '"5e-simulacro" -> copy(' "$SPELLS" || { echo "::error::Simulacro 2014 precisa explicitar o tipo Constructo"; exit 1; }
           grep -Fq 'exceto por ser do tipo Constructo, possuir metade do máximo de PV e não ter equipamento' "$SPELLS" || { echo "::error::Exceções de estatísticas de Simulacro 2014 incompletas"; exit 1; }
           grep -Fq 'atua no seu turno em combate' "$SPELLS" || { echo "::error::Ação de Simulacro no turno do conjurador ausente"; exit 1; }
+          grep -Fq '"5e-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Miragem Arcana 2014 precisa de override mecânico completo"; exit 1; }
+          grep -Fq 'Qualquer parte de terreno ilusório removida da área da magia desaparece imediatamente' "$SPELLS" || { echo "::error::Terreno removido da área de Miragem Arcana 2014 deve desaparecer imediatamente"; exit 1; }
+          grep -Fq 'as criaturas ainda podem interagir fisicamente com esses elementos ilusórios' "$SPELLS" || { echo "::error::Interação física com os elementos restantes de Miragem Arcana 2014 ausente"; exit 1; }
           grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 precisa de override completo"; exit 1; }
           grep -Fq 'desde que não contrariem seu alinhamento' "$SPELLS" || { echo "::error::Comandos verbais de Conjurar Celestial devem respeitar alinhamento"; exit 1; }
           grep -Fq 'Ao conjurar esta magia com um espaço de 9º círculo, você invoca um Celestial de ND 5 ou inferior' "$SPELLS" || { echo "::error::Progressão de 9º círculo de Conjurar Celestial ausente"; exit 1; }
