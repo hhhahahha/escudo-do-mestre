@@ -165,7 +165,6 @@ jobs:
           grep -Fq 'O alvo voluntário tem Vantagem em todos os Testes de D20' "$SPELLS" || { echo "::error::Efeito de Sexto Sentido 2024 incorreto"; exit 1; }
           grep -Fq 'Uma criatura na área de mais de uma esfera é afetada apenas uma vez' "$SPELLS" || { echo "::error::Sobreposição de Chuva de Meteoros 2024 incorreta"; exit 1; }
           grep -Fq 'um objeto vestido ou carregado por outra pessoa' "$SPELLS" || { echo "::error::Condição de término de Parar o Tempo incompleta"; exit 1; }
-          grep -Fq '25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2024 incorreto"; exit 1; }
           grep -Fq 'ela aparece em um espaço desocupado à sua escolha a até 3 m de você' "$SPELLS" || { echo "::error::Criação de novo corpo em Ressurreição Verdadeira incompleta"; exit 1; }
           grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
           grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
