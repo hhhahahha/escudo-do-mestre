@@ -2435,3 +2435,27 @@ Fontes de cotejo: páginas oficiais D&D Beyond Drops publicadas em maio, junho, 
 **Limite importante:** a geração dos pares resolve a separação bibliográfica e impede que uma origem sobrescreva a outra; ela não declara que os textos das duas publicações são mecanicamente idênticos. A comparação individual dos 43 pares, incluindo diferenças de errata, componentes, classe e texto de regra, continua aberta e deve ocorrer por lotes.
 
 Fontes: [Elemental Evil Player's Companion — capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=12); [D&D Beyond — Xanathar's Guide to Everything, capítulo 3: Spells](https://www.dndbeyond.com/sources/dnd/xgte); [referência cruzada das 43 magias EEPC reimpressas em XGE](https://rpg.stackexchange.com/questions/137791/which-spells-are-hidden-in-adventures-and-other-sources/137794).
+
+
+## Cotejo individual EEPC/XGE — lote 1 (5 de 43)
+
+**Escopo:** cinco primeiras entradas alfabéticas do conjunto de reimpressões. A comparação distingue a primeira impressão EEPC (2015), a versão publicada em XGE (2017) e a atualização/errata posterior do EEPC (novembro de 2017). Não se fundem IDs nem livros.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-abidalzimshorridwilting` | `supp-xge-abidalzimshorridwilting` | **Diferença confirmada entre a primeira impressão EEPC e XGE:** 10d8 necrótico no PDF EEPC de 2015; 12d8 na versão XGE. O EEPC foi posteriormente atualizado para incorporar as revisões publicadas em XGE; a ficha EEPC da biblioteca deve representar a versão corrigida do próprio EEPC, mantendo a diferença histórica documentada. |
+| `supp-eepc-absorbelements` | `supp-xge-absorbelements` | **Sem diferença mecânica identificada no cotejo textual disponível:** reação ao receber dano ácido, frio, fogo, elétrico ou trovejante; Resistência até o início do próximo turno; primeiro acerto corpo a corpo no turno seguinte causa 1d6 adicional; +1d6 por círculo acima do 1º. |
+| `supp-eepc-aganazzarsscorcher` | `supp-xge-aganazzarsscorcher` | **Sem diferença mecânica identificada:** linha de 9 m × 1,5 m, teste de Destreza, 3d8 fogo e +1d8 por círculo acima do 2º. Componente material: escama de dragão vermelho. |
+| `supp-eepc-beastbond` | `supp-xge-beastbond` | **Sem diferença mecânica identificada:** vínculo com besta amigável ou enfeitiçada; falha se Inteligência 4 ou superior; vínculo ativo com linha de visão; comunicação telepática simples e Vantagem da besta contra criaturas a até 1,5 m do conjurador que ele possa ver. |
+| `supp-eepc-bonesoftheearth` | `supp-xge-bonesoftheearth` | **Sem diferença mecânica identificada:** até seis pilares, 1,5 m de diâmetro e até 9 m de altura; CA 5 e 30 PV; escombros em raio de 3 m; teste de Destreza para ser erguido; 6d6 contundente e Contido se o pilar for bloqueado; escape por teste de Força ou Destreza; +2 pilares por círculo acima do 6º. |
+
+### Correções de registro e cautelas deste lote
+
+- Os dez registros correspondentes (cinco IDs EEPC e cinco IDs XGE) permanecem separados por livro; nenhum ID foi renomeado ou eliminado.
+- A diferença de Abi-Dalzim não deve ser apagada: a ficha EEPC atualizada e a primeira impressão de 2015 são estados editoriais distintos. A ficha do catálogo EEPC deve refletir a atualização oficial de 2017, enquanto o histórico registra o valor original de 10d8.
+- Para os outros quatro pares, “sem diferença mecânica identificada” não significa identidade tipográfica absoluta. A comparação de listas de classe, grafia, pontuação e erratas permanece vinculada à revisão de cada par.
+- A evidência consultada confirma que XGE refinou magias originalmente publicadas no EEPC e que o EEPC recebeu atualização para refletir essas mudanças. A cópia de 2015 não deve ser tratada como a versão corrigida de 2017.
+
+**Progresso do cotejo individual:** 5/43 pares examinados neste lote; 38 pares restantes. Este lote não conclui a auditoria geral dos suplementos.
+
+Fontes do lote: [EEPC, primeira impressão, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=15); [EEPC, PDF oficial hospedado pela Wizards](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf); [XGE, texto das magias reimpressas](https://dungeon.pisaucer.com/books/expansion/Xanathars%20Guide%20To%20Everything.pdf#page=151); [referência à atualização de novembro de 2017 do EEPC](https://www.dndbeyond.com/forums/dungeons-dragons-discussion/d-d-organized-play/20201-interaction-between-elemental-evil-spells).
