@@ -93,6 +93,27 @@ A lista é separada em três camadas:
 7. Erguer os Mortos (*Raise Dead*)
 8. Invocar Celestial (*Summon Celestial*) — Tasha
 
+## Segunda auditoria cruzada — conclusão (11 de dezembro de 2026)
+
+A comparação independente da lista por círculo com a lista geral de Paladino 2014, a expansão de *Xanathar's Guide to Everything* e o recurso opcional **Additional Paladin Spells** de *Tasha's Cauldron of Everything* confirma **53 magias únicas** no escopo definido. Não foi encontrada magia ausente, inclusão indevida ou duplicação na relação documentada.
+
+A composição por origem e círculo fecha sem lacunas:
+
+| Origem | 1º | 2º | 3º | 4º | 5º | Total |
+|---|---:|---:|---:|---:|---:|---:|
+| *Player's Handbook* (2014) | 15 | 8 | 10 | 6 | 6 | **45** |
+| *Xanathar's Guide to Everything* | 1 | 0 | 0 | 1 | 1 | **3** |
+| *Tasha's Cauldron of Everything* | 0 | 3 | 1 | 0 | 1 | **5** |
+| **Total** | **16** | **11** | **11** | **7** | **8** | **53** |
+
+### Dois nomes que não podem ser confundidos
+
+- **Vínculo de Proteção (*Warding Bond*) está correto.** Ele não faz parte da lista básica de classe do PHB, mas Tasha o adiciona expressamente à lista do Paladino pelo recurso opcional *Additional Paladin Spells*, junto de Repouso Tranquilo e Prece de Cura. O trecho é reproduzido na página de suporte do D&D Beyond: https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/87774-tashas-cauldron-of-everything-issues-and-support?page=55.
+- **Zona da Verdade (*Zone of Truth*) é a magia de 2º círculo do Paladino.** **Santuário (*Sanctuary*) é outra magia**, de 1º círculo, e não deve ser confundida nem receber a atribuição de Paladino nesta lista. O registro atual mantém Zona da Verdade com Paladino e Santuário separado, apenas como Clérigo.
+- A fonte de lista cruzada identifica as 45 entradas do PHB, as três de Xanathar e suas fontes; ver https://www.dnd-spells.com/spells/class/paladin/. A lista de Paladino do compêndio comunitário também distingue as opções de Tasha e marca a entrada *Find Vehicle* como UA, que permanece excluída: https://dnd5e.wikidot.com/spells:paladin.
+
+**Resultado:** 53/53 presentes; 0 faltantes; 0 inclusões indevidas no escopo; 0 duplicações na relação. *Oath Spells*, *Unearthed Arcana*, conteúdo caseiro e magias de 2024 continuam fora da contagem.
+
 ## Correções aplicadas nesta revisão
 
 - Adicionadas 16 magias ausentes ao catálogo 2014 no lote isolado `paladin2014SpellBatch`.
