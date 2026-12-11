@@ -133,3 +133,12 @@ O build #310 confirmou que a duplicação de declarações foi eliminada, mas fa
 ## Fechamento de FRHOF — 9 de dezembro de 2026
 
 A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
+
+
+## Atualização de 11 de dezembro de 2026 — Paladino 2014
+
+A branch `fix/paladin-phb-2014-spells-2026-12-10` completa a lista expandida de Paladino 2014 adotada pelo catálogo: **50 magias**, distribuídas em 16 do 1º círculo, 8 do 2º, 11 do 3º, 7 do 4º e 8 do 5º. O escopo inclui as magias de classe e as opções oficiais de suplementos já representadas na biblioteca, sem incorporar opções de Unearthed Arcana e sem misturar os registros da edição 2024.
+
+Foram adicionadas 16 entradas ausentes, corrigidas três listas de classes e criadas assertions no workflow Android para impedir regressões. O lote usa a função `paladin2014SpellBatch`, que só retorna registros quando a biblioteca selecionada é `5e`.
+
+**Estado:** commitado na branch de trabalho; ainda não integrado à `main`. A CI da pull request, a validação do APK assinado e o teste funcional em dispositivo/emulador continuam pendentes.
