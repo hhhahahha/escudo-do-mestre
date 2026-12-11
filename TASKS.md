@@ -1151,3 +1151,17 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Simulacrum”, https://www.dndbey
 Fonte oficial: D&D Beyond Basic Rules 2014, “Conjure Celestial”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Conjure Celestial”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** regra 2014 no commit `fb39bc0`; assertions CI no commit `4dd1d4c`. Build deste head pendente.
+
+
+## Revisão mecânica — Miragem Arcana 2014/2024 (11 de dezembro de 2026)
+
+- [x] Revisar o texto 2014 e explicitar que partes de terreno ilusório removidas da área da magia desaparecem imediatamente.
+- [x] Diferenciar a percepção do terreno real por Visão da Verdade da permanência dos outros elementos sensoriais da ilusão.
+- [x] Esclarecer que os elementos ilusórios remanescentes ainda podem ser tocados e sofrer interação física.
+- [x] Preservar a ficha 2024 independente e sua redação própria.
+- [x] Adicionar assertions CI para o desaparecimento imediato do terreno removido e a interação física com os elementos restantes.
+- [ ] Validar o head atualizado com auditoria estática, compilação Android, assinatura e empacotamento.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Mirage Arcane”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Mirage Arcane”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** override 2014 no commit `3aaf8e0`; assertions CI no commit `881fa3e`. Build deste head pendente.
