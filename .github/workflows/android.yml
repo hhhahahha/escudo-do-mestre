@@ -402,6 +402,12 @@ jobs:
           grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          # A lista de Paladino 2014 inclui estas cinco magias já catalogadas.
+          grep -Fq '"5e-detectar-veneno-doenca" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Detectar Veneno e Doença ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-localizar-objeto" to "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago"' "$SPELLS" || { echo "::error::Localizar Objeto ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-prece-cura" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Prece de Cura ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-repouso-gentil" to "Clérigo, Paladino, Mago"' "$SPELLS" || { echo "::error::Repouso Tranquilo ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-vinculo-protetor" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Vínculo Protetor ausente da lista expandida de Paladino 2014"; exit 1; }
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
