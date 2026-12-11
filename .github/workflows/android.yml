@@ -154,6 +154,9 @@ jobs:
           grep -Fq '"5e-simulacro" -> copy(' "$SPELLS" || { echo "::error::Simulacro 2014 precisa explicitar o tipo Constructo"; exit 1; }
           grep -Fq 'exceto por ser do tipo Constructo, possuir metade do máximo de PV e não ter equipamento' "$SPELLS" || { echo "::error::Exceções de estatísticas de Simulacro 2014 incompletas"; exit 1; }
           grep -Fq 'atua no seu turno em combate' "$SPELLS" || { echo "::error::Ação de Simulacro no turno do conjurador ausente"; exit 1; }
+          grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 precisa de override completo"; exit 1; }
+          grep -Fq 'desde que não contrariem seu alinhamento' "$SPELLS" || { echo "::error::Comandos verbais de Conjurar Celestial devem respeitar alinhamento"; exit 1; }
+          grep -Fq 'Ao conjurar esta magia com um espaço de 9º círculo, você invoca um Celestial de ND 5 ou inferior' "$SPELLS" || { echo "::error::Progressão de 9º círculo de Conjurar Celestial ausente"; exit 1; }
           grep -Fq '"5e-eterealidade", "5e-forma-eterea" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Eterealidade precisam compartilhar a regra completa"; exit 1; }
           grep -Fq 'ou até usar sua ação para encerrar a magia' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa permitir encerramento voluntário com ação"; exit 1; }
           grep -Fq 'Você ignora objetos e efeitos que não estejam no Plano Etéreo' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa ignorar objetos e efeitos do plano de origem"; exit 1; }
