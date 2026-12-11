@@ -3814,7 +3814,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
         components = "V, S, M (diamante de 50 PO ou mais)",
         damageOrHealing = "3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante (tipo escolhido)",
         attack = "Ataque mágico à distância.",
-        mechanics = "Se pelo menos dois dados d8 mostrarem o mesmo resultado, a esfera pode saltar para outro alvo a até 9 m do primeiro. Cada salto exige novo ataque e nova rolagem de dano; uma criatura não pode ser atingida mais de uma vez pela mesma conjuração.",
+        mechanics = "Se pelo menos dois dados d8 mostrarem o mesmo resultado, a esfera pode saltar para outro alvo de sua escolha a até 9 m do alvo atual. Faça uma nova jogada de ataque e uma nova rolagem de dano. A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior; nesse caso, o número máximo de saltos é igual ao nível do espaço gasto. Uma criatura não pode ser alvo mais de uma vez pela mesma conjuração.",
         higherLevels = "+1d8 de dano por nível do espaço acima do 1º; o número máximo de saltos é igual ao nível do espaço usado."
     )
     "55-sussurros" -> copy(
