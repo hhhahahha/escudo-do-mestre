@@ -471,3 +471,5 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 ## Revisão integral das regras — primeira rodada (11 de dezembro de 2026)
 
 A revisão editorial começou por uma comparação direta com as descrições oficiais de D&D 2024. Foram encontrados e corrigidos dois registros com discrepâncias mecânicas: Hex estava com escola incorreta e progressão incompleta de duração; Destruição Divina estava sendo sobrescrita como Favor Divino. O registro de Favor Divino foi mantido separado. Assertions específicas foram adicionadas ao workflow Android. A revisão do catálogo completo ainda está em andamento e a CI desta rodada aguarda execução.
+
+Sussurros Dissonantes 2024 também recebeu correção da descrição da Reação e do movimento máximo do alvo, com assertion de CI dedicada.
