@@ -726,7 +726,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Diferenciar o teste inicial de Destreza dos testes posteriores de Constituição (índigo) e Sabedoria (violeta), esclarecendo quando cada condição termina.
 - [x] Remover do lote 5.5e um registro resumido e obsoleto que duplicava a magia; preservar o alias antigo para compatibilidade de pesquisa/identificadores.
 - [ ] Confirmar auditoria estática e build Android no novo head.
-- [ ] Prosseguir com revisão editorial das 35 magias filtradas no 7º círculo da tela 5.5e, validando descrição, classes, componentes, efeitos e exceções por fonte. Não alterar fichas de outras fontes sem verificação.
+- [ ] Prosseguir com a revisão editorial das **37 magias distintas** filtradas no 7º círculo da biblioteca 5.5e, validando descrição, classes, componentes, efeitos e exceções por fonte. Inventário atualizado em 11/12/2026: 38 declarações estáticas `55-`/`supp-` reduzem-se a 35 entradas após deduplicação de três pares de aliases; somam-se `supp-wow-laywaste` (Devastação, WoW) e a entrada dinâmica `55-palavra-de-poder-fortificar`. A segunda declaração de Inverter a Gravidade é o mesmo ID/identidade e não soma outra magia.
 - [x] Primeira conferência da sequência: Regeneração 5.5e está alinhada às Basic Rules 2024 (4d8 + 15 PV iniciais, 1 PV no início de cada turno e regeneração das partes decepadas após 2 minutos).
 - [x] Conferir e corrigir Ressurreição 5.5e: remover o requisito de alma livre e disposta, ausente nas Basic Rules 2024; manter o limite de 100 anos, exclusão de morte por velhice/Morto-vivo, retorno com PV completos, penalidade de –4 em Testes de D20 e desgaste do conjurador quando o alvo está morto há 365 dias ou mais.
 
@@ -1205,3 +1205,14 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Etherealness”: https://www.dndb
 Fonte oficial: D&D Beyond Basic Rules 2024, “Teleport”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** ajuste de regra/texto no commit `cc6c59c`; proteção CI no commit `0b8c6f3`. Build do head final pendente.
+
+
+## Atualização do inventário — 7º círculo 5.5e (11 de dezembro de 2026)
+
+A contagem anterior de 35 entradas ficou desatualizada após duas inclusões posteriores. O inventário atual contém **37 magias distintas** na edição 5.5e:
+
+- 38 declarações estáticas `55-` e `supp-` filtradas por nível 7, reduzidas a 35 fichas após deduplicar três pares de nomes/IDs equivalentes: Bola de Fogo Adiável/Retardada, Dedo da Morte e Gaiola/Jaula de Força.
+- +1 `supp-wow-laywaste` (Devastação), magia de crossover de *D&D: World of Warcraft Gameplay Expansion*, identificada como conteúdo de terceiro e não como magia padrão do D&D.
+- +1 `55-palavra-de-poder-fortificar`, adicionada dinamicamente pela `level7Rules2024SpellBatch` a partir do *Player's Handbook* 2024.
+
+A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-inverter-gravidade` e é consolidada com a declaração já existente; não representa uma magia adicional. As versões 2014 não entram nesta contagem da biblioteca 5.5e.
