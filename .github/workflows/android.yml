@@ -159,7 +159,7 @@ jobs:
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
           for spell_id in (
               "5e-localizar-objeto", "5e-protecao-veneno", "5e-detectar-veneno-doenca",
-              "5e-repouso-gentil", "5e-prece-cura", "5e-vinculo-protetor",
+              "5e-repouso-gentil", "5e-prece-cura", "5e-vinculo-protetor", "5e-zona-verdade",
           ):
               line = next((row for row in source.splitlines() if f'"{spell_id}"' in row), "")
               if not line or "Paladino" not in line:
@@ -173,6 +173,13 @@ jobs:
           ):
               if f'"{spell_id}" to "{classes}"' not in source:
                   raise SystemExit(f"::error::Atribuição de Paladino ausente: {spell_id}")
+
+          zone_line = next((row for row in source.splitlines() if '"5e-zona-verdade"' in row and 's(' in row), "")
+          sanctuary_line = next((row for row in source.splitlines() if '"5e-santuario"' in row and 's(' in row), "")
+          if not zone_line or "Paladino" not in zone_line:
+              raise SystemExit("::error::Zona da Verdade deve permanecer na lista de Paladino.")
+          if not sanctuary_line or "Paladino" in sanctuary_line:
+              raise SystemExit("::error::Santuário não deve ser atribuído à lista geral de Paladino.")
           PY
           grep -Fq 'withCanonicalPtBrName' "$SPELLS"
           grep -Fq 'withCompletedSupplementMechanics' "$SPELLS"
