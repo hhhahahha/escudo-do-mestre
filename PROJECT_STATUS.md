@@ -553,3 +553,9 @@ A biblioteca já continha as dez magias de 9º círculo do PHB 2024. A auditoria
 Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo foram reabertas e comparadas com a descrição 2024, sem nova correção necessária. As fichas 2014 e as entradas de suplementos não foram alteradas neste lote. Assertions específicas foram adicionadas ao workflow Android; build e testes funcionais ainda aguardam validação.
 
 Fonte primária: [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+## Atualização — auditoria mecânica do 9º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+A segunda rodada cobriu as seis magias de 9º círculo do PHB 2024 que não estavam entre as dez entradas novas/revisadas destacadas no resumo oficial de mudanças. Foram corrigidas Projeção Astral (componentes consumidos por alvo e duração), Sexto Sentido (vantagem em todos os Testes de D20), Chuva de Meteoros (sobreposição das esferas e objetos), Parar o Tempo (gatilhos de encerramento e limite de distância) e Ressurreição Verdadeira (componente e criação de novo corpo). Portal foi reaberta e conferida sem alteração mecânica. Assertions de CI específicas foram adicionadas; build Android e teste funcional ainda aguardam validação.
+
+Com os lotes 1 e 2, as **16 magias de 9º círculo do PHB 2024** presentes na biblioteca foram revisadas individualmente. As entradas de 2014 e as magias suplementares de 9º círculo continuam fora deste escopo e serão auditadas separadamente.
