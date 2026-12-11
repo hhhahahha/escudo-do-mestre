@@ -2473,6 +2473,18 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         savingThrow = "Carisma: após ser atingida pelo ataque mágico, a criatura involuntária faz o teste; em falha, é enviada a um local aleatório no plano escolhido.",
         mechanics = "Para viajar voluntariamente, você e até oito criaturas voluntárias devem dar as mãos formando um círculo. Escolha outro plano e indique o destino em termos gerais; o Mestre determina o ponto de chegada em ou próximo ao local indicado. Alternativamente, se conhecer a sequência de sigilos de um Círculo de Teletransporte em outro plano, pode chegar diretamente a esse círculo. Se ele não comportar todas as criaturas, elas aparecem nos espaços desocupados mais próximos. Para banir uma criatura involuntária, escolha uma criatura ao alcance de toque e faça um ataque mágico corpo a corpo. Em um acerto, o alvo faz um teste de resistência de Carisma; em falha, é transportado para um local aleatório no plano de existência que você especificou e precisa encontrar por conta própria um meio de retornar ao seu plano atual."
     )
+
+    // Prismatic Spray 2014 — independent color table and 10d6 damage.
+    "5e-esguicho-prismatico" -> copy(
+        name = "Rajada Prismática",
+        englishName = "Prismatic Spray",
+        range = "Pessoal (cone de 18 m)",
+        description = "Oito raios multicoloridos emanam de sua mão. Cada criatura no cone faz um teste de Destreza e recebe o efeito de uma cor determinada separadamente por criatura.",
+        areaOfEffect = "Cone de 18 m.",
+        damageOrHealing = "10d6 de dano de fogo, ácido, elétrico, veneno ou frio, conforme o resultado 1–5 do d8; metade em sucesso.",
+        savingThrow = "Destreza inicial; Constituição no efeito índigo; Sabedoria no efeito violeta.",
+        mechanics = "Cada criatura no cone faz um teste de resistência de Destreza; role 1d8 separadamente para cada alvo. 1 — Vermelho: 10d6 de fogo; 2 — Laranja: 10d6 de ácido; 3 — Amarelo: 10d6 elétrico; 4 — Verde: 10d6 de veneno; 5 — Azul: 10d6 de frio. Nos resultados 1–5, sucesso na salvaguarda reduz o dano à metade. 6 — Índigo: em falha na salvaguarda inicial, fica Contida e faz um teste de Constituição no fim de cada turno; três sucessos encerram o efeito, mas três falhas fazem a criatura virar pedra permanentemente e ficar Petrificada. Sucessos e falhas não precisam ser consecutivos. 7 — Violeta: em falha na salvaguarda inicial, fica Cega e faz um teste de Sabedoria no início do seu próximo turno; sucesso encerra a cegueira, mas falha também encerra a cegueira e transporta a criatura para outro plano escolhido pelo Mestre. 8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8."
+    )
     else -> this
 }
 
