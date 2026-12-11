@@ -1589,6 +1589,47 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         mechanics = "A criatura copiada deve ser uma Besta ou um Humanoide que permaneça a até 3 m de você durante toda a conjuração. Para concluir, toque a criatura e uma pilha de gelo ou neve do mesmo tamanho; a pilha se transforma no simulacro. Ele usa as estatísticas da criatura no momento da conjuração, mas é um Constructo, tem metade dos PV máximos e não pode conjurar esta magia. É Amigável a você e às criaturas que designar, obedece seus comandos e age no seu turno. Não pode ganhar níveis nem realizar Descansos Curtos ou Longos. A única forma de recuperar PV é repará-lo durante um Descanso Longo seu, gastando componentes no valor de 100 PO por PV recuperado; ele precisa permanecer a até 1,5 m de você durante o reparo. Ao chegar a 0 PV, volta a ser neve e derrete. Se você conjurar esta magia novamente, qualquer simulacro criado por você com ela é destruído instantaneamente."
     )
 
+    "55-ressurreicao" -> copy(
+        damageOrHealing = "O alvo retorna com todos os Pontos de Vida.",
+        mechanics = "Ressuscita uma criatura morta há no máximo 100 anos, que não tenha morrido de velhice nem fosse Morto-vivo ao morrer. Neutraliza venenos que a afetavam no momento da morte, fecha feridas mortais e restaura partes do corpo ausentes. O retorno impõe –4 em testes de D20; após cada Descanso Longo, a penalidade diminui em 1 até chegar a 0. Se a criatura estava morta há 365 dias ou mais, você não pode conjurar magias novamente até concluir um Descanso Longo e tem Desvantagem em testes de D20 nesse período."
+    )
+    "55-sequestro" -> copy(
+        duration = "Até ser dissipada",
+        components = "V, S, M (pó de gemas no valor mínimo de 5.000 PO, consumido)",
+        mechanics = "Ao tocar um objeto ou uma criatura voluntária, você o coloca em animação suspensa. O alvo recebe a condição Invisível e não pode ser alvo de magias de Adivinhação, detectado por magia nem observado remotamente por meios mágicos. Se for uma criatura, também fica Inconsciente, não envelhece e não precisa de alimento, água ou ar. Você pode definir uma condição para encerrar a magia antecipadamente; ela deve ocorrer ou ser visível a até 1,6 km do alvo. A magia também termina se o alvo sofrer qualquer dano."
+    )
+    "55-eterealidade" -> copy(
+        duration = "Até 8 horas",
+        mechanics = "Você entra na Fronteira Etérea, região do Plano Etéreo que se sobrepõe ao plano atual, e permanece nela pela duração. Pode mover-se em qualquer direção; cada 30 cm de movimento para cima ou para baixo custa 60 cm de deslocamento. Você percebe o plano de origem em tons de cinza e não enxerga além de 18 m. Enquanto estiver no Plano Etéreo, só pode afetar e ser afetado por criaturas, objetos e efeitos que também estejam nele; criaturas fora dele não podem perceber nem interagir com você, salvo se uma característica permitir. Quando a magia termina, retorna ao espaço correspondente no plano de origem; se estiver ocupado, surge no espaço desocupado mais próximo e sofre dano de força igual ao dobro da distância percorrida em metros. A magia termina imediatamente se conjurada enquanto você estiver no Plano Etéreo ou em um plano que não faça fronteira com ele."
+    )
+    "55-mudanca-plano" -> copy(
+        areaOfEffect = "Você e até oito criaturas voluntárias que deem as mãos em círculo.",
+        mechanics = "Você e até oito criaturas voluntárias que deem as mãos em círculo são transportados para outro plano de existência. Você pode indicar o destino em termos gerais, como uma cidade ou palácio em determinado plano; o Mestre determina o ponto exato, que pode ser no destino ou próximo dele. Alternativamente, se conhecer a sequência de símbolos de um Círculo de Teletransporte em outro plano, pode chegar a esse círculo. Se ele não comportar todas as criaturas transportadas, elas aparecem nos espaços desocupados mais próximos."
+    )
+    "55-esguicho-prismatico" -> copy(
+        areaOfEffect = "Cone de 18 m.",
+        damageOrHealing = "Raios vermelho, laranja, amarelo, verde e azul: 12d6 de fogo, ácido, elétrico, veneno e frio, respectivamente; metade em sucesso.",
+        savingThrow = "Destreza contra cada raio; os efeitos índigo e violeta exigem, respectivamente, testes adicionais de Constituição e Sabedoria.",
+        mechanics = "Oito raios de luz saem de você em um Cone de 18 m. Cada criatura na área faz um teste de Destreza; role 1d8 separadamente para cada alvo. 1 vermelho: 12d6 de fogo; 2 laranja: 12d6 de ácido; 3 amarelo: 12d6 elétrico; 4 verde: 12d6 de veneno; 5 azul: 12d6 de frio. Para os resultados de 1 a 5, o alvo sofre metade do dano em sucesso. 6 índigo: em falha, fica Contido e faz um teste de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas o deixam Petrificado até ser libertado por efeito como Restauração Maior. 7 violeta: em falha, fica Cego e faz um teste de Sabedoria no início do seu próximo turno; em sucesso, a condição termina; em falha, a condição termina e o alvo é teletransportado para outro plano escolhido pelo Mestre. 8 especial: o alvo é atingido por dois raios; role duas vezes novamente, repetindo qualquer resultado 8."
+    )
+    "55-dedo-morte" -> copy(
+        damageOrHealing = "7d8 + 30 de dano necrótico.",
+        savingThrow = "Constituição; falha: dano total. Sucesso: metade do dano.",
+        mechanics = "Você lança energia negativa contra uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Constituição, sofrendo 7d8 + 30 de dano necrótico em falha ou metade em sucesso. Um Humanoide morto por esta magia ergue-se como Zumbi no início do seu próximo turno e obedece às suas ordens verbais."
+    )
+    "55-tempestade-fogo" -> copy(
+        areaOfEffect = "Até dez cubos contíguos de 3 m de lado, dispostos como você quiser; cada cubo deve ser adjacente a pelo menos outro.",
+        damageOrHealing = "7d10 de dano de fogo.",
+        savingThrow = "Destreza; falha: dano total. Sucesso: metade do dano.",
+        mechanics = "Uma tempestade de fogo surge no alcance. Sua área consiste em até dez cubos de 3 m de lado, que você organiza como quiser, desde que cada cubo seja contíguo a pelo menos outro. Cada criatura na área faz um teste de resistência de Destreza, sofrendo 7d10 de dano de fogo em falha ou metade em sucesso. Objetos inflamáveis na área que não estejam sendo vestidos ou carregados começam a queimar."
+    )
+    "55-inverter-gravidade" -> copy(
+        range = "30 m",
+        areaOfEffect = "Cilindro de 15 m de raio e 30 m de altura.",
+        savingThrow = "Destreza para agarrar um objeto fixo alcançável e evitar a queda para cima.",
+        mechanics = "A gravidade é invertida em um Cilindro de 15 m de raio e 30 m de altura, centrado em um ponto no alcance. Criaturas e objetos na área que não estejam ancorados ao solo caem para cima até o topo do Cilindro. Uma criatura pode fazer um teste de Destreza para agarrar um objeto fixo que consiga alcançar, evitando a queda. Se encontrar um teto ou objeto ancorado durante a subida, a criatura ou objeto o atinge como em uma queda normal. Quem alcançar o topo sem colidir fica suspenso ali pela duração. Quando a magia termina, criaturas e objetos afetados caem para baixo."
+    )
+
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
