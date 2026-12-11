@@ -840,3 +840,15 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para os pontos corrigidos e as regras críticas rechecadas.
 - [ ] Confirmar CI Android do novo commit do lote 4.
 - [ ] Testar busca, abertura e exibição de todas as fichas no aplicativo Android.
+
+## Auditoria mecânica — 9º círculo 2024, lote 1
+
+- [x] Confirmar a presença das dez magias de 9º círculo do PHB 2024.
+- [x] Aprisionamento: corrigir componente, classes, imunidade após sucesso, proteções, gatilho e Dissipar Magia.
+- [x] Muralha Prismática: completar regras das sete camadas, luz, cegueira, CA e interações mágicas.
+- [x] Alterar Forma: corrigir PV temporários por forma assumida e condição de término.
+- [x] Polimorfia Total: completar os três modos de transformação e seus limites.
+- [x] Reconfirmar Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo.
+- [x] Adicionar assertions de CI para os campos e regras críticas.
+- [ ] Confirmar CI Android do novo commit.
+- [ ] Testar busca, abertura e exibição das dez fichas no aplicativo Android.
