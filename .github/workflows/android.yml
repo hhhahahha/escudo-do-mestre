@@ -645,9 +645,29 @@ jobs:
           grep -Fq '"5e-luz-dia" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Luz do Dia ausente da lista de Paladino 2014"; exit 1; }
           grep -Fq "paladin2014SpellBatch(edition)" "$SPELLS" || { echo "::error::Lote de magias do Paladino 2014 não integrado ao catálogo"; exit 1; }
           grep -Fq 'if (edition == "5.5e") return emptyList()' "$SPELLS" || { echo "::error::Separação entre Paladino 2014 e 5.5e ausente"; exit 1; }
-          for spell_id in 5e-detectar-bem-mal 5e-golpe-cauterizante 5e-golpe-trovejante 5e-golpe-colerico 5e-aura-vitalidade 5e-golpe-cegante 5e-manto-cruzado 5e-arma-elemental 5e-aura-vida 5e-aura-pureza 5e-golpe-atordoante 5e-golpe-banidor 5e-circulo-poder 5e-onda-destrutiva; do
-            grep -Fq "p(\"$spell_id\"" "$SPELLS" || { echo "::error::Magia ausente da lista complementar do Paladino 2014: $spell_id"; exit 1; }
-          done
+          python3 - "$SPELLS" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("private fun paladin2014SpellBatch")
+          end = source.index("private fun baseSpellCatalog", start)
+          batch = source[start:end]
+          paladin_ids = (
+              "5e-detectar-bem-mal", "5e-golpe-cauterizante", "5e-golpe-trovejante",
+              "5e-golpe-colerico", "5e-aura-vitalidade", "5e-golpe-cegante",
+              "5e-manto-cruzado", "5e-arma-elemental", "5e-aura-vida",
+              "5e-aura-pureza", "5e-golpe-atordoante", "5e-golpe-banidor",
+              "5e-circulo-poder", "5e-onda-destrutiva",
+          )
+          missing = [
+              spell_id for spell_id in paladin_ids
+              if not re.search(r'\\bp\\(\\s*"' + re.escape(spell_id) + r'"', batch)
+          ]
+          if missing:
+              raise SystemExit("Magias ausentes da lista complementar do Paladino 2014: " + ", ".join(missing))
+          PY
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
