@@ -1105,3 +1105,19 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Project Image”, https://www.dnd
 **Contagem por lista oficial:** Bardo 9; Clérigo 8; Druida 5; Feiticeiro 8; Bruxo 4; Mago 14. As listas se sobrepõem; a soma de atribuições não representa magias únicas.
 
 Fonte oficial: D&D Beyond Basic Rules 2014, “Spells”, listas de magias do Bardo, Clérigo, Druida, Feiticeiro, Bruxo e Mago: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
+
+
+## Revisão mecânica — Eterealidade 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir *Etherealness* 2014 com o texto das Basic Rules 2014.
+- [x] Aplicar override comum às duas variantes legadas `5e-eterealidade` e `5e-forma-eterea`, preservando os IDs.
+- [x] Completar encerramento voluntário com ação, movimento vertical com custo dobrado, visão em tons de cinza até 18 m, interação restrita a criaturas no Plano Etéreo e impossibilidade de interação por criaturas de fora sem habilidade/magia especial.
+- [x] Acrescentar que objetos e efeitos fora do Etéreo são ignorados, permitindo atravessar objetos do plano de origem; ao terminar, retorna ao espaço correspondente, é deslocado se estiver ocupado e sofre dano de força igual ao dobro da distância percorrida.
+- [x] Manter a proibição de conjurar a magia no Plano Etéreo ou em plano que não faça fronteira com ele.
+- [x] Preservar `55-eterealidade` 2024 separada, sem importar a opção de encerrar com ação que pertence ao texto 2014.
+- [x] Adicionar assertions CI para o override compartilhado, encerramento, objetos/efeitos ignorados e dano de retorno.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Etherealness”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`. Build deste head pendente.
