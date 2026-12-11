@@ -5900,7 +5900,7 @@ private fun nextSpellBatch14(edition: String): List<LibrarySpell> {
         s("5e-palavra-divina","Palavra Divina",7,"Evocação","1 ação bônus","9 m","V","Instantânea","Clérigo",
             "Você profere uma palavra sagrada que afeta criaturas à sua escolha dentro do alcance.",
             area="Qualquer número de criaturas escolhidas no alcance.",save="Carisma; sucesso: a criatura não sofre os efeitos.",
-            rules="Em falha, o efeito depende dos PV atuais: até 50, Surda por 1 minuto; até 40, também Amedrontada por 1 minuto; até 30, também Atordoada por 1 rodada; até 20, morre. Celestiais, Elementais, Fadas e Corruptores que falhem com 20 PV ou menos são enviados ao plano de origem em vez de morrer."),
+            rules="Cada criatura que possa ouvir você no alcance faz um teste de Carisma. Em falha, aplique o efeito conforme os PV atuais: 50 ou menos: Surda por 1 minuto; 40 ou menos: Surda e Cega por 10 minutos; 30 ou menos: Cega, Surda e Atordoada por 1 hora; 20 ou menos: morre instantaneamente. Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores que falharem são enviados ao plano de origem e não podem retornar ao seu plano atual por 24 horas, salvo por uma exceção expressamente prevista pela regra."),
         s("5e-explosao-solar","Explosão Solar",8,"Evocação","1 ação","45 m","V, S, M (fogo e um pedaço de pedra-do-sol)","Instantânea","Druida, Feiticeiro, Mago",
             "Você concentra energia solar em uma esfera de luz intensa e a faz explodir no ponto escolhido. O clarão irradia poder luminoso, fere criaturas na área e pode cegar temporariamente aqueles que não suportarem a intensidade da luz.",
             area="Esfera de 18 m de raio.",damage="12d6 de dano radiante.",
