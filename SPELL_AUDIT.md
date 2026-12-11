@@ -2309,3 +2309,28 @@ A deduplicação agora usa três escopos: `5e-` para a edição 2014, `55-` para
 **Estado desta rodada:** regras incorporadas à branch de trabalho; CI Android ainda pendente. O restante do inventário suplementar e das variantes históricas continua aberto.
 
 Fontes de cotejo: [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); *Xanathar's Guide to Everything*, pp. 160 e 163; *Tasha's Cauldron of Everything*, p. 106; *Explorer's Guide to Wildemount*, pp. 189–190.
+
+
+## Suplementos 5.5e de 9º círculo — revisão individual e separação por livro
+
+As fichas abaixo são de suplementos 5.5e lançados depois do PHB 2024; não são variantes 2014. Mantêm IDs e origens próprias, inclusive quando repetem uma magia de um livro anterior.
+
+### *Arcana Unleashed* (2026) — cinco entradas
+
+| Magia | Regras cotejadas |
+|---|---|
+| **Detonar** | Feiticeiro/Bruxo/Mago; semente explosiva dentro do alvo; 10d10 fogo com teste de Constituição; emanação de 18 m depois, com teste de Destreza e Desvantagem se o alvo cair a 0 PV pela primeira parte; dano aos objetos não mágicos e ignição dos inflamáveis. |
+| **Visão do Passado** | Mago; conjuração de 10 minutos; ampulheta de 500 PO consumida; Concentração até 1 hora; visões dos últimos dez anos a aproximadamente um dia por segundo, com controle de velocidade, pausa, retrocesso e avanço. |
+| **Invulnerabilidade** | Mago; fragmento de adamantina de 500 PO consumido; Concentração até 10 minutos; Imunidade a todo dano. Mantida como registro independente da edição de *Xanathar's Guide to Everything* (2017). |
+| **Visão das Eras Passageiras** | Bardo/Feiticeiro/Bruxo/Mago; teste de Inteligência; 10d12 psíquico e Paralisado em falha; testes repetidos no fim de cada turno, Exaustão em falha e libertação por aliado adjacente usando ação. |
+| **Lamento da Banshee** | Feiticeiro/Bruxo/Mago; até dez alvos audíveis; morte automática com 50 PV ou menos; acima desse limite, 12d10 psíquico e Surdo por 1 hora em falha de Constituição; metade do dano sem Surdez em sucesso. |
+
+### *Forgotten Realms: Heroes of Faerûn* (2025) — uma entrada
+
+**Lâmina do Desastre:** registro separado da ficha TCE 2020. A versão FRHOF usa 10d6 de dano de força por acerto, dois ataques mágicos corpo a corpo por ativação, crítico com 18–20 e deslocamento da fenda de até 18 m como Ação Bônus nos turnos seguintes. A ficha TCE permanece com sua própria origem e expressão de dano (4d12 por acerto).
+
+### Controle de edição e origem
+
+*Arcana Unleashed* é catalogado como 5.5e; *Forgotten Realms: Heroes of Faerûn* também pertence à linha de suplementos 2024/5.5e. Nenhuma dessas seis entradas é contabilizada no inventário de 2014. A deduplicação por origem impede que *Invulnerabilidade* AU seja absorvida por XGE e que *Lâmina do Desastre* FRHOF seja absorvida por TCE.
+
+Fontes de cotejo: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/sources/dnd/au); [D&D Beyond — artigo com os feitiços de alto círculo de Arcana Unleashed](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [D&D Beyond — Forgotten Realms: Heroes of Faerûn](https://www.dndbeyond.com/sources/dnd/frhof).
