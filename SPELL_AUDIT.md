@@ -1712,3 +1712,31 @@ A conferência da ficha original confirmou que o componente material é um fragm
 - [ ] Testar busca, abertura e exibição das fichas no aplicativo.
 
 **Fontes primárias:** [D&D Beyond — Basic Rules 2024: descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A conferência suplementar permanece documentada com as fontes de cada obra no lote 3 acima.
+
+## Revisão mecânica — 9º círculo 2024, lote 1
+
+**Escopo:** auditoria individual das dez magias de 9º círculo listadas para o PHB 2024. As variantes 2014 permanecem separadas; registros de suplementos também ficam fora deste lote PHB.
+
+| Magia | Resultado |
+|---|---|
+| Aprisionamento | **Corrigido:** componente material (estatueta do alvo de 5.000 PO), classes Bruxo/Mago, imunidade de 24 horas após sucesso, proteções durante o aprisionamento, gatilho de encerramento e requisito de 9º círculo para Dissipar Magia. |
+| Cura Completa em Massa | Reconfirmados 700 PV de cura distribuíveis, alvos visíveis no alcance e remoção de Cego, Surdo e Envenenado. |
+| Palavra de Poder: Curar | Reconfirmados cura total, remoção de Enfeitiçado, Amedrontado, Paralisado, Envenenado e Atordoado, além da Reação para levantar-se quando Caído. |
+| Palavra de Poder: Matar | Reconfirmados limite de 100 PV e 12d12 de dano psíquico acima dele. |
+| Muralha Prismática | **Completado:** opacidade, CA, luz, cegueira por aproximação, proteção de criaturas designadas, término se surgir ocupando espaço de criatura, ordem e efeitos das sete camadas, condições de destruição e interação com Campo Antimagia/Dissipar Magia. |
+| Alterar Forma | **Corrigido:** PV temporários são recebidos ao assumir cada forma, e a magia termina quando não restam PV temporários. |
+| Tempestade da Vingança | Reconfirmados alcance de 1 milha, nuvem de raio 300 pés, salvaguarda inicial, sequência de efeitos por turno e obscurecimento/terreno difícil/vento nos turnos finais. |
+| Polimorfia Total | **Completado:** limite de ND para criatura em criatura, PV temporários, restrições de anatomia/equipamento, limites de objeto em criatura (ND 9), controle após uma hora e criatura em objeto. |
+| Encarnação Fantasmagórica (Weird) | Reconfirmados raio de 30 pés, dano inicial de 10d10, condição Amedrontado, metade em sucesso e dano/reteste no fim dos turnos. |
+| Desejo | Reconfirmados os usos alternativos de 2024, incluindo cura de si mesmo e até 20 criaturas, resistência permanente, imunidade mágica por 8 horas, substituição de Talento, nova rolagem e estresse. |
+
+### Resultado e proteção
+
+- [x] Confirmada a presença das dez magias de 9º círculo do PHB 2024 no catálogo 5.5e.
+- [x] Corrigidas as fichas de Aprisionamento, Muralha Prismática, Alterar Forma e Polimorfia Total.
+- [x] Rechecadas as demais seis fichas sem alteração mecânica adicional.
+- [x] Adicionadas assertions específicas de CI para componentes, classes, limites, salvaguardas, PV temporários e interações.
+- [ ] Confirmar CI Android do novo head.
+- [ ] Testar busca, abertura e exibição das dez fichas no aplicativo.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A lista de magias revisadas/novas do PHB 2024 foi cruzada com [a atualização oficial do Player's Handbook 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024).
