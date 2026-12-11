@@ -492,3 +492,8 @@ Alteração registrada na branch de auditoria. O build Android do novo head aind
 A ficha `5e-teletransporte` agora contém a tabela de familiaridade da edição 2014 e os detalhes de destino: objeto associado, muito familiar, visto casualmente, visto uma vez, descrição e destino falso. O objeto deve caber em um cubo de 3 m. O desvio usa 1d10 × 1d10 por cento da distância pretendida e direção aleatória em 1d8; o contratempo causa 3d10 de força por criatura/objeto e repete a rolagem. A ficha `55-teletransporte` mantém seus dados de 2024, incluindo objetos Grandes ou menores e desvio de 2d12 milhas.
 
 O workflow Android recebeu assertions para proteger os dados 2014. A validação do novo head depende da conclusão da CI.
+
+
+## Revisão do 7º círculo — Transição Planar 2014/2024 (11 de dezembro de 2026)
+
+Os dois IDs 2014 (`5e-mudanca-plano` e `5e-viagem-planar`) agora compartilham um complemento mecânico que descreve viagem voluntária, chegada em ou perto do destino, uso de círculo de teletransporte com sigilos conhecidos e banimento de criatura involuntária por ataque mágico corpo a corpo seguido de salvaguarda de Carisma. O componente foi completado com a haste metálica bifurcada de 250 PO ou mais, sintonizada a um plano. A ficha 2024 permanece sem a opção de banimento, conforme sua redação própria. O workflow recebeu assertions para proteger os detalhes 2014; CI do head atual ainda precisa ser concluída.
