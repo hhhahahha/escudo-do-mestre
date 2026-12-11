@@ -1728,3 +1728,15 @@ Conferidas as interações mais fáceis de truncar nas fichas de Eterealidade, T
 - **Redemoinho:** Druida e Mago.
 
 Removidos os placeholders genéricos de classe das quatro fichas.
+
+
+## Revisão mecânica — 7º círculo 2014, lote adicional (11 de dezembro de 2026)
+
+- **Espada Arcana (*Mordenkainen's Sword*):** completado o ataque mágico corpo a corpo imediato quando a espada aparece; em cada turno, a Ação Bônus permite movê-la até 6 m e repetir o ataque. Dano de 3d10 de força.
+- **Ressurreição (*Resurrection*):** corrigida a ficha para o texto 2014: retorno com todos os PV, cura de venenos e doenças normais, preservação de doenças mágicas e maldições, restauração de partes do corpo e penalidade inicial de –4 reduzida em 1 a cada Descanso Longo. Removida a penalidade adicional incorreta para criaturas mortas há um ano ou mais; essa regra não pertence à magia Ressurreição 2014.
+- **Cárcere de Energia (*Forcecage*):** conferida novamente; dimensões, empurrão de criaturas parcialmente contidas, teste de Carisma para teleporte/viagem planar, bloqueio do Plano Etéreo e imunidade a Dissipar Magia já estavam corretos.
+- **Isolamento (*Sequester*):** conferido novamente; alvo voluntário, invisibilidade, proteção contra Adivinhação/vidência, animação suspensa sem envelhecimento, condição de término a até 1,6 km e encerramento por dano já estavam registrados.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Mordenkainen's Sword e Resurrection](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [SRD 5.1 — Forcecage e Sequester](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf).
+
+Assertions específicas adicionadas ao workflow Android para o ataque inicial e recorrente da Espada Arcana, limites de Ressurreição e ausência da penalidade indevida por tempo morto. A validação completa do novo head ainda está pendente.
