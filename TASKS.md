@@ -155,6 +155,10 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Confirmar a classe Paladino nas três adições de Xanathar e nas duas magias novas de Tasha.
 - [x] Preservar a separação dos registros `5e-` e `55-`.
 - [x] Registrar a conferência de 53 magias em `PALADIN_2014_AUDIT.md`.
+- [x] Fazer segunda auditoria cruzada: confirmar 45 magias do PHB 2014, três de Xanathar e cinco de Tasha (53 no total), sem faltantes, inclusões indevidas ou duplicações.
+- [x] Confirmar que Vínculo de Proteção (*Warding Bond*) é adição opcional válida de Tasha para Paladino.
+- [x] Separar Zona da Verdade (*Zone of Truth*) de Santuário (*Sanctuary*) e reforçar as assertions do workflow para impedir atribuição incorreta.
+
 - [x] Adicionar assertions do workflow para os 53 IDs e as atribuições de classe corrigidas.
 - [ ] Executar a CI da pull request e confirmar compilação Kotlin, assinatura e APK.
 - [ ] Testar pesquisa PT-BR/inglês, filtro de classe e detalhes no dispositivo ou emulador.
