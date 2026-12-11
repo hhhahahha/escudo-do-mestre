@@ -1130,3 +1130,6 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014 e remover o override duplicado.
 - [x] Adicionar assertions de CI para tempo de conjuração, progressão e regras de toque.
 - [ ] Confirmar CI Android completa no head atualizado.
+
+
+- [x] Adicionar testes de regressão para Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina 2014.
