@@ -2459,3 +2459,29 @@ Fontes: [Elemental Evil Player's Companion — capítulo de magias](https://orc-
 **Progresso do cotejo individual:** 5/43 pares examinados neste lote; 38 pares restantes. Este lote não conclui a auditoria geral dos suplementos.
 
 Fontes do lote: [EEPC, primeira impressão, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=15); [EEPC, PDF oficial hospedado pela Wizards](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf); [XGE, texto das magias reimpressas](https://dungeon.pisaucer.com/books/expansion/Xanathars%20Guide%20To%20Everything.pdf#page=151); [referência à atualização de novembro de 2017 do EEPC](https://www.dndbeyond.com/forums/dungeons-dragons-discussion/d-d-organized-play/20201-interaction-between-elemental-evil-spells).
+
+
+## Cotejo individual EEPC/XGE — lote 2 (10 de 43)
+
+**Escopo:** os cinco pares seguintes em ordem alfabética. Foram comparadas a primeira impressão de *Elemental Evil Player's Companion* (EEPC, março de 2015), a versão de *Xanathar's Guide to Everything* (XGE, 2017) e a cópia de EEPC identificada como atualizada em novembro de 2017. A cópia atualizada consultada é um espelho de terceiros; por isso, os resultados que dependem dela ficam identificados como cotejo dessa edição atualizada, não como consulta direta ao arquivo original da Wizards.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-catapult` | `supp-xge-catapult` | **Diferença de primeira impressão corrigida na atualização do EEPC:** o EEPC de 2015 traz alcance de 150 pés; XGE e o EEPC atualizado em novembro de 2017 trazem 60 pés. A trajetória máxima continua em 90 pés, o objeto pesa de 1 a 5 libras e o impacto causa 3d8 contundente ao objeto e ao que ele atinge. O registro ativo permanece com alcance de 18 m, correspondente a 60 pés; o aumento de peso e dano por círculo superior é preservado. |
+| `supp-eepc-createbonfire` | `supp-xge-createbonfire` | **Diferença de primeira impressão corrigida na atualização do EEPC:** o texto de 2015 não inclui a regra de que a fogueira incendeia objetos inflamáveis na área que não estejam sendo vestidos ou carregados. XGE inclui essa regra e o EEPC atualizado em novembro de 2017 também a apresenta. A ficha ativa mantém a ignição de objetos inflamáveis, além dos testes de Destreza e da progressão do dano nos níveis de personagem 5, 11 e 17. |
+| `supp-eepc-controlflames` | `supp-xge-controlflames` | **Sem diferença mecânica identificada:** chama não mágica que caiba em cubo de 5 pés; opções de ampliar, apagar, alterar a área de luz ou a cor, e criar formas animadas; alterações de luz e formas duram 1 hora; até três efeitos não instantâneos podem permanecer ativos. A redação do limite de três efeitos foi normalizada no texto atualizado, sem alteração de regra. |
+| `supp-eepc-controlwinds` | `supp-xge-controlwinds` | **Diferença de redação mecânica na primeira impressão, corrigida no EEPC atualizado:** em Rajadas, o EEPC de 2015 aplica Desvantagem a ataques à distância que atravessem o vento ou sejam feitos contra alvos dentro do cubo. XGE usa a formulação “entrem no cubo, saiam dele ou passem através dele”; o EEPC atualizado em novembro de 2017 adota essa mesma formulação. A regra de Corrente Descendente permanece separada: ataques que atravessem o cubo ou sejam feitos contra alvos dentro dele têm Desvantagem, e criaturas voadoras podem cair após falha na salvaguarda de Força. Corrente Ascendente reduz pela metade o dano de quedas no cubo e aumenta saltos verticais em 10 pés. |
+| `supp-eepc-dustdevil` | `supp-xge-dustdevil` | **Diferença terminológica corrigida na atualização do EEPC:** a primeira impressão EEPC usa “small gravel”; XGE e o EEPC atualizado usam “light gravel”. Não muda dano, empurrão, movimento do redemoinho nem área da nuvem. O texto português ativo foi ajustado para “cascalho leve”, sem alterar a mecânica. |
+
+### Correções e estado dos registros
+
+- Os cinco pares mantêm dez IDs independentes. A rotina de separação preserva `supp-eepc-*` como EEPC e `supp-xge-*` como XGE; nenhum registro foi fundido ou removido.
+- A ficha ativa de Catapulta já usa alcance de 18 m (60 pés), refletindo XGE/EEPC atualizado, não o valor de 150 pés da primeira impressão de 2015.
+- Criar Fogueira já inclui a ignição de objetos inflamáveis na versão ativa.
+- Controlar Ventos teve a descrição de Rajadas e Corrente Descendente separada com a redação correta de cada efeito.
+- Demônio da Poeira foi ajustado para “cascalho leve”, conforme XGE e EEPC atualizado.
+- As classes e os componentes não apresentaram divergências adicionais que justificassem alterar os registros neste lote. As listas de classe foram cotejadas com as listas do EEPC e mantidas separadas da nota de disponibilidade posterior de Artífice.
+
+**Progresso do cotejo individual:** 10/43 pares examinados; 33 pares restantes. A auditoria geral dos suplementos continua aberta.
+
+Fontes do lote: [EEPC, primeira impressão de 2015, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf); [EEPC, exemplar identificado como atualizado em novembro de 2017 (espelho)](https://anyflip.com/oqhx/sjea/basic); [XGE, capítulo de magias, páginas do texto consultado](https://anyflip.com/khwsh/xvok/basic/151-195); [Catapult — D&D Beyond](https://www.dndbeyond.com/spells/2372-catapult); [Create Bonfire — D&D Beyond](https://www.dndbeyond.com/spells/2373-create-bonfire); [Control Flames — D&D Beyond](https://www.dndbeyond.com/spells/2374-control-flames); [Control Winds — D&D Beyond](https://www.dndbeyond.com/spells/2375-control-winds); [Dust Devil — D&D Beyond](https://www.dndbeyond.com/spells/2376-dust-devil).
