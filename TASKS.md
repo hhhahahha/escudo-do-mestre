@@ -1199,5 +1199,5 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Exigir exatamente uma declaração de catálogo por ID e nível 7.
 - [x] Conferir estaticamente os 33 IDs no catálogo atual; nenhum ausente ou em círculo incorreto.
 - [x] CI #1137 passou: compilação Android, assinatura/verificação do APK e pacote-fonte.
-- [ ] Aguardar a execução #1142 concluir com a nova assertion de cobertura.
+- [ ] Aguardar a execução #1144 concluir com a nova assertion de cobertura no head atual.
 - [ ] Só então realizar o encerramento formal da auditoria.
