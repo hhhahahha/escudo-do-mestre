@@ -1813,6 +1813,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         ,higherLevels = "No 5º nível: +1d8 trovejante no ataque e 2d8 se o alvo se mover; no 11º nível: 2d8 no ataque e 3d8 ao se mover; no 17º nível: 3d8 no ataque e 4d8 ao se mover."
     )
     "supp-tce-dreamoftheblueveil" -> copy(
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
         areaOfEffect = "Você e até oito criaturas voluntárias a até 6 m",
         components = "V, S, M (um item mágico originário do mundo de destino ou uma criatura voluntária nascida nele)",
         mechanics = "Você e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas e vivenciam visões de outro mundo do Plano Material. Se a magia completar toda a duração, cada participante atravessa uma cortina azul nas visões e é transportado física e mentalmente para esse mundo. Você precisa conhecer a existência do mundo de destino e possuir um item mágico originário dele; o destino será um local seguro a até 1,6 km de onde o item foi criado. Alternativamente, uma das criaturas afetadas pode ter nascido nesse mundo, e o destino será um local seguro a até 1,6 km do local de nascimento. Se um participante sofrer dano, a magia termina para ele e ele não é transportado. Se você sofrer dano, a magia termina para todos, sem transporte."
@@ -2012,6 +2013,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Com um espaço de 6º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 5º. Todas as criaturas escolhidas devem ficar a até 9 m umas das outras."
     )
     "supp-egw-tetheressence" -> copy(
+        classes = "Mago (Cronurgia, Graviturgia)",
         components = "V, S, M (um carretel de cordão de platina no valor mínimo de 250 PO; consumido)",
         savingThrow = "Constituição; Desvantagem se as duas criaturas estiverem a até 9 m uma da outra; ambas precisam falhar",
         mechanics = "Escolha duas criaturas que possa ver no alcance. Cada uma faz um teste de resistência de Constituição; se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem. Qualquer uma pode falhar voluntariamente. Se qualquer uma tiver sucesso, a magia não produz efeito. Se ambas falharem, ficam magicamente ligadas pela duração, independentemente da distância entre elas. Sempre que uma sofrer dano, a outra sofre a mesma quantidade; sempre que uma recuperar pontos de vida, a outra recupera a mesma quantidade. Se qualquer uma chegar a 0 PV, a magia termina para ambas; se terminar para uma, também termina para a outra."
@@ -2036,6 +2038,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao conjurar com espaço de 4º círculo ou superior, seu deslocamento aumenta mais 1,5 m e o dano de fogo aumenta em 1d6 para cada nível do espaço acima do 3º."
     )
     "supp-ftd-draconictransformation" -> copy(
+        classes = "Druida, Feiticeiro, Mago",
         components = "V, S, M (uma estatueta de dragão no valor mínimo de 500 PO)",
         areaOfEffect = "Cone de 18 m para o sopro de energia",
         damageOrHealing = "6d8 de dano de força",
