@@ -1544,6 +1544,8 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Conferir os quatro feitiços de 8º círculo do XGE: Definhamento Horrendo de Abi-Dalzim, Dragão Ilusório, Escuridão Enlouquecedora e Fortaleza Imponente.
 - [x] Manter fontes, componentes e classes específicas em cada ficha: Abi-Dalzim (Feiticeiro/Mago), Dragão Ilusório (Mago), Escuridão Enlouquecedora (Bruxo/Mago) e Fortaleza Imponente (Mago).
 - [x] Conferir os componentes específicos: esponja para Abi-Dalzim, piche e mercúrio para Escuridão Enlouquecedora e diamante de 500 PO consumido para Fortaleza Imponente.
+- [x] Criar registros independentes para os 43 feitiços de EEPC e suas reimpressões XGE, com IDs `supp-eepc-` e `supp-xge-` e fontes separadas.
+- [ ] Cotejar individualmente os 43 pares EEPC/XGE para registrar diferenças textuais, erratas e componentes por impressão; não presumir equivalência mecânica apenas porque as magias foram reimpressas.
 - [ ] Continuar a auditoria dos demais livros e entradas suplementares, reconciliando cada reimpressão por ID e origem antes de deduplicar.
 
 
@@ -1556,5 +1558,13 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Dezembro/2026: Bolster from Death, Chilling Fog e Conjure Vermin.
 - [x] Criar overrides individuais para as 14 entradas que anteriormente só tinham descrição resumida na lista-base; preservar mês de publicação e fonte em cada ficha.
 - [ ] Revalidar todas as erratas futuras dos Drops, inclusive mudanças publicadas depois desta rodada.
-- [ ] Continuar o cotejo individual de suplementos fora dos Drops e separar as reimpressões EEPC/XGE restantes. A varredura identificou 33 casos XGE com a origem sobrescrita para EEPC; Abi-Dalzim foi separado nesta rodada, restam 32 entradas para verificação individual.
+- [ ] Continuar o cotejo individual de suplementos fora dos Drops e separar as reimpressões EEPC/XGE restantes. A varredura identificou 33 IDs XGE estavam sendo rotulados como EEPC. O catálogo agora cria os 43 pares EEPC/XGE com fontes e IDs próprios (Abi-Dalzim já tinha declaração EEPC explícita). O cotejo linha a linha de diferenças mecânicas entre as duas publicações continua pendente.
 - [ ] Continuar as revisões individuais de fontes e círculos restantes; biblioteca permanece aberta.
+
+
+## Reimpressões EEPC/XGE — separação estrutural (11 de dezembro de 2026)
+
+- [x] Confirmar a lista de 43 magias de *Elemental Evil Player's Companion* reimpressas em *Xanathar's Guide to Everything*.
+- [x] Criar 42 registros derivados `supp-eepc-` a partir dos registros `supp-xge-` existentes; o par de Abi-Dalzim permanece com declaração EEPC explícita e registro XGE próprio.
+- [x] Forçar a origem dos 43 IDs `supp-xge-` para *Xanathar's Guide to Everything* e gerar os 43 IDs `supp-eepc-` com origem *Elemental Evil Player's Companion*.
+- [ ] Cotejar os 43 pares lado a lado para diferenças textuais, erratas, componentes e listas de classes. O espelhamento de registros separa a origem, mas não certifica identidade mecânica entre as publicações.
