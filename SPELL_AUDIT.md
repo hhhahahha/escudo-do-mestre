@@ -1705,3 +1705,16 @@ A CI agora exige o override comum às duas variantes 2014, o encerramento volunt
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Etherealness](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`; build Android deste head pendente.
+
+
+## Revisão individual — Simulacrum / Simulacro 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 `5e-simulacro` descrevia a cópia com metade dos PV, sem equipamento, amigável e sob comando do conjurador, mas omitia explicitamente uma diferença importante de estatísticas: a duplicata é uma criatura do tipo **Constructo**. O override agora esclarece que ela é parcialmente real, formada de gelo ou neve, pode agir e ser afetada como criatura normal e usa todas as estatísticas do original, exceto tipo Constructo, metade do máximo de PV e ausência de equipamento. Também deixa explícito que ela atua no turno do conjurador em combate e obedece às ordens faladas. Permanecem as regras de que não aprende nem se torna mais poderosa, não aumenta de nível ou outras capacidades e não recupera espaços de magia gastos; pode ser reparada em laboratório alquímico por 100 PO de ervas e minerais raros por PV; derrete ao atingir 0 PV; e duplicatas anteriores são destruídas quando a magia é conjurada novamente.
+
+A ficha 2024 `55-simulacro` permanece separada e mantém suas condições próprias: a criatura deve permanecer a até 3 m do conjurador durante a conjuração, a pilha de gelo/neve deve ter o mesmo tamanho e a recuperação de PV ocorre durante Descanso Longo, com proximidade ao conjurador. Nenhuma regra de 2024 foi aplicada à ficha 2014.
+
+A CI exige o override 2014, o tipo Constructo e as exceções de estatísticas/turno de combate.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Simulacrum](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Simulacrum](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** regra 2014 corrigida no commit `07ea0d8`; assertions CI no commit `47405da`; build Android deste head pendente.
