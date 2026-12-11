@@ -151,6 +151,10 @@ jobs:
           grep -Fq 'fica Cego e Surdo em relação ao próprio ambiente' "$SPELLS" || { echo "::error::Cegueira e surdez ao usar os sentidos da imagem ausentes"; exit 1; }
           grep -Fq 'Inteligência (Investigação) contra sua CD de magia' "$SPELLS" || { echo "::error::Teste de Investigação de Projetar Imagem 2014 ausente"; exit 1; }
           grep -Fq 'ela imita perfeitamente seus maneirismos' "$SPELLS" || { echo "::error::Imitação de maneirismos de Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq '"5e-eterealidade", "5e-forma-eterea" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Eterealidade precisam compartilhar a regra completa"; exit 1; }
+          grep -Fq 'ou até usar sua ação para encerrar a magia' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa permitir encerramento voluntário com ação"; exit 1; }
+          grep -Fq 'Você ignora objetos e efeitos que não estejam no Plano Etéreo' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa ignorar objetos e efeitos do plano de origem"; exit 1; }
+          grep -Fq 'sofre dano de força igual ao dobro, em metros, da distância percorrida' "$SPELLS" || { echo "::error::Retorno e dano de deslocamento em Eterealidade 2014 ausentes"; exit 1; }
           grep -Fq 'permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder' "$SPELLS" || { echo "::error::Controle permanente e ordens verbais de Dedo da Morte 2014 ausentes"; exit 1; }
           grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
           grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
