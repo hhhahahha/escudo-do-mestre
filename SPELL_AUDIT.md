@@ -1576,3 +1576,18 @@ A conferência da ficha `5e-espada-arcana` encontrou um componente material resu
 A CI recebeu uma assertion para evitar a perda desse detalhe. Fonte: [D&D Beyond — Basic Rules 2014, Mordenkainen’s Sword](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
 
 Código gravado no commit `a590a5f`; assertion de CI no commit `c1e02a5`. O build Android do head atualizado continua pendente de execução confirmada.
+
+
+## Revisão comparativa — Divine Word / Palavra Divina 2014 e 2024 (11 de dezembro de 2026)
+
+A comparação das duas edições revelou erros na ficha `5e-palavra-divina`. A versão 2014 foi corrigida para os quatro efeitos cumulativos por faixa de pontos de vida: até 50 PV, Surda por 1 minuto; até 40 PV, Surda e Cega por 10 minutos; até 30 PV, Cega, Surda e Atordoada por 1 hora; até 20 PV, morte instantânea. O resumo anterior aplicava Amedrontado e Atordoado por apenas uma rodada, o que não corresponde ao texto de 2014.
+
+Também foi corrigido o banimento extraplanar: qualquer Celestial, Elemental, Fada ou Corruptor que falhe na salvaguarda de Carisma é enviado ao plano de origem e não pode retornar ao plano atual durante 24 horas, independentemente dos PV atuais. A ficha anterior restringia esse efeito aos que tinham 20 PV ou menos.
+
+A entrada `55-palavra-divina` permanece separada e não recebeu essas regras de 2014. A mecânica 2024 usa seus próprios intervalos e condições: até 20 PV, morte; 21–30 PV, Cego, Surdo e Atordoado por 1 hora; 31–40 PV, Cego e Surdo por 10 minutos; 41–50 PV, Surdo por 1 minuto; além do banimento extraplanar para criaturas aplicáveis que falhem.
+
+Foram adicionadas verificações CI para os quatro limites 2014, o banimento independente dos PV e a remoção da condição Amedrontado incorreta. Nenhum ID foi alterado; a mudança ficou restrita à ficha 2014 e às assertions correspondentes.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Divine Word”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; comparação da versão 2024 com D&D Beyond Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado da alteração:** regra no commit `403a825`; assertions CI no commit `d9d8d71`; relatório registrado na branch de auditoria. CI Android do head atualizado ainda pendente.
