@@ -1142,7 +1142,7 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 ## Revisão mecânica — 7º círculo 2014, lote adicional
 
 - [x] Completar ataque inicial e ataque recorrente da Espada Arcana 2014, incluindo movimento de 6 m e dano de 3d10 de força.
-- [x] Corrigir Ressurreição 2014 e remover a penalidade adicional indevida por tempo morto superior a um ano.
+- [x] Corrigir Ressurreição 2014 e preservar a provação adicional quando a criatura estava morta há um ano ou mais.
 - [x] Revalidar Cárcere de Energia e Isolamento sem alterações, pois as regras já estavam completas.
 - [x] Adicionar assertions de regressão ao workflow Android.
 - [ ] Confirmar CI Android completa no head atualizado.
