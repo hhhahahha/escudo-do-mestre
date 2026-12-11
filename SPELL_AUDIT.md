@@ -1744,3 +1744,16 @@ A CI passou a exigir o override 2014, o desaparecimento imediato de partes remov
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** código 2014 no commit `3aaf8e0`; assertions CI no commit `881fa3e`; CI Android deste head pendente.
+
+
+## Revisão individual — Resurrection / Ressurreição 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 continha a cura de doenças normais e a neutralização de venenos, mas não registrava a ressalva da fonte: a magia **não remove doenças mágicas, maldições ou efeitos semelhantes**. Se esses efeitos não forem removidos antes da conjuração, continuam afetando a criatura quando ela retorna à vida. Foi adicionado um override ao ID `5e-ressurreicao` para explicitar essa consequência, preservando o requisito de alma livre e disposta, retorno com PV completos, restauração de feridas e partes do corpo, penalidade –4 em ataques/salvaguardas/testes com redução de 1 por Descanso Longo e desgaste do conjurador quando o alvo está morto há um ano ou mais.
+
+A entrada `55-ressurreicao` de 2024 permanece separada e não recebeu a condição 2014 de alma livre e disposta. Nenhum ID ou classe foi alterado.
+
+A CI agora exige que o override de 2014 permaneça e que a persistência de doenças mágicas/maldições seja explicitada.
+
+Fonte oficial: [Wizards of the Coast — Player's Basic Rules 2014, Resurrection, p. 100](https://media.wizards.com/2014/downloads/dnd/PlayerDnDBasicRules_v0.2.pdf); [D&D Beyond — Basic Rules 2024, Resurrection](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** override 2014 no commit `3abca7c`; assertion CI no commit `66b61b1`; execução Android do head atualizado pendente.
