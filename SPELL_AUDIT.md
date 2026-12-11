@@ -1713,3 +1713,8 @@ Fontes oficiais: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dnd
 - **Bola de Fogo Retardada:** as duas declarações locais (`5e-bola-fogo-retardada` e `5e-bola-fogo-controlavel`) agora compartilham a regra de toque, teste de Destreza, arremesso, explosão ao atingir criatura/objeto e progressão de dano.
 
 A auditoria das demais fichas 2014 continua separada das versões 2024.
+
+
+## Conferência complementar — regras centrais de 7º círculo 2014
+
+Conferidas as interações mais fáceis de truncar nas fichas de Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina. Não foi necessária alteração de regra nesse grupo; foram adicionadas assertions para preservar os efeitos e salvaguardas.
