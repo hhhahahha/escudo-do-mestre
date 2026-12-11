@@ -2267,3 +2267,45 @@ Os aliases que reduzem três declarações estáticas são: Bola de Fogo Adiáve
 ### Conferência de fichas suplementares já completas
 
 A reabertura da função `withCompletedSupplementMechanics` confirmou que Sonho do Véu Azul (TCE), Vínculo Essencial (EGW), Transformação Dracônica (FTD) e Criar Magen (IDRotF) já possuem overrides mecânicos individualizados, componentes específicos e, no caso de Criar Magen, os três blocos de estatísticas. Não foram adicionados overrides redundantes nem alterados esses registros nesta rodada. As fichas de Coroa Estelar, Palavra de Poder: Dor (XGE), Templo dos Deuses e Redemoinho também já possuem overrides completos.
+
+
+## Auditoria individual — 9º círculo D&D 5e 2014 e suplementos (11 de dezembro de 2026)
+
+### PHB 2014 — 15 magias distintas
+
+A revisão preserva os quinze registros do *Player's Handbook* (2014) e mantém o alias `5e-enxame-meteoros` consolidado com `5e-chuva-meteoros`, sem criar uma segunda magia.
+
+- **Projeção Astral:** componentes por criatura, corpos em animação suspensa, cordão prateado, retorno ao corpo, interrupção e efeitos separados entre forma astral e corpo.
+- **Sexto Sentido:** alvo voluntário, Vantagem em ataques/testes/salvaguardas, não pode ser Surpreendido, ataques contra o alvo com Desvantagem e encerramento ao recastar.
+- **Portal:** orientação de frente/verso, destino planar, restrição por autoridade planar e chamada de criatura pelo nome verdadeiro.
+- **Aprisionamento:** lista de classes Bruxo/Mago; componente especial de 500 PO por Dado de Vida; teste de Sabedoria, imunidade após sucesso contra o mesmo conjurador, cinco modalidades, condições observáveis de término e limite de Dissipar Magia no 9º círculo.
+- **Cura Completa em Massa:** escola corrigida para Evocação; até 700 PV, cura doenças e remove Cego/Surdo, sem efeito em Mortos-vivos e Constructos.
+- **Chuva de Meteoros:** quatro esferas de 12 m, dano separado de fogo e contundente e regra de não acumular dano em sobreposição.
+- **Palavra de Poder: Matar:** morte instantânea no limite de 100 PV; acima disso, nenhum efeito.
+- **Muralha Prismática:** sete camadas, salvaguardas e danos de cada cor, requisitos de destruição em ordem, iluminação, cegueira de aproximação, interação com Campo Antimagia e Dissipar Magia.
+- **Alterar Forma:** diadema de jade colocado na cabeça antes da conjuração; ND máximo igual ao nível, restrição de tipo, substituição de estatísticas, proficiências, PV da forma e equipamento.
+- **Tempestade da Vingança:** sequência por rodada, área da nuvem, chuva ácida, seis raios, granizo, frio, obscurecimento e efeitos do vento.
+- **Parar o Tempo:** turnos consecutivos e condições exatas de término, incluindo o limite de 305 m.
+- **Polimorfia Verdadeira:** opções criatura/criatura, objeto/criatura e criatura/objeto, salvaguarda, limites de ND/tamanho, PV, equipamento e permanência após Concentração integral.
+- **Ressurreição Verdadeira:** água benta e diamantes consumidos, limite de 200 anos, alma livre/disposta, cura de doenças/venenos/maldições e criação de novo corpo.
+- **Encarnação Fantasmagórica:** teste de Sabedoria inicial, condição Amedrontado e repetição no **fim** de cada turno; os 4d10 psíquicos ocorrem apenas quando o teste repetido falha.
+- **Desejo:** origem 2014 explicitada, sem importar as opções adicionais próprias da ficha 2024.
+
+### Suplementos 2014 — cotejo por livro
+
+| Livro | Magia | Conferência individual |
+|---|---|---|
+| *Xanathar's Guide to Everything* (2017), p. 160 | Invulnerabilidade | Mago; adamantina de 500 PO consumida; Imunidade a todo dano; Concentração até 10 minutos. |
+| *Xanathar's Guide to Everything* (2017), p. 160 | Metamorfose em Massa | Até dez alvos, CD de Sabedoria, restrição de metamorfos, Besta escolhida, limite de ND/nível, PV preservados, PV temporários exclusivos e equipamento fundido. |
+| *Xanathar's Guide to Everything* (2017), p. 163 | Grito Psíquico | Até dez alvos, imunidade de Inteligência 2 ou inferior, 14d6 psíquico, Atordoado, salvaguarda repetida e explosão da cabeça se o dano matar um alvo que a possua. |
+| *Tasha's Cauldron of Everything* (2020), p. 106 | Lâmina do Desastre | Fenda planar, dois ataques por ativação, crítico 18–20, 4d12/12d12 força, movimento de 9 m como Ação Bônus e passagem inofensiva por barreiras. |
+| *Explorer's Guide to Wildemount* (2020), p. 189 | Vazio Voraz | Esfera de 6 m, terreno difícil até 30 m, atração de objetos/criaturas, 5d10 força, Contido, pairar e aniquilação a 0 PV. |
+| *Explorer's Guide to Wildemount* (2020), p. 189–190 | Devastação Temporal | Ampulheta de 5.000 PO consumida, salvaguarda de Constituição, 10d12 necrótico e envelhecimento até 30 dias de vida restante, com as condições de encerramento específicas. |
+
+### Separação do catálogo
+
+A deduplicação agora usa três escopos: `5e-` para a edição 2014, `55-` para a edição 2024 e o texto da origem para cada registro `supp-`. Aliases dentro da mesma edição continuam podendo ser consolidados; uma magia homônima de outro livro ou outra edição deixa de ser eliminada como duplicata. Os pares de variantes explicitamente independentes continuam protegidos pelo conjunto `independentSpellVariantIds`.
+
+**Estado desta rodada:** regras incorporadas à branch de trabalho; CI Android ainda pendente. O restante do inventário suplementar e das variantes históricas continua aberto.
+
+Fontes de cotejo: [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); *Xanathar's Guide to Everything*, pp. 160 e 163; *Tasha's Cauldron of Everything*, p. 106; *Explorer's Guide to Wildemount*, pp. 189–190.
