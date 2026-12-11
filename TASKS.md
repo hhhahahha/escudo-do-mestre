@@ -744,7 +744,7 @@ Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-de
 - [x] Corrigir a progressão de Eterealidade: até três criaturas voluntárias no total por nível de espaço acima do 7º, contando o conjurador.
 - [x] Completar a tabela de resultados de Teleporte, incluindo Contratempo (3d10 de força), Área Semelhante, Fora do Alvo e No Alvo.
 - [x] Completar Bola de Fogo Adiável com acúmulo por turno, interação com a esfera e progressão de dano-base em espaços superiores.
-- [x] Atualizar Espada de Mordenkainen 2024 para 4d12 + modificador de conjuração, alcance de 27 m, componente de 250 PO, ação bônus para mover e atacar e sem Concentração.
+- [x] Atualizar Espada de Mordenkainen 2024 para 4d12 + modificador de conjuração, alcance de 27 m, componente de 250 PO, ação bônus para mover e atacar e Concentração até 1 minuto.
 - [x] Adicionar Inverter a Gravidade 2024 (ID 55-inverter-gravidade), ausente na biblioteca 5.5e, com cilindro, salvaguarda e retorno da queda.
 - [x] Executar auditoria estática do projeto (etapa “Extrair e auditar EDM2.0” passou nos workflows #822 e #823), conferir a unicidade do novo ID `55-inverter-gravidade` e revisar o diff; remover a declaração duplicada da correção de Jaula de Força.
 - [x] Confirmar compilação Android, assinatura do APK e empacotamento do projeto-fonte: workflows #822 (push) e #823 (pull_request) concluíram com sucesso, incluindo construção do APK assinado, verificação da assinatura e salvamento dos artefatos.
@@ -994,3 +994,16 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Mordenkainen’s Sword”: https:
 Fonte oficial: D&D Beyond Basic Rules 2014, “Divine Word”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells. A ficha 2024 foi preservada conforme Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** correção gravada no commit `403a825`; assertions CI gravadas no commit `d9d8d71`. Build deste head pendente.
+
+
+## Correção mecânica — Espada de Mordenkainen 2024 (11 de dezembro de 2026)
+
+- [x] Reabrir a ficha individual de *Mordenkainen's Sword* 2024 e comparar com o resumo da magia.
+- [x] Corrigir a duração da ficha: **Concentração, até 1 minuto**. O resumo anterior estava incorreto ao afirmar que a magia não exigia Concentração.
+- [x] Manter o dano de 4d12 + modificador de conjuração, alcance de 27 m, componente de espada em miniatura de 250+ PO, ataque inicial e repetição/movimento com Ação Bônus.
+- [x] Adicionar assertion CI para exigir a Concentração e bloquear a redação antiga.
+- [ ] Confirmar a conclusão dos workflows Android para o head atualizado, incluindo compilação, assinatura, verificação e empacotamento.
+
+Fonte de referência: D&D Beyond, ficha individual “Mordenkainen's Sword” (Player's Handbook 2024), https://www.dndbeyond.com/spells/2619118-mordenkainens-sword. A página resumida das Basic Rules 2024 omite o marcador de Concentração na linha de duração; a ficha individual o identifica explicitamente.
+
+**Estado do código:** correção gravada no commit `847a338`; assertion CI no commit `b2078fd`. O APK do head atualizado ainda está pendente.
