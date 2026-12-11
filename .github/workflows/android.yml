@@ -354,7 +354,7 @@ jobs:
           grep -Fq '"supp-frhof-holystarofmystra" -> copy(' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra sem revisão mecânica"; exit 1; }
           grep -Fq '4d10 + seu modificador de habilidade de conjuração' "$SPELLS" || { echo "::error::Dano de Estrela Sagrada de Mystra ausente"; exit 1; }
           grep -Fq 'Cobertura de Três Quartos' "$SPELLS" || { echo "::error::Defesa de Estrela Sagrada de Mystra ausente"; exit 1; }
-          grep -Fq 'rebater a magia de volta ao conjurador' "$SPELLS" || { echo "::error::Reação de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq 'refletir a magia contra o conjurador original' "$SPELLS" || { echo "::error::Reação de Estrela Sagrada de Mystra ausente"; exit 1; }
           grep -Fq '"supp-au-illusorydragon" -> copy(' "$SPELLS" || { echo "::error::Dragão Ilusório 2024 sem regras completas"; exit 1; }
           grep -Fq 'três falhas fazem a criatura virar pedra permanentemente' "$SPELLS" || { echo "::error::Petrificação de Prismatic Spray 2014 ausente"; exit 1; }
           grep -Fq 'um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Banimento aleatório de Plane Shift 2014 ausente"; exit 1; }
