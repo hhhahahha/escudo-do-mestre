@@ -4,7 +4,7 @@ name: Build EDM2.0 APK
 on:
   workflow_dispatch:
   pull_request:
-    branches: [main, fix/spell-library-content-audit-2026-12-09]
+    branches: [main, fix/spell-library-content-audit-2026-12-09, validation/supplement-audit-current-2026-12-09]
   push:
     branches: [main, 'integration/**', 'validation/**']
 
@@ -196,6 +196,165 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq '"supp-xge-crownofstars" -> copy(' "$SPELLS" || { echo "::error::Regras de Coroa Estelar ausentes"; exit 1; }
+          grep -Fq '4d12 de dano radiante por acerto' "$SPELLS" || { echo "::error::Dano de Coroa Estelar incorreto"; exit 1; }
+          grep -Fq '"supp-xge-powerwordpain" -> copy(' "$SPELLS" || { echo "::error::Regras de Palavra de Poder: Dor ausentes"; exit 1; }
+          grep -Fq '100 PV ou menos sofre dor incapacitante' "$SPELLS" || { echo "::error::Limite de PV de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"supp-xge-templeofthegods" -> copy(' "$SPELLS" || { echo "::error::Regras de Templo dos Deuses ausentes"; exit 1; }
+          grep -Fq 'símbolo sagrado no valor mínimo de 5 PO' "$SPELLS" || { echo "::error::Componente de Templo dos Deuses incompleto"; exit 1; }
+          grep -Fq '"supp-xge-whirlwind" -> copy(' "$SPELLS" || { echo "::error::Regras de Redemoinho ausentes"; exit 1; }
+          grep -Fq '10d6 de dano contundente' "$SPELLS" || { echo "::error::Dano de Redemoinho incorreto"; exit 1; }
+          grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override da tabela de Teleporte 2024 ausente"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada Arcana 2024 deve exigir Concentração"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 hora"' "$SPELLS" || { echo "::error::Gaiola de Força 2024 deve exigir Concentração"; exit 1; }
+          grep -Fq 'círculo permanente ou objeto vinculado, 01–00 no alvo' "$SPELLS" || { echo "::error::Resultado de círculo/objeto vinculado de Teleporte ausente"; exit 1; }
+          grep -Fq '01–05 contratempo, 06–13 área similar, 14–24 fora do alvo, 25–00 no alvo' "$SPELLS" || { echo "::error::Tabela para destino muito familiar de Teleporte incompleta"; exit 1; }
+          grep -Fq '01–43, 44–53, 54–73, 74–00' "$SPELLS" || { echo "::error::Tabela de destino visto uma vez de Teleporte incompleta"; exit 1; }
+          grep -Fq '2d12 milhas em direção aleatória, determinada por 1d8' "$SPELLS" || { echo "::error::Regra de desvio de Teleporte incompleta"; exit 1; }
+          grep -Fq 'cada criatura transportada ou o objeto sofre 3d10 de dano de força' "$SPELLS" || { echo "::error::Dano de contratempo de Teleporte ausente"; exit 1; }
+          # Auditoria mecânica de magias adicionais de 7º círculo 2024 — lote 5.
+          grep -Fq '"55-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Override de Ressurreição 2024 ausente"; exit 1; }
+          grep -Fq 'a penalidade diminui em 1 até chegar a 0' "$SPELLS" || { echo "::error::Penalidade progressiva de Ressurreição ausente"; exit 1; }
+          grep -Fq '365 dias ou mais' "$SPELLS" || { echo "::error::Custo de conjuração de Ressurreição após 365 dias ausente"; exit 1; }
+          grep -Fq '"55-sequestro" -> copy(' "$SPELLS" || { echo "::error::Override de Refugiar ausente"; exit 1; }
+          grep -Fq 'não envelhece e não precisa de alimento, água ou ar' "$SPELLS" || { echo "::error::Suspensão vital de Refugiar incompleta"; exit 1; }
+          grep -Fq '"55-eterealidade" -> copy(' "$SPELLS" || { echo "::error::Override de Eterealidade 2024 ausente"; exit 1; }
+          grep -Fq 'não faça fronteira com ele' "$SPELLS" || { echo "::error::Limite planar de Eterealidade ausente"; exit 1; }
+          grep -Fq '"55-mudanca-plano" -> copy(' "$SPELLS" || { echo "::error::Override de Transição Planar 2024 ausente"; exit 1; }
+          grep -Fq 'até oito criaturas voluntárias que deem as mãos em círculo' "$SPELLS" || { echo "::error::Limite de alvos de Transição Planar incompleto"; exit 1; }
+          grep -Fq '"55-esguicho-prismatico" -> copy(' "$SPELLS" || { echo "::error::Override de Rajada Prismática 2024 ausente"; exit 1; }
+          grep -Fq 'três sucessos encerram a condição, três falhas o deixam Petrificado' "$SPELLS" || { echo "::error::Raio índigo de Rajada Prismática incompleto"; exit 1; }
+          grep -Fq 'o alvo é teletransportado para outro plano escolhido pelo Mestre' "$SPELLS" || { echo "::error::Raio violeta de Rajada Prismática incompleto"; exit 1; }
+          grep -Fq '"55-dedo-morte" -> copy(' "$SPELLS" || { echo "::error::Override de Dedo da Morte 2024 ausente"; exit 1; }
+          grep -Fq '7d8 + 30 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Dedo da Morte incorreto"; exit 1; }
+          grep -Fq 'ergue-se como Zumbi no início do seu próximo turno' "$SPELLS" || { echo "::error::Zumbi de Dedo da Morte ausente"; exit 1; }
+          grep -Fq '"55-tempestade-fogo" -> copy(' "$SPELLS" || { echo "::error::Override de Tempestade de Fogo 2024 ausente"; exit 1; }
+          grep -Fq '7d10 de dano de fogo' "$SPELLS" || { echo "::error::Dano de Tempestade de Fogo incorreto"; exit 1; }
+          grep -Fq '"55-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter Gravidade 2024 ausente"; exit 1; }
+          grep -Fq 'Cilindro de 15 m de raio e 30 m de altura' "$SPELLS" || { echo "::error::Área de Inverter Gravidade incorreta"; exit 1; }
+          # Auditoria editorial do lote 6: cobertura PHB 2024 e Palavra Sagrada.
+          grep -Fq '"55-palavra-divina" -> copy(' "$SPELLS" || { echo "::error::Correção de Palavra Sagrada 2024 ausente"; exit 1; }
+          grep -Fq 'apenas se o alvo tiver 50 PV ou menos' "$SPELLS" || { echo "::error::Limite de PV de Palavra Sagrada ausente"; exit 1; }
+          grep -Fq 'Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores' "$SPELLS" || { echo "::error::Banimento planar de Palavra Sagrada incompleto"; exit 1; }
+          grep -Fq 'estatueta do alvo no valor mínimo de 5.000 PO' "$SPELLS" || { echo "::error::Componente de Aprisionamento 2024 incorreto"; exit 1; }
+          grep -Fq 'fica imune a esta magia por 24 horas' "$SPELLS" || { echo "::error::Imunidade após sucesso em Aprisionamento ausente"; exit 1; }
+          grep -Fq 'não pode ser localizado ou percebido por magias de Adivinhação' "$SPELLS" || { echo "::error::Proteções de Aprisionamento incompletas"; exit 1; }
+          grep -Fq 'gatilho observável para encerrar a magia' "$SPELLS" || { echo "::error::Gatilho de encerramento de Aprisionamento ausente"; exit 1; }
+          grep -Fq 'Dissipar Magia só encerra a prisão se for conjurada com espaço de 9º círculo' "$SPELLS" || { echo "::error::Regra de dissipação de Aprisionamento incompleta"; exit 1; }
+          grep -Fq 'Ao assumir cada forma, recebe PV temporários iguais aos PV da forma' "$SPELLS" || { echo "::error::PV temporários por transformação de Alterar Forma ausentes"; exit 1; }
+          grep -Fq 'Objeto em criatura: a criatura pode ter tamanho igual ou menor que o objeto e ND 9 ou inferior' "$SPELLS" || { echo "::error::Limites de objeto em criatura de Polimorfia Total ausentes"; exit 1; }
+          grep -Fq 'A muralha é opaca, tem CA 10 e emite Luz Plena a 30 m' "$SPELLS" || { echo "::error::Propriedades básicas de Muralha Prismática incompletas"; exit 1; }
+          grep -Fq 'Dissipar Magia só pode afetar a camada violeta' "$SPELLS" || { echo "::error::Interação de Muralha Prismática com Dissipar Magia ausente"; exit 1; }
+          grep -Fq 'Você distribui até 700 PV de cura' "$SPELLS" || { echo "::error::Reserva de cura de Cura Completa em Massa incorreta"; exit 1; }
+          grep -Fq 'criaturas que possa ver no alcance' "$SPELLS" || { echo "::error::Seleção de alvos de Cura Completa em Massa incompleta"; exit 1; }
+          grep -Fq 'para cada alvo: uma jacinta de pelo menos 1.000 PO e uma barra de prata de pelo menos 100 PO; todos consumidos' "$SPELLS" || { echo "::error::Componentes de Projeção Astral 2024 incompletos"; exit 1; }
+          grep -Fq 'A magia termina imediatamente se você já estiver no Plano Astral' "$SPELLS" || { echo "::error::Condição inicial de Projeção Astral ausente"; exit 1; }
+          grep -Fq 'O alvo voluntário tem Vantagem em todos os Testes de D20' "$SPELLS" || { echo "::error::Efeito de Sexto Sentido 2024 incorreto"; exit 1; }
+          grep -Fq 'Uma criatura na área de mais de uma esfera é afetada apenas uma vez' "$SPELLS" || { echo "::error::Sobreposição de Chuva de Meteoros 2024 incorreta"; exit 1; }
+          grep -Fq 'um objeto vestido ou carregado por outra pessoa' "$SPELLS" || { echo "::error::Condição de término de Parar o Tempo incompleta"; exit 1; }
+          grep -Fq 'ela aparece em um espaço desocupado à sua escolha a até 3 m de você' "$SPELLS" || { echo "::error::Criação de novo corpo em Ressurreição Verdadeira incompleta"; exit 1; }
+          grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
+          grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
+          grep -Fq 'englishName = "Power Word Fortify"' "$SPELLS" || { echo "::error::Nome inglês de Power Word Fortify ausente"; exit 1; }
+          grep -Fq 'source = "Player' "$SPELLS" && grep -Fq 'Handbook (2024)"' "$SPELLS" || { echo "::error::Fonte de Power Word Fortify incorreta"; exit 1; }
+          grep -Fq '120 pontos de vida temporários' "$SPELLS" || { echo "::error::Reserva de PV temporários de Power Word Fortify incorreta"; exit 1; }
+          grep -Fq 'até seis criaturas que possa ver dentro do alcance' "$SPELLS" || { echo "::error::Limite de alvos de Power Word Fortify incorreto"; exit 1; }
+          # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
+          grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
+          grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
+          grep -Fq 'mover a espada até 9 m' "$SPELLS" || { echo "::error::Movimento de Espada Arcana 2024 incorreto"; exit 1; }
+          grep -Fq 'O dano-base aumenta em 1d6 por nível do espaço acima do 7º' "$SPELLS" || { echo "::error::Progressão de Bola de Fogo Retardada 2024 ausente"; exit 1; }
+          grep -Fq 'Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido' "$SPELLS" || { echo "::error::Explosão por colisão de Bola de Fogo Retardada ausente"; exit 1; }
+          grep -Fq '55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Override de Gaiola de Força 2024 ausente"; exit 1; }
+          grep -Fq 'A prisão também se estende ao Plano Etéreo e bloqueia viagem etérea' "$SPELLS" || { echo "::error::Regra etérea de Gaiola de Força ausente"; exit 1; }
+          grep -Fq 'A magia não pode ser dissipada por Dissipar Magia' "$SPELLS" || { echo "::error::Imunidade a Dissipar Magia de Gaiola de Força ausente"; exit 1; }
+          grep -Fq '50 cubos contíguos de 3 m de lado' "$SPELLS" || { echo "::error::Planta da Mansão Magnífica incompleta"; exit 1; }
+          grep -Fq 'Cem servos quase transparentes' "$SPELLS" || { echo "::error::Servos da Mansão Magnífica ausentes"; exit 1; }
+          grep -Fq 'uma pilha de gelo ou neve do mesmo tamanho' "$SPELLS" || { echo "::error::Material de criação do Simulacro incompleto"; exit 1; }
+          grep -Fq 'movê-la até 18 m e fazê-la gesticular' "$SPELLS" || { echo "::error::Controle de Projetar Imagem incompleto"; exit 1; }
+          grep -Fq 'teste de Sabedoria (Percepção) contra a CD das suas magias' "$SPELLS" || { echo "::error::Detecção do glifo de Símbolo incompleta"; exit 1; }
+          grep -Fq 'deve mover-se pelo menos 9 m para longe do glifo' "$SPELLS" || { echo "::error::Efeito Medo de Símbolo incompleto"; exit 1; }
+          # Auditoria mecânica de magias de 8º círculo 2024 — lote 1.
+          grep -Fq 's("55-formas-animais","Formas Animais",8,"Transmutação","1 ação","9 m","V, S","24 horas","Druida"' "$SPELLS" || { echo "::error::Metadados de Formas Animais 2024 incorretos"; exit 1; }
+          grep -Fq 'PV Temporários iguais aos PV da Besta' "$SPELLS" || { echo "::error::Pontos de vida temporários de Formas Animais ausentes"; exit 1; }
+          grep -Fq 'mantém tipo de criatura, PV, Dados de Vida, tendência' "$SPELLS" || { echo "::error::Estatísticas preservadas em Formas Animais incompletas"; exit 1; }
+          grep -Fq 'Ação Mágica para transformar os alvos novamente' "$SPELLS" || { echo "::error::Transformação posterior de Formas Animais ausente"; exit 1; }
+          grep -Fq 'ninguém pode conjurar magias, realizar uma Ação Mágica ou criar outros efeitos mágicos' "$SPELLS" || { echo "::error::Supressão de magia em Campo Antimagia incompleta"; exit 1; }
+          grep -Fq 'Dissipar Magia não afeta a aura' "$SPELLS" || { echo "::error::Interação de Campo Antimagia com Dissipar Magia ausente"; exit 1; }
+          grep -Fq 's("55-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (uma mistura de vinagre e mel)"' "$SPELLS" || { echo "::error::Componente de Antipatia/Simpatia 2024 incorreto"; exit 1; }
+          grep -Fq 'criatura ou objeto Enorme ou menor' "$SPELLS" || { echo "::error::Limite de tamanho do alvo de Antipatia/Simpatia ausente"; exit 1; }
+          grep -Fq 'a até 36 m do alvo' "$SPELLS" || { echo "::error::Raio de ativação de Antipatia/Simpatia incorreto"; exit 1; }
+          grep -Fq 'não pode se afastar voluntariamente' "$SPELLS" || { echo "::error::Restrição de movimento de Simpatia ausente"; exit 1; }
+          grep -Fq 'recipiente selável de pelo menos 2.000 PO, grande o suficiente para conter a criatura' "$SPELLS" || { echo "::error::Recipiente de Clone 2024 incompleto"; exit 1; }
+          grep -Fq '1 polegada cúbica de sua carne' "$SPELLS" || { echo "::error::Alternativa de carne para Clone 2024 ausente"; exit 1; }
+          grep -Fq 'sua alma se transfere para ele se estiver livre e disposta a retornar' "$SPELLS" || { echo "::error::Transferência de alma de Clone 2024 ausente"; exit 1; }
+          grep -Fq 'Os restos mortais da criatura original, se houver, tornam-se inertes e não podem ser revividos' "$SPELLS" || { echo "::error::Regra do corpo original em Clone 2024 ausente"; exit 1; }
+          grep -Fq 'Cada nova condição leva 1d4 × 10 minutos para entrar em vigor' "$SPELLS" || { echo "::error::Tempo de mudança climática de Controlar o Clima 2024 ausente"; exit 1; }
+          grep -Fq 'ela termina antecipadamente se entrar em um recinto fechado' "$SPELLS" || { echo "::error::Restrição de ambiente interno de Controlar o Clima ausente"; exit 1; }
+          grep -Fq 'Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Proteção contra magia de informação em Limpar a Mente ausente"; exit 1; }
+          grep -Fq 'observá-lo remotamente ou controlar sua mente' "$SPELLS" || { echo "::error::Proteção contra observação e controle mental de Limpar a Mente ausente"; exit 1; }
+          # Auditoria mecânica de magias restantes de 8º círculo 2024 — lote 2.
+          grep -Fq '"55-enfraquecer-intelecto" to ("Befuddlement" to "Suplício")' "$SPELLS" || { echo "::error::Alias PT-BR de Befuddlement não normalizado"; exit 1; }
+          grep -Fq '"55-enfraquecer-intelecto", "55-embotamento" -> copy(' "$SPELLS" || { echo "::error::Registros de Befuddlement sem regra unificada"; exit 1; }
+          grep -Fq 'uma argola de chaves sem chaves' "$SPELLS" || { echo "::error::Componente de Befuddlement incorreto"; exit 1; }
+          grep -Fq '12d6 de dano radiante' "$SPELLS" || { echo "::error::Dano de Explosão Solar ausente"; exit 1; }
+          grep -Fq 'M (um pedaço de pedra solar)' "$SPELLS" || { echo "::error::Componente de Explosão Solar incorreto"; exit 1; }
+          grep -Fq '"55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar" -> copy(' "$SPELLS" || { echo "::error::Registros de Palavra de Poder: Atordoar sem regra unificada"; exit 1; }
+          grep -Fq 'criatura Atordoada repete o teste ao final de cada um dos seus turnos' "$SPELLS" || { echo "::error::Salvaguarda de Palavra de Poder: Atordoar incompleta"; exit 1; }
+          grep -Fq '"55-labirinto" -> copy(' "$SPELLS" || { echo "::error::Correção de Labirinto ausente"; exit 1; }
+          grep -Fq 'savingThrow = null' "$SPELLS" || { echo "::error::Teste de Labirinto classificado incorretamente como salvaguarda"; exit 1; }
+          grep -Fq 'teste de Inteligência (Investigação) CD 20' "$SPELLS" || { echo "::error::Teste de fuga de Labirinto ausente"; exit 1; }
+          grep -Fq '"55-semiplano" -> copy(' "$SPELLS" || { echo "::error::Correção de Semiplano ausente"; exit 1; }
+          grep -Fq 'surgem Caídas nos espaços desocupados mais próximos do antigo local da porta' "$SPELLS" || { echo "::error::Regra de expulsão de Semiplano incompleta"; exit 1; }
+          grep -Fq '"55-tsunami" -> copy(' "$SPELLS" || { echo "::error::Correção de Tsunami 2024 ausente"; exit 1; }
+          grep -Fq 'range = "1,6 km"' "$SPELLS" || { echo "::error::Alcance de Tsunami 2024 incorreto"; exit 1; }
+          grep -Fq 'duration = "6 rodadas"' "$SPELLS" || { echo "::error::Duração de Tsunami 2024 incorreta"; exit 1; }
+          grep -Fq 'Força (Atletismo) contra a CD das suas magias' "$SPELLS" || { echo "::error::Regra de natação de Tsunami 2024 ausente"; exit 1; }
+          grep -Fq 'id = "55-telepatia"' "$SPELLS" || { echo "::error::Telepatia 2024 não cadastrada"; exit 1; }
+          grep -Fq 'englishName = "Telepathy"' "$SPELLS" || { echo "::error::Nome inglês de Telepatia ausente"; exit 1; }
+          grep -Fq 'range = "Ilimitado"' "$SPELLS" || { echo "::error::Alcance de Telepatia incorreto"; exit 1; }
+          grep -Fq 'um par de anéis de prata vinculados' "$SPELLS" || { echo "::error::Componente material de Telepatia ausente"; exit 1; }
+          grep -Fq 'a magia termina se você ou o alvo deixar esse plano' "$SPELLS" || { echo "::error::Limite planar de Telepatia ausente"; exit 1; }
+          grep -Fq 'Ao final de cada período de 30 dias, o alvo repete o teste' "$SPELLS" || { echo "::error::Repetição de salvaguarda de Befuddlement a cada 30 dias ausente"; exit 1; }
+          grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
+          grep -Fq 'sp("55-terremoto","Terremoto",8' "$SPELLS" || { echo "::error::Terremoto 2024 ausente"; exit 1; }
+          grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
+          grep -Fq 's("55-aura-sagrada","Aura Sagrada",8' "$SPELLS" || { echo "::error::Aura Sagrada 2024 ausente"; exit 1; }
+          grep -Fq 's("55-nuvem-incendiaria", "Nuvem Incendiária", 8' "$SPELLS" || { echo "::error::Nuvem Incendiária 2024 ausente"; exit 1; }
+          # Auditoria individual — rechecagem do PHB 2024, lote 4.
+          grep -Fq 'As propriedades mágicas de itens mágicos não funcionam dentro da emanação nem em qualquer coisa dentro dela.' "$SPELLS" || { echo "::error::Campo Antimagia não suprime as propriedades de itens mágicos"; exit 1; }
+          grep -Fq 'Quando alterar uma condição, consulte a tabela correspondente e mude o estágio atual em apenas um nível, para cima ou para baixo.' "$SPELLS" || { echo "::error::Progressão por estágios de Controlar o Clima ausente"; exit 1; }
+          grep -Fq 'Precipitação: 1 claro; 2 nuvens leves; 3 céu encoberto ou neblina ao nível do solo; 4 chuva, granizo ou neve; 5 chuva torrencial, granizo intenso ou nevasca.' "$SPELLS" || { echo "::error::Tabela de precipitação de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Temperatura: 1 onda de calor; 2 quente; 3 morno; 4 fresco; 5 frio; 6 congelante.' "$SPELLS" || { echo "::error::Tabela de temperatura de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Vento: 1 calmo; 2 moderado; 3 forte; 4 vendaval; 5 tempestade.' "$SPELLS" || { echo "::error::Tabela de vento de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Ao alterar o vento, você também pode mudar sua direção.' "$SPELLS" || { echo "::error::Alteração de direção do vento ausente em Controlar o Clima"; exit 1; }
+          grep -Fq 'save="Constituição; quando um Corruptor ou Morto-vivo acerta uma criatura protegida com ataque corpo a corpo, deve ser bem-sucedido ou fica Cego até o fim do próximo turno."' "$SPELLS" || { echo "::error::Teste de resistência de Aura Sagrada não estruturado"; exit 1; }
+          grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
+          grep -Fq 'Sempre que sofrer dano, repete o teste de resistência, encerrando a magia em sucesso.' "$SPELLS" || { echo "::error::Repetição de salvaguarda de Dominar Monstro ausente"; exit 1; }
+          grep -Fq '1d6 fissuras em locais escolhidos por você' "$SPELLS" || { echo "::error::Fissuras de Terremoto 2024 incompletas"; exit 1; }
+          grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
+          grep -Fq 'substituir o resultado do d20 por 15' "$SPELLS" || { echo "::error::Efeito de Loquacidade 2024 incompleto"; exit 1; }
+          grep -Fq 'Cada criatura só faz esse teste uma vez por turno.' "$SPELLS" || { echo "::error::Limite de salvaguarda por turno de Nuvem Incendiária ausente"; exit 1; }
+          # Auditoria mecânica de magias de 8º círculo 2024 em suplementos — lote 3.
+          grep -Fq '"supp-au-entrancingmirrors" -> copy(' "$SPELLS" || { echo "::error::Espelhos Fascinantes sem revisão mecânica"; exit 1; }
+          grep -Fq '7d6 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Espelhos Fascinantes ausente"; exit 1; }
+          grep -Fq 'um fragmento de espelho' "$SPELLS" || { echo "::error::Componente de Espelhos Fascinantes ausente"; exit 1; }
+          grep -Fq '"supp-au-ironbody" -> copy(' "$SPELLS" || { echo "::error::Corpo de Ferro sem revisão mecânica"; exit 1; }
+          grep -Fq 'pó de diamante no valor de pelo menos 250 PO, consumido pela magia' "$SPELLS" || { echo "::error::Componente de Corpo de Ferro incorreto"; exit 1; }
+          grep -Fq 'o nível de Exaustão do alvo não pode aumentar' "$SPELLS" || { echo "::error::Regra de Exaustão de Corpo de Ferro ausente"; exit 1; }
+          grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS" || { echo "::error::Anel Relampejante sem revisão mecânica"; exit 1; }
+          grep -Fq 'V, S, M (um pouco de pelo e um anel de vidro)' "$SPELLS" || { echo "::error::Componente de Anel Relampejante incorreto"; exit 1; }
+          grep -Fq 'e, sempre que uma criatura entra na emanação ou termina o turno nela' "$SPELLS" || { echo "::error::Gatilhos da emanação de Anel Relampejante incompletos"; exit 1; }
+          grep -Fq 'fica Surda por 1 minuto' "$SPELLS" || { echo "::error::Condição Surdo de Anel Relampejante ausente"; exit 1; }
+          grep -Fq 'Linha de 18 m de comprimento e 1,5 m de largura' "$SPELLS" || { echo "::error::Linha de Anel Relampejante incompleta"; exit 1; }
+          grep -Fq '"supp-au-momentofprescience" -> copy(' "$SPELLS" || { echo "::error::Momento de Presciência sem revisão mecânica"; exit 1; }
+          grep -Fq 'quando você falha em um Teste D20 ou quando uma criatura acerta você com uma jogada de ataque' "$SPELLS" || { echo "::error::Gatilho de Momento de Presciência incompleto"; exit 1; }
+          grep -Fq 'transforma o resultado do d20 desse teste em 20' "$SPELLS" || { echo "::error::Efeito de Momento de Presciência incompleto"; exit 1; }
+          grep -Fq '"supp-frhof-holystarofmystra" -> copy(' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra sem revisão mecânica"; exit 1; }
+          grep -Fq '4d10 + seu modificador de habilidade de conjuração' "$SPELLS" || { echo "::error::Dano de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq 'Cobertura de Três Quartos' "$SPELLS" || { echo "::error::Defesa de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq 'rebater a magia de volta ao conjurador' "$SPELLS" || { echo "::error::Reação de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq '"supp-au-illusorydragon" -> copy(' "$SPELLS" || { echo "::error::Dragão Ilusório 2024 sem regras completas"; exit 1; }
           grep -Fq 'três falhas fazem a criatura virar pedra permanentemente' "$SPELLS" || { echo "::error::Petrificação de Prismatic Spray 2014 ausente"; exit 1; }
           grep -Fq 'um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Banimento aleatório de Plane Shift 2014 ausente"; exit 1; }
           grep -Fq 'o espaço que ocupa naquele momento' "$SPELLS" || { echo "::error::Retorno ao espaço correspondente de Etherealness 2014 ausente"; exit 1; }
@@ -475,8 +634,8 @@ jobs:
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante permaneceu: $spell_id"; exit 1; }
           done
           grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
-          grep -Fq 'água benta e diamantes no valor de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira incompleto"; exit 1; }
-          grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'diamantes no valor mínimo de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2024 incorreto"; exit 1; }
+          grep -Fq 'Se era Morto-Vivo, retorna à sua forma não-Morta-Viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva 2024 ausente"; exit 1; }
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
           grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
@@ -801,6 +960,18 @@ jobs:
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
+          grep -Fq 'A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior' "$SPELLS" || { echo "::error::Limite de saltos de Orbe Cromático 2024 ausente"; exit 1; }
+          grep -Fq 'o número máximo de saltos é igual ao nível do espaço gasto' "$SPELLS" || { echo "::error::Progressão de saltos de Orbe Cromático 2024 ausente"; exit 1; }
+          grep -Fq 'deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível de você pelo caminho mais seguro' "$SPELLS" || { echo "::error::Movimento reativo completo de Sussurros Dissonantes ausente"; exit 1; }
+          grep -Fq 'LibrarySpell("55-hex", "Hex", 1, "Encantamento"' "$SPELLS" || { echo "::error::Hex 2024 deve ser Encantamento"; exit 1; }
+          grep -Fq 'V, S, M (olho de newt petrificado)' "$SPELLS" || { echo "::error::Componente material específico de Hex 2024 ausente"; exit 1; }
+          grep -Fq 'Espaço de 2º círculo: concentração até 4 horas. Espaço de 3º ou 4º círculo: concentração até 8 horas.' "$SPELLS" || { echo "::error::Progressão completa de duração de Hex 2024 ausente"; exit 1; }
+          grep -Fq 'LibrarySpell("55-golpe-divino", "Destruição Divina", 1, "Evocação"' "$SPELLS" || { echo "::error::Destruição Divina 2024 deve ser Evocação"; exit 1; }
+          grep -Fq 'imediatamente após acertar um alvo com uma arma corpo a corpo ou um Golpe Desarmado' "$SPELLS" || { echo "::error::Gatilho de Destruição Divina 2024 ausente"; exit 1; }
+          grep -Fq '2d8 de dano radiante adicional; +1d8 se o alvo for um corruptor ou morto-vivo' "$SPELLS" || { echo "::error::Dano de Destruição Divina 2024 incorreto"; exit 1; }
+          grep -Fq 'LibrarySpell("55-golpe-divino", "Destruição Divina", 1, "Evocação", "1 ação bônus, imediatamente após acertar um alvo com uma arma corpo a corpo ou um Golpe Desarmado", "Pessoal", "V", "Instantânea", "Paladino"' "$SPELLS" || { echo "::error::Metadados e duração de Destruição Divina 2024 incorretos"; exit 1; }
+          grep -Fq 's("55-favor-divino"' "$SPELLS" || { echo "::error::Registro separado de Favor Divino 2024 ausente"; exit 1; }
+          if grep -Fq '"55-golpe-divino" -> copy(' "$SPELLS"; then echo "::error::Destruição Divina não deve ser sobrescrita pelo helper de Favor Divino"; exit 1; fi
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
           grep -Fq '"supp-ddb-astralflood" to ("Astral Flood" to "Inundação Astral")' "$SPELLS"
           grep -Fq '"5e-repreensao-infernal" -> copy(' "$SPELLS"

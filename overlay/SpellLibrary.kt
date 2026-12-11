@@ -1257,6 +1257,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas"),
     "55-estilhacar" to ("Shatter" to "Despedaçar"),
     "55-embotamento" to ("Befuddlement" to "Suplício"),
+    "55-enfraquecer-intelecto" to ("Befuddlement" to "Suplício"),
     "55-ferir" to ("Harm" to "Moléstia"),
     "5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
     "55-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
@@ -1415,6 +1416,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
+    "55-palavra-poder-fortalecer" to ("Power Word Fortify" to "Palavra de Poder: Fortalecer"),
     "55-palavra-de-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "55-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "5e-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
@@ -1623,11 +1625,15 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         mechanics = "Uma prisão imóvel e Invisível de força mágica surge ao redor da área escolhida. Escolha jaula (cubo de até 6 m de lado, barras de 1,3 cm espaçadas 1,3 cm) ou caixa sólida (cubo de até 3 m de lado). Criaturas completamente dentro ficam presas; as parcialmente dentro ou grandes demais são empurradas para fora até ficarem totalmente fora. Na caixa sólida, a barreira impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora; a jaula usa barras com intervalos. A criatura não pode sair por meios não mágicos. Para escapar por teletransporte ou viagem planar, faz teste de Carisma: em sucesso, pode sair; em falha, não sai e desperdiça a magia ou efeito. A prisão se estende ao Plano Etéreo e bloqueia viagem etérea. Dissipar Magia não a encerra."
     )
     "55-palavra-divina" -> copy(
-        savingThrow = "Carisma; falha aplica o efeito conforme os PV atuais. Celestiais, Elementais, Fadas e Corruptores que falhem também são enviados ao plano de origem.",
-        mechanics = "Cada criatura escolhida a até 9 m faz um teste de Carisma. Em falha, se tiver 0–20 PV, morre; com 21–30 PV, fica Cega, Surda e Atordoada por 1 hora; com 31–40 PV, fica Cega e Surda por 10 minutos; com 41–50 PV, fica Surda por 1 minuto. Criaturas com mais de 50 PV não sofrem esses efeitos. Independentemente dos PV, um Celestial, Elemental, Feérico ou Corruptor que falhe é enviado ao plano de origem e não pode retornar ao plano atual por 24 horas, salvo por Desejo."
+        savingThrow = "Carisma; sucesso: nenhum efeito. Em falha, aplica-se a tabela apenas se o alvo tiver 50 PV ou menos.",
+        mechanics = "Cada criatura escolhida no alcance faz um teste de resistência de Carisma. Em falha, um alvo com 41–50 PV fica Surdo por 1 minuto; com 31–40 PV, fica Cego e Surdo por 10 minutos; com 21–30 PV, fica Cego, Surdo e Atordoado por 1 hora; com 20 PV ou menos, morre. Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores que falhem são enviados ao plano de origem, caso ainda não estejam nele, e não podem retornar ao plano atual por 24 horas, salvo por Desejo."
+        areaOfEffect = "Qualquer número de criaturas escolhidas a até 9 m.",
     )
     "55-simbolo" -> copy(
-        mechanics = "Inscreva o glifo em uma superfície ou dentro de um objeto que possa ser fechado. Ele ocupa até 3 m de diâmetro; se estiver em um objeto, movê-lo mais de 3 m do local da conjuração quebra o glifo sem ativá-lo. O glifo é quase imperceptível e exige Percepção (Sabedoria) contra sua CD para ser notado. Defina o gatilho e as criaturas que o ativam ou ignoram (por exemplo, quem disser uma senha). Escolha um efeito: Morte (teste de Constituição; 10d10 necrótico, metade em sucesso); Discórdia (Sabedoria; em falha, discute por 1 minuto, sem comunicação significativa e com Desvantagem em ataques e testes de habilidade); Medo (Sabedoria; Amedrontado por 1 minuto e deve se afastar pelo menos 9 m em cada turno se puder); Dor (Constituição; Incapacitado por 1 minuto); Sono (Sabedoria; Inconsciente por 10 minutos, acorda se sofrer dano ou for sacudido com uma ação); ou Atordoamento (Sabedoria; Atordoado por 1 minuto). Quando ativado, o glifo brilha e preenche uma esfera de 18 m de raio com Penumbra por 10 minutos; afeta criaturas presentes, as que entram pela primeira vez em um turno e as que terminam o turno na área. Uma criatura só é afetada uma vez por turno. A magia termina depois desses 10 minutos."
+        mechanics = "Você inscreve um glifo nocivo em uma superfície ou dentro de um objeto que possa ser fechado. Se estiver em um objeto, ele precisa permanecer no lugar; se for movido mais de 3 m do ponto da conjuração, o glifo se rompe e a magia termina sem ser acionada. O glifo é quase imperceptível e exige um teste de Sabedoria (Percepção) contra a CD das suas magias para ser notado. Ao inscrevê-lo, defina o gatilho e escolha Morte, Discórdia, Medo, Dor, Sono ou Atordoamento. Gatilhos possíveis incluem tocar ou pisar no glifo, remover algo que o cobre, aproximar-se a uma distância definida, abrir o objeto ou ver o glifo. Você pode restringir quais tipos de criaturas o acionam e definir condições de exclusão, como uma senha. Quando acionado, o glifo brilha e preenche uma esfera de 18 m de raio com Luz Fraca por 10 minutos, após os quais a magia termina. Cada criatura na esfera quando o glifo é acionado é afetada; também é afetada ao entrar na esfera pela primeira vez em um turno ou terminar o turno nela, no máximo uma vez por turno. Morte: teste de Constituição, 10d10 necrótico em falha ou metade em sucesso. Discórdia: teste de Sabedoria; em falha, discute por 1 minuto, não consegue se comunicar significativamente e tem Desvantagem em jogadas de ataque e testes de atributo. Medo: teste de Sabedoria; em falha, fica Amedrontada por 1 minuto e deve mover-se pelo menos 9 m para longe do glifo em cada turno, se puder. Dor: teste de Constituição; em falha, fica Incapacitada por 1 minuto. Sono: teste de Sabedoria; em falha, fica Inconsciente por 10 minutos, até sofrer dano ou alguém gastar uma ação para sacudi-la. Atordoamento: teste de Sabedoria; em falha, fica Atordoada por 1 minuto."
+        areaOfEffect = "Glifo com até 3 m de diâmetro; ao ser acionado, esfera de 18 m de raio que emite Luz Fraca por 10 minutos.",
+        damageOrHealing = "Morte: 10d10 de dano necrótico, metade em sucesso.",
+        savingThrow = "Morte: Constituição; Discórdia: Sabedoria; Medo: Sabedoria; Dor: Constituição; Sono: Sabedoria; Atordoamento: Sabedoria.",
     )
     "55-miragem-arcana" -> copy(
         description = "Você faz uma área de terreno de até 1 milha quadrada parecer, soar, cheirar e até ser sentida pelo tato como outro tipo de terreno.",
@@ -1636,14 +1642,20 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     )
     "55-eterealidade" -> copy(
         higherLevels = "Para cada nível do espaço de magia acima do 7º, você pode escolher até três criaturas voluntárias no total, incluindo você. Todas devem estar a até 3 m de você quando a magia for conjurada."
+        duration = "Até 8 horas",
+        mechanics = "Você entra na Fronteira Etérea, região do Plano Etéreo que se sobrepõe ao plano atual, e permanece nela pela duração. Pode mover-se em qualquer direção; cada 30 cm de movimento para cima ou para baixo custa 60 cm de deslocamento. Você percebe o plano de origem em tons de cinza e não enxerga além de 18 m. Enquanto estiver no Plano Etéreo, só pode afetar e ser afetado por criaturas, objetos e efeitos que também estejam nele; criaturas fora dele não podem perceber nem interagir com você, salvo se uma característica permitir. Quando a magia termina, retorna ao espaço correspondente no plano de origem; se estiver ocupado, surge no espaço desocupado mais próximo e sofre dano de força igual ao dobro da distância percorrida em metros. A magia termina imediatamente se conjurada enquanto você estiver no Plano Etéreo ou em um plano que não faça fronteira com ele.",
     )
     "55-teletransporte" -> copy(
         damageOrHealing = "Contratempo: 3d10 de dano de força para cada criatura transportada ou para o objeto-alvo.",
         mechanics = "Transporte você e até oito criaturas voluntárias que possa ver a até 3 m, ou um único objeto visível Grande ou menor que não esteja sendo segurado ou carregado por uma criatura não voluntária. O destino escolhido deve ser conhecido e estar no mesmo plano de existência. O Mestre rola 1d100 e consulta a tabela conforme a familiaridade: Círculo permanente (01–00 no alvo): um círculo de teletransporte permanente cuja sequência de sigilos você conhece; Objeto vinculado (01–00 no alvo): você possui um objeto retirado do destino desejado nos últimos seis meses; Muito familiar (01–05 contratempo, 06–13 área semelhante, 14–24 fora do alvo, 25–00 no alvo): local visitado muitas vezes, estudado cuidadosamente ou que você consegue ver ao conjurar; Visto casualmente (01–33 contratempo, 34–43 área semelhante, 44–53 fora do alvo, 54–00 no alvo): local visto mais de uma vez, mas com o qual não tem familiaridade; Visto uma vez ou descrito (01–43 contratempo, 44–53 área semelhante, 54–73 fora do alvo, 74–00 no alvo): local visto uma única vez, inclusive por magia, ou conhecido pela descrição de outra pessoa, como em um mapa; Destino falso (01–50 contratempo, 51–00 área semelhante): local que não existe, por exemplo, um esconderijo visto por meio de uma ilusão. Em contratempo, cada criatura transportada ou o objeto-alvo sofre 3d10 de dano de força; depois, o Mestre rola novamente na tabela para determinar o destino, e novos contratempos podem ocorrer, causando dano adicional. Em área semelhante, o grupo ou objeto aparece no local mais próximo que seja visual ou tematicamente parecido com o destino. Fora do alvo, aparece a 2d12 milhas do destino, em direção aleatória: 1 leste, 2 sudeste, 3 sul, 4 sudoeste, 5 oeste, 6 noroeste, 7 norte ou 8 nordeste. No alvo, aparece exatamente no destino escolhido."
+        areaOfEffect = "Você e até oito criaturas voluntárias visíveis a até 3 m, ou um único objeto visível Grande ou menor que não esteja sendo segurado ou carregado por uma criatura não voluntária.",
     )
-    "55-bola-fogo-adiavel" -> copy(
-        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
-        mechanics = "Um raio amarelo se concentra em uma esfera luminosa no ponto escolhido. A esfera começa com 12d6 de dano de fogo e acumula +1d6 ao final de cada um dos seus turnos enquanto você mantiver a Concentração. Quando a magia termina, explode em uma esfera de 6 m de raio; cada criatura na área faz teste de Destreza e sofre o dano acumulado em falha ou metade em sucesso. Uma criatura que toque a esfera antes da explosão faz teste de Destreza: em falha, a magia termina e explode; em sucesso, pode arremessar a esfera até 12 m. Se a esfera arremessada entrar no espaço de uma criatura ou colidir com objeto sólido, explode. Objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar."
+    "55-bola-fogo-retardada", "55-bola-fogo-adiavel" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio",
+        damageOrHealing = "12d6 de dano de fogo inicial; +1d6 no final de cada turno seu enquanto a magia não terminar.",
+        savingThrow = "Destreza; falha: dano de fogo acumulado total. Sucesso: metade do dano.",
+        mechanics = "Um raio amarelo se condensa em uma conta brilhante no ponto escolhido. Quando a magia termina, a conta explode e cada criatura na esfera faz o teste de Destreza. Se uma criatura tocar a conta antes do fim da magia, faz o teste: em falha, a magia termina e a conta explode; em sucesso, ela pode arremessar a conta até 12 m. Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido, a magia termina e a conta explode. Objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar.",
+        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º."
     )
     "55-espada-arcana" -> copy(
         name = "Espada de Mordenkainen",
@@ -1666,6 +1678,86 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         higherLevels = "Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor.",
         mechanics = "Você invoca um Celestial de ND 4 ou menor em um espaço desocupado que possa ver dentro do alcance. Ele desaparece ao chegar a 0 PV ou quando a magia termina. O Celestial é amigável a você e aos seus companheiros. Role iniciativa para ele: possui seus próprios turnos e obedece a comandos verbais que não violem seu alinhamento, sem exigir ação sua. Se não receber comandos, defende-se de criaturas hostis, mas não realiza outras ações. O Mestre possui as estatísticas do Celestial."
     )
+
+    "55-mansao-magnifica" -> copy(
+        mechanics = "Você conjura uma porta cintilante de 1,5 m de largura por 3 m de altura que leva a uma morada extradimensional. Você e as criaturas designadas no momento da conjuração podem entrar enquanto a porta estiver aberta. Se estiver a até 9 m dela, você pode abri-la ou fechá-la sem gastar uma ação; fechada, fica imperceptível. Além de um amplo vestíbulo há numerosas câmaras, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos contíguos de 3 m de lado; o local é mobiliado e decorado como desejar e contém comida para um banquete de nove pratos para até 100 pessoas. Móveis e objetos criados pela magia se desfazem em fumaça se removidos. Cem servos quase transparentes, invulneráveis e obedientes atendem os visitantes; podem executar tarefas comuns, mas não atacar nem causar dano diretamente e não podem sair da morada. Quando a magia termina, criaturas e objetos ainda dentro são expulsos para espaços desocupados mais próximos da entrada."
+    )
+    "55-projetar-imagem" -> copy(
+        mechanics = "A cópia ilusória pode surgir em qualquer local dentro do alcance que você já tenha visto, mesmo que haja obstáculos entre você e o local. Ela parece e soa como você, mas é intangível; se sofrer qualquer dano, desaparece e a magia termina. Você pode ver pelos olhos e ouvir pelos ouvidos da imagem como se estivesse no espaço dela. Com uma Ação Mágica, pode movê-la até 18 m e fazê-la gesticular, falar e se comportar como escolher, imitando perfeitamente seus maneirismos. A interação física revela a ilusão, pois objetos e criaturas atravessam sua forma. Uma criatura pode usar a ação Estudar e fazer um teste de Inteligência (Investigação) contra a CD das suas magias para discerni-la; quem perceber a ilusão pode ver através dela e ouve os sons que ela produz como ocos."
+    )
+    "55-simulacro" -> copy(
+        mechanics = "A criatura copiada deve ser uma Besta ou um Humanoide que permaneça a até 3 m de você durante toda a conjuração. Para concluir, toque a criatura e uma pilha de gelo ou neve do mesmo tamanho; a pilha se transforma no simulacro. Ele usa as estatísticas da criatura no momento da conjuração, mas é um Constructo, tem metade dos PV máximos e não pode conjurar esta magia. É Amigável a você e às criaturas que designar, obedece seus comandos e age no seu turno. Não pode ganhar níveis nem realizar Descansos Curtos ou Longos. A única forma de recuperar PV é repará-lo durante um Descanso Longo seu, gastando componentes no valor de 100 PO por PV recuperado; ele precisa permanecer a até 1,5 m de você durante o reparo. Ao chegar a 0 PV, volta a ser neve e derrete. Se você conjurar esta magia novamente, qualquer simulacro criado por você com ela é destruído instantaneamente."
+    )
+    "55-ressurreicao" -> copy(
+        damageOrHealing = "O alvo retorna com todos os Pontos de Vida.",
+        mechanics = "Ressuscita uma criatura morta há no máximo 100 anos, que não tenha morrido de velhice nem fosse Morto-vivo ao morrer. Neutraliza venenos que a afetavam no momento da morte, fecha feridas mortais e restaura partes do corpo ausentes. O retorno impõe –4 em testes de D20; após cada Descanso Longo, a penalidade diminui em 1 até chegar a 0. Se a criatura estava morta há 365 dias ou mais, você não pode conjurar magias novamente até concluir um Descanso Longo e tem Desvantagem em testes de D20 nesse período."
+    )
+    "55-sequestro" -> copy(
+        duration = "Até ser dissipada",
+        components = "V, S, M (pó de gemas no valor mínimo de 5.000 PO, consumido)",
+        mechanics = "Ao tocar um objeto ou uma criatura voluntária, você o coloca em animação suspensa. O alvo recebe a condição Invisível e não pode ser alvo de magias de Adivinhação, detectado por magia nem observado remotamente por meios mágicos. Se for uma criatura, também fica Inconsciente, não envelhece e não precisa de alimento, água ou ar. Você pode definir uma condição para encerrar a magia antecipadamente; ela deve ocorrer ou ser visível a até 1,6 km do alvo. A magia também termina se o alvo sofrer qualquer dano."
+    )
+    "55-mudanca-plano" -> copy(
+        areaOfEffect = "Você e até oito criaturas voluntárias que deem as mãos em círculo.",
+        mechanics = "Você e até oito criaturas voluntárias que deem as mãos em círculo são transportados para outro plano de existência. Você pode indicar o destino em termos gerais, como uma cidade ou palácio em determinado plano; o Mestre determina o ponto exato, que pode ser no destino ou próximo dele. Alternativamente, se conhecer a sequência de símbolos de um Círculo de Teletransporte em outro plano, pode chegar a esse círculo. Se ele não comportar todas as criaturas transportadas, elas aparecem nos espaços desocupados mais próximos."
+    )
+    "55-esguicho-prismatico" -> copy(
+        areaOfEffect = "Cone de 18 m.",
+        damageOrHealing = "Raios vermelho, laranja, amarelo, verde e azul: 12d6 de fogo, ácido, elétrico, veneno e frio, respectivamente; metade em sucesso.",
+        savingThrow = "Destreza contra cada raio; os efeitos índigo e violeta exigem, respectivamente, testes adicionais de Constituição e Sabedoria.",
+        mechanics = "Oito raios de luz saem de você em um Cone de 18 m. Cada criatura na área faz um teste de Destreza; role 1d8 separadamente para cada alvo. 1 vermelho: 12d6 de fogo; 2 laranja: 12d6 de ácido; 3 amarelo: 12d6 elétrico; 4 verde: 12d6 de veneno; 5 azul: 12d6 de frio. Para os resultados de 1 a 5, o alvo sofre metade do dano em sucesso. 6 índigo: em falha, fica Contido e faz um teste de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas o deixam Petrificado até ser libertado por efeito como Restauração Maior. 7 violeta: em falha, fica Cego e faz um teste de Sabedoria no início do seu próximo turno; em sucesso, a condição termina; em falha, a condição termina e o alvo é teletransportado para outro plano escolhido pelo Mestre. 8 especial: o alvo é atingido por dois raios; role duas vezes novamente, repetindo qualquer resultado 8."
+    )
+    "55-tempestade-fogo" -> copy(
+        areaOfEffect = "Até dez cubos contíguos de 3 m de lado, dispostos como você quiser; cada cubo deve ser adjacente a pelo menos outro.",
+        damageOrHealing = "7d10 de dano de fogo.",
+        savingThrow = "Destreza; falha: dano total. Sucesso: metade do dano.",
+        mechanics = "Uma tempestade de fogo surge no alcance. Sua área consiste em até dez cubos de 3 m de lado, que você organiza como quiser, desde que cada cubo seja contíguo a pelo menos outro. Cada criatura na área faz um teste de resistência de Destreza, sofrendo 7d10 de dano de fogo em falha ou metade em sucesso. Objetos inflamáveis na área que não estejam sendo vestidos ou carregados começam a queimar."
+    )
+    "55-inverter-gravidade" -> copy(
+        range = "30 m",
+        areaOfEffect = "Cilindro de 15 m de raio e 30 m de altura.",
+        savingThrow = "Destreza para agarrar um objeto fixo alcançável e evitar a queda para cima.",
+        mechanics = "A gravidade é invertida em um Cilindro de 15 m de raio e 30 m de altura, centrado em um ponto no alcance. Criaturas e objetos na área que não estejam ancorados ao solo caem para cima até o topo do Cilindro. Uma criatura pode fazer um teste de Destreza para agarrar um objeto fixo que consiga alcançar, evitando a queda. Se encontrar um teto ou objeto ancorado durante a subida, a criatura ou objeto o atinge como em uma queda normal. Quem alcançar o topo sem colidir fica suspenso ali pela duração. Quando a magia termina, criaturas e objetos afetados caem para baixo."
+    )
+    "55-enfraquecer-intelecto", "55-embotamento" -> copy(
+        name = "Suplício",
+        englishName = "Befuddlement",
+        range = "45 m",
+        components = "V, S, M (uma argola de chaves sem chaves)",
+        damageOrHealing = "10d12 de dano psíquico; metade em sucesso.",
+        savingThrow = "Inteligência; falha: 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Sucesso: metade do dano.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Em sucesso, sofre metade do dano. Ao final de cada período de 30 dias, o alvo repete o teste; um sucesso encerra o efeito. Restauração Maior, Curar ou Desejo também encerram o efeito."
+    )
+    "55-explosao-solar" -> copy(
+        components = "V, S, M (um pedaço de pedra solar)",
+        areaOfEffect = "Esfera de 18 m de raio centrada em um ponto no alcance.",
+        damageOrHealing = "12d6 de dano radiante.",
+        savingThrow = "Constituição; falha: dano total e condição Cego por 1 minuto. Sucesso: metade do dano, sem ficar Cego.",
+        mechanics = "Uma explosão de luz solar irrompe no ponto escolhido. Cada criatura na esfera faz um teste de resistência de Constituição, sofrendo 12d6 de dano radiante em falha ou metade em sucesso. Em falha, também fica Cega por 1 minuto e repete o teste ao final de cada um dos seus turnos, encerrando a condição em sucesso. A luz da magia dissipa Escuridão criada por magia na área."
+    )
+    "55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar" -> copy(
+        savingThrow = "Constituição; uma criatura Atordoada repete o teste ao final de cada um dos seus turnos, encerrando a condição em sucesso.",
+        mechanics = "Escolha uma criatura que você possa ver no alcance. Se ela tiver 150 Pontos de Vida ou menos, fica Atordoada. Se tiver mais de 150 Pontos de Vida, seu deslocamento se torna 0 até o início do seu próximo turno. Uma criatura Atordoada por esta magia faz um teste de resistência de Constituição ao final de cada um dos seus turnos; em sucesso, a condição termina."
+    )
+    "55-labirinto" -> copy(
+        savingThrow = null,
+        areaOfEffect = "Uma criatura que você possa ver no alcance é banida para um semiplano labiríntico.",
+        mechanics = "O alvo banido permanece no labirinto até escapar ou a magia terminar. Para escapar, deve usar a ação Estudar e obter sucesso em um teste de Inteligência (Investigação) CD 20; em sucesso, a magia termina. Quando a magia termina, o alvo reaparece no espaço que deixou ou no espaço desocupado mais próximo."
+    )
+    "55-semiplano" -> copy(
+        areaOfEffect = "Porta sombria em uma superfície plana e sólida; semiplano em sala vazia de 9 m × 9 m × 9 m, feita de madeira ou pedra.",
+        mechanics = "Você cria uma porta sombria Média em uma superfície plana e sólida que possa ver no alcance. Pode abrir e fechar a porta; ela conduz a uma sala vazia de 9 m em cada dimensão, feita de madeira ou pedra, à sua escolha. Quando a magia termina, a porta desaparece e os objetos no semiplano permanecem lá. Criaturas também permanecem, a menos que escolham ser expelidas pela porta quando ela desaparece; nesse caso, surgem Caídas nos espaços desocupados mais próximos do antigo local da porta. Cada conjuração pode criar um novo semiplano ou conectar a porta a um semiplano criado por conjuração anterior sua. Se conhecer a natureza e o conteúdo de um semiplano criado por outra criatura, você também pode conectar a porta a ele."
+    )
+    "55-tsunami" -> copy(
+        range = "1,6 km",
+        components = "V, S",
+        duration = "6 rodadas",
+        areaOfEffect = "Parede de água de até 90 m de comprimento, 90 m de altura e 15 m de espessura.",
+        damageOrHealing = "6d10 de dano contundente quando surge; 5d10 na primeira rodada posterior, reduzido em 1d10 a cada rodada seguinte.",
+        savingThrow = "Força; quando surge, sucesso reduz o dano inicial à metade. Durante o movimento, sucesso evita o dano daquela rodada.",
+        mechanics = "Uma parede de água surge em um ponto no alcance. Quando aparece, cada criatura na área faz um teste de resistência de Força, sofrendo 6d10 de dano contundente em falha ou metade em sucesso. No início de cada um dos seus turnos após o surgimento, a parede e as criaturas dentro dela se movem 15 m para longe de você. Cada criatura Enorme ou menor dentro da parede, ou cujo espaço seja alcançado por ela durante esse movimento, faz um teste de resistência de Força; em falha, sofre 5d10 de dano contundente. Uma criatura só pode sofrer esse dano uma vez por rodada. Ao final do turno, a altura da parede diminui 15 m e o dano causado nos turnos posteriores diminui em 1d10; quando a altura chega a 0 m, a magia termina. Uma criatura presa na parede pode nadar para se mover, mas deve superar um teste de Força (Atletismo) contra a CD das suas magias para conseguir se deslocar; em falha, não se move. Uma criatura que saia da parede cai ao chão."
+    )
+
     else -> this
 }
 
@@ -1693,9 +1785,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         areaOfEffect = "Cubo desocupado de até 36 m de lado",
         savingThrow = "Carisma para criaturas dos tipos escolhidos que tentem entrar no templo.",
         mechanics = "O templo surge no solo que você possa ver, dentro do alcance, em um espaço desocupado que caiba em um cubo de até 36 m de lado. É dedicado à divindade, panteão ou filosofia representada pelo símbolo sagrado usado na conjuração e permanece por 24 horas. Você define sua aparência; o interior é fechado por piso, paredes e teto, com uma porta e quantas janelas desejar. Apenas você e as criaturas designadas na conjuração podem abrir ou fechar a porta. O interior é um espaço aberto, com um ídolo ou altar em uma extremidade. Você decide se há iluminação e se ela é Luz Plena ou Penumbra; o cheiro de incenso queimando preenche o templo e a temperatura é amena. Escolha um ou mais tipos entre Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos. Uma criatura de um tipo escolhido que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas. Mesmo se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e salvaguardas enquanto estiver dentro. Sensores criados por magias de Adivinhação não podem aparecer no templo, e criaturas em seu interior não podem ser alvos de magias de Adivinhação. Sempre que uma criatura dentro recuperar PV por uma magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). A estrutura é feita de força mágica opaca que se estende ao Plano Etéreo, bloqueando viagem etérea; nada atravessa fisicamente seu exterior. Dissipar Magia não a afeta, e Campo Antimagia não suprime seus efeitos; Desintegrar a destrói instantaneamente. Conjurar o templo no mesmo local diariamente durante um ano torna o efeito permanente."
+        components = "V, S, M (símbolo sagrado no valor mínimo de 5 PO)",
     )
     "supp-xge-whirlwind" -> copy(
-        classes = "Druida, Feiticeiro, Mago",
+        classes = "Druida, Feiticeiro, Mago"
         description = "Um redemoinho móvel suga objetos soltos, fere criaturas e pode prendê-las no ar enquanto atravessa o terreno.",
         components = "V, M (um pedaço de palha)",
         areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura",
@@ -1725,12 +1818,20 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Escolha uma criatura que possa ver no alcance. Ela faz uma salvaguarda de Inteligência. Em falha, sofre 12d10 de dano psíquico e tem Desvantagem em Testes de D20 pela duração. Em sucesso, sofre metade do dano e a magia termina imediatamente. Uma criatura afetada repete a salvaguarda no fim de cada um dos seus turnos, fazendo esse teste com Desvantagem; em sucesso, a magia termina para ela."
     )
     "supp-au-lightningring" -> copy(
-        areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
-        damageOrHealing = damageOrHealing ?: "3d6 elétrico + 3d6 trovejante; feixe: 6d6 elétrico",
-        mechanics = mechanics ?: "Como Ação Bônus, você cria uma emanação de 3 m ao seu redor. Uma criatura hostil que entre na emanação, termine o turno nela ou seja alcançada quando você mover a emanação para o espaço dela faz um teste de resistência de Constituição; em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante. Enquanto a magia durar, você também pode usar uma Ação Mágica para disparar um raio em uma linha de 18 m; cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha."
+        areaOfEffect = "Emanação de 3 m centrada em você; linha de 18 m de comprimento e 1,5 m de largura",
+        damageOrHealing = "Emanação: 3d6 elétrico + 3d6 trovejante; linha: 6d6 elétrico",
+        mechanics = "Um anel de eletricidade estalante preenche uma Emanação de 3 m com origem em você. Quando a emanação entra no espaço de uma criatura e, sempre que uma criatura entra na emanação ou termina o turno nela, você pode forçá-la a fazer um teste de resistência de Constituição. Em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante e fica Surda por 1 minuto; em sucesso, sofre apenas metade do dano. Enquanto a magia durar, você pode usar uma Ação Mágica para emitir uma Linha de 18 m de comprimento e 1,5 m de largura a partir de você, na direção escolhida. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha ou metade em sucesso."
+        range = "Pessoal",
+        components = "V, S, M (um pouco de pelo e um anel de vidro)",
+        savingThrow = "Constituição (emanação); Destreza (linha)",
     )
     "supp-au-momentofprescience" -> copy(
-        mechanics = mechanics ?: "A magia permite alterar um resultado decisivo: quando uma jogada de ataque de um inimigo acerta você, o resultado do inimigo pode ser tratado como 1; quando você falha em um teste de d20, pode tratar o resultado como 20. Aplique apenas uma dessas alterações por ativação, conforme o gatilho descrito na magia."
+        mechanics = "Você tem um poderoso sexto sentido que o orienta no momento certo. Quando falha em um Teste D20, transforma o resultado do d20 desse teste em 20. Quando uma criatura acerta você com uma jogada de ataque, transforma o resultado do d20 dessa jogada em 1. Aplique os modificadores pertinentes normalmente."
+        castingTime = "1 reação, quando você falha em um Teste D20 ou quando uma criatura acerta você com uma jogada de ataque",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Instantânea",
+        savingThrow = null,
     )
     "supp-au-mordenkainenslucubration" -> copy(
         mechanics = mechanics ?: "Você gasta um espaço de magia de 5º círculo para recuperar até dois espaços de magia gastos de 2º círculo ou inferior. A soma dos níveis dos espaços recuperados não pode ultrapassar o limite estabelecido pela magia."
@@ -2420,6 +2521,11 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         damageOrHealing = "4d10 + modificador de habilidade de conjuração de dano de força ou radiante",
         attack = "Ataque mágico à distância como Ação Bônus",
         mechanics = "Um mote luminoso flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Luz Fraca por mais 1,5 m. Ao conjurar e, depois, como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você recebe Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha você como único alvo e não crie uma área de efeito, pode usar uma Reação para refletir a magia contra o conjurador original; o conjurador passa a ser o alvo e faz a salvaguarda contra a CD da magia dele."
+        classes = "Clérigo, Mago",
+        castingTime = "1 ação bônus",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
     )
     "supp-frhof-laeralssilverlance" -> copy(
         range = "Pessoal (linha de 36 m por 1,5 m)",
@@ -3959,6 +4065,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch24(edition) +
                     nextSpellBatch25(edition) +
                     nextSpellBatch26(edition) +
+                    playerHandbook2024SpellBatch(edition) +
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
@@ -3974,8 +4081,8 @@ private fun starterSpells(edition: String): List<LibrarySpell> {
         LibrarySpell("55-orbe-cromatico", "Orbe Cromático", 1, "Evocação", "1 ação", "27 m", "V, S, M", "Instantânea", "Feiticeiro, Mago", "Você lança uma esfera de energia de um tipo elemental escolhido. Ao atingir o alvo, ela causa dano do tipo correspondente.", source),
         LibrarySpell("55-sussurros", "Sussurros Dissonantes", 1, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo", "Uma melodia inquietante invade a mente de uma criatura, causando dano psíquico e podendo forçá-la a se afastar.", source),
         LibrarySpell("55-sopro", "Sopro Dracônico", 2, "Transmutação", "1 ação bônus", "Toque", "V, S, M", "Concentração, até 1 minuto", "Feiticeiro, Mago", "A criatura tocada recebe a capacidade de expelir energia elemental em uma área curta, causando dano do tipo escolhido.", source),
-        LibrarySpell("55-hex", "Hex", 1, "Necromancia", "1 ação bônus", "27 m", "V, S, M", "Concentração, até 1 hora", "Bruxo", "Você amaldiçoa uma criatura. Seus ataques causam dano necrótico adicional, e uma característica é escolhida para prejudicar testes do alvo.", source),
-        LibrarySpell("55-golpe-divino", "Golpe Divino", 1, "Abjuração", "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto", "Paladino", "A próxima vez que você acertar uma criatura com um ataque corpo a corpo, o golpe recebe dano radiante adicional.", source),
+        LibrarySpell("55-hex", "Hex", 1, "Encantamento", "1 ação bônus", "27 m", "V, S, M (olho de newt petrificado)", "Concentração, até 1 hora", "Bruxo", "Você amaldiçoa uma criatura. Seus ataques causam dano necrótico adicional, e uma característica é escolhida para prejudicar testes do alvo.", source),
+        LibrarySpell("55-golpe-divino", "Destruição Divina", 1, "Evocação", "1 ação bônus, imediatamente após acertar um alvo com uma arma corpo a corpo ou um Golpe Desarmado", "Pessoal", "V", "Instantânea", "Paladino", "Você canaliza energia radiante no ataque que acabou de acertar uma criatura.", source, damageOrHealing = "2d8 de dano radiante adicional; +1d8 se o alvo for um corruptor ou morto-vivo", higherLevels = "+1d8 de dano radiante por nível do espaço acima do 1º.", mechanics = "Você conjura a magia como ação bônus imediatamente após acertar o alvo. O dano radiante é acrescentado ao ataque que acionou a magia; não há ataque mágico separado nem teste de resistência."),
         LibrarySpell("55-raio-nauseante", "Raio Nauseante", 1, "Necromancia", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Um feixe esverdeado de energia tóxica parte de você e alcança uma criatura à distância. O veneno afeta o corpo do alvo e, caso sua resistência falhe, a náusea pode comprometer seus movimentos e sua capacidade de agir.", source)
     ) else listOf(
         LibrarySpell("5e-armadura", "Armadura Arcana", 1, "Abjuração", "1 ação", "Toque", "V, S, M", "8 horas", "Mago", "Você protege uma criatura voluntária que não esteja usando armadura. Sua Classe de Armadura passa a ser 13 + modificador de Destreza.", source),
@@ -4030,12 +4137,12 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
         components = "V, S, M (diamante de 50 PO ou mais)",
         damageOrHealing = "3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante (tipo escolhido)",
         attack = "Ataque mágico à distância.",
-        mechanics = "Se pelo menos dois dados d8 mostrarem o mesmo resultado, a esfera pode saltar para outro alvo a até 9 m do primeiro. Cada salto exige novo ataque e nova rolagem de dano; uma criatura não pode ser atingida mais de uma vez pela mesma conjuração.",
+        mechanics = "Se pelo menos dois dados d8 mostrarem o mesmo resultado, a esfera pode saltar para outro alvo de sua escolha a até 9 m do alvo atual. Faça uma nova jogada de ataque e uma nova rolagem de dano. A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior; nesse caso, o número máximo de saltos é igual ao nível do espaço gasto. Uma criatura não pode ser alvo mais de uma vez pela mesma conjuração.",
         higherLevels = "+1d8 de dano por nível do espaço acima do 1º; o número máximo de saltos é igual ao nível do espaço usado."
     )
     "55-sussurros" -> copy(
         damageOrHealing = "3d6 de dano psíquico; metade em sucesso",
-        savingThrow = "Sabedoria; falha: sofre o dano e usa a Reação para se afastar pelo caminho mais seguro. Sucesso: sofre metade e não se afasta.",
+        savingThrow = "Sabedoria; falha: sofre 3d6 de dano psíquico e deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível de você pelo caminho mais seguro. Sucesso: sofre apenas metade do dano.",
         higherLevels = "+1d6 de dano por nível do espaço acima do 1º."
     )
     "55-sopro" -> copy(
@@ -4049,17 +4156,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
     "55-hex" -> copy(
         damageOrHealing = "+1d6 de dano necrótico sempre que você acerta o alvo com um ataque.",
         mechanics = "Escolha uma habilidade para impor desvantagem nos testes do alvo. Se ele chegar a 0 PV antes do fim da magia, você pode usar uma ação bônus em um turno posterior para transferir a maldição para outra criatura.",
-        higherLevels = "Espaço de 3º ou 4º círculo: concentração até 8 horas. Espaço de 5º círculo ou superior: concentração até 24 horas."
-    )
-    "55-golpe-divino" -> copy(
-        name = "Favor Divino",
-        school = "Transmutação",
-        castingTime = "1 ação bônus",
-        components = "V, S",
-        duration = "1 minuto",
-        description = "Você invoca poder sagrado para fortalecer seus ataques com armas.",
-        damageOrHealing = "+1d4 de dano radiante sempre que você acerta com um ataque usando uma arma.",
-        mechanics = "O benefício permanece até o fim da magia. Não exige jogada de ataque adicional nem teste de resistência do alvo."
+        higherLevels = "Espaço de 2º círculo: concentração até 4 horas. Espaço de 3º ou 4º círculo: concentração até 8 horas. Espaço de 5º círculo ou superior: concentração até 24 horas."
     )
     "55-raio-nauseante" -> copy(
         damageOrHealing = "2d8 de dano de veneno",
@@ -4763,7 +4860,9 @@ private fun highCircleStarterSpells(edition: String): List<LibrarySpell> {
         sp("55-palavra-de-poder-matar","Palavra de Poder: Matar",9,"Encantamento","1 ação","18 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago","Você profere uma palavra que tenta encerrar a vida de uma criatura visível.",damage="Se o alvo tiver mais de 100 PV, sofre 12d12 de dano psíquico.",rules="Se o alvo tiver 100 PV ou menos, morre instantaneamente. Acima desse limite, sofre o dano psíquico indicado."),
         sp("55-parar-o-tempo","Parar o Tempo",9,"Transmutação","1 ação","Pessoal","V","Instantânea","Feiticeiro, Mago","Você interrompe brevemente o fluxo do tempo para todas as criaturas, exceto você.",rules="Você realiza 1d4 + 1 turnos consecutivos. A magia termina se uma ação ou efeito criado por você afetar outra criatura ou objeto vestido ou carregado por outra pessoa, ou se você se afastar mais de 300 m do ponto da conjuração."),
         sp("55-portao","Portão",9,"Conjuração","1 ação","18 m","V, S, M (diamante de pelo menos 5.000 PO)","Concentração, até 1 minuto","Clérigo, Feiticeiro, Bruxo, Mago","Você abre um portal que liga um espaço desocupado a um local preciso em outro plano.",area="Abertura circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção.",rules="O destino pode ser visto através do portal. A passagem tem frente e verso em cada plano, mas só pode ser atravessada pela frente; quem passa surge no espaço desocupado mais próximo do outro lado. Divindades e governantes planares podem impedir a abertura em sua presença ou domínio. Ao conjurar, você pode dizer o nome exato de uma criatura específica; pseudônimo, título ou apelido não funciona. Se ela estiver em outro plano, o portal abre perto dela e a transporta para o espaço desocupado mais próximo do seu lado. Isso não lhe dá controle sobre a criatura: ela não se torna sua aliada nem é obrigada a cooperar; pode ir embora, atacar ou ajudar, conforme o Mestre decidir."),
-        sp("55-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (água benta e diamantes no valor de 25.000 PO, consumidos)","Instantânea","Clérigo, Druida","Você restaura plenamente uma criatura morta há no máximo 200 anos, exceto se morreu de velhice.",damage="A criatura retorna com todos os PV.",rules="Fecha ferimentos, neutraliza venenos, cura doenças e contágios mágicos e remove maldições que afetavam a criatura ao morrer. Pode recriar um corpo ausente, restaurar membros e órgãos perdidos e trazer de volta à vida uma criatura que era morta-viva, devolvendo-a à forma não-morta-viva."),
+        // PHB 2024: componente consumível é apenas o conjunto de diamantes.
+        // PHB 2024: restauração de Mortos-Vivos e criação de novo corpo incluídas.
+        sp("55-ressurreicao-verdadeira","Ressurreição Verdadeira",9,"Necromancia","1 hora","Toque","V, S, M (diamantes no valor mínimo de 25.000 PO, consumidos)","Instantânea","Clérigo, Druida","Você toca uma criatura morta há no máximo 200 anos, desde que não tenha morrido de velhice, e a traz de volta à vida com todos os PV.",damage="A criatura retorna com todos os PV.",rules="Fecha ferimentos, neutraliza venenos, cura contágios mágicos, remove maldições que afetavam a criatura quando morreu e restaura órgãos e membros danificados ou ausentes. Se era Morto-Vivo, retorna à sua forma não-Morta-Viva. Se o corpo original não existir mais, você deve dizer o nome da criatura; ela aparece em um espaço desocupado à sua escolha a até 3 m de você."),
         sp("55-erguer-mortos","Erguer os Mortos",5,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 500 PO, consumido)","Instantânea","Bardo, Clérigo, Paladino","Você canaliza energia vital para restaurar uma criatura que morreu recentemente. A magia pode trazer o alvo de volta à vida, mas o retorno é exigente e não apaga automaticamente as consequências da morte, ferimentos ou condições que ainda afetem o corpo.",damage="A criatura retorna com 1 PV.",rules="O alvo deve estar morto há no máximo 10 dias e não pode ter sido morto-vivo ao morrer. Neutraliza os venenos que o afetavam no momento da morte.")
     ) else listOf(
         sp("5e-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você dá vida a até dez objetos não mágicos que não estejam sendo vestidos ou carregados.",rules="Anime até dez objetos não mágicos não vestidos ou carregados. Objetos Médios contam como dois, Grandes como quatro e Enormes como oito. Cada um se torna uma criatura aliada até a magia terminar ou até chegar a 0 PV, compartilha sua iniciativa e age logo após você. Como ação bônus, comande qualquer quantidade a até 150 m; sem comando, defendem-se de criaturas hostis. Estatísticas: Miúdo, CA 18, 20 PV, ataque +8 (1d4 + 4), Força 4, Destreza 18; Pequeno, CA 16, 25 PV, +6 (1d8 + 2), Força 6, Destreza 14; Médio, CA 13, 40 PV, +5 (2d6 + 1), Força 10, Destreza 12; Grande, CA 10, 50 PV, +6 (2d10 + 2), Força 14, Destreza 10; Enorme, CA 10, 80 PV, +8 (2d12 + 4), Força 18, Destreza 6. Todos têm Constituição 10, Inteligência 3, Sabedoria 3, Carisma 1 e deslocamento 9 m. Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m; o bônus de ataque e o dano contundente são os indicados para o tamanho. Objetos sem membros locomotores voam 9 m e pairam; objetos fixados a superfícies têm deslocamento 0. Quando um objeto animado chega a 0 PV, retorna à forma original e o dano excedente é transferido ao objeto."),
@@ -4930,7 +5029,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("55-pressentir-futuro", "Pressentir o Futuro", 9, "Adivinhação", "1 minuto", "Toque",
             "V, S, M (uma pena de beija-flor)", "8 horas", "Bardo, Druida, Bruxo, Mago",
             "Você toca uma criatura voluntária e concede a ela uma visão sobrenatural do futuro próximo.",
-            mechanics = "O alvo não pode ser Surpreendido e tem Vantagem em jogadas de ataque, testes de habilidade e testes de resistência. Outras criaturas têm Desvantagem nas jogadas de ataque contra o alvo.")
+            mechanics = "O alvo voluntário tem Vantagem em todos os Testes de D20, e outras criaturas têm Desvantagem nas jogadas de ataque contra ele. A magia termina antecipadamente se você a conjurar novamente.")
     ) else listOf(
         sp("5e-banimento", "Banimento", 4, "Abjuração", "1 ação", "18 m",
             "V, S, M (um item desagradável ao alvo)", "Concentração, até 1 minuto",
@@ -5319,29 +5418,31 @@ private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
     )
     return if (edition == "5.5e") listOf(
         s("55-formas-animais","Formas Animais",8,"Transmutação","1 ação","9 m","V, S","24 horas","Druida",
-            "Sua magia transforma criaturas voluntárias que você possa ver em Bestas.",
-            rules="Escolha qualquer número de criaturas voluntárias dentro do alcance. Cada alvo assume a forma de uma Besta Grande ou menor, com ND 4 ou inferior. A transformação não altera a personalidade do alvo; ele usa as estatísticas da forma escolhida, mantendo alinhamento e personalidade."),
+            "Você transforma qualquer número de criaturas voluntárias visíveis em Bestas, permitindo escolher uma forma diferente para cada alvo.",
+            area="Qualquer número de criaturas voluntárias que você possa ver dentro do alcance.",
+            rules="Escolha qualquer número de criaturas voluntárias que possa ver no alcance. Cada alvo se transforma em uma Besta Grande ou menor de sua escolha, com ND 4 ou inferior; você pode escolher formas diferentes para os alvos. Em turnos posteriores, pode usar a Ação Mágica para transformar os alvos novamente. As estatísticas do alvo são substituídas pelas da Besta, mas ele mantém tipo de criatura, PV, Dados de Vida, tendência, capacidade de comunicação e valores de Inteligência, Sabedoria e Carisma. As ações ficam limitadas à anatomia da forma, e o alvo não pode conjurar magias. O equipamento se funde à forma e não pode ser usado. O alvo recebe PV Temporários iguais aos PV da Besta; a transformação termina para ele quando a duração acaba, quando perde todos esses PV Temporários ou quando deixa a forma usando uma Ação Bônus."),
         s("55-involucro-antivida","Cúpula Antivida",5,"Abjuração","1 ação","Pessoal","V, S","Concentração, até 1 hora","Druida",
             "Uma barreira móvel de energia impede a aproximação de criaturas vivas.",
             area="Emanação de 3 m centrada em você.",
             rules="Criaturas que não sejam Mortos-vivos ou Constructos não conseguem atravessar a barreira nem alcançar você através dela. A barreira se move com você; criaturas que já estejam dentro da área quando a magia é conjurada não são empurradas para fora."),
-        s("55-campo-antimagia","Campo Antimagia",8,"Abjuração","1 ação","Pessoal","V, S, M (uma pitada de ferro em pó ou limalha)","Concentração, até 1 hora","Clérigo, Mago",
-            "Uma esfera de antimagia suprime a energia mágica ao seu redor.",
+        s("55-campo-antimagia","Campo Antimagia",8,"Abjuração","1 ação","Pessoal","V, S, M (limalha de ferro)","Concentração, até 1 hora","Clérigo, Mago",
+            "Uma emanação de antimagia acompanha você e suprime a conjuração e os efeitos mágicos em seu interior.",
             area="Emanação de 3 m centrada em você.",
-            rules="Magias e efeitos mágicos são suprimidos dentro da área, assim como propriedades mágicas de itens. A área se move com você. Magias não podem atravessar a barreira, e criaturas invocadas ou criadas por magia desaparecem temporariamente enquanto estiverem nela."),
-        s("55-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (alume embebido em vinagre para antipatia ou uma gota de mel para simpatia)","10 dias","Bardo, Druida, Mago",
-            "A magia atrai ou repele criaturas de um tipo escolhido em relação a um alvo ou local.",
-            area="Criatura, objeto ou área cúbica de até 60 m.",
-            save="Sabedoria; sucesso: a criatura fica imune a esta conjuração por 1 minuto.",
-            rules="Simpatia: criaturas do tipo escolhido ficam Enfeitiçadas e devem se aproximar. Antipatia: ficam Amedrontadas e devem se afastar. Uma criatura afetada repete o teste a cada 24 horas e sempre que terminar seu turno a mais de 18 m do alvo."),
+            rules="A emanação se move com você. Dentro dela, ninguém pode conjurar magias, realizar uma Ação Mágica ou criar outros efeitos mágicos; esses efeitos também não podem escolher como alvo nem afetar criaturas ou objetos na área. Áreas criadas por magias e outros efeitos mágicos não podem se estender para dentro da emanação. Ninguém pode se teletransportar para dentro ou para fora nem realizar viagem planar; portais fecham temporariamente. Magias e efeitos em andamento são suprimidos, exceto os criados por Artefatos ou divindades; o tempo de supressão continua contando contra a duração. As propriedades mágicas de itens mágicos não funcionam dentro da emanação nem em qualquer coisa dentro dela. Dissipar Magia não afeta a aura, e emanações de diferentes Campos Antimagia não se anulam."),
+        s("55-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (uma mistura de vinagre e mel)","10 dias","Bardo, Druida, Mago",
+            "Você envolve uma criatura ou objeto com uma atração ou repulsa mágica direcionada a um tipo de criatura.",
+            area="Uma criatura ou objeto Enorme ou menor; criaturas do tipo escolhido que se aproximem a até 36 m.",
+            save="Sabedoria; criaturas do tipo escolhido testam ao entrar a até 36 m; sucesso concede imunidade por 1 minuto.",
+            rules="Ao conjurar, escolha antipatia ou simpatia, uma criatura ou objeto Enorme ou menor como alvo e um tipo de criatura. Quando uma criatura desse tipo chega a até 36 m do alvo, faz um teste de Sabedoria. Em falha, Antipatia a deixa Amedrontada e ela deve usar seu movimento para se afastar pelo caminho mais seguro; Simpatia a deixa Enfeitiçada e ela deve se aproximar pelo caminho mais seguro. Se estiver a até 1,5 m do alvo sob Simpatia, não pode se afastar voluntariamente. Se o alvo causar dano à criatura Enfeitiçada, ela pode repetir o teste para encerrar o efeito. Se uma criatura afetada terminar o turno a mais de 36 m do alvo, repete o teste; em sucesso, deixa de ser afetada. Uma criatura que tenha sucesso fica imune a esse efeito por 1 minuto, após o qual pode ser afetada novamente."),
         s("55-espada-arcana","Espada Arcana",7,"Evocação","1 ação","18 m","V, S, M (uma espada em miniatura de platina, no valor de 250 PO)","Concentração, até 1 minuto","Bardo, Mago",
             "Você cria uma espada de força que flutua no ar e ataca criaturas à sua ordem.",
             damage="3d10 de dano de força.",
             attack="Ataque mágico corpo a corpo.",
             rules="Como ação bônus, você pode mover a espada até 6 m e ordenar que ataque uma criatura a até 1,5 m dela."),
-        s("55-projecao-astral","Projeção Astral",9,"Necromancia","1 hora","3 m","V, S, M (jacintho de 1.000 PO e barra de prata entalhada de 100 PO por criatura)","Especial","Clérigo, Bruxo, Mago",
-            "Você e até oito criaturas voluntárias projetam suas formas astrais para o Plano Astral.",
-            rules="O corpo físico permanece inconsciente em estado de animação suspensa, enquanto a forma astral viaja. Um cordão prateado conecta cada forma ao corpo; se for cortado, a alma e o corpo morrem. Ao retornar ao corpo, a criatura desperta."),
+        // PHB 2024: 9º círculo rechecado individualmente contra as descrições oficiais.
+        s("55-projecao-astral","Projeção Astral",9,"Necromancia","1 hora","3 m","V, S, M (para cada alvo: uma jacinta de pelo menos 1.000 PO e uma barra de prata de pelo menos 100 PO; todos consumidos)","Até ser dissipada","Clérigo, Bruxo, Mago",
+            "Você e até oito criaturas voluntárias no alcance projetam seus corpos astrais para o Plano Astral.",
+            rules="A magia termina imediatamente se você já estiver no Plano Astral. O corpo de cada alvo fica Inconsciente em animação suspensa, não precisa de alimento ou ar e não envelhece. A forma astral replica estatísticas e posses e é ligada ao corpo por um cordão prateado; se o cordão for cortado, corpo e forma astral morrem. Quando a forma deixa o Plano Astral, corpo e posses viajam pelo cordão e o alvo entra no corpo no novo plano. Dano e efeitos sobre a forma não afetam o corpo, e vice-versa. Se corpo ou forma astral chegar a 0 PV, a magia termina para aquele alvo. Você pode encerrá-la para todos usando uma Ação Mágica; quando termina para um alvo vivo, ele retorna ao corpo e sai da animação suspensa."),
         s("55-despertar","Despertar",5,"Transmutação","8 horas","Toque","V, S, M (uma ágata de 1.000 PO, consumida)","Instantânea","Bardo, Druida",
             "Você concede inteligência despertada a uma Besta ou Planta, transformando-a em uma criatura capaz de compreender e se comunicar. A mudança altera profundamente sua relação com o mundo e permite que o alvo desenvolva pensamentos e personalidade próprios.",
             rules="O alvo recebe Inteligência 10, a capacidade de falar um idioma que você conhece e pode compreender. Uma Besta fica Enfeitiçada por você por 30 dias ou até você ou seus aliados a ferirem."),
@@ -5358,9 +5459,10 @@ private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
             save="Constituição; falha: o alvo fica Cego ou Surdo, à sua escolha.",
             rules="O alvo repete o teste de resistência no final de cada um dos seus turnos, encerrando a magia em sucesso.",
             up="Você pode escolher uma criatura adicional por nível do espaço acima do 2º."),
-        s("55-clone","Clone",8,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 1.000 PO e recipiente de 2.000 PO)","Instantânea; o clone amadurece em 120 dias","Mago",
-            "Você cria uma duplicata inerte de uma criatura viva para servir como receptáculo para sua alma.",
-            rules="Após 120 dias, o clone amadurece. Se a criatura original morrer e sua alma estiver livre e disposta, ela se transfere para o clone, que desperta com as memórias e capacidades da criatura original, mas sem equipamento."),
+        s("55-clone","Clone",8,"Necromancia","1 hora","Toque","V, S, M (diamante de pelo menos 1.000 PO, consumido; recipiente selável de pelo menos 2.000 PO, grande o suficiente para conter a criatura)","Instantânea","Mago",
+            "Você cria em um recipiente selável uma duplicata inerte que amadurece e pode receber a alma da criatura original.",
+            area="A criatura tocada ou pelo menos 1 polegada cúbica de sua carne; duplicata em recipiente adequado.",
+            rules="Toque a criatura ou pelo menos 1 polegada cúbica de sua carne. Uma duplicata inerte se forma dentro do recipiente usado na conjuração e termina de crescer após 120 dias; escolha se o clone terá a mesma idade da criatura ou será mais jovem. O clone permanece inerte e dura indefinidamente enquanto o recipiente não for perturbado. Se a criatura original morrer depois que o clone estiver formado, sua alma se transfere para ele se estiver livre e disposta a retornar. O clone é fisicamente idêntico e possui a mesma personalidade, memórias e capacidades, mas não recebe o equipamento da original. Os restos mortais da criatura original, se houver, tornam-se inertes e não podem ser revividos porque sua alma está em outro corpo."),
                 s("55-conjurar-celestial","Conjurar Celestial",7,"Conjuração","1 ação","27 m","V, S","Concentração, até 10 minutos","Clérigo",
             "Você conjura um espírito das Planícies Superiores, que se manifesta como uma coluna de luz radiante.",
             area="Cilindro de 3 m de raio e 12 m de altura, centrado em um ponto dentro do alcance.",
@@ -5607,7 +5709,7 @@ private fun nextSpellBatch10(edition: String): List<LibrarySpell> {
         s("55-labia","Loquacidade",8,"Encantamento","1 ação","Pessoal","V","1 hora","Bardo, Bruxo","Sua fala se torna sobrenaturalmente convincente e impossível de desmascarar por magia comum.",rules="Quando fizer um teste de Carisma, você pode substituir o resultado do d20 por 15. Além disso, qualquer magia que determine se você está dizendo a verdade indica que está falando a verdade."),
         s("55-sugestao-em-massa","Sugestão em Massa",6,"Encantamento","1 ação","18 m","V, M (língua de serpente)","24 horas","Bardo, Feiticeiro, Mago","Você apresenta uma instrução plausível a até doze criaturas que possam ouvir e compreender você.",area="Até 12 criaturas à sua escolha",save="Sabedoria; falha: Enfeitiçado e segue a sugestão",rules="Descreva uma atividade em até 25 palavras. A instrução deve parecer possível e não pode exigir dano evidente aos alvos ou aliados deles. Cada alvo que falhar fica Enfeitiçado e segue a ordem da melhor maneira possível, até completar a tarefa ou a magia terminar. O efeito acaba para um alvo se você ou seus aliados causarem dano a ele.",up="A duração aumenta para 10 dias com espaço de 7º círculo, 30 dias com 8º e 366 dias com 9º."),
         s("55-regeneracao","Regeneração",7,"Transmutação","1 minuto","Toque","V, S, M (uma roda de orações)","1 hora","Bardo, Clérigo, Druida","Você envolve uma criatura em energia restauradora que recompõe tecidos e recupera partes danificadas do corpo. A magia devolve vitalidade ao longo de sua duração e pode regenerar membros ou outras partes perdidas, oferecendo uma recuperação muito além de um simples tratamento de ferimentos.",damage="Cura 4d8 + 15 PV; depois recupera 1 PV no início de cada turno",rules="O alvo recupera 4d8 + 15 Pontos de Vida. Durante a duração, recupera 1 Ponto de Vida no início de cada turno. Partes do corpo decepadas voltam a crescer após 2 minutos."),
-        s("55-polimorfia-verdadeira","Polimorfia Total",9,"Transmutação","1 ação","9 m","V, S, M (uma gota de mercúrio, goma-arábica e um fio de fumaça)","Concentração, até 1 hora","Bardo, Bruxo, Mago","Você transforma uma criatura ou objeto não mágico em outra forma.",save="Sabedoria; criatura involuntária evita a transformação em um sucesso",rules="Escolha uma criatura ou objeto não mágico visível. Uma criatura pode ser transformada em outra criatura ou objeto não mágico; um objeto pode ser transformado em criatura. A nova forma de criatura não pode ter ND superior ao ND ou nível do alvo. As estatísticas são substituídas pelas da nova forma, preservadas as exceções da magia. Se mantiver Concentração durante toda a hora, a transformação permanece até ser dissipada."),
+        s("55-polimorfia-verdadeira","Polimorfia Total",9,"Transmutação","1 ação","9 m","V, S, M (uma gota de mercúrio, goma-arábica e um fio de fumaça)","Concentração, até 1 hora","Bardo, Bruxo, Mago","Você transforma uma criatura ou objeto não mágico em outra forma.",save="Sabedoria; criatura involuntária evita a transformação em um sucesso",rules="Escolha uma criatura ou objeto não mágico visível; o objeto não pode estar sendo vestido ou carregado. Criatura em criatura: a nova forma pode ter ND igual ou inferior ao ND ou nível do alvo; suas estatísticas são substituídas, mas mantém PV, Dados de Vida, tendência e personalidade. Recebe PV temporários iguais aos PV da nova forma; a magia termina para ela quando não restarem PV temporários. A anatomia limita suas ações e ela não pode falar ou conjurar magias; o equipamento se funde à forma. Objeto em criatura: a criatura pode ter tamanho igual ou menor que o objeto e ND 9 ou inferior; é amigável a você e aliados, age logo após você e obedece a seus comandos, mas após uma hora você perde o controle. Criatura em objeto: ela e seus itens vestidos/carregados viram o objeto, que não pode ser maior que a criatura; ao retornar, não se lembra do tempo nessa forma. A transformação dura até o fim da Concentração ou até o alvo morrer/destruído; se mantida por toda a hora, permanece até ser dissipada."),
         s("55-teletransporte","Teleporte",7,"Conjuração","1 ação","3 m","V","Instantânea","Bardo, Feiticeiro, Mago","Você e seus aliados são transportados instantaneamente para um destino conhecido no mesmo plano.",area="Você e até 8 criaturas voluntárias, ou um objeto Grande ou menor",rules="Escolha até oito criaturas voluntárias visíveis dentro do alcance, ou um único objeto visível que não esteja sendo carregado por uma criatura não voluntária. O destino deve ser conhecido e estar no mesmo plano. O Mestre rola 1d100 na tabela de Teletransporte; familiaridade com o destino determina se a chegada é precisa, desviada, em área semelhante ou sofre contratempo."),
         s("55-aparencia","Aparência",5,"Ilusão","1 ação","9 m","V, S","8 horas","Bardo, Feiticeiro, Mago","Você altera a aparência de várias criaturas à sua escolha dentro do alcance.",area="Criaturas visíveis à sua escolha em um raio de 9 m",save="Carisma; sucesso evita a ilusão",rules="Você pode dar a mesma aparência ou aparências diferentes aos alvos, alterando corpo e equipamento, sem mudar o arranjo básico dos membros. A ilusão não resiste a inspeção física. Uma criatura pode usar a ação Estudar e vencer um teste de Inteligência (Investigação) contra sua CD de magia para perceber o disfarce."),
         s("55-palavra-recordacao","Palavra de Recordação",6,"Conjuração","1 ação","1,5 m","V","Instantânea","Clérigo","Você transporta a si mesmo e companheiros voluntários para um santuário previamente designado.",area="Você e até 5 criaturas voluntárias a até 1,5 m",rules="Você e até cinco criaturas voluntárias próximas são transportados para o santuário que você designou ao conjurar esta magia anteriormente naquele local. Todos aparecem no espaço desocupado mais próximo do ponto escolhido. Sem um santuário previamente preparado, a magia não produz efeito.")
@@ -5647,12 +5749,12 @@ private fun nextSpellBatch11(edition: String): List<LibrarySpell> {
         s("55-visao-verdadeira","Visão da Verdade",6,"Adivinhação","1 ação","Toque","V, S, M (pó de cogumelo em pomada para os olhos no valor mínimo de 25 PO, consumido)","1 hora","Bardo, Clérigo, Feiticeiro, Bruxo, Mago","Uma criatura voluntária tocada passa a enxergar além das aparências.",area="Visão da Verdade em um raio de 36 m.",rules="O alvo recebe Visão da Verdade pela duração."),
         s("55-proibicao","Proibição",6,"Abjuração","10 minutos (ritual)","Toque","V, S, M (pó de rubi no valor mínimo de 1.000 PO)","24 horas","Clérigo","Você protege uma grande área contra viagens mágicas e pune tipos específicos de criaturas.",area="Até 3.720 m² de piso e 9 m de altura.",damage="5d10 de dano radiante ou necrótico, à sua escolha.",rules="Criaturas não podem se teleportar para dentro da área nem entrar por portais ou viagem planar. Ao conjurar, escolha um ou mais tipos entre Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos. Uma criatura escolhida sofre o dano ao entrar pela primeira vez em um turno ou ao começar o turno na área. Você pode definir uma senha que evita o dano. Conjurá-la diariamente no mesmo local por 30 dias torna a proteção permanente até ser dissipada."),
         s("55-guardioes-protecao","Proteger Fortaleza",6,"Abjuração","1 hora","Toque","V, S, M (bastão de prata no valor mínimo de 10 PO)","24 horas","Bardo, Mago","Você instala uma rede de defesas mágicas em uma fortaleza ou edifício.",area="Até 232 m² de piso, com altura de até 6 m.",rules="Você escolhe criaturas imunes e pode definir uma senha. Corredores ficam cobertos por névoa pesada e podem confundir direções; portas são magicamente trancadas e até dez podem parecer paredes; escadas ficam cheias de teias. Escolha também um efeito adicional: Luzes Dançantes em quatro corredores, Boca Mágica em dois locais, Nuvem Fétida em dois locais, Lufada de Vento em um corredor ou Sugestão em um quadrado de 1,5 m. Os efeitos podem ser dissipados individualmente. Conjurada diariamente na mesma área por 365 dias, a magia dura até que todos os efeitos sejam dissipados."),
-        s("55-aura-sagrada","Aura Sagrada",8,"Abjuração","1 ação","Pessoal","V, S, M (relicário no valor mínimo de 1.000 PO)","Concentração, até 1 minuto","Clérigo","Uma aura de luz divina protege criaturas escolhidas ao seu redor.",area="Emanação de 9 m centrada em você.",rules="Criaturas escolhidas na aura têm Vantagem em todos os testes de resistência; outras criaturas têm Desvantagem nas jogadas de ataque contra elas. Quando um Corruptor ou Morto-vivo acerta uma criatura protegida com ataque corpo a corpo, deve passar em um teste de Constituição ou fica Cego até o fim do próximo turno."),
+        s("55-aura-sagrada","Aura Sagrada",8,"Abjuração","1 ação","Pessoal","V, S, M (relicário no valor mínimo de 1.000 PO)","Concentração, até 1 minuto","Clérigo","Uma aura de luz divina protege criaturas escolhidas ao seu redor.",area="Emanação de 9 m centrada em você.",save="Constituição; quando um Corruptor ou Morto-vivo acerta uma criatura protegida com ataque corpo a corpo, deve ser bem-sucedido ou fica Cego até o fim do próximo turno.",rules="Criaturas escolhidas na aura têm Vantagem em todos os testes de resistência; outras criaturas têm Desvantagem nas jogadas de ataque contra elas. Quando um Corruptor ou Morto-vivo acerta uma criatura protegida com ataque corpo a corpo, deve passar em um teste de Constituição ou fica Cego até o fim do próximo turno."),
         s("55-contingencia","Contingência",6,"Abjuração","10 minutos","Pessoal","V, S, M (estatueta de você adornada com gemas no valor mínimo de 1.500 PO)","10 dias","Mago","Você prepara uma magia para ser ativada automaticamente quando uma condição específica ocorrer.",rules="Escolha uma magia de até 5º círculo que você possa conjurar, com tempo de conjuração de uma ação e que possa ter você como alvo. Você conjura a magia escolhida como parte de Contingência e gasta os espaços de magia de ambas, mas a magia escolhida fica suspensa até o gatilho definido ocorrer. Ela afeta apenas você. Você só pode manter uma Contingência; conjurá-la novamente encerra a anterior. A magia termina se o componente material deixar de estar com você."),
         s("55-labirinto","Labirinto",8,"Conjuração","1 ação","18 m","V, S","Concentração, até 10 minutos","Mago","Você bane uma criatura visível para um semiplano labiríntico.",save="Teste de Inteligência (Investigação) CD 20, usando a ação Estudar; sucesso: escapa.",rules="O alvo permanece no labirinto até escapar ou a magia terminar. Quando a magia termina, reaparece no espaço de onde saiu ou no espaço desocupado mais próximo."),
         s("55-semiplano","Semiplano",8,"Conjuração","1 ação","18 m","S","1 hora","Feiticeiro, Bruxo, Mago","Você cria uma porta sombria em uma superfície sólida e plana que leva a um semiplano.",area="Sala extradimensional vazia de 3 m por 3 m por 3 m.",rules="A sala é feita de madeira ou pedra, à sua escolha. Quando a magia termina, a porta desaparece; objetos ficam no semiplano e criaturas podem escolher sair pela porta no instante em que ela some. Você pode criar um novo semiplano ou conectar a porta a um semiplano conhecido criado por você ou por outra criatura."),
         s("55-muralha-espinhos","Muralha de Espinhos",6,"Conjuração","1 ação","36 m","V, S, M (um punhado de espinhos)","Concentração, até 10 minutos","Druida","Você ergue uma muralha de vegetação retorcida coberta por espinhos afiados.",area="Parede de até 18 m de comprimento, 3 m de altura e 1,5 m de espessura, ou círculo de 6 m de diâmetro, 6 m de altura e 1,5 m de espessura.",damage="7d8 de dano perfurante quando surge e 7d8 de dano cortante ao atravessá-la ou terminar o turno nela.",save="Destreza; sucesso: metade do dano.",rules="A muralha bloqueia a linha de visão. Cada 30 cm percorridos através dela custa 1,2 m de deslocamento. Uma criatura faz o teste quando a muralha surge e na primeira vez em que entra nela ou termina o turno ali.",up="+1d8 para cada tipo de dano por nível do espaço acima do 6º."),
-        s("55-cura-massa","Cura Completa em Massa",9,"Abjuração","1 ação","18 m","V, S","Instantânea","Clérigo","Uma torrente de energia restauradora alcança criaturas feridas que você consegue ver.",damage="Você distribui até 700 pontos de cura entre qualquer número de criaturas no alcance.",rules="As criaturas curadas também têm as condições Cego, Surdo e Envenenado removidas."),
+        s("55-cura-massa","Cura Completa em Massa",9,"Abjuração","1 ação","18 m","V, S","Instantânea","Clérigo","Uma torrente de energia restauradora alcança criaturas feridas que você consegue ver.",damage="Você distribui até 700 pontos de cura entre qualquer número de criaturas no alcance.",rules="Você distribui até 700 PV de cura entre qualquer número de criaturas que possa ver no alcance. Cada criatura curada também tem as condições Cego, Surdo e Envenenado removidas."),
         s("55-enfraquecer-intelecto","Enfraquecer Intelecto",8,"Encantamento","1 ação","45 m","V, S, M (um chaveiro sem chaves)","Instantânea","Bardo, Druida, Bruxo, Mago","Você atinge a mente de uma criatura visível com uma explosão de energia psíquica.",damage="10d12 de dano psíquico; metade em sucesso.",save="Inteligência; falha: sofre o dano total e não pode conjurar magias nem realizar a ação Mágica.",rules="Em falha, o alvo repete o teste ao fim de cada período de 30 dias, encerrando o efeito em sucesso. Restauração Maior ou Curar também encerram o efeito.")
     ) else listOf(
         s("5e-favor-divino","Auxílio Divino",1,"Evocação","1 ação bônus","Pessoal","V, S","Concentração, até 1 minuto","Paladino","Sua oração envolve suas armas em energia radiante, fazendo com que seus ataques carreguem poder sagrado. Enquanto a magia durar, seus golpes corpo a corpo causam dano adicional de natureza divina, tornando cada acerto mais perigoso contra criaturas vulneráveis à luz.",damage="+1d4 de dano radiante adicional quando você acerta com um ataque de arma.",rules="A magia exige Concentração na versão de 2014."),
@@ -5857,7 +5959,7 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
             area="Cubo desocupado de 3 m adjacente a você.",
             damage="O máximo de PV de cada participante aumenta em 2d10, e ele recupera a mesma quantidade de PV.",
             rules="O banquete aparece em uma superfície dentro de um cubo desocupado de 3 m adjacente a você. Leva 1 hora para ser consumido e desaparece ao fim desse período; os benefícios só começam quando a hora termina. Até doze criaturas podem participar. Durante 24 horas, cada participante tem Resistência a dano de veneno e Imunidade às condições Amedrontado e Envenenado. Seu máximo de PV aumenta em 2d10 e ele recupera a mesma quantidade de PV."),
-        s("55-aprisionamento","Aprisionamento",9,"Abjuração","1 minuto","9 m","V, S, M (representação do alvo e componentes específicos)","Até ser dissipada","Mago","Você cria uma prisão mágica para conter uma criatura visível.",save="Sabedoria; sucesso: a criatura resiste.",rules="Escolha Enterro, Correntes, Prisão Cercada, Contenção Mínima (aprisiona em uma gema) ou Sono (sono profundo). O alvo só escapa nas condições específicas do método ou por meios mágicos poderosos. Cada método exige componentes caros próprios."),
+        s("55-aprisionamento","Aprisionamento",9,"Abjuração","1 minuto","9 m","V, S, M (estatueta do alvo no valor mínimo de 5.000 PO)","Até ser dissipada","Bruxo, Mago","Você cria uma prisão mágica para conter uma criatura que possa ver no alcance.",save="Sabedoria; sucesso: não é afetada e fica imune a esta magia por 24 horas.",rules="Em falha, o alvo fica aprisionado, não precisa respirar, comer ou beber, não envelhece, não pode ser localizado ou percebido por magias de Adivinhação e não pode se teletransportar. Escolha um método: Enterro (globo oco de força sob a terra); Correntes (fica Contido e não pode ser movido); Prisão Cercada (semiplano protegido contra teletransporte e viagem planar); Contenção Mínima (fica com 2,5 cm de altura dentro de uma gema indestrutível, pela qual a luz passa); ou Sono (fica Inconsciente e não pode ser despertado). Ao conjurar, determine um gatilho observável para encerrar a magia, que o Mestre deve considerar altamente provável de ocorrer nos próximos dez anos. Dissipar Magia só encerra a prisão se for conjurada com espaço de 9º círculo e tiver como alvo a prisão ou o componente usado para criá-la."),
         s("55-nuvem-incendiaria", "Nuvem Incendiária", 8, "Conjuração", "1 ação", "45 m", "V, S", "Concentração, até 1 minuto", "Druida, Feiticeiro, Mago",
             "Uma nuvem de brasas e fumaça gira em uma esfera, obscurecendo fortemente a área e queimando as criaturas que permanecem nela.",
             area = "Esfera de 6 m de raio centrada em um ponto no alcance.",
@@ -5865,7 +5967,7 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
             save = "Destreza; metade do dano em sucesso.",
             rules = "A área fica Pesadamente Obscurecida. A nuvem dura até o fim da magia ou até ser dispersada por vento forte. Quando surge, cada criatura na esfera faz o teste de resistência; também faz o teste quando a esfera se move para o espaço dela, quando entra na esfera ou quando termina o turno nela. Cada criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m para longe de você em uma direção à sua escolha."),
         s("55-mansao-magnifica","Mansão Magnífica de Mordenkainen",7,"Conjuração","1 minuto","90 m","V, S, M (uma porta em miniatura no valor mínimo de 15 PO)","24 horas","Bardo, Mago","Você conjura uma porta cintilante que leva a uma residência extradimensional luxuosa.",area="Planta de até 50 cubos contíguos de 3 m de lado; porta de 1,5 m de largura e 3 m de altura.",rules="A porta aparece no alcance e permanece pela duração. Você e as criaturas designadas na conjuração podem entrar enquanto ela estiver aberta. Você pode abrir ou fechar a porta sem usar ação se estiver a até 9 m dela; quando fechada, torna-se imperceptível. Do outro lado há um vestíbulo e diversos cômodos, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos contíguos de 3 m de lado, e a mobília e decoração. A mansão contém comida suficiente para um banquete de nove pratos para até 100 pessoas. Mobília e objetos criados pela magia se dissipam em fumaça se forem retirados. Cem servos quase transparentes atendem os visitantes; são invulneráveis, obedecem aos seus comandos, podem realizar tarefas comuns, mas não podem atacar nem executar ações que causem dano direto a outra criatura, e não podem sair da mansão. Quando a magia termina, criaturas e objetos que ainda estejam dentro são expelidos para os espaços desocupados mais próximos da entrada."),
-        s("55-mente-em-branco","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege a mente de uma criatura contra invasões e leituras.",rules="O alvo fica imune a dano psíquico, efeitos que leiam pensamentos ou emoções, magias de Adivinhação e à condição Enfeitiçado. Sua localização não pode ser revelada por meios mágicos."),
+        s("55-mente-em-branco","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege uma criatura voluntária contra dano psíquico, controle mental e observação mágica.",rules="A criatura voluntária tocada recebe Imunidade a dano psíquico e à condição Enfeitiçado. Ela não é afetada por efeitos que detectem suas emoções ou tendência, leiam seus pensamentos ou detectem magicamente sua localização. Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo, observá-lo remotamente ou controlar sua mente."),
         s("55-mover-terra","Mover Terra",6,"Transmutação","2 horas","36 m","V, S, M (lâmina de ferro e mistura de solos)","Concentração, até 2 horas","Druida, Feiticeiro, Mago","Você remodela terra, areia ou argila dentro da área escolhida, deslocando o material e alterando a forma do terreno. A magia pode abrir depressões, erguer elevações ou preparar uma região para construção, mas não manipula pedra sólida nem transforma o solo em outro material.",area="Área quadrada de até 12 m de lado e 12 m de profundidade.",rules="Eleve, abaixe ou desloque o terreno, criando fossos, colinas e valas. A alteração é lenta e não causa dano direto, mas pode prender criaturas ou alterar seu caminho.")
     ) else listOf(
         s("5e-cao-fiel","Cão Fiel de Mordenkainen",4,"Conjuração","1 ação","9 m","V, S, M (apito de prata, osso e linha)","8 horas","Mago","Você conjura um cão de guarda fantasmagórico em um espaço desocupado.",rules="O cão é invisível para todos exceto você, não pode ser atacado, late quando uma criatura Pequena ou maior se aproxima sem dizer a senha e enxerga criaturas invisíveis e etéreas. Intrusos a até 1,5 m são atacados; o ataque causa 4d8 perfurante. Não sai do local e desaparece se você se afastar mais de 30 m."),
@@ -6127,10 +6229,10 @@ private fun nextSpellBatch16(edition: String): List<LibrarySpell> {
             area="Cubo de 1,5 m a 30 m de lado.",
             rules="Ao conjurar, escolha quais proteções serão aplicadas: som não atravessa a barreira; a área parece escura e enevoada pelo lado de fora; sensores de Adivinhação não entram nem atravessam a barreira; criaturas na área não podem ser alvos de magias de Adivinhação; teletransporte não entra nem sai; ou viagem planar é bloqueada. Conjurar no mesmo local diariamente por 365 dias torna a proteção permanente.",
             up="O lado do cubo aumenta em 30 m por nível do espaço acima do 4º."),
-        s("55-controlar-clima","Controlar o Clima",8,"Transmutação","10 minutos","Pessoal (raio de 8 km)","V, S, M (incenso aceso)","Concentração, até 8 horas","Clérigo, Druida, Mago",
-            "Você assume o controle gradual das condições climáticas ao seu redor.",
+        s("55-controlar-clima","Controlar o Clima",8,"Transmutação","10 minutos","Pessoal","V, S, M (incenso aceso)","Concentração, até 8 horas","Clérigo, Druida, Mago",
+            "Você controla gradualmente o clima em um raio de 8 km ao seu redor.",
             area="Raio de 8 km centrado em você.",
-            rules="Você precisa estar ao ar livre para conjurar a magia e ela termina se entrar em um recinto fechado. Pode alterar precipitação, temperatura e vento, mudando cada condição um estágio por vez. Cada alteração leva 1d4 × 10 minutos para se completar; quando a magia termina, o clima retorna gradualmente ao normal."),
+            rules="Você precisa estar ao ar livre para conjurar a magia; ela termina antecipadamente se entrar em um recinto fechado. O Mestre determina as condições climáticas atuais. Você pode alterar precipitação, temperatura e vento. Quando alterar uma condição, consulte a tabela correspondente e mude o estágio atual em apenas um nível, para cima ou para baixo. Precipitação: 1 claro; 2 nuvens leves; 3 céu encoberto ou neblina ao nível do solo; 4 chuva, granizo ou neve; 5 chuva torrencial, granizo intenso ou nevasca. Temperatura: 1 onda de calor; 2 quente; 3 morno; 4 fresco; 5 frio; 6 congelante. Vento: 1 calmo; 2 moderado; 3 forte; 4 vendaval; 5 tempestade. Ao alterar o vento, você também pode mudar sua direção. Cada nova condição leva 1d4 × 10 minutos para entrar em vigor; depois disso, pode alterar as condições novamente. Quando a magia termina, o clima retorna gradualmente ao normal."),
         s("55-palavra-divina","Palavra Sagrada",7,"Evocação","1 ação bônus","9 m","V","Instantânea","Clérigo",
             "Você pronuncia uma palavra sagrada que sobrecarrega criaturas escolhidas.",
             area="Qualquer número de criaturas escolhidas no alcance.",
@@ -6141,7 +6243,7 @@ private fun nextSpellBatch16(edition: String): List<LibrarySpell> {
             area="Parede de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura; alternativamente, globo de até 9 m de diâmetro.",
             damage="As cinco primeiras camadas causam 12d6 de dano, respectivamente fogo, ácido, elétrico, veneno e frio.",
             save="Destreza para as camadas coloridas de dano; Constituição e Sabedoria para os efeitos das demais camadas.",
-            rules="As sete camadas são vermelha, laranja, amarela, verde, azul, anil e violeta. Cada uma exige uma condição específica para ser destruída. A camada anil pode restringir e petrificar; a violeta pode cegar e banir para outro plano. Criaturas que tentem atravessar são afetadas sucessivamente pelas camadas que ainda existirem."),
+            rules="A muralha é opaca, tem CA 10 e emite Luz Plena a 30 m e Luz Fraca por mais 30 m. Se uma criatura que possa vê-la se aproximar a até 6 m ou começar o turno nessa distância, deve passar em salvaguarda de Constituição ou fica Cega por 1 minuto. Você e criaturas designadas ao conjurar podem atravessar e ficar próximas sem sofrer efeitos. A muralha termina sem efeito se surgir ocupando o espaço de uma criatura. Ao tocar ou atravessar, a criatura enfrenta as sete camadas em ordem, fazendo uma salvaguarda de Destreza para cada uma. Vermelha: 12d6 fogo; bloqueia ataques à distância não mágicos e é destruída por 25 ou mais de dano de frio. Laranja: 12d6 ácido; bloqueia ataques à distância mágicos e é destruída por vento forte. Amarela: 12d6 elétrico; destruída por 60 ou mais de dano de força. Verde: 12d6 veneno; destruída por Passagem ou magia de nível igual ou superior que abra portal em superfície sólida. Azul: 12d6 frio; destruída por 25 ou mais de dano de fogo. Anil: em falha, fica Contido e repete salvaguarda de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas causam Petrificado; magias não atravessam e Luz Plena criada por Luz do Dia destrói a camada. Violeta: em falha, fica Cego e repete salvaguarda de Sabedoria no início do seu próximo turno; sucesso encerra a condição, falha também teletransporta para outro plano escolhido pelo Mestre; Dissipar Magia destrói a camada. A muralha pode ser destruída camada por camada, da vermelha à violeta; tem CA 10. Campo Antimagia não a afeta e Dissipar Magia só pode afetar a camada violeta."),
         s("55-conjurar-fada","Conjurar Feérico",6,"Conjuração","1 ação","18 m","V, S","Concentração, até 10 minutos","Druida",
             "Você invoca um espírito Médio do Reino das Fadas para atacar seus inimigos.",
             area="Espírito Médio em um espaço desocupado que você possa ver dentro do alcance.",
@@ -6283,7 +6385,7 @@ private fun nextSpellBatch18(edition: String): List<LibrarySpell> {
             up="+1 raio por nível do espaço acima do 2º."),
         s("55-alterar-forma","Alterar Forma",9,"Transmutação","1 ação","Pessoal","V, S, M (diadema de jade no valor mínimo de 1.500 PO)","Concentração, até 1 hora","Druida, Mago",
             "Você assume a forma de outra criatura elegível e pode mudar de forma durante a duração.",
-            rules="A criatura escolhida deve ter ND não superior ao seu nível ou ND, deve ser um tipo que você já tenha visto e não pode ser Constructo nem Morto-Vivo. Ao conjurar, recebe PV temporários iguais aos PV da primeira forma assumida; os restantes desaparecem quando a magia termina. Suas estatísticas são substituídas pelo bloco da forma, mas você mantém tipo de criatura, tendência, personalidade, Inteligência, Sabedoria, Carisma, PV, Dados de Vida, proficiências, capacidade de comunicação e Conjuração, se possuir. Com uma ação Mágica, pode assumir outra forma elegível. Escolha se o equipamento cai no chão ou muda para se ajustar ao novo corpo."),
+            rules="A nova forma deve ter ND igual ou inferior ao seu nível ou ND; você precisa já ter visto uma criatura daquele tipo, e ela não pode ser Constructo nem Morto-Vivo. Ao assumir cada forma, recebe PV temporários iguais aos PV da forma; a magia termina antecipadamente se você ficar sem PV temporários. Suas estatísticas são substituídas pelas da forma, mas mantém tipo de criatura, tendência, personalidade, Inteligência, Sabedoria, Carisma, PV, Dados de Vida, proficiências e capacidade de comunicação. Se possuir a característica Conjuração, você a mantém. Com uma Ação Mágica, pode assumir outra forma elegível. Ao mudar, escolhe se o equipamento cai no chão ou muda de tamanho e forma para se ajustar ao novo corpo."),
         s("55-estilhacar","Estilhaçar",2,"Evocação","1 ação","18 m","V, S, M (fragmento de mica)","Instantânea","Bardo, Feiticeiro, Mago",
             "Um estrondo explosivo reverbera em um ponto escolhido e fere criaturas e objetos próximos.",
             area="Esfera de 3 m de raio.",
@@ -6510,14 +6612,14 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
             "Quatro meteoros flamejantes caem do céu e explodem em uma região escolhida.",
             area = "Quatro esferas de 12 m de raio", damage = "20d6 de fogo + 20d6 de concussão",
             save = "Destreza; sucesso reduz o dano à metade.",
-            rules = "As áreas podem se sobrepor. A explosão incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."),
+            rules = "Uma criatura na área de mais de uma esfera é afetada apenas uma vez. Objetos não mágicos na área que não estejam sendo vestidos ou carregados também sofrem o dano e começam a queimar se forem inflamáveis."),
                 s("55-palavra-poder-matar", "Palavra de Poder: Matar", 9, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo, Bruxo, Feiticeiro, Mago",
             "Você profere uma palavra de poder que tenta encerrar a vida de uma criatura visível.",
             damage = "Se o alvo tiver mais de 100 PV, sofre 12d12 de dano psíquico.",
             rules = "Se o alvo tiver 100 PV ou menos, morre instantaneamente. Se tiver mais de 100 PV, sofre 12d12 de dano psíquico."),
         s("55-parar-tempo", "Parar o Tempo", 9, "Transmutação", "1 ação", "Pessoal", "V", "Instantânea", "Feiticeiro, Mago",
             "Você interrompe brevemente o fluxo temporal para todas as criaturas, exceto você.",
-            rules = "Você recebe 1d4 + 1 turnos consecutivos. A magia termina se uma ação sua afetar outra criatura ou um objeto carregado por ela."),
+            rules = "Você recebe 1d4 + 1 turnos consecutivos, durante os quais pode agir e se mover normalmente. A magia termina se uma de suas ações ou qualquer efeito criado por você afetar uma criatura que não seja você ou um objeto vestido ou carregado por outra pessoa. Também termina se você se mover para um local a mais de 305 m do ponto em que a conjurou."),
         s("55-portal", "Portal", 9, "Conjuração", "1 ação", "18 m", "V, S, M (diamante de pelo menos 5.000 PO)", "Concentração, até 1 minuto", "Clérigo, Feiticeiro, Bruxo, Mago",
             "Você abre um portal para outro plano ou local, criando uma passagem circular no espaço.",
             area = "Abertura circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção",
@@ -7403,6 +7505,45 @@ private fun SpellInput(label: String, value: String, onValueChange: (String) -> 
         label = { Text(label, fontSize = 11.sp) },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 3
+    )
+}
+
+private fun playerHandbook2024SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    return listOf(
+        LibrarySpell(
+            id = "55-palavra-poder-fortalecer",
+            name = "Palavra de Poder: Fortalecer",
+            englishName = "Power Word Fortify",
+            level = 7,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V",
+            duration = "Instantânea",
+            classes = "Bardo, Clérigo",
+            description = "Você fortalece até seis criaturas visíveis no alcance, distribuindo entre elas uma reserva de pontos de vida temporários.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Até seis criaturas que você possa ver a até 18 m.",
+            damageOrHealing = "120 pontos de vida temporários, divididos entre as criaturas escolhidas.",
+            mechanics = "Escolha até seis criaturas que possa ver dentro do alcance. Distribua entre elas um total de 120 pontos de vida temporários. A distribuição pode ser desigual."
+        ),
+        LibrarySpell(
+            id = "55-telepatia",
+            name = "Telepatia",
+            englishName = "Telepathy",
+            level = 8,
+            school = "Adivinhação",
+            castingTime = "1 ação",
+            range = "Ilimitado",
+            components = "V, S, M (um par de anéis de prata vinculados)",
+            duration = "24 horas",
+            classes = "Mago",
+            description = "Você cria um elo telepático com uma criatura voluntária que conhece, em qualquer lugar do mesmo plano de existência.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Você e uma criatura voluntária conhecida no mesmo plano de existência.",
+            mechanics = "Você estabelece um elo telepático com uma criatura voluntária com a qual esteja familiarizado. Ela pode estar em qualquer lugar do mesmo plano de existência que você; a magia termina se você ou o alvo deixar esse plano. Enquanto durar, vocês compartilham instantaneamente palavras, imagens, sons e outras mensagens sensoriais pelo elo. O alvo reconhece você como a criatura com quem se comunica, e a magia permite que ele compreenda o significado das palavras e mensagens sensoriais que você transmitir."
+        )
     )
 }
 

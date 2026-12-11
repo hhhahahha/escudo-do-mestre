@@ -688,6 +688,184 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [ ] Confirmar CI, compilação Android, assinatura e empacotamento no head atualizado.
 
 
+## Rodada editorial 1 — regras 2024 (11 de dezembro de 2026)
+
+- [x] Comparar Hex e Destruição Divina com as descrições oficiais de D&D 2024.
+- [x] Corrigir Hex: escola, material específico e progressão de duração para espaços de 2º a 5º+.
+- [x] Corrigir Destruição Divina: remover a sobrescrita como Favor Divino e restaurar gatilho, escola, componentes, duração instantânea e dano.
+- [x] Preservar Favor Divino em registro independente.
+- [x] Adicionar assertions de CI específicas para essas regras.
+- [x] Confirmar CI Android completa no novo head pela execução #1113 (build, assinatura, verificação e pacote-fonte).
+- [ ] Continuar a revisão individual de regras por lotes, cobrindo separadamente 2014, 2024 e suplementos.
+
+- [x] Completar o efeito de Sussurros Dissonantes 2024: reação apenas se disponível e movimento tão distante quanto possível pelo caminho mais seguro.
+- [x] Completar Orbe Cromático 2024: trava de ricochete em espaço de 2º círculo ou superior e máximo de saltos igual ao nível do espaço.
+
+
+## Rodada editorial — magias de 7º círculo, lote 2 (11 de dezembro de 2026)
+
+- [x] Corrigir Espada Arcana 2024: alcance, Concentração até 1 minuto, dano, ataque inicial e movimento em turnos posteriores.
+- [x] Completar Bola de Fogo Retardada 2024: toque, arremesso, colisão, incêndio e progressão em espaços superiores.
+- [x] Completar Gaiola de Força 2024: dimensões, alvos parcialmente contidos, fuga mágica, Plano Etéreo e Dissipar Magia.
+- [x] Completar Mansão Magnífica 2024: porta, planta, alimentos, servos e encerramento.
+- [x] Completar Projetar Imagem 2024: localização, controle, movimento e detecção da ilusão.
+- [x] Completar Símbolo 2024: glifo, gatilhos, detecção, exposição e seis efeitos.
+- [x] Completar Simulacro 2024: gelo/neve, criação, comportamento e reparo.
+- [x] Preservar as variantes e IDs 2014 sem alterações.
+- [x] Adicionar assertions de CI para as regras críticas deste lote.
+- [x] Confirmar CI Android completa, assinatura e empacotamento no novo head pela execução #1113.
+- [ ] Testar visualização das fichas em dispositivo/emulador.
+
+
+## Rodada editorial — magias de 7º círculo, lote 3 (11 de dezembro de 2026)
+
+- [x] Completar a tabela de resultados de Teleporte 2024, incluindo familiaridade, contratempo, área similar, desvio e chegada no alvo.
+- [x] Manter o texto conciso e alinhado à referência da Wiki.
+- [x] Adicionar assertions de CI para a tabela e os efeitos principais.
+- [x] Confirmar a CI completa deste commit pela execução #1113.
+
+
+## Rodada editorial — magias suplementares de 7º círculo, lote 4
+
+- [x] Completar Coroa Estelar (XGE).
+- [x] Completar Palavra de Poder: Dor (XGE).
+- [x] Completar Templo dos Deuses (XGE).
+- [x] Completar Redemoinho (XGE).
+- [x] Preservar a identificação da fonte suplementar e suas regras próprias.
+- [x] Adicionar assertions de CI para os principais valores e efeitos.
+- [x] Confirmar CI Android completa no head atualizado pela execução #1113.
+
+
+## Rodada editorial — magias de 7º círculo, lote 5 (11 de dezembro de 2026)
+
+- [x] Completar Ressurreição 2024: retorno, penalidade progressiva e custo após 365 dias.
+- [x] Completar Refugiar/Sequester 2024: invisibilidade, proteção mágica, suspensão e condição de término.
+- [x] Completar Eterealidade 2024: movimento, interação planar, retorno e dano por espaço ocupado.
+- [x] Completar Transição Planar 2024: grupo voluntário, destino e círculo planar.
+- [x] Completar Rajada Prismática 2024: oito raios, dano, condições e teleporte.
+- [x] Completar Dedo da Morte 2024: salvaguarda, dano e criação de Zumbi.
+- [x] Completar Tempestade de Fogo 2024: dez cubos contíguos, dano e incêndio.
+- [x] Completar Inverter a Gravidade 2024: dimensões, salvaguarda, colisões e queda.
+- [x] Adicionar assertions específicas de CI para as oito fichas.
+- [x] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado pela execução #1113.
+- [ ] Testar as fichas expandidas no aplicativo em dispositivo/emulador.
+
+
+## Rodada editorial — magias de 7º círculo, lote 6 (11 de dezembro de 2026)
+
+- [x] Adicionar Palavra de Poder: Fortalecer (*Power Word Fortify*) ao catálogo 5.5e, com origem PHB 2024 e ID exclusivo.
+- [x] Registrar 120 PV temporários distribuídos entre até seis alvos.
+- [x] Corrigir Palavra Sagrada: tabela limitada a alvos com 50 PV ou menos.
+- [x] Preservar o banimento planar de Palavra Sagrada independentemente dos PV atuais.
+- [x] Conferir Conjurar Celestial, Regeneração e Miragem Arcana contra as descrições de 2024; nenhuma alteração mecânica necessária.
+- [x] Adicionar assertions de CI para os campos críticos do lote.
+- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [ ] Testar busca e exibição de Palavra de Poder: Fortalecer no aplicativo.
+
+
+## Revisão mecânica — magias de 8º círculo 2024, lote 1
+
+- [x] Completar Formas Animais: formas posteriores, estatísticas preservadas, equipamento, PV temporários e término.
+- [x] Completar Campo Antimagia: supressão, bloqueios, exceções e interações.
+- [x] Corrigir Antipatia/Simpatia: alvo, componente, alcance, movimento e salvaguardas.
+- [x] Completar Clone: amostra de carne, recipiente, idade, transferência da alma e corpo original.
+- [x] Corrigir Controlar o Clima: mudanças oficiais, tempo de transição e retorno climático.
+- [x] Completar Limpar a Mente: imunidades, proteção de alinhamento, informação, observação e controle.
+- [x] Adicionar assertions de CI para os seis registros.
+- [x] Preservar os registros 2014 sem alteração.
+- [x] Validar CI Android completa no novo head pela execução #1155 (auditoria, build, assinatura e pacote-fonte).
+- [x] Prosseguir para o próximo lote de magias 8º círculo 2024: lote 4 concluído; a revisão individual do círculo está registrada abaixo.
+
+
+- [x] Corrigir as duas assertions de texto que falharam por capitalização (Clone e Controlar o Clima).
+- [x] Reexecutar CI Android completa para o lote 1 de 8º círculo 2024: sucesso na #1155.
+
+
+- [x] Ajustar a assertion de Limpar a Mente à capitalização exata da ficha.
+- [x] Reexecutar CI Android do lote 1 de 8º círculo 2024 após a última correção de teste: sucesso na #1155.
+
+
+- [x] Confirmar CI #1155 com auditoria estática, build do APK, verificação da assinatura e empacotamento dos artefatos.
+- [x] Auditar individualmente as 18 magias do PHB 2024 de 8º círculo; incluir as seis entradas suplementares já catalogadas na rechecagem.
+- [ ] Testar busca e exibição das seis fichas no aplicativo.
+
+
+## Auditoria mecânica — 8º círculo 2024, lote 2
+
+- [x] Unificar a nomenclatura e as regras de Befuddlement nos IDs 2024 duplicados, sem apagar os registros.
+- [x] Corrigir o componente e completar as regras de Explosão Solar.
+- [x] Completar o gatilho de Atordoado e a salvaguarda de Palavra de Poder: Atordoar.
+- [x] Mover o teste de fuga de Labirinto para as regras, removendo-o do campo de salvaguarda.
+- [x] Completar o destino das criaturas quando a porta de Semiplano desaparece.
+- [x] Corrigir alcance, componentes, duração e movimento/dano de Tsunami 2024.
+- [x] Adicionar Telepatia 2024, ausente do catálogo.
+- [x] Conferir Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária; registros já estavam mecanicamente completos.
+- [x] Adicionar assertions de CI para o lote 2 e preservar as fichas 2014.
+- [x] Confirmar CI Android completa #1159 no head de código `0cbc219` (auditoria, build assinado, verificação e empacotamento).
+- [ ] Testar busca e exibição no aplicativo.
+
+
+- [x] Refinar Befuddlement para repetir o teste ao final de cada período de 30 dias e padronizar o componente como argola de chaves sem chaves.
+
+
+- [x] CI #1159: sucesso no head de código do lote 2; commit documental posterior preserva o mesmo código validado.
+
+
+## Auditoria mecânica — magias de 8º círculo de suplementos 2024, lote 3
+
+- [x] Espelhos Fascinantes: até três alvos, fragmento de espelho, 7d6 psíquico, Inteligência, Atordoado e repetição.
+- [x] Corpo de Ferro: pó de diamante de 250 PO consumido, Resistências, Imunidades e bloqueio de Exaustão.
+- [x] Anel Relampejante: alcance pessoal, componente correto, gatilhos da Emanação, dano/Surdez e Linha separada com salvaguarda de Destreza.
+- [x] Momento de Presciência: gatilhos completos e alteração do d20.
+- [x] Dragão Ilusório de Arcana Unleashed conferido, mantendo a variante XGE 2014 separada.
+- [x] Estrela Sagrada de Mystra: ataque de 4d10 + modificador, cobertura e reflexão de magia.
+- [x] Classificar Tree of Life como WoW e manter XGE/EGW como entradas legadas 2014.
+- [x] Adicionar assertions específicas ao workflow de auditoria.
+- [x] Confirmar CI Android do lote 3: execução #1162 (run `48813804439`) concluída com sucesso.
+- [ ] Testar as entradas no aplicativo.
+
+
+- [x] Preencher no campo próprio o componente material de Espelhos Fascinantes: fragmento de espelho.
+
+
+
+## Auditoria mecânica — 8º círculo 2024, lote 4: rechecagem individual
+
+- [x] Reabrir e conferir individualmente as 18 magias do PHB 2024, inclusive as cinco fichas do lote 2 antes descritas como sem alterações.
+- [x] Campo Antimagia: acrescentar supressão das propriedades mágicas de itens mágicos.
+- [x] Controlar o Clima: completar estágios das tabelas de precipitação, temperatura e vento; incluir mudança de direção do vento.
+- [x] Aura Sagrada: preencher o campo estruturado de salvaguarda de Constituição.
+- [x] Revalidar Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária.
+- [x] Rechecagem cruzada das seis magias suplementares 2024 do lote 3.
+- [x] Adicionar assertions de CI para os pontos corrigidos e as regras críticas rechecadas.
+- [ ] Confirmar CI Android do novo commit do lote 4.
+- [ ] Testar busca, abertura e exibição de todas as fichas no aplicativo Android.
+
+## Auditoria mecânica — 9º círculo 2024, lote 1
+
+- [x] Confirmar a presença das dez magias de 9º círculo do PHB 2024.
+- [x] Aprisionamento: corrigir componente, classes, imunidade após sucesso, proteções, gatilho e Dissipar Magia.
+- [x] Muralha Prismática: completar regras das sete camadas, luz, cegueira, CA e interações mágicas.
+- [x] Alterar Forma: corrigir PV temporários por forma assumida e condição de término.
+- [x] Polimorfia Total: completar os três modos de transformação e seus limites.
+- [x] Reconfirmar Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo.
+- [x] Adicionar assertions de CI para os campos e regras críticas.
+- [ ] Confirmar CI Android do novo commit.
+- [ ] Testar busca, abertura e exibição das dez fichas no aplicativo Android.
+
+## Auditoria mecânica — 9º círculo 2024, lote 2
+
+- [x] Projeção Astral: corrigir duração, componentes por alvo, consumo, cordão astral, transição planar e término.
+- [x] Sexto Sentido: substituir regra antiga por Vantagem em todos os Testes de D20 e término antecipado por nova conjuração.
+- [x] Portal: reabrir e confirmar metadados e mecânica 2024.
+- [x] Chuva de Meteoros: corrigir sobreposição das esferas e dano/incêndio em objetos não mágicos.
+- [x] Parar o Tempo: completar término por efeitos e objetos vestidos/carregados, além do limite de distância.
+- [x] Ressurreição Verdadeira: corrigir componente e completar criação de novo corpo.
+- [x] Adicionar assertions de CI para os detalhes críticos.
+- [ ] Confirmar CI Android do novo commit.
+- [ ] Testar busca, abertura e exibição das fichas no aplicativo Android.
+
+
 ## Rodada de importação — Grim Hollow, The Crooked Moon e Obojima (11 de dezembro de 2026)
 
 - [x] Registrar as listas nominais preliminares e comparar os títulos com o catálogo Kotlin da branch.

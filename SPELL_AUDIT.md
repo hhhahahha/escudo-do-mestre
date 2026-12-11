@@ -1439,6 +1439,330 @@ A auditoria ficou restrita ao suplemento *D&D: World of Warcraft Gameplay Expans
 
 Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/235481-d-d-world-of-warcraft-gameplay-expansion); [D&D Beyond — compêndio de World of Warcraft](https://www.dndbeyond.com/sources/dnd/wow); [índice público das magias por círculo](https://dnd2024.wikidot.com/spell:wow).
 
+
+## Revisão editorial integral das regras — lote inicial (11 de dezembro de 2026)
+
+**Escopo desta rodada:** conferência de registros da biblioteca 5.5e contra as descrições oficiais de *D&D 2024 Basic Rules*, limitada a Hex, Destruição Divina e à distinção com Favor Divino. Este lote registra somente os achados verificados; não representa a conclusão da revisão das 1.022 declarações do catálogo.
+
+### Correções confirmadas
+
+- **Danação (*Hex*, ID `55-hex`):** corrigida a escola de Necromancia para Encantamento; especificado o componente material (olho de newt petrificado); completada a progressão de duração que faltava para espaço de 2º círculo (4 horas). Permanecem 8 horas para espaços de 3º/4º e 24 horas para 5º ou superior.
+- **Destruição Divina (*Divine Smite*, ID `55-golpe-divino`):** removida a sobrescrita incorreta que transformava esta magia em Favor Divino. O registro agora corresponde à magia de 1º círculo de Evocação: ação bônus imediatamente após acertar com arma corpo a corpo ou Golpe Desarmado, componente V, duração instantânea, +2d8 radiante (+1d8 contra corruptor ou morto-vivo) e +1d8 por nível do espaço acima do 1º.
+- **Favor Divino (*Divine Favor*, ID `55-favor-divino`):** preservado como registro separado de Transmutação, com bônus de ação, duração de 1 minuto e +1d4 radiante nos acertos com armas. Isso impede a colisão entre duas magias distintas.
+
+### Validação adicionada
+
+- [x] Conferir escolas, gatilho, componentes, duração e dano contra o índice oficial 2024.
+- [x] Criar assertions de CI para a escola de Hex, seu componente e todos os níveis da progressão.
+- [x] Criar assertions de CI para gatilho, escola, duração e dano de Destruição Divina.
+- [x] Proteger o registro independente de Favor Divino.
+- [ ] Executar CI Android, compilação, assinatura e empacotamento no commit desta rodada.
+- [ ] Prosseguir com o próximo lote de magias; as demais entradas 2014/2024 e suplementos ainda não foram revisadas integralmente.
+
+**Fontes oficiais de consulta:** [D&D Beyond — Hex (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Hex); [D&D Beyond — Divine Favor e Divine Smite (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DivineSmite).
+
+
+### Correção adicional confirmada na mesma rodada — Sussurros Dissonantes (2024)
+
+- **Sussurros Dissonantes (`55-sussurros`):** a salvaguarda agora explicita o efeito integral em falha: 3d6 de dano psíquico e uso imediato da Reação, se disponível, para mover-se o mais longe possível do conjurador pelo caminho mais seguro. Em sucesso, sofre apenas metade do dano.
+- A CI agora protege expressamente a disponibilidade da Reação e a distância máxima do movimento.
+- Fonte: [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers).
+
+
+### Correção adicional confirmada na mesma rodada — Orbe Cromático (2024)
+
+- **Orbe Cromático (`55-orbe-cromatico`):** completada a regra de ricochete. Após saltar para um novo alvo, a esfera não pode saltar novamente com espaço de 1º círculo; a conjuração precisa usar espaço de 2º ou superior. Nesses casos, o limite de saltos é igual ao nível do espaço gasto. Cada salto exige novo ataque e nova rolagem de dano, e uma mesma criatura não pode ser atingida duas vezes pela conjuração.
+- A progressão de dano (+1d8 por nível acima do 1º) foi preservada.
+- A CI passou a verificar tanto a trava de 2º círculo quanto o limite de saltos por nível do espaço.
+- Fonte: [D&D Beyond — Basic Rules 2024, Chromatic Orb](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChromaticOrb).
+
+
+## Revisão editorial — 7º círculo, lote 2 (11 de dezembro de 2026)
+
+**Escopo:** fichas D&D 2024 de 7º círculo que continham regras resumidas ou incompletas. A comparação foi feita com as descrições de magia das Basic Rules 2024 da D&D Beyond. Nenhuma ficha da edição 2014 foi alterada neste lote.
+
+### Correções aplicadas
+
+- **Espada Arcana (*Mordenkainen’s Sword*, `55-espada-arcana`):** corrigidos alcance para 27 m e duração com Concentração até 1 minuto; dano de 4d12 + modificador de conjuração; ataque inicial quando a espada surge e movimento de até 9 m com Ação Bônus nos turnos posteriores.
+- **Bola de Fogo Retardada (`55-bola-fogo-retardada` e `55-bola-fogo-adiavel`):** explicitados o gatilho de toque, o teste de Destreza, a possibilidade de arremessar a conta, a explosão se ela entrar no espaço de uma criatura ou colidir com objeto sólido, o incêndio de objetos inflamáveis e a progressão por espaços acima do 7º.
+- **Gaiola de Força (*Forcecage*, `55-gaiola-de-forca` e `55-jaula-forca`):** preservada Concentração por até 1 hora; completados tamanho e espaçamento das barras, expulsão de criaturas parcialmente contidas ou grandes demais, escape por teleporte/viagem planar com teste de Carisma, bloqueio do Plano Etéreo e impossibilidade de dissipar com Dissipar Magia.
+- **Mansão Magnífica (*Mordenkainen’s Magnificent Mansion*, `55-mansao-magnifica`):** detalhados a porta e quem pode atravessá-la, dimensões máximas da planta, banquete, dissipação de objetos removidos, cem servos e expulsão de criaturas/objetos ao fim.
+- **Projetar Imagem (`55-projetar-imagem`):** completados local previamente visto, controle por Ação Mágica, movimento de 18 m, imitação de gestos/fala, interação física e teste de Estudar/Investigação para reconhecer a ilusão.
+- **Símbolo (`55-simbolo`):** detalhados a quebra do glifo se o objeto for deslocado, dificuldade de percepção, definição e filtragem de gatilhos, esfera iluminada por 10 minutos, frequência de exposição e os seis efeitos completos.
+- **Simulacro (`55-simulacro`):** acrescentado o requisito de concluir a conjuração tocando a criatura e uma pilha de gelo/neve do mesmo tamanho; clarificados comportamento, reparo durante Descanso Longo e destruição ao conjurar novamente.
+
+### Verificações adicionadas
+
+- [x] Overrides limitados a IDs `55-`, sem alterar declarações 2014.
+- [x] Assertions no workflow Android para os principais valores e gatilhos corrigidos.
+- [ ] Confirmar execução completa da CI, compilação Android, assinatura e empacotamento no novo head.
+- [ ] Testar as fichas expandidas no aplicativo em dispositivo ou emulador.
+
+**Fontes oficiais de consulta:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DelayedBlastFireball), especialmente *Delayed Blast Fireball*, *Forcecage*, *Mordenkainen’s Magnificent Mansion*, *Mordenkainen’s Sword*, *Project Image*, *Simulacrum* e *Symbol*.
+
+
+## Revisão editorial — 7º círculo, lote 3 (11 de dezembro de 2026)
+
+- **Teleporte (2024):** completada a tabela de familiaridade e os quatro resultados: círculo permanente/objeto vinculado, destino muito familiar, visto casualmente, visto uma vez/por descrição e destino falso. Incluídos dano e repetição de contratempos, área similar e desvio de 2d12 milhas.
+- A descrição foi mantida curta; somente a tabela e as consequências necessárias para resolver a magia foram acrescentadas.
+- Adicionadas assertions de CI para os intervalos principais e efeitos do contratempo.
+
+Referência de regras: [D&D 2024 Wiki — Teleport](https://dnd2024.wikidot.com/spell:teleport); conferência cruzada: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+## Revisão editorial — 7º círculo, lote 4 (suplementos XGE)
+
+- **Coroa Estelar:** 7 orbes, ataque como Ação Bônus, 4d12 radiante, luz conforme os orbes restantes e +2 orbes por espaço acima do 7º.
+- **Palavra de Poder: Dor:** limite de 100 PV, deslocamento máximo, Desvantagem e testes de Constituição para encerrar o efeito ou concluir conjuração.
+- **Templo dos Deuses:** componente, tamanho, tipos repelidos, salvaguarda, penalidade interna, bloqueio de Adivinhação, cura adicional e propriedades do templo.
+- **Redemoinho:** área, movimento, sucção de objetos, dano, contenção, elevação e escape.
+
+As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Everything*; não foram convertidas em versões 2024 do Livro do Jogador.
+
+
+## Revisão editorial — magias de 7º círculo, lote 5 (11 de dezembro de 2026)
+
+**Escopo:** oito fichas D&D 2024 conferidas com as descrições oficiais das *Basic Rules 2024*. Os registros 2014 permanecem separados.
+
+- **Ressurreição:** retorno com todos os PV; neutralização de venenos, fechamento de feridas e restauração de partes ausentes; penalidade inicial de −4 em testes de D20, reduzida após cada Descanso Longo; custo adicional para o conjurador quando a morte ocorreu há 365 dias ou mais.
+- **Refugiar (*Sequester*):** condição Invisível, proteção contra Adivinhação/detecção/observação mágica, animação suspensa de criaturas, ausência de envelhecimento e necessidades vitais, condição de término em até 1,6 km e encerramento ao sofrer dano.
+- **Eterealidade:** movimento e percepção na Fronteira Etérea, restrição de interação entre planos, retorno ao espaço correspondente, dano por deslocamento se o espaço estiver ocupado e encerramento imediato quando conjurada em plano incompatível.
+- **Transição Planar:** grupo de até oito criaturas voluntárias de mãos dadas; destino planar descrito em termos gerais ou sequência conhecida de Círculo de Teletransporte; acomodação em espaços próximos se o círculo não comportar o grupo.
+- **Rajada Prismática:** cone de 18 m, oito resultados possíveis por alvo, cinco raios de dano elemental, progressão de Contido para Petrificado no raio índigo, cegueira/teleporte no violeta e dois raios no resultado especial.
+- **Dedo da Morte:** salvaguarda de Constituição, 7d8 + 30 necrótico e criação de Zumbi quando um Humanoide morre pela magia.
+- **Tempestade de Fogo:** até dez cubos contíguos de 3 m, 7d10 de fogo, salvaguarda de Destreza e incêndio de objetos inflamáveis desprotegidos.
+- **Inverter a Gravidade:** cilindro de 15 m de raio por 30 m de altura, salvaguarda de Destreza para agarrar apoio fixo, colisões no teto, suspensão no topo e queda ao término.
+
+### Proteção automatizada
+- [x] Assertions de CI para os oito overrides e seus principais valores, gatilhos, condições e áreas.
+- [x] Overrides aplicados somente aos IDs da edição 2024.
+- [ ] Executar CI Android completa no head atualizado; compilação, assinatura e empacotamento ainda não estão confirmados.
+- [ ] Testar as fichas no aplicativo em dispositivo/emulador.
+
+**Fontes oficiais:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), seções *Etherealness*, *Finger of Death*, *Fire Storm*, *Plane Shift*, *Prismatic Spray*, *Resurrection*, *Reverse Gravity* e *Sequester*.
+
+
+## Revisão editorial — magias de 7º círculo, lote 6 (11 de dezembro de 2026)
+
+**Escopo:** revisão da cobertura restante de D&D 2024/5.5e e inclusão de uma magia ausente do Livro do Jogador 2024.
+
+- **Palavra de Poder: Fortalecer (*Power Word Fortify*):** adicionada à biblioteca 5.5e como magia de 7º círculo de Encantamento para Bardo e Clérigo; ação, alcance de 18 m, componente verbal, duração instantânea; distribui 120 PV temporários entre até seis criaturas visíveis. Fonte registrada separadamente como *Player's Handbook (2024)*, sem atribuí-la ao SRD.
+- **Palavra Sagrada (*Divine Word*, ID `55-palavra-divina`):** corrigida a condição de aplicação da tabela, que só afeta alvos com 50 PV ou menos; mantido o banimento planar independente dos PV atuais para Celestiais, Elementais, Fadas e Corruptores que falhem no teste de Carisma.
+- **Conjurar Celestial:** conferidos raio de 3 m, altura de 12 m, cura 4d12 + modificador, dano radiante 6d12, deslocamento do cilindro de 9 m e limite de uma aplicação por criatura por turno; registro já estava completo.
+- **Regeneração:** conferidos 4d8 + 15 PV iniciais, 1 PV no início de cada turno durante 1 hora e regeneração de partes decepadas após 2 minutos; registro já estava completo.
+- **Miragem Arcana:** conferidos área de até 1 milha quadrada, elementos sensoriais, alteração de terreno, estruturas, objetos removidos e interação de Visão da Verdade; registro já estava completo.
+
+### Proteção automatizada
+- [x] Adicionada a nova ficha com ID exclusivo e fonte PHB 2024.
+- [x] Corrigida Palavra Sagrada sem alterar o registro 2014.
+- [x] Adicionadas assertions para a ficha nova, os 120 PV temporários, o limite de seis alvos e o banimento planar.
+- [x] Conferida a presença das magias de 7º círculo já registradas: Conjurar Celestial, Regeneração e Miragem Arcana.
+- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [ ] Testar a busca e exibição da nova ficha no aplicativo.
+
+**Fontes:** [D&D Beyond — atualizações do Livro do Jogador 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024); [D&D Beyond — Basic Rules 2024, descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Player's Handbook 2024 — lista e descrição de Power Word Fortify](https://www.dndbeyond.com/sources/dnd/phb-2024).
+
+
+## Revisão mecânica — magias de 8º círculo 2024, lote 1 (11 de dezembro de 2026)
+
+**Escopo:** seis fichas da biblioteca 5.5e cotejadas com as descrições oficiais de D&D 2024. Nenhum registro 2014 foi alterado.
+
+- **Formas Animais (Animal Shapes):** completadas a transformação por Ação Mágica em turnos posteriores, a preservação do tipo, PV, Dados de Vida, tendência, comunicação e atributos mentais, as limitações anatômicas, a proibição de conjurar magias, o equipamento fundido, os PV temporários da forma e as condições individuais de término.
+- **Campo Antimagia (Antimagic Field):** detalhados os efeitos suprimidos, a impossibilidade de conjurar/usar Ação Mágica/criar efeitos, o bloqueio de áreas mágicas e de teletransporte/viagem planar, o fechamento temporário de portais, a exceção de Artefatos/divindades, o consumo da duração durante a supressão, a interação com Dissipar Magia e a não anulação entre campos.
+- **Antipatia/Simpatia:** corrigido o alvo para criatura ou objeto Enorme ou menor; removida a opção de área cúbica; atualizado o componente para mistura de vinagre e mel; completados o alcance de ativação de 36 m, os deslocamentos por caminho seguro, a restrição de afastamento em Simpatia, a salvaguarda após dano e a repetição do teste quando o alvo se afasta.
+- **Clone:** completados o toque na criatura ou amostra de carne, o recipiente selável de tamanho adequado, o consumo do diamante, a escolha da idade do clone, a permanência enquanto o recipiente estiver intacto, a transferência da alma e a condição inerte dos restos do corpo original.
+- **Controlar o Clima (Control Weather):** removida a ideia de progressão por estágios; a ficha passa a seguir as três variáveis oficiais, o prazo de 1d4 × 10 minutos para cada mudança e o retorno gradual do clima ao fim. Mantida a exigência de estar ao ar livre.
+- **Limpar a Mente (Mind Blank):** ampliada a proteção para incluir alinhamento, qualquer meio de obter informações, observação remota e controle mental, inclusive por magias como Desejo.
+
+### Proteção automatizada
+- [x] Assertions de CI para metadados, limites, componentes e efeitos críticos das seis fichas.
+- [x] Alterações restritas a IDs 55-; versões 2014 preservadas.
+- [ ] Executar CI Android completa no novo head, incluindo compilação, assinatura e empacotamento.
+- [ ] Prosseguir a revisão mecânica individual das demais magias de 8º círculo.
+
+**Fontes oficiais:** [D&D Beyond — Animal Shapes e Antimagic Field](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Antipathy/Sympathy](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Clone](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Control Weather](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Mind Blank](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+### Ajuste da CI do lote 1 — 8º círculo 2024
+
+A execução #1153 parou na auditoria estática porque duas assertions de texto de Clone e Controlar o Clima não respeitavam a capitalização inicial das frases no catálogo. As regras mecânicas não foram alteradas nesta correção; somente as strings esperadas dos testes foram alinhadas ao conteúdo efetivo. A nova execução deve validar novamente todas as assertions antes de compilar o APK.
+
+
+A execução #1154 ainda parou na auditoria estática, agora por uma terceira assertion que procurava a frase de Limpar a Mente com inicial minúscula. O catálogo contém o efeito completo; a verificação foi alinhada à capitalização efetiva do texto. Nenhuma regra foi modificada neste ajuste.
+
+
+### Resultado da CI — lote 1 de 8º círculo 2024
+
+- [x] Auditoria estática: sucesso.
+- [x] Compilação do APK assinado: sucesso.
+- [x] Verificação do APK e assinatura: sucesso.
+- [x] Empacotamento e salvamento dos artefatos: sucesso.
+- [x] Execução #1155, run `48807207345`, head `6c955f7`.
+- [ ] Revisar mecanicamente as demais fichas do 8º círculo e executar teste funcional no aplicativo.
+
+
+## Revisão mecânica — magias restantes de 8º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+**Escopo:** conferência das fichas restantes do PHB 2024 e inclusão de Telepatia, sem alterar registros 2014.
+
+- **Suplício (Befuddlement):** os IDs 55-enfraquecer-intelecto e 55-embotamento foram normalizados para o mesmo nome e a mesma ficha mecânica; nenhum registro 2014 foi tocado. Dano, salvaguarda de Inteligência, bloqueio de magias/Ação Mágica, repetição a cada 30 dias e efeitos que encerram a condição foram explicitados.
+- **Explosão Solar (Sunburst):** componente corrigido para um pedaço de pedra solar; área, 12d6 radiante, cegueira, salvaguarda repetida e dissipação de Escuridão mágica especificados.
+- **Palavra de Poder: Atordoar:** unificados os dois IDs 2024; limite de 150 PV, deslocamento 0 acima do limite e teste de Constituição no fim de cada turno foram explicitados.
+- **Labirinto:** teste de Inteligência (Investigação) CD 20 pela ação Estudar movido do campo de salvaguarda para as regras; sucesso encerra a magia.
+- **Semiplano:** completada a regra de término: objetos permanecem, criaturas só são expelidas se escolherem, e as expelidas surgem Caídas nos espaços desocupados próximos da antiga porta.
+- **Tsunami:** corrigidos alcance para 1,6 km, componentes para V,S e duração para 6 rodadas sem Concentração. Incluídos dano inicial e progressivo, movimento da parede, salvaguardas de Força, limite de dano por rodada, redução de altura e teste de Atletismo para nadar.
+- **Telepatia (Telepathy):** adicionada ao catálogo 5.5e como magia de 8º círculo de Adivinhação de Mago, com alcance ilimitado, anéis de prata vinculados, duração de 24 horas e elo limitado ao mesmo plano.
+- **Conferidas sem alteração mecânica:** Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária já continham os gatilhos, valores e efeitos essenciais de 2024.
+
+### Proteção automatizada
+- [x] Assertions para duplicatas normalizadas, componentes, dano, testes, término, progressões e presença de Telepatia.
+- [x] Alterações restritas aos registros 2024 e à inclusão de Telepatia; registros 2014 preservados.
+- [x] CI Android #1159 (run `48812042827`) concluída com sucesso no head de código `0cbc219`: auditoria estática, build do APK assinado, verificação de assinatura e empacotamento.
+- [ ] Testar busca, exibição e comunicação de Telepatia no aplicativo.
+
+**Fontes:** [D&D Beyond — descrições oficiais das magias de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Roll20 — Telepathy, Player's Handbook (2024)](https://roll20.net/compendium/dnd5e/Spells%3ATelepathy?expansion=32231).
+
+
+### CI — ajuste da assertion de Telepatia, lote 2
+
+A execução #1157 interrompeu a auditoria estática em uma assertion que exigia inicial maiúscula, enquanto a frase estava no meio do parágrafo e começava com minúscula. O trecho da regra já estava presente no registro; somente o texto esperado da assertion foi alinhado à frase real. A CI precisa ser reexecutada no novo head.
+
+
+### Precisão textual — Befuddlement
+
+Na conferência final da descrição oficial, a salvaguarda foi ajustada para repetir ao final de **cada período de 30 dias**, e o componente passou a usar a tradução mais literal de *key ring*: uma argola de chaves sem chaves. A CI também verifica explicitamente a repetição periódica.
+
+
+### Resultado da CI — lote 2 de 8º círculo 2024
+
+- [x] Execução #1159, run `48812042827`, no commit de código `0cbc219b2843a2ca2ee20d293142a1aecb5a3cc9`.
+- [x] Auditoria estática.
+- [x] Preparação de assinatura e configuração do Gradle.
+- [x] Build do APK assinado.
+- [x] Verificação do APK e da assinatura.
+- [x] Empacotamento e salvamento dos artefatos.
+- [ ] Testes funcionais de busca e visualização no aplicativo.
+
+**Execução:** https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48812042827
+
+O commit posterior a essa execução será somente documental: as alterações de código do lote 2 foram exatamente as testadas no head acima.
+
+
+## Revisão mecânica — suplementos 2024, magias de 8º círculo, lote 3 (11 de dezembro de 2026)
+
+**Escopo:** magias novas/atualizadas de *Arcana Unleashed* (2026) e *Forgotten Realms: Heroes of Faerûn* (2025). As entradas de 2014 e os registros de World of Warcraft não foram convertidos para 2024.
+
+- **Espelhos Fascinantes (Entrancing Mirrors):** completados os alvos (até três), componente de fragmento de espelho, 7d6 psíquico, salvaguarda de Inteligência, Atordoado e repetição da salvaguarda ao fim dos turnos.
+- **Corpo de Ferro (Iron Body):** componente ajustado para pó de diamante de pelo menos 250 PO, consumido; adicionadas Resistências, Imunidades, bloqueio de aumento de Exaustão e encerramento imediato das condições já presentes.
+- **Anel Relampejante (Lightning Ring):** corrigido alcance para Pessoal; especificado o componente de pelo e anel de vidro; separados os gatilhos e testes de Constituição da Emanação e Destreza da Linha; adicionados dano, Surdez e dimensões da Linha. Removida a restrição indevida a criaturas hostis.
+- **Momento de Presciência (Moment of Prescience):** especificados os dois gatilhos de Reação e a alteração do resultado do d20 para 20 no teste falho ou 1 na jogada de ataque que acertou o conjurador.
+- **Dragão Ilusório (Illusory Dragon):** conferida a ficha 2024 de *Arcana Unleashed*; mantidas separadas as regras 2014 de *Xanathar's Guide to Everything*.
+- **Estrela Sagrada de Mystra (Holy Star of Mystra):** completados raio, ataque mágico recorrente, dano de força/radiante, Cobertura de Três Quartos e Reação para rebater magia de 7º círculo ou inferior que tenha apenas o conjurador como alvo.
+- **Classificação de legado:** *Abi-Dalzim's Horrid Wilting*, *Maddening Darkness* e *Mighty Fortress* de XGE, e *Dark Star* e *Reality Break* de EGW permanecem como entradas de suplementos 2014. *Tree of Life* está marcado como World of Warcraft e não foi tratado como magia oficial de D&D 2024.
+
+### Proteção automatizada e validação
+- [x] Assertions para campos críticos dos cinco registros de *Arcana Unleashed*/*Heroes of Faerûn*; o Dragão Ilusório também é verificado.
+- [x] Registros legados XGE/EGW e a entrada WoW permanecem fora deste lote.
+- [ ] CI Android do lote 3.
+- [ ] Testes funcionais de busca e exibição no aplicativo.
+
+**Fontes de verificação:** [D&D Beyond — Arcana Unleashed: magias de alto círculo](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [Arcana Unleashed — lista e níveis de magia](https://dnd2024.wikidot.com/spell:au); [Entrancing Mirrors](https://dnd2024.wikidot.com/spell:entrancing-mirrors); [Iron Body](https://dnd2024.wikidot.com/spell:iron-body); [Lightning Ring](https://dnd2024.wikidot.com/spell:lightning-ring); [Moment of Prescience](https://d20hero.online/2024/spells/moment-of-prescience/); [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra).
+
+
+### Correção de metadado material — Espelhos Fascinantes
+
+A conferência da ficha original confirmou que o componente material é um fragmento de espelho. O campo `components` foi preenchido explicitamente; antes disso, a regra estava descrita na mecânica mas não aparecia no campo próprio. A assertion da CI cobre o componente.
+
+
+
+## Revisão mecânica — 8º círculo 2024, lote 4: rechecagem individual do PHB
+
+**Escopo:** reabertura individual das 18 magias do *Player's Handbook* 2024, incluindo as fichas que os lotes anteriores haviam classificado como conferidas sem alteração. As entradas 2014 foram mantidas intactas.
+
+### Resultado por ficha
+
+| Magia | Resultado da rechecagem |
+|---|---|
+| Formas Animais | Regras de transformação, estatísticas preservadas, equipamento, PV temporários e término conferidos. |
+| Campo Antimagia | **Corrigido:** acrescentada a supressão das propriedades mágicas de itens mágicos dentro da emanação e sobre qualquer coisa nela. |
+| Antipatia/Simpatia | Alvo, tipo de criatura, raio de 36 m, salvaguarda, movimento obrigatório, repetição e imunidade temporária conferidos. |
+| Suplício (Befuddlement) | Dois IDs 2024 continuam unificados; dano, impedimento de conjurar/usar Ação Mágica e repetição a cada 30 dias conferidos. |
+| Clone | Amostra de carne, recipiente, maturação de 120 dias, transferência de alma e corpo original conferidos. |
+| Controlar o Clima | **Corrigido:** incluídas as tabelas de estágios de precipitação, temperatura e vento, a mudança de apenas um estágio por vez e a opção de mudar a direção do vento. |
+| Semiplano | Tamanho da sala, porta, destino de criaturas/objetos e conexões com semiplanos conferidos. |
+| Dominar Monstro | Salvaguarda inicial, vantagem situacional, repetição após dano, elo telepático, comandos e reação conferidos. |
+| Terremoto | Área, terreno difícil, fissuras, testes, dano estrutural e desabamento conferidos. |
+| Loquacidade | Substituição do d20 por 15 em testes de Carisma e proteção contra detecção de mentiras conferidas. |
+| Aura Sagrada | **Ajuste de estrutura:** salvaguarda de Constituição agora também consta no campo próprio, além da explicação mecânica. |
+| Nuvem Incendiária | Dano, obscurecimento, movimento, vento e limite de uma salvaguarda por criatura por turno conferidos. |
+| Labirinto | Ação Estudar, teste de Inteligência (Investigação) CD 20 e retorno ao espaço de origem conferidos. |
+| Limpar a Mente | Imunidades e proteção contra leitura, detecção, observação remota e controle mental conferidas. |
+| Palavra de Poder: Atordoar | Limite de 150 PV, efeito alternativo sobre deslocamento e repetição da salvaguarda conferidos. |
+| Explosão Solar | Componente, raio, dano radiante, cegueira e interação com Escuridão mágica conferidos. |
+| Telepatia | Criatura voluntária familiar, limite planar, mensagens sensoriais e reconhecimento do interlocutor conferidos. |
+| Tsunami | Alcance, duração, parede de água, dano decrescente, deslocamento e testes de Força conferidos. |
+
+### Resultado e proteção
+
+- [x] Rechecadas individualmente as 18 magias do PHB 2024 de 8º círculo.
+- [x] Rechecadas as seis entradas suplementares 2024 de 8º círculo já cadastradas: Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência, Dragão Ilusório e Estrela Sagrada de Mystra.
+- [x] Preservadas as variantes 2014 de XGE/EGW; *Tree of Life* continua classificada como conteúdo de World of Warcraft, não como magia oficial de D&D.
+- [x] Incluídas assertions de CI para as regras adicionais de Campo Antimagia e Controlar o Clima, o campo de salvaguarda de Aura Sagrada e verificações de regressão para Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária.
+- [ ] Confirmar a nova execução de CI Android.
+- [ ] Testar busca, abertura e exibição das fichas no aplicativo.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024: descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A conferência suplementar permanece documentada com as fontes de cada obra no lote 3 acima.
+
+## Revisão mecânica — 9º círculo 2024, lote 1
+
+**Escopo:** auditoria individual das dez magias de 9º círculo listadas para o PHB 2024. As variantes 2014 permanecem separadas; registros de suplementos também ficam fora deste lote PHB.
+
+| Magia | Resultado |
+|---|---|
+| Aprisionamento | **Corrigido:** componente material (estatueta do alvo de 5.000 PO), classes Bruxo/Mago, imunidade de 24 horas após sucesso, proteções durante o aprisionamento, gatilho de encerramento e requisito de 9º círculo para Dissipar Magia. |
+| Cura Completa em Massa | Reconfirmados 700 PV de cura distribuíveis, alvos visíveis no alcance e remoção de Cego, Surdo e Envenenado. |
+| Palavra de Poder: Curar | Reconfirmados cura total, remoção de Enfeitiçado, Amedrontado, Paralisado, Envenenado e Atordoado, além da Reação para levantar-se quando Caído. |
+| Palavra de Poder: Matar | Reconfirmados limite de 100 PV e 12d12 de dano psíquico acima dele. |
+| Muralha Prismática | **Completado:** opacidade, CA, luz, cegueira por aproximação, proteção de criaturas designadas, término se surgir ocupando espaço de criatura, ordem e efeitos das sete camadas, condições de destruição e interação com Campo Antimagia/Dissipar Magia. |
+| Alterar Forma | **Corrigido:** PV temporários são recebidos ao assumir cada forma, e a magia termina quando não restam PV temporários. |
+| Tempestade da Vingança | Reconfirmados alcance de 1 milha, nuvem de raio 300 pés, salvaguarda inicial, sequência de efeitos por turno e obscurecimento/terreno difícil/vento nos turnos finais. |
+| Polimorfia Total | **Completado:** limite de ND para criatura em criatura, PV temporários, restrições de anatomia/equipamento, limites de objeto em criatura (ND 9), controle após uma hora e criatura em objeto. |
+| Encarnação Fantasmagórica (Weird) | Reconfirmados raio de 30 pés, dano inicial de 10d10, condição Amedrontado, metade em sucesso e dano/reteste no fim dos turnos. |
+| Desejo | Reconfirmados os usos alternativos de 2024, incluindo cura de si mesmo e até 20 criaturas, resistência permanente, imunidade mágica por 8 horas, substituição de Talento, nova rolagem e estresse. |
+
+### Resultado e proteção
+
+- [x] Confirmada a presença das dez magias de 9º círculo do PHB 2024 no catálogo 5.5e.
+- [x] Corrigidas as fichas de Aprisionamento, Muralha Prismática, Alterar Forma e Polimorfia Total.
+- [x] Rechecadas as demais seis fichas sem alteração mecânica adicional.
+- [x] Adicionadas assertions específicas de CI para componentes, classes, limites, salvaguardas, PV temporários e interações.
+- [ ] Confirmar CI Android do novo head.
+- [ ] Testar busca, abertura e exibição das dez fichas no aplicativo.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A lista de magias revisadas/novas do PHB 2024 foi cruzada com [a atualização oficial do Player's Handbook 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024).
+
+## Revisão mecânica — 9º círculo 2024, lote 2: magias do PHB sem revisão editorial recente
+
+**Escopo:** seis magias de 9º círculo do PHB 2024 que não estavam entre as dez entradas novas/revisadas destacadas no resumo oficial de mudanças.
+
+| Magia | Resultado |
+|---|---|
+| Projeção Astral | **Corrigido:** duração até ser dissipada; componente consumido por alvo (jacinta 1.000+ PO e barra de prata 100+ PO); animação suspensa, cordão prateado, transição entre planos, término individual e encerramento por Ação Mágica. |
+| Sexto Sentido (Foresight) | **Corrigido:** vantagem em todos os Testes de D20, desvantagem nos ataques contra o alvo e término antecipado se a magia for conjurada novamente; removida a regra antiga de não poder ser Surpreendido como efeito separado. |
+| Portal (Gate) | Metadados e regras de 2024 rechecados: alcance, componente, duração, abertura, orientação, frente/verso, governantes planares e transporte da criatura nomeada estavam corretos. |
+| Chuva de Meteoros | **Corrigido:** criatura em mais de uma esfera sofre o efeito apenas uma vez; objetos não mágicos desprotegidos também sofrem dano e pegam fogo se inflamáveis. |
+| Parar o Tempo | **Corrigido:** encerramento também considera efeitos criados durante os turnos extras, objetos vestidos ou carregados por outras pessoas e distância superior a 1.000 pés. |
+| Ressurreição Verdadeira | **Corrigido:** removida a água benta do componente; agora exige diamantes de 25.000+ PO consumidos. Completada a regra para criar novo corpo em espaço desocupado a até 10 pés, dizendo o nome da criatura. |
+
+- [x] Rechecadas individualmente as seis fichas.
+- [x] Corrigidas Projeção Astral, Sexto Sentido, Chuva de Meteoros, Parar o Tempo e Ressurreição Verdadeira.
+- [x] Reconfirmado Portal sem ajuste mecânico.
+- [x] Assertions específicas de CI adicionadas.
+- [ ] Confirmar CI Android do novo head.
+- [ ] Testar as fichas no aplicativo.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
  
 ## Auditoria mecânica comparativa — Forcecage e Delayed Blast Fireball (11 de dezembro de 2026)
 

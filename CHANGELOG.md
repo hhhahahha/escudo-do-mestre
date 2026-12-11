@@ -80,3 +80,49 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 3. Sincronizar `versionCode` e `versionName` no Gradle-base e nas verificações do workflow.
 4. Atualizar este changelog e `PROJECT_STATUS.md`.
 5. Registrar o commit e o resultado da compilação.
+
+
+## 11 de dezembro de 2026 — auditoria de magias 8º círculo 2024
+
+- Corrigidas seis fichas mecânicas: Suplício/Befuddlement, Explosão Solar, Palavra de Poder: Atordoar, Labirinto, Semiplano e Tsunami.
+- Adicionada Telepatia (Telepathy) ao catálogo 2024.
+- Conferidas Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária.
+- Registros 2014 preservados.
+- CI Android #1159 aprovada: APK assinado, verificação, empacotamento e auditoria estática.
+
+
+## 11 de dezembro de 2026 — auditoria de suplementos 8º círculo 2024
+
+- Completadas as regras de Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência e Estrela Sagrada de Mystra.
+- Conferido Dragão Ilusório 2024 e mantida a versão XGE 2014 separada.
+- XGE/EGW e Tree of Life (WoW) classificados fora do conjunto de magias D&D 2024.
+- Assertions de CI adicionadas para os campos mecânicos críticos.
+
+
+- Metadado de Espelhos Fascinantes: preenchido o campo material específico (fragmento de espelho).
+
+
+## 11 de dezembro de 2026 — rechecagem individual do 8º círculo 2024
+
+- Reabertas as 18 magias do PHB 2024 e rechecadas as seis entradas suplementares 2024 já catalogadas.
+- Campo Antimagia: incluída a supressão das propriedades mágicas de itens mágicos dentro da emanação.
+- Controlar o Clima: incluídas as tabelas de estágios para precipitação, temperatura e vento, a progressão de um estágio por vez e a alteração da direção do vento.
+- Aura Sagrada: registrada no campo próprio a salvaguarda de Constituição do efeito contra Corruptores e Mortos-vivos.
+- Adicionadas assertions de CI para proteger os ajustes e as regras críticas rechecadas.
+- Variantes 2014 permanecem separadas; conteúdo crossover de World of Warcraft não foi classificado como magia oficial 2024.
+- A execução CI do lote suplementar 3 (#1162 / 48813804439) passou; a validação do novo commit do lote 4 ainda aguarda execução.
+
+## 11 de dezembro de 2026 — auditoria mecânica do 9º círculo 2024
+
+- Confirmadas as dez magias de 9º círculo do PHB 2024.
+- Corrigidos Aprisionamento, Muralha Prismática, Alterar Forma e Polimorfia Total.
+- Rechecadas Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo.
+- Adicionadas assertions de CI para as regras críticas; variantes 2014 preservadas.
+- Build Android e teste funcional aguardam validação do novo head.
+
+## 11 de dezembro de 2026 — auditoria mecânica do 9º círculo 2024, lote 2
+
+- Corrigidas Projeção Astral, Sexto Sentido, Chuva de Meteoros, Parar o Tempo e Ressurreição Verdadeira.
+- Reconfirmado Portal sem alteração mecânica.
+- Com os dois lotes, concluída a revisão individual das 16 magias de 9º círculo do PHB 2024.
+- Assertions de CI adicionadas; build Android e teste funcional aguardam validação.
