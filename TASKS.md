@@ -1510,3 +1510,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Adicionar assertions de regressão para escopo de edição/fonte e para as fichas de 9º círculo revisadas.
 - [ ] Confirmar a CI Android completa do head desta rodada, incluindo auditoria estática, compilação, assinatura e empacotamento.
 - [ ] Continuar o cotejo individual dos demais suplementos e variantes ainda sem revisão. A biblioteca permanece aberta; esta rodada não representa conclusão do projeto.
+
+
+## Auditoria individual — suplementos 5.5e de 9º círculo (11 de dezembro de 2026)
+
+- [x] Cotejar *Arcana Unleashed* (2026), produto 5.5e, separadamente do material 2014: Detonar, Visão do Passado, Invulnerabilidade, Visão das Eras Passageiras e Lamento da Banshee.
+- [x] Cotejar *Forgotten Realms: Heroes of Faerûn* (2025), produto 5.5e, separadamente da ficha original de *Lâmina do Desastre* em *Tasha's Cauldron of Everything* (2020).
+- [x] Registrar a diferença mecânica entre as duas impressões de *Lâmina do Desastre*: a ficha TCE mantém 4d12 por acerto; a ficha FRHOF 2025 registra 10d6 por acerto, preservando o crítico em 18–20.
+- [x] Preservar duas origens para *Invulnerabilidade*: *Xanathar's Guide to Everything* (2017) e *Arcana Unleashed* (2026), ainda que compartilhem o efeito central.
+- [x] Adicionar assertions de regressão para as cinco entradas AU e a entrada FRHOF.
+- [ ] Cotejar individualmente as demais fichas suplementares 5.5e ainda genéricas, priorizando 7º e 8º círculos de *Arcana Unleashed*, *Forgotten Realms: Heroes of Faerûn* e *D&D Beyond Drops*.
+- [ ] Manter a revisão dos suplementos 2014 separada: os oito registros suplementares de 7º círculo já documentados são PHB + quatro XGE + TCE + EGW + FTD + IDRotF no inventário antigo; revalidar a reconciliação de cobertura/aliases antes de fechar a etapa.
+- [ ] Aguardar CI Android completa do head atualizado, incluindo compilação, assinatura, verificação e empacotamento.
+- [ ] Continuar o cotejo dos demais suplementos; a biblioteca permanece aberta e esta rodada não conclui o projeto.
