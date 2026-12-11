@@ -614,6 +614,8 @@ jobs:
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
+          grep -Fq 'A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior' "$SPELLS" || { echo "::error::Limite de saltos de Orbe Cromático 2024 ausente"; exit 1; }
+          grep -Fq 'o número máximo de saltos é igual ao nível do espaço gasto' "$SPELLS" || { echo "::error::Progressão de saltos de Orbe Cromático 2024 ausente"; exit 1; }
           grep -Fq 'deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível de você pelo caminho mais seguro' "$SPELLS" || { echo "::error::Movimento reativo completo de Sussurros Dissonantes ausente"; exit 1; }
           grep -Fq 'LibrarySpell("55-hex", "Hex", 1, "Encantamento"' "$SPELLS" || { echo "::error::Hex 2024 deve ser Encantamento"; exit 1; }
           grep -Fq 'V, S, M (olho de newt petrificado)' "$SPELLS" || { echo "::error::Componente material específico de Hex 2024 ausente"; exit 1; }
