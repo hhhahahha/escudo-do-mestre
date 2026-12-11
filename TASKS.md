@@ -1165,3 +1165,17 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Conjure Celestial”, https://www
 Fonte oficial: D&D Beyond Basic Rules 2014, “Mirage Arcane”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Mirage Arcane”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** override 2014 no commit `3aaf8e0`; assertions CI no commit `881fa3e`. Build deste head pendente.
+
+
+## Revisão mecânica — Ressurreição 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir a descrição oficial 2014 de *Resurrection*.
+- [x] Acrescentar à ficha 2014 que a magia cura doenças normais e neutraliza venenos, mas não remove doenças mágicas, maldições ou efeitos semelhantes; esses efeitos continuam ativos no alvo se não forem removidos antes da ressurreição.
+- [x] Preservar o requisito de alma livre e disposta, o retorno com PV completos, a penalidade –4 progressiva, a restauração de partes do corpo e o desgaste do conjurador quando o alvo está morto há um ano ou mais.
+- [x] Manter Ressurreição 2024 independente, sem importar a exigência 2014 de alma livre/disposta.
+- [x] Adicionar assertion CI para a ressalva das doenças mágicas e maldições na edição 2014.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fonte oficial: Wizards of the Coast, D&D Player's Basic Rules 2014, “Resurrection”, https://media.wizards.com/2014/downloads/dnd/PlayerDnDBasicRules_v0.2.pdf (página 100); D&D Beyond Basic Rules 2024, “Resurrection”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** override 2014 no commit `3abca7c`; assertion CI no commit `66b61b1`. Build deste head pendente.
