@@ -2419,3 +2419,10 @@ A varredura do catálogo encontrou 14 magias de Drops sem override individual. T
 Além da correção de Abi-Dalzim, a auditoria identificou 32 casos em que fichas com ID `supp-xge-` ainda recebem a origem EEPC na função de enriquecimento. Eles não serão corrigidos em lote por suposição: cada reimpressão precisa ser cotejada com os dois livros, e só então receber IDs separados quando os registros realmente existirem em ambas as fontes.
 
 Fontes de cotejo: páginas oficiais D&D Beyond Drops publicadas em maio, junho, setembro e dezembro de 2026; atualização oficial de agosto de 2026 para Astral Flood e Tortoise Shell.
+
+
+### Errata e componentes materiais conferidos
+
+- **Searing Orb:** material correto é limalhas metálicas e uma pitada de fósforo, não enxofre.
+- **Bolster from Death:** componente material de duas peças de prata, consumidas.
+- **Conjure Vermin:** gatilho de salvaguarda é quando uma criatura que você vê entra no espaço do enxame ou começa seu turno a até 1,5 m; cada criatura só é afetada uma vez por turno.
