@@ -809,3 +809,17 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 
 - [x] CI #1159: sucesso no head de código do lote 2; commit documental posterior preserva o mesmo código validado.
+
+
+## Auditoria mecânica — magias de 8º círculo de suplementos 2024, lote 3
+
+- [x] Espelhos Fascinantes: até três alvos, fragmento de espelho, 7d6 psíquico, Inteligência, Atordoado e repetição.
+- [x] Corpo de Ferro: pó de diamante de 250 PO consumido, Resistências, Imunidades e bloqueio de Exaustão.
+- [x] Anel Relampejante: alcance pessoal, componente correto, gatilhos da Emanação, dano/Surdez e Linha separada com salvaguarda de Destreza.
+- [x] Momento de Presciência: gatilhos completos e alteração do d20.
+- [x] Dragão Ilusório de Arcana Unleashed conferido, mantendo a variante XGE 2014 separada.
+- [x] Estrela Sagrada de Mystra: ataque de 4d10 + modificador, cobertura e reflexão de magia.
+- [x] Classificar Tree of Life como WoW e manter XGE/EGW como entradas legadas 2014.
+- [x] Adicionar assertions específicas ao workflow de auditoria.
+- [ ] Confirmar CI Android do lote 3.
+- [ ] Testar as entradas no aplicativo.

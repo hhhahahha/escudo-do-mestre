@@ -217,6 +217,26 @@ jobs:
           grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
           grep -Fq 's("55-aura-sagrada","Aura Sagrada",8' "$SPELLS" || { echo "::error::Aura Sagrada 2024 ausente"; exit 1; }
           grep -Fq 's("55-nuvem-incendiaria", "Nuvem Incendiária", 8' "$SPELLS" || { echo "::error::Nuvem Incendiária 2024 ausente"; exit 1; }
+          # Auditoria mecânica de magias de 8º círculo 2024 em suplementos — lote 3.
+          grep -Fq '"supp-au-entrancingmirrors" -> copy(' "$SPELLS" || { echo "::error::Espelhos Fascinantes sem revisão mecânica"; exit 1; }
+          grep -Fq '7d6 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Espelhos Fascinantes ausente"; exit 1; }
+          grep -Fq 'um fragmento de espelho' "$SPELLS" || { echo "::error::Componente de Espelhos Fascinantes ausente"; exit 1; }
+          grep -Fq '"supp-au-ironbody" -> copy(' "$SPELLS" || { echo "::error::Corpo de Ferro sem revisão mecânica"; exit 1; }
+          grep -Fq 'pó de diamante no valor de pelo menos 250 PO, consumido pela magia' "$SPELLS" || { echo "::error::Componente de Corpo de Ferro incorreto"; exit 1; }
+          grep -Fq 'o nível de Exaustão do alvo não pode aumentar' "$SPELLS" || { echo "::error::Regra de Exaustão de Corpo de Ferro ausente"; exit 1; }
+          grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS" || { echo "::error::Anel Relampejante sem revisão mecânica"; exit 1; }
+          grep -Fq 'V, S, M (um pouco de pelo e um anel de vidro)' "$SPELLS" || { echo "::error::Componente de Anel Relampejante incorreto"; exit 1; }
+          grep -Fq 'e, sempre que uma criatura entra na emanação ou termina o turno nela' "$SPELLS" || { echo "::error::Gatilhos da emanação de Anel Relampejante incompletos"; exit 1; }
+          grep -Fq 'fica Surda por 1 minuto' "$SPELLS" || { echo "::error::Condição Surdo de Anel Relampejante ausente"; exit 1; }
+          grep -Fq 'Linha de 18 m de comprimento e 1,5 m de largura' "$SPELLS" || { echo "::error::Linha de Anel Relampejante incompleta"; exit 1; }
+          grep -Fq '"supp-au-momentofprescience" -> copy(' "$SPELLS" || { echo "::error::Momento de Presciência sem revisão mecânica"; exit 1; }
+          grep -Fq 'quando você falha em um Teste D20 ou quando uma criatura acerta você com uma jogada de ataque' "$SPELLS" || { echo "::error::Gatilho de Momento de Presciência incompleto"; exit 1; }
+          grep -Fq 'transforma o resultado do d20 desse teste em 20' "$SPELLS" || { echo "::error::Efeito de Momento de Presciência incompleto"; exit 1; }
+          grep -Fq '"supp-frhof-holystarofmystra" -> copy(' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra sem revisão mecânica"; exit 1; }
+          grep -Fq '4d10 + seu modificador de habilidade de conjuração' "$SPELLS" || { echo "::error::Dano de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq 'Cobertura de Três Quartos' "$SPELLS" || { echo "::error::Defesa de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq 'rebater a magia de volta ao conjurador' "$SPELLS" || { echo "::error::Reação de Estrela Sagrada de Mystra ausente"; exit 1; }
+          grep -Fq '"supp-au-illusorydragon" -> copy(' "$SPELLS" || { echo "::error::Dragão Ilusório 2024 sem regras completas"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }

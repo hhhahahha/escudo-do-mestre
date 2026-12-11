@@ -89,3 +89,11 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - Conferidas Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária.
 - Registros 2014 preservados.
 - CI Android #1159 aprovada: APK assinado, verificação, empacotamento e auditoria estática.
+
+
+## 11 de dezembro de 2026 — auditoria de suplementos 8º círculo 2024
+
+- Completadas as regras de Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência e Estrela Sagrada de Mystra.
+- Conferido Dragão Ilusório 2024 e mantida a versão XGE 2014 separada.
+- XGE/EGW e Tree of Life (WoW) classificados fora do conjunto de magias D&D 2024.
+- Assertions de CI adicionadas para os campos mecânicos críticos.

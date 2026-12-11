@@ -1646,3 +1646,24 @@ Na conferência final da descrição oficial, a salvaguarda foi ajustada para re
 **Execução:** https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48812042827
 
 O commit posterior a essa execução será somente documental: as alterações de código do lote 2 foram exatamente as testadas no head acima.
+
+
+## Revisão mecânica — suplementos 2024, magias de 8º círculo, lote 3 (11 de dezembro de 2026)
+
+**Escopo:** magias novas/atualizadas de *Arcana Unleashed* (2026) e *Forgotten Realms: Heroes of Faerûn* (2025). As entradas de 2014 e os registros de World of Warcraft não foram convertidos para 2024.
+
+- **Espelhos Fascinantes (Entrancing Mirrors):** completados os alvos (até três), componente de fragmento de espelho, 7d6 psíquico, salvaguarda de Inteligência, Atordoado e repetição da salvaguarda ao fim dos turnos.
+- **Corpo de Ferro (Iron Body):** componente ajustado para pó de diamante de pelo menos 250 PO, consumido; adicionadas Resistências, Imunidades, bloqueio de aumento de Exaustão e encerramento imediato das condições já presentes.
+- **Anel Relampejante (Lightning Ring):** corrigido alcance para Pessoal; especificado o componente de pelo e anel de vidro; separados os gatilhos e testes de Constituição da Emanação e Destreza da Linha; adicionados dano, Surdez e dimensões da Linha. Removida a restrição indevida a criaturas hostis.
+- **Momento de Presciência (Moment of Prescience):** especificados os dois gatilhos de Reação e a alteração do resultado do d20 para 20 no teste falho ou 1 na jogada de ataque que acertou o conjurador.
+- **Dragão Ilusório (Illusory Dragon):** conferida a ficha 2024 de *Arcana Unleashed*; mantidas separadas as regras 2014 de *Xanathar's Guide to Everything*.
+- **Estrela Sagrada de Mystra (Holy Star of Mystra):** completados raio, ataque mágico recorrente, dano de força/radiante, Cobertura de Três Quartos e Reação para rebater magia de 7º círculo ou inferior que tenha apenas o conjurador como alvo.
+- **Classificação de legado:** *Abi-Dalzim's Horrid Wilting*, *Maddening Darkness* e *Mighty Fortress* de XGE, e *Dark Star* e *Reality Break* de EGW permanecem como entradas de suplementos 2014. *Tree of Life* está marcado como World of Warcraft e não foi tratado como magia oficial de D&D 2024.
+
+### Proteção automatizada e validação
+- [x] Assertions para campos críticos dos cinco registros de *Arcana Unleashed*/*Heroes of Faerûn*; o Dragão Ilusório também é verificado.
+- [x] Registros legados XGE/EGW e a entrada WoW permanecem fora deste lote.
+- [ ] CI Android do lote 3.
+- [ ] Testes funcionais de busca e exibição no aplicativo.
+
+**Fontes de verificação:** [D&D Beyond — Arcana Unleashed: magias de alto círculo](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [Arcana Unleashed — lista e níveis de magia](https://dnd2024.wikidot.com/spell:au); [Entrancing Mirrors](https://dnd2024.wikidot.com/spell:entrancing-mirrors); [Iron Body](https://dnd2024.wikidot.com/spell:iron-body); [Lightning Ring](https://dnd2024.wikidot.com/spell:lightning-ring); [Moment of Prescience](https://d20hero.online/2024/spells/moment-of-prescience/); [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra).

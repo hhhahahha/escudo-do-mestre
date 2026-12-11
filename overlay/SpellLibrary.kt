@@ -1700,13 +1700,45 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     "supp-au-fracturedawareness" -> copy(
         mechanics = mechanics ?: "Uma criatura faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e fica com Desvantagem em todos os testes de d20 por 1 minuto. A criatura pode repetir o teste de resistência ao final de cada um dos turnos dela; enquanto estiver sob o efeito, faz essa tentativa com Desvantagem."
     )
+    "supp-au-entrancingmirrors" -> copy(
+        areaOfEffect = "Até três criaturas que você possa ver no alcance",
+        damageOrHealing = "7d6 de dano psíquico",
+        savingThrow = "Inteligência; falha: dano total e condição Atordoado; sucesso: metade do dano",
+        mechanics = "Você cria dezenas de espelhos ilusórios para confundir até três criaturas à sua escolha que possa ver no alcance. Cada alvo faz um teste de resistência de Inteligência. Em falha, sofre 7d6 de dano psíquico e fica Atordoado; enquanto estiver Atordoado dessa forma, seu deslocamento também é reduzido à metade. Em sucesso, sofre apenas metade do dano. Um alvo Atordoado repete o teste de resistência de Inteligência ao final de cada um dos seus turnos, encerrando a magia sobre si em um sucesso."
+    )
+    "supp-au-ironbody" -> copy(
+        components = "V, S, M (pó de diamante no valor de pelo menos 250 PO, consumido pela magia)",
+        damageOrHealing = "Resistência a dano contundente, de fogo, perfurante e cortante; imunidade a dano de veneno e às condições Paralisado, Petrificado e Envenenado",
+        savingThrow = null,
+        mechanics = "Uma criatura voluntária que você tocar se transforma em metal vivo. Pela duração, o nível de Exaustão do alvo não pode aumentar; ele tem Resistência a dano contundente, de fogo, perfurante e cortante, e Imunidade a dano de veneno e às condições Paralisado, Petrificado e Envenenado. Se estiver Paralisado, Petrificado ou Envenenado quando a magia for conjurada, cada uma dessas condições termina imediatamente."
+    )
     "supp-au-lightningring" -> copy(
-        areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
-        damageOrHealing = damageOrHealing ?: "3d6 elétrico + 3d6 trovejante; feixe: 6d6 elétrico",
-        mechanics = mechanics ?: "Como Ação Bônus, você cria uma emanação de 3 m ao seu redor. Uma criatura hostil que entre na emanação, termine o turno nela ou seja alcançada quando você mover a emanação para o espaço dela faz um teste de resistência de Constituição; em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante. Enquanto a magia durar, você também pode usar uma Ação Mágica para disparar um raio em uma linha de 18 m; cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha."
+        range = "Pessoal",
+        components = "V, S, M (um pouco de pelo e um anel de vidro)",
+        areaOfEffect = "Emanação de 3 m centrada em você; linha de 18 m de comprimento e 1,5 m de largura",
+        damageOrHealing = "Emanação: 3d6 elétrico + 3d6 trovejante; linha: 6d6 elétrico",
+        savingThrow = "Constituição (emanação); Destreza (linha)",
+        mechanics = "Um anel de eletricidade estalante preenche uma Emanação de 3 m com origem em você. Quando a emanação entra no espaço de uma criatura e, sempre que uma criatura entra na emanação ou termina o turno nela, você pode forçá-la a fazer um teste de resistência de Constituição. Em falha, sofre 3d6 de dano elétrico e 3d6 de dano trovejante e fica Surda por 1 minuto; em sucesso, sofre apenas metade do dano. Enquanto a magia durar, você pode usar uma Ação Mágica para emitir uma Linha de 18 m de comprimento e 1,5 m de largura a partir de você, na direção escolhida. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 6d6 de dano elétrico em falha ou metade em sucesso."
     )
     "supp-au-momentofprescience" -> copy(
-        mechanics = mechanics ?: "A magia permite alterar um resultado decisivo: quando uma jogada de ataque de um inimigo acerta você, o resultado do inimigo pode ser tratado como 1; quando você falha em um teste de d20, pode tratar o resultado como 20. Aplique apenas uma dessas alterações por ativação, conforme o gatilho descrito na magia."
+        castingTime = "1 reação, quando você falha em um Teste D20 ou quando uma criatura acerta você com uma jogada de ataque",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Instantânea",
+        savingThrow = null,
+        mechanics = "Você tem um poderoso sexto sentido que o orienta no momento certo. Quando falha em um Teste D20, transforma o resultado do d20 desse teste em 20. Quando uma criatura acerta você com uma jogada de ataque, transforma o resultado do d20 dessa jogada em 1. Aplique os modificadores pertinentes normalmente."
+    )
+    "supp-frhof-holystarofmystra" -> copy(
+        classes = "Clérigo, Mago",
+        castingTime = "1 ação bônus",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Mote de luz acima de você; luz plena em 1,5 m e penumbra por mais 1,5 m; projétil contra criatura a até 36 m",
+        damageOrHealing = "Ataque mágico à distância: 4d10 + modificador de habilidade de conjuração, dano de força ou radiante",
+        savingThrow = null,
+        attack = "Ataque mágico à distância contra uma criatura a até 36 m",
+        mechanics = "Você cria um mote luminoso de energia que flutua acima de você pela duração. Ele emite Luz Plena em um raio de 1,5 m e Penumbra por mais 1,5 m. Quando conjura a magia e, depois, como Ação Bônus nos seus turnos, pode liberar um raio brilhante do mote contra uma criatura a até 36 m; faça um ataque mágico à distância. Em um acerto, o alvo sofre 4d10 + seu modificador de habilidade de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você tem Cobertura de Três Quartos. Quando obtiver sucesso em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie uma área de efeito, pode usar sua Reação para rebater a magia de volta ao conjurador; ele faz o teste de resistência contra a magia usando a própria CD de magia."
     )
     "supp-au-mordenkainenslucubration" -> copy(
         mechanics = mechanics ?: "Você gasta um espaço de magia de 5º círculo para recuperar até dois espaços de magia gastos de 2º círculo ou inferior. A soma dos níveis dos espaços recuperados não pode ultrapassar o limite estabelecido pela magia."

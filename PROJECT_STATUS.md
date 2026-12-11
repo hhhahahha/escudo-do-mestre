@@ -516,3 +516,8 @@ A checagem final da descrição de Befuddlement refinou a repetição do teste p
 A execução #1159 (run `48812042827`) concluiu com sucesso no head de código `0cbc219b2843a2ca2ee20d293142a1aecb5a3cc9`. A auditoria estática, preparação de assinatura, configuração do Gradle, build do APK assinado, verificação do APK/assinatura e empacotamento/salvamento dos artefatos passaram. O commit seguinte atualiza apenas documentação e não modifica o código validado. Testes funcionais de busca e exibição no aplicativo continuam pendentes.
 
 Execução: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48812042827
+
+
+## Atualização — suplementos de 8º círculo 2024, lote 3 (11 de dezembro de 2026)
+
+A auditoria avançou para as magias de suplementos 2024: cinco entradas de *Arcana Unleashed* e Estrela Sagrada de Mystra de *Forgotten Realms: Heroes of Faerûn*. Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência e Estrela Sagrada de Mystra receberam os detalhes mecânicos faltantes/corrigidos; Dragão Ilusório 2024 foi conferido e permanece separado da variante XGE 2014. As entradas XGE/EGW foram mantidas como legado 2014. Tree of Life está identificado como World of Warcraft, portanto fora da lista oficial D&D 2024. A CI recebeu assertions para os pontos críticos deste lote. O lote aguarda sua execução Android; testes funcionais permanecem pendentes.
