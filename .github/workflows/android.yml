@@ -133,6 +133,9 @@ jobs:
           grep -Fq 'rules="O formato geral do terreno permanece o mesmo. Você pode alterar a aparência de estruturas' "$SPELLS" || { echo "::error::Limite de formato do terreno em Miragem Arcana 2014 ausente"; exit 1; }
           grep -Fq '"55-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Override independente de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
+          grep -Fq 's("55-simbolo","Símbolo",7,"Abjuração","1 minuto","Toque","V, S, M (diamante em pó no valor mínimo de 1.000 PO, consumido)","Até ser dissipada ou acionada","Bardo, Clérigo, Druida, Mago"' "$SPELLS" || { echo "::error::Símbolo 2024 deve permanecer na lista de Druida, além de Bardo, Clérigo e Mago"; exit 1; }
+          grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
+          grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
           grep -Fq '50 ou menos: Surda por 1 minuto; 40 ou menos: Surda e Cega por 10 minutos; 30 ou menos: Cega, Surda e Atordoada por 1 hora; 20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limiares de Palavra Divina 2014 incorretos ou incompletos"; exit 1; }
           grep -Fq 'Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores que falharem são enviados ao plano de origem' "$SPELLS" || { echo "::error::Banimento extraplanar de Palavra Divina 2014 deve independer dos PV"; exit 1; }
           if grep -Fq 'também Amedrontada por 1 minuto' "$SPELLS"; then echo "::error::Efeito Amedrontado incorreto em Palavra Divina 2014"; exit 1; fi
