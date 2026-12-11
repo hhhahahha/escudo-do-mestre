@@ -1168,3 +1168,14 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Adicionar assertions de CI para as três fichas suplementares.
 - [ ] Confirmar CI Android completa do head atualizado.
 - [ ] Terminar a reconciliação de todos os registros do 7º círculo por edição e fonte.
+
+
+## Revisão mecânica — Criar Magen / inventário 2014 de 7º círculo
+
+- [x] Conferir classe, círculo, escola, conjuração, alcance, componentes e redução de PV de Criar Magen.
+- [x] Revisar os blocos de Demos Magen, Galvan Magen e Hypnos Magen, incluindo CA, PV, atributos, imunidades, características, ações e ND.
+- [x] Adicionar assertions de CI para os dados principais da magia e dos três blocos.
+- [x] Reconciliar fontes do catálogo: 20 magias PHB, quatro XGE e uma magia de cada fonte TCE, EGW, FTD e IDRotF (28 magias distintas 2014).
+- [ ] Fazer conferência final de cobertura/IDs/aliases e classificação de edição dos registros 7º círculo.
+- [ ] Confirmar CI Android completa no head mais recente.
+- [ ] Só encerrar a auditoria depois da reconciliação final e validação.
