@@ -1064,3 +1064,17 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Regenerate”, https://www.dndb
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Mordenkainen's Magnificent Mansion”, https://www.dndbeyond.com/spells/2179-magnificent-mansion; SRD 5.1; D&D Beyond Basic Rules 2024, “Mordenkainen's Magnificent Mansion”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** registro 2014 corrigido no commit `9f444d3`; assertions CI no commit `80bda81`. Build deste head pendente.
+
+
+## Revisão mecânica — Símbolo 2014/2024 (11 de dezembro de 2026)
+
+- [x] Completar a ficha 2014 com as condições de detecção do glifo: teste de Inteligência (Investigação), limite de 3 m de diâmetro e encerramento sem ativação caso o objeto se afaste mais de 3 m do local da conjuração.
+- [x] Detalhar gatilhos de superfície e de objeto, possibilidade de restringir por circunstâncias/características/tipo de criatura e exclusões por senha.
+- [x] Completar as oito opções 2014 com salvaguardas, efeitos e durações, incluindo Desespero e Loucura.
+- [x] Preservar a versão 2024 com seis opções e teste de Sabedoria (Percepção) para perceber o glifo; não importar as regras exclusivas de 2014.
+- [x] Adicionar assertions CI para proteger Investigação, movimento do objeto, Desespero, Loucura e gatilhos.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Symbol”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Symbol”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** correção 2014 no commit `c27b5cc`; assertions CI no commit `c8ce5bf`. Build deste head pendente.
