@@ -1191,3 +1191,17 @@ Fonte oficial: Wizards of the Coast, D&D Player's Basic Rules 2014, “Resurrect
 Fonte oficial: D&D Beyond Basic Rules 2014, “Etherealness”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
 
 **Estado do código:** conversão corrigida no commit `3e72bff`; assertion CI no commit `35980f8`. Build atualizado pendente.
+
+
+## Revisão de redação mecânica — Teleporte 5.5e (11 de dezembro de 2026)
+
+- [x] Reabrir a ficha `55-teletransporte` e conferir a tabela 2024 de familiaridade, os resultados de 1d100 e as consequências.
+- [x] Confirmar que a camada `withCompletedSupplementMechanics` já contém os seis níveis de familiaridade, os intervalos, dano de 3d10 em Contratempo, repetição da rolagem, Área Semelhante, Fora do Alvo (2d12 milhas e direção por d8) e No Alvo.
+- [x] Corrigir a restrição do objeto-alvo: ele deve ser Grande ou menor e não pode estar **segurado ou carregado** por criatura não voluntária. Removida a tradução indevida “vestido”.
+- [x] Adicionar assertions CI para exigir a redação correta e bloquear a expressão antiga.
+- [x] Preservar a ficha Teleporte 2014 sem alterações.
+- [ ] Executar CI Android no head atualizado, com auditoria estática, APK assinado, verificação e empacotamento.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Teleport”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** ajuste de regra/texto no commit `cc6c59c`; proteção CI no commit `0b8c6f3`. Build do head final pendente.
