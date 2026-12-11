@@ -1817,4 +1817,4 @@ Fonte oficial: [D&D Beyond — Princes of the Apocalypse, Sage Advice & Errata, 
 
 O workflow Android agora exige os **33 IDs locais/aliases** que representam as **28 magias distintas** auditadas: 25 IDs do núcleo PHB (incluindo aliases/variantes de nome) e oito registros suplementares (XGE, TCE, EGW, FTD e IDRotF). Cada ID precisa ter exatamente uma declaração de catálogo e nível 7. A checagem foi executada contra o conteúdo atual e encontrou os 33 IDs, sem ausências ou círculos incorretos.
 
-A execução #1137 concluiu com sucesso, incluindo build Android, assinatura do APK, verificação da assinatura e pacote-fonte. A nova asserção de cobertura está sendo validada na execução #1142; ainda não marco a auditoria encerrada até essa execução concluir.
+A execução #1137 concluiu com sucesso, incluindo build Android, assinatura do APK, verificação da assinatura e pacote-fonte. A nova asserção de cobertura está na execução #1142; o head mais recente de documentação e tarefas está sendo revalidado na execução #1144. A auditoria continua aberta até a CI do head atual concluir.
