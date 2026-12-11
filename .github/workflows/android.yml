@@ -1433,6 +1433,30 @@ jobs:
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
 
+          # Auditoria separada das variantes D&D 2014 de 8º círculo.
+          grep -Fq '"5e-antipatia-simpatia" -> copy(' "$SPELLS"
+          grep -Fq 'tipo de criatura inteligente' "$SPELLS"
+          grep -Fq 'reconhece a atração ou repulsa como mágica' "$SPELLS"
+          grep -Fq '"5e-clone" -> copy(' "$SPELLS"
+          grep -Fq '16,4 cm³ de carne da criatura' "$SPELLS"
+          grep -Fq 'os restos físicos do original tornam-se inertes' "$SPELLS"
+          grep -Fq '"5e-controlar-clima" -> copy(' "$SPELLS"
+          grep -Fq 'caminho desimpedido até o céu' "$SPELLS"
+          grep -Fq 'Precipitação: céu limpo' "$SPELLS"
+          grep -Fq 'Temperatura: calor insuportável' "$SPELLS"
+          grep -Fq 'Vento: calmaria' "$SPELLS"
+
+          # Suplementos 2014: fontes, círculos, regras e listas de classes não se misturam com 2024.
+          grep -Fq '"supp-xge-abidalzimshorridwilting" -> result.copy(' "$SPELLS"
+          grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS"
+          grep -Fq '"supp-xge-illusorydragon" -> result.copy(' "$SPELLS"
+          grep -Fq '"supp-xge-maddeningdarkness" -> result.copy(' "$SPELLS"
+          grep -Fq '"supp-xge-mightyfortress" -> result.copy(' "$SPELLS"
+          grep -Fq '"supp-egw-darkstar" -> copy(' "$SPELLS"
+          grep -Fq '"supp-egw-realitybreak" -> copy(' "$SPELLS"
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS"
+          grep -Fq '"supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)"' "$SPELLS"
+
           grep -Fq 'versionCode = 100' "$GRADLE" || {
             echo "::error::versionCode 100 nao encontrado."
             exit 1
