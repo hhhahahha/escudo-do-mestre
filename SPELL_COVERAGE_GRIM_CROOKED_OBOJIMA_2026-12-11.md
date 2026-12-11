@@ -144,3 +144,50 @@ Regra de classificação:
 - Obojima: usar a fonte *Tales from the Tall Grass*; não misturar com *Tales from Yatamon*, publicação distinta.
 
 A importação deve ocorrer em commits por fonte, com IDs estáveis e assertions de cobertura/duplicidade no workflow.
+
+## 7. Pesquisa complementar em fontes oficiais — 11 de dezembro de 2026
+
+Esta seção complementa a auditoria nominal. Ela separa o que foi confirmado em páginas oficiais do que continua sendo apenas uma lista de títulos ou uma informação mecânica ainda não acessível publicamente.
+
+### Grim Hollow: Player's Guide
+
+- O índice oficial de magias do D&D Beyond, filtrado pela fonte 207, distribui o resultado por seis páginas e atualmente expõe **101 registros** associados ao livro. As linhas públicas mostram círculo, nome, escola, componentes, tempo, duração, alcance/área e, quando aplicável, salvaguarda, ataque ou tipo de efeito. A listagem inclui as dez Shadowsteel Curses como magias.
+- A página oficial de suporte do D&D Beyond continua anunciando **102 magias novas** e afirma que as Shadowsteel Curses são um novo tipo de magia/tag `Curse`; a documentação de suporte também menciona a tag `Sangromancy` para magias de sangromancia.
+- Portanto, a divergência não foi resolvida: o catálogo público de magias mostra 101 registros, enquanto o suporte anuncia 102. O 102º registro não deve ser inventado nem presumido.
+- As páginas individuais dos registros redirecionam para o Marketplace por restrição etária/acesso ao conteúdo. O índice público não mostra classes nem o texto mecânico completo. Os metadados visíveis são úteis para preparar a importação, mas não bastam para completar as fichas da biblioteca.
+
+Fontes oficiais:
+- Índice de magias filtrado por Grim Hollow: https://www.dndbeyond.com/spells?filter-partnered-content=t&filter-source=207
+- Suporte oficial, total anunciado e classificação das Shadowsteel Curses: https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/228644-grim-hollow-players-guide-issues-and-support
+- Página oficial do livro: https://marketplace.dndbeyond.com/category/DBCMZU4R2
+
+### The Crooked Moon Part One
+
+- A página oficial de fontes do D&D Beyond confirma o capítulo 7, com Spell Lists e Spell Descriptions.
+- O suporte oficial confirma **40 magias novas**.
+- Correção mecânica importante: `Cursed Cacophony` tem alcance **Special**. O suporte explica que o campo não é suportado pelo D&D Beyond e aparece como `Unlimited` na ficha da plataforma. A biblioteca deve registrar `Special`, não copiar a limitação de exibição do D&D Beyond.
+- O catálogo público da fonte direciona as seções de magias ao Marketplace, sem expor os textos completos nesta sessão. A editora disponibiliza o material com opções de regras 2014 e 2024; as versões devem ser comparadas e só separadas quando houver diferença mecânica real.
+
+Fontes oficiais:
+- Conteúdo oficial do livro: https://www.dndbeyond.com/sources/dnd/tcmp1
+- Suporte oficial, 40 magias e exceção de `Cursed Cacophony`: https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/225155-the-crooked-moon-part-one-player-options-campaign
+- Editora/produto: https://avantris.com/collections/the-crooked-moon
+
+### Obojima: Tales from the Tall Grass
+
+- O índice oficial do D&D Beyond confirma a seção de magias, as listas separadas por oito classes (Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago) e a seção Spell Descriptions.
+- D&D Beyond e a editora confirmam **50 magias novas**. A página oficial da editora também oferece o baralho oficial de 50 magias.
+- O artigo oficial do D&D Beyond fornece exemplos resumidos de seis magias: `Bubble Lift`, `Create Spirit Train Stop`, `Jolt`, `Rageful Nimbus`, `Sprout Foliage` e `Summon Jack-o'-Lantern`. Esses exemplos confirmam conceitos gerais, mas não contêm todos os campos mecânicos necessários para importar fichas completas.
+- Não misturar com *Obojima: Tales from Yatamon*, lançamento distinto.
+
+Fontes oficiais:
+- Conteúdo oficial do livro: https://www.dndbeyond.com/sources/dnd/ottg
+- Página oficial do produto e total de 50 magias: https://marketplace.dndbeyond.com/rulebooks/DBRVOJLXV
+- Artigo oficial com seis exemplos de magias: https://www.dndbeyond.com/posts/1938-from-the-island-character-options-from-obojima
+- Loja oficial da editora: https://obojima.com/collections/obojima-tales-from-the-tall-grass
+
+### Decisão de implementação
+
+A pesquisa oficial melhorou a confirmação de contagem e de alguns metadados, mas ainda não expõe classes e regras completas suficientes para cadastrar com qualidade as 191 fichas. **A `SpellLibrary.kt` permanece sem novos registros destas três fontes nesta rodada.** Não preencher campos mecânicos com valores inferidos, não usar `Unlimited` em lugar de `Special` para `Cursed Cacophony`, não criar o 102º título de Grim Hollow por suposição e não tratar os seis exemplos promocionais de Obojima como fichas completas.
+
+A próxima execução técnica deve importar apenas registros para os quais os campos estruturais e as regras necessárias estejam realmente verificáveis; os demais permanecem como pendências de fonte, sem placeholders.
