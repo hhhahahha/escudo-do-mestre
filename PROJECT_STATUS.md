@@ -497,3 +497,8 @@ O workflow Android recebeu assertions para proteger os dados 2014. A validação
 ## Revisão do 7º círculo — Transição Planar 2014/2024 (11 de dezembro de 2026)
 
 Os dois IDs 2014 (`5e-mudanca-plano` e `5e-viagem-planar`) agora compartilham um complemento mecânico que descreve viagem voluntária, chegada em ou perto do destino, uso de círculo de teletransporte com sigilos conhecidos e banimento de criatura involuntária por ataque mágico corpo a corpo seguido de salvaguarda de Carisma. O componente foi completado com a haste metálica bifurcada de 250 PO ou mais, sintonizada a um plano. A ficha 2024 permanece sem a opção de banimento, conforme sua redação própria. O workflow recebeu assertions para proteger os detalhes 2014; CI do head atual ainda precisa ser concluída.
+
+
+## Revisão do 7º círculo — Transição Planar e Rajada Prismática (11 de dezembro de 2026)
+
+O lote acrescenta mecânicas completas para os registros 2014 de Transição Planar e Rajada Prismática, sem misturar as regras 2024. Transição Planar agora cobre viagem voluntária, círculos de teletransporte e banimento por ataque mágico corpo a corpo/salvaguarda de Carisma nos dois IDs históricos. Rajada Prismática agora inclui a tabela de oito resultados e os 10d6 de dano da edição 2014; a entrada 2024 mantém seus 12d6. O workflow Android ganhou assertions para as diferenças. Código no commit `2098d0b`, assertions no commit `f3c362f`; build do head atualizado ainda não confirmado.
