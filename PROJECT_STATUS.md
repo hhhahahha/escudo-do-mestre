@@ -519,3 +519,10 @@ A revisão desta etapa encontrou e corrigiu dois erros mecânicos em fichas da e
 O workflow recebeu assertions para proteger essas correções. O workflow Android #940, associado ao commit de código `d9d8d71`, já concluiu auditoria estática e configuração do Gradle; no último estado consultado, a compilação do APK assinado estava em andamento. Ainda não declarar assinatura, verificação de APK ou empacotamento concluídos até o resultado final.
 
 A comparação das listas oficiais de classe de 7º círculo também foi iniciada. A cobertura de classes deve continuar sendo cotejada antes de fechar o círculo. Relatórios detalhados: `TASKS.md` e `SPELL_AUDIT.md`.
+
+
+## Correção complementar — Espada de Mordenkainen 2024 (11 de dezembro de 2026)
+
+A revisão da ficha individual da magia corrigiu a duração anteriormente omitida como **Concentração, até 1 minuto**. O registro continua com 4d12 + modificador de conjuração, alcance de 27 m e Ação Bônus para mover e repetir o ataque. A CI ganhou assertions para impedir o retorno da indicação incorreta de que não exigia Concentração. A página agregada de Basic Rules 2024 omite o marcador, mas a ficha individual do D&D Beyond para o *Player's Handbook* 2024 o declara expressamente.
+
+Código: `847a338`; assertion CI: `b2078fd`. A execução Android deve ser conferida no head atualizado antes de declarar compilação, assinatura e artefatos aprovados.
