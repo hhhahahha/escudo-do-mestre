@@ -1718,3 +1718,13 @@ A auditoria das demais fichas 2014 continua separada das versões 2024.
 ## Conferência complementar — regras centrais de 7º círculo 2014
 
 Conferidas as interações mais fáceis de truncar nas fichas de Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina. Não foi necessária alteração de regra nesse grupo; foram adicionadas assertions para preservar os efeitos e salvaguardas.
+
+
+## Ajuste de listas de classe — suplementos XGE de 7º círculo
+
+- **Coroa Estelar:** Feiticeiro, Bruxo e Mago.
+- **Palavra de Poder: Dor:** Feiticeiro, Bruxo e Mago.
+- **Templo dos Deuses:** Clérigo.
+- **Redemoinho:** Druida e Mago.
+
+Removidos os placeholders genéricos de classe das quatro fichas.
