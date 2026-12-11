@@ -981,3 +981,16 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Fire Storm”, https://www.dndb
 Fonte oficial: D&D Beyond Basic Rules 2014, “Mordenkainen’s Sword”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
 
 **Estado do código:** componente corrigido no commit `a590a5f`; assertion CI no commit `c1e02a5`.
+
+
+## Revisão comparativa — Palavra Divina 2014/2024 (11 de dezembro de 2026)
+
+- [x] Comparar a regra 2014 com as Basic Rules 2014 e manter a ficha 2024 independente.
+- [x] Corrigir os quatro limiares da ficha 2014: 50 PV (Surda, 1 minuto); 40 PV (Surda e Cega, 10 minutos); 30 PV (Cega, Surda e Atordoada, 1 hora); 20 PV (morte instantânea).
+- [x] Corrigir o banimento: Celestiais, Elementais, Fadas e Corruptores que falham na salvaguarda são enviados ao plano de origem independentemente dos PV atuais, não apenas quando têm até 20 PV.
+- [x] Adicionar assertions ao workflow para os limiares corretos, o banimento independente dos PV e a ausência da condição Amedrontado errada.
+- [ ] Executar CI Android no head atualizado e continuar a varredura de 7º círculo.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Divine Word”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells. A ficha 2024 foi preservada conforme Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** correção gravada no commit `403a825`; assertions CI gravadas no commit `d9d8d71`. Build deste head pendente.
