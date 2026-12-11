@@ -195,6 +195,8 @@ jobs:
           grep -Fq 'ser do tipo Constructo, possuir metade do máximo de PV' "$SPELLS" || { echo "::error::Simulacrum 2014 sem tipo Constructo ou metade dos PV"; exit 1; }
           grep -Fq '20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limite de morte de Divine Word 2014 ausente"; exit 1; }
           grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Coroa Estelar/Palavra de Poder: Dor incorreta"; exit 1; }
+          grep -Fq 's("supp-xge-powerwordpain", "Palavra de Poder: Dor", 7, "Encantamento", "1 ação", "18 m", "V", "Instantânea"' "$SPELLS" || { echo "::error::Palavra de Poder: Dor 2014 deve manter duração Instantânea"; exit 1; }
+          if sed -n '/"supp-xge-powerwordpain" -> copy(/,/^    "supp-xge-templeofthegods" -> copy(/p' "$SPELLS" | grep -Fq 'duration ='; then echo "::error::O efeito recorrente de Power Word Pain não deve alterar a duração Instantânea da magia"; exit 1; fi
           grep -Fq 'classes = "Clérigo"' "$SPELLS" || { echo "::error::Lista de classes de Templo dos Deuses incorreta"; exit 1; }
           grep -Fq '"supp-xge-whirlwind" -> copy(' "$SPELLS" || { echo "::error::Override de classes de Redemoinho ausente"; exit 1; }
           sed -n '/"supp-xge-whirlwind" -> copy(/,/^    "supp-au-auraofevasion" -> copy(/p' "$SPELLS" | grep -Fq 'classes = "Druida, Feiticeiro, Mago"' || { echo "::error::Redemoinho 2014 deve incluir Druida, Feiticeiro e Mago conforme errata"; exit 1; }
