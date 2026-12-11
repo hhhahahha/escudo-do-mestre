@@ -734,3 +734,18 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Preservar a identificação da fonte suplementar e suas regras próprias.
 - [x] Adicionar assertions de CI para os principais valores e efeitos.
 - [ ] Confirmar CI Android completa no head atualizado.
+
+
+## Rodada editorial — magias de 7º círculo, lote 5 (11 de dezembro de 2026)
+
+- [x] Completar Ressurreição 2024: retorno, penalidade progressiva e custo após 365 dias.
+- [x] Completar Refugiar/Sequester 2024: invisibilidade, proteção mágica, suspensão e condição de término.
+- [x] Completar Eterealidade 2024: movimento, interação planar, retorno e dano por espaço ocupado.
+- [x] Completar Transição Planar 2024: grupo voluntário, destino e círculo planar.
+- [x] Completar Rajada Prismática 2024: oito raios, dano, condições e teleporte.
+- [x] Completar Dedo da Morte 2024: salvaguarda, dano e criação de Zumbi.
+- [x] Completar Tempestade de Fogo 2024: dez cubos contíguos, dano e incêndio.
+- [x] Completar Inverter a Gravidade 2024: dimensões, salvaguarda, colisões e queda.
+- [x] Adicionar assertions específicas de CI para as oito fichas.
+- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [ ] Testar as fichas expandidas no aplicativo em dispositivo/emulador.
