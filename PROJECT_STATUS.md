@@ -572,6 +572,24 @@ A ficha 2014 de Símbolo foi ampliada com detecção por Investigação, limites
 Os resultados #983, #991 e #1001 validam commits e conjuntos de alterações diferentes; não tratar o sucesso de #983 como validação da Mansão Magnífica ou de Símbolo.
 
 
+## Estado atual — auditoria de 7º círculo 2014 (11 de dezembro de 2026)
+
+- Repositório: `hhhahahha/escudo-do-mestre`.
+- Branch de trabalho: `validation/seventh-circle-2014-audit-2026-12-11`.
+- PR: [#35 — corrigir regras de magias de 7º círculo 2014](https://github.com/hhhahahha/escudo-do-mestre/pull/35), ainda aberto em modo draft e baseado na branch `validation/supplement-audit-current-2026-12-09`.
+- Inventário reconciliado: 28 magias distintas, sendo 20 do PHB 2014 e 8 de suplementos; 33 IDs locais/aliases cobertos por assertions.
+- CI #1150 (run `48799723975`) no head `f87216eb5760a68cfc221d84e69dfacc640ed99a`: sucesso em auditoria estática, compilação do APK assinado, verificação da assinatura, empacotamento e salvamento dos artefatos.
+- As revisões mecânicas individuais das 28 magias estão registradas em `SPELL_AUDIT.md`; esta varredura não encontrou outra ficha 2014 de 7º círculo fora do inventário.
+- **Ainda não integrado à main.** A etapa permanece aberta até a integração da branch-base/PR e uma CI válida sobre o estado integrado. Não há teste em aparelho físico registrado.
+
+
+## Proteção adicional de regra — Transformação Dracônica (11 de dezembro de 2026)
+
+A revisão da versão publicada de *Fizban's Treasury of Dragons* confirmou que a ficha 2014 já tinha os valores corretos: conjuração com 1 ação bônus; cone de 18 m; dano de 6d8 de força; Visão às Cegas de 9 m; voo de 18 m; duração de Concentração até 1 minuto. A redação preliminar de Unearthed Arcana não deve substituir a versão publicada. Não foi necessária alteração da ficha.
+
+O workflow recebeu assertions específicas dentro do override de FTD para proteger esses valores e o tempo de conjuração. A CI #1151, acionada pelo commit documental anterior, ainda estava em execução no último estado consultado; o novo commit com as assertions deve gerar a próxima execução Android.
+
+
 ## Continuidade da auditoria mecânica do 7º círculo — 11 de dezembro de 2026 (terceira rodada)
 
 Novas correções na edição 2014, preservando as fichas 2024 independentes:
