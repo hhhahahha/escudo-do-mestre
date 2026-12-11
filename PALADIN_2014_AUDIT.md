@@ -114,6 +114,26 @@ A composição por origem e círculo fecha sem lacunas:
 
 **Resultado:** 53/53 presentes; 0 faltantes; 0 inclusões indevidas no escopo; 0 duplicações na relação. *Oath Spells*, *Unearthed Arcana*, conteúdo caseiro e magias de 2024 continuam fora da contagem.
 
+## Comparação com a página de referência enviada
+
+A página mostrada na conversa apresenta **47 entradas** (17 de 1º círculo, 8 de 2º, 10 de 3º, 6 de 4º e 6 de 5º). Ela contém Cerimônia, mas não apresenta as outras duas adições de *Xanathar* nem as cinco opções adicionais de *Tasha*.
+
+As **sete magias de suplemento ausentes nessa página** são:
+
+| Círculo | Magia | Fonte |
+|---|---|---|
+| 2º | Repouso Tranquilo (*Gentle Repose*) | Tasha |
+| 2º | Prece de Cura (*Prayer of Healing*) | Tasha |
+| 2º | Vínculo Protetor (*Warding Bond*) | Tasha |
+| 3º | Sudário Espiritual (*Spirit Shroud*) | Tasha |
+| 4º | Encontrar Montaria Superior (*Find Greater Steed*) | Xanathar |
+| 5º | Arma Sagrada (*Holy Weapon*) | Xanathar |
+| 5º | Invocar Celestial (*Summon Celestial*) | Tasha |
+
+Cerimônia (*Ceremony*), de Xanathar, já aparece na página. A diferença líquida entre as 47 entradas visíveis e as 53 da lista expandida também considera a entrada “Trovoada” que a página apresenta: no catálogo, **Onda Trovejante (*Thunderwave*) não pertence à lista geral de Paladino 2014** e continua atribuída a Bardo, Druida, Feiticeiro e Mago. Ela não deve ser confundida com **Destruição Trovejante (*Thunderous Smite*)**, que é uma magia de Paladino.
+
+As sete magias listadas acima já estão incluídas na branch desta atualização, com seus níveis e fontes, e foram verificadas nas atribuições de classe. Com isso, a lista expandida fica em **53 magias únicas**.
+
 ## Correções aplicadas nesta revisão
 
 - Adicionadas 16 magias ausentes ao catálogo 2014 no lote isolado `paladin2014SpellBatch`.
