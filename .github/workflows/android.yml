@@ -160,6 +160,13 @@ jobs:
           grep -Fq 'Dissipar Magia só pode afetar a camada violeta' "$SPELLS" || { echo "::error::Interação de Muralha Prismática com Dissipar Magia ausente"; exit 1; }
           grep -Fq 'Você distribui até 700 PV de cura' "$SPELLS" || { echo "::error::Reserva de cura de Cura Completa em Massa incorreta"; exit 1; }
           grep -Fq 'criaturas que possa ver no alcance' "$SPELLS" || { echo "::error::Seleção de alvos de Cura Completa em Massa incompleta"; exit 1; }
+          grep -Fq 'para cada alvo: uma jacinta de pelo menos 1.000 PO e uma barra de prata de pelo menos 100 PO; todos consumidos' "$SPELLS" || { echo "::error::Componentes de Projeção Astral 2024 incompletos"; exit 1; }
+          grep -Fq 'A magia termina imediatamente se você já estiver no Plano Astral' "$SPELLS" || { echo "::error::Condição inicial de Projeção Astral ausente"; exit 1; }
+          grep -Fq 'O alvo voluntário tem Vantagem em todos os Testes de D20' "$SPELLS" || { echo "::error::Efeito de Sexto Sentido 2024 incorreto"; exit 1; }
+          grep -Fq 'Uma criatura na área de mais de uma esfera é afetada apenas uma vez' "$SPELLS" || { echo "::error::Sobreposição de Chuva de Meteoros 2024 incorreta"; exit 1; }
+          grep -Fq 'um objeto vestido ou carregado por outra pessoa' "$SPELLS" || { echo "::error::Condição de término de Parar o Tempo incompleta"; exit 1; }
+          grep -Fq 'diamantes no valor mínimo de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2024 incorreto"; exit 1; }
+          grep -Fq 'ela aparece em um espaço desocupado à sua escolha a até 3 m de você' "$SPELLS" || { echo "::error::Criação de novo corpo em Ressurreição Verdadeira incompleta"; exit 1; }
           grep -Fq 'playerHandbook2024SpellBatch(edition)' "$SPELLS" || { echo "::error::Lote de magias PHB 2024 não integrado"; exit 1; }
           grep -Fq 'id = "55-palavra-poder-fortalecer"' "$SPELLS" || { echo "::error::Power Word Fortify não cadastrada"; exit 1; }
           grep -Fq 'englishName = "Power Word Fortify"' "$SPELLS" || { echo "::error::Nome inglês de Power Word Fortify ausente"; exit 1; }
