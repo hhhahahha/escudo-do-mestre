@@ -1187,3 +1187,7 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Ajustar assertion para exigir Druida, Feiticeiro e Mago em Redemoinho.
 - [x] Confirmar que Palavra de Poder: Dor permanece na lista geral de Feiticeiro, Bruxo e Mago; acesso de subclasse não altera a lista geral.
 - [ ] Confirmar CI Android completa após esta correção.
+
+
+- [x] Reconciliar *Redemoinho* como Druida, Feiticeiro e Mago após errata oficial de *Princes of the Apocalypse*, mantendo a distinção entre listas centrais PHB e adições de suplementos.
+- [x] Confirmar que *Void Star* e outros registros novos de 2026 são carregados apenas na biblioteca 5.5e e não entram na contagem 2014.
