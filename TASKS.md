@@ -144,3 +144,15 @@ Marcar uma tarefa como concluída somente depois de validar o resultado. Não de
 - [x] Manter 20 overrides de Arcana Unleashed e 291 equivalências inglês/PT-BR.
 - [ ] Integrar a branch e confirmar novo build Android, assinatura e artefatos.
 - [ ] Prosseguir à revisão individual dos demais suplementos.
+
+
+## Rodada 18 — completar a lista expandida de Paladino 2014 (11 de dezembro de 2026)
+
+- [x] Comparar a lista 2014 com a lista expandida que inclui suplementos oficiais contemplados pelo catálogo.
+- [x] Adicionar 16 magias ausentes no lote isolado `paladin2014SpellBatch`, carregado somente para a edição `5e`.
+- [x] Corrigir a atribuição de classe de Localizar Objeto, Proteção contra Veneno e Detectar Veneno e Doença para incluir Paladino.
+- [x] Preservar a separação dos registros `5e-` e `55-`.
+- [x] Registrar a conferência em `PALADIN_2014_AUDIT.md`.
+- [x] Adicionar assertions do workflow para os 16 IDs e as três atribuições de classe.
+- [ ] Executar a CI da pull request e confirmar compilação Kotlin, assinatura e APK.
+- [ ] Testar pesquisa PT-BR/inglês, filtro de classe e detalhes no dispositivo ou emulador.
