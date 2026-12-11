@@ -746,7 +746,7 @@ Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-de
 - [x] Completar Bola de Fogo Adiável com acúmulo por turno, interação com a esfera e progressão de dano-base em espaços superiores.
 - [x] Atualizar Espada de Mordenkainen 2024 para 4d12 + modificador de conjuração, alcance de 27 m, componente de 250 PO, ação bônus para mover e atacar e sem Concentração.
 - [x] Adicionar Inverter a Gravidade 2024 (ID 55-inverter-gravidade), ausente na biblioteca 5.5e, com cilindro, salvaguarda e retorno da queda.
-- [ ] Executar auditoria estática, conferir IDs e revisar o diff antes de considerar esta rodada validada.
+- [x] Executar auditoria estática do projeto (etapa “Extrair e auditar EDM2.0” passou nos workflows #822 e #823), conferir a unicidade do novo ID `55-inverter-gravidade` e revisar o diff; remover a declaração duplicada da correção de Jaula de Força.
 - [ ] Confirmar compilação Android, assinatura do APK e empacotamento do projeto-fonte no workflow da nova revisão.
 - [ ] Prosseguir com as demais magias do 7º círculo, priorizando as entradas suplementares cujos metadados e regras contextualizadas ainda precisam de cotejo individual.
 
