@@ -1574,7 +1574,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         mechanics = "Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias; a magia não disfarça, oculta nem cria criaturas. A ilusão inclui efeitos visuais, audíveis, táteis e olfativos, podendo transformar terreno normal em Terreno Difícil ou o contrário. Partes do terreno ilusório removidas da área desaparecem imediatamente. Visão da Verdade revela o terreno real, mas os outros elementos sensoriais da ilusão permanecem."
     )
     "55-eterealidade" -> copy(
-        higherLevels = null
+        higherLevels = "Para cada nível do espaço de magia acima do 7º, você pode escolher até três criaturas voluntárias no total, incluindo você. Todas devem estar a até 3 m de você quando a magia for conjurada."
     )
     "55-teletransporte" -> copy(
         damageOrHealing = "Contratempo: 3d10 de dano de força para cada criatura transportada ou para o objeto-alvo.",
@@ -6053,7 +6053,7 @@ private fun nextSpellBatch17(edition: String): List<LibrarySpell> {
         s("55-eterealidade","Eterealidade",7,"Conjuração","1 ação","Pessoal","V, S","Até 8 horas","Bardo, Clérigo, Feiticeiro, Bruxo, Mago",
             "Você atravessa para a Fronteira Etérea, onde o Plano Etéreo se sobrepõe ao seu plano atual.",
             rules="Você permanece na Fronteira Etérea pela duração e pode mover-se em qualquer direção; mover-se verticalmente custa o dobro do deslocamento. Você percebe o plano de origem em tons de cinza e não enxerga além de 18 m. Só pode afetar e ser afetado por criaturas, objetos e efeitos no Plano Etéreo. Ao terminar, retorna ao espaço correspondente; se estiver ocupado, surge no espaço desocupado mais próximo e sofre dano de força igual ao dobro da distância percorrida. A magia termina imediatamente se conjurada no Plano Etéreo ou em um plano que não faça fronteira com ele.",
-            up="Para cada nível do espaço acima do 7º, escolha até três criaturas voluntárias adicionais, que devem estar a até 3 m de você ao conjurar."),
+            up="Para cada nível do espaço de magia acima do 7º, você pode escolher até três criaturas voluntárias no total, incluindo você. Todas devem estar a até 3 m de você quando a magia for conjurada."),
         s("55-esfera-congelante","Esfera Congelante de Otiluke",6,"Evocação","1 ação","90 m","V, S, M (pequena esfera de cristal)","Instantânea","Feiticeiro, Mago",
             "Um globo de frio extremo dispara até o ponto escolhido e explode em uma esfera congelante.",
             area="Esfera de 18 m de raio.",
