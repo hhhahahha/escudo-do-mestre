@@ -1547,6 +1547,11 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-maldicao" -> copy(
         damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
     )
+    "55-teletransporte" -> copy(
+        areaOfEffect = "Você e até 8 criaturas voluntárias visíveis a até 3 m, ou um objeto visível Grande ou menor que não esteja sendo carregado por criatura não voluntária.",
+        damageOrHealing = "3d10 de dano de força por contratempo.",
+        mechanics = "O destino deve ser conhecido e estar no mesmo plano. O Mestre rola 1d100: círculo permanente ou objeto vinculado, 01–00 no alvo; muito familiar, 01–05 contratempo, 06–13 área similar, 14–24 fora do alvo, 25–00 no alvo; visto casualmente, 01–33, 34–43, 44–53, 54–00; visto uma vez ou descrito, 01–43, 44–53, 54–73, 74–00; destino falso, 01–50 contratempo ou 51–00 área similar. Contratempo: cada criatura transportada ou o objeto sofre 3d10 de dano de força e o Mestre rola novamente; o resultado pode gerar outro contratempo. Área similar: aparece no local mais próximo visual ou tematicamente semelhante. Fora do alvo: aparece a 2d12 milhas em direção aleatória, determinada por 1d8. No alvo: chega ao destino escolhido."
+    )
     "55-bola-fogo-retardada", "55-bola-fogo-adiavel" -> copy(
         areaOfEffect = "Esfera de 6 m de raio",
         damageOrHealing = "12d6 de dano de fogo inicial; +1d6 no final de cada turno seu enquanto a magia não terminar.",
