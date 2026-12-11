@@ -690,14 +690,18 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 ## Rodada de importação — Grim Hollow, The Crooked Moon e Obojima (11 de dezembro de 2026)
 
-- [x] Registrar as listas de títulos e comparar nomes com o catálogo atual.
-- [x] Classificar os 10 Shadowsteel Curses como magias com tag própria Curse, sem misturá-las às magias comuns.
-- [ ] Obter os capítulos de magias em PDF/exportação ou imagens legíveis de fonte licenciada.
-- [ ] Reconciliar a diferença entre as 102 magias anunciadas de Grim Hollow e os 101 títulos identificados (91 magias comuns + 10 Shadowsteel Curses).
-- [ ] Importar as 91 magias comuns e 10 Shadowsteel Curses de Grim Hollow após conferir todos os campos mecânicos e preservar a tag Curse.
-- [ ] Importar as 40 magias de The Crooked Moon, mantendo distintas as variantes 2014/2024 quando aplicável.
-- [ ] Importar as 50 magias de Obojima: Tales from the Tall Grass.
-- [ ] Criar aliases PT-BR/EN, IDs estáveis e assertions para os novos registros.
+- [x] Registrar as listas nominais preliminares e comparar os títulos com o catálogo Kotlin da branch.
+- [x] Conferir em fonte oficial do D&D Beyond que as Shadowsteel Curses integram a biblioteca de magias e usam tag Curse.
+- [x] Confirmar no índice oficial filtrado de Grim Hollow 101 registros distribuídos por seis páginas, com círculo, escola, componentes e outros metadados públicos.
+- [x] Confirmar oficialmente o anúncio de 102 magias para Grim Hollow; manter aberta a divergência de um registro em relação aos 101 exibidos no índice.
+- [x] Confirmar oficialmente as 40 magias de The Crooked Moon e a exceção de alcance Special para Cursed Cacophony (não copiar Unlimited, que é apenas a limitação de exibição do D&D Beyond).
+- [x] Confirmar oficialmente as 50 magias de Obojima, suas listas por oito classes e seis exemplos promocionais.
+- [ ] Concluir a extração de metadados oficiais de Grim Hollow (classes e detalhes individuais ainda não expostos pela listagem).
+- [ ] Localizar fichas mecânicas públicas e autorizadas para The Crooked Moon e Obojima; não tratar o sumário do livro como descrição mecânica.
+- [ ] Importar as magias de Grim Hollow com tag Curse/Sangromancy e resolver o 102º título sem suposição.
+- [ ] Importar as 40 magias de The Crooked Moon, comparando as regras 2014 e 2024 e preservando somente variantes com diferença mecânica.
+- [ ] Importar as 50 magias de Obojima: Tales from the Tall Grass, sem misturar com Tales from Yatamon.
+- [ ] Criar aliases PT-BR/EN, IDs estáveis e assertions para os registros realmente importados.
 - [ ] Rodar CI Android e testar pesquisa/detalhes das fichas importadas.
 
-**Bloqueio:** a auditoria pública confirmou títulos e quantidades, mas não oferece os dados licenciados completos necessários para preencher as fichas. O D&D Beyond classifica Shadowsteel Curses como um novo tipo de magia (tag Curse). Não criar registros com campos mecânicos chutados ou placeholders.
+**Estado atual:** pesquisa e documentação atualizadas; overlay/SpellLibrary.kt ainda não recebeu registros dessas três fontes. As páginas oficiais acessíveis confirmam contagens e parte dos metadados, mas as descrições individuais e campos essenciais estão protegidos por acesso ao conteúdo. Não inserir fichas incompletas, regras inferidas ou placeholders. Continuar a pesquisa em fontes públicas autorizadas, sem depender de arquivos do usuário.
