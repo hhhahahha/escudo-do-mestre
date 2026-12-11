@@ -570,3 +570,27 @@ Na sequência, a ficha 2014 de Mansão Magnífica recebeu o componente do SRD 5.
 A ficha 2014 de Símbolo foi ampliada com detecção por Investigação, limites e quebra do glifo se o objeto for deslocado, gatilhos de superfície/objeto, filtros por criatura/senha e os oito efeitos com salvaguardas/durações. A ficha 2024 permanece separada com seis opções e detecção por Percepção. O workflow **#1001** (run `48785199641`) está em execução para as assertions desta rodada; a conclusão da auditoria estática, build, assinatura e empacotamento ainda precisa ser observada.
 
 Os resultados #983, #991 e #1001 validam commits e conjuntos de alterações diferentes; não tratar o sucesso de #983 como validação da Mansão Magnífica ou de Símbolo.
+
+
+## Continuidade da auditoria mecânica do 7º círculo — 11 de dezembro de 2026 (terceira rodada)
+
+Novas correções na edição 2014, preservando as fichas 2024 independentes:
+
+- **Projetar Imagem:** separadas as ações de controle e de alternância de sentidos; incluídos cegueira/surdez enquanto usa os sentidos da cópia e o teste de Investigação para reconhecer a ilusão.
+- **Eterealidade:** completadas as regras de entrada, interação com o Plano Etéreo, atravessar objetos e retorno a espaço ocupado. Uma revisão de unidade corrigiu o dano para duas vezes o número de pés deslocados (aprox. 6,56 pontos por metro), não duas vezes os metros.
+- **Simulacro:** explicitado que a cópia 2014 é uma criatura do tipo Constructo, com metade do máximo de PV e sem equipamento.
+- **Conjurar Celestial:** completados iniciativa própria, comandos verbais limitados pelo alinhamento, comportamento sem ordens e limite ND 5 com espaço de 9º círculo.
+- **Miragem Arcana:** explicitado o desaparecimento imediato de partes do terreno ilusório removidas da área e a possibilidade de interação física com os elementos sensoriais restantes mesmo quando a criatura percebe a ilusão.
+- **Ressurreição:** acrescentada a ressalva de que doenças mágicas, maldições e efeitos semelhantes não são removidos pela magia 2014 e continuam afetando o alvo se não forem removidos antes.
+
+Validações concluídas desde a rodada anterior:
+- #1026: Eterealidade 2014 (primeira versão da correção) — auditoria estática, APK assinado, verificação e empacotamento concluídos. Foi posteriormente feita correção da unidade de dano, que requer nova CI.
+- #1038 e #1040: Simulacro 2014 — auditoria estática, compilação, assinatura, verificação e empacotamento concluídos.
+- #1046: Conjurar Celestial 2014 — build completo com sucesso.
+- #1057: Miragem Arcana 2014 — build completo com sucesso.
+
+Execuções ainda em andamento no último estado consultado:
+- #1066 e #1068: Ressurreição 2014; ambas já passaram pela auditoria estática e configuração, e estavam construindo o APK. Não substituem a CI da conversão de Eterealidade.
+- #1076: Eterealidade 2014 com unidade de dano corrigida; auditoria/build Android em execução.
+
+A validação de cada execução cobre apenas o commit a que está associada. A branch de trabalho ainda não foi integrada à `main`. Não houve teste de instalação em dispositivo físico. A auditoria do 7º círculo continua aberta até concluir a revisão dos registros restantes, obter CI do head final e revisar o diff consolidado.
