@@ -2402,7 +2402,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Você observa visões de acontecimentos ocorridos em qualquer ponto dentro do alcance durante os últimos dez anos. As visões passam inicialmente a uma velocidade aproximada de um dia por segundo. Enquanto mantiver a Concentração, você pode desacelerar, pausar, retroceder ou acelerar livremente as visões. A magia não altera o passado; ela permite observá-lo.",
     )
     "supp-au-ironbody" -> copy(
-        components = "V, S, M (pó de diamante no valor mínimo de 250 PO; consumido)",
+        components = "V, S, M (pó de diamante no valor de pelo menos 250 PO, consumido pela magia)",
         damageOrHealing = "Resistência a dano contundente, ígneo, perfurante e cortante; Imunidade a dano venenoso",
         mechanics = "Uma criatura voluntária que você toca transforma-se em metal vivo. Enquanto a magia durar, o nível de Exaustão do alvo não pode aumentar; ele recebe Resistência a dano contundente, ígneo, perfurante e cortante, além de Imunidade a dano venenoso e às condições Paralisado, Petrificado e Envenenado. Se o alvo já estiver Paralisado, Petrificado ou Envenenado quando a magia for conjurada, essas condições terminam imediatamente.",
     )
