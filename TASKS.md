@@ -1036,3 +1036,17 @@ Fontes oficiais: D&D Beyond Basic Rules 2024, “Character Classes” (listas de
 Fonte oficial: D&D Beyond Basic Rules 2014, “Finger of Death”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells. A versão 2024 foi mantida separada conforme Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** override para as duas variantes no commit `4515185`; assertions CI no commit `a244fac`. Build deste head pendente.
+
+
+## Revisão comparativa — Regeneração 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir os componentes materiais nas duas edições.
+- [x] Corrigir `5e-regeneracao`: acrescentar **água benta** ao componente, junto da roda de orações.
+- [x] Completar a regeneração de membros na ficha 2014: partes decepadas voltam a crescer após 2 minutos; quando a parte está disponível e é mantida contra o coto, a união ocorre instantaneamente.
+- [x] Preservar `55-regeneracao` sem a água benta e sem a regra específica de recolocação imediata, conforme a redação 2024.
+- [x] Adicionar assertions CI para proteger a diferença de componente e a regra de 2014.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura e empacotamento no head atualizado.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Regenerate”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Regenerate”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** correção no commit `43bccff`; assertions CI no commit `79d438c`. Build deste head pendente.
