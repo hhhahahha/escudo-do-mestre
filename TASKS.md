@@ -1520,6 +1520,6 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Preservar duas origens para *Invulnerabilidade*: *Xanathar's Guide to Everything* (2017) e *Arcana Unleashed* (2026), ainda que compartilhem o efeito central.
 - [x] Adicionar assertions de regressão para as cinco entradas AU e a entrada FRHOF.
 - [ ] Cotejar individualmente as demais fichas suplementares 5.5e ainda genéricas, priorizando 7º e 8º círculos de *Arcana Unleashed*, *Forgotten Realms: Heroes of Faerûn* e *D&D Beyond Drops*.
-- [ ] Manter a revisão dos suplementos 2014 separada: os oito registros suplementares de 7º círculo já documentados são PHB + quatro XGE + TCE + EGW + FTD + IDRotF no inventário antigo; revalidar a reconciliação de cobertura/aliases antes de fechar a etapa.
+- [ ] Manter a revisão dos suplementos 2014 separada: o inventário antigo de 7º círculo contém 28 magias distintas, sendo 20 do PHB + oito suplementares (quatro XGE e uma de cada TCE, EGW, FTD e IDRotF); revalidar cobertura/aliases antes de fechar a etapa.
 - [ ] Aguardar CI Android completa do head atualizado, incluindo compilação, assinatura, verificação e empacotamento.
 - [ ] Continuar o cotejo dos demais suplementos; a biblioteca permanece aberta e esta rodada não conclui o projeto.
