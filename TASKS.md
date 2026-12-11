@@ -700,3 +700,18 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 - [x] Completar o efeito de Sussurros Dissonantes 2024: reação apenas se disponível e movimento tão distante quanto possível pelo caminho mais seguro.
 - [x] Completar Orbe Cromático 2024: trava de ricochete em espaço de 2º círculo ou superior e máximo de saltos igual ao nível do espaço.
+
+
+## Rodada editorial — magias de 7º círculo, lote 2 (11 de dezembro de 2026)
+
+- [x] Corrigir Espada Arcana 2024: alcance, duração sem Concentração, dano, ataque inicial e movimento em turnos posteriores.
+- [x] Completar Bola de Fogo Retardada 2024: toque, arremesso, colisão, incêndio e progressão em espaços superiores.
+- [x] Completar Gaiola de Força 2024: dimensões, alvos parcialmente contidos, fuga mágica, Plano Etéreo e Dissipar Magia.
+- [x] Completar Mansão Magnífica 2024: porta, planta, alimentos, servos e encerramento.
+- [x] Completar Projetar Imagem 2024: localização, controle, movimento e detecção da ilusão.
+- [x] Completar Símbolo 2024: glifo, gatilhos, detecção, exposição e seis efeitos.
+- [x] Completar Simulacro 2024: gelo/neve, criação, comportamento e reparo.
+- [x] Preservar as variantes e IDs 2014 sem alterações.
+- [x] Adicionar assertions de CI para as regras críticas deste lote.
+- [ ] Confirmar CI Android completa, assinatura e empacotamento no novo head.
+- [ ] Testar visualização das fichas em dispositivo/emulador.
