@@ -1633,10 +1633,10 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = "Um redemoinho surge em um ponto no solo que você possa ver no alcance. Ele forma um cilindro de 3 m de raio e 9 m de altura. Até a magia terminar, você pode usar sua ação para mover o redemoinho até 9 m pelo solo. Ele suga objetos Médios ou menores que não estejam presos a algo nem sejam vestidos ou carregados. Uma criatura faz salvaguarda de Destreza na primeira vez em cada turno que entrar no redemoinho ou quando ele entrar no espaço dela, inclusive quando surge; sofre 10d6 de dano contundente em falha ou metade em sucesso. Uma criatura Grande ou menor que falhar também faz salvaguarda de Força; em falha, fica Contida no redemoinho. No início de cada turno enquanto estiver Contida, sobe 1,5 m, até chegar ao topo, e acompanha o movimento do redemoinho. Quando a magia termina, cai, a menos que consiga permanecer no ar. Uma criatura Contida pode usar uma ação para fazer um teste de Força ou Destreza contra sua CD de magia; em sucesso, deixa de ficar Contida e é arremessada a 3d6 × 3 m em uma direção aleatória."
     )
     "supp-au-auraofevasion" -> copy(
-        description = "Uma aura protetora envolve você e aliados próximos, tornando-os muito mais capazes de evitar efeitos perigosos.",
+        description = "Uma aura de agilidade protetora envolve você e seus aliados, fortalecendo as salvaguardas de Destreza e reduzindo o dano de certos efeitos.",
         areaOfEffect = "Emanação de 9 m centrada em você",
-        savingThrow = "Destreza; sucesso: nenhum dano; falha: metade do dano.",
-        mechanics = "Enquanto mantiver a Concentração, você e seus aliados dentro da emanação têm Vantagem em salvaguardas de Destreza. Quando uma criatura protegida é bem-sucedida em uma salvaguarda de Destreza, não sofre dano; quando falha, sofre apenas metade do dano."
+        savingThrow = "Destreza; o benefício de dano só se aplica a efeitos que normalmente causam metade do dano em um sucesso.",
+        mechanics = "Uma aura de 9 m emana de você pela duração. Enquanto estiver nela, você e seus aliados têm Vantagem em salvaguardas de Destreza. Quando uma criatura protegida é submetida a um efeito que permite uma salvaguarda de Destreza para sofrer apenas metade do dano, ela não sofre dano se tiver sucesso e sofre apenas metade do dano se falhar. Uma criatura com a condição Incapacitado não recebe nenhum benefício da aura."
     )
     "supp-au-detonate" -> copy(
         damageOrHealing = damageOrHealing ?: "Dano de fogo na explosão inicial e na explosão secundária",
