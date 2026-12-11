@@ -2426,3 +2426,12 @@ Fontes de cotejo: páginas oficiais D&D Beyond Drops publicadas em maio, junho, 
 - **Searing Orb:** material correto é limalhas metálicas e uma pitada de fósforo, não enxofre.
 - **Bolster from Death:** componente material de duas peças de prata, consumidas.
 - **Conjure Vermin:** gatilho de salvaguarda é quando uma criatura que você vê entra no espaço do enxame ou começa seu turno a até 1,5 m; cada criatura só é afetada uma vez por turno.
+
+
+## Separação estrutural das 43 reimpressões EEPC/XGE
+
+*Elemental Evil Player's Companion* publicou 43 magias elementais que foram posteriormente reimpressas em *Xanathar's Guide to Everything*. A biblioteca agora gera uma ficha por publicação para cada magia: `supp-eepc-<slug>` e `supp-xge-<slug>`. Os IDs XGE permanecem associados a *Xanathar's Guide to Everything (XGE)*; os registros paralelos usam *Elemental Evil Player's Companion (EEPC)*. Abi-Dalzim mantém a declaração EEPC explícita já existente, em vez de criar uma terceira ficha.
+
+**Limite importante:** a geração dos pares resolve a separação bibliográfica e impede que uma origem sobrescreva a outra; ela não declara que os textos das duas publicações são mecanicamente idênticos. A comparação individual dos 43 pares, incluindo diferenças de errata, componentes, classe e texto de regra, continua aberta e deve ocorrer por lotes.
+
+Fontes: [Elemental Evil Player's Companion — capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=12); [D&D Beyond — Xanathar's Guide to Everything, capítulo 3: Spells](https://www.dndbeyond.com/sources/dnd/xgte); [referência cruzada das 43 magias EEPC reimpressas em XGE](https://rpg.stackexchange.com/questions/137791/which-spells-are-hidden-in-adventures-and-other-sources/137794).
