@@ -1617,3 +1617,16 @@ A CI agora protege a presença de Druida em Símbolo 2024 e a entrada de Palavra
 Fontes oficiais: [D&D Beyond Basic Rules 2024 — Character Classes](https://www.dndbeyond.com/sources/dnd/br-2024/character-classes), seções “Level 7 Bard/Cleric/Druid/Sorcerer/Warlock/Wizard Spells”; *Player's Handbook* 2024, p. 306, “Power Word Fortify”.
 
 **Estado:** nenhuma alteração de dados de classe necessária. Assertions CI registradas no commit `e6a0609`; execução Android do head com a correção de Concentração da Espada de Mordenkainen e essas novas assertions ainda em andamento.
+
+
+## Revisão individual — Finger of Death / Dedo da Morte 2014 (11 de dezembro de 2026)
+
+A biblioteca contém duas declarações 2014 equivalentes, `5e-dedo-da-morte` e `5e-dedo-morte`, que são agrupadas na deduplicação por identidade da magia. A comparação com a ficha oficial encontrou diferença de completude: uma das declarações mencionava apenas que o Humanoide poderia se erguer posteriormente sob controle; a outra mencionava controle permanente, mas não explicitava o momento nem o comando verbal. Para impedir que a deduplicação escolha a descrição menos completa, foi criado um override comum às duas variantes.
+
+A regra 2014 agora especifica que o Humanoide morto se ergue como Zumbi **no início do próximo turno** e que o Zumbi fica **permanentemente sob o comando do conjurador**, seguindo suas ordens verbais da melhor forma que puder. O dano permanece 7d8 + 30 necrótico, com salvaguarda de Constituição para metade. Nenhum texto da edição 2024 foi alterado; nela o efeito secundário é apresentado separadamente como obediência a ordens verbais, sem misturar a frase histórica da edição 2014.
+
+A CI exige a presença do override que cobre os dois IDs e a redação do controle permanente/ordens verbais. IDs preservados.
+
+Fonte oficial: [D&D Beyond — Basic Rules 2014, Finger of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Finger of Death](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** regra corrigida no commit `4515185`; assertions no commit `a244fac`; validação Android do head atual pendente.
