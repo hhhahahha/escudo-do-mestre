@@ -112,7 +112,7 @@ jobs:
           # Auditoria mecânica de magias de 7º círculo da biblioteca 2024.
           grep -Fq '"55-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Override de Espada Arcana 2024 ausente"; exit 1; }
           grep -Fq '4d12 + seu modificador de habilidade de conjuração de dano de força' "$SPELLS" || { echo "::error::Dano de Espada Arcana 2024 incorreto"; exit 1; }
-          grep -Fq 'move a espada até 9 m' "$SPELLS" || { echo "::error::Movimento de Espada Arcana 2024 incorreto"; exit 1; }
+          grep -Fq 'mover a espada até 9 m' "$SPELLS" || { echo "::error::Movimento de Espada Arcana 2024 incorreto"; exit 1; }
           grep -Fq 'O dano-base aumenta em 1d6 por nível do espaço acima do 7º' "$SPELLS" || { echo "::error::Progressão de Bola de Fogo Retardada 2024 ausente"; exit 1; }
           grep -Fq 'Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido' "$SPELLS" || { echo "::error::Explosão por colisão de Bola de Fogo Retardada ausente"; exit 1; }
           grep -Fq '55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Override de Gaiola de Força 2024 ausente"; exit 1; }
