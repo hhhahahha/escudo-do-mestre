@@ -1451,6 +1451,7 @@ jobs:
           grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS"
           grep -Fq '"supp-xge-illusorydragon" -> result.copy(' "$SPELLS"
           grep -Fq '"supp-xge-maddeningdarkness" -> result.copy(' "$SPELLS"
+          grep -Fq 'uma gota de piche misturada a uma gota de mercúrio' "$SPELLS"
           grep -Fq '"supp-xge-mightyfortress" -> result.copy(' "$SPELLS"
           grep -Fq '"supp-egw-darkstar" -> copy(' "$SPELLS"
           grep -Fq '"supp-egw-realitybreak" -> copy(' "$SPELLS"
