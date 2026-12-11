@@ -1561,3 +1561,23 @@ As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Ev
 - [ ] Testar a busca e exibição da nova ficha no aplicativo.
 
 **Fontes:** [D&D Beyond — atualizações do Livro do Jogador 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024); [D&D Beyond — Basic Rules 2024, descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Player's Handbook 2024 — lista e descrição de Power Word Fortify](https://www.dndbeyond.com/sources/dnd/phb-2024).
+
+
+## Revisão mecânica — magias de 8º círculo 2024, lote 1 (11 de dezembro de 2026)
+
+**Escopo:** seis fichas da biblioteca 5.5e cotejadas com as descrições oficiais de D&D 2024. Nenhum registro 2014 foi alterado.
+
+- **Formas Animais (Animal Shapes):** completadas a transformação por Ação Mágica em turnos posteriores, a preservação do tipo, PV, Dados de Vida, tendência, comunicação e atributos mentais, as limitações anatômicas, a proibição de conjurar magias, o equipamento fundido, os PV temporários da forma e as condições individuais de término.
+- **Campo Antimagia (Antimagic Field):** detalhados os efeitos suprimidos, a impossibilidade de conjurar/usar Ação Mágica/criar efeitos, o bloqueio de áreas mágicas e de teletransporte/viagem planar, o fechamento temporário de portais, a exceção de Artefatos/divindades, o consumo da duração durante a supressão, a interação com Dissipar Magia e a não anulação entre campos.
+- **Antipatia/Simpatia:** corrigido o alvo para criatura ou objeto Enorme ou menor; removida a opção de área cúbica; atualizado o componente para mistura de vinagre e mel; completados o alcance de ativação de 36 m, os deslocamentos por caminho seguro, a restrição de afastamento em Simpatia, a salvaguarda após dano e a repetição do teste quando o alvo se afasta.
+- **Clone:** completados o toque na criatura ou amostra de carne, o recipiente selável de tamanho adequado, o consumo do diamante, a escolha da idade do clone, a permanência enquanto o recipiente estiver intacto, a transferência da alma e a condição inerte dos restos do corpo original.
+- **Controlar o Clima (Control Weather):** removida a ideia de progressão por estágios; a ficha passa a seguir as três variáveis oficiais, o prazo de 1d4 × 10 minutos para cada mudança e o retorno gradual do clima ao fim. Mantida a exigência de estar ao ar livre.
+- **Limpar a Mente (Mind Blank):** ampliada a proteção para incluir alinhamento, qualquer meio de obter informações, observação remota e controle mental, inclusive por magias como Desejo.
+
+### Proteção automatizada
+- [x] Assertions de CI para metadados, limites, componentes e efeitos críticos das seis fichas.
+- [x] Alterações restritas a IDs 55-; versões 2014 preservadas.
+- [ ] Executar CI Android completa no novo head, incluindo compilação, assinatura e empacotamento.
+- [ ] Prosseguir a revisão mecânica individual das demais magias de 8º círculo.
+
+**Fontes oficiais:** [D&D Beyond — Animal Shapes e Antimagic Field](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Antipathy/Sympathy](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Clone](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Control Weather](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Mind Blank](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).

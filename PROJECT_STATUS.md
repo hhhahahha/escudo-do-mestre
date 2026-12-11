@@ -474,3 +474,12 @@ A revisão editorial começou por uma comparação direta com as descrições of
 
 Sussurros Dissonantes 2024 também recebeu correção da descrição da Reação e do movimento máximo do alvo, com assertion de CI dedicada.
 Orbe Cromático 2024 recebeu a trava de ricochete e o limite de saltos por nível do espaço, com assertions dedicadas no workflow.
+
+
+## Auditoria 2024 — 8º círculo, lote 1 (11 de dezembro de 2026)
+
+A revisão da biblioteca 5.5e avançou para o 8º círculo. Foram atualizadas seis fichas: Formas Animais, Campo Antimagia, Antipatia/Simpatia, Clone, Controlar o Clima e Limpar a Mente. As mudanças incluem regras que estavam resumidas demais ou incompletas, com os campos de componente, área e salvaguarda corrigidos quando aplicável. As seis alterações são exclusivas dos IDs 2024 (55-); nenhuma ficha 2014 foi modificada.
+
+O workflow Android agora contém assertions específicas para os pontos críticos do lote. A CI #1113 (run `48793617279`) já validou com sucesso as alterações anteriores de revisão de 7º círculo 2024, incluindo auditoria estática, build do APK assinado, verificação, empacotamento e salvamento dos artefatos. O novo lote 8º círculo aguarda sua própria execução CI; não herda a validação anterior.
+
+A auditoria mecânica do 7º círculo 2024 está coberta pelos lotes 2–6 e validada na CI #1113; continuam pendentes testes de busca/exibição no aplicativo. A revisão do 8º círculo permanece aberta.

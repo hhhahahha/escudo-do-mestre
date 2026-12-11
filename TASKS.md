@@ -695,7 +695,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Corrigir Destruição Divina: remover a sobrescrita como Favor Divino e restaurar gatilho, escola, componentes, duração instantânea e dano.
 - [x] Preservar Favor Divino em registro independente.
 - [x] Adicionar assertions de CI específicas para essas regras.
-- [ ] Confirmar CI Android completa no novo head.
+- [x] Confirmar CI Android completa no novo head pela execução #1113 (build, assinatura, verificação e pacote-fonte).
 - [ ] Continuar a revisão individual de regras por lotes, cobrindo separadamente 2014, 2024 e suplementos.
 
 - [x] Completar o efeito de Sussurros Dissonantes 2024: reação apenas se disponível e movimento tão distante quanto possível pelo caminho mais seguro.
@@ -713,7 +713,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Completar Simulacro 2024: gelo/neve, criação, comportamento e reparo.
 - [x] Preservar as variantes e IDs 2014 sem alterações.
 - [x] Adicionar assertions de CI para as regras críticas deste lote.
-- [ ] Confirmar CI Android completa, assinatura e empacotamento no novo head.
+- [x] Confirmar CI Android completa, assinatura e empacotamento no novo head pela execução #1113.
 - [ ] Testar visualização das fichas em dispositivo/emulador.
 
 
@@ -722,7 +722,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Completar a tabela de resultados de Teleporte 2024, incluindo familiaridade, contratempo, área similar, desvio e chegada no alvo.
 - [x] Manter o texto conciso e alinhado à referência da Wiki.
 - [x] Adicionar assertions de CI para a tabela e os efeitos principais.
-- [ ] Confirmar a CI completa deste commit.
+- [x] Confirmar a CI completa deste commit pela execução #1113.
 
 
 ## Rodada editorial — magias suplementares de 7º círculo, lote 4
@@ -733,7 +733,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Completar Redemoinho (XGE).
 - [x] Preservar a identificação da fonte suplementar e suas regras próprias.
 - [x] Adicionar assertions de CI para os principais valores e efeitos.
-- [ ] Confirmar CI Android completa no head atualizado.
+- [x] Confirmar CI Android completa no head atualizado pela execução #1113.
 
 
 ## Rodada editorial — magias de 7º círculo, lote 5 (11 de dezembro de 2026)
@@ -747,7 +747,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Completar Tempestade de Fogo 2024: dez cubos contíguos, dano e incêndio.
 - [x] Completar Inverter a Gravidade 2024: dimensões, salvaguarda, colisões e queda.
 - [x] Adicionar assertions específicas de CI para as oito fichas.
-- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [x] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado pela execução #1113.
 - [ ] Testar as fichas expandidas no aplicativo em dispositivo/emulador.
 
 
@@ -761,3 +761,17 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para os campos críticos do lote.
 - [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
 - [ ] Testar busca e exibição de Palavra de Poder: Fortalecer no aplicativo.
+
+
+## Revisão mecânica — magias de 8º círculo 2024, lote 1
+
+- [x] Completar Formas Animais: formas posteriores, estatísticas preservadas, equipamento, PV temporários e término.
+- [x] Completar Campo Antimagia: supressão, bloqueios, exceções e interações.
+- [x] Corrigir Antipatia/Simpatia: alvo, componente, alcance, movimento e salvaguardas.
+- [x] Completar Clone: amostra de carne, recipiente, idade, transferência da alma e corpo original.
+- [x] Corrigir Controlar o Clima: mudanças oficiais, tempo de transição e retorno climático.
+- [x] Completar Limpar a Mente: imunidades, proteção de alinhamento, informação, observação e controle.
+- [x] Adicionar assertions de CI para os seis registros.
+- [x] Preservar os registros 2014 sem alteração.
+- [ ] Validar CI Android completa no novo head.
+- [ ] Prosseguir para o próximo lote de magias 8º círculo 2024.

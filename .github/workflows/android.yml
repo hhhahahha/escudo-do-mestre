@@ -170,6 +170,25 @@ jobs:
           grep -Fq 'movê-la até 18 m e fazê-la gesticular' "$SPELLS" || { echo "::error::Controle de Projetar Imagem incompleto"; exit 1; }
           grep -Fq 'teste de Sabedoria (Percepção) contra a CD das suas magias' "$SPELLS" || { echo "::error::Detecção do glifo de Símbolo incompleta"; exit 1; }
           grep -Fq 'deve mover-se pelo menos 9 m para longe do glifo' "$SPELLS" || { echo "::error::Efeito Medo de Símbolo incompleto"; exit 1; }
+          # Auditoria mecânica de magias de 8º círculo 2024 — lote 1.
+          grep -Fq 's("55-formas-animais","Formas Animais",8,"Transmutação","1 ação","9 m","V, S","24 horas","Druida"' "$SPELLS" || { echo "::error::Metadados de Formas Animais 2024 incorretos"; exit 1; }
+          grep -Fq 'PV Temporários iguais aos PV da Besta' "$SPELLS" || { echo "::error::Pontos de vida temporários de Formas Animais ausentes"; exit 1; }
+          grep -Fq 'mantém tipo de criatura, PV, Dados de Vida, tendência' "$SPELLS" || { echo "::error::Estatísticas preservadas em Formas Animais incompletas"; exit 1; }
+          grep -Fq 'Ação Mágica para transformar os alvos novamente' "$SPELLS" || { echo "::error::Transformação posterior de Formas Animais ausente"; exit 1; }
+          grep -Fq 'ninguém pode conjurar magias, realizar uma Ação Mágica ou criar outros efeitos mágicos' "$SPELLS" || { echo "::error::Supressão de magia em Campo Antimagia incompleta"; exit 1; }
+          grep -Fq 'Dissipar Magia não afeta a aura' "$SPELLS" || { echo "::error::Interação de Campo Antimagia com Dissipar Magia ausente"; exit 1; }
+          grep -Fq 's("55-antipatia-simpatia","Antipatia/Simpatia",8,"Encantamento","1 hora","18 m","V, S, M (uma mistura de vinagre e mel)"' "$SPELLS" || { echo "::error::Componente de Antipatia/Simpatia 2024 incorreto"; exit 1; }
+          grep -Fq 'criatura ou objeto Enorme ou menor' "$SPELLS" || { echo "::error::Limite de tamanho do alvo de Antipatia/Simpatia ausente"; exit 1; }
+          grep -Fq 'a até 36 m do alvo' "$SPELLS" || { echo "::error::Raio de ativação de Antipatia/Simpatia incorreto"; exit 1; }
+          grep -Fq 'não pode se afastar voluntariamente' "$SPELLS" || { echo "::error::Restrição de movimento de Simpatia ausente"; exit 1; }
+          grep -Fq 'recipiente selável de pelo menos 2.000 PO, grande o suficiente para conter a criatura' "$SPELLS" || { echo "::error::Recipiente de Clone 2024 incompleto"; exit 1; }
+          grep -Fq '1 polegada cúbica de sua carne' "$SPELLS" || { echo "::error::Alternativa de carne para Clone 2024 ausente"; exit 1; }
+          grep -Fq 'sua alma se transfere para ele se estiver livre e disposta a retornar' "$SPELLS" || { echo "::error::Transferência de alma de Clone 2024 ausente"; exit 1; }
+          grep -Fq 'os restos mortais da criatura original, se houver, tornam-se inertes e não podem ser revividos' "$SPELLS" || { echo "::error::Regra do corpo original em Clone 2024 ausente"; exit 1; }
+          grep -Fq 'cada nova condição leva 1d4 × 10 minutos para entrar em vigor' "$SPELLS" || { echo "::error::Tempo de mudança climática de Controlar o Clima 2024 ausente"; exit 1; }
+          grep -Fq 'ela termina antecipadamente se entrar em um recinto fechado' "$SPELLS" || { echo "::error::Restrição de ambiente interno de Controlar o Clima ausente"; exit 1; }
+          grep -Fq 'nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Proteção contra magia de informação em Limpar a Mente ausente"; exit 1; }
+          grep -Fq 'observá-lo remotamente ou controlar sua mente' "$SPELLS" || { echo "::error::Proteção contra observação e controle mental de Limpar a Mente ausente"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
