@@ -145,6 +145,13 @@ jobs:
           grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Xanathar's Guide to Everything (XGE)\"" "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
+          for spell_id in supp-xge-frostbite supp-xge-gust supp-xge-iceknife supp-xge-immolation supp-xge-investitureofflame; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Par EEPC/XGE ausente no lote 4: $spell_id"; exit 1; }
+          done
+          grep -Fq 'damageOrHealing = "7d6 de fogo inicial; 3d6' "$SPELLS" || { echo "::error::Dano da versão EEPC de Imolação incorreto"; exit 1; }
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Dano da versão XGE de Imolação incorreto"; exit 1; }
+          grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS" || { echo "::error::Área da explosão de Faca de Gelo EEPC incorreta"; exit 1; }
+          grep -Fq 'a até 1,5 m dele' "$SPELLS" || { echo "::error::Redação XGE da área de Faca de Gelo ausente"; exit 1; }
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
           done
