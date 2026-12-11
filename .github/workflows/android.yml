@@ -1439,7 +1439,7 @@ jobs:
           grep -Fq 'reconhece a atração ou repulsa como mágica' "$SPELLS"
           grep -Fq '"5e-clone" -> copy(' "$SPELLS"
           grep -Fq '16,4 cm³ de carne da criatura' "$SPELLS"
-          grep -Fq 'os restos físicos do original tornam-se inertes' "$SPELLS"
+          grep -Fq 'Os restos físicos do original tornam-se inertes' "$SPELLS"
           grep -Fq '"5e-controlar-clima" -> copy(' "$SPELLS"
           grep -Fq 'caminho desimpedido até o céu' "$SPELLS"
           grep -Fq 'Precipitação: céu limpo' "$SPELLS"
