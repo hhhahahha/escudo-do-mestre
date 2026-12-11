@@ -471,3 +471,10 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 ## Atualização da auditoria do 7º círculo — 11 de dezembro de 2026
 
 A revisão mecânica comparativa de *Forcecage* e *Delayed Blast Fireball* foi aplicada às duas edições. Corrigidas as diferenças de duração e consumo do componente material de *Forcecage* 2014/2024; completadas as regras de *Delayed Blast Fireball* 2014; preservada a regra de impacto de *Bola de Fogo Adiável* 2024. Os títulos alternativos continuam agrupados como uma única magia por edição e agora também são reconhecidos pela busca após a deduplicação. O workflow recebeu verificações estáticas para as distinções. A auditoria restante das demais magias de 7º círculo continua aberta até o cotejo individual das fichas restantes.
+
+
+## Revisão do 7º círculo — Teleporte 2024 (11 de dezembro de 2026)
+
+A entrada `55-teletransporte` recebeu uma expansão de regras no helper de mecânicas suplementares. Agora a ficha exibe as definições completas das seis categorias de familiaridade da tabela, os intervalos de 1d100, o dano por contratempo e sua repetição, a chegada em área semelhante e o desvio de 2d12 milhas com direção aleatória. Os dados-base da ficha (nível, escola, tempo, alcance, componentes, duração e classes) foram mantidos. A edição 2014 não foi alterada.
+
+O workflow Android ganhou assertions específicas para as definições de familiaridade e os resultados da tabela. A alteração foi registrada no commit `22c4dc5` na branch de auditoria. O workflow ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento no head novo; não considerar a build validada antes do resultado.
