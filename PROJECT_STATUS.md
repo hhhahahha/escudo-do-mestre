@@ -526,3 +526,17 @@ A comparação das listas oficiais de classe de 7º círculo também foi iniciad
 A revisão da ficha individual da magia corrigiu a duração anteriormente omitida como **Concentração, até 1 minuto**. O registro continua com 4d12 + modificador de conjuração, alcance de 27 m e Ação Bônus para mover e repetir o ataque. A CI ganhou assertions para impedir o retorno da indicação incorreta de que não exigia Concentração. A página agregada de Basic Rules 2024 omite o marcador, mas a ficha individual do D&D Beyond para o *Player's Handbook* 2024 o declara expressamente.
 
 Código: `847a338`; assertion CI: `b2078fd`. A execução Android deve ser conferida no head atualizado antes de declarar compilação, assinatura e artefatos aprovados.
+
+
+## Atualização de auditoria e validação — 11 de dezembro de 2026
+
+O lote desta etapa acrescentou três correções mecânicas na edição 2014/2024 e uma proteção de cobertura por classe:
+
+- **Tempestade de Fogo 2014:** removida progressão inexistente de +1d10 por nível de espaço acima do 7º; ambas as edições permanecem com 7d10 e sem aprimoramento por espaço superior.
+- **Palavra Divina 2014:** restaurados os limites corretos de PV/condições e o banimento extraplanar independente dos PV. A ficha 2024 não foi alterada.
+- **Espada de Mordenkainen 2024:** duração corrigida para Concentração até 1 minuto, em vez de “1 minuto sem Concentração”.
+- **Cobertura de classes:** comparação das seis listas oficiais de 7º círculo concluída; Símbolo já incluía Druida e Palavra de Poder: Fortificar está cadastrada para Bardo/Clérigo. Assertions foram adicionadas para proteger esses dois pontos.
+
+A execução CI #949 (run `48783918737`) concluiu com sucesso para o commit de código/testes `b2078fd`: auditoria estática, compilação Android, verificação da assinatura do APK e empacotamento/salvamento dos artefatos passaram. Esse run inclui a correção de Concentração de Espada de Mordenkainen, mas antecede a assertion adicional de cobertura por classe. A nova execução #957 (run `48784155558`), disparada pelo commit `e6a0609`, já concluiu a auditoria estática, a preparação de assinatura e Gradle; a compilação do APK está em andamento no último estado consultado.
+
+Portanto, o head com as correções mecânicas já tem build validado em #949. A camada mais nova de assertions de cobertura ainda aguarda o resultado de #957. Não houve teste de instalação em dispositivo físico.
