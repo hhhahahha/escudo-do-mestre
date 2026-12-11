@@ -113,7 +113,7 @@ jobs:
           for spell_id in supp-au-detonate supp-au-hindsight supp-au-invulnerability supp-au-visionofelapsingeons supp-au-wailofthebanshee supp-frhof-bladeofdisaster; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Revisão individual de suplemento 5.5e de 9º círculo ausente: $spell_id"; exit 1; }
           done
-          grep -Fq '10d10 de dano de fogo no alvo' "$SPELLS" || { echo "::error::Detonar AU sem dano/estágio inicial"; exit 1; }
+          grep -Fq 'sofre 10d10 de dano de fogo em falha ou metade em sucesso' "$SPELLS" || { echo "::error::Detonar AU sem dano/estágio inicial"; exit 1; }
           grep -Fq 'aproximadamente um dia por segundo' "$SPELLS" || { echo "::error::Visão do Passado AU sem taxa temporal"; exit 1; }
           grep -Fq '1,5 m do alvo usar uma ação para sacudi-lo' "$SPELLS" || { echo "::error::Visão das Eras Passageiras sem ação de libertação"; exit 1; }
           grep -Fq '12d10 de dano psíquico' "$SPELLS" || { echo "::error::Lamento da Banshee AU sem dano"; exit 1; }
