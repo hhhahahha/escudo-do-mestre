@@ -704,7 +704,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 ## Rodada editorial — magias de 7º círculo, lote 2 (11 de dezembro de 2026)
 
-- [x] Corrigir Espada Arcana 2024: alcance, duração sem Concentração, dano, ataque inicial e movimento em turnos posteriores.
+- [x] Corrigir Espada Arcana 2024: alcance, Concentração até 1 minuto, dano, ataque inicial e movimento em turnos posteriores.
 - [x] Completar Bola de Fogo Retardada 2024: toque, arremesso, colisão, incêndio e progressão em espaços superiores.
 - [x] Completar Gaiola de Força 2024: dimensões, alvos parcialmente contidos, fuga mágica, Plano Etéreo e Dissipar Magia.
 - [x] Completar Mansão Magnífica 2024: porta, planta, alimentos, servos e encerramento.
