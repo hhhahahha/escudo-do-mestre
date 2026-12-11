@@ -753,3 +753,12 @@ Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-de
 Fonte oficial usada para a revisão das regras básicas de 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial, Divine Word, Finger of Death, Forcecage, Mirage Arcane, Mordenkainen's Sword, Plane Shift, Prismatic Spray, Regenerate, Resurrection, Reverse Gravity, Sequester, Simulacrum, Symbol, Teleport e Etherealness).
 
 Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e. Auditoria estática, compilação Android, verificação da assinatura e empacotamento foram concluídos com sucesso nos workflows #822 e #823. O APK foi gerado e a assinatura foi verificada; ainda não houve teste de instalação em dispositivo físico.
+### Correção pós-auditoria — Conjurar Celestial e Eterealidade (11 de dezembro de 2026)
+
+- [x] Reabrir as Basic Rules 2024 e conferir diretamente os gatilhos de Conjurar Celestial.
+- [x] Restaurar Conjurar Celestial: o cilindro pode afetar criaturas quando se move para seus espaços, quando entram nele ou encerram o turno nele; cada criatura só pode ser afetada uma vez por turno.
+- [x] Restaurar a progressão de Conjurar Celestial: +1d12 para cura e dano por nível do espaço acima do 7º.
+- [x] Remover a progressão superior de Eterealidade 2024, que não aparece no texto oficial dessa edição.
+- [ ] Executar nova auditoria e build Android após esta correção; os workflows #822 e #823 validaram a revisão imediatamente anterior, não este commit.
+
+Fonte oficial: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial e Etherealness).
