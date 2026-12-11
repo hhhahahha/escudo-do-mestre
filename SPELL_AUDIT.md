@@ -1591,3 +1591,16 @@ Foram adicionadas verificações CI para os quatro limites 2014, o banimento ind
 Fonte oficial: D&D Beyond Basic Rules 2014, “Divine Word”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; comparação da versão 2024 com D&D Beyond Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado da alteração:** regra no commit `403a825`; assertions CI no commit `d9d8d71`; relatório registrado na branch de auditoria. CI Android do head atualizado ainda pendente.
+
+
+## Revisão de regra — Mordenkainen's Sword 2024 (11 de dezembro de 2026)
+
+O complemento de `55-espada-arcana` havia alterado a duração para “1 minuto” e afirmava que a magia não exigia Concentração. A consulta da ficha individual da magia no D&D Beyond, vinculada ao *Player's Handbook* 2024, mostra **Concentração, até 1 minuto**. A duração e a regra mecânica da ficha foram corrigidas para refletir isso. Permanecem intactos o alcance de 27 m, a espada em miniatura de 250+ PO, o ataque mágico corpo a corpo de 4d12 + modificador de conjuração e o uso de Ação Bônus para mover a espada até 9 m e repetir o ataque.
+
+A página agregada “Spell Descriptions” das Basic Rules 2024 apresenta a duração apenas como “1 Minute”, sem o marcador de Concentração; para esta distinção foi usada a ficha individual do D&D Beyond, que declara explicitamente “Concentration 1 Minute”. A classe continua Bardo e Mago. A alteração é exclusiva do registro 2024; a ficha 2014 preserva seu componente material específico e suas regras próprias.
+
+A CI agora exige `Concentração, até 1 minuto` e bloqueia a antiga frase que dizia não exigir Concentração. Nenhum ID foi alterado.
+
+Fonte: [D&D Beyond — Mordenkainen's Sword (Player's Handbook 2024)](https://www.dndbeyond.com/spells/2619118-mordenkainens-sword).
+
+**Estado:** correção de código em `847a338`, assertion em `b2078fd`, documentação nesta branch; a conclusão da CI Android do head atualizado permanece pendente.
