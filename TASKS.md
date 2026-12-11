@@ -727,6 +727,8 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Remover do lote 5.5e um registro resumido e obsoleto que duplicava a magia; preservar o alias antigo para compatibilidade de pesquisa/identificadores.
 - [ ] Confirmar auditoria estática e build Android no novo head.
 - [ ] Prosseguir com revisão editorial das 35 magias filtradas no 7º círculo da tela 5.5e, validando descrição, classes, componentes, efeitos e exceções por fonte. Não alterar fichas de outras fontes sem verificação.
+- [x] Primeira conferência da sequência: Regeneração 5.5e está alinhada às Basic Rules 2024 (4d8 + 15 PV iniciais, 1 PV no início de cada turno e regeneração das partes decepadas após 2 minutos).
+- [ ] Próxima ficha da sequência: Ressurreição 5.5e; conferir diferenças de texto da edição 2024 e revisar a regra da alma antes de alterar.
 
 Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Prismatic Spray, linhas 4482–4505).
 
