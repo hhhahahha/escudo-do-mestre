@@ -540,3 +540,10 @@ O lote desta etapa acrescentou três correções mecânicas na edição 2014/202
 A execução CI #949 (run `48783918737`) concluiu com sucesso para o commit de código/testes `b2078fd`: auditoria estática, compilação Android, verificação da assinatura do APK e empacotamento/salvamento dos artefatos passaram. Esse run inclui a correção de Concentração de Espada de Mordenkainen, mas antecede a assertion adicional de cobertura por classe. A nova execução #957 (run `48784155558`), disparada pelo commit `e6a0609`, já concluiu a auditoria estática, a preparação de assinatura e Gradle; a compilação do APK está em andamento no último estado consultado.
 
 Portanto, o head com as correções mecânicas já tem build validado em #949. A camada mais nova de assertions de cobertura ainda aguarda o resultado de #957. Não houve teste de instalação em dispositivo físico.
+
+
+## Revisão de duplicatas 2014 — Dedo da Morte (11 de dezembro de 2026)
+
+As duas declarações 2014 de Dedo da Morte, `5e-dedo-da-morte` e `5e-dedo-morte`, receberam um override compartilhado para garantir que a deduplicação mantenha o texto completo: Humanoide morto pela magia ergue-se no início do próximo turno como Zumbi, permanentemente sob o comando do conjurador e obedecendo às ordens verbais da melhor forma possível. As fichas 2024 não foram alteradas.
+
+Código: `4515185`; assertions CI: `a244fac`. O workflow #973 (run `48784443100`) foi iniciado para este head. A execução #957 (run `48784155558`), que testa as assertions da cobertura de classes, já passou pela auditoria estática e preparou Gradle/assinatura; no último estado consultado, a construção do APK permanecia em andamento. O workflow #949 continua sendo a última execução totalmente concluída com sucesso para a correção de Concentração da Espada de Mordenkainen; ele antecede a nova correção de Dedo da Morte.
