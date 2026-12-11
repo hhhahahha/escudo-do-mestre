@@ -1023,3 +1023,16 @@ Fonte de referência: D&D Beyond, ficha individual “Mordenkainen's Sword” (P
 Fontes oficiais: D&D Beyond Basic Rules 2024, “Character Classes” (listas de magias de 7º círculo das seis classes), https://www.dndbeyond.com/sources/dnd/br-2024/character-classes; *Player's Handbook* 2024, p. 306, “Power Word Fortify”.
 
 **Estado do código:** nenhuma ficha teve classe corrigida; assertions de cobertura gravadas no commit `e6a0609`. Build Android atualizado ainda pendente.
+
+
+## Revisão de variante — Dedo da Morte 2014 (11 de dezembro de 2026)
+
+- [x] Comparar as duas declarações 2014 de *Finger of Death* com o texto oficial.
+- [x] Uniformizar `5e-dedo-da-morte` e `5e-dedo-morte`: Humanoide morto pela magia ergue-se como Zumbi no início do próximo turno; o Zumbi fica permanentemente sob controle do conjurador e segue suas ordens verbais da melhor forma possível.
+- [x] Preservar os registros 2024 sem misturar a redação da edição 2014.
+- [x] Adicionar assertions CI para exigir a regra compartilhada nas duas variantes 2014.
+- [ ] Validar o head atual em CI Android, incluindo auditoria estática, compilação, assinatura e empacotamento.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Finger of Death”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells. A versão 2024 foi mantida separada conforme Basic Rules 2024, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** override para as duas variantes no commit `4515185`; assertions CI no commit `a244fac`. Build deste head pendente.
