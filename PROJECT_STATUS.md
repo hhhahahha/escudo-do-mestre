@@ -570,3 +570,14 @@ Na sequência, a ficha 2014 de Mansão Magnífica recebeu o componente do SRD 5.
 A ficha 2014 de Símbolo foi ampliada com detecção por Investigação, limites e quebra do glifo se o objeto for deslocado, gatilhos de superfície/objeto, filtros por criatura/senha e os oito efeitos com salvaguardas/durações. A ficha 2024 permanece separada com seis opções e detecção por Percepção. O workflow **#1001** (run `48785199641`) está em execução para as assertions desta rodada; a conclusão da auditoria estática, build, assinatura e empacotamento ainda precisa ser observada.
 
 Os resultados #983, #991 e #1001 validam commits e conjuntos de alterações diferentes; não tratar o sucesso de #983 como validação da Mansão Magnífica ou de Símbolo.
+
+
+## Estado atual — auditoria de 7º círculo 2014 (11 de dezembro de 2026)
+
+- Repositório: `hhhahahha/escudo-do-mestre`.
+- Branch de trabalho: `validation/seventh-circle-2014-audit-2026-12-11`.
+- PR: [#35 — corrigir regras de magias de 7º círculo 2014](https://github.com/hhhahahha/escudo-do-mestre/pull/35), ainda aberto em modo draft e baseado na branch `validation/supplement-audit-current-2026-12-09`.
+- Inventário reconciliado: 28 magias distintas, sendo 20 do PHB 2014 e 8 de suplementos; 33 IDs locais/aliases cobertos por assertions.
+- CI #1150 (run `48799723975`) no head `f87216eb5760a68cfc221d84e69dfacc640ed99a`: sucesso em auditoria estática, compilação do APK assinado, verificação da assinatura, empacotamento e salvamento dos artefatos.
+- As revisões mecânicas individuais das 28 magias estão registradas em `SPELL_AUDIT.md`; esta varredura não encontrou outra ficha 2014 de 7º círculo fora do inventário.
+- **Ainda não integrado à main.** A etapa permanece aberta até a integração da branch-base/PR e uma CI válida sobre o estado integrado. Não há teste em aparelho físico registrado.

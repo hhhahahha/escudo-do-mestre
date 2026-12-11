@@ -1129,7 +1129,7 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Completar comando, iniciativa e turnos próprios do Celestial.
 - [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014 e remover o override duplicado.
 - [x] Adicionar assertions de CI para tempo de conjuração, progressão e regras de toque.
-- [ ] Confirmar CI Android completa no head atualizado.
+- [x] Confirmar CI Android completa no head atualizado pela execução #1150.
 
 
 - [x] Adicionar testes de regressão para Eterealidade, Transição Planar, Rajada Prismática, Símbolo, Teletransporte, Isolamento, Simulacro e Palavra Divina 2014.
@@ -1186,7 +1186,7 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Aplicar a errata oficial da 5ª impressão de Princes of the Apocalypse: Redemoinho também pertence à lista de Feiticeiro 2014.
 - [x] Ajustar assertion para exigir Druida, Feiticeiro e Mago em Redemoinho.
 - [x] Confirmar que Palavra de Poder: Dor permanece na lista geral de Feiticeiro, Bruxo e Mago; acesso de subclasse não altera a lista geral.
-- [ ] Confirmar CI Android completa após esta correção.
+- [x] Confirmar CI Android completa após as correções de classe e duração: CI #1150 passou.
 
 
 - [x] Reconciliar *Redemoinho* como Druida, Feiticeiro e Mago após errata oficial de *Princes of the Apocalypse*, mantendo a distinção entre listas centrais PHB e adições de suplementos.
@@ -1199,10 +1199,21 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Exigir exatamente uma declaração de catálogo por ID e nível 7.
 - [x] Conferir estaticamente os 33 IDs no catálogo atual; nenhum ausente ou em círculo incorreto.
 - [x] CI #1137 passou: compilação Android, assinatura/verificação do APK e pacote-fonte.
-- [ ] Aguardar a execução #1144 concluir com a nova assertion de cobertura no head atual.
+- [x] Confirmar CI #1150 no head atualizado: cobertura, compilação, assinatura/verificação do APK e pacote-fonte concluídos.
 - [ ] Só então realizar o encerramento formal da auditoria.
 
 
 - [x] Preservar a duração Instantânea de Palavra de Poder: Dor 2014, mesmo com efeito de dor que termina após salvaguarda bem-sucedida.
 - [x] Adicionar assertion para impedir que o override mecânico altere o campo de duração.
-- [ ] Validar esta última assertion na CI do head.
+- [x] Validar a assertion de duração Instantânea de Palavra de Poder: Dor na CI #1150.
+
+
+## Ponto de controle — auditoria do 7º círculo 2014 (11 de dezembro de 2026)
+
+- [x] Reconciliar o inventário: 20 magias PHB 2014 + 8 suplementares = 28 magias distintas.
+- [x] Conferir os 33 IDs locais/aliases e exigir declaração única no nível 7.
+- [x] Proteger classes corrigidas de Redemoinho, Coroa Estelar, Palavra de Poder: Dor e Templo dos Deuses.
+- [x] Proteger a duração Instantânea de Palavra de Poder: Dor.
+- [x] Validar o head da branch pela CI #1150 (run `48799723975`): APK compilado, assinatura verificada e pacote-fonte salvo.
+- [ ] Integrar a branch de auditoria após a integração de sua branch-base; executar/confirmar CI no estado integrado.
+- [ ] Só fechar formalmente a etapa depois da validação integrada. Não há ficha 2014 de 7º círculo identificada como sem revisão mecânica individual neste inventário.

@@ -1825,3 +1825,25 @@ A execução #1137 concluiu com sucesso, incluindo build Android, assinatura do 
 *Power Word Pain* mantém **duração Instantânea**, conforme Xanathar's Guide to Everything, mesmo que o efeito de dor permaneça até o alvo obter sucesso numa salvaguarda de Constituição ao fim de um turno. A duração não deve ser alterada para “1 minuto”; o término por salvaguarda está descrito no efeito, não no campo de duração. A ficha já mantinha o campo correto; o workflow agora exige a duração Instantânea e reprova uma sobrescrita de duração no override mecânico.
 
 Fonte de conferência: [texto de Power Word Pain, Xanathar's Guide to Everything](https://dnd5e.wikidot.com/spell:power-word-pain) e [reprodução da página 163](https://dnd-spells.com/spell/power-word-pain).
+
+
+## Reconciliação final do inventário — 7º círculo 2014 (11 de dezembro de 2026)
+
+A varredura do catálogo Kotlin foi repetida incluindo as duas formas de declaração usadas pelo projeto (`s(...)` e `sp(...)`), além dos overrides compartilhados. O inventário 2014 fecha em **28 magias distintas**:
+
+**PHB 2014 — 20 magias**
+- Espada Arcana; Conjurar Celestial; Bola de Fogo Retardada; Palavra Divina; Forma Etérea; Dedo da Morte; Tempestade de Fogo; Jaula de Força/Cárcere de Energia; Mansão Magnífica; Miragem Arcana.
+- Transição Planar; Rajada Prismática; Regeneração; Projetar Imagem; Ressurreição; Isolamento; Simulacro; Símbolo; Teletransporte; Inverter a Gravidade.
+
+**Suplementos 2014 — 8 magias**
+- *Xanathar's Guide to Everything*: Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho.
+- *Tasha's Cauldron of Everything*: Sonho do Véu Azul.
+- *Explorer's Guide to Wildemount*: Vínculo Essencial.
+- *Fizban's Treasury of Dragons*: Transformação Dracônica.
+- *Icewind Dale: Rime of the Frostmaiden*: Criar Magen.
+
+As versões 5.5e/2024 e os registros identificados como conteúdo 2025/2026 foram excluídos desta contagem. As variantes locais e aliases permanecem preservados, sem fundir regras de edições diferentes.
+
+**Cobertura automatizada:** os 33 IDs locais/aliases esperados foram verificados no catálogo, cada um com uma declaração e nível 7. A CI Android **#1150** (run `48799723975`), no commit `f87216eb5760a68cfc221d84e69dfacc640ed99a`, concluiu com sucesso: auditoria estática, build do APK assinado, verificação da assinatura, empacotamento e salvamento do APK e do projeto-fonte.
+
+**Estado:** não foi encontrado registro 2014 adicional de 7º círculo fora do inventário acima nesta varredura. As 28 magias identificadas têm revisão mecânica individual registrada. A etapa continua aberta até a integração da branch/PR e a validação do estado integrado. Não houve teste de instalação em dispositivo físico.
