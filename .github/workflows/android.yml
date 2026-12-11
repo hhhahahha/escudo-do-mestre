@@ -791,7 +791,7 @@ jobs:
           grep -Fq 'Uma criatura reduzida a 0 PV por esse dano é desintegrada: ela e tudo que estiver vestindo ou carregando, exceto itens mágicos, são reduzidos a um monte de pó cinzento fino.' "$SPELLS" || { echo "::error::Regra de desintegração de Estrela Negra incompleta"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
-          grep -Fq 'A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
+          grep -Fq 'Desejo ou Restauração Maior conjurada com espaço de 9º círculo encerra esses efeitos e restaura a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
           # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
           for spell_id in supp-ftd-ashardalonsstride supp-ftd-draconictransformation supp-ftd-fizbansplatinumshield supp-ftd-nathairsmischief supp-ftd-raulothimspsychiclance supp-ftd-rimesbindingice supp-ftd-summondraconicspirit; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FTD ausente: $spell_id"; exit 1; }
