@@ -521,3 +521,6 @@ Execução: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/488120428
 ## Atualização — suplementos de 8º círculo 2024, lote 3 (11 de dezembro de 2026)
 
 A auditoria avançou para as magias de suplementos 2024: cinco entradas de *Arcana Unleashed* e Estrela Sagrada de Mystra de *Forgotten Realms: Heroes of Faerûn*. Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência e Estrela Sagrada de Mystra receberam os detalhes mecânicos faltantes/corrigidos; Dragão Ilusório 2024 foi conferido e permanece separado da variante XGE 2014. As entradas XGE/EGW foram mantidas como legado 2014. Tree of Life está identificado como World of Warcraft, portanto fora da lista oficial D&D 2024. A CI recebeu assertions para os pontos críticos deste lote. O lote aguarda sua execução Android; testes funcionais permanecem pendentes.
+
+
+Correção adicional no lote 3: Espelhos Fascinantes agora registra também no campo `components` o fragmento de espelho, além de descrevê-lo na ficha. Assertion de CI já presente.

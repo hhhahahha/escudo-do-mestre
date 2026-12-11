@@ -97,3 +97,6 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - Conferido Dragão Ilusório 2024 e mantida a versão XGE 2014 separada.
 - XGE/EGW e Tree of Life (WoW) classificados fora do conjunto de magias D&D 2024.
 - Assertions de CI adicionadas para os campos mecânicos críticos.
+
+
+- Metadado de Espelhos Fascinantes: preenchido o campo material específico (fragmento de espelho).

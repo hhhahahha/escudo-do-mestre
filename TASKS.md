@@ -823,3 +823,6 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions específicas ao workflow de auditoria.
 - [ ] Confirmar CI Android do lote 3.
 - [ ] Testar as entradas no aplicativo.
+
+
+- [x] Preencher no campo próprio o componente material de Espelhos Fascinantes: fragmento de espelho.

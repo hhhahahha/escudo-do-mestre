@@ -1701,6 +1701,7 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         mechanics = mechanics ?: "Uma criatura faz um teste de resistência de Inteligência. Em falha, sofre dano psíquico e fica com Desvantagem em todos os testes de d20 por 1 minuto. A criatura pode repetir o teste de resistência ao final de cada um dos turnos dela; enquanto estiver sob o efeito, faz essa tentativa com Desvantagem."
     )
     "supp-au-entrancingmirrors" -> copy(
+        components = "V, S, M (um fragmento de espelho)",
         areaOfEffect = "Até três criaturas que você possa ver no alcance",
         damageOrHealing = "7d6 de dano psíquico",
         savingThrow = "Inteligência; falha: dano total e condição Atordoado; sucesso: metade do dano",

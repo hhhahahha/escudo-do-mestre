@@ -1667,3 +1667,8 @@ O commit posterior a essa execução será somente documental: as alterações d
 - [ ] Testes funcionais de busca e exibição no aplicativo.
 
 **Fontes de verificação:** [D&D Beyond — Arcana Unleashed: magias de alto círculo](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [Arcana Unleashed — lista e níveis de magia](https://dnd2024.wikidot.com/spell:au); [Entrancing Mirrors](https://dnd2024.wikidot.com/spell:entrancing-mirrors); [Iron Body](https://dnd2024.wikidot.com/spell:iron-body); [Lightning Ring](https://dnd2024.wikidot.com/spell:lightning-ring); [Moment of Prescience](https://d20hero.online/2024/spells/moment-of-prescience/); [Holy Star of Mystra](https://dnd2024.wikidot.com/spell:holy-star-of-mystra).
+
+
+### Correção de metadado material — Espelhos Fascinantes
+
+A conferência da ficha original confirmou que o componente material é um fragmento de espelho. O campo `components` foi preenchido explicitamente; antes disso, a regra estava descrita na mecânica mas não aparecia no campo próprio. A assertion da CI cobre o componente.
