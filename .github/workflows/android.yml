@@ -212,8 +212,8 @@ jobs:
           grep -Fq 'O alvo recupera 4d8 + 15 Pontos de Vida' "$SPELLS" || { echo "::error::Cura inicial de Regenerate 2014 ausente"; exit 1; }
           grep -Fq 'recupera 1 Ponto de Vida no início de cada turno' "$SPELLS" || { echo "::error::Cura recorrente de Regenerate 2014 ausente"; exit 1; }
           grep -Fq 'Partes do corpo decepadas' "$SPELLS" || { echo "::error::Regeneração de partes do corpo em Regenerate ausente"; exit 1; }
-          grep -Fq 'A magia inclui elementos audíveis, visuais, táteis e olfativos' "$SPELLS" || { echo "::error::Elementos sensoriais de Mirage Arcane 2014 ausentes"; exit 1; }
-          grep -Fq 'criaturas com Visão da Verdade enxergam a forma real do terreno' "$SPELLS" || { echo "::error::Interação de Truesight com Mirage Arcane 2014 ausente"; exit 1; }
+          grep -Fq 'parecer, soar, cheirar e até parecer ao tato outro tipo de terreno' "$SPELLS" || { echo "::error::Elementos sensoriais de Mirage Arcane 2014 ausentes"; exit 1; }
+          grep -Fq 'Visão da Verdade revela o terreno real, mas os demais elementos da ilusão continuam presentes e podem ser tocados' "$SPELLS" || { echo "::error::Interação de Truesight com Mirage Arcane 2014 ausente"; exit 1; }
           grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
           grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
           grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
