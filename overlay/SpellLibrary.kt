@@ -2461,6 +2461,18 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Use o nível do espaço usado para a magia no lugar do nível da magia em todos os valores do bloco de estatísticas do Homúnculo Servo."
     )
 
+
+    // Plane Shift 2014 — retain the involuntary banishment option removed in 2024.
+    "5e-mudanca-plano", "5e-viagem-planar" -> copy(
+        name = "Transição Planar",
+        englishName = "Plane Shift",
+        components = "V, S, M (haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico)",
+        description = "Você e até oito criaturas voluntárias que deem as mãos em círculo são transportados para outro plano. Você também pode banir uma criatura involuntária para um plano escolhido.",
+        areaOfEffect = "Você e até oito criaturas voluntárias em círculo; ou uma criatura involuntária ao alcance de toque.",
+        attack = "Ataque mágico corpo a corpo contra uma criatura involuntária.",
+        savingThrow = "Carisma: após ser atingida pelo ataque mágico, a criatura involuntária faz o teste; em falha, é enviada a um local aleatório no plano escolhido.",
+        mechanics = "Para viajar voluntariamente, você e até oito criaturas voluntárias devem dar as mãos formando um círculo. Escolha outro plano e indique o destino em termos gerais; o Mestre determina o ponto de chegada em ou próximo ao local indicado. Alternativamente, se conhecer a sequência de sigilos de um Círculo de Teletransporte em outro plano, pode chegar diretamente a esse círculo. Se ele não comportar todas as criaturas, elas aparecem nos espaços desocupados mais próximos. Para banir uma criatura involuntária, escolha uma criatura ao alcance de toque e faça um ataque mágico corpo a corpo. Em um acerto, o alvo faz um teste de resistência de Carisma; em falha, é transportado para um local aleatório no plano de existência que você especificou e precisa encontrar por conta própria um meio de retornar ao seu plano atual."
+    )
     else -> this
 }
 
