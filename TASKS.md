@@ -1498,3 +1498,15 @@ A contagem anterior de 35 entradas ficou desatualizada após duas inclusões pos
 - +1 `55-palavra-de-poder-fortificar`, adicionada dinamicamente pela `level7Rules2024SpellBatch` a partir do *Player's Handbook* 2024.
 
 A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-inverter-gravidade` e é consolidada com a declaração já existente; não representa uma magia adicional. As versões 2014 não entram nesta contagem da biblioteca 5.5e.
+
+
+## Auditoria individual — 9º círculo 2014 e suplementos (11 de dezembro de 2026)
+
+- [x] Revisar individualmente as 15 magias distintas de 9º círculo do *Player's Handbook* (2014): Projeção Astral, Sexto Sentido, Portal, Aprisionamento, Cura Completa em Massa, Chuva de Meteoros, Palavra de Poder: Matar, Muralha Prismática, Alterar Forma, Tempestade da Vingança, Parar o Tempo, Polimorfia Verdadeira, Ressurreição Verdadeira, Encarnação Fantasmagórica e Desejo.
+- [x] Tratar `5e-enxame-meteoros` como alias da mesma magia de `5e-chuva-meteoros`, sem contar duas fichas.
+- [x] Corrigir detalhes individuais de PHB: escola Evocação em Cura Completa em Massa; Bruxo como classe de Aprisionamento; componente por Dado de Vida e cinco modalidades de Aprisionamento; colocação prévia do diadema em Alterar Forma; água benta em Ressurreição Verdadeira; repetição do teste de Encarnação Fantasmagórica no fim do turno; e regras completas de Muralha Prismática.
+- [x] Cotejar separadamente os seis registros suplementares de 9º círculo: três de *Xanathar's Guide to Everything* (Invulnerabilidade, Metamorfose em Massa e Grito Psíquico), um de *Tasha's Cauldron of Everything* (Lâmina do Desastre) e dois de *Explorer's Guide to Wildemount* (Vazio Voraz e Devastação Temporal).
+- [x] Corrigir a chave de deduplicação para preservar edições `5e`/`55` separadas e registros `supp-` por livro de origem.
+- [x] Adicionar assertions de regressão para escopo de edição/fonte e para as fichas de 9º círculo revisadas.
+- [ ] Confirmar a CI Android completa do head desta rodada, incluindo auditoria estática, compilação, assinatura e empacotamento.
+- [ ] Continuar o cotejo individual dos demais suplementos e variantes ainda sem revisão. A biblioteca permanece aberta; esta rodada não representa conclusão do projeto.
