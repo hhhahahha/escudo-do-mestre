@@ -559,3 +559,14 @@ Duas fichas 2014 receberam correções mecânicas após comparação com fontes 
 As assertions CI correspondentes foram adicionadas. A execução #983 (run `48784832055`), iniciada para as correções de Regeneração, passou pela auditoria estática, preparo de assinatura e Gradle; no último estado consultado, a construção do APK estava em andamento. A execução #991 (run `48785003127`), disparada após as assertions para Mansão Magnífica, foi iniciada e ainda está no início do fluxo. Não declarar o head final validado até a conclusão da compilação, verificação de assinatura, empacotamento e salvamento dos artefatos.
 
 As correções anteriores de Dedo da Morte 2014 e as assertions de cobertura por classe do 7º círculo foram validadas com sucesso em #973 e #957, respectivamente. Nenhum desses resultados substitui o build das correções posteriores de Regeneração e Mansão Magnífica.
+
+
+## Resultado de CI e novas fichas corrigidas — 11 de dezembro de 2026
+
+A execução Android **#983** (run `48784832055`) concluiu com sucesso para a correção de Regeneração 2014: auditoria estática, compilação do APK assinado, verificação da assinatura, empacotamento e salvamento dos artefatos passaram.
+
+Na sequência, a ficha 2014 de Mansão Magnífica recebeu o componente do SRD 5.1 (portal de marfim, mármore polido e colher de prata, cada item de pelo menos 5 PO) e regras completas para entrada, planta, mobília, banquete, criados e expulsão de objetos. O workflow **#991** (run `48785003127`) foi disparado para essa alteração e está na etapa de construção do APK no último estado consultado.
+
+A ficha 2014 de Símbolo foi ampliada com detecção por Investigação, limites e quebra do glifo se o objeto for deslocado, gatilhos de superfície/objeto, filtros por criatura/senha e os oito efeitos com salvaguardas/durações. A ficha 2024 permanece separada com seis opções e detecção por Percepção. O workflow **#1001** (run `48785199641`) está em execução para as assertions desta rodada; a conclusão da auditoria estática, build, assinatura e empacotamento ainda precisa ser observada.
+
+Os resultados #983, #991 e #1001 validam commits e conjuntos de alterações diferentes; não tratar o sucesso de #983 como validação da Mansão Magnífica ou de Símbolo.
