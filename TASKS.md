@@ -1545,3 +1545,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Manter fontes, componentes e classes específicas em cada ficha: Abi-Dalzim (Feiticeiro/Mago), Dragão Ilusório (Mago), Escuridão Enlouquecedora (Bruxo/Mago) e Fortaleza Imponente (Mago).
 - [x] Conferir os componentes específicos: esponja para Abi-Dalzim, piche e mercúrio para Escuridão Enlouquecedora e diamante de 500 PO consumido para Fortaleza Imponente.
 - [ ] Continuar a auditoria dos demais livros e entradas suplementares, reconciliando cada reimpressão por ID e origem antes de deduplicar.
+
+
+## Cotejo individual — D&D Beyond Drops 2026 (11 de dezembro de 2026)
+
+- [x] Maio/2026: Buzzing Bee, Insidious Rhythm, Leomund's Lamentable Belaborment e Sticks to Snakes.
+- [x] Junho/2026: Searing Orb e Tortoise Shell; Tortoise Shell incorpora a errata de agosto.
+- [x] Setembro/2026: Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear.
+- [x] Maio/agosto/2026: Astral Flood, incorporando a correção de agosto para os efeitos adicionais da salvaguarda e para o alcance da condição Cego.
+- [x] Dezembro/2026: Bolster from Death, Chilling Fog e Conjure Vermin.
+- [x] Criar overrides individuais para as 14 entradas que anteriormente só tinham descrição resumida na lista-base; preservar mês de publicação e fonte em cada ficha.
+- [ ] Revalidar todas as erratas futuras dos Drops, inclusive mudanças publicadas depois desta rodada.
+- [ ] Continuar o cotejo individual de suplementos fora dos Drops e separar as reimpressões EEPC/XGE restantes. A varredura identificou 33 casos XGE com a origem sobrescrita para EEPC; Abi-Dalzim foi separado nesta rodada, restam 32 entradas para verificação individual.
+- [ ] Continuar as revisões individuais de fontes e círculos restantes; biblioteca permanece aberta.
