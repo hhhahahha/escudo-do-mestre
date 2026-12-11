@@ -1672,3 +1672,43 @@ O commit posterior a essa execução será somente documental: as alterações d
 ### Correção de metadado material — Espelhos Fascinantes
 
 A conferência da ficha original confirmou que o componente material é um fragmento de espelho. O campo `components` foi preenchido explicitamente; antes disso, a regra estava descrita na mecânica mas não aparecia no campo próprio. A assertion da CI cobre o componente.
+
+
+
+## Revisão mecânica — 8º círculo 2024, lote 4: rechecagem individual do PHB
+
+**Escopo:** reabertura individual das 18 magias do *Player's Handbook* 2024, incluindo as fichas que os lotes anteriores haviam classificado como conferidas sem alteração. As entradas 2014 foram mantidas intactas.
+
+### Resultado por ficha
+
+| Magia | Resultado da rechecagem |
+|---|---|
+| Formas Animais | Regras de transformação, estatísticas preservadas, equipamento, PV temporários e término conferidos. |
+| Campo Antimagia | **Corrigido:** acrescentada a supressão das propriedades mágicas de itens mágicos dentro da emanação e sobre qualquer coisa nela. |
+| Antipatia/Simpatia | Alvo, tipo de criatura, raio de 36 m, salvaguarda, movimento obrigatório, repetição e imunidade temporária conferidos. |
+| Suplício (Befuddlement) | Dois IDs 2024 continuam unificados; dano, impedimento de conjurar/usar Ação Mágica e repetição a cada 30 dias conferidos. |
+| Clone | Amostra de carne, recipiente, maturação de 120 dias, transferência de alma e corpo original conferidos. |
+| Controlar o Clima | **Corrigido:** incluídas as tabelas de estágios de precipitação, temperatura e vento, a mudança de apenas um estágio por vez e a opção de mudar a direção do vento. |
+| Semiplano | Tamanho da sala, porta, destino de criaturas/objetos e conexões com semiplanos conferidos. |
+| Dominar Monstro | Salvaguarda inicial, vantagem situacional, repetição após dano, elo telepático, comandos e reação conferidos. |
+| Terremoto | Área, terreno difícil, fissuras, testes, dano estrutural e desabamento conferidos. |
+| Loquacidade | Substituição do d20 por 15 em testes de Carisma e proteção contra detecção de mentiras conferidas. |
+| Aura Sagrada | **Ajuste de estrutura:** salvaguarda de Constituição agora também consta no campo próprio, além da explicação mecânica. |
+| Nuvem Incendiária | Dano, obscurecimento, movimento, vento e limite de uma salvaguarda por criatura por turno conferidos. |
+| Labirinto | Ação Estudar, teste de Inteligência (Investigação) CD 20 e retorno ao espaço de origem conferidos. |
+| Limpar a Mente | Imunidades e proteção contra leitura, detecção, observação remota e controle mental conferidas. |
+| Palavra de Poder: Atordoar | Limite de 150 PV, efeito alternativo sobre deslocamento e repetição da salvaguarda conferidos. |
+| Explosão Solar | Componente, raio, dano radiante, cegueira e interação com Escuridão mágica conferidos. |
+| Telepatia | Criatura voluntária familiar, limite planar, mensagens sensoriais e reconhecimento do interlocutor conferidos. |
+| Tsunami | Alcance, duração, parede de água, dano decrescente, deslocamento e testes de Força conferidos. |
+
+### Resultado e proteção
+
+- [x] Rechecadas individualmente as 18 magias do PHB 2024 de 8º círculo.
+- [x] Rechecadas as seis entradas suplementares 2024 de 8º círculo já cadastradas: Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência, Dragão Ilusório e Estrela Sagrada de Mystra.
+- [x] Preservadas as variantes 2014 de XGE/EGW; *Tree of Life* continua classificada como conteúdo de World of Warcraft, não como magia oficial de D&D.
+- [x] Incluídas assertions de CI para as regras adicionais de Campo Antimagia e Controlar o Clima, o campo de salvaguarda de Aura Sagrada e verificações de regressão para Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária.
+- [ ] Confirmar a nova execução de CI Android.
+- [ ] Testar busca, abertura e exibição das fichas no aplicativo.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024: descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions). A conferência suplementar permanece documentada com as fontes de cada obra no lote 3 acima.
