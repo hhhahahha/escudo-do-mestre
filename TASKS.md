@@ -728,7 +728,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [ ] Confirmar auditoria estática e build Android no novo head.
 - [ ] Prosseguir com revisão editorial das 35 magias filtradas no 7º círculo da tela 5.5e, validando descrição, classes, componentes, efeitos e exceções por fonte. Não alterar fichas de outras fontes sem verificação.
 - [x] Primeira conferência da sequência: Regeneração 5.5e está alinhada às Basic Rules 2024 (4d8 + 15 PV iniciais, 1 PV no início de cada turno e regeneração das partes decepadas após 2 minutos).
-- [ ] Próxima ficha da sequência: Ressurreição 5.5e; conferir diferenças de texto da edição 2024 e revisar a regra da alma antes de alterar.
+- [x] Conferir e corrigir Ressurreição 5.5e: remover o requisito de alma livre e disposta, ausente nas Basic Rules 2024; manter o limite de 100 anos, exclusão de morte por velhice/Morto-vivo, retorno com PV completos, penalidade de –4 em Testes de D20 e desgaste do conjurador quando o alvo está morto há 365 dias ou mais.
 
 Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Prismatic Spray, linhas 4482–4505).
 
@@ -775,11 +775,13 @@ Fonte oficial: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions 
 - [x] Completar **Recompor o Destino**: Reação ao fracasso em Teste de D20, nova rolagem com Vantagem e 6d10 PV temporários se houver sucesso.
 - [x] Completar **Fixar**: deslocamento forçado em direção ao conjurador, dano no fim do turno a 1,5 m, Ataques de Oportunidade, salvaguarda antes de entrar em terreno nocivo, alvos adicionais e progressão.
 - [x] Conferir que as fichas de Sonho do Véu Azul, Vínculo Essencial, Transformação Dracônica, Criar Magen, Sinostodweômero de Simbul e Void Star já possuem regras detalhadas na camada de complementos.
-- [ ] Conferir a origem e a ficha completa de **Devastação (Lay Waste)**, importada de World of Warcraft; não inferir regras nem tratá-la como magia oficial de D&D sem confirmar a fonte.
-- [ ] Concluir a conferência de classe, componentes e texto de Sinostodweômero de Simbul com a referência do livro *Forgotten Realms: Heroes of Faerûn*.
+- [x] Conferir **Devastação (Lay Waste)**: a entrada pertence ao catálogo customizado *D&D: World of Warcraft Gameplay Expansion* e já possui mecânica explícita (linha de 36 m × 3 m, 12d6 de fogo, salvaguarda de Destreza e teleporte ao fim da linha). Mantê-la identificada como adaptação de terceiros, não como magia padrão/oficial de D&D.
+- [x] Conferir **Sinostodweômero de Simbul** com a referência de *Forgotten Realms: Heroes of Faerûn*: lista de classes Feiticeiro/Mago e mecânica de gastar Dados de Vida não gastos conforme o nível do espaço de magia, já registradas na camada de complementos.
 - [ ] Executar auditoria estática e build Android no head atual, incluindo assinatura e empacotamento do APK.
 - [ ] Encerrar os itens restantes de 7º círculo 5.5e antes de iniciar a auditoria do 8º círculo.
 
 Referências consultadas: D&D Beyond, “Master the Weave: 12 New High-Level Spells from Arcana Unleashed” (29/07/2026); fichas de Arcana Unleashed para Fractured Awareness, Power Word Pain, Reweave Fate e Transfix; fichas de Xanathar's Guide to Everything para Crown of Stars, Power Word Pain, Temple of the Gods e Whirlwind.
 
-**Estado do código:** as alterações foram gravadas nos commits `3561d8b` e `763f7a4` da branch `validation/supplement-audit-current-2026-12-09`. O workflow Android #834 foi iniciado para o commit de código mais recente; a validação só deve ser marcada como concluída depois do resultado final do workflow no head, incluindo a atualização desta documentação.
+- [x] Corrigir Ressurreição 5.5e conforme as Basic Rules 2024, removendo o requisito de alma livre/disposta que não consta nessa versão.
+
+**Estado do código:** os lotes suplementares foram gravados nos commits `3561d8b` e `763f7a4`; Ressurreição 5.5e foi corrigida no commit `24412da`, na branch `validation/supplement-audit-current-2026-12-09`. O workflow #834 validava o commit anterior; é necessário aguardar o resultado do workflow iniciado para o novo head e conferir a auditoria estática, assinatura e APK antes de marcar a validação como concluída.
