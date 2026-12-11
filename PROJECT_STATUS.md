@@ -485,3 +485,10 @@ O workflow Android ganhou assertions específicas para as definições de famili
 A ficha `5e-miragem-arcana` recebeu a restrição de que o formato geral do terreno permanece o mesmo, omitida no resumo anterior. A ficha `55-miragem-arcana` continua independente e sem essa restrição, pois a versão 2024 não contém a cláusula de 2014. O workflow ganhou assertions para assegurar que a limitação não desapareça do registro 2014 e que a ficha 2024 continue com um override próprio.
 
 Alteração registrada na branch de auditoria. O build Android do novo head ainda precisa concluir auditoria, compilação, assinatura e empacotamento.
+
+
+## Revisão do 7º círculo — Teletransporte 2014 (11 de dezembro de 2026)
+
+A ficha `5e-teletransporte` agora contém a tabela de familiaridade da edição 2014 e os detalhes de destino: objeto associado, muito familiar, visto casualmente, visto uma vez, descrição e destino falso. O objeto deve caber em um cubo de 3 m. O desvio usa 1d10 × 1d10 por cento da distância pretendida e direção aleatória em 1d8; o contratempo causa 3d10 de força por criatura/objeto e repete a rolagem. A ficha `55-teletransporte` mantém seus dados de 2024, incluindo objetos Grandes ou menores e desvio de 2d12 milhas.
+
+O workflow Android recebeu assertions para proteger os dados 2014. A validação do novo head depende da conclusão da CI.
