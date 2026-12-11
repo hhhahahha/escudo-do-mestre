@@ -187,7 +187,7 @@ jobs:
           grep -Fq 'Os restos mortais da criatura original, se houver, tornam-se inertes e não podem ser revividos' "$SPELLS" || { echo "::error::Regra do corpo original em Clone 2024 ausente"; exit 1; }
           grep -Fq 'Cada nova condição leva 1d4 × 10 minutos para entrar em vigor' "$SPELLS" || { echo "::error::Tempo de mudança climática de Controlar o Clima 2024 ausente"; exit 1; }
           grep -Fq 'ela termina antecipadamente se entrar em um recinto fechado' "$SPELLS" || { echo "::error::Restrição de ambiente interno de Controlar o Clima ausente"; exit 1; }
-          grep -Fq 'nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Proteção contra magia de informação em Limpar a Mente ausente"; exit 1; }
+          grep -Fq 'Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Proteção contra magia de informação em Limpar a Mente ausente"; exit 1; }
           grep -Fq 'observá-lo remotamente ou controlar sua mente' "$SPELLS" || { echo "::error::Proteção contra observação e controle mental de Limpar a Mente ausente"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"

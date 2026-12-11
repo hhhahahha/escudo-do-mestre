@@ -779,3 +779,7 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 
 - [x] Corrigir as duas assertions de texto que falharam por capitalização (Clone e Controlar o Clima).
 - [ ] Reexecutar CI Android completa para o lote 1 de 8º círculo 2024.
+
+
+- [x] Ajustar a assertion de Limpar a Mente à capitalização exata da ficha.
+- [ ] Reexecutar CI Android do lote 1 de 8º círculo 2024 após a última correção de teste.

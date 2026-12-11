@@ -488,3 +488,6 @@ A auditoria mecânica do 7º círculo 2024 está coberta pelos lotes 2–6 e val
 ### CI do lote 1 — correção de assertions (11 de dezembro de 2026)
 
 A execução #1153 falhou na etapa de auditoria estática antes da compilação do APK. A causa foi estritamente textual: duas assertions de Clone e Controlar o Clima esperavam as frases sem a letra inicial maiúscula, embora o catálogo estivesse correto. As assertions foram alinhadas à capitalização efetiva. A regra mecânica das seis fichas não foi alterada. A nova CI ainda precisa passar pela auditoria estática, build, assinatura e empacotamento.
+
+
+A execução #1154 falhou ainda na auditoria estática por uma terceira divergência de capitalização em uma assertion de Limpar a Mente. A ficha está com o efeito presente; somente o texto esperado do teste foi corrigido. É necessário revalidar a auditoria, build e artefatos em nova execução.

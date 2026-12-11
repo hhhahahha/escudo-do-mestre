@@ -1586,3 +1586,6 @@ As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Ev
 ### Ajuste da CI do lote 1 — 8º círculo 2024
 
 A execução #1153 parou na auditoria estática porque duas assertions de texto de Clone e Controlar o Clima não respeitavam a capitalização inicial das frases no catálogo. As regras mecânicas não foram alteradas nesta correção; somente as strings esperadas dos testes foram alinhadas ao conteúdo efetivo. A nova execução deve validar novamente todas as assertions antes de compilar o APK.
+
+
+A execução #1154 ainda parou na auditoria estática, agora por uma terceira assertion que procurava a frase de Limpar a Mente com inicial minúscula. O catálogo contém o efeito completo; a verificação foi alinhada à capitalização efetiva do texto. Nenhuma regra foi modificada neste ajuste.
