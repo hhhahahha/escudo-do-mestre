@@ -808,3 +808,16 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Spell Descriptions”, entradas d
 Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** ficha atualizada no commit `8f119b0`. O workflow Android #846 foi iniciado para esse commit; o workflow #842 ainda estava construindo o APK da alteração imediatamente anterior quando esta nota foi escrita.
+
+## Inclusão de magia ausente — Palavra de Poder: Fortificar (11 de dezembro de 2026)
+
+- [x] Cruzar as listas de magias de 7º círculo das classes com o catálogo 5.5e e identificar **Power Word Fortify**, do *Player's Handbook* 2024, como entrada ausente.
+- [x] Incluir **Palavra de Poder: Fortificar** no catálogo 5.5e com círculo 7, Encantamento, Bardo/Clérigo, ação, alcance de 18 m, componente verbal e duração instantânea.
+- [x] Registrar o efeito completo: até seis criaturas visíveis recebem um total de 120 PV temporários, dividido livremente entre os alvos.
+- [x] Identificar a origem corretamente como *Player's Handbook* (2024), p. 306, sem atribuir ao SRD.
+- [ ] Continuar a comparação das listas de classe e fichas do 7º círculo; manter o círculo em auditoria até concluir os registros restantes.
+- [ ] Confirmar auditoria estática, compilação, assinatura e empacotamento no workflow do head mais recente.
+
+Referências: D&D 2024 *Player's Handbook*, p. 306; lista de magias de 7º círculo do Bardo nas Basic Rules 2024; registro de Power Word Fortify em *Player's Handbook* (2024).
+
+**Estado do código:** inclusão gravada no commit `af7b4d4`; o workflow Android #850 foi iniciado para esse commit. A validação desse head ainda está em andamento.
