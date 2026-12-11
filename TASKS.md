@@ -733,3 +733,23 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Prismatic Spray, linhas 4482–4505).
 
 **Próxima etapa iniciada:** auditoria editorial das magias de 7º círculo da biblioteca 5.5e. A primeira correção foi Rajada Prismática; as outras fichas continuam pendentes de conferência individual.
+## Rodada editorial em lote — 7º círculo 5.5e (11 de dezembro de 2026)
+
+- [x] Completar a segunda rodada de revisão em lote das magias 5.5e de 7º círculo, sem alterar as fichas 2014 correspondentes.
+- [x] Corrigir Conjurar Celestial: aplicar cura/dano somente às criaturas visíveis no cilindro na conjuração; remover gatilhos de entrada/turnos e progressão superior que não constam nas Basic Rules 2024.
+- [x] Completar Dedo da Morte: dano de 7d8 + 30 e transformação do Humanoide morto em Zumbi no início do próximo turno, obedecendo ordens verbais.
+- [x] Completar Jaula de Força: Concentração até 1 hora e teste de Carisma apenas para tentativa de fuga por teletransporte/viagem planar.
+- [x] Completar Palavra Sagrada e Símbolo com faixas de PV, condições, duração, gatilhos e salvaguardas.
+- [x] Corrigir a descrição e área de Miragem Arcana.
+- [x] Corrigir a progressão de Eterealidade: até três criaturas voluntárias no total por nível de espaço acima do 7º, contando o conjurador.
+- [x] Completar a tabela de resultados de Teleporte, incluindo Contratempo (3d10 de força), Área Semelhante, Fora do Alvo e No Alvo.
+- [x] Completar Bola de Fogo Adiável com acúmulo por turno, interação com a esfera e progressão de dano-base em espaços superiores.
+- [x] Atualizar Espada de Mordenkainen 2024 para 4d12 + modificador de conjuração, alcance de 27 m, componente de 250 PO, ação bônus para mover e atacar e sem Concentração.
+- [x] Adicionar Inverter a Gravidade 2024 (ID 55-inverter-gravidade), ausente na biblioteca 5.5e, com cilindro, salvaguarda e retorno da queda.
+- [ ] Executar auditoria estática, conferir IDs e revisar o diff antes de considerar esta rodada validada.
+- [ ] Confirmar compilação Android, assinatura do APK e empacotamento do projeto-fonte no workflow da nova revisão.
+- [ ] Prosseguir com as demais magias do 7º círculo, priorizando as entradas suplementares cujos metadados e regras contextualizadas ainda precisam de cotejo individual.
+
+Fonte oficial usada para a revisão das regras básicas de 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial, Divine Word, Finger of Death, Forcecage, Mirage Arcane, Mordenkainen's Sword, Plane Shift, Prismatic Spray, Regenerate, Resurrection, Reverse Gravity, Sequester, Simulacrum, Symbol, Teleport e Etherealness).
+
+Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e. A validação do novo head ainda está pendente; o build #813 confirmou o commit anterior, não esta rodada.
