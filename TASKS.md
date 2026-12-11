@@ -1007,3 +1007,19 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Divine Word”, https://www.dndbe
 Fonte de referência: D&D Beyond, ficha individual “Mordenkainen's Sword” (Player's Handbook 2024), https://www.dndbeyond.com/spells/2619118-mordenkainens-sword. A página resumida das Basic Rules 2024 omite o marcador de Concentração na linha de duração; a ficha individual o identifica explicitamente.
 
 **Estado do código:** correção gravada no commit `847a338`; assertion CI no commit `b2078fd`. O APK do head atualizado ainda está pendente.
+
+
+## Conferência de cobertura por classe — magias básicas de 7º círculo 2024 (11 de dezembro de 2026)
+
+- [x] Comparar a lista oficial de 7º círculo de Bardo, Clérigo, Druida, Feiticeiro, Bruxo e Mago com os registros 5.5e da biblioteca.
+- [x] Confirmar que **Símbolo** inclui Druida na ficha `55-simbolo`; a cobertura já estava correta, sem necessidade de alterar a magia.
+- [x] Confirmar a presença de **Palavra de Poder: Fortificar** (`55-palavra-de-poder-fortificar`) com Bardo e Clérigo, como adição do *Player's Handbook* 2024.
+- [x] Confirmar os demais mapeamentos das listas básicas e preservar as diferenças de edição nos registros 2014.
+- [x] Adicionar assertions CI para impedir a remoção de Druida de Símbolo 2024 e para proteger a presença de Palavra de Poder: Fortificar.
+- [ ] Concluir a auditoria editorial restante de 7º círculo e validar o head final em CI Android.
+
+**Resultado:** nenhuma magia básica de 7º círculo ausente foi identificada nesta comparação de listas. As listas oficiais consultadas apresentam 12 entradas de Bardo, 8 de Clérigo, 6 de Druida, 8 de Feiticeiro, 4 de Bruxo e 13 de Mago; as listas de classe incluem Mordenkainen's Sword para Bardo/Mago, Forcecage para Bardo/Bruxo/Mago, e Symbol para Bardo/Clérigo/Druida/Mago. A cobertura de classes de Palavra de Poder: Fortificar foi conferida separadamente na ficha do PHB 2024.
+
+Fontes oficiais: D&D Beyond Basic Rules 2024, “Character Classes” (listas de magias de 7º círculo das seis classes), https://www.dndbeyond.com/sources/dnd/br-2024/character-classes; *Player's Handbook* 2024, p. 306, “Power Word Fortify”.
+
+**Estado do código:** nenhuma ficha teve classe corrigida; assertions de cobertura gravadas no commit `e6a0609`. Build Android atualizado ainda pendente.
