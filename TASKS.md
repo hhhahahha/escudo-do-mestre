@@ -829,8 +829,19 @@ Referências: D&D 2024 *Player's Handbook*, p. 306; lista de magias de 7º círc
 - [x] Remover a substituição anterior que apagava `higherLevels`.
 - [x] Corrigir a regra para até três criaturas voluntárias por nível do espaço acima do 7º, **incluindo o conjurador**, todas a até 3 m dele no momento da conjuração.
 - [x] Corrigir a redação da ficha básica e do complemento de regras para que ambos apresentem o mesmo limite e não contem três alvos adicionais além do conjurador.
-- [ ] Validar o commit atual no workflow #858 antes de marcar a compilação e a assinatura como concluídas.
+- [ ] Validar o código mais recente no workflow #862 (inclui Eterealidade e Templo dos Deuses) antes de marcar a compilação e a assinatura como concluídas.
 
 Fonte oficial: D&D Beyond Basic Rules 2024, “Etherealness”, seção “Using a Higher-Level Spell Slot”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** correção gravada no commit `4f6b637`. O workflow #858 foi criado para esse commit e estava na fila no momento do registro. O workflow #850 concluiu com sucesso, mas validou um commit anterior a esta correção.
+
+## Revisão complementar — Templo dos Deuses (11 de dezembro de 2026)
+
+- [x] Completar os detalhes do interior que faltavam na ficha: espaço aberto com ídolo ou altar, escolha entre Luz Plena ou Penumbra, aroma de incenso queimando e temperatura amena.
+- [x] Registrar a dedicação do templo à divindade, panteão ou filosofia representada pelo símbolo sagrado usado como componente.
+- [x] Preservar os efeitos já conferidos: controle da porta, tipos de criaturas repelidos, salvaguarda de Carisma, penalidade de 1d4, bloqueio contra Adivinhação, cura adicional, força opaca que se estende ao Etéreo, exceções de Dissipar Magia/Campo Antimagia e destruição por Desintegrar.
+- [ ] Confirmar o build e a assinatura no workflow #862, disparado pelo commit `9444316`.
+
+Referência da ficha: *Xanathar's Guide to Everything*, “Temple of the Gods”, p. 167; texto conferido em referência integral da magia.
+
+**Estado do código:** correção gravada no commit `9444316`. O workflow #862 está em execução para o código que inclui esta alteração, a correção de Aura de Evasão e a progressão correta de Eterealidade.
