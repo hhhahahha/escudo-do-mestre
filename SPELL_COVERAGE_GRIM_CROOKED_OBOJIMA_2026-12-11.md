@@ -191,3 +191,10 @@ Fontes oficiais:
 A pesquisa oficial melhorou a confirmação de contagem e de alguns metadados, mas ainda não expõe classes e regras completas suficientes para cadastrar com qualidade as 191 fichas. **A `SpellLibrary.kt` permanece sem novos registros destas três fontes nesta rodada.** Não preencher campos mecânicos com valores inferidos, não usar `Unlimited` em lugar de `Special` para `Cursed Cacophony`, não criar o 102º título de Grim Hollow por suposição e não tratar os seis exemplos promocionais de Obojima como fichas completas.
 
 A próxima execução técnica deve importar apenas registros para os quais os campos estruturais e as regras necessárias estejam realmente verificáveis; os demais permanecem como pendências de fonte, sem placeholders.
+
+
+## Errata de implementação — 11 de dezembro de 2026
+
+Uma reinspeção direta do conteúdo integral de `overlay/SpellLibrary.kt` nesta branch corrigiu uma afirmação incorreta do relatório narrativo de pesquisa: **não foram encontrados placeholders, stubs ou registros de Grim Hollow, The Crooked Moon ou Obojima no código**. As buscas por nomes de fonte, prefixos de ID e títulos distintivos dessas três publicações retornaram zero ocorrências, com exceção de `Summon Plant`, que já existe como registro de **Arcana Unleashed** e não deve ser removido nem tratado como a versão de Grim Hollow.
+
+Consequência: **nenhuma magia foi apagada**, porque não havia registros dessas três fontes a remover. Também não foram criados novos registros. As fichas continuam pendentes de acesso às descrições mecânicas completas. As contagens nominais deste documento representam títulos identificados em índices, não fichas importadas. Não converter títulos, metadados parciais ou aliases provisórios em registros jogáveis.
