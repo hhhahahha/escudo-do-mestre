@@ -762,3 +762,24 @@ Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e.
 - [ ] Executar nova auditoria e build Android após esta correção; os workflows #822 e #823 validaram a revisão imediatamente anterior, não este commit.
 
 Fonte oficial: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial e Etherealness).
+
+## Rodada editorial em lote — suplementares de 7º círculo (11 de dezembro de 2026)
+
+- [x] Completar **Coroa Estelar**: sete orbes, ataque mágico à distância como Ação Bônus, 4d12 radiante, luz conforme os orbes restantes e +2 orbes por nível acima do 7º.
+- [x] Completar **Palavra de Poder: Dor** de Xanathar: limite de 100 PV, restrições de movimento e ataques/testes, salvaguarda de Constituição ao conjurar e no fim de cada turno.
+- [x] Completar **Templo dos Deuses**: cubo de 36 m, categorias de criaturas repelidas, salvaguarda de Carisma, penalidade de 1d4, proteção contra Adivinhação, cura adicional e interação com Plano Etéreo/antimagia.
+- [x] Completar **Redemoinho**: cilindro, movimento, dano de 10d6, salvaguardas de Destreza e Força, condição Contido, elevação por turno e teste de escape.
+- [x] Completar **Aura de Evasão** com a emanação e os benefícios exatos às salvaguardas de Destreza.
+- [x] Completar **Percepção Fraturada** com 12d10 psíquico, metade em sucesso e repetição da salvaguarda de Inteligência.
+- [x] Diferenciar **Palavra de Poder: Dor** de Arcana Unleashed da versão de Xanathar: dano de 6d8 de força, condição Enfeitiçado, desperdício da ação sem gastar o espaço e duração de até 1 minuto.
+- [x] Completar **Recompor o Destino**: Reação ao fracasso em Teste de D20, nova rolagem com Vantagem e 6d10 PV temporários se houver sucesso.
+- [x] Completar **Fixar**: deslocamento forçado em direção ao conjurador, dano no fim do turno a 1,5 m, Ataques de Oportunidade, salvaguarda antes de entrar em terreno nocivo, alvos adicionais e progressão.
+- [x] Conferir que as fichas de Sonho do Véu Azul, Vínculo Essencial, Transformação Dracônica, Criar Magen, Sinostodweômero de Simbul e Void Star já possuem regras detalhadas na camada de complementos.
+- [ ] Conferir a origem e a ficha completa de **Devastação (Lay Waste)**, importada de World of Warcraft; não inferir regras nem tratá-la como magia oficial de D&D sem confirmar a fonte.
+- [ ] Concluir a conferência de classe, componentes e texto de Sinostodweômero de Simbul com a referência do livro *Forgotten Realms: Heroes of Faerûn*.
+- [ ] Executar auditoria estática e build Android no head atual, incluindo assinatura e empacotamento do APK.
+- [ ] Encerrar os itens restantes de 7º círculo 5.5e antes de iniciar a auditoria do 8º círculo.
+
+Referências consultadas: D&D Beyond, “Master the Weave: 12 New High-Level Spells from Arcana Unleashed” (29/07/2026); fichas de Arcana Unleashed para Fractured Awareness, Power Word Pain, Reweave Fate e Transfix; fichas de Xanathar's Guide to Everything para Crown of Stars, Power Word Pain, Temple of the Gods e Whirlwind.
+
+**Estado do código:** as alterações foram gravadas nos commits `3561d8b` e `763f7a4` da branch `validation/supplement-audit-current-2026-12-09`. O workflow Android #834 foi iniciado para o commit de código mais recente; a validação só deve ser marcada como concluída depois do resultado final do workflow no head, incluindo a atualização desta documentação.
