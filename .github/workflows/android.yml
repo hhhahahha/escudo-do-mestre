@@ -602,7 +602,7 @@ jobs:
           grep -Fq '"supp-idrotf-createmagen" to "Mago"' "$SPELLS" || { echo "::error::Acesso de classe de Criar Magen deve ser Mago"; exit 1; }
           grep -Fq '"supp-idrotf-createmagen" to "V, S, M (um frasco de mercúrio de 500 PO e um boneco humano em tamanho real, ambos consumidos; uma haste de cristal intrincada de pelo menos 1.500 PO, não consumida)"' "$SPELLS" || { echo "::error::Componentes de Criar Magen incompletos"; exit 1; }
           grep -Fq 'Escolha um Demos Magen, Galvan Magen ou Hypnos Magen' "$SPELLS" || { echo "::error::Escolha dos três tipos de Magen ausente"; exit 1; }
-          grep -Fq 'o máximo de pontos de vida é reduzido em uma quantidade igual ao ND do Magen' "$SPELLS" || { echo "::error::Custo de pontos de vida de Criar Magen ausente"; exit 1; }
+          grep -Fq 'seu máximo de pontos de vida é reduzido em uma quantidade igual ao ND do Magen, com redução mínima de 1 PV' "$SPELLS" || { echo "::error::Custo de pontos de vida de Criar Magen ausente"; exit 1; }
           grep -Fq 'PV 51 (6d8 + 24)' "$SPELLS" || { echo "::error::PV do Demos Magen incorretos"; exit 1; }
           grep -Fq 'PV 68 (8d8 + 32)' "$SPELLS" || { echo "::error::PV do Galvan Magen incorretos"; exit 1; }
           grep -Fq 'PV 34 (4d8 + 16)' "$SPELLS" || { echo "::error::PV do Hypnos Magen incorretos"; exit 1; }
