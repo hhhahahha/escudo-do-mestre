@@ -1783,3 +1783,14 @@ A CI passou a exigir a formulação correta e falhar se a frase antiga reaparece
 Fonte: [D&D Beyond — Basic Rules 2024, Teleport](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** texto corrigido no commit `cc6c59c`; assertion CI no commit `0b8c6f3`; build do head atualizado pendente.
+
+
+## Inventário atualizado do 7º círculo 5.5e — 11 de dezembro de 2026
+
+A lista atual da biblioteca possui **37 magias distintas** de 7º círculo 5.5e. A contagem anterior de 35 correspondia a 38 declarações estáticas `55-`/`supp-` menos três pares duplicados por aliases. Depois foram considerados também `supp-wow-laywaste` (Devastação, do crossover *D&D: World of Warcraft Gameplay Expansion*, não padrão de D&D) e `55-palavra-de-poder-fortificar` (entrada dinâmica do *Player's Handbook* 2024), acrescentando duas magias. A segunda declaração de `55-inverter-gravidade` é consolidada com o mesmo ID/identidade e não é contada novamente.
+
+Os aliases que reduzem três declarações estáticas são: Bola de Fogo Adiável/Retardada; Dedo da Morte; Gaiola/Jaula de Força. As edições 2014 não estão incluídas na contagem 5.5e.
+
+### Conferência de fichas suplementares já completas
+
+A reabertura da função `withCompletedSupplementMechanics` confirmou que Sonho do Véu Azul (TCE), Vínculo Essencial (EGW), Transformação Dracônica (FTD) e Criar Magen (IDRotF) já possuem overrides mecânicos individualizados, componentes específicos e, no caso de Criar Magen, os três blocos de estatísticas. Não foram adicionados overrides redundantes nem alterados esses registros nesta rodada. As fichas de Coroa Estelar, Palavra de Poder: Dor (XGE), Templo dos Deuses e Redemoinho também já possuem overrides completos.
