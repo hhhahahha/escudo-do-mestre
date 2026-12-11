@@ -180,6 +180,14 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq 'três falhas fazem a criatura virar pedra permanentemente' "$SPELLS" || { echo "::error::Petrificação de Prismatic Spray 2014 ausente"; exit 1; }
+          grep -Fq 'um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Banimento aleatório de Plane Shift 2014 ausente"; exit 1; }
+          grep -Fq 'o espaço que ocupa naquele momento' "$SPELLS" || { echo "::error::Retorno ao espaço correspondente de Etherealness 2014 ausente"; exit 1; }
+          grep -Fq 'Discórdia (Constituição; em falha' "$SPELLS" || { echo "::error::Salvaguarda de Discord 2014 incorreta ou ausente"; exit 1; }
+          grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Regra de desvio de Teleport 2014 ausente"; exit 1; }
+          grep -Fq 'Qualquer dano também encerra o efeito' "$SPELLS" || { echo "::error::Encerramento por dano de Sequester 2014 ausente"; exit 1; }
+          grep -Fq 'ser do tipo Constructo, possuir metade do máximo de PV' "$SPELLS" || { echo "::error::Simulacrum 2014 sem tipo Constructo ou metade dos PV"; exit 1; }
+          grep -Fq '20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limite de morte de Divine Word 2014 ausente"; exit 1; }
           grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
           grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
           grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
