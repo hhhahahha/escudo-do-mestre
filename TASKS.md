@@ -686,3 +686,14 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Separar a versão WoW de *Mass Polymorph* da ficha XGE de *Metamorfose em Massa*.
 - [x] Validar 69 IDs distintos, sem repetição, dentro de 1.022 declarações de catálogo.
 - [ ] Confirmar CI, compilação Android, assinatura e empacotamento no head atualizado.
+
+
+## Rodada editorial 1 — regras 2024 (11 de dezembro de 2026)
+
+- [x] Comparar Hex e Destruição Divina com as descrições oficiais de D&D 2024.
+- [x] Corrigir Hex: escola, material específico e progressão de duração para espaços de 2º a 5º+.
+- [x] Corrigir Destruição Divina: remover a sobrescrita como Favor Divino e restaurar gatilho, escola, componentes, duração instantânea e dano.
+- [x] Preservar Favor Divino em registro independente.
+- [x] Adicionar assertions de CI específicas para essas regras.
+- [ ] Confirmar CI Android completa no novo head.
+- [ ] Continuar a revisão individual de regras por lotes, cobrindo separadamente 2014, 2024 e suplementos.
