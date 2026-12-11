@@ -1537,3 +1537,20 @@ A versão 2024 `55-mudanca-plano` foi preservada sem esse modo de banimento; as 
 Fontes: [D&D Beyond — Basic Rules 2014, Plane Shift](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Plane Shift](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 O código foi atualizado no commit `1d554ec` e as assertions de CI no commit `841904d`; os documentos desta auditoria foram atualizados em commits subsequentes. Build/assinatura do head mais novo ainda precisam de confirmação.
+
+
+## Revisão mecânica em lote — Plane Shift e Prismatic Spray 2014/2024 (11 de dezembro de 2026)
+
+### Plane Shift
+Os IDs 2014 `5e-mudanca-plano` e `5e-viagem-planar` estavam resumidos de forma insuficiente. Ambos agora recebem, por meio de `withCompletedSupplementMechanics()`, a regra da viagem voluntária com o conjurador e até oito criaturas que dão as mãos em círculo; a escolha de destino em termos gerais com chegada em ou próximo do local; a alternativa de chegar a um Círculo de Teletransporte cuja sequência de sigilos seja conhecida; e a chegada nos espaços desocupados mais próximos quando o círculo não comporta todos. Também foi completado o modo de banimento 2014: ataque mágico corpo a corpo contra criatura involuntária ao alcance, salvaguarda de Carisma em caso de acerto e transporte para local aleatório do plano escolhido em falha. A haste bifurcada de metal de pelo menos 250 PO, sintonizada a um plano, foi especificada como componente.
+
+A ficha 2024 `55-mudanca-plano` permanece voluntária e não recebeu o modo de banimento, ausente no texto 2024. Os IDs históricos continuam separados.
+
+### Prismatic Spray
+A ficha 2014 `5e-esguicho-prismatico` continha apenas um resumo genérico e não apresentava a tabela dos raios. O override agora detalha a rolagem de 1d8 separada para cada criatura, os cinco resultados de dano (vermelho/fogo, laranja/ácido, amarelo/elétrico, verde/veneno e azul/frio) de **10d6**, com metade em sucesso na salvaguarda de Destreza, e os efeitos de Índigo, Violeta e Especial. Índigo impõe Contida e permite testes de Constituição até três sucessos encerrarem ou três falhas causarem Petrificação; Violeta impõe Cega e pode banir o alvo para outro plano; Especial aplica dois raios, repetindo resultado 8. A ficha 2024 mantém **12d6** nos cinco resultados de dano, sem importar o valor antigo.
+
+Foram acrescentadas assertions à CI para o override 2014, os 10d6 e os resultados Índigo, Violeta e Especial. A edição 2024 permaneceu intacta.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Plane Shift e Prismatic Spray](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Plane Shift e Prismatic Spray](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), especialmente a descrição de Prismatic Spray na seção P.
+
+Código gravado no commit `2098d0b`; assertions CI no commit `f3c362f`. Build Android do head mais recente ainda não confirmado.
