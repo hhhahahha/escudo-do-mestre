@@ -1179,3 +1179,15 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Mirage Arcane”, https://www.dnd
 Fonte oficial: Wizards of the Coast, D&D Player's Basic Rules 2014, “Resurrection”, https://media.wizards.com/2014/downloads/dnd/PlayerDnDBasicRules_v0.2.pdf (página 100); D&D Beyond Basic Rules 2024, “Resurrection”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** override 2014 no commit `3abca7c`; assertion CI no commit `66b61b1`. Build deste head pendente.
+
+
+### Correção de conversão — dano de retorno de Eterealidade 2014 (11 de dezembro de 2026)
+
+- [x] Reabrir a descrição oficial e corrigir a conversão anterior que usava duas vezes a distância em metros.
+- [x] Registrar a regra original como dano de força igual ao dobro do número de pés de deslocamento, aproximadamente 6,56 pontos de dano por metro.
+- [x] Atualizar a assertion CI para proteger o valor correto.
+- [ ] Confirmar o novo build Android, assinatura e empacotamento deste head.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Etherealness”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
+
+**Estado do código:** conversão corrigida no commit `3e72bff`; assertion CI no commit `35980f8`. Build atualizado pendente.
