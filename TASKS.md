@@ -1050,3 +1050,17 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Finger of Death”, https://www.d
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Regenerate”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Regenerate”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** correção no commit `43bccff`; assertions CI no commit `79d438c`. Build deste head pendente.
+
+
+## Revisão mecânica — Mansão Magnífica 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir o componente material de *Magnificent Mansion* 2014 com o SRD 5.1: portal em miniatura esculpido em marfim, pequeno pedaço de mármore polido e colher minúscula de prata; cada item vale pelo menos 5 PO.
+- [x] Substituir o componente genérico/incorreto da ficha `5e-mansao-magnifica` pelo conjunto material correto.
+- [x] Completar a mecânica 2014 com entrada de 1,5 m × 3 m, abertura/fechamento sem ação a até 9 m, invisibilidade quando fechada, limite de 50 cubos de 3 m, banquete para 100, 100 criados com tarefas permitidas/proibidas, restrição de não sair da mansão e expulsão de criaturas e objetos ao final.
+- [x] Preservar a ficha 2024 `55-mansao-magnifica` com sua porta em miniatura de 15+ PO e redação própria.
+- [x] Adicionar assertions CI para impedir regressão do componente e das regras dos criados na ficha 2014 e manter o componente 2024 distinto.
+- [ ] Validar o head atualizado com CI Android completa.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Mordenkainen's Magnificent Mansion”, https://www.dndbeyond.com/spells/2179-magnificent-mansion; SRD 5.1; D&D Beyond Basic Rules 2024, “Mordenkainen's Magnificent Mansion”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** registro 2014 corrigido no commit `9f444d3`; assertions CI no commit `80bda81`. Build deste head pendente.
