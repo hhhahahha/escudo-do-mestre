@@ -4662,6 +4662,7 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
             )
             when (spell.id) {
                 "supp-xge-iceknife" -> eepc.copy(
+                    components = "S, M (uma gota de água ou pedaço de gelo)",
                     areaOfEffect = "Raio de 1,5 m centrado no ponto onde o fragmento de gelo explodiu",
                     mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m do ponto onde o gelo explodiu fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso. O dano de frio aumenta em 1d6 por nível do espaço acima do 1º."
                 )
