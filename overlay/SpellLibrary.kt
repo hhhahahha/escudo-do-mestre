@@ -2805,6 +2805,83 @@ private fun LibrarySpell.withReviewed2014NinthCircle(): LibrarySpell = when (id)
 }
 
 
+
+/** Keep newer 5.5e supplement entries distinct from their legacy-book counterparts. */
+private fun LibrarySpell.withReviewed2025And2026NinthCircleSupplements(): LibrarySpell = when (id) {
+    "supp-au-detonate" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "150 m",
+        components = "V, S, M (um pedaço de isca para fogo)",
+        duration = "Instantânea",
+        areaOfEffect = "Criatura visível no alcance; depois, emanação de 18 m a partir do alvo",
+        damageOrHealing = "10d10 de fogo no alvo; 10d10 de fogo na explosão, metade em sucesso",
+        savingThrow = "Constituição contra a semente explosiva; Destreza contra a explosão",
+        mechanics = "Você cria uma semente explosiva mágica dentro de uma criatura que possa ver no alcance. O alvo faz um teste de Constituição; sofre 10d10 de dano de fogo em falha ou metade em sucesso. Em seguida, uma explosão se origina no alvo. Cada criatura na emanação de 18 m centrada nele, exceto o próprio alvo, faz um teste de Destreza; se a magia reduziu o alvo a 0 PV com o dano inicial, as outras criaturas fazem esse teste com Desvantagem. Em falha, sofrem 10d10 de dano de fogo; em sucesso, metade. Objetos não mágicos na emanação que não estejam vestidos ou carregados também sofrem o dano e começam a queimar se forem inflamáveis."
+    )
+    "supp-au-hindsight" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Mago",
+        castingTime = "10 minutos",
+        range = "150 m",
+        components = "V, S, M (uma pequena ampulheta no valor mínimo de 500 PO, consumida)",
+        duration = "Concentração, até 1 hora",
+        areaOfEffect = "Local visível a até 150 m",
+        savingThrow = null,
+        mechanics = "Você contempla visões de acontecimentos que ocorreram no local dentro do alcance durante os últimos dez anos. As visões passam a uma velocidade de aproximadamente um dia por segundo. Durante a duração, você pode reduzir a velocidade, pausar, retroceder ou avançar livremente pelas visões."
+    )
+    "supp-au-invulnerability" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Mago",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S, M (um fragmento de adamantina no valor mínimo de 500 PO, consumido)",
+        duration = "Concentração, até 10 minutos",
+        areaOfEffect = "Você",
+        damageOrHealing = "Imunidade a todo dano durante a duração",
+        mechanics = "Você fica Imune a todo dano até a magia terminar ou sua Concentração ser interrompida. Esta ficha é a impressão de Arcana Unleashed (2026), separada da versão de Xanathar's Guide to Everything (2017)."
+    )
+    "supp-au-visionofelapsingeons" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S",
+        duration = "1 minuto",
+        areaOfEffect = "Uma criatura que você possa ver no alcance",
+        damageOrHealing = "10d12 de dano psíquico em falha",
+        savingThrow = "Inteligência; falha: dano e Paralisado; sucesso: nenhum efeito",
+        mechanics = "Você faz uma criatura que possa ver no alcance acreditar que está vendo a si mesma e os arredores desmoronarem como se eras passassem em instantes. O alvo faz um teste de Inteligência; em falha, sofre 10d12 de dano psíquico e fica Paralisado pela duração. Enquanto estiver Paralisado, repete o teste ao final de cada turno; em falha, recebe 1 nível de Exaustão, e em sucesso a magia termina para ele. A magia também termina se outra criatura a até 1,5 m do alvo usar uma ação para sacudi-lo e libertá-lo da ilusão."
+    )
+    "supp-au-wailofthebanshee" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        areaOfEffect = "Até dez criaturas que possam ouvir você e estejam no alcance",
+        damageOrHealing = "Alvos com 50 PV ou menos morrem; os demais sofrem 12d10 de dano psíquico, metade em sucesso",
+        savingThrow = "Constituição; sucesso: metade do dano, sem Surdez",
+        mechanics = "Você emite um grito terrível que pode matar quem o ouvir. Escolha até dez criaturas no alcance. Cada alvo com 50 PV ou menos morre. Alvos com mais de 50 PV fazem um teste de Constituição; em falha, sofrem 12d10 de dano psíquico e ficam Surdos por 1 hora; em sucesso, sofrem metade do dano e não ficam Surdos. Um alvo que não possa ouvir você não é afetado."
+    )
+    "supp-frhof-bladeofdisaster" -> copy(
+        source = "Forgotten Realms: Heroes of Faerûn (2025)",
+        classes = "Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação bônus",
+        range = "18 m",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Fenda planar de 0,9 m; ataques contra criaturas ou objetos a até 1,5 m da fenda",
+        damageOrHealing = "10d6 de dano de força por acerto",
+        attack = "Até dois ataques mágicos corpo a corpo; acerto crítico com resultado 18–20",
+        mechanics = "Você cria uma fenda planar em forma de lâmina, com 0,9 m de comprimento, em um espaço desocupado dentro do alcance. Imediatamente, faz até dois ataques mágicos corpo a corpo contra criaturas ou objetos a até 1,5 m da fenda; cada acerto causa 10d6 de dano de força, e o ataque é crítico com resultado 18–20 no d20. Em cada turno posterior, pode usar uma Ação Bônus para mover a fenda até 18 m e repetir os dois ataques. A lâmina atravessa barreiras sem causar dano a elas, inclusive barreiras criadas por Muralha de Energia. Esta ficha de 2025 permanece separada da versão de Tasha's Cauldron of Everything (2020), cuja expressão de dano é diferente."
+    )
+    else -> this
+}
+
+
 private fun LibrarySpell.withTashaSummonStatBlocks(): LibrarySpell = when (id) {
     "supp-tce-summonaberration" -> copy(
         statBlock = """
@@ -4224,7 +4301,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026NinthCircleSupplements().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
