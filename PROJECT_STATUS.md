@@ -467,6 +467,99 @@ Correção de compilação: os registros XGE usam a assinatura local `s(..., are
 
 Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
 
+
+## Revisão integral das regras — primeira rodada (11 de dezembro de 2026)
+
+A revisão editorial começou por uma comparação direta com as descrições oficiais de D&D 2024. Foram encontrados e corrigidos dois registros com discrepâncias mecânicas: Hex estava com escola incorreta e progressão incompleta de duração; Destruição Divina estava sendo sobrescrita como Favor Divino. O registro de Favor Divino foi mantido separado. Assertions específicas foram adicionadas ao workflow Android. A revisão do catálogo completo ainda está em andamento e a CI desta rodada aguarda execução.
+
+Sussurros Dissonantes 2024 também recebeu correção da descrição da Reação e do movimento máximo do alvo, com assertion de CI dedicada.
+Orbe Cromático 2024 recebeu a trava de ricochete e o limite de saltos por nível do espaço, com assertions dedicadas no workflow.
+
+
+## Auditoria 2024 — 8º círculo, lote 1 (11 de dezembro de 2026)
+
+A revisão da biblioteca 5.5e avançou para o 8º círculo. Foram atualizadas seis fichas: Formas Animais, Campo Antimagia, Antipatia/Simpatia, Clone, Controlar o Clima e Limpar a Mente. As mudanças incluem regras que estavam resumidas demais ou incompletas, com os campos de componente, área e salvaguarda corrigidos quando aplicável. As seis alterações são exclusivas dos IDs 2024 (55-); nenhuma ficha 2014 foi modificada.
+
+O workflow Android agora contém assertions específicas para os pontos críticos do lote. A CI #1113 (run `48793617279`) já validou com sucesso as alterações anteriores de revisão de 7º círculo 2024, incluindo auditoria estática, build do APK assinado, verificação, empacotamento e salvamento dos artefatos. O novo lote 8º círculo aguarda sua própria execução CI; não herda a validação anterior.
+
+A auditoria mecânica do 7º círculo 2024 está coberta pelos lotes 2–6 e validada na CI #1113; continuam pendentes testes de busca/exibição no aplicativo. A revisão do 8º círculo permanece aberta.
+
+
+### CI do lote 1 — correção de assertions (11 de dezembro de 2026)
+
+A execução #1153 falhou na etapa de auditoria estática antes da compilação do APK. A causa foi estritamente textual: duas assertions de Clone e Controlar o Clima esperavam as frases sem a letra inicial maiúscula, embora o catálogo estivesse correto. As assertions foram alinhadas à capitalização efetiva. A regra mecânica das seis fichas não foi alterada. A nova CI ainda precisa passar pela auditoria estática, build, assinatura e empacotamento.
+
+
+A execução #1154 falhou ainda na auditoria estática por uma terceira divergência de capitalização em uma assertion de Limpar a Mente. A ficha está com o efeito presente; somente o texto esperado do teste foi corrigido. É necessário revalidar a auditoria, build e artefatos em nova execução.
+
+
+### Resultado final da CI — 8º círculo 2024, lote 1
+
+A execução #1155 (run `48807207345`, commit `6c955f7`) concluiu com sucesso. Auditoria estática, configuração do Gradle, compilação do APK assinado, verificação de assinatura, empacotamento e salvamento do APK/projeto-fonte passaram. A primeira leva de seis magias de 8º círculo 2024 está validada pelo pipeline Android. Permanecem pendentes a revisão das demais fichas do círculo e os testes funcionais de busca/exibição no aplicativo.
+
+
+## Atualização — auditoria de 8º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+A segunda rodada avançou pelas demais magias de 8º círculo do PHB 2024. Foram corrigidos Befuddlement (dois IDs 2024 normalizados), Explosão Solar, Palavra de Poder: Atordoar, Labirinto, Semiplano e Tsunami; Telepatia foi adicionada ao catálogo 5.5e porque estava ausente. Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária foram conferidas e não exigiram alteração mecânica.
+
+A revisão permaneceu restrita aos registros 2024 (55-). A correção de Tsunami remove os metadados legados incorretos de alcance, componentes e duração da ficha 2024, mantendo 5e-tsunami separado. O workflow recebeu assertions específicas para os campos mecânicos do lote. A CI deste commit ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento; teste funcional no aplicativo permanece pendente.
+
+
+A primeira execução de CI do lote 2 (#1157) parou na auditoria estática por diferença de capitalização na assertion do limite planar de Telepatia; a regra estava presente no catálogo. A assertion foi ajustada e a CI deve ser reexecutada antes de confirmar a validação do lote.
+
+
+A checagem final da descrição de Befuddlement refinou a repetição do teste para cada período de 30 dias e padronizou a tradução do componente material. O workflow ganhou assertion específica para esse intervalo.
+
+
+### Resultado final da CI — 8º círculo 2024, lote 2
+
+A execução #1159 (run `48812042827`) concluiu com sucesso no head de código `0cbc219b2843a2ca2ee20d293142a1aecb5a3cc9`. A auditoria estática, preparação de assinatura, configuração do Gradle, build do APK assinado, verificação do APK/assinatura e empacotamento/salvamento dos artefatos passaram. O commit seguinte atualiza apenas documentação e não modifica o código validado. Testes funcionais de busca e exibição no aplicativo continuam pendentes.
+
+Execução: https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48812042827
+
+
+## Atualização — suplementos de 8º círculo 2024, lote 3 (11 de dezembro de 2026)
+
+A auditoria avançou para as magias de suplementos 2024: cinco entradas de *Arcana Unleashed* e Estrela Sagrada de Mystra de *Forgotten Realms: Heroes of Faerûn*. Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência e Estrela Sagrada de Mystra receberam os detalhes mecânicos faltantes/corrigidos; Dragão Ilusório 2024 foi conferido e permanece separado da variante XGE 2014. As entradas XGE/EGW foram mantidas como legado 2014. Tree of Life está identificado como World of Warcraft, portanto fora da lista oficial D&D 2024. A CI recebeu assertions para os pontos críticos deste lote. O lote aguarda sua execução Android; testes funcionais permanecem pendentes.
+
+
+Correção adicional no lote 3: Espelhos Fascinantes agora registra também no campo `components` o fragmento de espelho, além de descrevê-lo na ficha. Assertion de CI já presente.
+
+
+## Atualização — rechecagem individual do 8º círculo 2024, lote 4 (11 de dezembro de 2026)
+
+A revisão individual reabriu as **18 magias do Player's Handbook 2024** e cruzou novamente as seis entradas suplementares 2024 de 8º círculo já presentes no catálogo. As fichas de 2014 permaneceram separadas.
+
+Três ajustes foram aplicados ao catálogo:
+- **Campo Antimagia:** agora explicita que propriedades mágicas de itens mágicos não funcionam na emanação nem em qualquer coisa dentro dela.
+- **Controlar o Clima:** agora apresenta os estágios das tabelas de precipitação, temperatura e vento; a mudança avança ou recua apenas um estágio por vez, e a direção do vento também pode ser alterada.
+- **Aura Sagrada:** a salvaguarda de Constituição do efeito contra Corruptores e Mortos-vivos também foi registrada no campo estruturado próprio.
+
+Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária foram reabertas e conferidas individualmente; não exigiram alteração de regra. As outras fichas dos lotes anteriores também foram rechecadas contra as descrições de 2024. As seis entradas suplementares — Espelhos Fascinantes, Corpo de Ferro, Anel Relampejante, Momento de Presciência, Dragão Ilusório e Estrela Sagrada de Mystra — foram novamente cotejadas. XGE/EGW 2014 e o conteúdo *Tree of Life* de World of Warcraft continuam fora do conjunto 2024.
+
+O workflow recebeu novas assertions para impedir regressões nos três ajustes e nos detalhes críticos das fichas rechecadas. **A CI do lote suplementar 3 foi confirmada com sucesso** na execução #1162 (run 48813804439), incluindo auditoria estática, build do APK assinado, verificação da assinatura e empacotamento. O novo commit do lote 4 ainda precisa de sua própria execução CI; testes funcionais no aplicativo Android continuam pendentes.
+
+Fonte primária do PHB 2024: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+## Atualização — auditoria mecânica do 9º círculo 2024, lote 1 (11 de dezembro de 2026)
+
+A biblioteca já continha as dez magias de 9º círculo do PHB 2024. A auditoria individual confirmou seis fichas sem necessidade de ajuste mecânico e identificou quatro que precisavam de correção/complementação:
+
+- **Aprisionamento:** corrigidos componente material e classes; incluídos os efeitos de sucesso/falha, proteções do alvo, gatilho observável de encerramento e exigência de espaço de 9º círculo para Dissipar Magia.
+- **Muralha Prismática:** completadas as regras de luz, cegueira por proximidade, CA, proteção de criaturas designadas, sete camadas, condições para destruí-las e interações com Campo Antimagia/Dissipar Magia.
+- **Alterar Forma:** corrigida a aplicação de PV temporários a cada transformação e o término quando não restam PV temporários.
+- **Polimorfia Total:** detalhados os limites de ND/tamanho, PV temporários, restrições da forma, equipamento, controle da criatura criada e transformação em objeto.
+
+Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo foram reabertas e comparadas com a descrição 2024, sem nova correção necessária. As fichas 2014 e as entradas de suplementos não foram alteradas neste lote. Assertions específicas foram adicionadas ao workflow Android; build e testes funcionais ainda aguardam validação.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+## Atualização — auditoria mecânica do 9º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+A segunda rodada cobriu as seis magias de 9º círculo do PHB 2024 que não estavam entre as dez entradas novas/revisadas destacadas no resumo oficial de mudanças. Foram corrigidas Projeção Astral (componentes consumidos por alvo e duração), Sexto Sentido (vantagem em todos os Testes de D20), Chuva de Meteoros (sobreposição das esferas e objetos), Parar o Tempo (gatilhos de encerramento e limite de distância) e Ressurreição Verdadeira (componente e criação de novo corpo). Portal foi reaberta e conferida sem alteração mecânica. Assertions de CI específicas foram adicionadas; build Android e teste funcional ainda aguardam validação.
+
+Com os lotes 1 e 2, as **16 magias de 9º círculo do PHB 2024** presentes na biblioteca foram revisadas individualmente. As entradas de 2014 e as magias suplementares de 9º círculo continuam fora deste escopo e serão auditadas separadamente.
+
  
 ## Atualização da auditoria do 7º círculo — 11 de dezembro de 2026
 
