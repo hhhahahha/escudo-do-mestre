@@ -1475,3 +1475,27 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 - A progressão de dano (+1d8 por nível acima do 1º) foi preservada.
 - A CI passou a verificar tanto a trava de 2º círculo quanto o limite de saltos por nível do espaço.
 - Fonte: [D&D Beyond — Basic Rules 2024, Chromatic Orb](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChromaticOrb).
+
+
+## Revisão editorial — 7º círculo, lote 2 (11 de dezembro de 2026)
+
+**Escopo:** fichas D&D 2024 de 7º círculo que continham regras resumidas ou incompletas. A comparação foi feita com as descrições de magia das Basic Rules 2024 da D&D Beyond. Nenhuma ficha da edição 2014 foi alterada neste lote.
+
+### Correções aplicadas
+
+- **Espada Arcana (*Mordenkainen’s Sword*, `55-espada-arcana`):** corrigidos alcance para 27 m e duração para 1 minuto sem Concentração; dano de 4d12 + modificador de conjuração; ataque inicial quando a espada surge e movimento de até 9 m com Ação Bônus nos turnos posteriores.
+- **Bola de Fogo Retardada (`55-bola-fogo-retardada` e `55-bola-fogo-adiavel`):** explicitados o gatilho de toque, o teste de Destreza, a possibilidade de arremessar a conta, a explosão se ela entrar no espaço de uma criatura ou colidir com objeto sólido, o incêndio de objetos inflamáveis e a progressão por espaços acima do 7º.
+- **Gaiola de Força (*Forcecage*, `55-gaiola-de-forca` e `55-jaula-forca`):** completados tamanho e espaçamento das barras, expulsão de criaturas parcialmente contidas ou grandes demais, escape por teleporte/viagem planar com teste de Carisma, bloqueio do Plano Etéreo e impossibilidade de dissipar com Dissipar Magia.
+- **Mansão Magnífica (*Mordenkainen’s Magnificent Mansion*, `55-mansao-magnifica`):** detalhados a porta e quem pode atravessá-la, dimensões máximas da planta, banquete, dissipação de objetos removidos, cem servos e expulsão de criaturas/objetos ao fim.
+- **Projetar Imagem (`55-projetar-imagem`):** completados local previamente visto, controle por Ação Mágica, movimento de 18 m, imitação de gestos/fala, interação física e teste de Estudar/Investigação para reconhecer a ilusão.
+- **Símbolo (`55-simbolo`):** detalhados a quebra do glifo se o objeto for deslocado, dificuldade de percepção, definição e filtragem de gatilhos, esfera iluminada por 10 minutos, frequência de exposição e os seis efeitos completos.
+- **Simulacro (`55-simulacro`):** acrescentado o requisito de concluir a conjuração tocando a criatura e uma pilha de gelo/neve do mesmo tamanho; clarificados comportamento, reparo durante Descanso Longo e destruição ao conjurar novamente.
+
+### Verificações adicionadas
+
+- [x] Overrides limitados a IDs `55-`, sem alterar declarações 2014.
+- [x] Assertions no workflow Android para os principais valores e gatilhos corrigidos.
+- [ ] Confirmar execução completa da CI, compilação Android, assinatura e empacotamento no novo head.
+- [ ] Testar as fichas expandidas no aplicativo em dispositivo ou emulador.
+
+**Fontes oficiais de consulta:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DelayedBlastFireball), especialmente *Delayed Blast Fireball*, *Forcecage*, *Mordenkainen’s Magnificent Mansion*, *Mordenkainen’s Sword*, *Project Image*, *Simulacrum* e *Symbol*.
