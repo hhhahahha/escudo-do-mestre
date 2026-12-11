@@ -1547,9 +1547,42 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-maldicao" -> copy(
         damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
     )
-    "55-jaula-forca" -> copy(
-        savingThrow = "Carisma para tentar sair por teletransporte ou viagem planar; sucesso permite escapar, falha desperdiça a magia ou efeito."
+    "55-bola-fogo-retardada", "55-bola-fogo-adiavel" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio",
+        damageOrHealing = "12d6 de dano de fogo inicial; +1d6 no final de cada turno seu enquanto a magia não terminar.",
+        savingThrow = "Destreza; falha: dano de fogo acumulado total. Sucesso: metade do dano.",
+        mechanics = "Um raio amarelo se condensa em uma conta brilhante no ponto escolhido. Quando a magia termina, a conta explode e cada criatura na esfera faz o teste de Destreza. Se uma criatura tocar a conta antes do fim da magia, faz o teste: em falha, a magia termina e a conta explode; em sucesso, ela pode arremessar a conta até 12 m. Se a conta arremessada entrar no espaço de uma criatura ou colidir com um objeto sólido, a magia termina e a conta explode. Objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar.",
+        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º."
     )
+    "55-gaiola-de-forca", "55-jaula-forca" -> copy(
+        areaOfEffect = "Cubo de força: jaula de até 6 m de lado, com barras de 1,3 cm de diâmetro separadas por 1,3 cm; ou caixa sólida de até 3 m de lado.",
+        savingThrow = "Carisma para tentar escapar por teletransporte ou viagem planar; sucesso permite sair, falha desperdiça a magia ou efeito.",
+        mechanics = "A prisão é imóvel, invisível e cúbica. Criaturas totalmente dentro da área ficam presas; criaturas parcialmente dentro ou grandes demais para caber são empurradas para fora, afastando-se do centro. Não é possível sair por meios não mágicos. Na forma de caixa, nenhuma matéria atravessa e magias não podem ser conjuradas para dentro ou para fora; na forma de jaula, as barras permitem a passagem de magias. A prisão também se estende ao Plano Etéreo e bloqueia viagem etérea. A magia não pode ser dissipada por Dissipar Magia."
+    )
+    "55-espada-arcana" -> copy(
+        range = "27 m",
+        components = "V, S, M (uma espada em miniatura no valor de 250 PO ou mais)",
+        duration = "1 minuto",
+        damageOrHealing = "4d12 + seu modificador de habilidade de conjuração de dano de força.",
+        attack = "Ataque mágico corpo a corpo contra um alvo a até 1,5 m da espada.",
+        mechanics = "Uma espada espectral flutua em um espaço dentro do alcance. Quando aparece, você faz um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela; em um acerto, causa 4d12 + seu modificador de habilidade de conjuração de dano de força. Nos turnos seguintes, você pode usar uma Ação Bônus para mover a espada até 9 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro."
+    )
+    "55-mansao-magnifica" -> copy(
+        mechanics = "Você conjura uma porta cintilante de 1,5 m de largura por 3 m de altura que leva a uma morada extradimensional. Você e as criaturas designadas no momento da conjuração podem entrar enquanto a porta estiver aberta. Se estiver a até 9 m dela, você pode abri-la ou fechá-la sem gastar uma ação; fechada, fica imperceptível. Além de um amplo vestíbulo há numerosas câmaras, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos contíguos de 3 m de lado; o local é mobiliado e decorado como desejar e contém comida para um banquete de nove pratos para até 100 pessoas. Móveis e objetos criados pela magia se desfazem em fumaça se removidos. Cem servos quase transparentes, invulneráveis e obedientes atendem os visitantes; podem executar tarefas comuns, mas não atacar nem causar dano diretamente e não podem sair da morada. Quando a magia termina, criaturas e objetos ainda dentro são expulsos para espaços desocupados mais próximos da entrada."
+    )
+    "55-projetar-imagem" -> copy(
+        mechanics = "A cópia ilusória pode surgir em qualquer local dentro do alcance que você já tenha visto, mesmo que haja obstáculos entre você e o local. Ela parece e soa como você, mas é intangível; se sofrer qualquer dano, desaparece e a magia termina. Você pode ver pelos olhos e ouvir pelos ouvidos da imagem como se estivesse no espaço dela. Com uma Ação Mágica, pode movê-la até 18 m e fazê-la gesticular, falar e se comportar como escolher, imitando perfeitamente seus maneirismos. A interação física revela a ilusão, pois objetos e criaturas atravessam sua forma. Uma criatura pode usar a ação Estudar e fazer um teste de Inteligência (Investigação) contra a CD das suas magias para discerni-la; quem perceber a ilusão pode ver através dela e ouve os sons que ela produz como ocos."
+    )
+    "55-simbolo" -> copy(
+        areaOfEffect = "Glifo com até 3 m de diâmetro; ao ser acionado, esfera de 18 m de raio que emite Luz Fraca por 10 minutos.",
+        damageOrHealing = "Morte: 10d10 de dano necrótico, metade em sucesso.",
+        savingThrow = "Morte: Constituição; Discórdia: Sabedoria; Medo: Sabedoria; Dor: Constituição; Sono: Sabedoria; Atordoamento: Sabedoria.",
+        mechanics = "Você inscreve um glifo nocivo em uma superfície ou dentro de um objeto que possa ser fechado. Se estiver em um objeto, ele precisa permanecer no lugar; se for movido mais de 3 m do ponto da conjuração, o glifo se rompe e a magia termina sem ser acionada. O glifo é quase imperceptível e exige um teste de Sabedoria (Percepção) contra a CD das suas magias para ser notado. Ao inscrevê-lo, defina o gatilho e escolha Morte, Discórdia, Medo, Dor, Sono ou Atordoamento. Gatilhos possíveis incluem tocar ou pisar no glifo, remover algo que o cobre, aproximar-se a uma distância definida, abrir o objeto ou ver o glifo. Você pode restringir quais tipos de criaturas o acionam e definir condições de exclusão, como uma senha. Quando acionado, o glifo brilha e preenche uma esfera de 18 m de raio com Luz Fraca por 10 minutos, após os quais a magia termina. Cada criatura na esfera quando o glifo é acionado é afetada; também é afetada ao entrar na esfera pela primeira vez em um turno ou terminar o turno nela, no máximo uma vez por turno. Morte: teste de Constituição, 10d10 necrótico em falha ou metade em sucesso. Discórdia: teste de Sabedoria; em falha, discute por 1 minuto, não consegue se comunicar significativamente e tem Desvantagem em jogadas de ataque e testes de atributo. Medo: teste de Sabedoria; em falha, fica Amedrontada por 1 minuto e deve mover-se pelo menos 9 m para longe do glifo em cada turno, se puder. Dor: teste de Constituição; em falha, fica Incapacitada por 1 minuto. Sono: teste de Sabedoria; em falha, fica Inconsciente por 10 minutos, até sofrer dano ou alguém gastar uma ação para sacudi-la. Atordoamento: teste de Sabedoria; em falha, fica Atordoada por 1 minuto."
+    )
+    "55-simulacro" -> copy(
+        mechanics = "A criatura copiada deve ser uma Besta ou um Humanoide que permaneça a até 3 m de você durante toda a conjuração. Para concluir, toque a criatura e uma pilha de gelo ou neve do mesmo tamanho; a pilha se transforma no simulacro. Ele usa as estatísticas da criatura no momento da conjuração, mas é um Constructo, tem metade dos PV máximos e não pode conjurar esta magia. É Amigável a você e às criaturas que designar, obedece seus comandos e age no seu turno. Não pode ganhar níveis nem realizar Descansos Curtos ou Longos. A única forma de recuperar PV é repará-lo durante um Descanso Longo seu, gastando componentes no valor de 100 PO por PV recuperado; ele precisa permanecer a até 1,5 m de você durante o reparo. Ao chegar a 0 PV, volta a ser neve e derrete. Se você conjurar esta magia novamente, qualquer simulacro criado por você com ela é destruído instantaneamente."
+    )
+
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
