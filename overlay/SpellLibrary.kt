@@ -1584,15 +1584,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         savingThrow = "Carisma, somente ao tentar escapar por teletransporte ou viagem interplanar.",
         mechanics = "Uma prisão imóvel e Invisível de força mágica surge ao redor da área escolhida. Escolha a forma de jaula, com barras de 1,3 cm espaçadas 1,3 cm e até 6 m de lado, ou a forma de caixa sólida, até 3 m de lado. Uma criatura completamente dentro da área fica presa; criaturas parcialmente dentro ou grandes demais são empurradas para fora até ficarem completamente fora. Na forma de caixa, a barreira sólida impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora; a configuração de jaula usa barras com intervalos. A criatura não pode sair por meios não mágicos. Para sair por teletransporte ou viagem interplanar, deve realizar um teste de resistência de Carisma: em sucesso, pode sair; em falha, não sai e desperdiça o uso da magia ou efeito. A prisão também se estende ao Plano Etéreo, bloqueando viagem etérea. Dissipar Magia não encerra a prisão."
     )
-    "5e-bola-fogo-retardada" -> copy(
-        components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
-        areaOfEffect = "Esfera de 6 m de raio",
-        damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
-        savingThrow = "Destreza; sucesso reduz à metade o dano total acumulado.",
-        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
-        mechanics = "Um raio amarelo sai do seu dedo e se condensa em uma conta luminosa no ponto escolhido dentro do alcance. A conta permanece ali enquanto você mantiver a Concentração. Quando a magia termina, porque sua Concentração é quebrada ou porque você decide encerrá-la, a conta explode em uma esfera de 6 m de raio; a explosão se espalha ao redor de esquinas. Cada criatura na área faz um teste de resistência de Destreza; em falha, sofre o dano de fogo acumulado, e em sucesso, metade. O dano-base é 12d6 e aumenta em 1d6 ao final de cada um dos seus turnos enquanto a conta não detonar. Se uma criatura tocar a conta antes disso, deve fazer um teste de Destreza: em falha, a magia termina imediatamente e a conta explode; em sucesso, pode arremessá-la até 12 m. Quando a conta arremessada atinge uma criatura ou objeto sólido, a magia termina e ela explode. O fogo também danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
-    )
-    "55-gaiola-de-forca", "55-jaula-forca" -> copy(
+        "55-gaiola-de-forca", "55-jaula-forca" -> copy(
         englishName = "Forcecage",
         name = "Cárcere de Energia",
         components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)",
@@ -1601,7 +1593,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         savingThrow = "Carisma, somente ao tentar escapar por teletransporte ou viagem planar.",
         mechanics = "Uma prisão imóvel e Invisível de força mágica surge ao redor da área escolhida. Escolha jaula (cubo de até 6 m de lado, barras de 1,3 cm espaçadas 1,3 cm) ou caixa sólida (cubo de até 3 m de lado). Criaturas completamente dentro ficam presas; as parcialmente dentro ou grandes demais são empurradas para fora até ficarem totalmente fora. Na caixa sólida, a barreira impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora; a jaula usa barras com intervalos. A criatura não pode sair por meios não mágicos. Para escapar por teletransporte ou viagem planar, faz teste de Carisma: em sucesso, pode sair; em falha, não sai e desperdiça a magia ou efeito. A prisão se estende ao Plano Etéreo e bloqueia viagem etérea. Dissipar Magia não a encerra."
     )
-    "5e-bola-fogo-retardada" -> copy(
+    "5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(
         components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
         areaOfEffect = "Esfera de 6 m de raio",
         damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
@@ -1657,15 +1649,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
     )
 
-    "5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(
-        components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
-        areaOfEffect = "Esfera de 6 m de raio",
-        damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
-        savingThrow = "Destreza; sucesso reduz à metade o dano total acumulado.",
-        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
-        mechanics = "Um raio amarelo se condensa em uma conta luminosa no ponto escolhido dentro do alcance. Ela permanece ali enquanto você mantiver a Concentração. Quando a magia termina, a conta explode em uma esfera de 6 m de raio que se espalha ao redor de esquinas. Cada criatura na área faz um teste de Destreza; em falha, sofre o dano acumulado, e em sucesso, metade. O dano começa em 12d6 e aumenta em 1d6 ao final de cada um dos seus turnos. Se uma criatura tocar a conta, faz o teste de Destreza: em falha, a magia termina e explode; em sucesso, pode arremessá-la até 12 m. Se atingir uma criatura ou objeto sólido, explode. O fogo danifica objetos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
-    )
-    "5e-conjurar-celestial" -> copy(
+        "5e-conjurar-celestial" -> copy(
         castingTime = "1 minuto",
         higherLevels = "Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor.",
         mechanics = "Você invoca um Celestial de ND 4 ou menor em um espaço desocupado que possa ver dentro do alcance. Ele desaparece ao chegar a 0 PV ou quando a magia termina. O Celestial é amigável a você e aos seus companheiros. Role iniciativa para ele: possui seus próprios turnos e obedece a comandos verbais que não violem seu alinhamento, sem exigir ação sua. Se não receber comandos, defende-se de criaturas hostis, mas não realiza outras ações. O Mestre possui as estatísticas do Celestial."
