@@ -516,6 +516,33 @@ jobs:
                   print(f"::error::Ficha 2014 duplicada ou ausente: {spell_id}")
                   raise SystemExit(1)
 
+          audited_2014_seventh_ids = (
+              "5e-bola-fogo-controlavel", "5e-bola-fogo-retardada",
+              "5e-eterealidade", "5e-tempestade-fogo", "5e-dedo-da-morte",
+              "5e-gaiola-forca", "5e-mudanca-plano", "5e-esguicho-prismatico",
+              "5e-inverter-gravidade", "5e-espada-arcana", "5e-conjurar-celestial",
+              "5e-regeneracao", "5e-teletransporte", "5e-ressurreicao",
+              "5e-sequestro", "5e-simulacro", "5e-simbolo", "5e-miragem-arcana",
+              "5e-mansao-magnifica", "5e-projetar-imagem", "5e-palavra-divina",
+              "5e-dedo-morte", "5e-forma-eterea", "5e-jaula-forca", "5e-viagem-planar",
+              "supp-xge-crownofstars", "supp-xge-powerwordpain",
+              "supp-xge-templeofthegods", "supp-xge-whirlwind",
+              "supp-tce-dreamoftheblueveil", "supp-egw-tetheressence",
+              "supp-ftd-draconictransformation", "supp-idrotf-createmagen",
+          )
+          if len(audited_2014_seventh_ids) != 33:
+              raise SystemExit("::error::Inventário de IDs 2014 do 7º círculo deve conter 33 IDs locais/aliases.")
+          for spell_id in audited_2014_seventh_ids:
+              declaration = re.findall(
+                  r'^\s*(?:s|sp|spell)\(\s*"' + re.escape(spell_id) + r'"\s*,\s*"[^"]+"\s*,\s*7\s*,',
+                  source,
+                  re.MULTILINE,
+              )
+              if len(declaration) != 1:
+                  print(f"::error::ID de 7º círculo 2014 ausente, duplicado ou com círculo incorreto: {spell_id}")
+                  raise SystemExit(1)
+          print("Cobertura 2014: 28 magias distintas, 33 IDs locais/aliases, todas declaradas uma vez no 7º círculo.")
+
           required_rules = (
               "Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m",
               "teste de habilidade com seu atributo de conjuração, contestado pelo teste de Força",
