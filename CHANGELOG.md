@@ -111,3 +111,11 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - Adicionadas assertions de CI para proteger os ajustes e as regras críticas rechecadas.
 - Variantes 2014 permanecem separadas; conteúdo crossover de World of Warcraft não foi classificado como magia oficial 2024.
 - A execução CI do lote suplementar 3 (#1162 / 48813804439) passou; a validação do novo commit do lote 4 ainda aguarda execução.
+
+## 11 de dezembro de 2026 — auditoria mecânica do 9º círculo 2024
+
+- Confirmadas as dez magias de 9º círculo do PHB 2024.
+- Corrigidos Aprisionamento, Muralha Prismática, Alterar Forma e Polimorfia Total.
+- Rechecadas Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo.
+- Adicionadas assertions de CI para as regras críticas; variantes 2014 preservadas.
+- Build Android e teste funcional aguardam validação do novo head.
