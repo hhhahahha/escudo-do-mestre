@@ -1523,3 +1523,15 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Manter a revisão dos suplementos 2014 separada: o inventário antigo de 7º círculo contém 28 magias distintas, sendo 20 do PHB + oito suplementares (quatro XGE e uma de cada TCE, EGW, FTD e IDRotF); revalidar cobertura/aliases antes de fechar a etapa.
 - [ ] Aguardar CI Android completa do head atualizado, incluindo compilação, assinatura, verificação e empacotamento.
 - [ ] Continuar o cotejo dos demais suplementos; a biblioteca permanece aberta e esta rodada não conclui o projeto.
+
+
+## Auditoria individual — suplementos 5.5e de 7º e 8º círculos (11 de dezembro de 2026)
+
+- [x] *Arcana Unleashed* (2026), 7º círculo: Aura de Evasão, Percepção Fraturada, Palavra de Poder: Dor, Recompor o Destino e Fixar; todas mantidas como registros AU, sem importar automaticamente a versão de XGE 2014.
+- [x] *Arcana Unleashed* (2026), 8º círculo: Espelhos Fascinantes, Dragão Ilusório, Corpo de Ferro, Anel Relampejante e Momento de Presciência; Dragão Ilusório mantém a regra AU (6d6) separada de XGE (7d6).
+- [x] *Forgotten Realms: Heroes of Faerûn* (2025): Sinostodweômero de Simbul (7º) e Estrela Sagrada de Mystra (8º), com classes, duração, alvos e efeitos próprios.
+- [x] *D&D Beyond Drops* (junho de 2026): Estrela do Vazio (7º), com ataque inicial, dano retardado, cura vinculada e progressão de círculos superiores.
+- [x] Adicionar assertions de regressão de IDs e mecânicas centrais de cada uma dessas treze fichas.
+- [ ] Cotejar os demais suplementos ainda sem revisão individual, incluindo outras fontes de D&D Beyond Drops e suplementos futuros, sem fundir nomes iguais de livros ou edições diferentes.
+- [ ] Confirmar CI Android completa no head que contém esta rodada ampliada.
+- [ ] Manter a biblioteca aberta até que toda a cobertura por livro, edição, círculo, alias e revisão mecânica individual seja revalidada; esta rodada não representa conclusão do projeto.
