@@ -153,7 +153,6 @@ jobs:
             grep -Fq "\"$paladin_id\"" "$SPELLS" || { echo "::error::Magia de Paladino 2014 ausente: $paladin_id"; exit 1; }
           done
           python3 - "$SPELLS" <<'PY'
-          import re
           import sys
           from pathlib import Path
 
@@ -162,8 +161,8 @@ jobs:
               "5e-localizar-objeto", "5e-protecao-veneno", "5e-detectar-veneno-doenca",
               "5e-repouso-gentil", "5e-prece-cura", "5e-vinculo-protetor",
           ):
-              match = re.search(r'\\bs\\(\\s*"' + re.escape(spell_id) + r'"([^\\n]*)', source)
-              if not match or "Paladino" not in match.group(1):
+              line = next((row for row in source.splitlines() if f'"{spell_id}"' in row), "")
+              if not line or "Paladino" not in line:
                   raise SystemExit(f"::error::Paladino ausente na lista de classes de {spell_id}")
 
           if '"Paladino" to librarySpellSlugSet("ceremony findgreatersteed holyweapon")' not in source:
