@@ -1400,6 +1400,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-poder-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
     "5e-palavra-atordoar" to ("Power Word Stun" to "Palavra de Poder: Atordoar"),
+    "55-palavra-poder-fortalecer" to ("Power Word Fortify" to "Palavra de Poder: Fortalecer"),
     "55-palavra-de-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "55-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
     "5e-palavra-poder-matar" to ("Power Word Kill" to "Palavra de Poder: Matar"),
@@ -1487,6 +1488,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-wow-treeoflife" to ("Tree of Life" to "Árvore da Vida"),
     "supp-wow-apotheosis" to ("Apotheosis" to "Apoteose"),
     "supp-wow-masspolymorph" to ("Mass Polymorph" to "Metamorfose em Massa (WoW)"),
+    "55-palavra-poder-fortalecer" to ("Power Word Fortify" to "Palavra de Poder: Fortalecer"),
 )
 
 private val explicitRitualSpellIds = setOf(
@@ -1630,6 +1632,11 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         mechanics = "A gravidade é invertida em um Cilindro de 15 m de raio e 30 m de altura, centrado em um ponto no alcance. Criaturas e objetos na área que não estejam ancorados ao solo caem para cima até o topo do Cilindro. Uma criatura pode fazer um teste de Destreza para agarrar um objeto fixo que consiga alcançar, evitando a queda. Se encontrar um teto ou objeto ancorado durante a subida, a criatura ou objeto o atinge como em uma queda normal. Quem alcançar o topo sem colidir fica suspenso ali pela duração. Quando a magia termina, criaturas e objetos afetados caem para baixo."
     )
 
+    "55-palavra-divina" -> copy(
+        areaOfEffect = "Qualquer número de criaturas escolhidas a até 9 m.",
+        savingThrow = "Carisma; sucesso: nenhum efeito. Em falha, aplica-se a tabela apenas se o alvo tiver 50 PV ou menos.",
+        mechanics = "Cada criatura escolhida no alcance faz um teste de resistência de Carisma. Em falha, um alvo com 41–50 PV fica Surdo por 1 minuto; com 31–40 PV, fica Cego e Surdo por 10 minutos; com 21–30 PV, fica Cego, Surdo e Atordoado por 1 hora; com 20 PV ou menos, morre. Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores que falhem são enviados ao plano de origem, caso ainda não estejam nele, e não podem retornar ao plano atual por 24 horas, salvo por Desejo."
+    )
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
@@ -3850,6 +3857,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch24(edition) +
                     nextSpellBatch25(edition) +
                     nextSpellBatch26(edition) +
+                    playerHandbook2024SpellBatch(edition) +
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
@@ -7284,5 +7292,28 @@ private fun SpellInput(label: String, value: String, onValueChange: (String) -> 
         label = { Text(label, fontSize = 11.sp) },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 3
+    )
+}
+
+private fun playerHandbook2024SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    return listOf(
+        LibrarySpell(
+            id = "55-palavra-poder-fortalecer",
+            name = "Palavra de Poder: Fortalecer",
+            englishName = "Power Word Fortify",
+            level = 7,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V",
+            duration = "Instantânea",
+            classes = "Bardo, Clérigo",
+            description = "Você fortalece até seis criaturas visíveis no alcance, distribuindo entre elas uma reserva de pontos de vida temporários.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Até seis criaturas que você possa ver a até 18 m.",
+            damageOrHealing = "120 pontos de vida temporários, divididos entre as criaturas escolhidas.",
+            mechanics = "Escolha até seis criaturas que possa ver dentro do alcance. Distribua entre elas um total de 120 pontos de vida temporários. A distribuição pode ser desigual."
+        )
     )
 }
