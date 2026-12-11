@@ -484,7 +484,7 @@ jobs:
           done
           grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
           grep -Fq 'diamantes no valor mínimo de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira 2024 incorreto"; exit 1; }
-          grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'Se era Morto-Vivo, retorna à sua forma não-Morta-Viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva 2024 ausente"; exit 1; }
           grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
           grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
           grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
