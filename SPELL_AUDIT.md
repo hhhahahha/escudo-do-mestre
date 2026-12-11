@@ -2277,13 +2277,13 @@ A revisão preserva os quinze registros do *Player's Handbook* (2014) e mantém 
 
 - **Projeção Astral:** componentes por criatura, corpos em animação suspensa, cordão prateado, retorno ao corpo, interrupção e efeitos separados entre forma astral e corpo.
 - **Sexto Sentido:** alvo voluntário, Vantagem em ataques/testes/salvaguardas, não pode ser Surpreendido, ataques contra o alvo com Desvantagem e encerramento ao recastar.
-- **Portal:** orientação de frente/verso, destino planar, restrição por autoridade planar e chamada de criatura pelo nome verdadeiro.
-- **Aprisionamento:** lista de classes Bruxo/Mago; componente especial de 500 PO por Dado de Vida; teste de Sabedoria, imunidade após sucesso contra o mesmo conjurador, cinco modalidades, condições observáveis de término e limite de Dissipar Magia no 9º círculo.
+- **Portal:** orientação de frente/verso, destino planar, restrição por autoridade planar e chamada de criatura pelo nome, sem aceitar título, descrição ou apelido.
+- **Aprisionamento:** lista de classes Bruxo/Mago; componente especial de 500 PO por Dado de Vida; teste de Sabedoria, imunidade após sucesso contra o mesmo conjurador, cinco modalidades, condição de libertação razoável e provável, baseada em ações ou qualidades observáveis e limite de Dissipar Magia no 9º círculo.
 - **Cura Completa em Massa:** escola corrigida para Evocação; até 700 PV, cura doenças e remove Cego/Surdo, sem efeito em Mortos-vivos e Constructos.
 - **Chuva de Meteoros:** quatro esferas de 12 m, dano separado de fogo e contundente e regra de não acumular dano em sobreposição.
 - **Palavra de Poder: Matar:** morte instantânea no limite de 100 PV; acima disso, nenhum efeito.
 - **Muralha Prismática:** sete camadas, salvaguardas e danos de cada cor, requisitos de destruição em ordem, iluminação, cegueira de aproximação, interação com Campo Antimagia e Dissipar Magia.
-- **Alterar Forma:** diadema de jade colocado na cabeça antes da conjuração; ND máximo igual ao nível, restrição de tipo, substituição de estatísticas, proficiências, PV da forma e equipamento.
+- **Alterar Forma:** diadema de jade colocado na cabeça antes da conjuração; forma de exemplar comum com ND máximo igual ao nível, restrição de tipo, substituição de estatísticas, proficiências, PV da forma e equipamento.
 - **Tempestade da Vingança:** sequência por rodada, área da nuvem, chuva ácida, seis raios, granizo, frio, obscurecimento e efeitos do vento.
 - **Parar o Tempo:** turnos consecutivos e condições exatas de término, incluindo o limite de 305 m.
 - **Polimorfia Verdadeira:** opções criatura/criatura, objeto/criatura e criatura/objeto, salvaguarda, limites de ND/tamanho, PV, equipamento e permanência após Concentração integral.
