@@ -717,3 +717,17 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [ ] Resolver a divergência de contagem de Grim Hollow (102 anunciadas versus 101 títulos atualmente localizados) com o compêndio completo, sem inventar o título ausente.
 
 **Resultado desta rodada:** nenhum registro foi removido de `SpellLibrary.kt`, pois a inspeção não encontrou placeholders dessas fontes. Nenhum código Kotlin foi alterado nesta rodada; a alteração é documental. Não foi disparado build Android, pois não houve mudança de código. A compilação continua exigindo uma execução própria antes de qualquer declaração de validação do APK.
+
+
+## Rodada editorial — Rajada Prismática 5.5e (11 de dezembro de 2026)
+
+- [x] Conferir a ficha com as Basic Rules 2024 do D&D Beyond: círculo 7, Bardo/Feiticeiro/Mago, ação, alcance Pessoal, componentes V/S, duração instantânea, cone de 18 m e tabela de oito resultados.
+- [x] Reescrever a descrição e a mecânica em sequência de resolução: teste inicial de Destreza, rolagem individual de 1d8 por criatura, cinco resultados de dano, resultado índigo, violeta e especial.
+- [x] Diferenciar o teste inicial de Destreza dos testes posteriores de Constituição (índigo) e Sabedoria (violeta), esclarecendo quando cada condição termina.
+- [x] Remover do lote 5.5e um registro resumido e obsoleto que duplicava a magia; preservar o alias antigo para compatibilidade de pesquisa/identificadores.
+- [ ] Confirmar auditoria estática e build Android no novo head.
+- [ ] Prosseguir com revisão editorial das 35 magias filtradas no 7º círculo da tela 5.5e, validando descrição, classes, componentes, efeitos e exceções por fonte. Não alterar fichas de outras fontes sem verificação.
+
+Fonte oficial consultada: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Prismatic Spray, linhas 4482–4505).
+
+**Próxima etapa iniciada:** auditoria editorial das magias de 7º círculo da biblioteca 5.5e. A primeira correção foi Rajada Prismática; as outras fichas continuam pendentes de conferência individual.
