@@ -1811,3 +1811,10 @@ Registros novos de fontes 2025/2026 não foram contados como 2014: *Forgotten Re
 Fonte oficial: [D&D Beyond — Princes of the Apocalypse, Sage Advice & Errata, Appendix B: Sorcerer Spells](https://www.dndbeyond.com/sources/dnd/sae/princes-of-the-apocalypse). Referência de classe para Palavra de Poder: Dor: [índice de magia XGE](https://dnd5e.wikidot.com/spell:power-word-pain) e [página do spell em Fandom, com Learned By](https://dnd-5e.fandom.com/wiki/Power_Word_Pain).
 
 **Estado:** correção de classe registrada; CI Android no novo head pendente.
+
+
+## Proteção de cobertura do inventário 2014 — 7º círculo
+
+O workflow Android agora exige os **33 IDs locais/aliases** que representam as **28 magias distintas** auditadas: 25 IDs do núcleo PHB (incluindo aliases/variantes de nome) e oito registros suplementares (XGE, TCE, EGW, FTD e IDRotF). Cada ID precisa ter exatamente uma declaração de catálogo e nível 7. A checagem foi executada contra o conteúdo atual e encontrou os 33 IDs, sem ausências ou círculos incorretos.
+
+A execução #1137 concluiu com sucesso, incluindo build Android, assinatura do APK, verificação da assinatura e pacote-fonte. A nova asserção de cobertura está sendo validada na execução #1142; ainda não marco a auditoria encerrada até essa execução concluir.
