@@ -1157,3 +1157,14 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Adicionar assertions de CI para cilindro invertido, dano/efeitos das magias centrais e mecânicas especiais das quatro magias XGE.
 - [ ] Confirmar CI Android completa do head atualizado.
 - [ ] Continuar a auditoria individual dos demais registros de 7º círculo de suplementos 2014 presentes no catálogo.
+
+
+## Revisão mecânica — 7º círculo 2014, TCE / EGW / FTD
+
+- [x] Corrigir classes de Sonho do Véu Azul para Bardo, Feiticeiro, Bruxo e Mago.
+- [x] Corrigir acesso de Vínculo Essencial para Mago (Cronurgia ou Graviturgia).
+- [x] Corrigir classes de Transformação Dracônica para Druida, Feiticeiro e Mago.
+- [x] Conferir condições de transporte, dano compartilhado, salvaguardas, encerramento, visão, voo e sopro.
+- [x] Adicionar assertions de CI para as três fichas suplementares.
+- [ ] Confirmar CI Android completa do head atualizado.
+- [ ] Terminar a reconciliação de todos os registros do 7º círculo por edição e fonte.
