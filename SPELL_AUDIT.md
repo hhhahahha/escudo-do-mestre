@@ -2511,3 +2511,38 @@ Fontes do lote: [EEPC, primeira impressão de 2015, capítulo de magias](https:/
 **Progresso do cotejo individual:** 15/43 pares examinados; 28 pares restantes. A auditoria dos suplementos continua aberta.
 
 Fontes do lote: [EEPC, PDF oficial da primeira impressão de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [Princes of the Apocalypse Errata v1.5 (2017), apêndice B](https://media.wizards.com/2016/downloads/DND/PotA-Errata.pdf); [Earthbind — D&D Beyond](https://www.dndbeyond.com/spells/2377-earthbind); [Earth Tremor — D&D Beyond](https://www.dndbeyond.com/spells/2378-earth-tremor); [Elemental Bane — D&D Beyond](https://www.dndbeyond.com/spells/2379-elemental-bane); [Erupting Earth — D&D Beyond](https://www.dndbeyond.com/spells/2380-erupting-earth); [Flame Arrows — D&D Beyond](https://www.dndbeyond.com/spells/2381-flame-arrows); [Xanathar's Guide to Everything — Sage Advice & Errata](https://www.dndbeyond.com/sources/dnd/sae/xanathars-guide-to-everything).
+
+
+## Cotejo individual EEPC/XGE — lote 4 (20 de 43)
+
+**Escopo:** cinco pares consecutivos, cotejados entre o texto do *Elemental Evil Player's Companion* (EEPC, impressão de 2015) e a versão publicada em *Xanathar's Guide to Everything* (XGE, 2017). Os registros permanecem separados por ID e fonte; a comparação não presume que uma reimpressão seja idêntica à versão original.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-frostbite` | `supp-xge-frostbite` | **Sem diferença mecânica identificada:** teste de Constituição; 1d6 de frio e Desvantagem no próximo ataque com arma do alvo antes do fim do próximo turno em falha; progressão para 2d6, 3d6 e 4d6 nos níveis de personagem 5, 11 e 17. |
+| `supp-eepc-gust` | `supp-xge-gust` | **Sem diferença mecânica identificada:** escolha entre empurrar uma criatura Média ou menor até 1,5 m após falha em teste de Força; mover um objeto não segurado nem carregado de até 2,3 kg por até 3 m sem força para causar dano; ou criar um efeito sensorial inofensivo com o ar. |
+| `supp-eepc-iceknife` | `supp-xge-iceknife` | **Redação ajustada, valores mecânicos preservados:** ataque mágico à distância, 1d10 perfurante no acerto e explosão que causa 2d6 de frio com teste de Destreza, metade em sucesso; +1d6 de frio por nível do espaço acima do 1º. EEPC descreve a área como criaturas a até 1,5 m do ponto da explosão; XGE usa “o alvo e cada criatura a até 1,5 m dele”. A redação e a especificação do componente material foram mantidas na ficha da publicação correspondente. |
+| `supp-eepc-immolation` | `supp-xge-immolation` | **Diferença mecânica confirmada:** EEPC usa 7d6 de dano inicial e 3d6 no fim dos turnos em que o alvo falhar; XGE eleva esses valores para 8d6 e 4d6. Também muda a formulação do gatilho de transformação em cinzas: EEPC diz que o dano reduzir o alvo a 0 PV; XGE diz que o dano matar o alvo. As duas fichas mantêm o teste de Destreza inicial, a metade do dano em sucesso, a repetição do teste ao fim dos turnos enquanto queima e a concentração de até 1 minuto. |
+| `supp-eepc-investitureofflame` | `supp-xge-investitureofflame` | **Sem diferença mecânica identificada:** imunidade a fogo, Resistência a frio, 1d10 de fogo para criatura que entre a até 1,5 m pela primeira vez no turno ou termine o turno ali; ação para criar linha de fogo de 4,5 m por 1,5 m, com 4d8 de fogo e teste de Destreza para metade. Concentração até 10 minutos. |
+
+### Classes e integridade das fichas
+
+- **Mordida Gélida:** Druida, Feiticeiro, Bruxo e Mago.
+- **Rajada:** Druida, Feiticeiro e Mago.
+- **Faca de Gelo:** Druida, Feiticeiro e Mago.
+- **Imolação:** Feiticeiro e Mago.
+- **Investidura das Chamas:** Druida, Feiticeiro, Bruxo e Mago.
+
+As listas de classes do catálogo foram conferidas com as listas de magias de EEPC e com os registros atuais do XGE. Não foram acrescentadas classes de suplementos posteriores às listas originais destas publicações.
+
+### Correções aplicadas
+
+- Os cinco registros `supp-xge-` agora identificam XGE como fonte, e as cópias `supp-eepc-` identificam EEPC.
+- Imolação recebeu regras específicas por publicação: 7d6/3d6 em EEPC e 8d6/4d6 em XGE. O gatilho de cinzas também foi diferenciado conforme cada texto.
+- Faca de Gelo preserva a redação da área da explosão em cada edição: o ponto da explosão em EEPC e o alvo na formulação XGE.
+- Os outros três pares mantêm mecânica equivalente, mas seguem com IDs e fontes independentes.
+- A lista de 43 reimpressões permanece aberta; este lote conclui somente os pares 16 a 20.
+
+**Progresso do cotejo individual:** 20/43 pares examinados; 23 pares restantes. A auditoria dos suplementos continua aberta.
+
+Fontes do lote: [EEPC — PDF oficial de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [lista de reimpressões EEPC/XGE e observação de limitação de fonte única no D&D Beyond](https://www.dndbeyond.com/forums/d-d-beyond-general/bugs-support/20755-spells-from-eepg-reprinted-in-xgte-have-wrong-page); [comparação das alterações de XGE, incluindo Imolação e Faca de Gelo](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/9090-ee-spells-that-are-updated-in-xanathars); [Mordida Gélida — D&D Beyond](https://www.dndbeyond.com/spells/2382-frostbite); [Rajada — D&D Beyond](https://www.dndbeyond.com/spells/2383-gust); [Faca de Gelo — D&D Beyond](https://www.dndbeyond.com/spells/2384-ice-knife); [Imolação — D&D Beyond](https://www.dndbeyond.com/spells/2385-immolation); [Investidura das Chamas — D&D Beyond](https://www.dndbeyond.com/spells/2386-investiture-of-flame).
