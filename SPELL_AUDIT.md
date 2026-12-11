@@ -1540,3 +1540,24 @@ As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Ev
 - [ ] Testar as fichas no aplicativo em dispositivo/emulador.
 
 **Fontes oficiais:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), seções *Etherealness*, *Finger of Death*, *Fire Storm*, *Plane Shift*, *Prismatic Spray*, *Resurrection*, *Reverse Gravity* e *Sequester*.
+
+
+## Revisão editorial — magias de 7º círculo, lote 6 (11 de dezembro de 2026)
+
+**Escopo:** revisão da cobertura restante de D&D 2024/5.5e e inclusão de uma magia ausente do Livro do Jogador 2024.
+
+- **Palavra de Poder: Fortalecer (*Power Word Fortify*):** adicionada à biblioteca 5.5e como magia de 7º círculo de Encantamento para Bardo e Clérigo; ação, alcance de 18 m, componente verbal, duração instantânea; distribui 120 PV temporários entre até seis criaturas visíveis. Fonte registrada separadamente como *Player's Handbook (2024)*, sem atribuí-la ao SRD.
+- **Palavra Sagrada (*Divine Word*, ID `55-palavra-divina`):** corrigida a condição de aplicação da tabela, que só afeta alvos com 50 PV ou menos; mantido o banimento planar independente dos PV atuais para Celestiais, Elementais, Fadas e Corruptores que falhem no teste de Carisma.
+- **Conjurar Celestial:** conferidos raio de 3 m, altura de 12 m, cura 4d12 + modificador, dano radiante 6d12, deslocamento do cilindro de 9 m e limite de uma aplicação por criatura por turno; registro já estava completo.
+- **Regeneração:** conferidos 4d8 + 15 PV iniciais, 1 PV no início de cada turno durante 1 hora e regeneração de partes decepadas após 2 minutos; registro já estava completo.
+- **Miragem Arcana:** conferidos área de até 1 milha quadrada, elementos sensoriais, alteração de terreno, estruturas, objetos removidos e interação de Visão da Verdade; registro já estava completo.
+
+### Proteção automatizada
+- [x] Adicionada a nova ficha com ID exclusivo e fonte PHB 2024.
+- [x] Corrigida Palavra Sagrada sem alterar o registro 2014.
+- [x] Adicionadas assertions para a ficha nova, os 120 PV temporários, o limite de seis alvos e o banimento planar.
+- [x] Conferida a presença das magias de 7º círculo já registradas: Conjurar Celestial, Regeneração e Miragem Arcana.
+- [ ] Confirmar CI Android completa, compilação, assinatura e empacotamento no head atualizado.
+- [ ] Testar a busca e exibição da nova ficha no aplicativo.
+
+**Fontes:** [D&D Beyond — atualizações do Livro do Jogador 2024](https://www.dndbeyond.com/posts/1810-updates-in-the-players-handbook-2024); [D&D Beyond — Basic Rules 2024, descrições de magias](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Player's Handbook 2024 — lista e descrição de Power Word Fortify](https://www.dndbeyond.com/sources/dnd/phb-2024).
