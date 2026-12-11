@@ -146,6 +146,11 @@ jobs:
           grep -Fq 'Desespero (Carisma' "$SPELLS" || { echo "::error::Símbolo 2014 perdeu a opção Desespero"; exit 1; }
           grep -Fq 'Loucura (Inteligência' "$SPELLS" || { echo "::error::Símbolo 2014 perdeu a opção Loucura"; exit 1; }
           grep -Fq 'aproximar-se ou ver/ler o glifo' "$SPELLS" || { echo "::error::Gatilhos de Símbolo 2014 incompletos"; exit 1; }
+          grep -Fq 's("5e-projetar-imagem","Projetar Imagem",7,"Ilusão","1 ação","800 km"' "$SPELLS" || { echo "::error::Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem e os seus' "$SPELLS" || { echo "::error::Alternância de sentidos por Ação Bônus em Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'fica Cego e Surdo em relação ao próprio ambiente' "$SPELLS" || { echo "::error::Cegueira e surdez ao usar os sentidos da imagem ausentes"; exit 1; }
+          grep -Fq 'Inteligência (Investigação) contra sua CD de magia' "$SPELLS" || { echo "::error::Teste de Investigação de Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'ela imita perfeitamente seus maneirismos' "$SPELLS" || { echo "::error::Imitação de maneirismos de Projetar Imagem 2014 ausente"; exit 1; }
           grep -Fq 'permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder' "$SPELLS" || { echo "::error::Controle permanente e ordens verbais de Dedo da Morte 2014 ausentes"; exit 1; }
           grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
           grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
