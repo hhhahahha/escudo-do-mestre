@@ -1656,6 +1656,20 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
     )
+
+    "5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(
+        components = "V, S, M (uma pequena bola de guano de morcego e enxofre)",
+        areaOfEffect = "Esfera de 6 m de raio",
+        damageOrHealing = "12d6 de dano de fogo base; +1d6 ao final de cada turno do conjurador enquanto a conta não detonar.",
+        savingThrow = "Destreza; sucesso reduz à metade o dano total acumulado.",
+        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
+        mechanics = "Um raio amarelo se condensa em uma conta luminosa no ponto escolhido dentro do alcance. Ela permanece ali enquanto você mantiver a Concentração. Quando a magia termina, a conta explode em uma esfera de 6 m de raio que se espalha ao redor de esquinas. Cada criatura na área faz um teste de Destreza; em falha, sofre o dano acumulado, e em sucesso, metade. O dano começa em 12d6 e aumenta em 1d6 ao final de cada um dos seus turnos. Se uma criatura tocar a conta, faz o teste de Destreza: em falha, a magia termina e explode; em sucesso, pode arremessá-la até 12 m. Se atingir uma criatura ou objeto sólido, explode. O fogo danifica objetos e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
+    )
+    "5e-conjurar-celestial" -> copy(
+        castingTime = "1 minuto",
+        higherLevels = "Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor.",
+        mechanics = "Você invoca um Celestial de ND 4 ou menor em um espaço desocupado que possa ver dentro do alcance. Ele desaparece ao chegar a 0 PV ou quando a magia termina. O Celestial é amigável a você e aos seus companheiros. Role iniciativa para ele: possui seus próprios turnos e obedece a comandos verbais que não violem seu alinhamento, sem exigir ação sua. Se não receber comandos, defende-se de criaturas hostis, mas não realiza outras ações. O Mestre possui as estatísticas do Celestial."
+    )
     else -> this
 }
 
