@@ -1554,3 +1554,16 @@ Foram acrescentadas assertions à CI para o override 2014, os 10d6 e os resultad
 Fontes: [D&D Beyond — Basic Rules 2014, Plane Shift e Prismatic Spray](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Plane Shift e Prismatic Spray](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions), especialmente a descrição de Prismatic Spray na seção P.
 
 Código gravado no commit `2098d0b`; assertions CI no commit `f3c362f`. Build Android do head mais recente ainda não confirmado.
+
+
+## Revisão individual — Fire Storm / Tempestade de Fogo 2014 e 2024 (11 de dezembro de 2026)
+
+A revisão da ficha 2014 identificou um erro introduzido no complemento editorial: o campo `higherLevels` estava preenchido com **+1d10 de dano por nível de espaço acima do 7º**. Essa progressão não existe na descrição oficial de *Fire Storm*. O valor foi removido. A magia continua causando 7d10 de dano de fogo, com teste de Destreza para metade, usando até dez cubos contíguos de 3 m; objetos sofrem dano e objetos inflamáveis não vestidos ou carregados pegam fogo. A opção de deixar a vida vegetal ilesa permanece somente no resumo 2014, que a contém.
+
+A ficha 2024 foi conferida separadamente: também causa 7d10 e não oferece progressão em espaços superiores; sua redação não inclui a opção de poupar vida vegetal. A entrada 2024 permanece um registro próprio, sem reutilizar o texto da versão 2014.
+
+A CI passou a exigir o dano-base 7d10, a existência da entrada 2024 e a ausência de `higherLevels` no override 2014. Não foram alteradas outras fichas nem dados de classes nesta rodada.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado da alteração:** código no commit `cda9939`; proteção CI no commit `b6900bf`; registro desta auditoria gravado na branch de trabalho. Workflow Android ainda não confirmado para o head final.
