@@ -197,6 +197,23 @@ jobs:
           grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Coroa Estelar/Palavra de Poder: Dor incorreta"; exit 1; }
           grep -Fq 'classes = "Clérigo"' "$SPELLS" || { echo "::error::Lista de classes de Templo dos Deuses incorreta"; exit 1; }
           grep -Fq 'classes = "Druida, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Redemoinho incorreta"; exit 1; }
+          grep -Fq '"5e-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter a Gravidade 2014 ausente"; exit 1; }
+          grep -Fq 'Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima' "$SPELLS" || { echo "::error::Regra de ancoragem de Reverse Gravity 2014 ausente"; exit 1; }
+          grep -Fq 'fica pairando e oscilando levemente durante a duração' "$SPELLS" || { echo "::error::Regra do topo do cilindro em Reverse Gravity 2014 ausente"; exit 1; }
+          grep -Fq 'Uma criatura de um tipo escolhido que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas.' "$SPELLS" || { echo "::error::Proteção de entrada de Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1)' "$SPELLS" || { echo "::error::Bônus de cura do Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'Desintegrar a destrói instantaneamente' "$SPELLS" || { echo "::error::Interação com Disintegrate em Temple of the Gods ausente"; exit 1; }
+          grep -Fq 'Sete orbes luminosos aparecem e orbitam sua cabeça por até 1 hora' "$SPELLS" || { echo "::error::Sete orbes de Crown of Stars ausentes"; exit 1; }
+          grep -Fq '4d12 de dano radiante' "$SPELLS" || { echo "::error::Dano de Crown of Stars ausente"; exit 1; }
+          grep -Fq 'uma criatura imune à condição Enfeitiçado não é afetada' "$SPELLS" || { echo "::error::Imunidade a Enfeitiçado em Power Word Pain ausente"; exit 1; }
+          grep -Fq 'seu deslocamento máximo é 3 m' "$SPELLS" || { echo "::error::Redução de deslocamento em Power Word Pain ausente"; exit 1; }
+          grep -Fq 'é arremessada a 3d6 × 3 m em uma direção aleatória' "$SPELLS" || { echo "::error::Regra de escape e arremesso de Whirlwind ausente"; exit 1; }
+          grep -Fq 'sobe 1,5 m, até chegar ao topo, e acompanha o movimento do redemoinho' "$SPELLS" || { echo "::error::Elevação e movimento de criatura contida em Whirlwind ausentes"; exit 1; }
+          grep -Fq 'O alvo recupera 4d8 + 15 Pontos de Vida' "$SPELLS" || { echo "::error::Cura inicial de Regenerate 2014 ausente"; exit 1; }
+          grep -Fq 'recupera 1 Ponto de Vida no início de cada turno' "$SPELLS" || { echo "::error::Cura recorrente de Regenerate 2014 ausente"; exit 1; }
+          grep -Fq 'Partes do corpo decepadas' "$SPELLS" || { echo "::error::Regeneração de partes do corpo em Regenerate ausente"; exit 1; }
+          grep -Fq 'A magia inclui elementos audíveis, visuais, táteis e olfativos' "$SPELLS" || { echo "::error::Elementos sensoriais de Mirage Arcane 2014 ausentes"; exit 1; }
+          grep -Fq 'criaturas com Visão da Verdade enxergam a forma real do terreno' "$SPELLS" || { echo "::error::Interação de Truesight com Mirage Arcane 2014 ausente"; exit 1; }
           grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
           grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
           grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
