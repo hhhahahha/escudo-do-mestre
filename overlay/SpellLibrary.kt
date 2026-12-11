@@ -3768,9 +3768,9 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
         )
         "supp-xge-earthtremor" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
-            areaOfEffect = "Esfera de 3 m de raio centrada em você",
-            damageOrHealing = "1d6 contundente; metade em sucesso",
-            mechanics = "Você provoca um tremor no chão em uma esfera de 3 m de raio centrada em você. Cada criatura, exceto você, que esteja no chão na área faz um teste de resistência de Destreza; em falha, sofre 1d6 de dano contundente e fica Caída. Se o solo da área for terra ou pedra solta, torna-se terreno difícil até ser limpo. Cada porção de 1,5 m de diâmetro exige pelo menos 1 minuto de trabalho manual para ser liberada."
+            areaOfEffect = "Área do solo em raio de 3 m centrado em você",
+            damageOrHealing = "1d6 contundente em falha; nenhum dano em sucesso",
+            mechanics = "Você provoca um tremor no solo em um raio de 3 m ao seu redor. Cada criatura, exceto você, na área faz um teste de resistência de Destreza. Em falha, sofre 1d6 de dano contundente e fica Caída; em sucesso, não sofre dano. Se o solo da área for terra ou pedra solta, torna-se terreno difícil. Cada trecho de 1,5 m de diâmetro exige pelo menos 1 minuto de trabalho manual para ser liberado."
         )
         "supp-xge-elementalbane" -> result.copy(
             source = "Elemental Evil Player's Companion (EEPC); reimpresso em Xanathar's Guide to Everything (XGE)",
