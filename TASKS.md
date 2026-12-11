@@ -1191,3 +1191,13 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 
 - [x] Reconciliar *Redemoinho* como Druida, Feiticeiro e Mago após errata oficial de *Princes of the Apocalypse*, mantendo a distinção entre listas centrais PHB e adições de suplementos.
 - [x] Confirmar que *Void Star* e outros registros novos de 2026 são carregados apenas na biblioteca 5.5e e não entram na contagem 2014.
+
+
+## Proteção de cobertura — 7º círculo 2014
+
+- [x] Adicionar ao workflow a lista dos 33 IDs/aliases do inventário 2014.
+- [x] Exigir exatamente uma declaração de catálogo por ID e nível 7.
+- [x] Conferir estaticamente os 33 IDs no catálogo atual; nenhum ausente ou em círculo incorreto.
+- [x] CI #1137 passou: compilação Android, assinatura/verificação do APK e pacote-fonte.
+- [ ] Aguardar a execução #1142 concluir com a nova assertion de cobertura.
+- [ ] Só então realizar o encerramento formal da auditoria.
