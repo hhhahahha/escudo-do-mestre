@@ -135,6 +135,9 @@ jobs:
           grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
           grep -Fq 's("55-simbolo","Símbolo",7,"Abjuração","1 minuto","Toque","V, S, M (diamante em pó no valor mínimo de 1.000 PO, consumido)","Até ser dissipada ou acionada","Bardo, Clérigo, Druida, Mago"' "$SPELLS" || { echo "::error::Símbolo 2024 deve permanecer na lista de Druida, além de Bardo, Clérigo e Mago"; exit 1; }
           grep -Fq '"5e-dedo-da-morte", "5e-dedo-morte" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Dedo da Morte precisam compartilhar a regra completa"; exit 1; }
+          grep -Fq 's("5e-regeneracao","Regeneração",7,"Transmutação","1 minuto","Toque","V, S, M (uma roda de orações e água benta)"' "$SPELLS" || { echo "::error::Regeneração 2014 deve incluir roda de orações e água benta"; exit 1; }
+          grep -Fq 'Se você tiver a parte decepada e a mantiver encostada ao coto, a magia a une instantaneamente ao corpo.' "$SPELLS" || { echo "::error::Regra de recolocação instantânea de membro em Regeneração 2014 ausente"; exit 1; }
+          grep -Fq 's("55-regeneracao","Regeneração",7,"Transmutação","1 minuto","Toque","V, S, M (uma roda de orações)"' "$SPELLS" || { echo "::error::Componente distinto de Regeneração 2024 ausente"; exit 1; }
           grep -Fq 'permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder' "$SPELLS" || { echo "::error::Controle permanente e ordens verbais de Dedo da Morte 2014 ausentes"; exit 1; }
           grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
           grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
