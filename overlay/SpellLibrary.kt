@@ -1565,6 +1565,11 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         higherLevels = "+1d12 para a cura e para o dano por nível do espaço acima do 7º.",
         mechanics = "O espírito se manifesta como um cilindro de luz de 3 m de raio e 12 m de altura, centrado em um ponto no alcance. Para cada criatura que você possa ver no cilindro quando ele surge, escolha Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 de dano radiante, sucesso: metade). O cilindro emite Luz Plena. Até a magia terminar, quando você se mover no seu turno, também pode mover o cilindro até 9 m. Sempre que o cilindro se mover para o espaço de uma criatura que você possa ver, ou quando uma criatura que você possa ver entrar no cilindro ou terminar o turno nele, você pode banhá-la em uma das luzes. Uma criatura só pode ser afetada por esta magia uma vez por turno."
     )
+    "5e-dedo-da-morte", "5e-dedo-morte" -> copy(
+        damageOrHealing = "7d8 + 30 de dano necrótico",
+        savingThrow = "Constituição; falha: 7d8 + 30 de dano necrótico; sucesso: metade.",
+        mechanics = "Se um Humanoide morrer devido a esta magia, ergue-se como Zumbi no início do seu próximo turno. O Zumbi fica permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder."
+    )
     "55-dedo-morte" -> copy(
         damageOrHealing = "7d8 + 30 de dano necrótico",
         savingThrow = "Constituição; falha: 7d8 + 30 de dano necrótico; sucesso: metade.",
