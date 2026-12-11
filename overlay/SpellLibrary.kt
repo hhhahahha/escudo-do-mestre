@@ -1650,8 +1650,8 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
     "supp-au-fracturedawareness" -> copy(
         description = "Visões incompatíveis de futuros possíveis invadem a mente de uma criatura, causando dano psíquico e prejudicando seus testes.",
         damageOrHealing = "12d10 de dano psíquico; metade em sucesso.",
-        savingThrow = "Inteligência; sucesso inicial: metade do dano e a magia termina; falha: dano total e Desvantagem em Testes de D20. O alvo repete a salvaguarda no fim de cada turno.",
-        mechanics = "Escolha uma criatura que possa ver no alcance. Ela faz uma salvaguarda de Inteligência. Em falha, sofre 12d10 de dano psíquico e tem Desvantagem em Testes de D20 pela duração. Em sucesso, sofre metade do dano e a magia termina imediatamente. Uma criatura afetada repete a salvaguarda no fim de cada um dos seus turnos; em sucesso, a magia termina para ela."
+        savingThrow = "Inteligência; sucesso inicial: metade do dano e a magia termina; falha: dano total e Desvantagem em Testes de D20. O alvo repete a salvaguarda no fim de cada turno, com Desvantagem.",
+        mechanics = "Escolha uma criatura que possa ver no alcance. Ela faz uma salvaguarda de Inteligência. Em falha, sofre 12d10 de dano psíquico e tem Desvantagem em Testes de D20 pela duração. Em sucesso, sofre metade do dano e a magia termina imediatamente. Uma criatura afetada repete a salvaguarda no fim de cada um dos seus turnos, fazendo esse teste com Desvantagem; em sucesso, a magia termina para ela."
     )
     "supp-au-lightningring" -> copy(
         areaOfEffect = areaOfEffect ?: "Emanação de 3 m centrada em você",
