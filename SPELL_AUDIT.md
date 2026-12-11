@@ -2267,3 +2267,33 @@ Os aliases que reduzem três declarações estáticas são: Bola de Fogo Adiáve
 ### Conferência de fichas suplementares já completas
 
 A reabertura da função `withCompletedSupplementMechanics` confirmou que Sonho do Véu Azul (TCE), Vínculo Essencial (EGW), Transformação Dracônica (FTD) e Criar Magen (IDRotF) já possuem overrides mecânicos individualizados, componentes específicos e, no caso de Criar Magen, os três blocos de estatísticas. Não foram adicionados overrides redundantes nem alterados esses registros nesta rodada. As fichas de Coroa Estelar, Palavra de Poder: Dor (XGE), Templo dos Deuses e Redemoinho também já possuem overrides completos.
+
+## Auditoria mecânica — variantes 2014 de 8º círculo e suplementos (11 de dezembro de 2026)
+Este lote é exclusivamente D&D 5e 2014. Não altera nem reclassifica as revisões PHB 2024 integradas pela PR #34.
+
+### Variantes do PHB 2014 rechecadas e corrigidas
+
+- **Antipatia/Simpatia (5e-antipatia-simpatia):** completados os limites do alvo (criatura/objeto Enorme ou menor ou cubo de até 200 pés), a seleção de tipo de criatura inteligente, os gatilhos a 60 pés/linha de visão, os movimentos compulsórios distintos, os testes para encerrar, a repetição a cada 24 horas e a imunidade de 1 minuto após sucesso.
+- **Clone (5e-clone):** completado o componente de carne do alvo (1 polegada cúbica, aproximadamente 16,4 cm³), além do diamante e recipiente vedável. Esclarecidos o amadurecimento após 120 dias, a opção de clone mais jovem, a exigência de recipiente intacto, a transferência de alma livre e disposta e a impossibilidade de reviver os restos do corpo original depois da transferência.
+- **Controlar o Clima (5e-controlar-clima):** corrigido o componente material para incluir incenso em combustão e fragmentos de terra e madeira misturados em água. Completados raio de 5 milhas, exigência de estar ao ar livre e manter caminho desimpedido até o céu, mudança de um estágio por vez, direção do vento e as tabelas de precipitação, temperatura e vento.
+
+Fonte de regras das três variantes: [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
+
+### Suplementos 2014 de 8º círculo rechecados individualmente
+
+| Magia | Fonte mantida no catálogo | Pontos rechecados |
+|---|---|---|
+| Definhamento Horrendo de Abi-Dalzim | Elemental Evil Player's Companion (EEPC) | Fonte bibliográfica corrigida no resultado final, componente de esponja, cubo de 30 pés, 12d8 necrótico, salvaguarda de Constituição e exceções para construtos, mortos-vivos, plantas e elementais da água. |
+| Dragão Ilusório | Xanathar's Guide to Everything (XGE) | Mago; componente S; dragão Enorme, medo inicial, movimento por Ação Bônus, sopro em cone de 60 pés e regras para identificar a ilusão. |
+| Escuridão Enlouquecedora | Xanathar's Guide to Everything (XGE) | Bruxo e Mago; componente material detalhado (gota de piche misturada a gota de mercúrio), esfera de 60 pés de raio, escuridão que não pode ser iluminada por magias até 8º círculo e 8d8 psíquico com teste de Sabedoria a cada início de turno na área. |
+| Fortaleza Imponente | Xanathar's Guide to Everything (XGE) | Mago; diamante de 500 PO consumido, alcance de 1 milha, fortaleza de 120 pés de lado, servos invisíveis, banquete e duração de sete dias com regra de permanência anual. |
+| Estrela Negra | Explorer's Guide to Wildemount (EGW) | Mago (Graviturgista; outras classes com aprovação do Mestre); ônix e sangue consumidos, esfera gravitacional, escuridão, silêncio, terreno difícil, 8d10 de força e desintegração ao reduzir a 0 PV. |
+| Ruptura da Realidade | Explorer's Guide to Wildemount (EGW) | Mago (Cronurgista; outras classes com aprovação do Mestre); prisma de cristal, salvaguarda de Sabedoria, tabela d10 dos quatro efeitos, salvaguardas adicionais e duração por Concentração. |
+
+O identificador legado de Definhamento Horrendo permanece com o prefixo histórico supp-xge por compatibilidade, mas a propriedade source da ficha final é Elemental Evil Player's Companion (EEPC), não XGE. A página de D&D Beyond confirma a fonte EEPC, página 150: [Abi-Dalzim's Horrid Wilting](https://www.dndbeyond.com/spells/2367-abi-dalzims-horrid-wilting).
+
+### CI e limite do lote
+
+Foram adicionadas verificações estáticas para os três registros 2014 revisados, o componente material de Escuridão Enlouquecedora, os seis IDs suplementares, a correção de fonte EEPC e as listas de acesso Dunamancy. O build Android e a execução completa do workflow precisam ser confirmados no head da PR.
+
+Este lote não declara concluída a auditoria de todas as variantes 2014 de 8º círculo nem de todos os suplementos. A próxima etapa continua por lotes e por fonte, mantendo as versões 2014 e 2024 isoladas.
