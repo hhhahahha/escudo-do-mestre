@@ -203,7 +203,7 @@ jobs:
           grep -Fq 'o destino será um local seguro a até 1,6 km do local de nascimento' "$SPELLS" || { echo "::error::Alternativa de destino por nascimento em Dream of the Blue Veil ausente"; exit 1; }
           grep -Fq '"supp-egw-tetheressence" -> copy(' "$SPELLS" || { echo "::error::Override de Tether Essence ausente"; exit 1; }
           grep -Fq 'classes = "Mago (Cronurgia, Graviturgia)"' "$SPELLS" || { echo "::error::Acesso de Tether Essence deve ficar restrito às tradições de Mago apropriadas"; exit 1; }
-          grep -Fq 'com Desvantagem se estiverem a até 9 m uma da outra' "$SPELLS" || { echo "::error::Desvantagem de Tether Essence a curta distância ausente"; exit 1; }
+          grep -Fq 'se estiverem a até 9 m uma da outra, fazem o teste com Desvantagem' "$SPELLS" || { echo "::error::Desvantagem de Tether Essence a curta distância ausente"; exit 1; }
           grep -Fq 'Se qualquer uma tiver sucesso, a magia não produz efeito' "$SPELLS" || { echo "::error::Condição de falha dupla de Tether Essence ausente"; exit 1; }
           grep -Fq 'Se qualquer uma chegar a 0 PV, a magia termina para ambas' "$SPELLS" || { echo "::error::Encerramento de Tether Essence ao chegar a 0 PV ausente"; exit 1; }
           grep -Fq '"supp-ftd-draconictransformation" -> copy(' "$SPELLS" || { echo "::error::Override de Draconic Transformation ausente"; exit 1; }
