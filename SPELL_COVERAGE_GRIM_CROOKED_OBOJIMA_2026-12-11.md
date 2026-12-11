@@ -12,7 +12,7 @@ Arquivo confrontado: overlay/SpellLibrary.kt
 | The Crooked Moon Part One | 40 | 40 | 0 | 40 |
 | Obojima: Tales from the Tall Grass | 50 | 50 | 0 | 50 |
 
-**190 títulos foram localizados e comparados; todos os 190 estão ausentes como registros identificáveis dessas fontes no catálogo consultado.** Há três colisões de nome/trecho que não devem ser confundidas com cobertura: Tremor (o catálogo tem Earth Tremor, de outra fonte), Summon Plant (o catálogo contém uma variante de Arcana Unleashed) e Gift (aparece apenas em Gift of Alacrity/Gift of Gab). Essas colisões exigem comparação mecânica e de fonte antes de qualquer deduplicação.
+**181 títulos de magias e 10 Shadowsteel Curses foram localizados e comparados.** Os 10 curses são conteúdo próprio de Grim Hollow, mas não devem ser contabilizados automaticamente como magias conjuráveis da biblioteca. Há três colisões de nome/trecho que não devem ser confundidas com cobertura: Tremor (o catálogo tem Earth Tremor, de outra fonte), Summon Plant (o catálogo contém uma variante de Arcana Unleashed) e Gift (aparece apenas em Gift of Alacrity/Gift of Gab). Essas colisões exigem comparação mecânica e de fonte antes de qualquer deduplicação.
 
 Grim Hollow apresenta divergência documental: a página oficial de suporte e a página de produto do D&D Beyond anunciam 102 magias, mas o índice de capítulo acessível apresenta 91 entradas de magia e 10 Shadowsteel Curses. O 102º título não foi identificado na lista acessível; permanece pendente de conferência com o compêndio completo da publicação. A auditoria não inventa nem presume qual seria esse título.
 
@@ -107,16 +107,17 @@ Fontes:
 
 ## 4. Totais deste lote
 
-- Títulos comuns de Grim Hollow identificados: 91.
-- Shadowsteel Curses identificadas: 10.
+- Magias comuns de Grim Hollow identificadas: 91.
+- Shadowsteel Curses identificadas separadamente: 10.
 - The Crooked Moon identificadas: 40.
 - Obojima identificadas: 50.
-- Total de títulos nominalmente comparados: 191.
+- Total de títulos de magias nominalmente comparados: 181.
+- Total de curses identificadas fora da contagem de magias: 10.
 - Correspondências confirmadas no catálogo para essas fontes: 0.
-- Ausências prováveis entre os títulos identificados: 191.
-- Discrepância de fonte pendente: 1 título anunciado em Grim Hollow que não aparece no índice acessível.
+- Ausências prováveis entre os títulos de magias identificados: 181.
+- Discrepância de fonte pendente: Grim Hollow anuncia 102 magias, mas a lista acessível fornece 91 magias e 10 curses; a diferença não está reconciliada.
 
-Os totais não equivalem a 191 entradas novas definitivas. Reimpressões, variantes de edição e colisões de nome devem ser resolvidas na conferência mecânica.
+Os totais não equivalem a 181 entradas novas definitivas. Reimpressões, variantes de edição e colisões de nome devem ser resolvidas na conferência mecânica.
 
 ## 5. Próxima etapa
 
@@ -127,3 +128,19 @@ Os totais não equivalem a 191 entradas novas definitivas. Reimpressões, varian
 5. Adicionar testes de CI para cobertura e unicidade dos novos IDs.
 
 **Nenhum registro de magia foi modificado nesta auditoria.** Este arquivo documenta as lacunas nominais; as inclusões mecânicas devem acontecer em commits separados e ser validadas pela CI.
+
+
+## 6. Bloqueio para a importação mecânica — 11 de dezembro de 2026
+
+A lista de títulos não fornece conteúdo suficiente para cadastrar fichas completas. Não foram encontrados arquivos desses capítulos anexados ao Projeto/Library; as páginas públicas oficiais consultadas confirmam a existência dos capítulos e/ou a contagem de magias, mas não expõem publicamente o texto integral das fichas. Cópias de terceiros não serão usadas como substituto de uma fonte licenciada.
+
+**Nenhuma magia desses três livros foi adicionada ao código nesta rodada.** Para concluir a importação com precisão, é necessário disponibilizar os capítulos de magias em PDF/exportação ou imagens legíveis das páginas do material adquirido pelo usuário.
+
+Campos a conferir em cada entrada: círculo, escola, tempo de conjuração, alcance, componentes (incluindo preço/consumo), duração/concentração, classes, área, dano/cura, salvaguarda/ataque, efeitos, condições, exceções e progressão em espaços superiores.
+
+Regra de separação:
+- Grim Hollow: manter as magias separadas dos 10 Shadowsteel Curses; identificar o título que falta na contagem anunciada antes de fechar a cobertura.
+- The Crooked Moon: registrar a edição efetivamente fornecida; não presumir que versões 2014 e 2024 sejam mecanicamente idênticas.
+- Obojima: usar a fonte *Tales from the Tall Grass*; não misturar com *Tales from Yatamon*, publicação distinta.
+
+A importação deve ocorrer em commits por fonte, com IDs estáveis e assertions de cobertura/duplicidade no workflow.
