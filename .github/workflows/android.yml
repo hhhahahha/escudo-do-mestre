@@ -180,6 +180,11 @@ jobs:
           grep -Fq '55-aura-da-vida' "$SPELLS"
           grep -Fq '55-esfera-vitriol' "$SPELLS"
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
+          grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
+          grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
+          grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
+          grep -Fq '"5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(' "$SPELLS" || { echo "::error::IDs alternativos de Bola de Fogo Retardada 2014 não compartilham a regra completa"; exit 1; }
+          grep -Fq 'Se uma criatura tocar a conta, faz o teste de Destreza' "$SPELLS" || { echo "::error::Regra de toque de Bola de Fogo Retardada 2014 incompleta"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
