@@ -1147,3 +1147,13 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] Adicionar assertions de regressão ao workflow Android.
 - [ ] Confirmar CI Android completa no head atualizado.
 - [ ] Continuar a auditoria mecânica das demais fichas 2014 de 7º círculo.
+
+
+## Revisão mecânica — 7º círculo 2014, continuação e XGE
+
+- [x] Completar o override individual de Inverter a Gravidade 2014.
+- [x] Conferir Tempestade de Fogo, Dedo da Morte, Regeneração e Miragem Arcana 2014.
+- [x] Revisar individualmente Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho de Xanathar.
+- [x] Adicionar assertions de CI para cilindro invertido, dano/efeitos das magias centrais e mecânicas especiais das quatro magias XGE.
+- [ ] Confirmar CI Android completa do head atualizado.
+- [ ] Continuar a auditoria individual dos demais registros de 7º círculo de suplementos 2014 presentes no catálogo.
