@@ -119,3 +119,10 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - Rechecadas Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo.
 - Adicionadas assertions de CI para as regras críticas; variantes 2014 preservadas.
 - Build Android e teste funcional aguardam validação do novo head.
+
+## 11 de dezembro de 2026 — auditoria mecânica do 9º círculo 2024, lote 2
+
+- Corrigidas Projeção Astral, Sexto Sentido, Chuva de Meteoros, Parar o Tempo e Ressurreição Verdadeira.
+- Reconfirmado Portal sem alteração mecânica.
+- Com os dois lotes, concluída a revisão individual das 16 magias de 9º círculo do PHB 2024.
+- Assertions de CI adicionadas; build Android e teste funcional aguardam validação.
