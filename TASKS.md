@@ -904,3 +904,18 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Teleport”: https://www.dndbeyon
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Mirage Arcane”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Mirage Arcane”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** correção da ficha 2014 e assertions de CI gravadas na branch de auditoria. O build do head que inclui esta alteração ainda precisa ser concluído.
+
+
+## Revisão comparativa — Teletransporte 2014/2024 (11 de dezembro de 2026)
+
+- [x] Completar `5e-teletransporte` com os critérios de familiaridade da tabela de 2014: círculo permanente, objeto associado, muito familiar, visto casualmente, visto uma vez, descrição e destino falso.
+- [x] Corrigir o critério do objeto 2014: deve caber inteiramente em um cubo de 3 m; não usar o critério de tamanho Grande ou menor da versão 2024.
+- [x] Completar o desvio 2014: 1d10 × 1d10 por cento da distância de viagem, mais direção aleatória em 1d8.
+- [x] Registrar o contratempo 2014: 3d10 de dano de força por criatura transportada ou objeto-alvo, seguido de nova rolagem; contratempos podem se repetir.
+- [x] Preservar a ficha 2024 separada: objeto Grande ou menor, e desvio fixo de 2d12 milhas.
+- [x] Adicionar assertions de CI para as regras exclusivas da edição 2014.
+- [ ] Confirmar a CI Android no head atualizado e continuar a auditoria das demais magias de 7º círculo.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Teleport”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells.
+
+**Estado do código:** ficha 2014 e assertions gravadas na branch de auditoria; a CI do head atualizado ainda está pendente.
