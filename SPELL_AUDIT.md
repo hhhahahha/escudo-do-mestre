@@ -2386,3 +2386,36 @@ Fontes de cotejo: D&D Beyond, *Arcana Unleashed* e artigo oficial de magias de a
 - **Fortaleza Imponente:** Mago; 1 minuto, 1,6 km; V/S/M (diamante de 500 PO consumido), duração instantânea com estrutura de 7 dias; fortaleza de pedra em área quadrada de 36,6 m, quatro torres, muralhas, até quatro portas, torre de menagem de três andares, servos invisíveis, mobiliário/alimentos que viram pó ao sair; CA 15 e 30 PV por 2,5 cm para seções de pedra; permanência após conjurar no mesmo local semanalmente por um ano.
 
 Fontes consultadas: *Xanathar's Guide to Everything*, pp. 157 e 160–162; *Elemental Evil Player's Companion*, p. 15; D&D Beyond, fichas legadas de Abi-Dalzim, Dragão Ilusório e Escuridão Enlouquecedora.
+
+
+## D&D Beyond Drops — 14 fichas com revisão individual por publicação (2026)
+
+A varredura do catálogo encontrou 14 magias de Drops sem override individual. Todas receberam ficha própria em `withReviewed2025And2026SupplementMechanics`, mantendo a data da publicação e o conteúdo disponível em cada fonte.
+
+| Publicação | Magias cotejadas |
+|---|---|
+| Maio de 2026 | Buzzing Bee, Insidious Rhythm, Leomund's Lamentable Belaborment e Sticks to Snakes |
+| Junho de 2026 | Searing Orb e Tortoise Shell |
+| Setembro de 2026 | Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear |
+| Dezembro de 2026 | Bolster from Death, Chilling Fog e Conjure Vermin |
+| Maio + errata de agosto de 2026 | Astral Flood |
+
+### Pontos específicos registrados
+
+- **Buzzing Bee:** abelha espectral a até 0,9 m do alvo; Desvantagem em Percepção, Furtividade e salvaguardas de Constituição para manter Concentração; impede benefício da condição Invisível.
+- **Insidious Rhythm:** salvaguarda de Sabedoria, Desvantagem em testes de Inteligência e salvaguardas de Constituição para manter Concentração, com repetição ao final de cada turno e alvo adicional por espaço acima do 1º.
+- **Leomund's Lamentable Belaborment:** esfera de 3 m de raio; salvaguarda de Inteligência; Enfeitiçado, deslocamento 0, Cego/Surdo em relação a outras criaturas e discussão compulsiva; criaturas sem idioma compartilhado ou Inteligência abaixo de 3 passam automaticamente.
+- **Sticks to Snakes:** até quatro objetos, salvaguarda opcional de Carisma para quem segura o objeto, cobras aliadas, comando por Ação Bônus e retorno ao objeto quando chegam a 0 PV.
+- **Searing Orb:** ataque mágico à distância, 3d4 radiante em acerto, explosão mesmo em erro e teste de Constituição para Cego; dano aumenta 1d4 por espaço acima do 2º.
+- **Tortoise Shell:** +3 CA enquanto o alvo permanece no lugar; após mover-se por deslocamento, ação, Ação Bônus ou Reação, bônus cai para +1 até o início do próximo turno. Ficha ajustada à errata de agosto.
+- **Astral Flood:** cone de 9 m, escolha entre frio e radiante, 4d10 (e +1d10 por espaço); efeito secundário só em falha na salvaguarda de Destreza. O efeito Cego não ganha restrição extra de distância. Bruxo permanece na lista de classes após errata.
+- **Bolster from Death:** cadáver recente (até 1 minuto), 15 PV temporários, +4,5 m deslocamento, Vantagem em salvaguardas de Força/Destreza/Constituição e +2d6 necrótico uma vez por rodada; a magia termina quando perde os PV temporários.
+- **Chilling Fog:** Emanação de 6 m que acompanha o conjurador; criaturas escolhidas enxergam normalmente, demais veem a área como fortemente obscurecida; todas recebem Resistência a fogo; +3 m por espaço acima do 3º.
+- **Conjure Vermin:** enxame Grande, Meia Cobertura a até 1,5 m, movimento até 4,5 m, salvaguarda de Destreza, 3d10 perfurante e Envenenado em falha, uma vez por turno por criatura; +1d10 por espaço acima do 4º.
+- **Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear:** limites de uso, duração, itens afetados e gatilhos foram transcritos individualmente, sem herdar texto de outra magia de nome semelhante.
+
+### Pendência de origem EEPC/XGE
+
+Além da correção de Abi-Dalzim, a auditoria identificou 32 casos em que fichas com ID `supp-xge-` ainda recebem a origem EEPC na função de enriquecimento. Eles não serão corrigidos em lote por suposição: cada reimpressão precisa ser cotejada com os dois livros, e só então receber IDs separados quando os registros realmente existirem em ambas as fontes.
+
+Fontes de cotejo: páginas oficiais D&D Beyond Drops publicadas em maio, junho, setembro e dezembro de 2026; atualização oficial de agosto de 2026 para Astral Flood e Tortoise Shell.
