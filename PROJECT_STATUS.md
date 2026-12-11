@@ -502,3 +502,8 @@ Os dois IDs 2014 (`5e-mudanca-plano` e `5e-viagem-planar`) agora compartilham um
 ## Revisão do 7º círculo — Transição Planar e Rajada Prismática (11 de dezembro de 2026)
 
 O lote acrescenta mecânicas completas para os registros 2014 de Transição Planar e Rajada Prismática, sem misturar as regras 2024. Transição Planar agora cobre viagem voluntária, círculos de teletransporte e banimento por ataque mágico corpo a corpo/salvaguarda de Carisma nos dois IDs históricos. Rajada Prismática agora inclui a tabela de oito resultados e os 10d6 de dano da edição 2014; a entrada 2024 mantém seus 12d6. O workflow Android ganhou assertions para as diferenças. Código no commit `2098d0b`, assertions no commit `f3c362f`; build do head atualizado ainda não confirmado.
+
+
+## Ajuste de componente — Espada de Mordenkainen 2014 (11 de dezembro de 2026)
+
+A ficha 2014 `5e-espada-arcana` agora especifica empunhadura e pomo de cobre e zinco na miniatura de platina de 250 PO. A ficha 2024 não foi modificada. O workflow verifica a descrição completa do componente; o head mais recente ainda depende de CI Android.
