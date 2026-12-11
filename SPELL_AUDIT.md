@@ -1630,3 +1630,16 @@ A CI exige a presença do override que cobre os dois IDs e a redação do contro
 Fonte oficial: [D&D Beyond — Basic Rules 2014, Finger of Death](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Finger of Death](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra corrigida no commit `4515185`; assertions no commit `a244fac`; validação Android do head atual pendente.
+
+
+## Revisão comparativa — Regenerate / Regeneração 2014 e 2024 (11 de dezembro de 2026)
+
+A comparação das fichas oficiais encontrou duas diferenças que o resumo 2014 havia perdido. O componente de *Regenerate* 2014 exige uma roda de orações **e água benta**; a ficha `5e-regeneracao` continha apenas a roda. O componente foi completado. Também faltava a regra especial de recolocação: além de regenerar partes amputadas após 2 minutos, se o conjurador tiver a parte decepada e a mantiver contra o coto, a magia une a parte ao corpo instantaneamente. Essa regra foi acrescentada ao campo mecânico 2014. O efeito contínuo foi esclarecido como 1 PV no início de cada turno durante 1 hora (10 PV por minuto).
+
+A ficha 2024 `55-regeneracao` foi mantida independente: seu componente é somente uma roda de orações, e o texto 2024 diz que partes decepadas voltam a crescer após 2 minutos, sem repetir a regra 2014 de recolocação imediata com a parte disponível. O efeito de cura base (4d8 + 15) e a recuperação de 1 PV no início de cada turno por 1 hora são comuns às duas.
+
+A CI agora exige a água benta e a regra de junção instantânea no registro 2014 e mantém o componente 2024 separado.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Regenerate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Regenerate](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** regra 2014 corrigida no commit `43bccff`; assertions CI no commit `79d438c`; esta entrada registra a distinção entre edições. CI Android do head atualizado pendente.
