@@ -1605,7 +1605,7 @@ A execução #1154 ainda parou na auditoria estática, agora por uma terceira as
 
 **Escopo:** conferência das fichas restantes do PHB 2024 e inclusão de Telepatia, sem alterar registros 2014.
 
-- **Suplício (Befuddlement):** os IDs 55-enfraquecer-intelecto e 55-embotamento foram normalizados para o mesmo nome e a mesma ficha mecânica; nenhum registro 2014 foi tocado. Dano, salvaguarda de Inteligência, bloqueio de magias/Ação Mágica, repetição após 30 dias e efeitos que encerram a condição foram explicitados.
+- **Suplício (Befuddlement):** os IDs 55-enfraquecer-intelecto e 55-embotamento foram normalizados para o mesmo nome e a mesma ficha mecânica; nenhum registro 2014 foi tocado. Dano, salvaguarda de Inteligência, bloqueio de magias/Ação Mágica, repetição a cada 30 dias e efeitos que encerram a condição foram explicitados.
 - **Explosão Solar (Sunburst):** componente corrigido para um pedaço de pedra solar; área, 12d6 radiante, cegueira, salvaguarda repetida e dissipação de Escuridão mágica especificados.
 - **Palavra de Poder: Atordoar:** unificados os dois IDs 2024; limite de 150 PV, deslocamento 0 acima do limite e teste de Constituição no fim de cada turno foram explicitados.
 - **Labirinto:** teste de Inteligência (Investigação) CD 20 pela ação Estudar movido do campo de salvaguarda para as regras; sucesso encerra a magia.
@@ -1626,3 +1626,8 @@ A execução #1154 ainda parou na auditoria estática, agora por uma terceira as
 ### CI — ajuste da assertion de Telepatia, lote 2
 
 A execução #1157 interrompeu a auditoria estática em uma assertion que exigia inicial maiúscula, enquanto a frase estava no meio do parágrafo e começava com minúscula. O trecho da regra já estava presente no registro; somente o texto esperado da assertion foi alinhado à frase real. A CI precisa ser reexecutada no novo head.
+
+
+### Precisão textual — Befuddlement
+
+Na conferência final da descrição oficial, a salvaguarda foi ajustada para repetir ao final de **cada período de 30 dias**, e o componente passou a usar a tradução mais literal de *key ring*: uma argola de chaves sem chaves. A CI também verifica explicitamente a repetição periódica.

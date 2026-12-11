@@ -803,3 +803,6 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para o lote 2 e preservar as fichas 2014.
 - [ ] Confirmar CI Android completa após o commit deste lote.
 - [ ] Testar busca e exibição no aplicativo.
+
+
+- [x] Refinar Befuddlement para repetir o teste ao final de cada período de 30 dias e padronizar o componente como argola de chaves sem chaves.

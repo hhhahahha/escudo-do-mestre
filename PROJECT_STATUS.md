@@ -506,3 +506,6 @@ A revisão permaneceu restrita aos registros 2024 (55-). A correção de Tsunami
 
 
 A primeira execução de CI do lote 2 (#1157) parou na auditoria estática por diferença de capitalização na assertion do limite planar de Telepatia; a regra estava presente no catálogo. A assertion foi ajustada e a CI deve ser reexecutada antes de confirmar a validação do lote.
+
+
+A checagem final da descrição de Befuddlement refinou a repetição do teste para cada período de 30 dias e padronizou a tradução do componente material. O workflow ganhou assertion específica para esse intervalo.

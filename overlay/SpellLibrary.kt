@@ -1645,10 +1645,10 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         name = "Suplício",
         englishName = "Befuddlement",
         range = "45 m",
-        components = "V, S, M (um chaveiro sem chaves)",
+        components = "V, S, M (uma argola de chaves sem chaves)",
         damageOrHealing = "10d12 de dano psíquico; metade em sucesso.",
         savingThrow = "Inteligência; falha: 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Sucesso: metade do dano.",
-        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Em sucesso, sofre metade do dano. Se falhar, repete o teste após 30 dias; um sucesso encerra o efeito. Restauração Maior, Curar ou Desejo também encerram o efeito."
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Em sucesso, sofre metade do dano. Ao final de cada período de 30 dias, o alvo repete o teste; um sucesso encerra o efeito. Restauração Maior, Curar ou Desejo também encerram o efeito."
     )
     "55-explosao-solar" -> copy(
         components = "V, S, M (um pedaço de pedra solar)",

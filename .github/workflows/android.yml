@@ -192,7 +192,7 @@ jobs:
           # Auditoria mecânica de magias restantes de 8º círculo 2024 — lote 2.
           grep -Fq '"55-enfraquecer-intelecto" to ("Befuddlement" to "Suplício")' "$SPELLS" || { echo "::error::Alias PT-BR de Befuddlement não normalizado"; exit 1; }
           grep -Fq '"55-enfraquecer-intelecto", "55-embotamento" -> copy(' "$SPELLS" || { echo "::error::Registros de Befuddlement sem regra unificada"; exit 1; }
-          grep -Fq 'um chaveiro sem chaves' "$SPELLS" || { echo "::error::Componente de Befuddlement incorreto"; exit 1; }
+          grep -Fq 'uma argola de chaves sem chaves' "$SPELLS" || { echo "::error::Componente de Befuddlement incorreto"; exit 1; }
           grep -Fq '12d6 de dano radiante' "$SPELLS" || { echo "::error::Dano de Explosão Solar ausente"; exit 1; }
           grep -Fq 'M (um pedaço de pedra solar)' "$SPELLS" || { echo "::error::Componente de Explosão Solar incorreto"; exit 1; }
           grep -Fq '"55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar" -> copy(' "$SPELLS" || { echo "::error::Registros de Palavra de Poder: Atordoar sem regra unificada"; exit 1; }
@@ -211,6 +211,7 @@ jobs:
           grep -Fq 'range = "Ilimitado"' "$SPELLS" || { echo "::error::Alcance de Telepatia incorreto"; exit 1; }
           grep -Fq 'um par de anéis de prata vinculados' "$SPELLS" || { echo "::error::Componente material de Telepatia ausente"; exit 1; }
           grep -Fq 'a magia termina se você ou o alvo deixar esse plano' "$SPELLS" || { echo "::error::Limite planar de Telepatia ausente"; exit 1; }
+          grep -Fq 'Ao final de cada período de 30 dias, o alvo repete o teste' "$SPELLS" || { echo "::error::Repetição de salvaguarda de Befuddlement a cada 30 dias ausente"; exit 1; }
           grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
           grep -Fq 'sp("55-terremoto","Terremoto",8' "$SPELLS" || { echo "::error::Terremoto 2024 ausente"; exit 1; }
           grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
