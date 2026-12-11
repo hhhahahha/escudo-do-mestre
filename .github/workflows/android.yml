@@ -104,6 +104,8 @@ jobs:
           grep -Fq '"55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2024 ausente"; exit 1; }
           grep -Fq 'components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)"' "$SPELLS" || { echo "::error::Componente consumido de Forcecage 2024 ausente"; exit 1; }
           grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override de Teleporte 2024 ausente"; exit 1; }
+          grep -Fq 'objeto visível Grande ou menor que não esteja sendo segurado ou carregado por uma criatura não voluntária' "$SPELLS" || { echo "::error::Restrição de objeto-alvo de Teleporte 2024 deve dizer segurado ou carregado"; exit 1; }
+          if grep -Fq 'objeto visível Grande ou menor que não esteja sendo vestido ou carregado por uma criatura não voluntária' "$SPELLS"; then echo "::error::Teleporte 2024 não usa a restrição de objeto vestido; a regra é segurado ou carregado"; exit 1; fi
           grep -Fq 'círculo de teletransporte permanente cuja sequência de sigilos você conhece' "$SPELLS" || { echo "::error::Regra de círculo permanente de Teleporte ausente"; exit 1; }
           grep -Fq 'objeto retirado do destino desejado nos últimos seis meses' "$SPELLS" || { echo "::error::Regra de objeto vinculado de Teleporte ausente"; exit 1; }
           grep -Fq 'local visitado muitas vezes, estudado cuidadosamente ou que você consegue ver ao conjurar' "$SPELLS" || { echo "::error::Definição de destino muito familiar de Teleporte ausente"; exit 1; }
