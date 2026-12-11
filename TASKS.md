@@ -758,8 +758,8 @@ Status: código atualizado com dez correções de ficha e uma nova entrada 5.5e.
 - [x] Reabrir as Basic Rules 2024 e conferir diretamente os gatilhos de Conjurar Celestial.
 - [x] Restaurar Conjurar Celestial: o cilindro pode afetar criaturas quando se move para seus espaços, quando entram nele ou encerram o turno nele; cada criatura só pode ser afetada uma vez por turno.
 - [x] Restaurar a progressão de Conjurar Celestial: +1d12 para cura e dano por nível do espaço acima do 7º.
-- [x] Remover a progressão superior de Eterealidade 2024, que não aparece no texto oficial dessa edição.
-- [ ] Executar nova auditoria e build Android após esta correção; os workflows #822 e #823 validaram a revisão imediatamente anterior, não este commit.
+- [x] Corrigir a progressão superior de Eterealidade 2024: três criaturas voluntárias por nível do espaço acima do 7º, incluindo o conjurador; todas devem estar a até 3 m dele na conjuração.
+- [x] Confirmar que as entradas anteriores de Conjurar Celestial e Eterealidade foram revisadas; a auditoria do código e o APK foram posteriormente validados em #850, mas commits seguintes alteraram Aura de Evasão e restauraram a progressão correta de Eterealidade. A validação do estado mais recente é o workflow #858.
 
 Fonte oficial: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions (Conjure Celestial e Etherealness).
 
@@ -804,7 +804,7 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Spell Descriptions”, entradas d
 - [x] Completar a ficha existente com local previamente visto, alcance, desaparecimento ao sofrer dano, visão e audição através da cópia, movimento de 18 m com Ação Mágica, fala/gestos/comportamento e teste de Estudar (Inteligência/Investigação) para discernir a ilusão.
 - [x] Rever a regra de **Aura de Evasão** após cotejo da fonte: restringir o efeito de dano a efeitos que normalmente permitem metade do dano em sucesso e registrar que criaturas Incapacitadas não recebem seus benefícios.
 - [ ] Continuar a auditoria das outras fichas básicas de 7º círculo que ainda precisem de cotejo.
-- [ ] Validar o head mais recente com auditoria estática, compilação e assinatura do APK; o workflow #854 está em execução para o commit `c1871a7`.
+- [ ] Validar o head mais recente com auditoria estática, compilação e assinatura do APK; o workflow #858 está na fila para o commit `4f6b637`.
 
 Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
@@ -822,3 +822,15 @@ Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dnd
 Referências: D&D 2024 *Player's Handbook*, p. 306; lista de magias de 7º círculo do Bardo nas Basic Rules 2024; registro de Power Word Fortify em *Player's Handbook* (2024).
 
 **Estado do código:** inclusão gravada no commit `af7b4d4`. O workflow Android #850 concluiu com sucesso a auditoria estática, compilação, assinatura, verificação do APK e empacotamento do projeto-fonte. A validação #850 corresponde ao código naquele commit, anterior ao ajuste posterior de Aura de Evasão.
+
+## Correção pós-auditoria — progressão de Eterealidade (11 de dezembro de 2026)
+
+- [x] Reabrir o texto oficial 2024 e identificar que a magia **mantém** a progressão de espaços superiores.
+- [x] Remover a substituição anterior que apagava `higherLevels`.
+- [x] Corrigir a regra para até três criaturas voluntárias por nível do espaço acima do 7º, **incluindo o conjurador**, todas a até 3 m dele no momento da conjuração.
+- [x] Corrigir a redação da ficha básica e do complemento de regras para que ambos apresentem o mesmo limite e não contem três alvos adicionais além do conjurador.
+- [ ] Validar o commit atual no workflow #858 antes de marcar a compilação e a assinatura como concluídas.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Etherealness”, seção “Using a Higher-Level Spell Slot”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** correção gravada no commit `4f6b637`. O workflow #858 foi criado para esse commit e estava na fila no momento do registro. O workflow #850 concluiu com sucesso, mas validou um commit anterior a esta correção.
