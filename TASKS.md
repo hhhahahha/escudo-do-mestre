@@ -715,3 +715,11 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar assertions de CI para as regras críticas deste lote.
 - [ ] Confirmar CI Android completa, assinatura e empacotamento no novo head.
 - [ ] Testar visualização das fichas em dispositivo/emulador.
+
+
+## Rodada editorial — magias de 7º círculo, lote 3 (11 de dezembro de 2026)
+
+- [x] Completar a tabela de resultados de Teleporte 2024, incluindo familiaridade, contratempo, área similar, desvio e chegada no alvo.
+- [x] Manter o texto conciso e alinhado à referência da Wiki.
+- [x] Adicionar assertions de CI para a tabela e os efeitos principais.
+- [ ] Confirmar a CI completa deste commit.
