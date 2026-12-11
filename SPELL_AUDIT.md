@@ -1522,3 +1522,18 @@ A ficha `55-teletransporte` continua independente: mantém o limite de objeto Gr
 Fonte: [D&D Beyond — Basic Rules 2014, Teleport](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells).
 
 A alteração de conteúdo e as assertions foram gravadas na branch de auditoria; build e assinatura do APK do head atualizado ainda precisam ser confirmados.
+
+
+## Revisão comparativa — Plane Shift 2014/2024 (11 de dezembro de 2026)
+
+A conferência da ficha `5e-mudanca-plano` encontrou um resumo incompleto: ele mencionava somente o teste contra uma criatura involuntária e não descrevia a viagem voluntária, os requisitos para um destino por Círculo de Teletransporte nem o ponto de chegada quando o círculo é pequeno. Também havia um registro alternativo `5e-viagem-planar` com componente genérico e regra resumida.
+
+O helper `withCompletedSupplementMechanics()` agora complementa ambos os IDs 2014 com os mesmos detalhes, preservando os identificadores existentes. Para a viagem voluntária, o conjurador e até oito criaturas voluntárias dão as mãos em círculo e atravessam para outro plano. O destino pode ser indicado em termos gerais; o Mestre determina o ponto em ou próximo ao local. Alternativamente, o conjurador pode usar um Círculo de Teletransporte em outro plano cuja sequência de sigilos conheça; se o círculo não acomodar todo o grupo, os integrantes aparecem nos espaços desocupados mais próximos.
+
+A opção de banimento 2014 também foi completada: escolhe-se uma criatura involuntária ao alcance de toque, faz-se um ataque mágico corpo a corpo e, em caso de acerto, o alvo realiza uma salvaguarda de Carisma. Em falha, é transportado a um local aleatório no plano especificado e deve encontrar por conta própria um meio de voltar ao plano atual. O componente foi especificado como haste metálica bifurcada de pelo menos 250 PO, sintonizada a um plano específico.
+
+A versão 2024 `55-mudanca-plano` foi preservada sem esse modo de banimento; as Basic Rules 2024 mantêm apenas o transporte voluntário. Assim, as diferenças entre edições não são misturadas. A CI agora verifica a presença do complemento 2014, o componente e as consequências do banimento.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Plane Shift](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Plane Shift](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+O código foi atualizado no commit `1d554ec` e as assertions de CI no commit `841904d`; os documentos desta auditoria foram atualizados em commits subsequentes. Build/assinatura do head mais novo ainda precisam de confirmação.
