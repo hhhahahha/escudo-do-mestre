@@ -478,3 +478,10 @@ A revisão mecânica comparativa de *Forcecage* e *Delayed Blast Fireball* foi a
 A entrada `55-teletransporte` recebeu uma expansão de regras no helper de mecânicas suplementares. Agora a ficha exibe as definições completas das seis categorias de familiaridade da tabela, os intervalos de 1d100, o dano por contratempo e sua repetição, a chegada em área semelhante e o desvio de 2d12 milhas com direção aleatória. Os dados-base da ficha (nível, escola, tempo, alcance, componentes, duração e classes) foram mantidos. A edição 2014 não foi alterada.
 
 O workflow Android ganhou assertions específicas para as definições de familiaridade e os resultados da tabela. A alteração foi registrada no commit `22c4dc5` na branch de auditoria. O workflow ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento no head novo; não considerar a build validada antes do resultado.
+
+
+## Revisão do 7º círculo — Miragem Arcana 2014/2024 (11 de dezembro de 2026)
+
+A ficha `5e-miragem-arcana` recebeu a restrição de que o formato geral do terreno permanece o mesmo, omitida no resumo anterior. A ficha `55-miragem-arcana` continua independente e sem essa restrição, pois a versão 2024 não contém a cláusula de 2014. O workflow ganhou assertions para assegurar que a limitação não desapareça do registro 2014 e que a ficha 2024 continue com um override próprio.
+
+Alteração registrada na branch de auditoria. O build Android do novo head ainda precisa concluir auditoria, compilação, assinatura e empacotamento.
