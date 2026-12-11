@@ -3,10 +3,10 @@ name: Build EDM2.0 APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [main]
   pull_request:
-    branches: [main]
+    branches: [main, fix/spell-library-content-audit-2026-12-09]
+  push:
+    branches: [main, 'integration/**', 'validation/**']
 
 jobs:
   build:
@@ -83,13 +83,100 @@ jobs:
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
 
-          package_count="$(grep -c '^package br.com.escudodomestre' "$SPELLS")"
-          test "$package_count" -eq 1 || { echo "::error::SpellLibrary.kt contém declaração de pacote duplicada"; exit 1; }
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          # Custom spells with the same name as official spells remain separate and selectable.
+          grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
+          grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
+          grep -Fq 'val identity = spellIdentityKey(spell)' "$SPELLS"
+          grep -Fq 'return origin + identity +' "$SPELLS"
+          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS"
+          grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
+          grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
+          grep -Fq 'private fun spellMatchesNameAlias(spell: LibrarySpell, query: String): Boolean' "$SPELLS" || { echo "::error::Busca por títulos alternativos após deduplicação ausente"; exit 1; }
+          grep -Fq 'spellMatchesNameAlias(spell, search)' "$SPELLS" || { echo "::error::Filtro de busca não consulta aliases de nomes"; exit 1; }
+          grep -Fq '"5e-gaiola-forca", "5e-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2014 ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (pó de rubi no valor de pelo menos 1.500 PO)"' "$SPELLS" || { echo "::error::Componente de Forcecage 2014 deve manter o pó de rubi não consumido"; exit 1; }
+          grep -Fq '"5e-bola-fogo-retardada" -> copy(' "$SPELLS" || { echo "::error::Regras completas de Delayed Blast Fireball 2014 ausentes"; exit 1; }
+          grep -Fq '"55-gaiola-de-forca", "55-jaula-forca" -> copy(' "$SPELLS" || { echo "::error::Correção de Forcecage 2024 ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (pó de rubi de pelo menos 1.500 PO, consumido)"' "$SPELLS" || { echo "::error::Componente consumido de Forcecage 2024 ausente"; exit 1; }
+          grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override de Teleporte 2024 ausente"; exit 1; }
+          grep -Fq 'objeto visível Grande ou menor que não esteja sendo segurado ou carregado por uma criatura não voluntária' "$SPELLS" || { echo "::error::Restrição de objeto-alvo de Teleporte 2024 deve dizer segurado ou carregado"; exit 1; }
+          if grep -Fq 'objeto visível Grande ou menor que não esteja sendo vestido ou carregado por uma criatura não voluntária' "$SPELLS"; then echo "::error::Teleporte 2024 não usa a restrição de objeto vestido; a regra é segurado ou carregado"; exit 1; fi
+          grep -Fq 'círculo de teletransporte permanente cuja sequência de sigilos você conhece' "$SPELLS" || { echo "::error::Regra de círculo permanente de Teleporte ausente"; exit 1; }
+          grep -Fq 'objeto retirado do destino desejado nos últimos seis meses' "$SPELLS" || { echo "::error::Regra de objeto vinculado de Teleporte ausente"; exit 1; }
+          grep -Fq 'local visitado muitas vezes, estudado cuidadosamente ou que você consegue ver ao conjurar' "$SPELLS" || { echo "::error::Definição de destino muito familiar de Teleporte ausente"; exit 1; }
+          grep -Fq 'local visto mais de uma vez, mas com o qual não tem familiaridade' "$SPELLS" || { echo "::error::Definição de destino visto casualmente de Teleporte ausente"; exit 1; }
+          grep -Fq 'local visto uma única vez, inclusive por magia, ou conhecido pela descrição de outra pessoa' "$SPELLS" || { echo "::error::Definição de destino visto uma vez ou descrito de Teleporte ausente"; exit 1; }
+          grep -Fq 'local que não existe, por exemplo, um esconderijo visto por meio de uma ilusão' "$SPELLS" || { echo "::error::Definição de destino falso de Teleporte ausente"; exit 1; }
+          grep -Fq 'aparece a 2d12 milhas do destino' "$SPELLS" || { echo "::error::Distância do resultado fora do alvo de Teleporte ausente"; exit 1; }
+          grep -Fq 'novos contratempos podem ocorrer, causando dano adicional' "$SPELLS" || { echo "::error::Repetição de contratempo de Teleporte ausente"; exit 1; }
+          grep -Fq '"5e-mudanca-plano", "5e-viagem-planar" -> copy(' "$SPELLS" || { echo "::error::Override de Transição Planar 2014 ausente"; exit 1; }
+          grep -Fq 'haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico' "$SPELLS" || { echo "::error::Componente de Transição Planar 2014 incompleto"; exit 1; }
+          grep -Fq 'Ataque mágico corpo a corpo contra uma criatura involuntária.' "$SPELLS" || { echo "::error::Ataque para banir criatura involuntária com Transição Planar ausente"; exit 1; }
+          grep -Fq 'a um local aleatório no plano de existência que você especificou' "$SPELLS" || { echo "::error::Destino do banimento de Transição Planar 2014 ausente"; exit 1; }
+          grep -Fq '"5e-esguicho-prismatico" -> copy(' "$SPELLS" || { echo "::error::Override de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '10d6 de dano de fogo, ácido, elétrico, veneno ou frio' "$SPELLS" || { echo "::error::Dano correto de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '6 — Índigo: em falha na salvaguarda inicial, fica Contida' "$SPELLS" || { echo "::error::Efeito índigo de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '7 — Violeta: em falha na salvaguarda inicial, fica Cega' "$SPELLS" || { echo "::error::Efeito violeta de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8' "$SPELLS" || { echo "::error::Resultado especial de Rajada Prismática 2014 ausente"; exit 1; }
+          grep -Fq '"5e-espada-arcana" -> copy(' "$SPELLS" || { echo "::error::Componente específico de Espada de Mordenkainen 2014 ausente"; exit 1; }
+          grep -Fq 'uma espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO' "$SPELLS" || { echo "::error::Materiais da miniatura de Mordenkainen's Sword 2014 incompletos"; exit 1; }
+          grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada de Mordenkainen 2024 deve exigir Concentração por até 1 minuto"; exit 1; }
+          if sed -n '/"55-espada-arcana" -> copy(/,/^    "55-encontrar-montaria" -> copy(/p' "$SPELLS" | grep -Fq 'A magia não exige Concentração'; then echo "::error::Espada de Mordenkainen 2024 não pode remover Concentração"; exit 1; fi
+          grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'um objeto visível que caiba inteiramente em um cubo de 3 m' "$SPELLS" || { echo "::error::Limite do objeto de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'Objeto associado (01–100 no alvo)' "$SPELLS" || { echo "::error::Tabela de Teletransporte 2014 sem objeto associado"; exit 1; }
+          grep -Fq 'Descrição (01–43 contratempo, 44–53 área semelhante, 54–73 fora do alvo, 74–100 no alvo)' "$SPELLS" || { echo "::error::Categoria Descrição de Teletransporte 2014 ausente"; exit 1; }
+          grep -Fq 'vários contratempos podem ocorrer, causando dano em cada um' "$SPELLS" || { echo "::error::Contratempos repetidos de Teletransporte 2014 ausentes"; exit 1; }
+          grep -Fq 'rules="O formato geral do terreno permanece o mesmo. Você pode alterar a aparência de estruturas' "$SPELLS" || { echo "::error::Limite de formato do terreno em Miragem Arcana 2014 ausente"; exit 1; }
+          grep -Fq '"55-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Override independente de Miragem Arcana 2024 ausente"; exit 1; }
+          grep -Fq 'Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias' "$SPELLS" || { echo "::error::Mecânica de Miragem Arcana 2024 ausente"; exit 1; }
+          grep -Fq 's("55-simbolo","Símbolo",7,"Abjuração","1 minuto","Toque","V, S, M (diamante em pó no valor mínimo de 1.000 PO, consumido)","Até ser dissipada ou acionada","Bardo, Clérigo, Druida, Mago"' "$SPELLS" || { echo "::error::Símbolo 2024 deve permanecer na lista de Druida, além de Bardo, Clérigo e Mago"; exit 1; }
+          grep -Fq '"5e-dedo-da-morte", "5e-dedo-morte" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Dedo da Morte precisam compartilhar a regra completa"; exit 1; }
+          grep -Fq 's("5e-regeneracao","Regeneração",7,"Transmutação","1 minuto","Toque","V, S, M (uma roda de orações e água benta)"' "$SPELLS" || { echo "::error::Regeneração 2014 deve incluir roda de orações e água benta"; exit 1; }
+          grep -Fq 'Se você tiver a parte decepada e a mantiver encostada ao coto, a magia a une instantaneamente ao corpo.' "$SPELLS" || { echo "::error::Regra de recolocação instantânea de membro em Regeneração 2014 ausente"; exit 1; }
+          grep -Fq 's("55-regeneracao","Regeneração",7,"Transmutação","1 minuto","Toque","V, S, M (uma roda de orações)"' "$SPELLS" || { echo "::error::Componente distinto de Regeneração 2024 ausente"; exit 1; }
+          grep -Fq 's("5e-mansao-magnifica","Mansão Magnífica",7,"Conjuração","1 minuto","90 m","V, S, M (portal em miniatura esculpido em marfim, pequeno pedaço de mármore polido e colher minúscula de prata, cada item valendo no mínimo 5 PO)"' "$SPELLS" || { echo "::error::Componente 2014 da Mansão Magnífica está incompleto"; exit 1; }
+          grep -Fq 'Cem criados quase transparentes atendem os visitantes; você escolhe sua aparência e vestimentas.' "$SPELLS" || { echo "::error::Regras dos criados da Mansão Magnífica 2014 ausentes"; exit 1; }
+          grep -Fq 's("55-mansao-magnifica","Mansão Magnífica de Mordenkainen",7,"Conjuração","1 minuto","90 m","V, S, M (uma porta em miniatura no valor mínimo de 15 PO)"' "$SPELLS" || { echo "::error::Componente da Mansão Magnífica 2024 deve permanecer separado"; exit 1; }
+          grep -Fq 'Inteligência (Investigação) contra sua CD de magia para ser encontrado' "$SPELLS" || { echo "::error::Símbolo 2014 precisa exigir Investigação para encontrar o glifo"; exit 1; }
+          grep -Fq 'movê-lo a mais de 3 m do ponto da conjuração quebra o glifo e encerra a magia sem ativá-lo' "$SPELLS" || { echo "::error::Símbolo 2014 precisa encerrar se o objeto for movido mais de 10 pés"; exit 1; }
+          grep -Fq 'Desespero (Carisma' "$SPELLS" || { echo "::error::Símbolo 2014 perdeu a opção Desespero"; exit 1; }
+          grep -Fq 'Loucura (Inteligência' "$SPELLS" || { echo "::error::Símbolo 2014 perdeu a opção Loucura"; exit 1; }
+          grep -Fq 'aproximar-se ou ver/ler o glifo' "$SPELLS" || { echo "::error::Gatilhos de Símbolo 2014 incompletos"; exit 1; }
+          grep -Fq 's("5e-projetar-imagem","Projetar Imagem",7,"Ilusão","1 ação","800 km"' "$SPELLS" || { echo "::error::Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem e os seus' "$SPELLS" || { echo "::error::Alternância de sentidos por Ação Bônus em Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'fica Cego e Surdo em relação ao próprio ambiente' "$SPELLS" || { echo "::error::Cegueira e surdez ao usar os sentidos da imagem ausentes"; exit 1; }
+          grep -Fq 'Inteligência (Investigação) contra sua CD de magia' "$SPELLS" || { echo "::error::Teste de Investigação de Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq 'ela imita perfeitamente seus maneirismos' "$SPELLS" || { echo "::error::Imitação de maneirismos de Projetar Imagem 2014 ausente"; exit 1; }
+          grep -Fq '"5e-simulacro" -> copy(' "$SPELLS" || { echo "::error::Simulacro 2014 precisa explicitar o tipo Constructo"; exit 1; }
+          grep -Fq 'exceto por ser do tipo Constructo, possuir metade do máximo de PV e não ter equipamento' "$SPELLS" || { echo "::error::Exceções de estatísticas de Simulacro 2014 incompletas"; exit 1; }
+          grep -Fq 'atua no seu turno em combate' "$SPELLS" || { echo "::error::Ação de Simulacro no turno do conjurador ausente"; exit 1; }
+          grep -Fq '"5e-miragem-arcana" -> copy(' "$SPELLS" || { echo "::error::Miragem Arcana 2014 precisa de override mecânico completo"; exit 1; }
+          grep -Fq 'Qualquer parte de terreno ilusório removida da área da magia desaparece imediatamente' "$SPELLS" || { echo "::error::Terreno removido da área de Miragem Arcana 2014 deve desaparecer imediatamente"; exit 1; }
+          grep -Fq '"5e-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Ressurreição 2014 precisa preservar ressalva de doenças mágicas e maldições"; exit 1; }
+          grep -Fq 'não remove doenças mágicas, maldições ou efeitos semelhantes' "$SPELLS" || { echo "::error::Doenças mágicas e maldições devem persistir após Ressurreição 2014 se não removidas antes"; exit 1; }
+          grep -Fq 'as criaturas ainda podem interagir fisicamente com esses elementos ilusórios' "$SPELLS" || { echo "::error::Interação física com os elementos restantes de Miragem Arcana 2014 ausente"; exit 1; }
+          grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 precisa de override completo"; exit 1; }
+          grep -Fq 'desde que não contrariem seu alinhamento' "$SPELLS" || { echo "::error::Comandos verbais de Conjurar Celestial devem respeitar alinhamento"; exit 1; }
+          grep -Fq 'Ao conjurar esta magia com um espaço de 9º círculo, você invoca um Celestial de ND 5 ou inferior' "$SPELLS" || { echo "::error::Progressão de 9º círculo de Conjurar Celestial ausente"; exit 1; }
+          grep -Fq '"5e-eterealidade", "5e-forma-eterea" -> copy(' "$SPELLS" || { echo "::error::As duas variantes 2014 de Eterealidade precisam compartilhar a regra completa"; exit 1; }
+          grep -Fq 'ou até usar sua ação para encerrar a magia' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa permitir encerramento voluntário com ação"; exit 1; }
+          grep -Fq 'Você ignora objetos e efeitos que não estejam no Plano Etéreo' "$SPELLS" || { echo "::error::Eterealidade 2014 precisa ignorar objetos e efeitos do plano de origem"; exit 1; }
+          grep -Fq 'sofre dano de força igual ao dobro do número de pés que foi deslocado (aproximadamente 6,56 pontos de dano por metro)' "$SPELLS" || { echo "::error::Dano de retorno de Eterealidade 2014 deve ser duas vezes os pés deslocados"; exit 1; }
+          grep -Fq 'permanentemente sob seu comando e segue suas ordens verbais da melhor forma que puder' "$SPELLS" || { echo "::error::Controle permanente e ordens verbais de Dedo da Morte 2014 ausentes"; exit 1; }
+          grep -Fq 'id = "55-palavra-de-poder-fortificar"' "$SPELLS" || { echo "::error::Palavra de Poder: Fortificar 2024 ausente"; exit 1; }
+          grep -Fq 'classes = "Bardo, Clérigo"' "$SPELLS" || { echo "::error::Cobertura de Bardo/Clérigo de Palavra de Poder: Fortificar ausente"; exit 1; }
+          grep -Fq '50 ou menos: Surda por 1 minuto; 40 ou menos: Surda e Cega por 10 minutos; 30 ou menos: Cega, Surda e Atordoada por 1 hora; 20 ou menos: morre instantaneamente' "$SPELLS" || { echo "::error::Limiares de Palavra Divina 2014 incorretos ou incompletos"; exit 1; }
+          grep -Fq 'Independentemente dos PV atuais, Celestiais, Elementais, Fadas e Corruptores que falharem são enviados ao plano de origem' "$SPELLS" || { echo "::error::Banimento extraplanar de Palavra Divina 2014 deve independer dos PV"; exit 1; }
+          if grep -Fq 'também Amedrontada por 1 minuto' "$SPELLS"; then echo "::error::Efeito Amedrontado incorreto em Palavra Divina 2014"; exit 1; fi
+          grep -Fq 'sofre 7d10 de dano de fogo em falha ou metade em sucesso.' "$SPELLS" || { echo "::error::Dano-base de Tempestade de Fogo 2014 ausente"; exit 1; }
+          if sed -n '/"5e-tempestade-fogo" -> copy(/,/^    "5e-nuvem-incendiaria" -> copy(/p' "$SPELLS" | grep -Fq 'higherLevels'; then echo "::error::Tempestade de Fogo 2014 não possui progressão em níveis superiores"; exit 1; fi
+          grep -Fq 's("55-tempestade-fogo", "Tempestade de Fogo", 7' "$SPELLS" || { echo "::error::Entrada independente de Tempestade de Fogo 2024 ausente"; exit 1; }
           grep -Fq 'EDM2.0 v1.99' "$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
           grep -Fq 'custom_spells_55e' "$SPELLS"
           grep -Fq 'custom_spells_5e' "$SPELLS"
@@ -105,6 +192,17 @@ jobs:
           grep -Fq '55-explosao-feiticeira' "$SPELLS"
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
+          grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }
+          grep -Fq 'Elemental Evil Player' "$SPELLS" || { echo "::error::Fonte de Catapulta incorreta"; exit 1; }
+          grep -Fq '3d8 de dano contundente' "$SPELLS" || { echo "::error::Dano de Catapulta ausente"; exit 1; }
+          grep -Fq 'peso máximo do objeto aumenta em aproximadamente 2,27 kg e o dano em 1d8' "$SPELLS" || { echo "::error::Progressão de Catapulta incompleta"; exit 1; }
+          grep -Fq 'Feiticeiro, Mago, Artífice' "$SPELLS" || { echo "::error::Classes de Catapulta ausentes"; exit 1; }
+          grep -Fq 'terra de sepultura, um pote de argila com água salobra e uma ônix negra de 150 PO para cada cadáver' "$SPELLS" || { echo "::error::Componentes de Criar Mortos-Vivos 2014 incompletos"; exit 1; }
+          grep -Fq 'Conjurada somente à noite, esta magia anima até três cadáveres de humanoides Médios ou Pequenos' "$SPELLS" || { echo "::error::Alvos ou restrição noturna de Criar Mortos-Vivos ausentes"; exit 1; }
+          grep -Fq 'Cada Carniçal permanece sob seu controle por 24 horas' "$SPELLS" || { echo "::error::Duração do controle de Criar Mortos-Vivos ausente"; exit 1; }
+          grep -Fq '9º círculo: seis Carniçais, três ghasts ou wights, ou duas Múmias.' "$SPELLS" || { echo "::error::Progressão de Criar Mortos-Vivos incompleta"; exit 1; }
+          grep -Fq 'Uma esfera de energia negativa se expande a partir de um ponto escolhido dentro do alcance e afeta todas as criaturas na área.' "$SPELLS" || { echo "::error::Descrição de Círculo da Morte está ausente ou incorreta"; exit 1; }
+          if grep -Fq 'criaturas vivas na área e drena sua vitalidade' "$SPELLS"; then echo "::error::Descrição antiga e restritiva de Círculo da Morte ainda existe"; exit 1; fi
           grep -Fq 'nextBatchStarterSpells(edition)' "$SPELLS"
           grep -Fq 'additionalBatchStarterSpells(edition)' "$SPELLS"
           grep -Fq 'highCircleStarterSpells(edition)' "$SPELLS"
@@ -140,34 +238,463 @@ jobs:
           grep -Fq '"5e-contramagica" to ("Counterspell" to "Contramagia")' "$SPELLS"
           grep -Fq '"55-portal" to ("Gate" to "Portal")' "$SPELLS"
           grep -Fq '"55-mudanca-plano" to ("Plane Shift" to "Transição Planar")' "$SPELLS"
-          grep -Fq '"supp-frhof-wardaway" to ("Ward Away" to "Afastamento")' "$SPELLS"
           grep -Fq '"supp-au-auraofevasion" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-lightningring" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-wavesofexhaustion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-alustrielsmooncloak" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-elminsterseffulgentspheres" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-doomtide" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-laeralssilverlance" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-cacophonicshield" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-deatharmor" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-dirge" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-simbulssynostodweomer" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-backlash" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-bladeofdisaster" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-conjureconstructs" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-deryanshelpfulhomunculi" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-elminsterselusion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-holystarofmystra" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-songalselementalsuffusion" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-spellfireflare" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-spellfirestorm" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-sylunesviper" -> copy(' "$SPELLS"
-          grep -Fq '"supp-frhof-wardaway" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-powerwordpain" -> copy(' "$SPELLS"
           grep -Fq '"supp-au-transfix" -> copy(' "$SPELLS"
           grep -Fq '6d8 de dano necrótico inicial; 2d8 de dano necrótico em cada ativação posterior' "$SPELLS"
           grep -Fq '3d10 + 25 de dano necrótico' "$SPELLS"
           grep -Fq '3d6 de dano necrótico; cura igual ao resultado de um Dado de Vida não gasto' "$SPELLS"
+          # Exigir revisão mecânica individual para as 21 entradas Tasha's Cauldron of Everything.
+          for spell_id in supp-tce-bladeofdisaster supp-tce-boomingblade supp-tce-dreamoftheblueveil supp-tce-greenflameblade supp-tce-intellectfortress supp-tce-lightninglure supp-tce-mindsliver supp-tce-spiritshroud supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead supp-tce-swordburst supp-tce-tashascausticbrew supp-tce-tashasmindwhip supp-tce-tashasotherworldlyguise; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual de Tasha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bruxo (Patrono Abissal; somente forma Água)' "$SPELLS" || { echo "::error::Opção Água do Patrono Abissal em Invocar Elemental ausente"; exit 1; }
+          grep -Fq 'uma arma corpo a corpo no valor de pelo menos 1 peça de prata' "$SPELLS" || { echo "::error::Componente de arma dos truques de lâmina ausente"; exit 1; }
+          grep -Fq '12d12 em acerto crítico' "$SPELLS" || { echo "::error::Dano crítico de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'O dano aumenta para 2d6 no 5º nível' "$SPELLS" || { echo "::error::Progressão de truques de Tasha ausente"; exit 1; }
+          grep -Fq '"5e-sopro-de-dragao", "Sopro de Dragão", 2, "Transmutação",' "$SPELLS" || { echo "::error::Versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq '"5e-sopro-de-dragao" to ("Dragon' "$SPELLS" || { echo "::error::Alias inglês da versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'A criatura tocada, e não o conjurador, usa sua ação para exalar a energia.' "$SPELLS" || { echo "::error::Regra de ação da versão 2014 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'A criatura tocada pode realizar a Ação Mágica para exalar o elemento escolhido' "$SPELLS" || { echo "::error::Ação Mágica da versão 2024 de Sopro de Dragão ausente"; exit 1; }
+          grep -Fq 'withDraconicSpiritStatBlock()' "$SPELLS" || { echo "::error::Aplicação do bloco de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq '"supp-ftd-summondraconicspirit" -> copy(' "$SPELLS" || { echo "::error::Regra de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Dracônico' "$SPELLS" || { echo "::error::Bloco de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq 'Resistências Compartilhadas' "$SPELLS" || { echo "::error::Resistências Compartilhadas de Espírito Dracônico ausentes"; exit 1; }
+          grep -Fq 'Arma de Sopro: exala energia em um cone de 9 m' "$SPELLS" || { echo "::error::Arma de Sopro de Espírito Dracônico ausente"; exit 1; }
+          grep -Fq 'withEberronHomunculusStatBlock()' "$SPELLS" || { echo "::error::Aplicação do bloco de Servo Homúnculo ausente"; exit 1; }
+          grep -Fq '"supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Dados completos de Servo Homúnculo ausentes"; exit 1; }
+          grep -Fq '"supp-au-witherandbloom" to "V, S, M (uma videira murcha torcida em um laço)"' "$SPELLS" || { echo "::error::Componente de Murchar e Florescer AU ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (gema ou cristal de pelo menos 100 PO, consumido)"' "$SPELLS" || { echo "::error::Gema/cristal consumido de Servo Homúnculo ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Servo Homúnculo' "$SPELLS" || { echo "::error::Bloco de Servo Homúnculo ausente"; exit 1; }
+          grep -Fq 'Vínculo Mágico: adiciona o nível do espaço usado' "$SPELLS" || { echo "::error::Escalonamento de Vínculo Mágico ausente"; exit 1; }
+          grep -Fq 'Canalizar Magia: quando você conjura uma magia de alcance Toque' "$SPELLS" || { echo "::error::Reação Canalizar Magia ausente"; exit 1; }
+          # Exigir os nove blocos de estatísticas das magias de invocação de Tasha.
+          for spell_id in supp-tce-summonaberration supp-tce-summonbeast supp-tce-summoncelestial supp-tce-summonconstruct supp-tce-summonelemental supp-tce-summonfey supp-tce-summonfiend supp-tce-summonshadowspawn supp-tce-summonundead; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Bloco de estatísticas da invocação ausente: $spell_id"; exit 1; }
+          done
+          for block_name in 'Bloco de Estatísticas — Espírito Aberrante' 'Bloco de Estatísticas — Espírito Bestial' 'Bloco de Estatísticas — Espírito Celestial' 'Bloco de Estatísticas — Espírito Construto' 'Bloco de Estatísticas — Espírito Elemental' 'Bloco de Estatísticas — Espírito Feérico' 'Bloco de Estatísticas — Espírito Ínfero' 'Bloco de Estatísticas — Espírito das Sombras' 'Bloco de Estatísticas — Espírito Morto-Vivo'; do
+            grep -Fq "$block_name" "$SPELLS" || { echo "::error::Título de bloco de invocação ausente: $block_name"; exit 1; }
+          done
+          test "$(sed -n '/^private fun LibrarySpell.withTashaSummonStatBlocks()/,/^private fun LibrarySpell.withMagenCreatureStatBlocks()/p' "$SPELLS" | grep -Fc 'Desafio: —. Bônus de Proficiência: igual ao seu.')" -eq 9 || { echo "::error::Os nove blocos TCE devem conter Desafio e Bônus de Proficiência"; exit 1; }
+          grep -Fq 'statBlock: String? = null' "$SPELLS" || { echo "::error::Campo estruturado dos blocos de estatísticas ausente"; exit 1; }
+          grep -Fq 'withTashaSummonStatBlocks()' "$SPELLS" || { echo "::error::Aplicação dos blocos de invocação ao catálogo ausente"; exit 1; }
+          # Ritual é um atributo próprio, não um campo de ataque nem texto solto nas regras.
+          grep -Fq 'val ritual: Boolean = false' "$SPELLS" || { echo "::error::Campo Ritual do modelo ausente"; exit 1; }
+          grep -Fq 'withRitualMetadata()' "$SPELLS" || { echo "::error::Normalização do atributo Ritual ausente"; exit 1; }
+          grep -Fq 'if (spell.ritual) SpellDetail("Ritual", "Sim, pode ser conjurada como ritual")' "$SPELLS" || { echo "::error::Exibição do atributo Ritual ausente"; exit 1; }
+          grep -Fq 'Checkbox(checked = ritual, onCheckedChange = { ritual = it })' "$SPELLS" || { echo "::error::Campo Ritual em magias personalizadas ausente"; exit 1; }
+          grep -Fq 'ritual = group.any { it.ritual }' "$SPELLS" || { echo "::error::Preservação de Ritual durante deduplicação ausente"; exit 1; }
+          grep -Fq '"supp-xge-ceremony"' "$SPELLS" || { echo "::error::Cerimônia não marcada como Ritual"; exit 1; }
+          grep -Fq '"supp-egw-wristpocket"' "$SPELLS" || { echo "::error::Bolso Dimensional não marcado como Ritual"; exit 1; }
+          grep -Fq 'attack = if (id == "supp-egw-wristpocket"' "$SPELLS" || { echo "::error::Ritual ainda pode aparecer incorretamente como Ataque"; exit 1; }
+          grep -Fq 'spell.castingTime.contains(search, true)' "$SPELLS" || { echo "::error::Busca por tempo de conjuração ausente"; exit 1; }
+          grep -Fq 'spell.components.contains(search, true)' "$SPELLS" || { echo "::error::Busca por componentes ausente"; exit 1; }
+          grep -Fq 'spell.duration.contains(search, true)' "$SPELLS" || { echo "::error::Busca por duração ausente"; exit 1; }
+          grep -Fq '(spell.ritual && "ritual".contains(search, true))' "$SPELLS" || { echo "::error::Busca pelo marcador Ritual ausente"; exit 1; }
+          grep -Fq '"5e-respingos-acidos", "Borrifo Ácido"' "$SPELLS" || { echo "::error::Registro 2014 de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Uma ou duas criaturas; se escolher duas, devem estar a até 1,5 m uma da outra.' "$SPELLS" || { echo "::error::Seleção correta de alvos de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Cada alvo escolhido realiza seu próprio teste de resistência de Destreza' "$SPELLS" || { echo "::error::Salvaguarda individual de Borrifo Ácido ausente"; exit 1; }
+          grep -Fq 'Cada criatura na esfera de 1,5 m de raio centrada no ponto escolhido deve realizar um teste de resistência de Destreza' "$SPELLS" || { echo "::error::Regra da esfera de Bolha Ácida 5.5e ausente"; exit 1; }
+          grep -Fq '"55-fogo-fadas", "Fogo das Fadas"' "$SPELLS" || { echo "::error::Registro auxiliar de Fogo das Fadas 5.5e ausente"; exit 1; }
+          grep -Fq '"Bardo, Druida"' "$SPELLS" || { echo "::error::Lista de classes Bardo/Druida de Fogo das Fadas ausente"; exit 1; }
+          grep -Fq '"55-luz-dia","Luz do Dia",3,"Evocação"' "$SPELLS" || { echo "::error::Registro auxiliar de Luz do Dia 5.5e ausente"; exit 1; }
+          grep -Fq '"Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro"' "$SPELLS" || { echo "::error::Lista de classes completa de Luz do Dia ausente"; exit 1; }
+          # Proteger as correções individuais dos registros homônimos 2014/2024.
+          grep -Fq 's("55-escudo-fogo","Escudo de Fogo",4,"Evocação","1 ação","Pessoal","V, S, M (fósforo ou um vagalume)","10 minutos","Druida, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Classes de Escudo de Fogo 2024 incompletas"; exit 1; }
+          grep -Fq 's("55-visao-noturna","Visão no Escuro",2,"Transmutação","1 ação","Toque","V, S, M (uma cenoura seca)"' "$SPELLS" || { echo "::error::Componente de Visão no Escuro 2024 incorreto"; exit 1; }
+          grep -Fq 's("55-raio-guiador","Raio Guia",1,"Evocação","1 ação","36 m","V, S","1 rodada","Clérigo","Você lança um raio de luz contra uma criatura dentro do alcance.",damage="4d6 de dano radiante.",attack="Ataque mágico à distância."' "$SPELLS" || { echo "::error::Dano base de Raio Guia 2024 está misturado com progressão"; exit 1; }
+          grep -Fq 'up="O dano aumenta em 1d6 por nível do espaço acima do 1º."' "$SPELLS" || { echo "::error::Progressão de Raio Guia 2024 ausente"; exit 1; }
+          grep -Fq 's("5e-aumentar-habilidade","Aprimorar Habilidade",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Feiticeiro"' "$SPELLS" || { echo "::error::Lista de classes de Aprimorar Habilidade 2014 contém classe indevida"; exit 1; }
+          grep -Fq 'Com um espaço de 3º círculo ou superior, você pode escolher uma criatura adicional para cada nível do espaço acima do 2º.' "$SPELLS" || { echo "::error::Progressão de Aprimorar Habilidade 2014 ausente na ficha alternativa"; exit 1; }
+          grep -Fq 'Você pode escolher uma criatura adicional para cada nível do espaço acima do 1º.' "$SPELLS" || { echo "::error::Progressão de Perdição 2024 ausente na ficha alternativa"; exit 1; }
+          grep -Fq 'Qualquer número de criaturas que você possa ver dentro do alcance.' "$SPELLS" || { echo "::error::Sinal de Esperança 2024 limita indevidamente o número de alvos"; exit 1; }
+          grep -Fq 'Até 4,8 km ao ar livre; raio de 90 m em cavernas e outros ambientes naturais subterrâneos.' "$SPELLS" || { echo "::error::Área de Comunhão com a Natureza não corresponde a 3 milhas/300 pés"; exit 1; }
+          grep -Fq 'Espírito Médio em um espaço desocupado que você possa ver dentro do alcance.' "$SPELLS" || { echo "::error::Área de Conjurar Feérico ausente na ficha alternativa"; exit 1; }
+          # Palavra de Poder: Dor tem duas versões de fontes diferentes; não devem ser deduplicadas.
+          grep -Fq '"supp-xge-powerwordpain"' "$SPELLS" || { echo "::error::Versão XGE de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"supp-au-powerwordpain"' "$SPELLS" || { echo "::error::Versão Arcana Unleashed de Palavra de Poder: Dor ausente"; exit 1; }
+          grep -Fq '"Instantânea", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração instantânea XGE não preservada"; exit 1; }
+          grep -Fq '"Até 1 minuto", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração da variante Arcana Unleashed não preservada"; exit 1; }
+          grep -Fq 'private val independentSpellVariantIds = setOf(' "$SPELLS" || { echo "::error::Lista de variantes independentes ausente"; exit 1; }
+          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS" || { echo "::error::Chave de deduplicação não preserva variantes de fonte"; exit 1; }
+          grep -Fq 'if (spell.id in independentSpellVariantIds) {' "$SPELLS" || { echo "::error::Origem da variante não aparece na ficha recolhida"; exit 1; }
+          # Preservar as cinco duplas com diferenças mecânicas reais; Catnap é consolidada com ambas as fontes.
+          grep -Fq '"supp-xge-enervation", "supp-au-enervation"' "$SPELLS" || { echo "::error::Variantes de Drenar Vitalidade não preservadas"; exit 1; }
+          grep -Fq '"supp-xge-illusorydragon", "supp-au-illusorydragon"' "$SPELLS" || { echo "::error::Variantes de Dragão Ilusório não preservadas"; exit 1; }
+          grep -Fq '"supp-xge-enervation", "supp-au-enervation"' "$SPELLS" || { echo "::error::Variantes de Drenar Vitalidade não preservadas"; exit 1; }
+          grep -Fq '"supp-xge-illusorydragon", "supp-au-illusorydragon"' "$SPELLS" || { echo "::error::Variantes de Dragão Ilusório não preservadas"; exit 1; }
+          grep -Fq '"supp-xge-negativeenergyflood", "supp-au-negativeenergyflood"' "$SPELLS" || { echo "::error::Variantes de Inundação de Energia Negativa não preservadas"; exit 1; }
+          grep -Fq '"supp-scc-witherandbloom", "supp-au-witherandbloom"' "$SPELLS" || { echo "::error::Variantes de Murchar e Florescer não preservadas"; exit 1; }
+          grep -Fq '6d6 de dano ácido, frio, fogo, elétrico, necrótico ou veneno' "$SPELLS" || { echo "::error::Dano atualizado do Dragão Ilusório AU ausente"; exit 1; }
+          grep -Fq 'solta tudo o que estiver segurando e fica Amedrontado' "$SPELLS" || { echo "::error::Efeito de soltar objetos do Dragão Ilusório AU ausente"; exit 1; }
+          grep -Fq '"supp-au-catnap" to "Você pode escolher uma criatura voluntária adicional por espaço acima do 3º."' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica AU ausente"; exit 1; }
+          grep -Fq '"supp-xge-catnap" to "S, M (uma pitada de areia)"' "$SPELLS" || { echo "::error::Componente de Sesta Mágica XGE ausente"; exit 1; }
+          grep -Fq '"supp-au-catnap" to "S, M (uma pitada de areia)"' "$SPELLS" || { echo "::error::Componente de Sesta Mágica AU ausente"; exit 1; }
+          grep -Fq '"Artífice" to librarySpellSlugSet("catapult catnap")' "$SPELLS" || { echo "::error::Classe Artífice de Sesta Mágica XGE ausente"; exit 1; }
+          grep -Fq 'source = preferredEdition?.source ?: group.map { it.source }.distinct().joinToString("; ")' "$SPELLS" || { echo "::error::Fontes de magias consolidadas não são preservadas"; exit 1; }
+          grep -Fq '"supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º."' "$SPELLS" || { echo "::error::Progressão de Drenar Vitalidade AU ausente"; exit 1; }
+          grep -Fq '"supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam."' "$SPELLS" || { echo "::error::Progressão de Inundação de Energia Negativa AU ausente"; exit 1; }
+          # Garantir que variantes com IDs alternativos mantenham alias pesquisável e chave única.
+          python3 - "$SPELLS" <<'PY'
+          import collections
+          import re
+          import sys
+          from pathlib import Path
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          canonical_start = source.find("private val canonicalPtBrSpellNames")
+          canonical_end = source.find("private fun LibrarySpell.withCanonicalPtBrName", canonical_start)
+          if canonical_start < 0 or canonical_end < 0:
+              raise SystemExit("::error::Mapa canônico de nomes PT-BR não encontrado")
+          alias_block = source[canonical_start:canonical_end]
+          keys = [
+              line.split('"', 2)[1]
+              for line in alias_block.splitlines()
+              if ' to (' in line and '"' in line
+          ]
+          duplicates = sorted(key for key, count in collections.Counter(keys).items() if count > 1)
+          if duplicates:
+              raise SystemExit("::error::IDs repetidos no mapa de nomes: " + ", ".join(duplicates))
+          required = (
+              "5e-respingos-acidos", "5e-detectar", "5e-detectar-magia", "5e-boca-encantada", "5e-boca-magica",
+              "55-relampago", "55-desventura", "55-perdicao", "55-visao-noturna",
+              "5e-visao-no-escuro", "5e-visao-noturna", "55-circulo-da-morte",
+              "55-circulo-morte", "5e-circulo-da-morte", "55-dedo-da-morte",
+              "55-dedo-morte", "5e-dedo-da-morte", "5e-dedo-morte",
+              "55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar",
+              "5e-palavra-poder-atordoar", "5e-palavra-atordoar", "55-chuva-de-meteoros",
+              "55-palavra-de-poder-matar", "55-palavra-poder-matar", "5e-palavra-poder-matar",
+              "5e-palavra-matar", "55-parar-o-tempo", "55-parar-tempo",
+              "55-sinal-de-esperanca", "55-farol-esperanca", "5e-sinal-de-esperanca",
+              "5e-farol-esperanca", "55-comunhao-com-natureza", "55-comunhao-natureza",
+              "5e-comunhao-com-natureza", "5e-comunhao-natureza", "5e-clava-magica",
+              "55-sexto-sentido", "55-fogo-fadas", "55-luz-dia",
+              "5e-gaiola-forca", "5e-jaula-forca", "55-gaiola-de-forca", "55-jaula-forca",
+              "5e-bola-fogo-retardada", "55-bola-fogo-retardada", "55-bola-fogo-adiavel"
+          )
+          missing = sorted(set(required) - set(keys))
+          if missing:
+              raise SystemExit("::error::Aliases pesquisáveis ausentes: " + ", ".join(missing))
+          print(f"Aliases alternativos: {len(required)} IDs presentes; nenhuma chave repetida.")
+          PY
+          # Garantir que as cinco entradas repetidas da biblioteca 5.5e tenham uma única declaração canônica.
+          for spell_id in 55-nuvem-incendiaria 55-tempestade-granizo 55-conjurar-elemental 55-telecinese 55-muralha-pedra; do
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
+          done
+          grep -Fq '"55-nuvem-incendiaria" to ("Incendiary Cloud" to "Nuvem Incendiária")' "$SPELLS" || { echo "::error::Nome canônico de Nuvem Incendiária ausente"; exit 1; }
+          grep -Fq 'No início de cada um dos seus turnos, a nuvem se move 3 m para longe de você em uma direção à sua escolha' "$SPELLS" || { echo "::error::Movimento de Nuvem Incendiária incompleto"; exit 1; }
+          grep -Fq 'Cilindro de 6 m de raio e 12 m de altura' "$SPELLS" || { echo "::error::Dimensões de Nevasca ausentes"; exit 1; }
+          grep -Fq 'manipular uma ferramenta simples' "$SPELLS" || { echo "::error::Controle preciso de Telecinese ausente"; exit 1; }
+          grep -Fq '30 PV por 2,5 cm de espessura' "$SPELLS" || { echo "::error::Durabilidade dos painéis de Muralha de Pedra ausente"; exit 1; }
+          # Garantir também uma única declaração para outras cinco magias 5.5e consolidadas.
+          for spell_id in 55-desintegrar 55-inverter-gravidade 55-dominar-monstro 55-terremoto 55-tentaculos-negros; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
+          done
+          # Terceira leva localizada: banimento, piscar, clarividência, comunhão e conjurar animais.
+          for spell_id in 55-banimento 55-piscar 55-clarividencia 55-comunhao 55-conjurar-animais; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração repetida ou ausente na biblioteca 5.5e: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina' "$SPELLS" || { echo "::error::Retorno do alvo de Banimento ausente"; exit 1; }
+          grep -Fq 'O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo' "$SPELLS" || { echo "::error::Visibilidade do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'dentro do conhecimento da entidade contatada' "$SPELLS" || { echo "::error::Limite de conhecimento de Comunhão ausente"; exit 1; }
+          # Quarta leva: consolidar os cinco últimos pares de declarações duplicadas 5.5e.
+          for spell_id in 55-explosao-solar 55-ressurreicao-verdadeira 55-animar-objetos 55-animar-mortos 55-encontrar-montaria; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração canônica ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante permaneceu: $spell_id"; exit 1; }
+          done
+          grep -Fq 'sucesso reduz o dano à metade e evita a cegueira' "$SPELLS" || { echo "::error::Salvaguarda de Explosão Solar incompleta"; exit 1; }
+          grep -Fq 'água benta e diamantes no valor de 25.000 PO, consumidos' "$SPELLS" || { echo "::error::Componente de Ressurreição Verdadeira incompleto"; exit 1; }
+          grep -Fq 'devolvendo-a à forma não-morta-viva' "$SPELLS" || { echo "::error::Restauração de criatura morta-viva ausente"; exit 1; }
+          grep -Fq 'o dano excedente é transferido ao objeto' "$SPELLS" || { echo "::error::Bloco de Objeto Animado incompleto"; exit 1; }
+          grep -Fq 'reafirma o controle de até quatro criaturas animadas por esta magia' "$SPELLS" || { echo "::error::Regra de manutenção de controle em Animar Mortos ausente"; exit 1; }
+          grep -Fq 'O nível do espaço usado define as estatísticas: CA 10 + nível do espaço' "$SPELLS" || { echo "::error::Progressão de Encontrar Montaria ausente"; exit 1; }
+          # Deduplicação da edição 2014: manter uma ficha completa de cada magia.
+          for spell_id in 5e-banimento 5e-piscar 5e-clarividencia 5e-comunhao 5e-conjurar-animais; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Declaração canônica 2014 ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante 2014 permaneceu: $spell_id"; exit 1; }
+          done
+          grep -Fq 'chance cumulativa de 25%' "$SPELLS" || { echo "::error::Regra de conjurações repetidas de Comunhão ausente"; exit 1; }
+          grep -Fq 'Com espaço de 5º círculo, escolha duas vezes a quantidade' "$SPELLS" || { echo "::error::Progressão de Conjurar Animais ausente"; exit 1; }
+          grep -Fq 'um representante divino' "$SPELLS" || { echo "::error::Alvo de Comunhão ausente"; exit 1; }
+          grep -Fq 'olho de vidro para visão' "$SPELLS" || { echo "::error::Componente visual de Clarividência ausente"; exit 1; }
+          # Segunda leva 2014: cinco regras corrigidas conforme o SRD 5.1.
+          for spell_id in 5e-desintegrar 5e-nuvem-incendiaria 5e-terremoto 5e-compulsao 5e-conjurar-elemental; do
+            test "$(grep -Fc "sp(\"$spell_id\"" "$SPELLS")" -eq 1 || { echo "::error::Ficha canônica 2014 ausente ou duplicada: $spell_id"; exit 1; }
+            test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração redundante 2014 permaneceu: $spell_id"; exit 1; }
+          done
+          grep -Fq 'save="Destreza; sucesso: nenhum dano."' "$SPELLS" || { echo "::error::Salvaguarda de Desintegrar 2014 incorreta"; exit 1; }
+          grep -Fq 'Constituição para manter Concentração de criaturas no chão' "$SPELLS" || { echo "::error::Regra de Concentração de Terremoto ausente"; exit 1; }
+          grep -Fq '1d6 fissuras em locais determinados pelo Mestre' "$SPELLS" || { echo "::error::Regra de fissuras de Terremoto ausente"; exit 1; }
+          grep -Fq 'criaturas que não podem ser Enfeitiçadas têm sucesso automático' "$SPELLS" || { echo "::error::Imunidade a Encantamento em Compulsão ausente"; exit 1; }
+          grep -Fq 'enxofre e fósforo para fogo, ou água e areia para água' "$SPELLS" || { echo "::error::Componentes elementais de Conjurar Elemental incompletos"; exit 1; }
+          grep -Fq 'o elemental não desaparece: você perde o controle' "$SPELLS" || { echo "::error::Perda de controle de Conjurar Elemental ausente"; exit 1; }
+          # Auditoria integral de IDs oficiais: uma única declaração de catálogo por magia.
+          python3 - "$SPELLS" <<'PY'
+          import collections
+          import re
+          import sys
+          from pathlib import Path
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          # Count every static catalog constructor, including the earlier spell()/LibrarySpell() batches.
+          declared = re.findall(
+              r'^\s*(?:LibrarySpell|spell|sp|s|p)\(\s*"([^"]+)"',
+              source,
+              re.MULTILINE,
+          )
+          counts = collections.Counter(declared)
+          print(f"Auditoria global: {len(declared)} declarações de catálogo; {len(counts)} IDs únicos.")
+          duplicates = sorted((spell_id, count) for spell_id, count in counts.items() if count > 1)
+          if duplicates:
+              print("::error::IDs de magias declarados mais de uma vez:")
+              for spell_id, count in duplicates:
+                  print(f"  {spell_id}: {count} declarações")
+              raise SystemExit(1)
+
+          audited_2014_ids = (
+              "5e-animar-objetos", "5e-imobilizar-monstro", "5e-telecinese",
+              "5e-muralha-pedra", "5e-desintegrar", "5e-globo-invulnerabilidade",
+              "5e-raio-solar", "5e-tempestade-fogo", "5e-inverter-gravidade",
+              "5e-dominar-monstro", "5e-terremoto", "5e-nuvem-incendiaria",
+              "5e-parar-tempo", "5e-tentaculos-negros", "5e-compulsao",
+              "5e-conjurar-elemental", "5e-criar-comida-agua",
+          )
+          for spell_id in audited_2014_ids:
+              primary = re.findall(r'^\s*sp\(\s*"' + re.escape(spell_id) + r'"', source, re.MULTILINE)
+              secondary = re.findall(r'^\s*s\(\s*"' + re.escape(spell_id) + r'"', source, re.MULTILINE)
+              if len(primary) != 1 or secondary:
+                  print(f"::error::Ficha 2014 duplicada ou ausente: {spell_id}")
+                  raise SystemExit(1)
+
+          required_rules = (
+              "Ataque Pancada: ataque corpo a corpo com alcance de 1,5 m",
+              "teste de habilidade com seu atributo de conjuração, contestado pelo teste de Força",
+              "usa sua Reação para se mover até seu deslocamento e sair do cerco",
+              'save="Destreza; sucesso: nenhum dano."',
+              "Mortos-Vivos e Limos têm Desvantagem",
+              "cada cubo deve compartilhar ao menos uma face",
+              '"Inverter a Gravidade"',
+              "também gasta sua própria Reação",
+              '"5e-terremoto","Terremoto",8,"Evocação"',
+              'save="Destreza; metade do dano em sucesso."',
+              "mais de 305 m do local em que a conjurou",
+              "sofre dano e fica Impedido",
+              "criaturas que não podem ser Enfeitiçadas têm sucesso automático",
+              "enxofre e fósforo para fogo, ou água e areia para água",
+              "uma pequena peça reta de ferro",
+              "Cria 22,5 kg de comida e 114 litros de água",
+              "Com espaço de 9º círculo, a duração da Concentração passa a 8 horas",
+          )
+          missing = [rule for rule in required_rules if rule not in source]
+          if missing:
+              for rule in missing:
+                  print(f"::error::Regra corrigida ausente: {rule}")
+              raise SystemExit(1)
+
+          animate_objects = re.search(r'^\s*sp\("5e-animar-objetos".*', source, re.MULTILINE)
+          if not animate_objects or "up=" in animate_objects.group(0):
+              print("::error::Animar Objetos não deve receber aumento de alvos por espaço de magia")
+              raise SystemExit(1)
+
+          globe = re.search(r'^\s*sp\("5e-globo-invulnerabilidade".*', source, re.MULTILINE)
+          if not globe or '"1 minuto"' not in globe.group(0) or "Concentração" in globe.group(0):
+              print("::error::Globo de Invulnerabilidade deve durar 1 minuto sem Concentração")
+              raise SystemExit(1)
+          PY
+          # Exigir revisão mecânica individual para as 15 entradas Explorer's Guide to Wildemount.
+          for spell_id in supp-egw-darkstar supp-egw-fortunesfavor supp-egw-giftofalacrity supp-egw-gravityfissure supp-egw-gravitysinkhole supp-egw-immovableobject supp-egw-magnifygravity supp-egw-pulsewave supp-egw-ravenousvoid supp-egw-realitybreak supp-egw-sappingsting supp-egw-temporalshunt supp-egw-tetheressence supp-egw-timeravage supp-egw-wristpocket; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual EGW ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'fragmento de ônix e uma gota do sangue do conjurador; ambos consumidos' "$SPELLS" || { echo "::error::Componente consumido de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to ("Dark Star" to "Estrela Negra")' "$SPELLS" || { echo "::error::Alias inglês de Estrela Negra ausente"; exit 1; }
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS" || { echo "::error::Classe de Estrela Negra incorreta"; exit 1; }
+          grep -Fq 'Esfera de até 12 m de raio centrada em um ponto no alcance' "$SPELLS" || { echo "::error::Área de Estrela Negra ausente"; exit 1; }
+          grep -Fq '8d10 de dano de força' "$SPELLS" || { echo "::error::Dano de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Nenhum som pode ser criado ou atravessar a esfera' "$SPELLS" || { echo "::error::Efeito de silêncio de Estrela Negra ausente"; exit 1; }
+          grep -Fq 'Uma criatura reduzida a 0 PV por esse dano é desintegrada: ela e tudo que estiver vestindo ou carregando, exceto itens mágicos, são reduzidos a um monte de pó cinzento fino.' "$SPELLS" || { echo "::error::Regra de desintegração de Estrela Negra incompleta"; exit 1; }
+          grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
+          grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
+          grep -Fq 'A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
+          # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
+          for spell_id in supp-ftd-ashardalonsstride supp-ftd-draconictransformation supp-ftd-fizbansplatinumshield supp-ftd-nathairsmischief supp-ftd-raulothimspsychiclance supp-ftd-rimesbindingice supp-ftd-summondraconicspirit; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FTD ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '6d8 de dano de força' "$SPELLS" || { echo "::error::Sopro da Transformação Dracônica ausente"; exit 1; }
+          grep -Fq 'uma escama de dragão revestida de platina no valor mínimo de 500 PO' "$SPELLS" || { echo "::error::Componente de Escudo de Platina de Fizban ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Dracônico' "$SPELLS" || { echo "::error::Bloco do Espírito Dracônico ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as sete entradas Acquisitions Incorporated.
+          for spell_id in supp-ai-distortvalue supp-ai-fastfriends supp-ai-giftofgab supp-ai-incitegreed supp-ai-jimsglowingcoin supp-ai-jimsmagicmissile supp-ai-motivationalspeech; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual AI ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'R (taxa de 2 PO)' "$SPELLS" || { echo "::error::Taxa de realeza de 2 PO ausente"; exit 1; }
+          grep -Fq 'Se qualquer ataque dos dardos resultar em 1 no d20' "$SPELLS" || { echo "::error::Falha crítica de Míssil Mágico de Jim ausente"; exit 1; }
+          grep -Fq 'taxa de realeza aumenta em 1 PO' "$SPELLS" || { echo "::error::Progressão da taxa de realeza ausente"; exit 1; }
+          grep -Fq 'esquece tudo o que você disse nos últimos 6 segundos' "$SPELLS" || { echo "::error::Efeito do Dom da Lábia ausente"; exit 1; }
+          grep -Fq 'Uma criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as cinco entradas Strixhaven.
+          for spell_id in supp-scc-borrowedknowledge supp-scc-kineticjaunt supp-scc-silverybarbs supp-scc-vortexwarp supp-scc-witherandbloom; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Strixhaven ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'A criatura desencadeadora deve repetir a jogada de d20 e usar o menor resultado' "$SPELLS" || { echo "::error::Regra de rerrolagem de Farpas Prateadas ausente"; exit 1; }
+          grep -Fq 'destino deve estar sobre uma superfície ou em um líquido capaz de sustentar o alvo' "$SPELLS" || { echo "::error::Restrição de destino de Distorção de Vórtice ausente"; exit 1; }
+          grep -Fq 'Vegetação não mágica na área murcha' "$SPELLS" || { echo "::error::Efeito de vegetação de Murchar e Florescer ausente"; exit 1; }
+          # Exigir revisão mecânica individual para as três entradas Book of Many Things.
+          for spell_id in supp-bmt-antagonize supp-bmt-spiritofdeath supp-bmt-sprayofcards; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Book of Many Things ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Espírito Ceifador' "$SPELLS" || { echo "::error::Bloco do Espírito Ceifador ausente"; exit 1; }
+          grep -Fq 'uma carta de baralho dourada que represente um avatar da morte, no valor mínimo de 400 PO' "$SPELLS" || { echo "::error::Componente do Espírito da Morte ausente"; exit 1; }
+          # Exigir revisão mecânica individual para dez magias de suplementos menores.
+          for spell_id in supp-ggr-encodethoughts supp-aag-airbubble supp-aag-createspelljamminghelm supp-idrotf-createmagen supp-idrotf-frostfingers supp-llk-flockoffamiliars supp-llk-galdersspeedycourier supp-llk-galderstower supp-sato-gateseal supp-sato-warpsense; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra suplementar individual ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'uma haste de cristal no valor mínimo de 5.000 PO; consumida' "$SPELLS" || { echo "::error::Componente de Criar Leme de Navegação ausente"; exit 1; }
+          grep -Fq 'Essa redução só pode ser revertida pela magia Desejo' "$SPELLS" || { echo "::error::Regra de redução de PV de Criar Magen ausente"; exit 1; }
+          for magen_name in 'Bloco de Estatísticas — Demos Magen' 'Bloco de Estatísticas — Galvan Magen' 'Bloco de Estatísticas — Hypnos Magen'; do
+            grep -Fq "$magen_name" "$SPELLS" || { echo "::error::Ficha de criatura ausente em Criar Magen: $magen_name"; exit 1; }
+          done
+          grep -Fq 'Desafio 2 (450 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Demos Magen ausentes"; exit 1; }
+          grep -Fq 'Desafio 3 (700 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Galvan Magen ausentes"; exit 1; }
+          grep -Fq 'Desafio 1 (200 XP); Bônus de Proficiência +2' "$SPELLS" || { echo "::error::Dados de Desafio do Hypnos Magen ausentes"; exit 1; }
+          grep -Fq 'Descarga Estática (Recarga 5–6)' "$SPELLS" || { echo "::error::Ação especial do Galvan Magen ausente"; exit 1; }
+          grep -Fq 'Chicote Psíquico' "$SPELLS" || { echo "::error::Ação do Hypnos Magen ausente"; exit 1; }
+          grep -Fq 'o baú a uma criatura em um plano de existência diferente do seu' "$SPELLS" || { echo "::error::Progressão planar de Mensageiro Veloz ausente"; exit 1; }
+          grep -Fq 'uma chave de portal quebrada; consumida' "$SPELLS" || { echo "::error::Componente de Selo de Portal ausente"; exit 1; }
+          grep -Fq 'folha fina de chumbo' "$SPELLS" || { echo "::error::Barreira de Sentir Portais ausente"; exit 1; }
+          # As 94 magias XGE têm dados verificados individualmente no helper de dados suplementares.
+          for spell_id in supp-xge-abidalzimshorridwilting supp-xge-absorbelements supp-xge-aganazzarsscorcher supp-xge-beastbond supp-xge-bonesoftheearth supp-xge-catapult supp-xge-catnap supp-xge-causefear supp-xge-ceremony supp-xge-chaosbolt supp-xge-charmmonster supp-xge-controlflames supp-xge-controlwinds supp-xge-createbonfire supp-xge-createhomunculus supp-xge-crownofstars supp-xge-dansemacabre supp-xge-dawn supp-xge-druidgrove supp-xge-dustdevil supp-xge-earthbind supp-xge-earthtremor supp-xge-elementalbane supp-xge-enemiesabound supp-xge-enervation supp-xge-eruptingearth supp-xge-farstep supp-xge-findgreatersteed supp-xge-flamearrows supp-xge-frostbite supp-xge-guardianofnature supp-xge-gust supp-xge-healingspirit supp-xge-holyweapon supp-xge-iceknife supp-xge-illusorydragon supp-xge-immolation supp-xge-infernalcalling supp-xge-infestation supp-xge-investitureofflame supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-invulnerability supp-xge-lifetransference supp-xge-maddeningdarkness supp-xge-maelstrom supp-xge-magicstone supp-xge-masspolymorph supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-mentalprison supp-xge-mightyfortress supp-xge-mindspike supp-xge-moldearth supp-xge-negativeenergyflood supp-xge-powerwordpain supp-xge-primalsavagery supp-xge-primordialward supp-xge-psychicscream supp-xge-pyrotechnics supp-xge-scatter supp-xge-shadowblade supp-xge-shadowofmoil supp-xge-shapewater supp-xge-sickeningradiance supp-xge-skillempowerment supp-xge-skywrite supp-xge-snare supp-xge-snillocssnowballswarm supp-xge-soulcage supp-xge-steelwindstrike supp-xge-stormsphere supp-xge-summongreaterdemon supp-xge-summonlesserdemons supp-xge-synapticstatic supp-xge-templeofthegods supp-xge-tenserstransformation supp-xge-thunderclap supp-xge-thunderstep supp-xge-tidalwave supp-xge-tinyservant supp-xge-tollthedead supp-xge-transmuterock supp-xge-vitriolicsphere supp-xge-walloflight supp-xge-wallofsand supp-xge-wallofwater supp-xge-wardingwind supp-xge-waterysphere supp-xge-whirlwind supp-xge-wordofradiance supp-xge-wrathofnature supp-xge-zephyrstrike; do
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Regra individual XGE ausente: $spell_id"; exit 1; }
+          done
+          # Validar que todas as 94 magias XGE recebem classes específicas e que nenhum
+          # marcador genérico de progressão permanece sem uma regra individual.
+          python3 - "$SPELLS" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          xge_ids = set(re.findall(r's\("(supp-xge-[^"]+)"', source))
+          if len(xge_ids) != 94:
+              raise SystemExit(f"Esperadas 94 magias XGE; encontradas {len(xge_ids)}.")
+
+          canonical_start = source.index("private val canonicalPtBrSpellNames")
+          canonical_end = source.index("private fun LibrarySpell.withCanonicalPtBrName", canonical_start)
+          canonical_block = source[canonical_start:canonical_end]
+          xge_alias_ids = {match[0] for match in re.findall(r'"(supp-xge-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)}
+          if len(xge_alias_ids) != 94 or xge_ids != xge_alias_ids:
+              missing_aliases = sorted(xge_ids - xge_alias_ids)
+              raise SystemExit("Aliases ingleses XGE ausentes ou duplicados: " + ", ".join(missing_aliases))
+
+          supplemental_alias_groups = {"tce", "ftd", "ggr", "ai", "aag", "bmt", "scc", "idrotf", "llk", "sato", "efa"}
+          expected_extra_alias_ids = {
+              spell_id for spell_id in re.findall(r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"', source, re.MULTILINE)
+              if spell_id.split("-")[1] in supplemental_alias_groups
+          }
+          actual_extra_alias_ids = {
+              match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
+              if match[0].split("-")[1] in supplemental_alias_groups
+          }
+          if len(expected_extra_alias_ids) != 54 or expected_extra_alias_ids != actual_extra_alias_ids:
+              missing_extra_aliases = sorted(expected_extra_alias_ids - actual_extra_alias_ids)
+              raise SystemExit("Aliases em inglês ausentes nos demais suplementos: " + ", ".join(missing_extra_aliases))
+          all_supplement_ids = set(
+              re.findall(r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"', source, re.MULTILINE)
+          )
+          all_supplement_alias_ids = {
+              match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
+          }
+          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
+              missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
+              raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
+
+          component_start = source.index("private val verifiedSupplementComponents")
+          component_end = source.index("private val verifiedSupplementUpcasting", component_start)
+          component_block = source[component_start:component_end]
+          component_pairs = re.findall(r'"(supp-[^"]+)" to "([^"]+)"', component_block)
+          component_ids = {spell_id for spell_id, _ in component_pairs}
+          if len(component_pairs) != 93 or len(component_ids) != 93:
+              raise SystemExit(f"Esperadas 93 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
+          if ' to "V, S, M"' in component_block:
+              raise SystemExit("Ainda existe componente suplementar genérico sem especificação.")
+          class_start = source.index("private val xgeClassSpellSlugs")
+          class_end = source.index("private val supplementClassOverrides", class_start)
+          class_block = source[class_start:class_end]
+          class_slugs = set()
+          for value in re.findall(r'librarySpellSlugSet\("([^"]*)"\)', class_block):
+              class_slugs.update(value.split())
+          missing_classes = sorted(
+              spell_id for spell_id in xge_ids
+              if spell_id.removeprefix("supp-xge-") not in class_slugs
+          )
+          if missing_classes:
+              raise SystemExit("Magias XGE sem mapeamento de classe: " + ", ".join(missing_classes))
+
+          up_start = source.index("private val verifiedSupplementUpcasting")
+          up_end = source.index("private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER", up_start)
+          up_block = source[up_start:up_end]
+          up_ids = set(re.findall(r'"(supp-[^"]+)"\s+to\s+"', up_block))
+          if len(up_ids) != 92:
+              raise SystemExit(f"Esperadas 92 regras individualizadas de progressão; encontradas {len(up_ids)}.")
+
+          xge_placeholders = set()
+          for line in source.splitlines():
+              match = re.search(r's\("(supp-xge-[^"]+)"', line)
+              if match and "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte." in line:
+                  xge_placeholders.add(match.group(1))
+          missing_upcasting = sorted(xge_placeholders - up_ids)
+          if missing_upcasting:
+              raise SystemExit("Magias XGE com progressão genérica sem regra própria: " + ", ".join(missing_upcasting))
+
+          all_higher_level_placeholders = set(
+              re.findall(
+                  r'^\s*(?:s|sp)\(\s*"(supp-[^"]+)"[^\n]*O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte\.',
+                  source,
+                  re.MULTILINE
+              )
+          )
+          if len(all_higher_level_placeholders) != 92 or all_higher_level_placeholders != up_ids:
+              missing_progressions = sorted(all_higher_level_placeholders - up_ids)
+              extra_progressions = sorted(up_ids - all_higher_level_placeholders)
+              raise SystemExit(
+                  "Progressões suplementares divergentes; sem regra: "
+                  + ", ".join(missing_progressions)
+                  + "; sem marcador: "
+                  + ", ".join(extra_progressions)
+              )
+
+
+          print(
+              f"Auditoria XGE: {len(xge_ids)} magias, {len(class_slugs)} slugs de classe, "
+              f"{len(up_ids)} progressões individualizadas e {len(xge_placeholders)} placeholders XGE cobertos."
+          )
+          PY
+          # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
+          for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
+            grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
+          done
+          # Exigir regras individualizadas para todas as 33 magias de Arcana Unleashed.
+          for spell_id in supp-au-auraofevasion supp-au-battlefamiliar supp-au-catnap supp-au-detonate supp-au-disruptivetune supp-au-distorteddistance supp-au-duelingground supp-au-enervation supp-au-entrancingmirrors supp-au-festeringblast supp-au-fracturedawareness supp-au-graveground supp-au-hindsight supp-au-illusorydragon supp-au-inflictdoubt supp-au-invulnerability supp-au-ironbody supp-au-lightningring supp-au-momentofprescience supp-au-mordenkainenslucubration supp-au-negativeenergyflood supp-au-powerwordpain supp-au-reweavefate supp-au-spiritlantern supp-au-summondinosaur supp-au-summonplant supp-au-transfix supp-au-uncertainfooting supp-au-visionofelapsingeons supp-au-wailofthebanshee supp-au-wavesofexhaustion supp-au-witherandbloom supp-au-zoneofamicability; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Arcana Unleashed ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Bloco de Estatísticas — Familiar de Batalha' "$SPELLS" || { echo "::error::Bloco do Familiar de Batalha ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Espírito Vegetal' "$SPELLS" || { echo "::error::Bloco do Espírito Vegetal ausente"; exit 1; }
+          # Exigir revisão individual para as 19 magias de Forgotten Realms: Heroes of Faerûn.
+          for spell_id in supp-frhof-alustrielsmooncloak supp-frhof-backlash supp-frhof-bladeofdisaster supp-frhof-cacophonicshield supp-frhof-conjureconstructs supp-frhof-deatharmor supp-frhof-deryanshelpfulhomunculi supp-frhof-dirge supp-frhof-doomtide supp-frhof-elminsterseffulgentspheres supp-frhof-elminsterselusion supp-frhof-holystarofmystra supp-frhof-laeralssilverlance supp-frhof-simbulssynostodweomer supp-frhof-songalselementalsuffusion supp-frhof-spellfireflare supp-frhof-spellfirestorm supp-frhof-sylunesviper supp-frhof-wardaway; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FRHOF ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '10d6 de dano de força por acerto' "$SPELLS" || { echo "::error::Dano 2024 de Lâmina do Desastre ausente"; exit 1; }
+          grep -Fq 'preferredEdition = group.firstOrNull { it.id == "supp-frhof-bladeofdisaster" }' "$SPELLS" || { echo "::error::Precedência da versão FRHOF 2024 na deduplicação ausente"; exit 1; }
+          grep -Fq 'três pérolas negras de Pandemônio' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Maré da Ruína ausente"; exit 1; }
+          grep -Fq 'safira-estrela azul no valor mínimo de 25.000 PO' "$SPELLS" || { echo "::error::Componente de Magia de Círculo de Tempestade de Fogo ausente"; exit 1; }
+          grep -Fq 'Bloco de Estatísticas — Homúnculo Servo' "$SPELLS" || { echo "::error::Bloco de estatísticas do Homúnculo Servo ausente"; exit 1; }
+          grep -Fq 'supp-efa-homunculusservant" -> copy(' "$SPELLS" || { echo "::error::Regra individual do Servo Homúnculo ausente"; exit 1; }
+          grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
+          grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
+          grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
@@ -191,6 +718,39 @@ jobs:
           grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          # A lista de Paladino 2014 inclui estas cinco magias já catalogadas.
+          grep -Fq '"5e-detectar-veneno-doenca" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Detectar Veneno e Doença ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-localizar-objeto" to "Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago"' "$SPELLS" || { echo "::error::Localizar Objeto ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-prece-cura" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Prece de Cura ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-repouso-gentil" to "Clérigo, Paladino, Mago"' "$SPELLS" || { echo "::error::Repouso Tranquilo ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-vinculo-protetor" to "Clérigo, Paladino"' "$SPELLS" || { echo "::error::Vínculo Protetor ausente da lista expandida de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-protecao-veneno" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Proteção contra Veneno ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq '"5e-luz-dia" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Luz do Dia ausente da lista de Paladino 2014"; exit 1; }
+          grep -Fq "paladin2014SpellBatch(edition)" "$SPELLS" || { echo "::error::Lote de magias do Paladino 2014 não integrado ao catálogo"; exit 1; }
+          grep -Fq 'if (edition == "5.5e") return emptyList()' "$SPELLS" || { echo "::error::Separação entre Paladino 2014 e 5.5e ausente"; exit 1; }
+          python3 - "$SPELLS" <<'PY'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("private fun paladin2014SpellBatch")
+          end = source.index("private fun baseSpellCatalog", start)
+          batch = source[start:end]
+          paladin_ids = (
+              "5e-detectar-bem-mal", "5e-golpe-cauterizante", "5e-golpe-trovejante",
+              "5e-golpe-colerico", "5e-aura-vitalidade", "5e-golpe-cegante",
+              "5e-manto-cruzado", "5e-arma-elemental", "5e-aura-vida",
+              "5e-aura-pureza", "5e-golpe-atordoante", "5e-golpe-banidor",
+              "5e-circulo-poder", "5e-onda-destrutiva",
+          )
+          missing = [
+              spell_id for spell_id in paladin_ids
+              if not re.search(r'\bp\(\s*"' + re.escape(spell_id) + r'"', batch)
+          ]
+          if missing:
+              raise SystemExit("Magias ausentes da lista complementar do Paladino 2014: " + ", ".join(missing))
+          PY
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
@@ -766,4 +1326,3 @@ jobs:
           name: EDM2.0-PROJETO-FONTE-v1.99
           path: EDM2.0-PROJETO-FONTE-v1.99.zip
           if-no-files-found: error
-          

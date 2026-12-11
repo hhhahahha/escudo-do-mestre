@@ -1,6 +1,6 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 9 de dezembro de 2026  
+**Última revisão:** 11 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
@@ -115,21 +115,482 @@ A base `main` está em EDM2.0 v1.99 / versionCode 100; o workflow #305 concluiu 
 A branch ainda aguarda integração e build próprio. As regras de outras magias de *Forgotten Realms: Heroes of Faerûn*, a cobertura integral dos suplementos e a limpeza das declarações duplicadas permanecem pendentes. Não declarar a biblioteca completa antes da comparação individual com as fontes oficiais e dos testes funcionais.
 
 
-## Correção pós-PR #21 — 9 de dezembro de 2026
+## Continuidade da auditoria de suplementos — Tasha's Cauldron of Everything
 
-O workflow #306 (commit `4e7e3ef`) passou na etapa de auditoria estática e falhou em `compileReleaseKotlin`. A causa foi uma segunda cópia parcial/extensa do arquivo `SpellLibrary.kt`, gerando imports, propriedades e funções duplicadas. A branch `fix/spell-library-duplicate-kotlin-block-2026-12-09` remove o trecho repetido. A validação estática nessa branch encontrou exatamente uma declaração de pacote, uma definição de `LibrarySpell`, uma função de deduplicação e um componente de tela, mantendo 291 nomes e 20 regras suplementares. A validação Android desta correção ainda está pendente.
+A branch `audit/tashas-cauldron-individual-review-2026-12-09`, baseada na branch de conteúdo `fix/spell-library-content-audit-2026-12-09`, acrescenta regras individualizadas às 21 entradas TCE do catálogo. Os metadados de nomes e classes foram conferidos, os componentes materiais foram detalhados e o workflow recebeu assertions para proteger os 21 overrides.
 
-
-## Rodada de FRHOF — 9 de dezembro de 2026
-
-A branch `fix/frhof-spell-mechanics-2026-12-09` amplia para **28** o total de overrides mecânicos próprios no helper: 20 de *Arcana Unleashed* e oito de *Forgotten Realms: Heroes of Faerûn*. As oito novas fichas são Manto Lunar de Alustriel, Esferas Radiantes de Elminster, Maré da Ruína, Lança Prateada de Laeral, Escudo Cacofônico, Armadura da Morte, Canto Fúnebre e Sinostodweômero de Simbul. A branch mantém as 291 equivalências PT-BR/inglês e aguarda revisão, integração e build Android.
+A revisão ainda não está integrada nem possui build CI confirmado. Os nove blocos completos de estatísticas das magias de invocação não foram incorporados ao visualizador. Também permanece uma decisão de deduplicação para Lâmina do Desastre, que aparece com regras de Tasha e em uma reimpressão 2024 de FRHOF. As referências públicas permitem cotejo mecânico, mas não certificação literal contra o texto integral licenciado.
 
 
-## Correção de sintaxe do mapa de nomes — 9 de dezembro de 2026
+## Continuidade da auditoria de suplementos — Wildemount
 
-O build #310 confirmou que a duplicação de declarações foi eliminada, mas falhou por fechamento prematuro do `mapOf` de nomes. A branch `fix/spell-catalog-map-syntax-2026-12-09` corrige o fechamento e mantém 291 equivalências, 28 overrides mecânicos e a revisão FRHOF. Ainda é necessária compilação CI.
+Na branch `audit/tashas-cauldron-individual-review-2026-12-09), a rodada seguinte à revisão TCE acrescenta regras mecânicas individualizadas às 15 entradas de *Explorer's Guide to Wildemount*. A rodada também detalha componentes consumidos, corrige mapeamentos de classes de Cronurgia/Graviturgia e adiciona assertions para proteger as correções.
+
+A branch ainda não está integrada e o build Android precisa ser executado após integração. As regras foram cotejadas com referências secundárias públicas; a conferência literal contra o texto licenciado permanece pendente.
 
 
-## Fechamento de FRHOF — 9 de dezembro de 2026
+## Continuidade da auditoria de suplementos — Fizban's Treasury of Dragons
 
-A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânicas FRHOF que faltavam. O subconjunto totaliza 19/19 entradas com regras individualizadas. O helper passa de 28 para 39 overrides (20 Arcana Unleashed + 19 FRHOF). O mapa mantém 291 pares inglês/PT-BR e a separação 2014/2024. A branch ainda aguarda revisão, integração e build Android.
+Na branch `audit/tashas-cauldron-individual-review-2026-12-09`, a auditoria individual das sete magias de *Fizban's Treasury of Dragons* acrescenta os efeitos detalhados e suas progressões. O bloco de estatísticas de Invocar Espírito Dracônico também foi incorporado à ficha para que a magia não dependa de um bloco externo ausente no visualizador.
+
+A documentação e o workflow foram atualizados com assertions. A branch ainda não tem build Android confirmado; a cópia de referência consultada não substitui o texto licenciado para conferência editorial final.
+
+
+## Continuidade da auditoria de suplementos — Acquisitions Incorporated
+
+A branch de auditoria adiciona regras individualizadas às sete magias de *Acquisitions Incorporated*. As taxas e a regra geral dos componentes de realeza foram documentadas; as classes seguem a alocação tradicional do suplemento, com a liberdade opcional de aprovação pelo Mestre registrada no relatório.
+
+A branch ainda não foi integrada nem possui build Android confirmado. O próximo lote permanece em outros suplementos ainda cadastrados sem regras individuais.
+
+
+## Continuidade da auditoria de suplementos — Strixhaven
+
+A branch atual acrescenta regras individualizadas às cinco magias de *Strixhaven: A Curriculum of Chaos*. Foram conferidos os mapeamentos de classes, componentes, salvaguardas, restrições de teleporte e efeitos combinados de dano/cura. O workflow passou a exigir a presença dos cinco overrides.
+
+A branch permanece sem build Android confirmado até integração e execução da CI.
+
+
+## Continuidade da auditoria de suplementos — The Book of Many Things
+
+A branch atual acrescenta regras individualizadas às três magias BMT. A ficha do Espírito da Morte agora inclui o bloco completo do Espírito Ceifador, que faltava para que o conjurador pudesse usar a invocação sem consultar um segundo registro externo. As outras duas magias receberam seus gatilhos, danos, salvaguardas e progressões.
+
+As alterações ainda aguardam integração e CI Android.
+
+
+## Continuidade da auditoria — suplementos menores
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` agora inclui revisão individual de dez magias provenientes de *Guildmasters' Guide to Ravnica*, *Astral Adventurer's Guide*, *Icewind Dale: Rime of the Frostmaiden*, *Lost Laboratory of Kwalish* e *Planescape: Adventures in the Multiverse*. Os efeitos, componentes, condições, destinos, progressões e classes foram documentados, e o workflow protege os dez registros.
+
+Criar Magen agora apresenta os blocos de Demos, Galvan e Hypnos Magen dentro da ficha da magia. A branch ainda não foi integrada à `main`.
+
+
+## Continuidade da auditoria — fechamento de Arcana Unleashed
+
+A branch agora contém regras individualizadas para todas as **33/33 magias de Arcana Unleashed** do catálogo. Esta rodada completou as 13 que faltavam e acrescentou os blocos completos de estatísticas do Familiar de Batalha e do Espírito Vegetal, além de componentes, salvaguardas, danos, condições e progressões.
+
+O workflow recebeu assertions para impedir que os novos overrides ou blocos sejam removidos. A branch ainda não foi integrada e não há build Android confirmado.
+
+
+## Continuidade da auditoria — Forgotten Realms: Heroes of Faerûn e Eberron
+
+A branch atual recebeu regras individualizadas para as 19 magias de *Forgotten Realms: Heroes of Faerûn* e para *Servo Homúnculo* de *Eberron: Forge of the Artificer*. O registro Eberron agora contém também o bloco de estatísticas da criatura. As versões de Magia de Círculo foram incluídas nas quatro fichas correspondentes.
+
+A colisão de nome entre as duas versões de Lâmina do Desastre foi resolvida na deduplicação: FRHOF 2024 tem precedência explícita e mantém 10d6 de força/crítico com 18–20. O workflow recebeu assertions para os 20 registros e detalhes críticos. A branch ainda não foi integrada e precisa executar CI Android para confirmar compilação, assinatura e pacote do projeto-fonte.
+
+
+## Consolidação da cobertura de suplementos — 9 de dezembro de 2026
+
+A revisão desta branch fecha o inventário de **230 registros suplementares**: 94 registros de Xanathar com casos de dados verificados, 15 D&D Beyond Drops com mecânica nos próprios registros e 121 overrides individuais em outros 14 grupos de suplementos. A lista e a forma de cobertura estão detalhadas em `SPELL_AUDIT.md`.
+
+O workflow foi ampliado para proteger cada lote de magias e agora pode executar em pull requests para a branch-base de auditoria. Ainda não há confirmação de compilação, assinatura ou artefatos desta atualização. Os três blocos de criatura usados por Criar Magen também permanecem como pendência separada.
+
+
+## Atualização — nove blocos de invocação de Tasha (9 de dezembro de 2026)
+
+A branch `audit/tashas-cauldron-individual-review-2026-12-09` recebeu os nove blocos de estatísticas de `Tasha's Cauldron of Everything`: Espírito Aberrante, Espírito Bestial, Espírito Celestial, Espírito Construto, Espírito Elemental, Espírito Feérico, Espírito Ínfero, Espírito das Sombras e Espírito Morto-Vivo.
+
+O modelo `LibrarySpell` agora possui o campo opcional `statBlock`, renderizado em seção própria na ficha expandida e pesquisável junto dos demais dados. O campo é opcional e não altera registros personalizados anteriores. Os blocos incluem fórmulas de escalonamento, seis atributos, sentidos, idiomas, resistências/imunidades, traços, ações e variantes de forma.
+
+As verificações do workflow foram ampliadas para exigir os nove IDs, nove títulos e os campos de Desafio e Bônus de Proficiência. A compilação Android, assinatura e empacotamento foram validados no workflow 48366134373. A PR #27 foi integrada à branch de conteúdo; a consolidação dessa branch com a main está na PR #29.
+
+
+## Atualização — Demos, Galvan e Hypnos Magen (9 de dezembro de 2026)
+
+A ficha de **Criar Magen** agora apresenta, em uma seção de estatísticas própria, as três criaturas que a magia pode criar: Demos Magen, Galvan Magen e Hypnos Magen. Cada bloco inclui CA, PV e fórmula de dados de vida, seis atributos, deslocamento, imunidades, sentidos, idiomas, Desafio/XP, bônus de proficiência, características e ações. Galvan inclui voo, ataque elétrico e descarga em linha; Hypnos inclui telepatia, Chicote Psíquico e Sugestão.
+
+A implementação reutiliza o campo opcional `statBlock` e o componente de exibição já criado para as nove invocações de Tasha. Assim, as três fichas são consultáveis ao expandir **Criar Magen**, sem uma nova tela de criaturas ou alteração da navegação principal. Assertions foram adicionadas ao workflow para exigir os três títulos, os valores de Desafio/XP e as ações especiais.
+
+Os valores foram conferidos com páginas públicas de referência para as fichas de *Icewind Dale: Rime of the Frostmaiden*. Essas referências secundárias não substituem o cotejo literal com o livro licenciado. O workflow [48368367763](https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48368367763) concluiu com sucesso: auditoria estática, compilação do APK assinado, verificação da assinatura e empacotamento do projeto-fonte.
+
+
+## Atualização — limpeza de cinco duplicatas da biblioteca 5.5e (9 de dezembro de 2026)
+
+Na branch `integration/supplement-audit-main-2026-12-09`, foram consolidadas cinco entradas 5.5e que apareciam duas vezes em lotes diferentes: Nuvem Incendiária, Nevasca, Conjurar Elemental, Telecinese e Muralha de Pedra. Foram preservadas as versões com regras mais completas e removidas as declarações parciais.
+
+A mesma rodada corrigiu a ficha de Nuvem Incendiária, incluiu os efeitos de controle preciso de Telecinese e completou as dimensões, regras de cerco, suporte e resistência estrutural de Muralha de Pedra. O nome canônico em inglês e português de Nuvem Incendiária também foi incluído no mapa de pesquisa.
+
+As assertions do workflow agora exigem exatamente uma declaração de cada uma dessas cinco magias e verificam pontos críticos das regras. Esta é uma limpeza localizada; não significa que todas as duplicatas do catálogo foram removidas.
+
+A consolidação principal segue na PR #29. O workflow anterior da PR #29 (48370105097) passou na compilação e assinatura antes desta rodada; o novo commit, com a deduplicação e assertions adicionais, ainda precisa de CI própria.
+
+
+## Correção em andamento — preservação de magias personalizadas
+
+Foi corrigida na branch de integração da PR #29 uma colisão entre o catálogo oficial e magias criadas pelo usuário: nomes iguais não devem causar deduplicação entre origens diferentes. A rotina agora mantém a entrada oficial e a personalizada separadas e seleciona a personalizada após o salvamento. O workflow contém assertions para essa proteção; a nova execução Android e o teste funcional no aplicativo ainda estão pendentes.
+
+
+## Atualização — segunda leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A auditoria comparou os campos estruturados das duas declarações de Desintegrar, Inverter a Gravidade, Dominar Monstro, Terremoto e Tentáculos Negros. As regras, salvaguardas, áreas e progressões aplicáveis eram equivalentes. Foi preservada uma declaração canônica por ID e removida a cópia redundante.
+
+O workflow foi ampliado para exigir uma única chamada de catálogo do tipo `sp` para cada um desses IDs e nenhuma chamada secundária do tipo `s`. Esta etapa não altera a biblioteca 2014 nem declara a deduplicação de todo o catálogo concluída. O novo commit ainda depende de CI Android própria.
+
+
+## Atualização — terceira leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A terceira leva da limpeza removeu as declarações secundárias de Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais. As fichas remanescentes preservam os detalhes mecânicos mais extensos; foram incorporados os elementos que estavam apenas nas cópias redundantes: retorno ao plano de origem/ao plano de conjuração em Banimento, possibilidade de percepção do sensor em Clarividência e resposta limitada ao conhecimento da entidade em Comunhão.
+
+O workflow agora verifica que cada ID possui somente uma declaração e exige a presença desses detalhes. A limpeza geral de duplicatas permanece em andamento; as edições 2014 e 2024 não são fundidas.
+
+
+## Atualização — quarta leva de deduplicação 5.5e (9 de dezembro de 2026)
+
+A quarta leva consolidou cinco IDs adicionais: Explosão Solar, Ressurreição Verdadeira, Animar Objetos, Animar Mortos e Encontrar Montaria. As declarações secundárias foram removidas depois de combinar os campos distintos das fichas.
+
+Explosão Solar mantém o componente fogo/pedra solar e a regra de Constituição que reduz o dano à metade e evita a cegueira em sucesso. Ressurreição Verdadeira mantém água benta e diamantes consumidos, cura completa, restauração do corpo/membros e possibilidade de restaurar uma criatura que morreu-viva à forma não-morta-viva. Animar Objetos preserva o bloco detalhado de Objeto Animado e seu dano por tamanho; Animar Mortos preserva os comandos detalhados e a progressão; Encontrar Montaria recebe a fórmula de CA/PV e voo por nível do espaço junto de sua ficha completa.
+
+O workflow agora exige uma única declaração de cada ID e verifica detalhes críticos. A limpeza da biblioteca 5.5e foi concluída para os 20 pares identificados nesta auditoria de duplicações locais; ainda restam grupos duplicados na biblioteca 2014. O novo commit precisa concluir a CI Android antes de ser considerado validado.
+
+
+## Atualização — primeira leva de deduplicação da biblioteca 2014 (9 de dezembro de 2026)
+
+Foram consolidadas as duplicatas 2014 de Banimento, Piscar, Clarividência, Comunhão e Conjurar Animais. As cópias redundantes foram removidas após comparar os campos e preservar/mesclar os detalhes mais completos.
+
+As regras foram cotejadas com o Basic Rules/SRD 5.1 oficial: Banimento ganhou o retorno correto do alvo e progressão; Piscar passou a refletir o retorno ao espaço escolhido e os limites de percepção/interação no Etéreo; Clarividência passou a usar 1,6 km e componentes de foco específicos; Comunhão recebeu o limite de conhecimento, respostas e chance cumulativa de não resposta; Conjurar Animais recebeu o comportamento completo, desaparecimento e progressão por espaços superiores.
+
+O workflow agora exige uma única declaração por ID e verifica os detalhes críticos. O build da consolidação prévia 5.5e (workflow 48372433496) passou; este lote 2014 ainda depende de CI própria.
+
+
+## Atualização — segunda leva de deduplicação e correção 2014 (9 de dezembro de 2026)
+
+Foram consolidados cinco IDs adicionais da biblioteca 2014: Desintegrar, Nuvem Incendiária, Terremoto, Compulsão e Conjurar Elemental. As correções não foram feitas apenas por comparação entre cópias: as regras foram cotejadas com as descrições do Basic Rules/SRD 5.1 da Wizards/D&D Beyond.
+
+As correções críticas são: sucesso na salvaguarda de Desintegrar evita o dano; Nuvem Incendiária usa Destreza e tem gatilhos ao surgir, entrar ou terminar o turno na área; Terremoto é Evocação e inclui salvaguardas de Constituição para concentração e Destreza para queda/fissuras, além dos danos estruturais; Compulsão inclui sucesso automático de criaturas que não podem ser Enfeitiçadas; Conjurar Elemental recebe os componentes específicos de cada elemento, ND, comportamento e progressão por espaço.
+
+O workflow passou a exigir uma declaração única por ID e verificar os efeitos críticos. A validação do commit atual permanece pendente até conclusão da CI Android.
+
+
+## Atualização — conclusão da deduplicação local da biblioteca 2014 (9 de dezembro de 2026)
+
+A revisão desta rodada consolidou as 12 declarações redundantes que ainda permaneciam na biblioteca 2014: Animar Objetos, Imobilizar Monstro, Telecinese, Muralha de Pedra, Globo de Invulnerabilidade, Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro, Parar o Tempo, Tentáculos Negros e Criar Comida e Água. Foi preservada uma única entrada de catálogo por ID, sem misturar as edições 2014 e 2024.
+
+Também foram completadas regras de Telecinese e Muralha de Pedra, removida a Concentração incorreta de Globo de Invulnerabilidade, detalhadas as regras de Raio Solar, Tempestade de Fogo, Inverter a Gravidade, Dominar Monstro e Parar o Tempo, corrigida a condição de Tentáculos Negros para Impedido e completado o bloco de Animar Objetos, incluindo o retorno à forma original e a transferência do dano excedente. Imobilizar Monstro recebeu o componente material descrito no SRD.
+
+A varredura estática da branch encontrou 867 chamadas de catálogo s(...)/sp(...) e nenhum ID repetido. O workflow Android agora falha se uma duplicata for reintroduzida e verifica os 17 IDs 2014 auditados, além dos detalhes mecânicos críticos desta rodada.
+
+A PR #29 foi encerrada como supersedida. A PR #30 está aberta contra a `main`, sem conflitos estruturais. A varredura global da branch de validação encontrou 872 declarações e 872 IDs únicos. A compilação do head final ainda não está confirmada: as execuções recentes de push terminaram sem jobs, e a última execução real de PR utilizou um commit anterior à correção do argumento `higher` de Banimento. Permanecem pendentes a CI Android do head atual, os testes funcionais no aplicativo e o cotejo editorial literal com livros licenciados e erratas.
+
+
+## Estado corrente — 9 de dezembro de 2026 (branch de validação)
+
+A varredura global da fonte `overlay/SpellLibrary.kt`, usando a mesma expressão do workflow Android, encontrou **872 declarações de catálogo (`s(...)` e `sp(...)`) e 872 IDs únicos**: não há declaração de magia repetida entre as bibliotecas 2014, 2024 e os registros suplementares.
+
+A limpeza preservou a separação entre 2014 e 2024. Foram consolidados os 20 pares locais identificados na biblioteca 5.5e e as 17 fichas 2014 auditadas (5+5+12), com regras corrigidas e assertions específicas. As fichas de Tasha, os três Magen e as demais criaturas invocadas também estão na branch.
+
+O argumento Kotlin de progressão da ficha 2014 de Banimento foi alinhado à assinatura `higher` do helper. A execução de PR anterior (#48373828854) falhou num commit anterior à correção; as tentativas de `push` posteriores no branch de validação não criaram jobs. Portanto, **o build/assinatura/empacotamento do head final ainda não está confirmado**. A PR #30 está aberta e sem conflitos: https://github.com/hhhahahha/escudo-do-mestre/pull/30.
+
+Ainda faltam teste funcional em dispositivo/emulador e cotejo editorial literal com livros licenciados e erratas.
+
+
+## Estado corrente — PR #30 (9 de dezembro de 2026)
+
+A branch de validação é `validation/supplement-audit-current-2026-12-09`. A PR #30 é a única proposta ativa para integrar a auditoria suplementar e as correções das bibliotecas na `main`; a PR #29 foi encerrada como supersedida.
+
+A fonte atual tem 872 declarações de catálogo e 872 IDs únicos. O argumento Kotlin de progressão de Banimento está alinhado à assinatura `higher` de `nextSpellBatch`. A última execução de PR que chegou à etapa de compilação ainda usava o commit anterior a essa correção; os pushes posteriores do branch de validação não criaram jobs. Portanto, APK, assinatura e pacote-fonte do head atual ainda não estão confirmados.
+
+Não integrar na `main` até obter CI real aprovada e completar testes funcionais em aplicativo/dispositivo. O cotejo editorial literal com livros licenciados e erratas também permanece pendente.
+
+
+## Atualização — metadados de Dunamancia (9 de dezembro de 2026)
+
+A branch de validação acrescenta os aliases originais em inglês às 15 magias de *Explorer's Guide to Wildemount*, elevando o mapa canônico de 291 para 306 pares inglês/PT-BR. O rótulo da subclasse de Estrela Negra foi corrigido para “Graviturgista”. As regras mecânicas completas já estavam presentes no helper; esta rodada também protege alias, classe, área, dano e silêncio com verificações do workflow. A compilação Android após este commit ainda precisa ser confirmada.
+
+
+## Correção do workflow Android — 9 de dezembro de 2026
+
+A execução após a rodada de metadados falhou antes de criar qualquer job. A inspeção encontrou duas cópias extras de etapas e fragmentos soltos após o primeiro fluxo completo. A branch foi corrigida para manter uma única definição de workflow, um job de build e uma sequência de assinatura, compilação, verificação e empacotamento. As verificações novas de Estrela Negra permanecem no fluxo. A correção precisa de nova execução CI para confirmar a validação.
+
+
+## Ajuste da auditoria Python na CI — 9 de dezembro de 2026
+
+O primeiro build com jobs ativos identificou um erro de sintaxe no bloco Python da auditoria estática: a expressão de busca de Animar Objetos estava truncada, e a verificação de Globo de Invulnerabilidade havia perdido sua expressão. Ambas foram recompostas. A assertion de Globo foi atualizada para a regra correta (Concentração por 1 minuto), evitando reintroduzir a verificação antiga. Novo workflow necessário para confirmar a etapa de auditoria, compilação, assinatura e empacotamento.
+
+
+## Correção da assertion de Globo de Invulnerabilidade — 9 de dezembro de 2026
+
+A execução CI mostrou que a assertion de teste introduzida durante a reparação do workflow estava invertida. O registro da magia já estava correto: duração de 1 minuto sem Concentração. Apenas a assertion foi corrigida; a ficha da magia não foi alterada.
+
+
+## Aliases em inglês para XGE — 9 de dezembro de 2026
+
+A rodada 22 associa os títulos originais em inglês às 94 entradas de *Xanathar's Guide to Everything* presentes na biblioteca. Os nomes exibidos em português foram preservados; o título inglês agora alimenta o campo `englishName`, usado pela busca e também exibido na ficha. A fonte de conferência dos nomes é a lista de magias e o capítulo 3 de *Xanathar's Guide to Everything*, disponível no índice oficial de D&D Beyond. A auditoria mecânica/classificação já estava coberta por regras individualizadas e mapeamento de classes; esta rodada é de descoberta e identificação.
+
+
+## Completar lista XGE — Sopro de Dragão (9 de dezembro de 2026)
+
+A comparação da lista de magias de *Xanathar's Guide to Everything* com o catálogo encontrou a 95ª entrada: *Dragon's Breath* (Sopro de Dragão, p. 154). A biblioteca continha apenas a versão 2024 (ID `55-sopro`). Foi criada a entrada de D&D 5e 2014, com o ID `5e-sopro-de-dragao` e origem XGE, mantendo separada a entrada 2024. A versão 2024 agora especifica a Ação Mágica para exalar o cone, enquanto a versão 2014 usa uma ação. Foram adicionadas assertions para evitar que qualquer uma das versões desapareça ou perca seu alias.
+
+
+## Aliases em inglês para os demais suplementos — 10 de dezembro de 2026
+
+A rodada 24 adiciona o título original em inglês às 54 magias suplementares que ainda não tinham alias no mapa canônico. Os grupos abrangidos são TCE (21), FTD (7), GGR (1), AI (7), AAG (2), BMT (3), SCC (5), IDRotF (2), LLK (3), Planescape (2) e Eberron: Forge of the Artificer (1). Os rótulos PT-BR existentes foram preservados. Com os 94 aliases XGE, 15 EGW e demais aliases já existentes, o objetivo passa a ser cobertura de 230/230 IDs suplementares. O workflow agora verifica a cobertura exata dos 54 IDs destes grupos.
+
+
+## Auditoria global de aliases e escalonamento — 10 de dezembro de 2026
+
+A biblioteca suplementar contém 230 IDs únicos e agora tem 230 aliases originais em inglês ligados aos nomes PT-BR. A revisão também comparou os 92 registros que usam o marcador genérico de progressão com o mapa de 92 regras individualizadas de espaço superior: os conjuntos coincidem exatamente, sem placeholders sem regra e sem regras de progressão órfãs. O workflow Android passa a impor ambas as igualdades.
+
+
+## Servo Homúnculo — ficha completa de criatura (10 de dezembro de 2026)
+
+A magia de 2º círculo de *Eberron: Forge of the Artificer* recebeu uma descrição completa, componente material consumido (gema ou cristal de pelo menos 100 PO), regra de substituição e bloco de estatísticas próprio. O bloco inclui CA 13, PV 5 + 5 por nível do espaço, Dados de Vida d4, atributos, deslocamento terrestre/aéreo, imunidades, visão no escuro, telepatia, Evasão, Vínculo Mágico, Golpe de Força e a reação Canalizar Magia. O estatuto e os valores são específicos da magia de 2025 e não devem ser confundidos com o antigo Homúnculo Servo concedido pela infusão de Artífice de 2014.
+
+
+## Invocar Espírito Dracônico — ficha da criatura (10 de dezembro de 2026)
+
+A magia de 5º círculo de *Fizban's Treasury of Dragons* agora inclui o bloco completo do Espírito Dracônico, com escolha de família cromática, de gema ou metálica, resistências variáveis, CA e PV escaláveis, deslocamentos, atributos, imunidades, sentidos, idiomas, Resistências Compartilhadas, Multiataque, Rasgar e Arma de Sopro. Os valores que dependem do espaço utilizado são expressos por fórmula, conforme a regra de espaços de 6º círculo ou superior.
+
+
+## Correção da contagem das fichas TCE — 10 de dezembro de 2026
+
+A CI falhou porque a assertion antiga contava globalmente nove frases de Desafio/Bônus de Proficiência no arquivo inteiro. A nova ficha do Espírito Dracônico também contém essa frase, fazendo o total global chegar a dez. A verificação foi limitada ao trecho da função `withTashaSummonStatBlocks()`, mantendo a exigência exata das nove fichas TCE sem interferir em outros blocos.
+
+## Atualização — auditoria completa de cadastro e lacuna de Borrifo Ácido (9 de dezembro de 2026)
+
+A auditoria global foi corrigida para contemplar os quatro construtores usados pelo catálogo: `s(...)`, `sp(...)`, `spell(...)` e `LibrarySpell(...)`. A contagem integral da versão atual encontrou **953 declarações estáticas e 953 IDs únicos**. O valor anterior de 872 não era uma contagem completa: abrangia apenas `s(...)` e `sp(...)`. A CI agora usa a expressão ampliada.
+
+A revisão das 230 magias suplementares encontrou regras mecânicas individualizadas em todos os registros, diretamente ou por meio de complementos do pipeline. As 94 magias XGE também têm complementos individuais e mapeamento de classes completo. Entre os registros-base, foi corrigida a descrição de **Borrifo Ácido 2014**, que descrevia incorretamente uma esfera de efeito; agora o cadastro especifica uma ou duas criaturas visíveis, separadas por no máximo 1,5 m, com salvaguarda individual de Destreza.
+
+O modelo da biblioteca também recebeu um campo dedicado para **Ritual**, exibido separadamente na ficha expandida, preservado pela deduplicação, pesquisável e disponível no cadastro de magias personalizadas. A pesquisa da biblioteca passou a considerar também tempo de conjuração, alcance, componentes, duração e fonte.
+
+O commit está sendo submetido à CI Android. Compilação, assinatura e empacotamento só devem ser considerados confirmados após a conclusão verde do workflow. Nenhuma alteração foi mesclada à `main` nem publicada como versão.
+
+
+## Componentes específicos de XGE — 10 de dezembro de 2026
+
+Foram preenchidos 31 componentes materiais anteriormente representados apenas por `V, S, M`. A tabela separada preserva o tipo de componente e descreve o objeto exigido, custo mínimo e consumo quando aplicável. Exemplos: prata em pó consumida de Cerimônia, materiais e punhal valioso de Criar Homúnculo, pingente solar de Aurora, adamantina consumida de Invulnerabilidade, diamante consumido de Fortaleza Imponente e gaiola de prata de Cárcere da Alma. O workflow verifica a cobertura exata dos 31 IDs e bloqueia o retorno do marcador genérico.
+
+
+## Componentes de suplementos adicionais — 10 de dezembro de 2026
+
+A tabela de componentes específicos cresceu de 31 para 61 entradas. Foram adicionados materiais de 12 magias de *Tasha's Cauldron of Everything*, nove de *Explorer's Guide to Wildemount*, três de *Fizban's Treasury of Dragons*, além de *Incite Greed*, *Create Spelljamming Helm*, *Borrowed Knowledge*, *Create Magen* e duas magias de Planescape. Componentes caros ou consumidos são explicitados, incluindo pérola de 100 PO, pó de ouro de 25 PO, cordão de platina de 250 PO, ampulheta de 5.000 PO, haste de cristal de 5.000 PO e chave de portal quebrada consumida. A CI agora exige 61 IDs distintos na tabela e rejeita componentes materiais genéricos.
+
+
+## Componentes de BMT, Strixhaven e Lost Laboratory — 10 de dezembro de 2026
+
+A tabela de componentes específicos passou de 61 para 66 entradas. Foram acrescentados materiais para Antagonizar (carta representando um ladino), Espírito da Morte (carta dourada de pelo menos 400 PO representando um avatar da Morte), Leque de Cartas (baralho), Murchar e Florescer (videira murcha torcida em laço) e Torre de Galder (fragmento de pedra, madeira ou outro material de construção). A CI exige agora 66 IDs específicos.
+
+## Atualização — variantes 5.5e, aliases alternativos e auditoria integral (9 de dezembro de 2026)
+A revisão corrigiu **Bolha Ácida** 2024 para atingir todas as criaturas na esfera de 1,5 m, cada uma com salvaguarda de Destreza. A versão 2014, **Borrifo Ácido**, permanece separada e escolhe uma ou duas criaturas próximas, com teste individual. Também foram harmonizadas duas fichas redundantes: **Fogo das Fadas** agora lista Bardo e Druida, e **Luz do Dia** lista as cinco classes da fonte e descreve as duas formas de conjuração.
+
+Foram adicionados aliases ingleses e títulos PT-BR a 41 IDs alternativos, sem apagar os registros nem misturar as edições. A busca por nome original pode localizar as variantes mesmo quando a deduplicação escolhe outra declaração do mesmo feitiço. A CI verifica a presença desses aliases e impede chaves duplicadas no mapa.
+
+A conferência da fonte atual encontrou **953 declarações estáticas e 953 IDs únicos**, considerando os quatro construtores do catálogo. Os 230 suplementos têm aliases; as 94 magias XGE têm regras e classes individuais; há 66 componentes materiais suplementares específicos e 92 progressões em espaços superiores. Os 953 registros têm preenchidos os campos obrigatórios de nome, escola, tempo de conjuração, alcance, componentes, duração, classes e descrição.
+
+A CI Android #520 passou em um commit anterior ao lote mais recente. O head atual ainda precisa validar compilação, assinatura e empacotamento. A PR #30 permanece aberta; nenhuma alteração foi mesclada à `main` ou publicada como versão.
+
+
+## Busca do mapa canônico na CI — 10 de dezembro de 2026
+
+Uma assertion antiga procurava a declaração literal `private val canonicalPtBrSpellNames = mapOf(`, mas o código declara o tipo do mapa explicitamente. O teste agora procura apenas o identificador da variável, mantendo a detecção de chaves duplicadas e a validação do conteúdo.
+
+
+## Correção da assertion de componentes — 10 de dezembro de 2026
+
+A execução apontou que a expressão de teste contava apenas IDs com prefixo XGE, embora a tabela contivesse componentes de outros suplementos. O padrão foi ampliado para todos os IDs `supp-*`, e a assertion agora exige 66 pares e 66 IDs distintos. O catálogo não foi alterado nesta correção.
+
+
+## Componentes de Arcana Unleashed e Heroes of Faerûn — 10 de dezembro de 2026
+
+A tabela de componentes específicos cresceu de 66 para 90 entradas. Foram completados os 14 materiais de *Arcana Unleashed* e os 10 de *Forgotten Realms: Heroes of Faerûn* que estavam genéricos. Os itens incluem terra de sepultura, ampulheta de 500 PO consumida, adamantina de 500 PO consumida, pó de diamante de 250 PO consumido, bandeira de seda de 100 PO, gemas pulverizadas de 100 PO consumidas, ônix de 50 PO consumido e a miniatura de mão de argila de Wardaway. Doomtide também registra o requisito adicional de três pérolas negras de Pandemônio consumidas quando conjurada como Magia de Círculo. A CI agora exige 90 pares e 90 IDs únicos.
+
+
+## Fechamento dos componentes materiais — 10 de dezembro de 2026
+
+A tabela de componentes específicos agora contém 91 entradas. A revisão final identificou que a variante de *Wither and Bloom* de *Arcana Unleashed* precisava do mesmo material específico da versão de Strixhaven: uma videira murcha torcida em laço. O Servo Homúnculo 2025 também foi protegido por teste dedicado para exigir uma gema ou cristal de pelo menos 100 PO consumido.
+
+## Atualização — variantes atualizadas de Arcana Unleashed preservadas (10 de dezembro de 2026)
+
+A deduplicação da biblioteca 5.5e agora preserva cinco pares de versões de magias que aparecem tanto em fontes antigas quanto em Arcana Unleashed: Drenar Vitalidade, Dragão Ilusório, Inundação de Energia Negativa, Palavra de Poder: Dor e Murchar e Florescer. As versões têm alterações mecânicas verificadas, então os 10 IDs são mantidos separadamente. A origem de cada versão aparece também na ficha recolhida.
+
+O Dragão Ilusório AU recebeu regras completas de soltura de objetos, medo, sopro de 6d6 em cone de 18 m, salvaguardas e identificação da ilusão. Sesta Mágica foi consolidada após a confirmação de que XGE e AU têm a mesma progressão de alvos; o mapeamento XGE agora inclui Artífice e a ficha mantém as duas fontes e a pitada de areia como componente. A progressão revisada de Drenar Vitalidade AU foi preservada. Invulnerabilidade permanece unificada por não ter alteração mecânica; Lâmina do Desastre continua priorizando a versão 2024 de Forgotten Realms: Heroes of Faerûn no catálogo 5.5e.
+
+A estrutura atual permanece em **953 declarações/953 IDs únicos**, 496 aliases únicos, 230/230 suplementos com alias, 94/94 magias XGE com regras e classes individuais, 93 componentes materiais específicos e 92 progressões em espaços superiores. Não há campos obrigatórios vazios.
+
+A auditoria estática e a preparação de assinatura do workflow atual foram aprovadas; a compilação do APK ainda está em andamento. O head atual ainda não está validado até que compilação, verificação da assinatura e empacotamento terminem com sucesso. PR #30 continua aberta; nenhuma alteração foi mesclada à `main` ou publicada.
+
+
+## Correção editorial — Devastação Temporal (10 de dezembro de 2026)
+
+O texto mecânico de *Devastação Temporal* agora inclui as duas formas oficiais de encerrar o envelhecimento e restaurar a idade anterior: *Desejo* ou *Restauração Maior* conjurada com espaço de 9º círculo. Foi adicionada uma assertion dedicada ao workflow. A correção está registrada, mas só será considerada validada após a CI do novo head.
+
+
+## Atualização editorial — Comando 2014 (10 de dezembro de 2026)
+
+A ficha `5e-comando` foi completada com as restrições de alvo, o encerramento quando a ordem não pode ser cumprida, o comportamento de criaturas voadoras sob Parar e a proximidade exigida para múltiplos alvos em espaços superiores. A versão `55-comando` não foi alterada. A CI Android desta atualização ainda precisa ser confirmada.
+
+
+## Revisão de Estrela Negra — 10 de dezembro de 2026
+
+A regra de desintegração de Estrela Negra foi refinada para deixar explícito que a criatura e todos os itens que veste ou carrega viram pó cinzento, exceto itens mágicos. A CI recebeu uma assertion específica para impedir regressão desse detalhe. A alteração está na branch de revisão e aguarda o resultado do workflow Android do novo commit.
+
+
+## Revisão de Círculo da Morte 2014/2024 — 10 de dezembro de 2026
+
+Corrigidas três descrições redundantes do catálogo que diziam incorretamente que a magia atingia apenas criaturas vivas. Agora todas dizem que a esfera afeta todas as criaturas na área, em linha com os textos oficiais. As mecânicas e valores de dano distintos de 2014 (8d6/+2d6) e 2024 (8d8/+2d8) foram preservados. A CI recebeu uma assertion para impedir que a descrição restritiva volte a aparecer. A validação Android deste novo head ainda precisa ser concluída.
+
+
+## Revisão de Criar Mortos-Vivos 2014 — 10 de dezembro de 2026
+
+Completados os componentes materiais, condição de conjuração noturna, alvos válidos, quantidade inicial, comando, alcance de comando, duração de controle e regra de renovação. A progressão dos espaços de 7º a 9º círculos foi detalhada. A entrada independente 2024 permaneceu inalterada. Foram adicionadas assertions para componentes, alvos, duração e progressão; aguarda validação Android deste head.
+
+
+Ajuste posterior: a falha da CI foi localizada em uma assertion textual excessivamente específica, não em erro de Kotlin ou nas regras da magia. A assertion agora procura o trecho real dentro do campo de progressão; o componente material explicita os dois potes de argila.
+
+
+## Revisão de Catapulta — 10 de dezembro de 2026
+
+Corrigida a fonte bibliográfica (Elemental Evil Player's Companion, não XGE), completados dano, teste de Destreza, peso, trajetória e interação com objetos/superfícies. Corrigida a progressão de níveis superiores para +5 lb no peso máximo e +1d8 de dano por espaço acima do 1º. O ID histórico foi preservado por compatibilidade. A CI recebeu assertions para fonte, classes, dano e progressão.
+
+
+Ajuste de precisão: conversão de 1–5 lb para aproximadamente 0,45–2,27 kg e incremento de 5 lb para aproximadamente 2,27 kg por espaço superior.
+
+
+## Correção estrutural de Catapulta e auditoria — 10 de dezembro de 2026
+
+A auditoria estática identificou que a progressão individualizada de Catapulta ainda estava marcada como progressão genérica no registro, mas não conectada ao campo `higherLevels` esperado pelo helper. O registro agora mantém o marcador no campo correto, e o mapa verificado fornece o texto individualizado. O override também corrige a fonte e as regras, e o mapa de classes inclui Artífice, Feiticeiro e Mago. O ID legado foi mantido para compatibilidade com referências internas.
+
+
+Ajuste de assertions da CI: as verificações agora conferem o valor de dano armazenado no campo mecânico e o texto efetivamente mantido no mapa de progressão. A lista de classes do registro-base também mantém as três classes documentadas, enquanto o helper continua derivando a lista final do mapa verificado.
+
+
+A assertion preexistente da classe Artífice foi atualizada para aceitar Catapulta além de Sesta Mágica, refletindo a ampliação correta do mapa de classes. Nenhuma regra de magia foi alterada nesta correção de teste.
+
+
+## Revisão de Sesta Mágica — 10 de dezembro de 2026
+
+Corrigida a ligação da progressão de espaços superiores: cada espaço acima do 3º permite afetar uma criatura voluntária adicional. A regra já existia no mapa verificado, mas o registro não a encaminhava ao campo de níveis superiores. Foi adicionada assertion de CI para impedir regressão.
+
+
+Correção de compilação: os registros XGE usam a assinatura local `s(..., area, damage, save, rules, up)`, com cinco argumentos opcionais após a fonte. Catapulta e Sesta Mágica foram ajustadas a essa assinatura; a progressão fica no argumento `up`, e a mecânica detalhada de Catapulta continua sendo fornecida pelo override verificado.
+
+
+Ajuste final do marcador de progressão: os registros usam o texto literal do marcador no argumento `up`, conforme o contrato do auditor estático. Como o texto é idêntico à constante de runtime, o helper continua substituindo-o pela regra verificada; isso preserva a assinatura de cinco argumentos opcionais e evita erro de compilação.
+
+ 
+## Atualização da auditoria do 7º círculo — 11 de dezembro de 2026
+
+A revisão mecânica comparativa de *Forcecage* e *Delayed Blast Fireball* foi aplicada às duas edições. Corrigidas as diferenças de duração e consumo do componente material de *Forcecage* 2014/2024; completadas as regras de *Delayed Blast Fireball* 2014; preservada a regra de impacto de *Bola de Fogo Adiável* 2024. Os títulos alternativos continuam agrupados como uma única magia por edição e agora também são reconhecidos pela busca após a deduplicação. O workflow recebeu verificações estáticas para as distinções. A auditoria restante das demais magias de 7º círculo continua aberta até o cotejo individual das fichas restantes.
+
+
+## Revisão do 7º círculo — Teleporte 2024 (11 de dezembro de 2026)
+
+A entrada `55-teletransporte` recebeu uma expansão de regras no helper de mecânicas suplementares. Agora a ficha exibe as definições completas das seis categorias de familiaridade da tabela, os intervalos de 1d100, o dano por contratempo e sua repetição, a chegada em área semelhante e o desvio de 2d12 milhas com direção aleatória. Os dados-base da ficha (nível, escola, tempo, alcance, componentes, duração e classes) foram mantidos. A edição 2014 não foi alterada.
+
+O workflow Android ganhou assertions específicas para as definições de familiaridade e os resultados da tabela. A alteração foi registrada no commit `22c4dc5` na branch de auditoria. O workflow ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento no head novo; não considerar a build validada antes do resultado.
+
+
+## Revisão do 7º círculo — Miragem Arcana 2014/2024 (11 de dezembro de 2026)
+
+A ficha `5e-miragem-arcana` recebeu a restrição de que o formato geral do terreno permanece o mesmo, omitida no resumo anterior. A ficha `55-miragem-arcana` continua independente e sem essa restrição, pois a versão 2024 não contém a cláusula de 2014. O workflow ganhou assertions para assegurar que a limitação não desapareça do registro 2014 e que a ficha 2024 continue com um override próprio.
+
+Alteração registrada na branch de auditoria. O build Android do novo head ainda precisa concluir auditoria, compilação, assinatura e empacotamento.
+
+
+## Revisão do 7º círculo — Teletransporte 2014 (11 de dezembro de 2026)
+
+A ficha `5e-teletransporte` agora contém a tabela de familiaridade da edição 2014 e os detalhes de destino: objeto associado, muito familiar, visto casualmente, visto uma vez, descrição e destino falso. O objeto deve caber em um cubo de 3 m. O desvio usa 1d10 × 1d10 por cento da distância pretendida e direção aleatória em 1d8; o contratempo causa 3d10 de força por criatura/objeto e repete a rolagem. A ficha `55-teletransporte` mantém seus dados de 2024, incluindo objetos Grandes ou menores e desvio de 2d12 milhas.
+
+O workflow Android recebeu assertions para proteger os dados 2014. A validação do novo head depende da conclusão da CI.
+
+
+## Revisão do 7º círculo — Transição Planar 2014/2024 (11 de dezembro de 2026)
+
+Os dois IDs 2014 (`5e-mudanca-plano` e `5e-viagem-planar`) agora compartilham um complemento mecânico que descreve viagem voluntária, chegada em ou perto do destino, uso de círculo de teletransporte com sigilos conhecidos e banimento de criatura involuntária por ataque mágico corpo a corpo seguido de salvaguarda de Carisma. O componente foi completado com a haste metálica bifurcada de 250 PO ou mais, sintonizada a um plano. A ficha 2024 permanece sem a opção de banimento, conforme sua redação própria. O workflow recebeu assertions para proteger os detalhes 2014; CI do head atual ainda precisa ser concluída.
+
+
+## Revisão do 7º círculo — Transição Planar e Rajada Prismática (11 de dezembro de 2026)
+
+O lote acrescenta mecânicas completas para os registros 2014 de Transição Planar e Rajada Prismática, sem misturar as regras 2024. Transição Planar agora cobre viagem voluntária, círculos de teletransporte e banimento por ataque mágico corpo a corpo/salvaguarda de Carisma nos dois IDs históricos. Rajada Prismática agora inclui a tabela de oito resultados e os 10d6 de dano da edição 2014; a entrada 2024 mantém seus 12d6. O workflow Android ganhou assertions para as diferenças. Código no commit `2098d0b`, assertions no commit `f3c362f`; build do head atualizado ainda não confirmado.
+
+
+## Ajuste de componente — Espada de Mordenkainen 2014 (11 de dezembro de 2026)
+
+A ficha 2014 `5e-espada-arcana` agora especifica empunhadura e pomo de cobre e zinco na miniatura de platina de 250 PO. A ficha 2024 não foi modificada. O workflow verifica a descrição completa do componente; o head mais recente ainda depende de CI Android.
+
+
+## Continuidade da auditoria do 7º círculo — 11 de dezembro de 2026
+
+A revisão desta etapa encontrou e corrigiu dois erros mecânicos em fichas da edição 2014, preservando as entradas 5.5e independentes:
+
+- **Tempestade de Fogo (2014):** removida uma progressão indevida de +1d10 por nível de espaço acima do 7º. As versões 2014 e 2024 causam 7d10 e não têm regra de aprimoramento por espaço superior; a opção de poupar vida vegetal permanece somente no texto 2014.
+- **Palavra Divina (2014):** corrigidos os quatro limiares de condição/morte e o banimento extraplanar. O banimento de Celestiais, Elementais, Fadas e Corruptores que falham ocorre independentemente dos PV atuais. A ficha 2024 permanece com seus próprios limiares e condições.
+
+O workflow recebeu assertions para proteger essas correções. O workflow Android #940, associado ao commit de código `d9d8d71`, já concluiu auditoria estática e configuração do Gradle; no último estado consultado, a compilação do APK assinado estava em andamento. Ainda não declarar assinatura, verificação de APK ou empacotamento concluídos até o resultado final.
+
+A comparação das listas oficiais de classe de 7º círculo também foi iniciada. A cobertura de classes deve continuar sendo cotejada antes de fechar o círculo. Relatórios detalhados: `TASKS.md` e `SPELL_AUDIT.md`.
+
+
+## Correção complementar — Espada de Mordenkainen 2024 (11 de dezembro de 2026)
+
+A revisão da ficha individual da magia corrigiu a duração anteriormente omitida como **Concentração, até 1 minuto**. O registro continua com 4d12 + modificador de conjuração, alcance de 27 m e Ação Bônus para mover e repetir o ataque. A CI ganhou assertions para impedir o retorno da indicação incorreta de que não exigia Concentração. A página agregada de Basic Rules 2024 omite o marcador, mas a ficha individual do D&D Beyond para o *Player's Handbook* 2024 o declara expressamente.
+
+Código: `847a338`; assertion CI: `b2078fd`. A execução Android deve ser conferida no head atualizado antes de declarar compilação, assinatura e artefatos aprovados.
+
+
+## Atualização de auditoria e validação — 11 de dezembro de 2026
+
+O lote desta etapa acrescentou três correções mecânicas na edição 2014/2024 e uma proteção de cobertura por classe:
+
+- **Tempestade de Fogo 2014:** removida progressão inexistente de +1d10 por nível de espaço acima do 7º; ambas as edições permanecem com 7d10 e sem aprimoramento por espaço superior.
+- **Palavra Divina 2014:** restaurados os limites corretos de PV/condições e o banimento extraplanar independente dos PV. A ficha 2024 não foi alterada.
+- **Espada de Mordenkainen 2024:** duração corrigida para Concentração até 1 minuto, em vez de “1 minuto sem Concentração”.
+- **Cobertura de classes:** comparação das seis listas oficiais de 7º círculo concluída; Símbolo já incluía Druida e Palavra de Poder: Fortificar está cadastrada para Bardo/Clérigo. Assertions foram adicionadas para proteger esses dois pontos.
+
+A execução CI #949 (run `48783918737`) concluiu com sucesso para o commit de código/testes `b2078fd`: auditoria estática, compilação Android, verificação da assinatura do APK e empacotamento/salvamento dos artefatos passaram. Esse run inclui a correção de Concentração de Espada de Mordenkainen, mas antecede a assertion adicional de cobertura por classe. A nova execução #957 (run `48784155558`), disparada pelo commit `e6a0609`, já concluiu a auditoria estática, a preparação de assinatura e Gradle; a compilação do APK está em andamento no último estado consultado.
+
+Portanto, o head com as correções mecânicas já tem build validado em #949. A camada mais nova de assertions de cobertura ainda aguarda o resultado de #957. Não houve teste de instalação em dispositivo físico.
+
+
+## Revisão de duplicatas 2014 — Dedo da Morte (11 de dezembro de 2026)
+
+As duas declarações 2014 de Dedo da Morte, `5e-dedo-da-morte` e `5e-dedo-morte`, receberam um override compartilhado para garantir que a deduplicação mantenha o texto completo: Humanoide morto pela magia ergue-se no início do próximo turno como Zumbi, permanentemente sob o comando do conjurador e obedecendo às ordens verbais da melhor forma possível. As fichas 2024 não foram alteradas.
+
+Código: `4515185`; assertions CI: `a244fac`. O workflow #973 (run `48784443100`) foi iniciado para este head. A execução #957 (run `48784155558`), que testa as assertions da cobertura de classes, já passou pela auditoria estática e preparou Gradle/assinatura; no último estado consultado, a construção do APK permanecia em andamento. O workflow #949 continua sendo a última execução totalmente concluída com sucesso para a correção de Concentração da Espada de Mordenkainen; ele antecede a nova correção de Dedo da Morte.
+
+
+## Continuidade da auditoria de 7º círculo — 11 de dezembro de 2026 (segunda rodada)
+
+Duas fichas 2014 receberam correções mecânicas após comparação com fontes oficiais, mantendo os registros 2024 independentes:
+
+- **Regeneração:** componente 2014 corrigido para roda de orações e água benta; acrescentada a regra de que uma parte decepada disponível pode ser unida instantaneamente ao coto, além da regeneração após 2 minutos. O registro 2024 manteve apenas a roda de orações e a regra própria da edição.
+- **Mansão Magnífica:** componente 2014 corrigido para portal em miniatura esculpido em marfim, mármore polido e colher minúscula de prata, cada item de pelo menos 5 PO. A mecânica foi ampliada para entrada, planta, servos, tarefas, limites e expulsão de objetos ao final. A versão 2024 mantém a porta em miniatura de 15+ PO.
+
+As assertions CI correspondentes foram adicionadas. A execução #983 (run `48784832055`), iniciada para as correções de Regeneração, passou pela auditoria estática, preparo de assinatura e Gradle; no último estado consultado, a construção do APK estava em andamento. A execução #991 (run `48785003127`), disparada após as assertions para Mansão Magnífica, foi iniciada e ainda está no início do fluxo. Não declarar o head final validado até a conclusão da compilação, verificação de assinatura, empacotamento e salvamento dos artefatos.
+
+As correções anteriores de Dedo da Morte 2014 e as assertions de cobertura por classe do 7º círculo foram validadas com sucesso em #973 e #957, respectivamente. Nenhum desses resultados substitui o build das correções posteriores de Regeneração e Mansão Magnífica.
+
+
+## Resultado de CI e novas fichas corrigidas — 11 de dezembro de 2026
+
+A execução Android **#983** (run `48784832055`) concluiu com sucesso para a correção de Regeneração 2014: auditoria estática, compilação do APK assinado, verificação da assinatura, empacotamento e salvamento dos artefatos passaram.
+
+Na sequência, a ficha 2014 de Mansão Magnífica recebeu o componente do SRD 5.1 (portal de marfim, mármore polido e colher de prata, cada item de pelo menos 5 PO) e regras completas para entrada, planta, mobília, banquete, criados e expulsão de objetos. O workflow **#991** (run `48785003127`) foi disparado para essa alteração e está na etapa de construção do APK no último estado consultado.
+
+A ficha 2014 de Símbolo foi ampliada com detecção por Investigação, limites e quebra do glifo se o objeto for deslocado, gatilhos de superfície/objeto, filtros por criatura/senha e os oito efeitos com salvaguardas/durações. A ficha 2024 permanece separada com seis opções e detecção por Percepção. O workflow **#1001** (run `48785199641`) está em execução para as assertions desta rodada; a conclusão da auditoria estática, build, assinatura e empacotamento ainda precisa ser observada.
+
+Os resultados #983, #991 e #1001 validam commits e conjuntos de alterações diferentes; não tratar o sucesso de #983 como validação da Mansão Magnífica ou de Símbolo.
+
+
+## Continuidade da auditoria mecânica do 7º círculo — 11 de dezembro de 2026 (terceira rodada)
+
+Novas correções na edição 2014, preservando as fichas 2024 independentes:
+
+- **Projetar Imagem:** separadas as ações de controle e de alternância de sentidos; incluídos cegueira/surdez enquanto usa os sentidos da cópia e o teste de Investigação para reconhecer a ilusão.
+- **Eterealidade:** completadas as regras de entrada, interação com o Plano Etéreo, atravessar objetos e retorno a espaço ocupado. Uma revisão de unidade corrigiu o dano para duas vezes o número de pés deslocados (aprox. 6,56 pontos por metro), não duas vezes os metros.
+- **Simulacro:** explicitado que a cópia 2014 é uma criatura do tipo Constructo, com metade do máximo de PV e sem equipamento.
+- **Conjurar Celestial:** completados iniciativa própria, comandos verbais limitados pelo alinhamento, comportamento sem ordens e limite ND 5 com espaço de 9º círculo.
+- **Miragem Arcana:** explicitado o desaparecimento imediato de partes do terreno ilusório removidas da área e a possibilidade de interação física com os elementos sensoriais restantes mesmo quando a criatura percebe a ilusão.
+- **Ressurreição:** acrescentada a ressalva de que doenças mágicas, maldições e efeitos semelhantes não são removidos pela magia 2014 e continuam afetando o alvo se não forem removidos antes.
+
+Validações concluídas desde a rodada anterior:
+- #1026: Eterealidade 2014 (primeira versão da correção) — auditoria estática, APK assinado, verificação e empacotamento concluídos. Foi posteriormente feita correção da unidade de dano, que requer nova CI.
+- #1038 e #1040: Simulacro 2014 — auditoria estática, compilação, assinatura, verificação e empacotamento concluídos.
+- #1046: Conjurar Celestial 2014 — build completo com sucesso.
+- #1057: Miragem Arcana 2014 — build completo com sucesso.
+
+Execuções ainda em andamento no último estado consultado:
+- #1066 e #1068: Ressurreição 2014; ambas já passaram pela auditoria estática e configuração, e estavam construindo o APK. Não substituem a CI da conversão de Eterealidade.
+- #1076: Eterealidade 2014 com unidade de dano corrigida; auditoria/build Android em execução.
+
+A validação de cada execução cobre apenas o commit a que está associada. A branch de trabalho ainda não foi integrada à `main`. Não houve teste de instalação em dispositivo físico. A auditoria do 7º círculo continua aberta até concluir a revisão dos registros restantes, obter CI do head final e revisar o diff consolidado.
