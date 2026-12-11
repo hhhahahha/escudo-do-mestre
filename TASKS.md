@@ -1201,3 +1201,8 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [x] CI #1137 passou: compilação Android, assinatura/verificação do APK e pacote-fonte.
 - [ ] Aguardar a execução #1144 concluir com a nova assertion de cobertura no head atual.
 - [ ] Só então realizar o encerramento formal da auditoria.
+
+
+- [x] Preservar a duração Instantânea de Palavra de Poder: Dor 2014, mesmo com efeito de dor que termina após salvaguarda bem-sucedida.
+- [x] Adicionar assertion para impedir que o override mecânico altere o campo de duração.
+- [ ] Validar esta última assertion na CI do head.
