@@ -556,6 +556,8 @@ private val supplementClassOverrides = mapOf(
     "5e-prece-cura" to "Clérigo, Paladino",
     "5e-repouso-gentil" to "Clérigo, Paladino, Mago",
     "5e-vinculo-protetor" to "Clérigo, Paladino",
+    "5e-protecao-veneno" to "Clérigo, Druida, Paladino, Patrulheiro",
+    "5e-luz-dia" to "Clérigo, Druida, Paladino, Patrulheiro",
 
     // Explorer's Guide to Wildemount. Dunamancy is normally a wizard discipline;
     // access for other spellcasters requires the DM's approval.
@@ -1092,6 +1094,20 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-olhar-maligno" to ("Eyebite" to "Mau Olhado"),
     "5e-palavra-recordacao" to ("Word of Recall" to "Palavra de Regresso"),
     "5e-favor-divino" to ("Divine Favor" to "Favor Divino"),
+    "5e-detectar-bem-mal" to ("Detect Evil and Good" to "Detectar o Bem e o Mal"),
+    "5e-golpe-cauterizante" to ("Searing Smite" to "Destruição Cauterizante"),
+    "5e-golpe-trovejante" to ("Thunderous Smite" to "Destruição Estrondosa"),
+    "5e-golpe-colerico" to ("Wrathful Smite" to "Destruição Colérica"),
+    "5e-aura-vitalidade" to ("Aura of Vitality" to "Aura de Vitalidade"),
+    "5e-golpe-cegante" to ("Blinding Smite" to "Destruição Cegante"),
+    "5e-manto-cruzado" to ("Crusader's Mantle" to "Manto do Cruzado"),
+    "5e-arma-elemental" to ("Elemental Weapon" to "Arma Elemental"),
+    "5e-aura-vida" to ("Aura of Life" to "Aura da Vida"),
+    "5e-aura-pureza" to ("Aura of Purity" to "Aura de Pureza"),
+    "5e-golpe-atordoante" to ("Staggering Smite" to "Destruição Atordoante"),
+    "5e-golpe-banidor" to ("Banishing Smite" to "Destruição Banidora"),
+    "5e-circulo-poder" to ("Circle of Power" to "Círculo de Poder"),
+    "5e-onda-destrutiva" to ("Destructive Wave" to "Onda Destrutiva"),
     "5e-guardioes-protecao" to ("Guards and Wards" to "Proteger Fortaleza"),
     "5e-bau-secreto" to ("Secret Chest" to "Baú Secreto"),
     "5e-danca-irresistivel" to ("Otto's Irresistible Dance" to "Dança Irresistível"),
@@ -3520,11 +3536,183 @@ private fun worldOfWarcraftSpellBatch(edition: String): List<LibrarySpell> {
     )
 }
 
+
+/**
+ * Magias ausentes da lista do Paladino de 2014.
+ * Mantém estas entradas fora do catálogo 5.5e/2024, que possui regras próprias.
+ */
+private fun paladin2014SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition == "5.5e") return emptyList()
+
+    val source = "Player's Handbook (2014), resumo mecânico em português"
+    fun p(
+        id: String,
+        name: String,
+        level: Int,
+        school: String,
+        time: String,
+        range: String,
+        components: String,
+        duration: String,
+        classes: String,
+        description: String,
+        area: String? = null,
+        damage: String? = null,
+        save: String? = null,
+        mechanics: String? = null,
+        higher: String? = null
+    ) = LibrarySpell(
+        id = id,
+        name = name,
+        level = level,
+        school = school,
+        castingTime = time,
+        range = range,
+        components = components,
+        duration = duration,
+        classes = classes,
+        description = description,
+        source = source,
+        areaOfEffect = area,
+        damageOrHealing = damage,
+        savingThrow = save,
+        mechanics = mechanics,
+        higherLevels = higher
+    )
+
+    return listOf(
+        p(
+            "5e-detectar-bem-mal", "Detectar o Bem e o Mal", 1, "Adivinhação",
+            "1 ação", "Pessoal", "V, S", "Concentração, até 10 minutos",
+            "Clérigo, Paladino",
+            "Você percebe a presença e a localização de criaturas sobrenaturais específicas e identifica lugares ou objetos consagrados ou profanados magicamente.",
+            area = "Raio de 9 m centrado em você",
+            mechanics = "Você sente aberrações, celestiais, elementais, feéricos, ínferos e mortos-vivos dentro da área, além de lugares ou objetos magicamente consagrados ou profanados. A detecção é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma fina folha de chumbo ou cerca de 90 cm de madeira ou terra."
+        ),
+        p(
+            "5e-golpe-cauterizante", "Destruição Cauterizante", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "A próxima vez que você acertar uma criatura com um ataque de arma corpo a corpo, o golpe causa dano ígneo adicional e incendeia o alvo.",
+            damage = "1d6 de dano ígneo adicional no acerto; 1d6 de dano ígneo no início de cada turno do alvo enquanto as chamas persistirem",
+            save = "Constituição, no início dos turnos do alvo; sucesso encerra o efeito",
+            mechanics = "O alvo ou uma criatura a até 1,5 m dele pode usar uma ação para apagar as chamas. Imersão em água ou outro efeito capaz de extingui-las também encerra a magia.",
+            higher = "+1d6 de dano por nível do espaço acima do 1º."
+        ),
+        p(
+            "5e-golpe-trovejante", "Destruição Estrondosa", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "O próximo acerto com uma arma corpo a corpo libera uma detonação trovejante que pode arremessar o alvo ao chão.",
+            damage = "2d6 de dano trovejante adicional",
+            save = "Força; falha: o alvo é empurrado 3 m para longe de você e fica Caído",
+            mechanics = "O estrondo pode ser ouvido a até 90 m. O efeito acontece no primeiro acerto com arma corpo a corpo antes do fim da magia."
+        ),
+        p(
+            "5e-golpe-colerico", "Destruição Colérica", 1, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Seu próximo acerto com uma arma corpo a corpo causa dano psíquico adicional e pode amedrontar o alvo.",
+            damage = "1d6 de dano psíquico adicional",
+            save = "Sabedoria; falha: o alvo fica Amedrontado",
+            mechanics = "Uma criatura amedrontada por esta magia pode usar sua ação para fazer um teste de Sabedoria contra a CD das suas magias; em sucesso, encerra o efeito sobre si."
+        ),
+        p(
+            "5e-aura-vitalidade", "Aura de Vitalidade", 3, "Evocação",
+            "1 ação", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Uma aura curativa acompanha você e permite restaurar a vitalidade de criaturas próximas.",
+            area = "Raio de 9 m centrado em você",
+            damage = "2d6 pontos de vida por uso de ação bônus",
+            mechanics = "A aura move-se com você. Como ação bônus, escolha uma criatura dentro dela, incluindo você; o alvo recupera 2d6 pontos de vida."
+        ),
+        p(
+            "5e-golpe-cegante", "Destruição Cegante", 3, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Seu próximo acerto com uma arma corpo a corpo causa dano radiante adicional e pode cegar o alvo.",
+            damage = "3d8 de dano radiante adicional",
+            save = "Constituição; falha: o alvo fica Cego",
+            mechanics = "O alvo cego pode repetir o teste de resistência de Constituição ao final de cada um dos turnos dele, encerrando a cegueira em caso de sucesso."
+        ),
+        p(
+            "5e-manto-cruzado", "Manto do Cruzado", 3, "Evocação",
+            "1 ação", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Uma aura de poder sagrado fortalece os ataques armados de seus aliados.",
+            area = "Raio de 9 m centrado em você",
+            damage = "+1d4 de dano radiante por acerto com arma",
+            mechanics = "A aura move-se com você. Cada criatura não hostil dentro dela, incluindo você, causa 1d4 de dano radiante adicional quando acerta um ataque com arma."
+        ),
+        p(
+            "5e-arma-elemental", "Arma Elemental", 3, "Transmutação",
+            "1 ação", "Toque", "V, S", "Concentração, até 1 hora",
+            "Artífice, Paladino",
+            "Você transforma uma arma não mágica tocada em uma arma mágica e a envolve com um elemento escolhido.",
+            damage = "+1 nas jogadas de ataque e dano; +1d4 de dano ácido, elétrico, ígneo, gélido ou trovejante",
+            mechanics = "Escolha ácido, elétrico, ígneo, gélido ou trovejante. A arma torna-se mágica pela duração. O bônus e o dano adicional são aplicados aos ataques feitos com ela.",
+            higher = "Espaço de 5º ou 6º círculo: +2 nas jogadas de ataque e dano e +2d4 de dano elemental. Espaço de 7º círculo ou superior: +3 nas jogadas de ataque e dano e +3d4 de dano elemental."
+        ),
+        p(
+            "5e-aura-vida", "Aura da Vida", 4, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Paladino",
+            "Uma aura protetora resguarda criaturas aliadas contra energia necrótica e impede que sua vitalidade máxima seja reduzida.",
+            area = "Raio de 9 m centrado em você",
+            mechanics = "A aura move-se com você. Criaturas não hostis dentro dela, incluindo você, têm Resistência a dano necrótico e não podem ter seus pontos de vida máximos reduzidos. Uma criatura viva não hostil que comece o turno com 0 PV recupera 1 PV."
+        ),
+        p(
+            "5e-aura-pureza", "Aura de Pureza", 4, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Paladino",
+            "Uma aura purificadora protege criaturas aliadas contra doenças, venenos e vários efeitos debilitantes.",
+            area = "Raio de 9 m centrado em você",
+            mechanics = "A aura move-se com você. Criaturas não hostis dentro dela, incluindo você, não podem contrair doenças, têm Resistência a dano venenoso e Vantagem em salvaguardas contra efeitos que causem as condições Amedrontado, Atordoado, Cego, Enfeitiçado, Envenenado, Paralisado ou Surdo."
+        ),
+        p(
+            "5e-golpe-atordoante", "Destruição Atordoante", 4, "Evocação",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Seu próximo acerto com uma arma corpo a corpo causa dano psíquico adicional e desestabiliza a mente do alvo.",
+            damage = "4d6 de dano psíquico adicional",
+            save = "Sabedoria; falha: o alvo tem Desvantagem em jogadas de ataque e testes de atributo e não pode realizar Reações até o fim do próximo turno dele",
+            mechanics = "O efeito debilitante dura até o fim do próximo turno do alvo."
+        ),
+        p(
+            "5e-golpe-banidor", "Destruição Banidora", 5, "Abjuração",
+            "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto",
+            "Paladino",
+            "Seu próximo acerto com uma arma causa dano de energia adicional e pode banir o alvo para outro plano ou para um semiplano inofensivo.",
+            damage = "5d10 de dano de energia adicional",
+            mechanics = "Se o ataque reduzir o alvo a 50 PV ou menos, ele é banido. Um alvo nativo de outro plano retorna ao seu plano de origem. Um alvo nativo do plano atual é enviado a um semiplano inofensivo e fica Incapacitado enquanto permanecer nele. Quando a magia termina, o alvo retorna ao espaço de onde partiu ou ao espaço desocupado mais próximo."
+        ),
+        p(
+            "5e-circulo-poder", "Círculo de Poder", 5, "Abjuração",
+            "1 ação", "Pessoal", "V", "Concentração, até 10 minutos",
+            "Paladino",
+            "Uma aura de energia divina ajuda você e seus aliados a resistir a magias e outros efeitos mágicos.",
+            area = "Raio de 9 m centrado em você",
+            mechanics = "A aura move-se com você. Cada criatura amigável dentro dela, incluindo você, tem Vantagem em salvaguardas contra magias e outros efeitos mágicos. Além disso, quando uma criatura afetada obtém sucesso em uma salvaguarda contra uma magia ou efeito mágico que normalmente causaria metade do dano, ela não sofre dano."
+        ),
+        p(
+            "5e-onda-destrutiva", "Onda Destrutiva", 5, "Evocação",
+            "1 ação", "Pessoal", "V", "Instantânea",
+            "Paladino",
+            "Você libera uma explosão de energia divina que atinge criaturas escolhidas ao seu redor, causando dano e podendo derrubá-las.",
+            area = "Raio de 9 m centrado em você",
+            damage = "5d6 de dano trovejante + 5d6 de dano radiante ou necrótico, à sua escolha",
+            save = "Constituição; falha: dano total e condição Caído. Sucesso: metade do dano e não fica Caído",
+            mechanics = "Escolha quais criaturas na área serão afetadas. Cada alvo faz uma salvaguarda de Constituição; em falha, sofre o dano e fica Caído. Em sucesso, sofre metade do dano e não cai."
+        )
+    )
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
             val allEntries =
                 starterSpells(edition).map { it.withCompleteRules() } +
+                    paladin2014SpellBatch(edition) +
                     extraStarterSpells(edition) +
                     nextBatchStarterSpells(edition) +
                     additionalBatchStarterSpells(edition) +
