@@ -3758,8 +3758,8 @@ private fun starterSpells(edition: String): List<LibrarySpell> {
         LibrarySpell("55-orbe-cromatico", "Orbe Cromático", 1, "Evocação", "1 ação", "27 m", "V, S, M", "Instantânea", "Feiticeiro, Mago", "Você lança uma esfera de energia de um tipo elemental escolhido. Ao atingir o alvo, ela causa dano do tipo correspondente.", source),
         LibrarySpell("55-sussurros", "Sussurros Dissonantes", 1, "Encantamento", "1 ação", "18 m", "V", "Instantânea", "Bardo", "Uma melodia inquietante invade a mente de uma criatura, causando dano psíquico e podendo forçá-la a se afastar.", source),
         LibrarySpell("55-sopro", "Sopro Dracônico", 2, "Transmutação", "1 ação bônus", "Toque", "V, S, M", "Concentração, até 1 minuto", "Feiticeiro, Mago", "A criatura tocada recebe a capacidade de expelir energia elemental em uma área curta, causando dano do tipo escolhido.", source),
-        LibrarySpell("55-hex", "Hex", 1, "Necromancia", "1 ação bônus", "27 m", "V, S, M", "Concentração, até 1 hora", "Bruxo", "Você amaldiçoa uma criatura. Seus ataques causam dano necrótico adicional, e uma característica é escolhida para prejudicar testes do alvo.", source),
-        LibrarySpell("55-golpe-divino", "Golpe Divino", 1, "Abjuração", "1 ação bônus", "Pessoal", "V", "Concentração, até 1 minuto", "Paladino", "A próxima vez que você acertar uma criatura com um ataque corpo a corpo, o golpe recebe dano radiante adicional.", source),
+        LibrarySpell("55-hex", "Hex", 1, "Encantamento", "1 ação bônus", "27 m", "V, S, M (olho de newt petrificado)", "Concentração, até 1 hora", "Bruxo", "Você amaldiçoa uma criatura. Seus ataques causam dano necrótico adicional, e uma característica é escolhida para prejudicar testes do alvo.", source),
+        LibrarySpell("55-golpe-divino", "Destruição Divina", 1, "Evocação", "1 ação bônus, imediatamente após acertar um alvo com uma arma corpo a corpo ou um Golpe Desarmado", "Pessoal", "V", "Instantânea", "Paladino", "Você canaliza energia radiante no ataque que acabou de acertar uma criatura.", source, damageOrHealing = "2d8 de dano radiante adicional; +1d8 se o alvo for um corruptor ou morto-vivo", higherLevels = "+1d8 de dano radiante por nível do espaço acima do 1º.", mechanics = "Você conjura a magia como ação bônus imediatamente após acertar o alvo. O dano radiante é acrescentado ao ataque que acionou a magia; não há ataque mágico separado nem teste de resistência.")
         LibrarySpell("55-raio-nauseante", "Raio Nauseante", 1, "Necromancia", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago", "Um feixe esverdeado de energia tóxica parte de você e alcança uma criatura à distância. O veneno afeta o corpo do alvo e, caso sua resistência falhe, a náusea pode comprometer seus movimentos e sua capacidade de agir.", source)
     ) else listOf(
         LibrarySpell("5e-armadura", "Armadura Arcana", 1, "Abjuração", "1 ação", "Toque", "V, S, M", "8 horas", "Mago", "Você protege uma criatura voluntária que não esteja usando armadura. Sua Classe de Armadura passa a ser 13 + modificador de Destreza.", source),
@@ -3833,17 +3833,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
     "55-hex" -> copy(
         damageOrHealing = "+1d6 de dano necrótico sempre que você acerta o alvo com um ataque.",
         mechanics = "Escolha uma habilidade para impor desvantagem nos testes do alvo. Se ele chegar a 0 PV antes do fim da magia, você pode usar uma ação bônus em um turno posterior para transferir a maldição para outra criatura.",
-        higherLevels = "Espaço de 3º ou 4º círculo: concentração até 8 horas. Espaço de 5º círculo ou superior: concentração até 24 horas."
-    )
-    "55-golpe-divino" -> copy(
-        name = "Favor Divino",
-        school = "Transmutação",
-        castingTime = "1 ação bônus",
-        components = "V, S",
-        duration = "1 minuto",
-        description = "Você invoca poder sagrado para fortalecer seus ataques com armas.",
-        damageOrHealing = "+1d4 de dano radiante sempre que você acerta com um ataque usando uma arma.",
-        mechanics = "O benefício permanece até o fim da magia. Não exige jogada de ataque adicional nem teste de resistência do alvo."
+        higherLevels = "Espaço de 2º círculo: concentração até 4 horas. Espaço de 3º ou 4º círculo: concentração até 8 horas. Espaço de 5º círculo ou superior: concentração até 24 horas."
     )
     "55-raio-nauseante" -> copy(
         damageOrHealing = "2d8 de dano de veneno",
