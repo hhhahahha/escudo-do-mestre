@@ -1567,4 +1567,5 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Confirmar a lista de 43 magias de *Elemental Evil Player's Companion* reimpressas em *Xanathar's Guide to Everything*.
 - [x] Criar 42 registros derivados `supp-eepc-` a partir dos registros `supp-xge-` existentes; o par de Abi-Dalzim permanece com declaração EEPC explícita e registro XGE próprio.
 - [x] Forçar a origem dos 43 IDs `supp-xge-` para *Xanathar's Guide to Everything* e gerar os 43 IDs `supp-eepc-` com origem *Elemental Evil Player's Companion*.
-- [ ] Cotejar os 43 pares lado a lado para diferenças textuais, erratas, componentes e listas de classes. O espelhamento de registros separa a origem, mas não certifica identidade mecânica entre as publicações.
+- [x] Cotejar os pares 16–20: Frostbite, Gust, Ice Knife, Immolation e Investiture of Flame; registrar diferenças mecânicas, redação por impressão e listas de classe, mantendo os IDs EEPC/XGE separados.
+- [ ] Cotejar os 23 pares EEPC/XGE restantes lado a lado para diferenças textuais, erratas, componentes e listas de classes. O espelhamento de registros separa a origem, mas não certifica identidade mecânica entre as publicações.
