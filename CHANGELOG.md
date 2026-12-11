@@ -80,3 +80,12 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 3. Sincronizar `versionCode` e `versionName` no Gradle-base e nas verificações do workflow.
 4. Atualizar este changelog e `PROJECT_STATUS.md`.
 5. Registrar o commit e o resultado da compilação.
+
+
+## 11 de dezembro de 2026 — auditoria de magias 8º círculo 2024
+
+- Corrigidas seis fichas mecânicas: Suplício/Befuddlement, Explosão Solar, Palavra de Poder: Atordoar, Labirinto, Semiplano e Tsunami.
+- Adicionada Telepatia (Telepathy) ao catálogo 2024.
+- Conferidas Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária.
+- Registros 2014 preservados.
+- CI Android #1159 aprovada: APK assinado, verificação, empacotamento e auditoria estática.

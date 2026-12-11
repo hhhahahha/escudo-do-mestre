@@ -1617,7 +1617,7 @@ A execução #1154 ainda parou na auditoria estática, agora por uma terceira as
 ### Proteção automatizada
 - [x] Assertions para duplicatas normalizadas, componentes, dano, testes, término, progressões e presença de Telepatia.
 - [x] Alterações restritas aos registros 2024 e à inclusão de Telepatia; registros 2014 preservados.
-- [ ] Confirmar CI Android completa no novo head.
+- [x] CI Android #1159 (run `48812042827`) concluída com sucesso no head de código `0cbc219`: auditoria estática, build do APK assinado, verificação de assinatura e empacotamento.
 - [ ] Testar busca, exibição e comunicação de Telepatia no aplicativo.
 
 **Fontes:** [D&D Beyond — descrições oficiais das magias de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Roll20 — Telepathy, Player's Handbook (2024)](https://roll20.net/compendium/dnd5e/Spells%3ATelepathy?expansion=32231).
@@ -1631,3 +1631,18 @@ A execução #1157 interrompeu a auditoria estática em uma assertion que exigia
 ### Precisão textual — Befuddlement
 
 Na conferência final da descrição oficial, a salvaguarda foi ajustada para repetir ao final de **cada período de 30 dias**, e o componente passou a usar a tradução mais literal de *key ring*: uma argola de chaves sem chaves. A CI também verifica explicitamente a repetição periódica.
+
+
+### Resultado da CI — lote 2 de 8º círculo 2024
+
+- [x] Execução #1159, run `48812042827`, no commit de código `0cbc219b2843a2ca2ee20d293142a1aecb5a3cc9`.
+- [x] Auditoria estática.
+- [x] Preparação de assinatura e configuração do Gradle.
+- [x] Build do APK assinado.
+- [x] Verificação do APK e da assinatura.
+- [x] Empacotamento e salvamento dos artefatos.
+- [ ] Testes funcionais de busca e visualização no aplicativo.
+
+**Execução:** https://github.com/hhhahahha/escudo-do-mestre/actions/runs/48812042827
+
+O commit posterior a essa execução será somente documental: as alterações de código do lote 2 foram exatamente as testadas no head acima.

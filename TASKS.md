@@ -801,8 +801,11 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Adicionar Telepatia 2024, ausente do catálogo.
 - [x] Conferir Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária; registros já estavam mecanicamente completos.
 - [x] Adicionar assertions de CI para o lote 2 e preservar as fichas 2014.
-- [ ] Confirmar CI Android completa após o commit deste lote.
+- [x] Confirmar CI Android completa #1159 no head de código `0cbc219` (auditoria, build assinado, verificação e empacotamento).
 - [ ] Testar busca e exibição no aplicativo.
 
 
 - [x] Refinar Befuddlement para repetir o teste ao final de cada período de 30 dias e padronizar o componente como argola de chaves sem chaves.
+
+
+- [x] CI #1159: sucesso no head de código do lote 2; commit documental posterior preserva o mesmo código validado.
