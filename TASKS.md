@@ -936,3 +936,23 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Teleport”: https://www.dndbeyon
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Plane Shift”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** complemento mecânico e assertions registrados na branch de auditoria; CI Android do head atualizado ainda não confirmada.
+
+
+## Revisão mecânica em lote — Transição Planar e Rajada Prismática 2014/2024 (11 de dezembro de 2026)
+
+### Transição Planar
+- [x] Completar os dois IDs históricos de 2014 com viagem voluntária, círculo com até oito criaturas, destino aproximado, Círculo de Teletransporte por sequência de sigilos e espaços adjacentes quando não couber todo o grupo.
+- [x] Completar banimento 2014 por ataque mágico corpo a corpo, salvaguarda de Carisma e chegada em local aleatório no plano especificado.
+- [x] Especificar o componente como haste metálica bifurcada de pelo menos 250 PO, sintonizada a um plano.
+- [x] Preservar a versão 2024 sem banimento de criaturas involuntárias.
+
+### Rajada Prismática
+- [x] Substituir o resumo genérico da ficha 2014 pela tabela completa dos oito resultados.
+- [x] Corrigir os cinco resultados de dano para 10d6, com metade em sucesso na salvaguarda de Destreza; manter 12d6 na ficha 2024.
+- [x] Detalhar os efeitos de Índigo (Contida/Petrificada), Violeta (Cega/banimento) e Especial (dois raios, repetindo 8).
+- [x] Adicionar assertions de CI para dano e os resultados 6, 7 e 8.
+- [ ] Confirmar build Android no head atualizado e continuar a auditoria do restante do 7º círculo.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift” e “Prismatic Spray”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Plane Shift” e “Prismatic Spray”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** alterações de regras gravadas no commit `2098d0b`; assertions do workflow Android gravadas no commit `f3c362f`. O build mais recente ainda precisa ser confirmado.
