@@ -128,7 +128,7 @@ jobs:
           grep -Fq 'Ação Bônus para mover a espada até 6 m' "$SPELLS" || { echo "::error::Movimento e ataque recorrente da Espada Arcana 2014 ausentes"; exit 1; }
           grep -Fq '"5e-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Correção mecânica de Ressurreição 2014 ausente"; exit 1; }
           grep -Fq 'não remove doenças mágicas, maldições ou efeitos semelhantes' "$SPELLS" || { echo "::error::Limite de cura de Ressurreição 2014 ausente"; exit 1; }
-          if sed -n '/"5e-ressurreicao" -> copy(/,/^    "5e-repreensao-infernal" -> copy(/p' "$SPELLS" | grep -Fq 'Se estava morto há um ano ou mais'; then echo "::error::Penalidade adicional por tempo morto não pertence a Ressurreição 2014"; exit 1; fi
+          grep -Fq 'Se a criatura estava morta há um ano ou mais' "$SPELLS" || { echo "::error::Provação adicional de Ressurreição 2014 ausente"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada de Mordenkainen 2024 deve exigir Concentração por até 1 minuto"; exit 1; }
           if sed -n '/"55-espada-arcana" -> copy(/,/^    "55-encontrar-montaria" -> copy(/p' "$SPELLS" | grep -Fq 'A magia não exige Concentração'; then echo "::error::Espada de Mordenkainen 2024 não pode remover Concentração"; exit 1; fi
           grep -Fq '1d10 × 1d10 por cento da distância que seria percorrida' "$SPELLS" || { echo "::error::Desvio percentual de Teletransporte 2014 ausente"; exit 1; }
