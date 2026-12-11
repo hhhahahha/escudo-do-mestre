@@ -4591,6 +4591,78 @@ private fun paladin2014SpellBatch(edition: String): List<LibrarySpell> {
     )
 }
 
+
+private val eepcAndXgeReprintedSpellIds = setOf(
+    "supp-xge-abidalzimshorridwilting",
+    "supp-xge-absorbelements",
+    "supp-xge-aganazzarsscorcher",
+    "supp-xge-beastbond",
+    "supp-xge-bonesoftheearth",
+    "supp-xge-catapult",
+    "supp-xge-createbonfire",
+    "supp-xge-controlflames",
+    "supp-xge-controlwinds",
+    "supp-xge-dustdevil",
+    "supp-xge-earthbind",
+    "supp-xge-earthtremor",
+    "supp-xge-elementalbane",
+    "supp-xge-eruptingearth",
+    "supp-xge-flamearrows",
+    "supp-xge-frostbite",
+    "supp-xge-gust",
+    "supp-xge-iceknife",
+    "supp-xge-immolation",
+    "supp-xge-investitureofflame",
+    "supp-xge-investitureofice",
+    "supp-xge-investitureofstone",
+    "supp-xge-investitureofwind",
+    "supp-xge-maelstrom",
+    "supp-xge-magicstone",
+    "supp-xge-maximiliansearthengrasp",
+    "supp-xge-melfsminutemeteors",
+    "supp-xge-moldearth",
+    "supp-xge-primordialward",
+    "supp-xge-pyrotechnics",
+    "supp-xge-shapewater",
+    "supp-xge-skywrite",
+    "supp-xge-snillocssnowballswarm",
+    "supp-xge-stormsphere",
+    "supp-xge-thunderclap",
+    "supp-xge-tidalwave",
+    "supp-xge-transmuterock",
+    "supp-xge-vitriolicsphere",
+    "supp-xge-wallofsand",
+    "supp-xge-wallofwater",
+    "supp-xge-wardingwind",
+    "supp-xge-waterysphere",
+    "supp-xge-whirlwind"
+)
+
+/**
+ * EEPC published 43 elemental spells that were later reprinted in XGE.
+ * Preserve both publications with independent IDs and source labels.
+ * Source-text differences still require book-by-book mechanical reconciliation.
+ */
+private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
+    val indexed = associateBy { it.id }
+    val xgeEntries = eepcAndXgeReprintedSpellIds.mapNotNull(indexed::get)
+    val normalizedXge = map { spell ->
+        if (spell.id in eepcAndXgeReprintedSpellIds) {
+            spell.copy(source = "Xanathar's Guide to Everything (XGE)")
+        } else spell
+    }
+    val eepcEntries = xgeEntries
+        .filterNot { it.id == "supp-xge-abidalzimshorridwilting" }
+        .map { spell ->
+            spell.copy(
+                id = spell.id.replaceFirst("supp-xge-", "supp-eepc-"),
+                source = "Elemental Evil Player's Companion (EEPC)"
+            )
+        }
+    // Abi-Dalzim already has an explicit EEPC declaration and source-specific review above.
+    return normalizedXge + eepcEntries
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -4632,7 +4704,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
