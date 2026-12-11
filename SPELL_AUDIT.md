@@ -1508,3 +1508,13 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 - Adicionadas assertions de CI para os intervalos principais e efeitos do contratempo.
 
 Referência de regras: [D&D 2024 Wiki — Teleport](https://dnd2024.wikidot.com/spell:teleport); conferência cruzada: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+## Revisão editorial — 7º círculo, lote 4 (suplementos XGE)
+
+- **Coroa Estelar:** 7 orbes, ataque como Ação Bônus, 4d12 radiante, luz conforme os orbes restantes e +2 orbes por espaço acima do 7º.
+- **Palavra de Poder: Dor:** limite de 100 PV, deslocamento máximo, Desvantagem e testes de Constituição para encerrar o efeito ou concluir conjuração.
+- **Templo dos Deuses:** componente, tamanho, tipos repelidos, salvaguarda, penalidade interna, bloqueio de Adivinhação, cura adicional e propriedades do templo.
+- **Redemoinho:** área, movimento, sucção de objetos, dano, contenção, elevação e escape.
+
+As quatro fichas permanecem identificadas como magias de *Xanathar's Guide to Everything*; não foram convertidas em versões 2024 do Livro do Jogador.
