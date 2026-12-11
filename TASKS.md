@@ -1121,3 +1121,17 @@ Fonte oficial: D&D Beyond Basic Rules 2014, “Spells”, listas de magias do Ba
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Etherealness”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`. Build deste head pendente.
+
+
+## Revisão mecânica — Simulacro 2014/2024 (11 de dezembro de 2026)
+
+- [x] Conferir a ficha 2014 com a descrição oficial de *Simulacrum*.
+- [x] Explicitar que a duplicata é uma criatura parcialmente real, formada de gelo/neve e do tipo **Constructo**, mantendo metade do máximo de PV e sem equipamento.
+- [x] Especificar que a cópia age no turno do conjurador e obedece comandos falados; preservar as regras de não aprender, não evoluir, não recuperar espaços de magia, reparo alquímico a 100 PO por PV e destruição ao chegar a 0 PV ou ao conjurar novamente.
+- [x] Adicionar assertion CI para o tipo Constructo, as exceções de estatísticas e o turno de combate.
+- [x] Preservar a ficha 2024 `55-simulacro` independente, com os requisitos de conjuração e reparo durante Descanso Longo.
+- [ ] Validar o head atualizado em CI Android completa.
+
+Fonte oficial: D&D Beyond Basic Rules 2014, “Simulacrum”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Simulacrum”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** regra 2014 no commit `07ea0d8`; assertions CI no commit `47405da`. Build deste head pendente.
