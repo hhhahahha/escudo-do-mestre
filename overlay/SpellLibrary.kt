@@ -2807,7 +2807,7 @@ private fun LibrarySpell.withReviewed2014NinthCircle(): LibrarySpell = when (id)
 
 
 /** Keep newer 5.5e supplement entries distinct from their legacy-book counterparts. */
-private fun LibrarySpell.withReviewed2025And2026NinthCircleSupplements(): LibrarySpell = when (id) {
+private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySpell = when (id) {
     "supp-au-detonate" -> copy(
         source = "Arcana Unleashed (2026)",
         classes = "Feiticeiro, Bruxo, Mago",
@@ -2878,6 +2878,159 @@ private fun LibrarySpell.withReviewed2025And2026NinthCircleSupplements(): Librar
         attack = "Até dois ataques mágicos corpo a corpo; acerto crítico com resultado 18–20",
         mechanics = "Você cria uma fenda planar em forma de lâmina, com 0,9 m de comprimento, em um espaço desocupado dentro do alcance. Imediatamente, faz até dois ataques mágicos corpo a corpo contra criaturas ou objetos a até 1,5 m da fenda; cada acerto causa 10d6 de dano de força, e o ataque é crítico com resultado 18–20 no d20. Em cada turno posterior, pode usar uma Ação Bônus para mover a fenda até 18 m e repetir os dois ataques. A lâmina atravessa barreiras sem causar dano a elas, inclusive barreiras criadas por Muralha de Energia. Esta ficha de 2025 permanece separada da versão de Tasha's Cauldron of Everything (2020), cuja expressão de dano é diferente."
     )
+
+    // Arcana Unleashed (2026): 7th- and 8th-level variants kept separate from 2014 books.
+    "supp-au-auraofevasion" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "Pessoal (Emanação de 9 m)",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Emanação de 9 m centrada em você",
+        savingThrow = "Destreza contra efeitos que normalmente permitem metade do dano",
+        mechanics = "Uma aura de presteza emana de você em uma Emanação de 9 m. Você e seus aliados na aura têm Vantagem em testes de resistência de Destreza. Quando uma criatura beneficiada sofre um efeito que permite um teste de Destreza para receber apenas metade do dano, ela não sofre dano se for bem-sucedida e sofre apenas metade do dano se falhar. Uma criatura com a condição Incapacitado não recebe benefício da aura."
+    )
+    "supp-au-fracturedawareness" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Uma criatura visível a até 36 m",
+        damageOrHealing = "12d10 de dano psíquico; metade em sucesso",
+        savingThrow = "Inteligência; em falha, Desvantagem em todos os testes de D20",
+        mechanics = "Você força uma criatura que possa ver no alcance a experimentar visões conflitantes e perturbadoras de futuros possíveis. O alvo faz um teste de Inteligência; em falha, sofre 12d10 de dano psíquico e tem Desvantagem em todos os testes de D20 pela duração. Em sucesso, sofre metade do dano e a magia termina imediatamente para ele. Uma criatura afetada repete o teste no final de cada um de seus turnos; faz esse teste com Desvantagem. Em sucesso, a magia termina para ela."
+    )
+    "supp-au-powerwordpain" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "1 minuto",
+        areaOfEffect = "Uma criatura visível a até 18 m",
+        damageOrHealing = "6d8 de dano de força",
+        savingThrow = "Constituição ao conjurar e no fim de cada turno enquanto o alvo estiver afetado",
+        mechanics = "Você pronuncia uma palavra de poder que causa 6d8 de dano de força a uma criatura visível no alcance. Se o alvo tiver 100 PV ou menos, também fica Enfeitiçado pela duração. Enquanto estiver Enfeitiçado, seu deslocamento não pode exceder 3 m, tem Desvantagem em testes de D20 que não sejam testes de resistência de Constituição e, sempre que conjurar uma magia, deve fazer um teste de Constituição; em falha, a magia e a ação usadas para conjurá-la são desperdiçadas, mas o espaço de magia não é gasto. Ao final de cada turno, o alvo repete o teste de Constituição, encerrando o efeito em sucesso."
+    )
+    "supp-au-reweavefate" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Clérigo, Bruxo, Mago",
+        castingTime = "1 reação, quando uma criatura visível a até 18 m falha em um teste de D20",
+        range = "18 m",
+        components = "S",
+        duration = "Instantânea",
+        areaOfEffect = "Uma criatura visível a até 18 m que falhou em um teste de D20",
+        damageOrHealing = "6d10 PV temporários se a nova rolagem for bem-sucedida",
+        mechanics = "Você desfaz um fio do destino para encorajar um resultado diferente. A criatura que falhou no teste de D20 pode repeti-lo com Vantagem e deve usar a nova rolagem. Se o novo teste for bem-sucedido, a criatura recebe 6d10 PV temporários."
+    )
+    "supp-au-transfix" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Uma criatura visível a até 18 m",
+        damageOrHealing = "4d8 de dano psíquico ao terminar o turno a até 1,5 m de você; +1d8 por círculo acima do 7º",
+        savingThrow = "Carisma; repetição antes de entrar em terreno perigoso",
+        mechanics = "Você assume uma aparência sobrenaturalmente fascinante. Uma criatura visível a até 18 m faz um teste de Carisma; em falha, fica Enfeitiçada e Incapacitada pela duração. No turno dela, deve mover-se pelo caminho mais curto em sua direção, sem evitar Ataques de Oportunidade; se terminar o turno a até 1,5 m de você, sofre 4d8 de dano psíquico. Antes de entrar em terreno perigoso, o alvo repete o teste de Carisma, encerrando a magia sobre si em sucesso. Em turnos posteriores, você pode usar uma ação Mágica para escolher uma nova criatura visível como alvo; uma criatura que já tenha sido bem-sucedida no teste contra esta conjuração não pode ser escolhida novamente. O dano aumenta em 1d8 por espaço acima do 7º."
+    )
+    // D&D Beyond Drops — June 2026. This is a 5.5e supplemental record, not a 2014 spell.
+    "supp-ddb-voidstar" -> copy(
+        source = "D&D Beyond Drops (June 2026)",
+        classes = "Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S, M (um fragmento de meteoro)",
+        duration = "Instantânea",
+        areaOfEffect = "Uma criatura visível a até 36 m",
+        damageOrHealing = "6d12 de dano necrótico no acerto; 3d12 de dano necrótico retardado; cura você pelo dano retardado",
+        attack = "Ataque mágico à distância",
+        mechanics = "Você conjura um fragmento de uma estrela sombria e o lança contra uma criatura visível no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 6d12 de dano necrótico. Acerte ou erre, o alvo sofre 3d12 de dano necrótico ao final do próximo turno dele, e você recupera pontos de vida iguais ao dano causado dessa maneira. Ao usar um espaço de círculo acima do 7º, ambos os danos aumentam em 1d12 por círculo acima do 7º."
+    )
+    // Forgotten Realms: Heroes of Faerûn (2025), 5.5e.
+    "supp-frhof-simbulssynostodweomer" -> copy(
+        source = "Forgotten Realms: Heroes of Faerûn (2025)",
+        classes = "Feiticeiro, Mago",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "1 hora",
+        areaOfEffect = "Uma criatura tocada",
+        mechanics = "Você imbui uma criatura tocada com energia mágica curativa pela duração. Sempre que o alvo conjurar uma magia usando um espaço de magia, pode imediatamente rolar um número de Dados de Vida não gastos igual ao círculo do espaço utilizado e recuperar pontos de vida iguais ao total rolado + seu modificador de atributo de conjuração. Os Dados de Vida usados são gastos."
+    )
+    "supp-frhof-holystarofmystra" -> copy(
+        source = "Forgotten Realms: Heroes of Faerûn (2025)",
+        classes = "Clérigo, Mago",
+        castingTime = "1 ação bônus",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Mote luminoso acima de você; ataque contra criatura a até 36 m",
+        damageOrHealing = "4d10 + modificador de atributo de conjuração de dano de força ou radiante",
+        attack = "Ataque mágico à distância",
+        mechanics = "Você cria um mote de energia luminosa que flutua acima de você, emitindo Luz Plena em um raio de 1,5 m e Penumbra por mais 1,5 m. Ao conjurar e como Ação Bônus nos turnos posteriores, pode lançar um raio brilhante contra uma criatura a até 36 m: faça um ataque mágico à distância; em acerto, causa 4d10 + seu modificador de atributo de conjuração de dano de força ou radiante, à sua escolha. Enquanto o mote existir, você tem Cobertura de Três Quartos. Além disso, quando for bem-sucedido em um teste de resistência contra uma magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie uma área de efeito, pode usar sua Reação para refletir a magia de volta ao conjurador; ele faz o teste de resistência contra essa magia usando a própria CD de magia."
+    )
+    // Five additional AU 8th-level spells, with AU's updated rules distinct from XGE 2014.
+    "supp-au-entrancingmirrors" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "27 m",
+        components = "V, S, M (um fragmento de espelho)",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Até três criaturas visíveis a até 27 m",
+        damageOrHealing = "7d6 de dano psíquico; metade em sucesso",
+        savingThrow = "Inteligência; falha: Atordoado e deslocamento reduzido à metade",
+        mechanics = "Você cria dezenas de espelhos ilusórios para confundir até três criaturas que possa ver no alcance. Cada alvo faz um teste de Inteligência. Em falha, sofre 7d6 de dano psíquico e fica Atordoado; enquanto estiver Atordoado, seu deslocamento é reduzido à metade. Em sucesso, sofre apenas metade do dano. Um alvo Atordoado repete o teste de Inteligência ao final de cada um de seus turnos, encerrando o efeito sobre si em sucesso."
+    )
+    "supp-au-illusorydragon" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Mago",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "S",
+        duration = "Concentração, até 1 minuto",
+        areaOfEffect = "Dragão ilusório Enorme; sopro em Cone de 18 m",
+        damageOrHealing = "6d6 de dano do tipo escolhido; metade em sucesso",
+        savingThrow = "Sabedoria contra Medo; Inteligência contra o sopro",
+        mechanics = "Você cria um dragão ilusório tangível de tamanho Enorme em um espaço desocupado que possa ver no alcance; ele ocupa seu espaço como uma criatura e é Imune a todo dano e condições, é automaticamente bem-sucedido em testes de resistência e ataques erram automaticamente contra ele. Quando aparece, cada inimigo que possa vê-lo faz um teste de Sabedoria; em falha, solta o que estiver segurando e fica Amedrontado pela duração. Uma criatura Amedrontada repete o teste ao final de um turno em que termine sem linha de visão para o dragão. Como Ação Bônus, você move o dragão até 18 m; em qualquer ponto desse movimento, pode fazê-lo exalar um Cone de 18 m. Ao criar o dragão, escolha dano necrótico, ácido, fogo, frio, elétrico ou veneno. Cada criatura no cone faz um teste de Inteligência, sofrendo 6d6 de dano do tipo escolhido em falha ou metade em sucesso. Uma criatura pode usar a ação Estudar e fazer um teste de Inteligência (Investigação) contra sua CD de magia para discernir a ilusão; então pode vê-la através dela e tem Vantagem nos testes de resistência contra o medo e o sopro."
+    )
+    "supp-au-ironbody" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (pó de diamante no valor mínimo de 250 PO, consumido)",
+        duration = "Concentração, até 1 hora",
+        areaOfEffect = "Uma criatura voluntária tocada",
+        mechanics = "Uma criatura voluntária que você toca transforma-se em metal vivo. Pela duração, o nível de Exaustão dela não pode aumentar, ela tem Resistência a dano de concussão, perfurante, cortante e fogo e Imunidade a dano de veneno e às condições Petrificado, Envenenado e Paralisado. Se o alvo já estiver sob uma dessas condições, ela termina imediatamente."
+    )
+    "supp-au-lightningring" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Druida, Feiticeiro, Bruxo, Mago",
+        castingTime = "1 ação bônus",
+        range = "Pessoal",
+        components = "V, S, M (um pouco de pelo e um anel de vidro)",
+        duration = "Concentração, até 10 minutos",
+        areaOfEffect = "Emanação de 3 m centrada em você; Linha de 18 m por 1,5 m",
+        damageOrHealing = "3d6 elétrico + 3d6 trovejante na Emanação; 6d6 elétrico na Linha",
+        savingThrow = "Constituição contra a Emanação; Destreza contra a Linha",
+        mechanics = "Uma Emanação de 3 m de eletricidade estática envolve você. Quando a emanação entra no espaço de uma criatura, quando uma criatura entra nela ou termina o turno nela, você pode forçar essa criatura a fazer um teste de Constituição; em falha, sofre 3d6 de dano elétrico + 3d6 trovejante e fica Surda por 1 minuto; em sucesso, sofre metade do dano. Enquanto a magia durar, você pode usar uma ação Mágica para emitir um raio em uma Linha de 18 m por 1,5 m. Cada criatura na linha faz um teste de Destreza, sofrendo 6d6 de dano elétrico em falha ou metade em sucesso."
+    )
+    "supp-au-momentofprescience" -> copy(
+        source = "Arcana Unleashed (2026)",
+        classes = "Mago",
+        castingTime = "1 reação, quando você falha em um teste de D20 ou é atingido por um ataque",
+        range = "Pessoal",
+        components = "V, S",
+        duration = "Instantânea",
+        mechanics = "Você alcança o futuro que deseja e o traz ao presente. Quando falhar em um teste de D20, pode transformar o resultado do dado em 20. Quando for atingido por um ataque, pode transformar o resultado do dado do ataque em 1. Os modificadores são aplicados separadamente ao novo resultado."
+    )
+
     else -> this
 }
 
@@ -4301,7 +4454,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026NinthCircleSupplements().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() })
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
