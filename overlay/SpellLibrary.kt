@@ -5300,6 +5300,7 @@ private fun nextSpellBatch6(edition: String): List<LibrarySpell> {
             damage="3d10 de dano de força.",
             attack="Ataque mágico corpo a corpo.",
             rules="Como ação bônus, você pode mover a espada até 6 m e ordenar que ataque uma criatura a até 1,5 m dela."),
+        // PHB 2024: 9º círculo rechecado individualmente contra as descrições oficiais.
         s("55-projecao-astral","Projeção Astral",9,"Necromancia","1 hora","3 m","V, S, M (para cada alvo: uma jacinta de pelo menos 1.000 PO e uma barra de prata de pelo menos 100 PO; todos consumidos)","Até ser dissipada","Clérigo, Bruxo, Mago",
             "Você e até oito criaturas voluntárias no alcance projetam seus corpos astrais para o Plano Astral.",
             rules="A magia termina imediatamente se você já estiver no Plano Astral. O corpo de cada alvo fica Inconsciente em animação suspensa, não precisa de alimento ou ar e não envelhece. A forma astral replica estatísticas e posses e é ligada ao corpo por um cordão prateado; se o cordão for cortado, corpo e forma astral morrem. Quando a forma deixa o Plano Astral, corpo e posses viajam pelo cordão e o alvo entra no corpo no novo plano. Dano e efeitos sobre a forma não afetam o corpo, e vice-versa. Se corpo ou forma astral chegar a 0 PV, a magia termina para aquele alvo. Você pode encerrá-la para todos usando uma Ação Mágica; quando termina para um alvo vivo, ele retorna ao corpo e sai da animação suspensa."),
