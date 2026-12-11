@@ -1550,6 +1550,54 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-jaula-forca" -> copy(
         savingThrow = "Carisma para tentar sair por teletransporte ou viagem planar; sucesso permite escapar, falha desperdiça a magia ou efeito."
     )
+    "55-conjurar-celestial" -> copy(
+        higherLevels = null,
+        mechanics = "Ao conjurar, escolha para cada criatura que você possa ver no cilindro se ela recebe Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 radiante, sucesso: metade). O cilindro emite Luz Plena. Em cada um dos seus turnos, quando você se mover, pode mover o cilindro até 9 m. A escolha de luz é feita para as criaturas visíveis que estão no cilindro quando a magia é conjurada; a descrição oficial não cria novos gatilhos de dano ou cura para criaturas que entrem depois."
+    )
+    "55-dedo-morte" -> copy(
+        damageOrHealing = "7d8 + 30 de dano necrótico",
+        savingThrow = "Constituição; falha: 7d8 + 30 de dano necrótico; sucesso: metade.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de Constituição. Em falha, sofre 7d8 + 30 de dano necrótico; em sucesso, sofre metade. Se um Humanoide morrer por causa desta magia, ele se ergue como Zumbi no início do seu próximo turno e segue suas ordens verbais."
+    )
+    "55-jaula-forca" -> copy(
+        duration = "Concentração, até 1 hora",
+        savingThrow = "Carisma, somente quando uma criatura presa tenta escapar por teletransporte ou viagem planar.",
+        mechanics = "Uma prisão imóvel e Invisível de força surge ao redor da área escolhida. Escolha jaula (cubo de até 6 m de lado, barras de 1,3 cm separadas por 1,3 cm) ou caixa sólida (cubo de até 3 m de lado). Criaturas completamente dentro ficam presas; as que estiverem parcialmente dentro ou não couberem são empurradas para fora. Na jaula, magias podem atravessar as barras; na caixa, matéria não atravessa e magias não podem ser conjuradas para dentro ou para fora. A criatura não pode sair por meios não mágicos. Para escapar por teletransporte ou viagem planar, faz teste de Carisma: sucesso permite sair; falha desperdiça a magia ou efeito. A prisão alcança o Plano Etéreo e bloqueia viagem etérea. Dissipar Magia não a encerra."
+    )
+    "55-palavra-divina" -> copy(
+        savingThrow = "Carisma; falha aplica o efeito conforme os PV atuais. Celestiais, Elementais, Fadas e Corruptores que falhem também são enviados ao plano de origem.",
+        mechanics = "Cada criatura escolhida a até 9 m faz um teste de Carisma. Em falha, se tiver 0–20 PV, morre; com 21–30 PV, fica Cega, Surda e Atordoada por 1 hora; com 31–40 PV, fica Cega e Surda por 10 minutos; com 41–50 PV, fica Surda por 1 minuto. Criaturas com mais de 50 PV não sofrem esses efeitos. Independentemente dos PV, um Celestial, Elemental, Feérico ou Corruptor que falhe é enviado ao plano de origem e não pode retornar ao plano atual por 24 horas, salvo por Desejo."
+    )
+    "55-simbolo" -> copy(
+        mechanics = "Inscreva o glifo em uma superfície ou dentro de um objeto que possa ser fechado. Ele ocupa até 3 m de diâmetro; se estiver em um objeto, movê-lo mais de 3 m do local da conjuração quebra o glifo sem ativá-lo. O glifo é quase imperceptível e exige Percepção (Sabedoria) contra sua CD para ser notado. Defina o gatilho e as criaturas que o ativam ou ignoram (por exemplo, quem disser uma senha). Escolha um efeito: Morte (teste de Constituição; 10d10 necrótico, metade em sucesso); Discórdia (Sabedoria; em falha, discute por 1 minuto, sem comunicação significativa e com Desvantagem em ataques e testes de habilidade); Medo (Sabedoria; Amedrontado por 1 minuto e deve se afastar pelo menos 9 m em cada turno se puder); Dor (Constituição; Incapacitado por 1 minuto); Sono (Sabedoria; Inconsciente por 10 minutos, acorda se sofrer dano ou for sacudido com uma ação); ou Atordoamento (Sabedoria; Atordoado por 1 minuto). Quando ativado, o glifo brilha e preenche uma esfera de 18 m de raio com Penumbra por 10 minutos; afeta criaturas presentes, as que entram pela primeira vez em um turno e as que terminam o turno na área. Uma criatura só é afetada uma vez por turno. A magia termina depois desses 10 minutos."
+    )
+    "55-miragem-arcana" -> copy(
+        description = "Você faz uma área de terreno de até 1 milha quadrada parecer, soar, cheirar e até ser sentida pelo tato como outro tipo de terreno.",
+        areaOfEffect = "Área de até 1 milha quadrada (aproximadamente 2,59 km²)",
+        mechanics = "Altere a aparência do terreno e de estruturas existentes ou acrescente estruturas ilusórias; a magia não disfarça, oculta nem cria criaturas. A ilusão inclui efeitos visuais, audíveis, táteis e olfativos, podendo transformar terreno normal em Terreno Difícil ou o contrário. Partes do terreno ilusório removidas da área desaparecem imediatamente. Visão da Verdade revela o terreno real, mas os outros elementos sensoriais da ilusão permanecem."
+    )
+    "55-eterealidade" -> copy(
+        higherLevels = "Para cada nível do espaço acima do 7º, você pode afetar até três criaturas voluntárias no total, incluindo você; todas devem estar a até 3 m de você quando conjurar."
+    )
+    "55-teletransporte" -> copy(
+        damageOrHealing = "Contratempo: 3d10 de dano de força para cada criatura transportada ou para o objeto-alvo.",
+        mechanics = "Transporte você e até oito criaturas voluntárias que possa ver a até 3 m, ou um único objeto visível Grande ou menor que não esteja sendo vestido ou carregado por uma criatura não voluntária. O destino deve ser conhecido e estar no mesmo plano. O Mestre rola 1d100 conforme a familiaridade: círculo permanente conhecido ou objeto vinculado ao destino = chegada certa; muito familiar: 01–05 contratempo, 06–13 área semelhante, 14–24 fora do alvo, 25–00 no alvo; visto casualmente: 01–33 contratempo, 34–43 área semelhante, 44–53 fora do alvo, 54–00 no alvo; visto uma vez ou descrito: 01–43 contratempo, 44–53 área semelhante, 54–73 fora do alvo, 74–00 no alvo; destino falso: 01–50 contratempo, 51–00 área semelhante. Em contratempo, cada criatura transportada ou o objeto sofre 3d10 de dano de força e o Mestre rola novamente, podendo ocorrer mais de um contratempo. Em área semelhante, o grupo ou objeto surge no local mais próximo visualmente ou tematicamente parecido. Fora do alvo, surge a 2d12 milhas em direção aleatória (1 leste, 2 sudeste, 3 sul, 4 sudoeste, 5 oeste, 6 noroeste, 7 norte, 8 nordeste). No alvo, chega ao destino escolhido."
+    )
+    "55-bola-fogo-adiavel" -> copy(
+        higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º.",
+        mechanics = "Um raio amarelo se concentra em uma esfera luminosa no ponto escolhido. A esfera começa com 12d6 de dano de fogo e acumula +1d6 ao final de cada um dos seus turnos enquanto você mantiver a Concentração. Quando a magia termina, explode em uma esfera de 6 m de raio; cada criatura na área faz teste de Destreza e sofre o dano acumulado em falha ou metade em sucesso. Uma criatura que toque a esfera antes da explosão faz teste de Destreza: em falha, a magia termina e explode; em sucesso, pode arremessar a esfera até 12 m. Se a esfera arremessada entrar no espaço de uma criatura ou colidir com objeto sólido, explode. Objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar."
+    )
+    "55-espada-arcana" -> copy(
+        name = "Espada de Mordenkainen",
+        englishName = "Mordenkainen's Sword",
+        range = "27 m",
+        components = "V, S, M (uma espada em miniatura no valor mínimo de 250 PO)",
+        duration = "1 minuto",
+        description = "Você cria uma espada espectral que flutua no alcance e ataca quando você a comanda.",
+        damageOrHealing = "4d12 + seu modificador de conjuração de dano de força por acerto.",
+        attack = "Ataque mágico corpo a corpo.",
+        mechanics = "Quando a espada aparece, faça um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela. Em acerto, causa 4d12 + seu modificador de conjuração de dano de força. Nos turnos seguintes, você pode usar uma Ação Bônus para mover a espada até 9 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro. A magia não exige Concentração."
+    )
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
@@ -3731,6 +3779,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch12(edition) +
                     nextSpellBatch13(edition) +
                     nextSpellBatch14(edition) +
+                    level7Rules2024SpellBatch(edition) +
                     nextSpellBatch15(edition) +
                     nextSpellBatch16(edition) +
                     nextSpellBatch17(edition) +
@@ -7186,5 +7235,30 @@ private fun SpellInput(label: String, value: String, onValueChange: (String) -> 
         label = { Text(label, fontSize = 11.sp) },
         singleLine = singleLine,
         minLines = if (singleLine) 1 else 3
+    )
+}
+
+
+/** Official 2024 Basic Rules 7th-level spell omitted from the previous catalogue batches. */
+private fun level7Rules2024SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5.5e") return emptyList()
+    return listOf(
+        LibrarySpell(
+            id = "55-inverter-gravidade",
+            name = "Inverter a Gravidade",
+            englishName = "Reverse Gravity",
+            level = 7,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "30 m",
+            components = "V, S, M (uma pedra-ímã e limalha de ferro)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Druida, Feiticeiro, Mago",
+            description = "Você inverte a gravidade em um cilindro, fazendo criaturas e objetos não ancorados caírem para cima.",
+            source = "Basic Rules 2024 / SRD 5.2.1",
+            areaOfEffect = "Cilindro de 15 m de raio e 30 m de altura, centrado em um ponto no alcance.",
+            savingThrow = "Destreza; a criatura pode agarrar um objeto fixo que alcance para evitar a queda para cima.",
+            mechanics = "Criaturas e objetos na área que não estejam ancorados ao chão caem para cima até o topo do cilindro. Uma criatura pode fazer um teste de Destreza para agarrar um objeto fixo ao seu alcance e evitar a queda. Se encontrar um teto ou objeto ancorado durante a subida, colide com ele como em uma queda normal. Quem alcançar o topo sem colidir fica pairando ali pela duração. Quando a magia termina, criaturas e objetos afetados caem para baixo."
+        )
     )
 }
