@@ -797,3 +797,14 @@ Referências consultadas: D&D Beyond, “Master the Weave: 12 New High-Level Spe
 Fonte oficial: D&D Beyond Basic Rules 2024, “Spell Descriptions”, entradas de Resurrection, Simulacrum e Mordenkainen's Magnificent Mansion: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** as três correções desta rodada foram gravadas no commit `b3f8f42`. O workflow #838 foi disparado para a correção anterior de Ressurreição (commit `24412da`); ainda não foi localizado um workflow associado ao commit `b3f8f42`. A validação do head atual permanece pendente e não deve ser confundida com o resultado de builds anteriores.
+
+## Correção editorial — Projetar Imagem 5.5e (11 de dezembro de 2026)
+
+- [x] Conferir que **Projetar Imagem** já possuía registro 5.5e; não criar um ID duplicado.
+- [x] Completar a ficha existente com local previamente visto, alcance, desaparecimento ao sofrer dano, visão e audição através da cópia, movimento de 18 m com Ação Mágica, fala/gestos/comportamento e teste de Estudar (Inteligência/Investigação) para discernir a ilusão.
+- [ ] Continuar a auditoria das outras fichas básicas de 7º círculo que ainda precisem de cotejo.
+- [ ] Validar o head mais recente com auditoria estática, compilação e assinatura do APK.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Project Image”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** ficha atualizada no commit `8f119b0`. O workflow Android #846 foi iniciado para esse commit; o workflow #842 ainda estava construindo o APK da alteração imediatamente anterior quando esta nota foi escrita.
