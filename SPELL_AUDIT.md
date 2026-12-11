@@ -1499,3 +1499,12 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 - [ ] Testar as fichas expandidas no aplicativo em dispositivo ou emulador.
 
 **Fontes oficiais de consulta:** [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DelayedBlastFireball), especialmente *Delayed Blast Fireball*, *Forcecage*, *Mordenkainen’s Magnificent Mansion*, *Mordenkainen’s Sword*, *Project Image*, *Simulacrum* e *Symbol*.
+
+
+## Revisão editorial — 7º círculo, lote 3 (11 de dezembro de 2026)
+
+- **Teleporte (2024):** completada a tabela de familiaridade e os quatro resultados: círculo permanente/objeto vinculado, destino muito familiar, visto casualmente, visto uma vez/por descrição e destino falso. Incluídos dano e repetição de contratempos, área similar e desvio de 2d12 milhas.
+- A descrição foi mantida curta; somente a tabela e as consequências necessárias para resolver a magia foram acrescentadas.
+- Adicionadas assertions de CI para os intervalos principais e efeitos do contratempo.
+
+Referência de regras: [D&D 2024 Wiki — Teleport](https://dnd2024.wikidot.com/spell:teleport); conferência cruzada: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
