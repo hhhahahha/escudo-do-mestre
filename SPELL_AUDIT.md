@@ -1465,3 +1465,14 @@ A deduplicação continua a agrupar nomes equivalentes dentro de cada edição, 
 **Validação:** foram adicionadas assertions de CI para os overrides de cada edição, os componentes materiais distintos e a procura por nomes alternativos. O resultado de build/CI deste commit ainda será verificado separadamente.
 
 Fontes: [D&D Beyond — Basic Rules 2014, Forcecage](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2014, Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+## Revisão individual — Forcecage / Jaula de Força 5.5e (11 de dezembro de 2026)
+
+A comparação com as Basic Rules 2024 encontrou dois registros em português para a mesma magia, **Gaiola de Força** e **Jaula de Força**. A primeira entrada estava resumida demais e omitia regras que alteram diretamente a resolução: criaturas parcialmente dentro ou grandes demais são empurradas para fora; a forma de jaula permite passagem de matéria e magias entre as barras, enquanto a caixa sólida bloqueia matéria e magias; a fuga por teletransporte ou viagem planar exige teste de Carisma; a prisão alcança o Plano Etéreo; e Dissipar Magia não a encerra. Esses detalhes foram completados na entrada Gaiola de Força. A entrada Jaula de Força teve a duração corrigida para **Concentração, até 1 hora**, conforme a fonte.
+
+Os IDs foram preservados para não quebrar referências internas. A normalização de alias/deduplicação entre os dois títulos continua sendo tratada separadamente; não foram fundidas fichas nem alterados registros 2014.
+
+Fonte: D&D Beyond Basic Rules 2024, “Forcecage”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+Validação de conteúdo registrada no commit `313a66a`; auditoria estática e build Android do head atualizado ainda pendentes.
