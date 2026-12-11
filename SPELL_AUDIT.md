@@ -1460,3 +1460,10 @@ Fontes de referência: [D&D Beyond — suporte oficial: 69 novas magias no livro
 - [ ] Prosseguir com o próximo lote de magias; as demais entradas 2014/2024 e suplementos ainda não foram revisadas integralmente.
 
 **Fontes oficiais de consulta:** [D&D Beyond — Hex (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Hex); [D&D Beyond — Divine Favor e Divine Smite (2024)](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DivineSmite).
+
+
+### Correção adicional confirmada na mesma rodada — Sussurros Dissonantes (2024)
+
+- **Sussurros Dissonantes (`55-sussurros`):** a salvaguarda agora explicita o efeito integral em falha: 3d6 de dano psíquico e uso imediato da Reação, se disponível, para mover-se o mais longe possível do conjurador pelo caminho mais seguro. Em sucesso, sofre apenas metade do dano.
+- A CI agora protege expressamente a disponibilidade da Reação e a distância máxima do movimento.
+- Fonte: [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers).
