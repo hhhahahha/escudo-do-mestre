@@ -1137,3 +1137,13 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 
 - [x] Substituir listas genéricas pelas classes oficiais de Coroa Estelar, Palavra de Poder: Dor, Templo dos Deuses e Redemoinho (XGE).
 - [x] Adicionar assertions de CI para as quatro listas de classe.
+
+
+## Revisão mecânica — 7º círculo 2014, lote adicional
+
+- [x] Completar ataque inicial e ataque recorrente da Espada Arcana 2014, incluindo movimento de 6 m e dano de 3d10 de força.
+- [x] Corrigir Ressurreição 2014 e remover a penalidade adicional indevida por tempo morto superior a um ano.
+- [x] Revalidar Cárcere de Energia e Isolamento sem alterações, pois as regras já estavam completas.
+- [x] Adicionar assertions de regressão ao workflow Android.
+- [ ] Confirmar CI Android completa no head atualizado.
+- [ ] Continuar a auditoria mecânica das demais fichas 2014 de 7º círculo.
