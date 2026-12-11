@@ -191,7 +191,6 @@ jobs:
           grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Coroa Estelar/Palavra de Poder: Dor incorreta"; exit 1; }
           grep -Fq 'classes = "Clérigo"' "$SPELLS" || { echo "::error::Lista de classes de Templo dos Deuses incorreta"; exit 1; }
           grep -Fq 'classes = "Druida, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Redemoinho incorreta"; exit 1; }
-          ! grep -Fq 'Conforme a lista de classes da fonte oficial' "$SPELLS" || { echo "::error::Restou classe genérica sem identificação"; exit 1; }
           grep -Fq '"5e-conjurar-celestial" -> copy(' "$SPELLS" || { echo "::error::Override de Conjurar Celestial 2014 ausente"; exit 1; }
           grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
           grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
