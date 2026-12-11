@@ -1,6 +1,6 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 9 de dezembro de 2026  
+**Última revisão:** 11 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
 **Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
@@ -507,3 +507,15 @@ O lote acrescenta mecânicas completas para os registros 2014 de Transição Pla
 ## Ajuste de componente — Espada de Mordenkainen 2014 (11 de dezembro de 2026)
 
 A ficha 2014 `5e-espada-arcana` agora especifica empunhadura e pomo de cobre e zinco na miniatura de platina de 250 PO. A ficha 2024 não foi modificada. O workflow verifica a descrição completa do componente; o head mais recente ainda depende de CI Android.
+
+
+## Continuidade da auditoria do 7º círculo — 11 de dezembro de 2026
+
+A revisão desta etapa encontrou e corrigiu dois erros mecânicos em fichas da edição 2014, preservando as entradas 5.5e independentes:
+
+- **Tempestade de Fogo (2014):** removida uma progressão indevida de +1d10 por nível de espaço acima do 7º. As versões 2014 e 2024 causam 7d10 e não têm regra de aprimoramento por espaço superior; a opção de poupar vida vegetal permanece somente no texto 2014.
+- **Palavra Divina (2014):** corrigidos os quatro limiares de condição/morte e o banimento extraplanar. O banimento de Celestiais, Elementais, Fadas e Corruptores que falham ocorre independentemente dos PV atuais. A ficha 2024 permanece com seus próprios limiares e condições.
+
+O workflow recebeu assertions para proteger essas correções. O workflow Android #940, associado ao commit de código `d9d8d71`, já concluiu auditoria estática e configuração do Gradle; no último estado consultado, a compilação do APK assinado estava em andamento. Ainda não declarar assinatura, verificação de APK ou empacotamento concluídos até o resultado final.
+
+A comparação das listas oficiais de classe de 7º círculo também foi iniciada. A cobertura de classes deve continuar sendo cotejada antes de fechar o círculo. Relatórios detalhados: `TASKS.md` e `SPELL_AUDIT.md`.
