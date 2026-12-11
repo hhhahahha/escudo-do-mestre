@@ -503,3 +503,6 @@ A execução #1155 (run `48807207345`, commit `6c955f7`) concluiu com sucesso. A
 A segunda rodada avançou pelas demais magias de 8º círculo do PHB 2024. Foram corrigidos Befuddlement (dois IDs 2024 normalizados), Explosão Solar, Palavra de Poder: Atordoar, Labirinto, Semiplano e Tsunami; Telepatia foi adicionada ao catálogo 5.5e porque estava ausente. Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária foram conferidas e não exigiram alteração mecânica.
 
 A revisão permaneceu restrita aos registros 2024 (55-). A correção de Tsunami remove os metadados legados incorretos de alcance, componentes e duração da ficha 2024, mantendo 5e-tsunami separado. O workflow recebeu assertions específicas para os campos mecânicos do lote. A CI deste commit ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento; teste funcional no aplicativo permanece pendente.
+
+
+A primeira execução de CI do lote 2 (#1157) parou na auditoria estática por diferença de capitalização na assertion do limite planar de Telepatia; a regra estava presente no catálogo. A assertion foi ajustada e a CI deve ser reexecutada antes de confirmar a validação do lote.

@@ -1621,3 +1621,8 @@ A execução #1154 ainda parou na auditoria estática, agora por uma terceira as
 - [ ] Testar busca, exibição e comunicação de Telepatia no aplicativo.
 
 **Fontes:** [D&D Beyond — descrições oficiais das magias de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Roll20 — Telepathy, Player's Handbook (2024)](https://roll20.net/compendium/dnd5e/Spells%3ATelepathy?expansion=32231).
+
+
+### CI — ajuste da assertion de Telepatia, lote 2
+
+A execução #1157 interrompeu a auditoria estática em uma assertion que exigia inicial maiúscula, enquanto a frase estava no meio do parágrafo e começava com minúscula. O trecho da regra já estava presente no registro; somente o texto esperado da assertion foi alinhado à frase real. A CI precisa ser reexecutada no novo head.

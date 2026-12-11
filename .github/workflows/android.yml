@@ -210,7 +210,7 @@ jobs:
           grep -Fq 'englishName = "Telepathy"' "$SPELLS" || { echo "::error::Nome inglês de Telepatia ausente"; exit 1; }
           grep -Fq 'range = "Ilimitado"' "$SPELLS" || { echo "::error::Alcance de Telepatia incorreto"; exit 1; }
           grep -Fq 'um par de anéis de prata vinculados' "$SPELLS" || { echo "::error::Componente material de Telepatia ausente"; exit 1; }
-          grep -Fq 'A magia termina se você ou o alvo deixar esse plano' "$SPELLS" || { echo "::error::Limite planar de Telepatia ausente"; exit 1; }
+          grep -Fq 'a magia termina se você ou o alvo deixar esse plano' "$SPELLS" || { echo "::error::Limite planar de Telepatia ausente"; exit 1; }
           grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
           grep -Fq 'sp("55-terremoto","Terremoto",8' "$SPELLS" || { echo "::error::Terremoto 2024 ausente"; exit 1; }
           grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
