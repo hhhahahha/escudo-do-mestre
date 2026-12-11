@@ -788,3 +788,18 @@ Ajuste final do marcador de progressão: os registros usam o texto literal do ma
 - [x] Confirmar CI #1155 com auditoria estática, build do APK, verificação da assinatura e empacotamento dos artefatos.
 - [ ] Auditar as demais magias 2024 de 8º círculo, em lotes mecânicos individuais.
 - [ ] Testar busca e exibição das seis fichas no aplicativo.
+
+
+## Auditoria mecânica — 8º círculo 2024, lote 2
+
+- [x] Unificar a nomenclatura e as regras de Befuddlement nos IDs 2024 duplicados, sem apagar os registros.
+- [x] Corrigir o componente e completar as regras de Explosão Solar.
+- [x] Completar o gatilho de Atordoado e a salvaguarda de Palavra de Poder: Atordoar.
+- [x] Mover o teste de fuga de Labirinto para as regras, removendo-o do campo de salvaguarda.
+- [x] Completar o destino das criaturas quando a porta de Semiplano desaparece.
+- [x] Corrigir alcance, componentes, duração e movimento/dano de Tsunami 2024.
+- [x] Adicionar Telepatia 2024, ausente do catálogo.
+- [x] Conferir Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária; registros já estavam mecanicamente completos.
+- [x] Adicionar assertions de CI para o lote 2 e preservar as fichas 2014.
+- [ ] Confirmar CI Android completa após o commit deste lote.
+- [ ] Testar busca e exibição no aplicativo.

@@ -189,6 +189,33 @@ jobs:
           grep -Fq 'ela termina antecipadamente se entrar em um recinto fechado' "$SPELLS" || { echo "::error::Restrição de ambiente interno de Controlar o Clima ausente"; exit 1; }
           grep -Fq 'Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Proteção contra magia de informação em Limpar a Mente ausente"; exit 1; }
           grep -Fq 'observá-lo remotamente ou controlar sua mente' "$SPELLS" || { echo "::error::Proteção contra observação e controle mental de Limpar a Mente ausente"; exit 1; }
+          # Auditoria mecânica de magias restantes de 8º círculo 2024 — lote 2.
+          grep -Fq '"55-enfraquecer-intelecto" to ("Befuddlement" to "Suplício")' "$SPELLS" || { echo "::error::Alias PT-BR de Befuddlement não normalizado"; exit 1; }
+          grep -Fq '"55-enfraquecer-intelecto", "55-embotamento" -> copy(' "$SPELLS" || { echo "::error::Registros de Befuddlement sem regra unificada"; exit 1; }
+          grep -Fq 'um chaveiro sem chaves' "$SPELLS" || { echo "::error::Componente de Befuddlement incorreto"; exit 1; }
+          grep -Fq '12d6 de dano radiante' "$SPELLS" || { echo "::error::Dano de Explosão Solar ausente"; exit 1; }
+          grep -Fq 'M (um pedaço de pedra solar)' "$SPELLS" || { echo "::error::Componente de Explosão Solar incorreto"; exit 1; }
+          grep -Fq '"55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar" -> copy(' "$SPELLS" || { echo "::error::Registros de Palavra de Poder: Atordoar sem regra unificada"; exit 1; }
+          grep -Fq 'criatura Atordoada repete o teste ao final de cada um dos seus turnos' "$SPELLS" || { echo "::error::Salvaguarda de Palavra de Poder: Atordoar incompleta"; exit 1; }
+          grep -Fq '"55-labirinto" -> copy(' "$SPELLS" || { echo "::error::Correção de Labirinto ausente"; exit 1; }
+          grep -Fq 'savingThrow = null' "$SPELLS" || { echo "::error::Teste de Labirinto classificado incorretamente como salvaguarda"; exit 1; }
+          grep -Fq 'teste de Inteligência (Investigação) CD 20' "$SPELLS" || { echo "::error::Teste de fuga de Labirinto ausente"; exit 1; }
+          grep -Fq '"55-semiplano" -> copy(' "$SPELLS" || { echo "::error::Correção de Semiplano ausente"; exit 1; }
+          grep -Fq 'surgem Caídas nos espaços desocupados mais próximos do antigo local da porta' "$SPELLS" || { echo "::error::Regra de expulsão de Semiplano incompleta"; exit 1; }
+          grep -Fq '"55-tsunami" -> copy(' "$SPELLS" || { echo "::error::Correção de Tsunami 2024 ausente"; exit 1; }
+          grep -Fq 'range = "1,6 km"' "$SPELLS" || { echo "::error::Alcance de Tsunami 2024 incorreto"; exit 1; }
+          grep -Fq 'duration = "6 rodadas"' "$SPELLS" || { echo "::error::Duração de Tsunami 2024 incorreta"; exit 1; }
+          grep -Fq 'Força (Atletismo) contra a CD das suas magias' "$SPELLS" || { echo "::error::Regra de natação de Tsunami 2024 ausente"; exit 1; }
+          grep -Fq 'id = "55-telepatia"' "$SPELLS" || { echo "::error::Telepatia 2024 não cadastrada"; exit 1; }
+          grep -Fq 'englishName = "Telepathy"' "$SPELLS" || { echo "::error::Nome inglês de Telepatia ausente"; exit 1; }
+          grep -Fq 'range = "Ilimitado"' "$SPELLS" || { echo "::error::Alcance de Telepatia incorreto"; exit 1; }
+          grep -Fq 'um par de anéis de prata vinculados' "$SPELLS" || { echo "::error::Componente material de Telepatia ausente"; exit 1; }
+          grep -Fq 'A magia termina se você ou o alvo deixar esse plano' "$SPELLS" || { echo "::error::Limite planar de Telepatia ausente"; exit 1; }
+          grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
+          grep -Fq 'sp("55-terremoto","Terremoto",8' "$SPELLS" || { echo "::error::Terremoto 2024 ausente"; exit 1; }
+          grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
+          grep -Fq 's("55-aura-sagrada","Aura Sagrada",8' "$SPELLS" || { echo "::error::Aura Sagrada 2024 ausente"; exit 1; }
+          grep -Fq 's("55-nuvem-incendiaria", "Nuvem Incendiária", 8' "$SPELLS" || { echo "::error::Nuvem Incendiária 2024 ausente"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
           grep -Fq '5e-cone-de-frio' "$SPELLS"
           grep -Fq 'Você pode afetar uma criatura voluntária adicional por espaço acima do 3º.' "$SPELLS" || { echo "::error::Progressão de Sesta Mágica não foi conectada ao campo de níveis superiores"; exit 1; }

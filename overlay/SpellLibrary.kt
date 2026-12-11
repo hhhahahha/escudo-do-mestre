@@ -1242,6 +1242,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-detectar-armadilhas" to ("Find Traps" to "Encontrar Armadilhas"),
     "55-estilhacar" to ("Shatter" to "Despedaçar"),
     "55-embotamento" to ("Befuddlement" to "Suplício"),
+    "55-enfraquecer-intelecto" to ("Befuddlement" to "Suplício"),
     "55-ferir" to ("Harm" to "Moléstia"),
     "5e-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
     "55-dominar-besta" to ("Dominate Beast" to "Dominar Fera"),
@@ -1639,6 +1640,44 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-encontrar-montaria" -> copy(
         attack = "Ataque corpo a corpo da Montaria Sobrenatural, usando seu bônus de ataque mágico.",
         damageOrHealing = "1d8 + nível do espaço usado; tipo Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor)."
+    )
+    "55-enfraquecer-intelecto", "55-embotamento" -> copy(
+        name = "Suplício",
+        englishName = "Befuddlement",
+        range = "45 m",
+        components = "V, S, M (um chaveiro sem chaves)",
+        damageOrHealing = "10d12 de dano psíquico; metade em sucesso.",
+        savingThrow = "Inteligência; falha: 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Sucesso: metade do dano.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Inteligência. Em falha, sofre 10d12 de dano psíquico e não pode conjurar magias nem realizar uma Ação Mágica. Em sucesso, sofre metade do dano. Se falhar, repete o teste após 30 dias; um sucesso encerra o efeito. Restauração Maior, Curar ou Desejo também encerram o efeito."
+    )
+    "55-explosao-solar" -> copy(
+        components = "V, S, M (um pedaço de pedra solar)",
+        areaOfEffect = "Esfera de 18 m de raio centrada em um ponto no alcance.",
+        damageOrHealing = "12d6 de dano radiante.",
+        savingThrow = "Constituição; falha: dano total e condição Cego por 1 minuto. Sucesso: metade do dano, sem ficar Cego.",
+        mechanics = "Uma explosão de luz solar irrompe no ponto escolhido. Cada criatura na esfera faz um teste de resistência de Constituição, sofrendo 12d6 de dano radiante em falha ou metade em sucesso. Em falha, também fica Cega por 1 minuto e repete o teste ao final de cada um dos seus turnos, encerrando a condição em sucesso. A luz da magia dissipa Escuridão criada por magia na área."
+    )
+    "55-palavra-de-poder-atordoar", "55-palavra-poder-atordoar" -> copy(
+        savingThrow = "Constituição; uma criatura Atordoada repete o teste ao final de cada um dos seus turnos, encerrando a condição em sucesso.",
+        mechanics = "Escolha uma criatura que você possa ver no alcance. Se ela tiver 150 Pontos de Vida ou menos, fica Atordoada. Se tiver mais de 150 Pontos de Vida, seu deslocamento se torna 0 até o início do seu próximo turno. Uma criatura Atordoada por esta magia faz um teste de resistência de Constituição ao final de cada um dos seus turnos; em sucesso, a condição termina."
+    )
+    "55-labirinto" -> copy(
+        savingThrow = null,
+        areaOfEffect = "Uma criatura que você possa ver no alcance é banida para um semiplano labiríntico.",
+        mechanics = "O alvo banido permanece no labirinto até escapar ou a magia terminar. Para escapar, deve usar a ação Estudar e obter sucesso em um teste de Inteligência (Investigação) CD 20; em sucesso, a magia termina. Quando a magia termina, o alvo reaparece no espaço que deixou ou no espaço desocupado mais próximo."
+    )
+    "55-semiplano" -> copy(
+        areaOfEffect = "Porta sombria em uma superfície plana e sólida; semiplano em sala vazia de 9 m × 9 m × 9 m, feita de madeira ou pedra.",
+        mechanics = "Você cria uma porta sombria Média em uma superfície plana e sólida que possa ver no alcance. Pode abrir e fechar a porta; ela conduz a uma sala vazia de 9 m em cada dimensão, feita de madeira ou pedra, à sua escolha. Quando a magia termina, a porta desaparece e os objetos no semiplano permanecem lá. Criaturas também permanecem, a menos que escolham ser expelidas pela porta quando ela desaparece; nesse caso, surgem Caídas nos espaços desocupados mais próximos do antigo local da porta. Cada conjuração pode criar um novo semiplano ou conectar a porta a um semiplano criado por conjuração anterior sua. Se conhecer a natureza e o conteúdo de um semiplano criado por outra criatura, você também pode conectar a porta a ele."
+    )
+    "55-tsunami" -> copy(
+        range = "1,6 km",
+        components = "V, S",
+        duration = "6 rodadas",
+        areaOfEffect = "Parede de água de até 90 m de comprimento, 90 m de altura e 15 m de espessura.",
+        damageOrHealing = "6d10 de dano contundente quando surge; 5d10 na primeira rodada posterior, reduzido em 1d10 a cada rodada seguinte.",
+        savingThrow = "Força; quando surge, sucesso reduz o dano inicial à metade. Durante o movimento, sucesso evita o dano daquela rodada.",
+        mechanics = "Uma parede de água surge em um ponto no alcance. Quando aparece, cada criatura na área faz um teste de resistência de Força, sofrendo 6d10 de dano contundente em falha ou metade em sucesso. No início de cada um dos seus turnos após o surgimento, a parede e as criaturas dentro dela se movem 15 m para longe de você. Cada criatura Enorme ou menor dentro da parede, ou cujo espaço seja alcançado por ela durante esse movimento, faz um teste de resistência de Força; em falha, sofre 5d10 de dano contundente. Uma criatura só pode sofrer esse dano uma vez por rodada. Ao final do turno, a altura da parede diminui 15 m e o dano causado nos turnos posteriores diminui em 1d10; quando a altura chega a 0 m, a magia termina. Uma criatura presa na parede pode nadar para se mover, mas deve superar um teste de Força (Atletismo) contra a CD das suas magias para conseguir se deslocar; em falha, não se move. Uma criatura que saia da parede cai ao chão."
     )
     else -> this
 }
@@ -7315,6 +7354,22 @@ private fun playerHandbook2024SpellBatch(edition: String): List<LibrarySpell> {
             areaOfEffect = "Até seis criaturas que você possa ver a até 18 m.",
             damageOrHealing = "120 pontos de vida temporários, divididos entre as criaturas escolhidas.",
             mechanics = "Escolha até seis criaturas que possa ver dentro do alcance. Distribua entre elas um total de 120 pontos de vida temporários. A distribuição pode ser desigual."
+        ),
+        LibrarySpell(
+            id = "55-telepatia",
+            name = "Telepatia",
+            englishName = "Telepathy",
+            level = 8,
+            school = "Adivinhação",
+            castingTime = "1 ação",
+            range = "Ilimitado",
+            components = "V, S, M (um par de anéis de prata vinculados)",
+            duration = "24 horas",
+            classes = "Mago",
+            description = "Você cria um elo telepático com uma criatura voluntária que conhece, em qualquer lugar do mesmo plano de existência.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Você e uma criatura voluntária conhecida no mesmo plano de existência.",
+            mechanics = "Você estabelece um elo telepático com uma criatura voluntária com a qual esteja familiarizado. Ela pode estar em qualquer lugar do mesmo plano de existência que você; a magia termina se você ou o alvo deixar esse plano. Enquanto durar, vocês compartilham instantaneamente palavras, imagens, sons e outras mensagens sensoriais pelo elo. O alvo reconhece você como a criatura com quem se comunica, e a magia permite que ele compreenda o significado das palavras e mensagens sensoriais que você transmitir."
         )
     )
 }

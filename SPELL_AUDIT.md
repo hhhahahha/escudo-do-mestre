@@ -1599,3 +1599,25 @@ A execução #1154 ainda parou na auditoria estática, agora por uma terceira as
 - [x] Empacotamento e salvamento dos artefatos: sucesso.
 - [x] Execução #1155, run `48807207345`, head `6c955f7`.
 - [ ] Revisar mecanicamente as demais fichas do 8º círculo e executar teste funcional no aplicativo.
+
+
+## Revisão mecânica — magias restantes de 8º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+**Escopo:** conferência das fichas restantes do PHB 2024 e inclusão de Telepatia, sem alterar registros 2014.
+
+- **Suplício (Befuddlement):** os IDs 55-enfraquecer-intelecto e 55-embotamento foram normalizados para o mesmo nome e a mesma ficha mecânica; nenhum registro 2014 foi tocado. Dano, salvaguarda de Inteligência, bloqueio de magias/Ação Mágica, repetição após 30 dias e efeitos que encerram a condição foram explicitados.
+- **Explosão Solar (Sunburst):** componente corrigido para um pedaço de pedra solar; área, 12d6 radiante, cegueira, salvaguarda repetida e dissipação de Escuridão mágica especificados.
+- **Palavra de Poder: Atordoar:** unificados os dois IDs 2024; limite de 150 PV, deslocamento 0 acima do limite e teste de Constituição no fim de cada turno foram explicitados.
+- **Labirinto:** teste de Inteligência (Investigação) CD 20 pela ação Estudar movido do campo de salvaguarda para as regras; sucesso encerra a magia.
+- **Semiplano:** completada a regra de término: objetos permanecem, criaturas só são expelidas se escolherem, e as expelidas surgem Caídas nos espaços desocupados próximos da antiga porta.
+- **Tsunami:** corrigidos alcance para 1,6 km, componentes para V,S e duração para 6 rodadas sem Concentração. Incluídos dano inicial e progressivo, movimento da parede, salvaguardas de Força, limite de dano por rodada, redução de altura e teste de Atletismo para nadar.
+- **Telepatia (Telepathy):** adicionada ao catálogo 5.5e como magia de 8º círculo de Adivinhação de Mago, com alcance ilimitado, anéis de prata vinculados, duração de 24 horas e elo limitado ao mesmo plano.
+- **Conferidas sem alteração mecânica:** Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária já continham os gatilhos, valores e efeitos essenciais de 2024.
+
+### Proteção automatizada
+- [x] Assertions para duplicatas normalizadas, componentes, dano, testes, término, progressões e presença de Telepatia.
+- [x] Alterações restritas aos registros 2024 e à inclusão de Telepatia; registros 2014 preservados.
+- [ ] Confirmar CI Android completa no novo head.
+- [ ] Testar busca, exibição e comunicação de Telepatia no aplicativo.
+
+**Fontes:** [D&D Beyond — descrições oficiais das magias de 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Roll20 — Telepathy, Player's Handbook (2024)](https://roll20.net/compendium/dnd5e/Spells%3ATelepathy?expansion=32231).

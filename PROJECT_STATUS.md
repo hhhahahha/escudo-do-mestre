@@ -496,3 +496,10 @@ A execução #1154 falhou ainda na auditoria estática por uma terceira divergê
 ### Resultado final da CI — 8º círculo 2024, lote 1
 
 A execução #1155 (run `48807207345`, commit `6c955f7`) concluiu com sucesso. Auditoria estática, configuração do Gradle, compilação do APK assinado, verificação de assinatura, empacotamento e salvamento do APK/projeto-fonte passaram. A primeira leva de seis magias de 8º círculo 2024 está validada pelo pipeline Android. Permanecem pendentes a revisão das demais fichas do círculo e os testes funcionais de busca/exibição no aplicativo.
+
+
+## Atualização — auditoria de 8º círculo 2024, lote 2 (11 de dezembro de 2026)
+
+A segunda rodada avançou pelas demais magias de 8º círculo do PHB 2024. Foram corrigidos Befuddlement (dois IDs 2024 normalizados), Explosão Solar, Palavra de Poder: Atordoar, Labirinto, Semiplano e Tsunami; Telepatia foi adicionada ao catálogo 5.5e porque estava ausente. Dominar Monstro, Terremoto, Loquacidade, Aura Sagrada e Nuvem Incendiária foram conferidas e não exigiram alteração mecânica.
+
+A revisão permaneceu restrita aos registros 2024 (55-). A correção de Tsunami remove os metadados legados incorretos de alcance, componentes e duração da ficha 2024, mantendo 5e-tsunami separado. O workflow recebeu assertions específicas para os campos mecânicos do lote. A CI deste commit ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento; teste funcional no aplicativo permanece pendente.
