@@ -3087,7 +3087,7 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         classes = "Clérigo, Paladino",
         castingTime = "1 ação",
         range = "18 m",
-        components = "S, M (enxofre e fósforo)",
+        components = "S, M (limalhas metálicas e uma pitada de fósforo)",
         duration = "Instantânea",
         areaOfEffect = "Explosão de 3 m de raio centrada no alvo do ataque",
         damageOrHealing = "3d4 de dano radiante no acerto; +1d4 por espaço acima do 2º",
@@ -3168,7 +3168,7 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         classes = "Clérigo, Druida, Feiticeiro, Bruxo",
         castingTime = "1 Ação Bônus",
         range = "Toque",
-        components = "V, S, M (2 PO, consumidas)",
+        components = "V, S, M (2 peças de prata, consumidas)",
         duration = "10 minutos",
         areaOfEffect = "Você; cadáver de criatura morta há no máximo 1 minuto",
         damageOrHealing = "15 PV temporários; +2d6 necrótico uma vez por rodada",
@@ -3194,7 +3194,7 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         areaOfEffect = "Enxame espiritual Grande; alcance de gatilho de 1,5 m",
         damageOrHealing = "3d10 de dano perfurante; +1d10 por espaço acima do 4º",
         savingThrow = "Destreza; sucesso: metade do dano e sem Envenenado",
-        mechanics = "Você convoca espíritos pestilentos que formam um enxame Grande de insetos, roedores ou morcegos em um espaço desocupado que possa ver. Você recebe Meia Cobertura enquanto estiver a até 1,5 m do enxame e pode movê-lo até 4,5 m quando se desloca no seu turno. Quando uma criatura que você veja entra no espaço do enxame ou começa o turno a até 1,5 m dele, pode ser forçada a fazer um teste de Destreza. Em falha, sofre 3d10 de dano perfurante e fica Envenenada até o início do próximo turno; em sucesso, sofre metade do dano. Cada criatura só faz esse teste uma vez por turno. O dano aumenta em 1d10 por espaço acima do 4º."
+        mechanics = "Você convoca espíritos pestilentos que formam um enxame Grande de insetos, roedores ou morcegos em um espaço desocupado que possa ver. Você recebe Meia Cobertura enquanto estiver a até 1,5 m do enxame e pode movê-lo até 4,5 m quando se desloca no seu turno. Uma criatura que você veja entra no espaço do enxame ou começa o turno a até 1,5 m dele; você pode forçá-la a fazer um teste de Destreza. Em falha, sofre 3d10 de dano perfurante e fica Envenenada até o início do próximo turno; em sucesso, sofre metade do dano. Cada criatura só faz esse teste uma vez por turno. O dano aumenta em 1d10 por espaço acima do 4º."
     )
 
     else -> this
