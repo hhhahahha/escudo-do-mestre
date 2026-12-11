@@ -2364,6 +2364,33 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Use o nível do espaço usado para a magia no lugar do nível da magia em todos os valores do bloco de estatísticas do Homúnculo Servo."
     )
 
+    "supp-xge-crownofstars" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
+        damageOrHealing = "4d12 de dano radiante por acerto.",
+        attack = "Ataque mágico à distância; alcance de 36 m.",
+        mechanics = "Sete orbes luminosos orbitam sua cabeça. Como Ação Bônus, lance um orbe contra uma criatura ou objeto a até 36 m; faça um ataque mágico à distância. Em acerto, causa 4d12 de dano radiante. O orbe é gasto mesmo se errar, e a magia termina quando o último for usado. Com quatro ou mais orbes restantes, eles emitem Luz Plena em 9 m e Luz Fraca por mais 9 m; com um a três, emitem Luz Fraca em 9 m.",
+        higherLevels = "Espaço de 8º círculo ou superior: cria dois orbes adicionais por nível acima do 7º."
+    )
+    "supp-xge-powerwordpain" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
+        savingThrow = "Constituição no fim de cada turno; sucesso encerra a dor. Ao conjurar magia enquanto afetado, o alvo faz outro teste de Constituição; falha desperdiça a magia.",
+        mechanics = "Uma criatura visível com 100 PV ou menos sofre dor incapacitante; criaturas imunes à condição Enfeitiçado não são afetadas. Enquanto durar, seu deslocamento máximo é 3 m, tem Desvantagem em jogadas de ataque, testes de atributo e testes de resistência que não sejam de Constituição. Ao fim de cada turno, pode fazer um teste de Constituição para encerrar o efeito."
+    )
+    "supp-xge-templeofthegods" -> copy(
+        classes = "Clérigo",
+        components = "V, S, M (símbolo sagrado no valor mínimo de 5 PO)",
+        areaOfEffect = "Cubo desocupado de até 36 m de lado.",
+        savingThrow = "Carisma; falha impede a criatura do tipo escolhido de entrar por 24 horas.",
+        mechanics = "Você cria um templo com piso, paredes, teto, porta e janelas, dedicado ao símbolo usado. Escolha um ou mais tipos entre Celestiais, Elementais, Feéricos, Corruptores e Mortos-vivos. Uma criatura desses tipos que tente entrar faz o teste de Carisma; em falha, não entra por 24 horas. Se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e testes de resistência dentro do templo. Sensores de Adivinhação não surgem no interior e criaturas lá dentro não podem ser alvo dessas magias. Sempre que uma criatura recuperar PV por magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). A estrutura é feita de força opaca, bloqueia passagem física e etérea, não pode ser dissipada nem suprimida por Campo Antimagia; Desintegrar a destrói. Conjurá-la no mesmo local todos os dias durante um ano a torna permanente."
+    )
+    "supp-xge-whirlwind" -> copy(
+        classes = "Druida, Mago",
+        components = "V, M (um pedaço de palha)",
+        areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura.",
+        damageOrHealing = "10d6 de dano contundente; metade em sucesso.",
+        savingThrow = "Destreza; metade do dano em sucesso. Criatura Grande ou menor que falhe faz teste de Força ou fica Contida.",
+        mechanics = "O redemoinho surge em um ponto no chão e pode ser movido até 9 m por sua ação, ao longo do solo. Ele suga objetos Médios ou menores que não estejam presos nem sendo vestidos ou carregados. Uma criatura faz o teste de Destreza na primeira vez por turno que entra no redemoinho ou quando ele entra no espaço dela; em falha sofre 10d6 de dano contundente e, se for Grande ou menor, também faz teste de Força para evitar ficar Contida. No início de cada turno enquanto Contida, sobe 1,5 m dentro do redemoinho e se move com ele; quando a magia termina, cai. A criatura Contida pode usar uma ação e fazer teste de Força ou Destreza contra sua CD de magia para escapar; se conseguir, é arremessada 3d6 × 3 m em uma direção aleatória."
+    )
     else -> this
 }
 
