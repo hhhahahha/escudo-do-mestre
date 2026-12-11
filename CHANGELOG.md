@@ -100,3 +100,14 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 
 
 - Metadado de Espelhos Fascinantes: preenchido o campo material específico (fragmento de espelho).
+
+
+## 11 de dezembro de 2026 — rechecagem individual do 8º círculo 2024
+
+- Reabertas as 18 magias do PHB 2024 e rechecadas as seis entradas suplementares 2024 já catalogadas.
+- Campo Antimagia: incluída a supressão das propriedades mágicas de itens mágicos dentro da emanação.
+- Controlar o Clima: incluídas as tabelas de estágios para precipitação, temperatura e vento, a progressão de um estágio por vez e a alteração da direção do vento.
+- Aura Sagrada: registrada no campo próprio a salvaguarda de Constituição do efeito contra Corruptores e Mortos-vivos.
+- Adicionadas assertions de CI para proteger os ajustes e as regras críticas rechecadas.
+- Variantes 2014 permanecem separadas; conteúdo crossover de World of Warcraft não foi classificado como magia oficial 2024.
+- A execução CI do lote suplementar 3 (#1162 / 48813804439) passou; a validação do novo commit do lote 4 ainda aguarda execução.
