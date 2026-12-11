@@ -614,6 +614,15 @@ jobs:
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
+          grep -Fq 'LibrarySpell("55-hex", "Hex", 1, "Encantamento"' "$SPELLS" || { echo "::error::Hex 2024 deve ser Encantamento"; exit 1; }
+          grep -Fq 'V, S, M (olho de newt petrificado)' "$SPELLS" || { echo "::error::Componente material específico de Hex 2024 ausente"; exit 1; }
+          grep -Fq 'Espaço de 2º círculo: concentração até 4 horas. Espaço de 3º ou 4º círculo: concentração até 8 horas.' "$SPELLS" || { echo "::error::Progressão completa de duração de Hex 2024 ausente"; exit 1; }
+          grep -Fq 'LibrarySpell("55-golpe-divino", "Destruição Divina", 1, "Evocação"' "$SPELLS" || { echo "::error::Destruição Divina 2024 deve ser Evocação"; exit 1; }
+          grep -Fq 'imediatamente após acertar um alvo com uma arma corpo a corpo ou um Golpe Desarmado' "$SPELLS" || { echo "::error::Gatilho de Destruição Divina 2024 ausente"; exit 1; }
+          grep -Fq '2d8 de dano radiante adicional; +1d8 se o alvo for um corruptor ou morto-vivo' "$SPELLS" || { echo "::error::Dano de Destruição Divina 2024 incorreto"; exit 1; }
+          grep -Fq 'duration = "Instantânea"' "$SPELLS" || { echo "::error::Duração instantânea de Destruição Divina ausente"; exit 1; }
+          grep -Fq 's("55-favor-divino"' "$SPELLS" || { echo "::error::Registro separado de Favor Divino 2024 ausente"; exit 1; }
+          if grep -Fq '"55-golpe-divino" -> copy(' "$SPELLS"; then echo "::error::Destruição Divina não deve ser sobrescrita pelo helper de Favor Divino"; exit 1; fi
           grep -Fq '"55-imagem-espelhada" to ("Mirror Image" to "Reflexos")' "$SPELLS"
           grep -Fq '"supp-ddb-astralflood" to ("Astral Flood" to "Inundação Astral")' "$SPELLS"
           grep -Fq '"5e-repreensao-infernal" -> copy(' "$SPELLS"
