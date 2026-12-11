@@ -1757,3 +1757,16 @@ A CI agora exige que o override de 2014 permaneça e que a persistência de doen
 Fonte oficial: [Wizards of the Coast — Player's Basic Rules 2014, Resurrection, p. 100](https://media.wizards.com/2014/downloads/dnd/PlayerDnDBasicRules_v0.2.pdf); [D&D Beyond — Basic Rules 2024, Resurrection](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** override 2014 no commit `3abca7c`; assertion CI no commit `66b61b1`; execução Android do head atualizado pendente.
+
+
+## Correção de conversão — dano de retorno de Etherealness 2014 (11 de dezembro de 2026)
+
+Uma revisão da unidade de medida identificou um erro no override recém-criado para `5e-eterealidade` e `5e-forma-eterea`. A regra oficial não causa dano igual a duas vezes o número de metros deslocados; ela causa dano de força igual ao dobro do número de **pés** deslocados. A redação foi corrigida para preservar a unidade original e informar a equivalência aproximada: **6,56 pontos de dano por metro**. Exemplo: deslocamento de 10 pés causa 20 pontos de dano de força, e não 6 pontos por 3 metros.
+
+A regra de deslocamento para o espaço desocupado mais próximo, o retorno ao plano de origem e os demais detalhes 2014 permanecem iguais. A versão 2024 continua independente.
+
+A assertion CI foi alterada para exigir a referência aos pés e a equivalência métrica correta, impedindo a regressão para o cálculo de duas vezes os metros.
+
+Fonte oficial: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); a mesma redação consta no SRD 5.1.
+
+**Estado:** correção no commit `3e72bff`; assertion CI no commit `35980f8`; novo build Android pendente.
