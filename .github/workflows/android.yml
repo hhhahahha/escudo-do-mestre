@@ -131,7 +131,7 @@ jobs:
             pattern="$spell_id\" -> copy("; grep -Fq "$pattern" "$SPELLS" || { echo "::error::Cotejo individual de D&D Beyond Drops ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'Desvantagem em testes de Sabedoria (Percepção), Destreza (Furtividade)' "$SPELLS" || { echo "::error::Buzzing Bee sem penalidades específicas"; exit 1; }
-          grep -Fq 'O dano aumenta em 1d4 por espaço acima do 2º' "$SPELLS" || { echo "::error::Progressão de Searing Orb ausente"; exit 1; }
+          grep -Fq 'O dano radiante aumenta em 1d4 por espaço acima do 2º' "$SPELLS" || { echo "::error::Progressão de Searing Orb ausente"; exit 1; }
           grep -Fq 'errata de agosto de 2026' "$SPELLS" || { echo "::error::Errata de agosto dos Drops não registrada"; exit 1; }
           grep -Fq 'Uma criatura que você veja entra no espaço do enxame' "$SPELLS" || { echo "::error::Gatilho de Conjure Vermin ausente"; exit 1; }
           grep -Fq 'uma vez por turno' "$SPELLS" || { echo "::error::Limite por turno de Conjure Vermin ausente"; exit 1; }
