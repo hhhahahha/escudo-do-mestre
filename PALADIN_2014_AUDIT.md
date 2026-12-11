@@ -99,3 +99,12 @@ A lista abaixo reúne as magias de Paladino da edição 2014 e as adições opci
 - [ ] Confirmar compilação Kotlin, assinatura e empacotamento do APK.
 - [ ] Testar a busca por nome em português e inglês e o filtro de classe no aplicativo.
 - [ ] Verificar manualmente a lista no dispositivo ou emulador.
+
+
+## Referências e limites do escopo
+
+- [D&D Beyond — Basic Rules 2014, listas de magias e descrições](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells): referência primária para a lista básica/SRD 2014.
+- [Paladin Spell List — D&D 5e Wikidot](https://dnd5e.wikidot.com/spells:paladin): índice secundário usado para conferir a lista expandida de suplementos e seus círculos; não é fonte oficial da Wizards.
+- [Optional Spells — D&D 5e Wikidot](https://dnd5e.wikidot.com/spells:optional): índice secundário das expansões de lista introduzidas pelas opções de classe de *Tasha's Cauldron of Everything*.
+
+A contagem de 50 é a cobertura expandida adotada nesta auditoria e não deve ser descrita como “50 magias do Player's Handbook”. A lista básica 2014 do SRD é menor. Conteúdo de Unearthed Arcana, magias de juramento que não façam parte da lista geral e magias personalizadas ficam fora desta contagem.
