@@ -121,7 +121,7 @@ jobs:
           grep -Fq '50 cubos contíguos de 3 m de lado' "$SPELLS" || { echo "::error::Planta da Mansão Magnífica incompleta"; exit 1; }
           grep -Fq 'Cem servos quase transparentes' "$SPELLS" || { echo "::error::Servos da Mansão Magnífica ausentes"; exit 1; }
           grep -Fq 'uma pilha de gelo ou neve do mesmo tamanho' "$SPELLS" || { echo "::error::Material de criação do Simulacro incompleto"; exit 1; }
-          grep -Fq 'move-la até 18 m e fazê-la gesticular' "$SPELLS" || { echo "::error::Controle de Projetar Imagem incompleto"; exit 1; }
+          grep -Fq 'movê-la até 18 m e fazê-la gesticular' "$SPELLS" || { echo "::error::Controle de Projetar Imagem incompleto"; exit 1; }
           grep -Fq 'teste de Sabedoria (Percepção) contra a CD das suas magias' "$SPELLS" || { echo "::error::Detecção do glifo de Símbolo incompleta"; exit 1; }
           grep -Fq 'deve mover-se pelo menos 9 m para longe do glifo' "$SPELLS" || { echo "::error::Efeito Medo de Símbolo incompleto"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
