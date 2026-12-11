@@ -134,6 +134,24 @@ jobs:
           grep -Fq 'nextSpellBatch24(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch25(edition)' "$SPELLS"
           grep -Fq 'nextSpellBatch26(edition)' "$SPELLS"
+          grep -Fq 'paladin2014SpellBatch(edition)' "$SPELLS"
+          grep -Fq 'if (edition != "5e") return emptyList()' "$SPELLS"
+          for paladin_id in \
+            5e-detectar-bem-mal 5e-golpe-abrassador 5e-golpe-trovejante 5e-golpe-irado \
+            5e-auxilio 5e-aura-vitalidade 5e-golpe-cegante 5e-manto-cruzado \
+            5e-luz-do-dia 5e-arma-elemental 5e-aura-vida 5e-aura-pureza \
+            5e-golpe-atordoante 5e-golpe-banidor 5e-circulo-poder 5e-onda-destrutiva; do
+            grep -Fq "\"$paladin_id\"" "$SPELLS" || { echo "::error::Magia de Paladino 2014 ausente: $paladin_id"; exit 1; }
+          done
+          python3 - "$SPELLS" <<'PY'
+          import sys
+          from pathlib import Path
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          for spell_id in ("5e-localizar-objeto", "5e-protecao-veneno", "5e-detectar-veneno-doenca"):
+              line = next((row for row in source.splitlines() if f'"{spell_id}"' in row), "")
+              if not line or "Paladino" not in line:
+                  raise SystemExit(f"::error::Paladino ausente na lista de classes de {spell_id}")
+          PY
           grep -Fq 'withCanonicalPtBrName' "$SPELLS"
           grep -Fq 'withCompletedSupplementMechanics' "$SPELLS"
           grep -Fq '"5e-aceleracao" to ("Haste" to "Celeridade")' "$SPELLS"
