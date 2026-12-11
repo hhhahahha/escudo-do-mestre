@@ -1547,9 +1547,6 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-maldicao" -> copy(
         damageOrHealing = "Opção da maldição: 1d8 de dano necrótico adicional sempre que você acerta o alvo com um ataque ou uma magia."
     )
-    "55-jaula-forca" -> copy(
-        savingThrow = "Carisma para tentar sair por teletransporte ou viagem planar; sucesso permite escapar, falha desperdiça a magia ou efeito."
-    )
     "55-conjurar-celestial" -> copy(
         higherLevels = null,
         mechanics = "Ao conjurar, escolha para cada criatura que você possa ver no cilindro se ela recebe Luz Curativa (recupera 4d12 + seu modificador de conjuração PV) ou Luz Solarizante (teste de Destreza; falha: 6d12 radiante, sucesso: metade). O cilindro emite Luz Plena. Em cada um dos seus turnos, quando você se mover, pode mover o cilindro até 9 m. A escolha de luz é feita para as criaturas visíveis que estão no cilindro quando a magia é conjurada; a descrição oficial não cria novos gatilhos de dano ou cura para criaturas que entrem depois."
