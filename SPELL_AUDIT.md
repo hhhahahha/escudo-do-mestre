@@ -1800,3 +1800,14 @@ A reconciliação atual do catálogo identifica **28 magias distintas** no escop
 Registros novos de fontes 2025/2026 não foram contados como 2014: *Forgotten Realms: Heroes of Faerûn* e *Arcana Unleashed* aparecem identificados no catálogo como conteúdo 5.5e; *Void Star* (D&D Beyond Drops, junho de 2026) fica separado para reconciliação de edição/fonte própria. Não foram fundidos registros com regras de outra edição.
 
 **Estado:** os 28 registros 2014 identificados foram individualmente cotejados e suas pendências/correções desta rodada estão documentadas. A auditoria do 7º círculo continua aberta para uma verificação final de cobertura, deduplicação, metadados e CI do último head; não declarar concluída enquanto essa reconciliação final não passar.
+
+
+## Errata de classe — Redemoinho e conferência de Palavra de Poder: Dor (11 de dezembro de 2026)
+
+- **Redemoinho (*Whirlwind*, XGE):** classe corrigida de Druida/Mago para **Druida, Feiticeiro e Mago**. A errata oficial da 5ª impressão de *Princes of the Apocalypse*, apêndice B, acrescenta explicitamente Redemoinho como magia de 7º círculo à lista de Feiticeiro. A regra mecânica do feitiço permanece inalterada.
+- **Palavra de Poder: Dor (*Power Word Pain*, XGE):** confirmadas as listas gerais de Feiticeiro, Bruxo e Mago. A menção em listas de opções de subclasse/acesso especial não deve ser confundida com inclusão na lista geral de magias de Clérigo; não foi adicionada a classe Clérigo ao registro principal.
+- Assertions CI adicionadas/ajustadas para exigir as três classes corretas de Redemoinho, conforme a errata, e conservar a separação da lista geral de Palavra de Poder: Dor.
+
+Fonte oficial: [D&D Beyond — Princes of the Apocalypse, Sage Advice & Errata, Appendix B: Sorcerer Spells](https://www.dndbeyond.com/sources/dnd/sae/princes-of-the-apocalypse). Referência de classe para Palavra de Poder: Dor: [índice de magia XGE](https://dnd5e.wikidot.com/spell:power-word-pain) e [página do spell em Fandom, com Learned By](https://dnd-5e.fandom.com/wiki/Power_Word_Pain).
+
+**Estado:** correção de classe registrada; CI Android no novo head pendente.
