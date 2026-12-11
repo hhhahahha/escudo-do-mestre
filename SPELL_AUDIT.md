@@ -1496,3 +1496,16 @@ O ID `55-teletransporte` foi preservado, assim como a ficha 2014. O helper `with
 Fonte: D&D Beyond Basic Rules 2024, “Teleport”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 A alteração de conteúdo e as assertions foram gravadas no commit `22c4dc5`; a CI Android desse head ainda precisa terminar para validar compilação, assinatura e empacotamento.
+
+
+## Revisão comparativa — Mirage Arcane 2014/2024 (11 de dezembro de 2026)
+
+O cotejo das duas edições encontrou uma distinção mecânica que não estava clara na entrada 2014. **A versão 2014 exige que o formato geral do terreno permaneça o mesmo**; sua ilusão altera a aparência e os elementos sensoriais da área sem remover essa limitação. A ficha `5e-miragem-arcana` agora registra expressamente essa restrição.
+
+A ficha `55-miragem-arcana` foi mantida separada e sem a restrição antiga. A redação oficial 2024 descreve os efeitos sensoriais, a mudança de terreno difícil, estruturas que podem ser alteradas ou acrescentadas, a remoção de partes ilusórias que saiam da área e a interação de criaturas com Visão Verdadeira, mas não conserva a cláusula de que a forma geral do terreno deve permanecer igual. Não se deve transportar essa regra de 2014 para 2024.
+
+Nenhum ID foi alterado e nenhuma outra magia foi modificada nesta rodada. A CI agora procura explicitamente a limitação da ficha 2014 e a presença do override próprio da edição 2024.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+A correção e as assertions foram gravadas na branch de auditoria; o resultado de compilação e assinatura do APK para o novo head continua pendente.
