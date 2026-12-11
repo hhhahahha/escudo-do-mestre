@@ -1476,3 +1476,23 @@ Os IDs foram preservados para não quebrar referências internas. A normalizaç�
 Fonte: D&D Beyond Basic Rules 2024, “Forcecage”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 Validação de conteúdo registrada no commit `313a66a`; auditoria estática e build Android do head atualizado ainda pendentes.
+
+
+## Revisão individual — Teleporte 2024 (11 de dezembro de 2026)
+
+A ficha 5.5e já possuía os quatro grupos de resultado e as faixas numéricas da tabela de Teleport, mas suas definições de familiaridade estavam comprimidas em rótulos curtos. A revisão completou o significado de cada categoria para consulta durante o jogo:
+
+- **Círculo permanente:** círculo cujo encadeamento de sigilos o conjurador conhece.
+- **Objeto vinculado:** objeto retirado do destino desejado e mantido pelo conjurador nos últimos seis meses.
+- **Muito familiar:** local visitado muitas vezes, estudado com cuidado ou visível no momento da conjuração.
+- **Visto casualmente:** local visto mais de uma vez, mas sem familiaridade profunda.
+- **Visto uma vez ou descrito:** local visto uma única vez (inclusive magicamente) ou conhecido pela descrição de outra pessoa, como em um mapa.
+- **Destino falso:** lugar que não existe, como um esconderijo que só apareceu em uma ilusão.
+
+Foram preservados os intervalos da tabela oficial: círculo permanente e objeto vinculado chegam ao alvo; muito familiar (01–05 contratempo, 06–13 área semelhante, 14–24 fora do alvo, 25–00 no alvo); visto casualmente (01–33, 34–43, 44–53, 54–00); visto uma vez ou descrito (01–43, 44–53, 54–73, 74–00); destino falso (01–50 contratempo, 51–00 área semelhante). O contratempo causa 3d10 de dano de força em cada criatura transportada ou no objeto-alvo e exige nova rolagem, podendo repetir. Área semelhante usa o local visual/tematicamente mais próximo; fora do alvo desloca o grupo/objeto 2d12 milhas em uma das oito direções; no alvo chega ao destino escolhido.
+
+O ID `55-teletransporte` foi preservado, assim como a ficha 2014. O helper `withCompletedSupplementMechanics()` fornece o detalhamento à ficha exibida; a CI agora verifica expressamente as definições e consequências essenciais.
+
+Fonte: D&D Beyond Basic Rules 2024, “Teleport”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+A alteração de conteúdo e as assertions foram gravadas no commit `22c4dc5`; a CI Android desse head ainda precisa terminar para validar compilação, assinatura e empacotamento.
