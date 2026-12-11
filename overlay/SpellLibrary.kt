@@ -6589,10 +6589,10 @@ private fun nextSpellBatch24(edition: String): List<LibrarySpell> {
         ),
         s(
             "55-projetar-imagem", "Projetar Imagem", 7, "Ilusão", "1 ação", "800 km",
-            "V, S, M (uma pequena réplica sua feita de materiais no valor de 5 PO)", "Concentração, até 1 dia",
+            "V, S, M (uma estatueta sua no valor mínimo de 5 PO)", "Concentração, até 1 dia",
             "Bardo, Mago",
-            "Você cria uma cópia ilusória de si mesmo em um local dentro do alcance, que pode falar e agir conforme suas instruções.",
-            rules = "A imagem não tem substância e não pode causar dano nem manipular objetos. Você pode ver e ouvir através dela, alternar seus sentidos com os dela e movê-la com uma ação. Se sofrer dano, a ilusão desaparece."
+            "Você cria uma cópia ilusória de si mesmo em um local que já tenha visto dentro do alcance, independentemente dos obstáculos entre você e ele.",
+            rules = "A cópia parece e soa como você, mas é intangível; se sofrer qualquer dano, desaparece e a magia termina. Você pode ver pelos olhos dela e ouvir por seus ouvidos como se estivesse no espaço dela. Como Ação Mágica, pode movê-la até 18 m e fazê-la gesticular, falar e se comportar como escolher; ela imita perfeitamente seus maneirismos. A interação física revela a ilusão, pois objetos e criaturas atravessam sua imagem. Uma criatura pode usar a ação Estudar para examiná-la e fazer um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, percebe a ilusão, enxerga através dela e ouve sua voz como um som oco."
         )
     )
 }
