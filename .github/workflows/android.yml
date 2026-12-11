@@ -217,6 +217,20 @@ jobs:
           grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
           grep -Fq 's("55-aura-sagrada","Aura Sagrada",8' "$SPELLS" || { echo "::error::Aura Sagrada 2024 ausente"; exit 1; }
           grep -Fq 's("55-nuvem-incendiaria", "Nuvem Incendiária", 8' "$SPELLS" || { echo "::error::Nuvem Incendiária 2024 ausente"; exit 1; }
+          # Auditoria individual — rechecagem do PHB 2024, lote 4.
+          grep -Fq 'As propriedades mágicas de itens mágicos não funcionam dentro da emanação nem em qualquer coisa dentro dela.' "$SPELLS" || { echo "::error::Campo Antimagia não suprime as propriedades de itens mágicos"; exit 1; }
+          grep -Fq 'Quando alterar uma condição, consulte a tabela correspondente e mude o estágio atual em apenas um nível, para cima ou para baixo.' "$SPELLS" || { echo "::error::Progressão por estágios de Controlar o Clima ausente"; exit 1; }
+          grep -Fq 'Precipitação: 1 claro; 2 nuvens leves; 3 céu encoberto ou neblina ao nível do solo; 4 chuva, granizo ou neve; 5 chuva torrencial, granizo intenso ou nevasca.' "$SPELLS" || { echo "::error::Tabela de precipitação de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Temperatura: 1 onda de calor; 2 quente; 3 morno; 4 fresco; 5 frio; 6 congelante.' "$SPELLS" || { echo "::error::Tabela de temperatura de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Vento: 1 calmo; 2 moderado; 3 forte; 4 vendaval; 5 tempestade.' "$SPELLS" || { echo "::error::Tabela de vento de Controlar o Clima incompleta"; exit 1; }
+          grep -Fq 'Ao alterar o vento, você também pode mudar sua direção.' "$SPELLS" || { echo "::error::Alteração de direção do vento ausente em Controlar o Clima"; exit 1; }
+          grep -Fq 'save="Constituição; quando um Corruptor ou Morto-vivo acerta uma criatura protegida com ataque corpo a corpo, deve ser bem-sucedido ou fica Cego até o fim do próximo turno."' "$SPELLS" || { echo "::error::Teste de resistência de Aura Sagrada não estruturado"; exit 1; }
+          grep -Fq 'sp("55-dominar-monstro","Dominar Monstro",8' "$SPELLS" || { echo "::error::Dominar Monstro 2024 ausente"; exit 1; }
+          grep -Fq 'Sempre que sofrer dano, repete o teste de resistência, encerrando a magia em sucesso.' "$SPELLS" || { echo "::error::Repetição de salvaguarda de Dominar Monstro ausente"; exit 1; }
+          grep -Fq '1d6 fissuras em locais escolhidos por você' "$SPELLS" || { echo "::error::Fissuras de Terremoto 2024 incompletas"; exit 1; }
+          grep -Fq 's("55-labia","Loquacidade",8' "$SPELLS" || { echo "::error::Loquacidade 2024 ausente"; exit 1; }
+          grep -Fq 'substituir o resultado do d20 por 15' "$SPELLS" || { echo "::error::Efeito de Loquacidade 2024 incompleto"; exit 1; }
+          grep -Fq 'Cada criatura só faz esse teste uma vez por turno.' "$SPELLS" || { echo "::error::Limite de salvaguarda por turno de Nuvem Incendiária ausente"; exit 1; }
           # Auditoria mecânica de magias de 8º círculo 2024 em suplementos — lote 3.
           grep -Fq '"supp-au-entrancingmirrors" -> copy(' "$SPELLS" || { echo "::error::Espelhos Fascinantes sem revisão mecânica"; exit 1; }
           grep -Fq '7d6 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Espelhos Fascinantes ausente"; exit 1; }
