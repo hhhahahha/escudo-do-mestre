@@ -1705,3 +1705,11 @@ A CI agora exige o override comum às duas variantes 2014, o encerramento volunt
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Etherealness](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Etherealness](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 no commit `52a975d`; assertions CI no commit `9b9078e`; build Android deste head pendente.
+
+ 
+## Revisão mecânica — 7º círculo 2014, lote inicial (11 de dezembro de 2026)
+
+- **Conjurar Celestial:** corrigido o tempo de conjuração para 1 minuto; incluída a progressão para Celestial de ND 5 ao usar espaço de 9º círculo; completados iniciativa, turnos próprios e comandos.
+- **Bola de Fogo Retardada:** as duas declarações locais (`5e-bola-fogo-retardada` e `5e-bola-fogo-controlavel`) agora compartilham a regra de toque, teste de Destreza, arremesso, explosão ao atingir criatura/objeto e progressão de dano.
+
+A auditoria das demais fichas 2014 continua separada das versões 2024.
