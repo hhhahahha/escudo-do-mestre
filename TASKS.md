@@ -1179,3 +1179,11 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 - [ ] Fazer conferência final de cobertura/IDs/aliases e classificação de edição dos registros 7º círculo.
 - [ ] Confirmar CI Android completa no head mais recente.
 - [ ] Só encerrar a auditoria depois da reconciliação final e validação.
+
+
+## Errata de classe — Redemoinho / Palavra de Poder: Dor
+
+- [x] Aplicar a errata oficial da 5ª impressão de Princes of the Apocalypse: Redemoinho também pertence à lista de Feiticeiro 2014.
+- [x] Ajustar assertion para exigir Druida, Feiticeiro e Mago em Redemoinho.
+- [x] Confirmar que Palavra de Poder: Dor permanece na lista geral de Feiticeiro, Bruxo e Mago; acesso de subclasse não altera a lista geral.
+- [ ] Confirmar CI Android completa após esta correção.
