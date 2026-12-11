@@ -540,3 +540,16 @@ Dominar Monstro, Terremoto, Loquacidade e Nuvem Incendiária foram reabertas e c
 O workflow recebeu novas assertions para impedir regressões nos três ajustes e nos detalhes críticos das fichas rechecadas. **A CI do lote suplementar 3 foi confirmada com sucesso** na execução #1162 (run 48813804439), incluindo auditoria estática, build do APK assinado, verificação da assinatura e empacotamento. O novo commit do lote 4 ainda precisa de sua própria execução CI; testes funcionais no aplicativo Android continuam pendentes.
 
 Fonte primária do PHB 2024: [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+## Atualização — auditoria mecânica do 9º círculo 2024, lote 1 (11 de dezembro de 2026)
+
+A biblioteca já continha as dez magias de 9º círculo do PHB 2024. A auditoria individual confirmou seis fichas sem necessidade de ajuste mecânico e identificou quatro que precisavam de correção/complementação:
+
+- **Aprisionamento:** corrigidos componente material e classes; incluídos os efeitos de sucesso/falha, proteções do alvo, gatilho observável de encerramento e exigência de espaço de 9º círculo para Dissipar Magia.
+- **Muralha Prismática:** completadas as regras de luz, cegueira por proximidade, CA, proteção de criaturas designadas, sete camadas, condições para destruí-las e interações com Campo Antimagia/Dissipar Magia.
+- **Alterar Forma:** corrigida a aplicação de PV temporários a cada transformação e o término quando não restam PV temporários.
+- **Polimorfia Total:** detalhados os limites de ND/tamanho, PV temporários, restrições da forma, equipamento, controle da criatura criada e transformação em objeto.
+
+Cura Completa em Massa, Palavra de Poder: Curar, Palavra de Poder: Matar, Tempestade da Vingança, Encarnação Fantasmagórica e Desejo foram reabertas e comparadas com a descrição 2024, sem nova correção necessária. As fichas 2014 e as entradas de suplementos não foram alteradas neste lote. Assertions específicas foram adicionadas ao workflow Android; build e testes funcionais ainda aguardam validação.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024: Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
