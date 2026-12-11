@@ -1779,3 +1779,24 @@ As três fichas já continham a maior parte das regras específicas; as alteraç
 Referências: [D&D Beyond — Dream of the Blue Veil](https://www.dndbeyond.com/posts/916-spell-spotlight-dream-of-the-blue-veil); [D&D Beyond — Spell Spotlight: Dunamancy / Tether Essence](https://www.dndbeyond.com/posts/757-spell-spotlight-dunamancy); [D&D Beyond — Druid spells / Draconic Transformation](https://www.dndbeyond.com/spells/class/3-druid); [D&D Beyond — Sorcerer spells / Draconic Transformation](https://www.dndbeyond.com/spells/class/6-sorcerer); [D&D Beyond — suporte de Explorer's Guide to Wildemount e lista de magias das subclasses de Mago](https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/59558-support-thread-explorers-guide-to-wildemount).
 
 **Estado:** correções e assertions registradas; CI Android do head mais recente pendente. A auditoria total continua aberta até revisar os demais registros de círculo 7 e confirmar sua edição/fonte, sem incluir como 2014 conteúdo 2024/5.5e.
+
+
+## Revisão mecânica — Criar Magen e reconciliação de suplementos 2014 (11 de dezembro de 2026)
+
+- **Criar Magen (*Create Magen*, Icewind Dale: Rime of the Frostmaiden):** confirmado como magia de 7º círculo de Transmutação, conjuração de 1 hora, alcance Toque e lista de Mago. Componentes conferidos: frasco de mercúrio de 500 PO e boneco humano em tamanho real, ambos consumidos; haste de cristal intrincada de pelo menos 1.500 PO, não consumida. A ficha registra os três resultados possíveis (Demos, Galvan e Hypnos Magen), o comando irrestrito e a redução do máximo de PV do conjurador em valor igual ao ND do Magen, mínimo 1 PV, revertida apenas por Desejo.
+- Os três blocos de estatísticas exibidos dentro da ficha foram comparados individualmente: **Demos Magen** (CA 16, 51 PV, ND 2, espada grande/besta leve); **Galvan Magen** (CA 14, 68 PV, ND 3, voo, imunidade a elétrico/veneno e Descarga Estática); **Hypnos Magen** (CA 12, 34 PV, ND 1, telepatia de 9 m, Chicote Psíquico e Sugestão CD 12). Os dados principais, características e ações já estavam corretos; nenhuma alteração do bloco foi necessária.
+- O workflow foi ampliado com assertions para classe, componente, escolha de Magen, custo permanente de PV e campos/ações dos três blocos.
+
+### Inventário da edição 2014 — 7º círculo
+
+A reconciliação atual do catálogo identifica **28 magias distintas** no escopo 2014:
+- 20 magias do núcleo PHB 2014 (25 IDs locais, incluindo cinco pares de IDs/aliases para variantes com o mesmo nome inglês).
+- 4 magias de *Xanathar's Guide to Everything*.
+- 1 de *Tasha's Cauldron of Everything* (Sonho do Véu Azul).
+- 1 de *Explorer's Guide to Wildemount* (Vínculo Essencial).
+- 1 de *Fizban's Treasury of Dragons* (Transformação Dracônica).
+- 1 de *Icewind Dale: Rime of the Frostmaiden* (Criar Magen).
+
+Registros novos de fontes 2025/2026 não foram contados como 2014: *Forgotten Realms: Heroes of Faerûn* e *Arcana Unleashed* aparecem identificados no catálogo como conteúdo 5.5e; *Void Star* (D&D Beyond Drops, junho de 2026) fica separado para reconciliação de edição/fonte própria. Não foram fundidos registros com regras de outra edição.
+
+**Estado:** os 28 registros 2014 identificados foram individualmente cotejados e suas pendências/correções desta rodada estão documentadas. A auditoria do 7º círculo continua aberta para uma verificação final de cobertura, deduplicação, metadados e CI do último head; não declarar concluída enquanto essa reconciliação final não passar.
