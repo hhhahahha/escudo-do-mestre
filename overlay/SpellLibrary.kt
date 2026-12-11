@@ -7294,6 +7294,23 @@ private fun level7Rules2024SpellBatch(edition: String): List<LibrarySpell> {
             areaOfEffect = "Cilindro de 15 m de raio e 30 m de altura, centrado em um ponto no alcance.",
             savingThrow = "Destreza; a criatura pode agarrar um objeto fixo que alcance para evitar a queda para cima.",
             mechanics = "Criaturas e objetos na área que não estejam ancorados ao chão caem para cima até o topo do cilindro. Uma criatura pode fazer um teste de Destreza para agarrar um objeto fixo ao seu alcance e evitar a queda. Se encontrar um teto ou objeto ancorado durante a subida, colide com ele como em uma queda normal. Quem alcançar o topo sem colidir fica pairando ali pela duração. Quando a magia termina, criaturas e objetos afetados caem para baixo."
+        ),
+        LibrarySpell(
+            id = "55-palavra-de-poder-fortificar",
+            name = "Palavra de Poder: Fortificar",
+            englishName = "Power Word Fortify",
+            level = 7,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V",
+            duration = "Instantânea",
+            classes = "Bardo, Clérigo",
+            description = "Você fortalece até seis criaturas visíveis no alcance, distribuindo entre elas uma reserva de 120 pontos de vida temporários.",
+            source = "Player's Handbook (2024), p. 306",
+            areaOfEffect = "Até seis criaturas que você possa ver a até 18 m.",
+            damageOrHealing = "120 pontos de vida temporários, divididos entre as criaturas escolhidas.",
+            mechanics = "Escolha até seis criaturas que você possa ver no alcance. A magia concede um total de 120 pontos de vida temporários, que você distribui entre as criaturas escolhidas na proporção que desejar."
         )
     )
 }
