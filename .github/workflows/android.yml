@@ -181,9 +181,9 @@ jobs:
           if not sanctuary_line or "Paladino" in sanctuary_line:
               raise SystemExit("::error::Santuário não deve ser atribuído à lista geral de Paladino.")
 
-          thunderwave_start = source.find('"5e-onda-trovejante", "Onda Trovejante"')
-          thunderwave_end = source.find("\\n        ),", thunderwave_start)
-          thunderwave_record = source[thunderwave_start:thunderwave_end] if thunderwave_start >= 0 and thunderwave_end >= 0 else ""
+          source_lines = source.splitlines()
+          thunderwave_index = next((i for i, row in enumerate(source_lines) if '"5e-onda-trovejante", "Onda Trovejante"' in row), -1)
+          thunderwave_record = " ".join(source_lines[thunderwave_index:thunderwave_index + 12]) if thunderwave_index >= 0 else ""
           if not thunderwave_record or "Paladino" in thunderwave_record:
               raise SystemExit("::error::Onda Trovejante não deve ser atribuída à lista geral de Paladino 2014.")
           PY
