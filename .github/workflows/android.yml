@@ -197,6 +197,20 @@ jobs:
           grep -Fq 'classes = "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Coroa Estelar/Palavra de Poder: Dor incorreta"; exit 1; }
           grep -Fq 'classes = "Clérigo"' "$SPELLS" || { echo "::error::Lista de classes de Templo dos Deuses incorreta"; exit 1; }
           grep -Fq 'classes = "Druida, Mago"' "$SPELLS" || { echo "::error::Lista de classes de Redemoinho incorreta"; exit 1; }
+          grep -Fq '"supp-tce-dreamoftheblueveil" -> copy(' "$SPELLS" || { echo "::error::Override de Dream of the Blue Veil ausente"; exit 1; }
+          grep -Fq 'classes = "Bardo, Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Classes de Dream of the Blue Veil incompletas"; exit 1; }
+          grep -Fq 'e até oito criaturas voluntárias no alcance ficam Inconscientes por até 6 horas' "$SPELLS" || { echo "::error::Alvos e duração de Dream of the Blue Veil ausentes"; exit 1; }
+          grep -Fq 'o destino será um local seguro a até 1,6 km do local de nascimento' "$SPELLS" || { echo "::error::Alternativa de destino por nascimento em Dream of the Blue Veil ausente"; exit 1; }
+          grep -Fq '"supp-egw-tetheressence" -> copy(' "$SPELLS" || { echo "::error::Override de Tether Essence ausente"; exit 1; }
+          grep -Fq 'classes = "Mago (Cronurgia, Graviturgia)"' "$SPELLS" || { echo "::error::Acesso de Tether Essence deve ficar restrito às tradições de Mago apropriadas"; exit 1; }
+          grep -Fq 'com Desvantagem se estiverem a até 9 m uma da outra' "$SPELLS" || { echo "::error::Desvantagem de Tether Essence a curta distância ausente"; exit 1; }
+          grep -Fq 'Se qualquer uma tiver sucesso, a magia não produz efeito' "$SPELLS" || { echo "::error::Condição de falha dupla de Tether Essence ausente"; exit 1; }
+          grep -Fq 'Se qualquer uma chegar a 0 PV, a magia termina para ambas' "$SPELLS" || { echo "::error::Encerramento de Tether Essence ao chegar a 0 PV ausente"; exit 1; }
+          grep -Fq '"supp-ftd-draconictransformation" -> copy(' "$SPELLS" || { echo "::error::Override de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'classes = "Druida, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Classes de Draconic Transformation incorretas"; exit 1; }
+          grep -Fq 'Visão às Cegas de 9 m' "$SPELLS" || { echo "::error::Visão às Cegas de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'Deslocamento de Voo de 18 m' "$SPELLS" || { echo "::error::Voo de Draconic Transformation ausente"; exit 1; }
+          grep -Fq 'Ao conjurar a magia e, depois, como Ação Bônus em turnos posteriores' "$SPELLS" || { echo "::error::Ação Bônus do sopro de Draconic Transformation ausente"; exit 1; }
           grep -Fq '"5e-inverter-gravidade" -> copy(' "$SPELLS" || { echo "::error::Override de Inverter a Gravidade 2014 ausente"; exit 1; }
           grep -Fq 'Criaturas e objetos na área que não estejam de alguma forma ancorados ao chão caem para cima' "$SPELLS" || { echo "::error::Regra de ancoragem de Reverse Gravity 2014 ausente"; exit 1; }
           grep -Fq 'fica pairando e oscilando levemente durante a duração' "$SPELLS" || { echo "::error::Regra do topo do cilindro em Reverse Gravity 2014 ausente"; exit 1; }
