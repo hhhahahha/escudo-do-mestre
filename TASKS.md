@@ -956,3 +956,18 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift”: https://www.dnd
 Fontes oficiais: D&D Beyond Basic Rules 2014, “Plane Shift” e “Prismatic Spray”: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Plane Shift” e “Prismatic Spray”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
 
 **Estado do código:** alterações de regras gravadas no commit `2098d0b`; assertions do workflow Android gravadas no commit `f3c362f`. O build mais recente ainda precisa ser confirmado.
+
+
+## Revisão mecânica — Tempestade de Fogo 2014/2024 (11 de dezembro de 2026)
+
+- [x] Cotejar a ficha 2014 com as Basic Rules 2014 e a ficha 2024 com as Basic Rules 2024.
+- [x] Remover a progressão incorreta de **+1d10 por nível de espaço acima do 7º** que o helper adicionava à ficha 2014.
+- [x] Preservar o dano-base de 7d10, a salvaguarda de Destreza e o dano pela metade em sucesso em ambas as edições.
+- [x] Manter a opção de poupar vida vegetal apenas na versão 2014; a versão 2024 não inclui essa cláusula.
+- [x] Acrescentar assertions ao workflow Android para impedir a regressão da falsa progressão e exigir a entrada 2024 separada.
+- [ ] Executar CI Android no head atualizado, incluindo auditoria estática, compilação, assinatura e empacotamento.
+- [ ] Prosseguir com o cotejo individual das demais fichas de 7º círculo.
+
+Fontes oficiais: D&D Beyond Basic Rules 2014, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells; D&D Beyond Basic Rules 2024, “Fire Storm”, https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** corrigido no commit `cda9939`; assertion CI registrada no commit `b6900bf`. A compilação e o APK deste head ainda não foram validados.
