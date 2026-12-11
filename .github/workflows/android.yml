@@ -184,7 +184,7 @@ jobs:
           grep -Fq 'castingTime = "1 minuto"' "$SPELLS" || { echo "::error::Conjurar Celestial 2014 deve ter conjuração de 1 minuto"; exit 1; }
           grep -Fq 'Espaço de 9º círculo: invoca um Celestial de ND 5 ou menor' "$SPELLS" || { echo "::error::Progressão de Conjurar Celestial 2014 ausente"; exit 1; }
           grep -Fq '"5e-bola-fogo-retardada", "5e-bola-fogo-controlavel" -> copy(' "$SPELLS" || { echo "::error::IDs alternativos de Bola de Fogo Retardada 2014 não compartilham a regra completa"; exit 1; }
-          grep -Fq 'Se uma criatura tocar a conta, faz o teste de Destreza' "$SPELLS" || { echo "::error::Regra de toque de Bola de Fogo Retardada 2014 incompleta"; exit 1; }
+          grep -Fq 'Se uma criatura tocar a conta antes disso, deve fazer um teste de Destreza' "$SPELLS" || { echo "::error::Regra de toque de Bola de Fogo Retardada 2014 incompleta"; exit 1; }
           test "$(sed -n '/private fun LibrarySpell.withCompletedSpellRules()/,/^private fun /p' "$SPELLS" | grep -Fc '"5e-bola-fogo-retardada"')" -eq 1 || { echo "::error::Bola de Fogo Retardada 2014 tem override repetido"; exit 1; }
           test "$(sed -n '/private fun LibrarySpell.withCompletedSpellRules()/,/^private fun /p' "$SPELLS" | grep -Fc '"5e-conjurar-celestial"')" -eq 1 || { echo "::error::Conjurar Celestial 2014 tem override repetido"; exit 1; }
           grep -Fq '5e-flecha-acida' "$SPELLS"
