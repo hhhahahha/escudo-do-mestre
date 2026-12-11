@@ -7,16 +7,21 @@
 
 ## Escopo
 
-A lista abaixo reúne as magias de Paladino da edição 2014 e as adições opcionais consideradas pelo catálogo: *Xanathar's Guide to Everything* e *Tasha's Cauldron of Everything*. Ela mantém as regras de 2014 separadas das entradas da edição 2024.
+A lista reúne as magias da lista geral de Paladino da edição 2014, mais as opções oficiais de expansão de lista consideradas pelo catálogo: *Xanathar's Guide to Everything* e as opções de classe de *Tasha's Cauldron of Everything*. As magias de juramento (Oath Spells), conteúdo de *Unearthed Arcana* e entradas da edição 2024 ficam fora desta contagem.
+
+A lista é separada em três camadas:
+- Lista geral do *Player's Handbook* 2014: 45 magias.
+- Expansões de *Xanathar's Guide to Everything*: 3 magias (Cerimônia, Encontrar Montaria Superior e Arma Sagrada).
+- Opções adicionais de classe de *Tasha's Cauldron of Everything*: 5 magias (Repouso Tranquilo, Prece de Cura, Vínculo Protetor, Sudário Espiritual e Invocar Celestial).
 
 | Círculo | Quantidade |
 |---|---:|
 | 1º | 16 |
-| 2º | 8 |
+| 2º | 11 |
 | 3º | 11 |
 | 4º | 7 |
 | 5º | 8 |
-| **Total** | **50** |
+| **Total** | **53** |
 
 ## Lista conferida
 
@@ -39,16 +44,19 @@ A lista abaixo reúne as magias de Paladino da edição 2014 e as adições opci
 15. Destruição Trovejante (*Thunderous Smite*)
 16. Destruição Irada (*Wrathful Smite*)
 
-### 2º círculo — 8
+### 2º círculo — 11
 
 1. Auxílio (*Aid*)
 2. Marca da Punição (*Branding Smite*)
 3. Encontrar Montaria (*Find Steed*)
-4. Restauração Menor (*Lesser Restoration*)
-5. Localizar Objeto (*Locate Object*)
-6. Arma Mágica (*Magic Weapon*)
-7. Proteção contra Veneno (*Protection from Poison*)
-8. Zona da Verdade (*Zone of Truth*)
+4. Repouso Tranquilo (*Gentle Repose*) — Tasha, opção adicional de classe
+5. Restauração Menor (*Lesser Restoration*)
+6. Localizar Objeto (*Locate Object*)
+7. Arma Mágica (*Magic Weapon*)
+8. Prece de Cura (*Prayer of Healing*) — Tasha, opção adicional de classe
+9. Proteção contra Veneno (*Protection from Poison*)
+10. Vínculo de Proteção (*Warding Bond*) — Tasha, opção adicional de classe
+11. Zona da Verdade (*Zone of Truth*)
 
 ### 3º círculo — 11
 
@@ -85,13 +93,15 @@ A lista abaixo reúne as magias de Paladino da edição 2014 e as adições opci
 7. Erguer os Mortos (*Raise Dead*)
 8. Invocar Celestial (*Summon Celestial*) — Tasha
 
-## Alterações aplicadas
+## Correções aplicadas nesta revisão
 
-- Adicionadas 16 magias ausentes ao catálogo 2014.
+- Adicionadas 16 magias ausentes ao catálogo 2014 no lote isolado `paladin2014SpellBatch`.
 - Corrigidas as classes de **Localizar Objeto**, **Proteção contra Veneno** e **Detectar Veneno e Doença** para incluir Paladino.
-- Criado o lote `paladin2014SpellBatch`, carregado somente quando a edição selecionada é `5e`.
-- Acrescentadas verificações no workflow para os 16 IDs novos e para as três atribuições de classe.
-- Nenhuma entrada `55-` foi alterada por este lote.
+- Encontradas e corrigidas mais três magias da opção adicional de classe de Tasha: **Repouso Tranquilo**, **Prece de Cura** e **Vínculo de Proteção**.
+- Confirmada a atribuição de classe de **Sudário Espiritual** e **Invocar Celestial** pela tabela de suplementos de Tasha.
+- Confirmada a atribuição de classe das três magias de Paladino de Xanathar.
+- Reforçadas as verificações do workflow para os 53 IDs da lista e para as atribuições de classe que exigem correção explícita.
+- Nenhuma entrada `55-` foi alterada por esta revisão.
 
 ## Validação ainda necessária
 
@@ -100,11 +110,11 @@ A lista abaixo reúne as magias de Paladino da edição 2014 e as adições opci
 - [ ] Testar a busca por nome em português e inglês e o filtro de classe no aplicativo.
 - [ ] Verificar manualmente a lista no dispositivo ou emulador.
 
-
 ## Referências e limites do escopo
 
-- [D&D Beyond — Basic Rules 2014, listas de magias e descrições](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells): referência primária para a lista básica/SRD 2014.
-- [Paladin Spell List — D&D 5e Wikidot](https://dnd5e.wikidot.com/spells:paladin): índice secundário usado para conferir a lista expandida de suplementos e seus círculos; não é fonte oficial da Wizards.
-- [Optional Spells — D&D 5e Wikidot](https://dnd5e.wikidot.com/spells:optional): índice secundário das expansões de lista introduzidas pelas opções de classe de *Tasha's Cauldron of Everything*.
+- [D&D Beyond — Basic Rules 2014, listas de magias e descrições](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells): referência para a lista básica 2014.
+- *Player's Handbook* (2014): lista geral de classe de Paladino.
+- *Xanathar's Guide to Everything*: Cerimônia, Encontrar Montaria Superior e Arma Sagrada.
+- *Tasha's Cauldron of Everything*, recurso opcional “Additional Paladin Spells”: Repouso Tranquilo, Prece de Cura, Vínculo de Proteção, Sudário Espiritual e Invocar Celestial. A página de suporte do D&D Beyond reproduz a lista e distingue essas opções de magias de juramento: https://www.dndbeyond.com/forums/d-d-beyond-general/release-issues-support/87774-tashas-cauldron-of-everything-issues-and-support?page=55.
 
-A contagem de 50 é a cobertura expandida adotada nesta auditoria e não deve ser descrita como “50 magias do Player's Handbook”. A lista básica 2014 do SRD é menor. Conteúdo de Unearthed Arcana, magias de juramento que não façam parte da lista geral e magias personalizadas ficam fora desta contagem.
+A contagem de 53 representa a lista geral de Paladino de 2014 somada às expansões oficiais XGtE e TCE adotadas neste catálogo. Não representa 53 magias exclusivas do *Player's Handbook*. Magias de juramento, conteúdo de *Unearthed Arcana*, regras caseiras e fontes não contempladas no escopo ficam fora da contagem.
