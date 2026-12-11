@@ -862,3 +862,16 @@ Referência da ficha: *Xanathar's Guide to Everything*, “Temple of the Gods”
 - [ ] Confirmar CI do commit desta rodada (auditoria estática, compilação, assinatura e empacotamento).
 
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Forcecage e Delayed Blast Fireball](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+
+## Revisão mecânica — Jaula de Força 5.5e (11 de dezembro de 2026)
+
+- [x] Cotejar as duas entradas PT-BR homônimas/variantes de Forcecage com as Basic Rules 2024.
+- [x] Completar a ficha alternativa **Gaiola de Força** com a regra de criaturas parcialmente incluídas ou grandes demais serem empurradas para fora, diferença entre jaula e caixa sólida, fuga por teleporte/viagem planar com teste de Carisma, bloqueio do Plano Etéreo e imunidade a Dissipar Magia.
+- [x] Corrigir a duração da entrada **Jaula de Força** para Concentração, até 1 hora.
+- [ ] Continuar a auditoria individual das demais fichas básicas de 7º círculo antes de fechar o círculo.
+- [ ] Validar o head atual em CI Android, incluindo auditoria estática, compilação, assinatura e empacotamento.
+
+Fonte oficial: D&D Beyond Basic Rules 2024, “Forcecage”: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions.
+
+**Estado do código:** commit `313a66a` na branch `validation/supplement-audit-current-2026-12-09`. A alteração corrige duas entradas 5.5e com traduções alternativas; build e auditoria estática deste head ainda pendentes.
