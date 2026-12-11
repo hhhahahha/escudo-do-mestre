@@ -127,6 +127,14 @@ jobs:
           grep -Fq 'o resultado do dado em 20' "$SPELLS" || { echo "::error::Momento de Presciência AU sem substituição de rolagem"; exit 1; }
           grep -Fq 'ambos os danos aumentam em 1d12' "$SPELLS" || { echo "::error::Progressão da Estrela do Vazio DDB ausente"; exit 1; }
           grep -Fq 'dano de força ou radiante' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra FRHOF sem escolha de dano"; exit 1; }
+          for spell_id in supp-ddb-buzzingbee supp-ddb-insidiousrhythm supp-ddb-feigninterest supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-tortoiseshell supp-ddb-conjuretools supp-ddb-pinkyswear supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-chillingfog supp-ddb-stickstosnakes supp-ddb-conjurevermin supp-ddb-leomundsbelaborment; do
+            grep -Fq "\\"$spell_id\\" -> copy(" "$SPELLS" || { echo "::error::Cotejo individual de D&D Beyond Drops ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Desvantagem em testes de Sabedoria (Percepção), Destreza (Furtividade)' "$SPELLS" || { echo "::error::Buzzing Bee sem penalidades específicas"; exit 1; }
+          grep -Fq 'O dano aumenta em 1d4 por espaço acima do 2º' "$SPELLS" || { echo "::error::Progressão de Searing Orb ausente"; exit 1; }
+          grep -Fq 'errata de agosto de 2026' "$SPELLS" || { echo "::error::Errata de agosto dos Drops não registrada"; exit 1; }
+          grep -Fq 'Uma criatura que você veja entra no espaço do enxame' "$SPELLS" || { echo "::error::Gatilho de Conjure Vermin ausente"; exit 1; }
+          grep -Fq 'uma vez por turno' "$SPELLS" || { echo "::error::Limite por turno de Conjure Vermin ausente"; exit 1; }
           grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
           grep -Fq "source = \"Xanathar's Guide to Everything (XGE)\"" "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
