@@ -1718,3 +1718,16 @@ A CI exige o override 2014, o tipo Constructo e as exceções de estatísticas/t
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Simulacrum](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Simulacrum](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 corrigida no commit `07ea0d8`; assertions CI no commit `47405da`; build Android deste head pendente.
+
+
+## Revisão individual — Conjure Celestial / Conjurar Celestial 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 `5e-conjurar-celestial` já continha o limite de ND 4, mas omitia as regras de turno e comando da criatura. O override agora explicita que o Celestial desaparece ao chegar a 0 PV ou quando a magia termina; é Amigável ao conjurador e seus companheiros; rola iniciativa e possui turnos próprios; obedece comandos verbais sem consumir ação do conjurador, desde que não contrariem seu alinhamento; e, sem comandos, defende-se de criaturas hostis, mas não realiza outras ações. As estatísticas são fornecidas pelo Mestre. Com um espaço de 9º círculo, o limite aumenta para ND 5 ou inferior.
+
+A entrada 2024 permanece separada, com o bloco de estatísticas e gatilhos próprios da versão atual. Não foram transferidos o limite de ND nem os comandos da regra 2014 para a versão 2024.
+
+A CI agora exige o override 2014, o limite de alinhamento para comandos e o aumento para ND 5 com espaço de 9º círculo.
+
+Fonte oficial: [D&D Beyond — Basic Rules 2014, Conjure Celestial](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), seção da magia de 7º círculo; [D&D Beyond — Basic Rules 2024, Conjure Celestial](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** regra 2014 corrigida no commit `fb39bc0`; assertions CI no commit `4dd1d4c`; build Android deste head pendente.
