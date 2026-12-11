@@ -1661,6 +1661,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
 private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when (id) {
     // Xanathar's Guide to Everything — fichas suplementares de 7º círculo.
     "supp-xge-crownofstars" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
         description = "Sete orbes estelares orbitam sua cabeça. Você pode lançar cada orbe contra um alvo à distância, causando dano radiante.",
         areaOfEffect = "Alvo: uma criatura ou objeto visível a até 36 m; luz emitida pelos orbes restantes",
         damageOrHealing = "4d12 de dano radiante por acerto",
@@ -1669,17 +1670,20 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         higherLevels = "Ao usar um espaço de 8º círculo ou superior, cria dois orbes adicionais por nível do espaço acima do 7º."
     )
     "supp-xge-powerwordpain" -> copy(
+        classes = "Feiticeiro, Bruxo, Mago",
         description = "Uma palavra de poder inflige dor incapacitante a uma criatura enfraquecida, dificultando seus movimentos, ações e conjuração.",
         savingThrow = "Constituição: ao tentar conjurar uma magia e no fim de cada turno enquanto estiver sob o efeito.",
         mechanics = "Escolha uma criatura que possa ver no alcance. Se ela tiver 100 PV ou menos, fica sob dor incapacitante; uma criatura imune à condição Enfeitiçado não é afetada. Se tiver mais de 100 PV, nada acontece. Enquanto sofrer a dor, seu deslocamento máximo é 3 m e ela tem Desvantagem em jogadas de ataque, testes de atributo e salvaguardas, exceto salvaguardas de Constituição. Sempre que tentar conjurar uma magia, primeiro deve passar em um teste de resistência de Constituição; em falha, a conjuração falha e a magia é desperdiçada. No fim de cada um dos turnos dela, pode repetir o teste de Constituição; em sucesso, a dor termina."
     )
     "supp-xge-templeofthegods" -> copy(
+        classes = "Clérigo",
         description = "Você ergue um templo mágico dedicado ao símbolo sagrado usado na conjuração, protegendo o interior e favorecendo a recuperação de quem estiver dentro.",
         areaOfEffect = "Cubo desocupado de até 36 m de lado",
         savingThrow = "Carisma para criaturas dos tipos escolhidos que tentem entrar no templo.",
         mechanics = "O templo surge no solo que você possa ver, dentro do alcance, em um espaço desocupado que caiba em um cubo de até 36 m de lado. É dedicado à divindade, panteão ou filosofia representada pelo símbolo sagrado usado na conjuração e permanece por 24 horas. Você define sua aparência; o interior é fechado por piso, paredes e teto, com uma porta e quantas janelas desejar. Apenas você e as criaturas designadas na conjuração podem abrir ou fechar a porta. O interior é um espaço aberto, com um ídolo ou altar em uma extremidade. Você decide se há iluminação e se ela é Luz Plena ou Penumbra; o cheiro de incenso queimando preenche o templo e a temperatura é amena. Escolha um ou mais tipos entre Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos. Uma criatura de um tipo escolhido que tente entrar faz salvaguarda de Carisma; em falha, não pode entrar por 24 horas. Mesmo se entrar, subtrai 1d4 de suas jogadas de ataque, testes de atributo e salvaguardas enquanto estiver dentro. Sensores criados por magias de Adivinhação não podem aparecer no templo, e criaturas em seu interior não podem ser alvos de magias de Adivinhação. Sempre que uma criatura dentro recuperar PV por uma magia de 1º círculo ou superior, recupera PV adicionais iguais ao seu modificador de Sabedoria (mínimo 1). A estrutura é feita de força mágica opaca que se estende ao Plano Etéreo, bloqueando viagem etérea; nada atravessa fisicamente seu exterior. Dissipar Magia não a afeta, e Campo Antimagia não suprime seus efeitos; Desintegrar a destrói instantaneamente. Conjurar o templo no mesmo local diariamente durante um ano torna o efeito permanente."
     )
     "supp-xge-whirlwind" -> copy(
+        classes = "Druida, Mago",
         description = "Um redemoinho móvel suga objetos soltos, fere criaturas e pode prendê-las no ar enquanto atravessa o terreno.",
         components = "V, M (um pedaço de palha)",
         areaOfEffect = "Cilindro de 3 m de raio e 9 m de altura",
