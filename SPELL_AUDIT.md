@@ -1671,3 +1671,22 @@ A CI protege o teste de Investigação, a quebra do glifo por deslocamento do ob
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Symbol](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Symbol](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** mecânica 2014 corrigida no commit `c27b5cc`; assertions CI no commit `c8ce5bf`; CI Android do head atualizado pendente.
+
+
+## Revisão individual — Project Image / Projetar Imagem 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 `5e-projetar-imagem` estava resumida demais e não separava corretamente as ações de controle e de alternância sensorial. O texto agora explicita que a imagem aparece em um local que o conjurador já tenha visto dentro de 500 milhas (aprox. 800 km), independentemente de obstáculos; pode ser movida até o dobro do deslocamento com uma ação, que também permite gesticular, falar e comportar-se; e imita perfeitamente os maneirismos do conjurador. A troca entre os sentidos da imagem e os próprios sentidos é feita com uma **Ação Bônus** no turno do conjurador. Enquanto usa os sentidos da cópia, o conjurador fica Cego e Surdo em relação ao próprio ambiente. A ficha também recebeu a regra de que interação física revela a ilusão e que uma criatura pode gastar sua ação para examiná-la, fazendo teste de Inteligência (Investigação) contra a CD de magia; em sucesso, percebe a ilusão, enxerga através dela e ouve os sons como ocos. A imagem é intangível e desaparece se sofrer qualquer dano, encerrando a magia.
+
+A ficha 2024 `55-projetar-imagem` permaneceu separada: sua formulação usa Ação Mágica para controlar a cópia e a ação Estudar para examiná-la, conforme as regras de 2024. Não foram misturados os termos de ação das duas edições.
+
+Fonte oficial: [D&D Beyond — Basic Rules 2014, Project Image](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), texto da magia a partir da seção “Project Image”.
+
+**Estado:** regra corrigida no commit `f0e30cd`; assertions CI no commit `8bc309c`; build Android deste head pendente.
+
+## Conferência de cobertura por classe — 7º círculo 2014 (11 de dezembro de 2026)
+
+A lista de 7º círculo foi cotejada para as seis classes conjuradoras da tabela oficial: **Bardo (9), Clérigo (8), Druida (5), Feiticeiro (8), Bruxo (4) e Mago (14)**. Os registros da biblioteca cobrem as listas e as atribuições de classe correspondem ao índice oficial. Exemplos que poderiam provocar falsas correções foram verificados individualmente: *Etherealness* não está na lista de Druida; *Conjure Celestial* é exclusiva de Clérigo; *Symbol* não está na lista de Druida; *Reverse Gravity* está na lista de Druida, Feiticeiro e Mago; *Plane Shift* está em Clérigo, Druida, Feiticeiro, Bruxo e Mago; e *Finger of Death* está em Feiticeiro, Bruxo e Mago. Nenhuma classe precisou ser adicionada ou removida nesta etapa.
+
+As listas têm sobreposição, então a soma das quantidades por classe não é a contagem de magias únicas. Esta é uma verificação de cobertura e classificação, não substitui o cotejo mecânico individual das fichas.
+
+Fonte oficial: [D&D Beyond — Basic Rules 2014, Spell Lists](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), listas de magias de 7º círculo nas seções das seis classes.
