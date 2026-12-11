@@ -1488,7 +1488,6 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-wow-treeoflife" to ("Tree of Life" to "Árvore da Vida"),
     "supp-wow-apotheosis" to ("Apotheosis" to "Apoteose"),
     "supp-wow-masspolymorph" to ("Mass Polymorph" to "Metamorfose em Massa (WoW)"),
-    "55-palavra-poder-fortalecer" to ("Power Word Fortify" to "Palavra de Poder: Fortalecer"),
 )
 
 private val explicitRitualSpellIds = setOf(
