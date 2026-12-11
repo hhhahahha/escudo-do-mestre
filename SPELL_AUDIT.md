@@ -1656,3 +1656,18 @@ A CI recebeu assertions para proteger o componente e as regras dos criados da ve
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Magnificent Mansion](https://www.dndbeyond.com/spells/2179-magnificent-mansion); [D&D Beyond — Basic Rules 2024, Mordenkainen's Magnificent Mansion](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [D&D Beyond — PHB 2014 Errata, Magnificent Mansion](https://www.dndbeyond.com/sources/dnd/sae/players-handbook-2014).
 
 **Estado:** ficha 2014 corrigida no commit `9f444d3`; assertions CI no commit `80bda81`; build Android do head atualizado pendente.
+
+
+## Revisão individual — Symbol / Símbolo 2014 e 2024 (11 de dezembro de 2026)
+
+A revisão revelou que o resumo 2014 continha os oito efeitos, mas omitia regras que determinam como o glifo é encontrado e acionado. A ficha `5e-simbolo` agora explicita: o limite de 3 m de diâmetro; o rompimento e encerramento sem ativação se o objeto for movido mais de 3 m do local da conjuração; a detecção por Inteligência (Investigação) contra a CD de magia; exemplos de gatilhos para superfícies (tocar/pisar, remover cobertura, aproximar-se ou manipular o objeto) e objetos (abrir, aproximar-se, ver/ler); e a possibilidade de restringir o gatilho por circunstâncias, características físicas ou tipo de criatura, além de isentar criaturas que digam uma senha.
+
+As oito opções da versão 2014 foram detalhadas com as salvaguardas e durações: Morte (10d10 necrótico); Discórdia (Constituição, 1 minuto); Medo (Sabedoria, 1 minuto e afastamento); Desespero (Carisma, 1 minuto); Loucura (Inteligência, 1 minuto); Dor (Constituição, 1 minuto); Sono (Sabedoria, 10 minutos); e Atordoamento (Sabedoria, 1 minuto). Ao ativar, o glifo preenche esfera de 18 m de raio com luz fraca por 10 minutos; a magia termina após esse período. A regra de alvo para a criatura presente na ativação, a que entra pela primeira vez no turno e a que termina o turno na esfera foi mantida, sem acrescentar a limitação por turno que a redação 2024 explicitou.
+
+A ficha 2024 `55-simbolo` permanece separada: seu glifo é percebido por Sabedoria (Percepção), oferece somente Morte, Discórdia, Medo, Dor, Sono e Atordoamento, e usa os detalhes de gatilho e ativação da versão 2024. Desespero e Loucura continuam exclusivos da versão 2014; a mudança não os introduziu em 2024.
+
+A CI protege o teste de Investigação, a quebra do glifo por deslocamento do objeto, as duas opções 2014 exclusivas e exemplos de gatilhos. Nenhum ID ou mapeamento de classe foi alterado.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Symbol](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Symbol](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** mecânica 2014 corrigida no commit `c27b5cc`; assertions CI no commit `c8ce5bf`; CI Android do head atualizado pendente.
