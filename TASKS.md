@@ -1127,6 +1127,6 @@ Fontes oficiais: D&D Beyond Basic Rules 2014, “Etherealness”, https://www.dn
 
 - [x] Corrigir Conjurar Celestial: conjuração de 1 minuto e progressão para ND 5 com espaço de 9º círculo.
 - [x] Completar comando, iniciativa e turnos próprios do Celestial.
-- [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014.
+- [x] Unificar a regra mecânica dos dois IDs locais de Bola de Fogo Retardada 2014 e remover o override duplicado.
 - [x] Adicionar assertions de CI para tempo de conjuração, progressão e regras de toque.
 - [ ] Confirmar CI Android completa no head atualizado.
