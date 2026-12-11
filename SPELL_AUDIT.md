@@ -2485,3 +2485,29 @@ Fontes do lote: [EEPC, primeira impressão, capítulo de magias](https://orc-new
 **Progresso do cotejo individual:** 10/43 pares examinados; 33 pares restantes. A auditoria geral dos suplementos continua aberta.
 
 Fontes do lote: [EEPC, primeira impressão de 2015, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf); [EEPC, exemplar identificado como atualizado em novembro de 2017 (espelho)](https://anyflip.com/oqhx/sjea/basic); [XGE, capítulo de magias, páginas do texto consultado](https://anyflip.com/khwsh/xvok/basic/151-195); [Catapult — D&D Beyond](https://www.dndbeyond.com/spells/2372-catapult); [Create Bonfire — D&D Beyond](https://www.dndbeyond.com/spells/2373-create-bonfire); [Control Flames — D&D Beyond](https://www.dndbeyond.com/spells/2374-control-flames); [Control Winds — D&D Beyond](https://www.dndbeyond.com/spells/2375-control-winds); [Dust Devil — D&D Beyond](https://www.dndbeyond.com/spells/2376-dust-devil).
+
+
+## Cotejo individual EEPC/XGE — lote 3 (15 de 43)
+
+**Escopo:** os cinco pares seguintes em ordem alfabética. Foram cotejados o EEPC de primeira impressão (2015), o texto de XGE (2017) e a errata oficial de *Princes of the Apocalypse* v1.5 (2017), que corrige o texto das magias do apêndice de EEPC e identifica quais ajustes entraram em impressão posterior ou ficaram marcados para impressão futura.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-earthbind` | `supp-xge-earthbind` | **Correção de errata incorporada em XGE:** a primeira impressão EEPC termina com “desce a 60 pés por rodada”; a errata oficial altera para “desce com segurança a 60 pés por rodada” (marcada para impressão futura). XGE usa “safely descends”. Sem outra diferença mecânica identificada. |
+| `supp-eepc-earthtremor` | `supp-xge-earthtremor` | **Correção de errata incorporada em XGE:** EEPC de primeira impressão usa alcance “Pessoal (raio de 10 pés)” e não informa tempo para limpar o terreno. A errata altera o alcance para 10 pés e acrescenta que cada trecho de 5 pés de diâmetro exige pelo menos 1 minuto para ser limpo (impressão futura). XGE apresenta alcance de 10 pés e a mesma regra de limpeza. A ficha também foi corrigida: o teste bem-sucedido não causa dano; os 1d6 e a condição Caído ocorrem apenas em falha. |
+| `supp-eepc-elementalbane` | `supp-xge-elementalbane` | **Sem diferença mecânica identificada:** escolha de ácido, frio, fogo, elétrico ou trovejante; salvaguarda de Constituição; +2d6 do tipo escolhido na primeira vez em cada turno que o alvo recebe esse dano; o alvo perde a Resistência correspondente. Em espaços de 5º círculo ou superior, cada nível acima do 4º permite escolher mais um alvo, mantendo-os a até 30 pés uns dos outros. |
+| `supp-eepc-eruptingearth` | `supp-xge-eruptingearth` | **Erro de escalonamento corrigido por errata:** a primeira impressão EEPC diz, incorretamente, que espaços de 3º círculo ou superior aumentam o dano por nível acima do 2º. A errata oficial muda 3º para 4º e 2º para 3º (correção indicada para a 5ª impressão). XGE traz a forma corrigida: o dano aumenta com espaços de 4º círculo ou superior, em +1d12 por nível acima do 3º. O registro ativo já usa a progressão corrigida. |
+| `supp-eepc-flamearrows` | `supp-xge-flamearrows` | **Sem diferença mecânica identificada:** até 12 flechas ou virotes de uma aljava recebem o efeito; cada munição causa +1d6 de fogo quando acerta e perde a magia ao acertar ou errar; a magia termina quando 12 munições são retiradas ou a duração acaba. Concentração até 1 hora. A partir de espaços de 4º círculo, afeta mais duas munições por nível acima do 3º. |
+
+### Correções e estado dos registros
+
+- Os dez registros continuam separados em cinco IDs EEPC e cinco IDs XGE. Nenhuma publicação foi fundida ou removida.
+- Earthbind e Earth Tremor foram cotejadas com a errata oficial do suplemento de origem; XGE já apresenta as redações corrigidas.
+- Earth Tremor tinha um erro na ficha: o campo de dano indicava metade do dano em sucesso, mas a magia só causa 1d6 e deixa Caído em falha. O campo e a descrição foram corrigidos. A regra de terreno difícil e o tempo de limpeza permanecem individualizados.
+- Erupting Earth já utiliza no registro ativo a progressão corrigida de 4º círculo em diante; a redação incorreta da primeira impressão ficou preservada no histórico desta auditoria.
+- Elemental Bane e Flame Arrows não apresentaram diferenças adicionais de regra, componente, duração ou progressão entre os textos cotejados.
+- As listas de classe correspondentes foram verificadas separadamente; não foi identificada divergência de classes nestes cinco pares.
+
+**Progresso do cotejo individual:** 15/43 pares examinados; 28 pares restantes. A auditoria dos suplementos continua aberta.
+
+Fontes do lote: [EEPC, PDF oficial da primeira impressão de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [Princes of the Apocalypse Errata v1.5 (2017), apêndice B](https://media.wizards.com/2016/downloads/DND/PotA-Errata.pdf); [Earthbind — D&D Beyond](https://www.dndbeyond.com/spells/2377-earthbind); [Earth Tremor — D&D Beyond](https://www.dndbeyond.com/spells/2378-earth-tremor); [Elemental Bane — D&D Beyond](https://www.dndbeyond.com/spells/2379-elemental-bane); [Erupting Earth — D&D Beyond](https://www.dndbeyond.com/spells/2380-erupting-earth); [Flame Arrows — D&D Beyond](https://www.dndbeyond.com/spells/2381-flame-arrows); [Xanathar's Guide to Everything — Sage Advice & Errata](https://www.dndbeyond.com/sources/dnd/sae/xanathars-guide-to-everything).
