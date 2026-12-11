@@ -1643,3 +1643,16 @@ A CI agora exige a água benta e a regra de junção instantânea no registro 20
 Fontes oficiais: [D&D Beyond — Basic Rules 2014, Regenerate](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Regenerate](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 corrigida no commit `43bccff`; assertions CI no commit `79d438c`; esta entrada registra a distinção entre edições. CI Android do head atualizado pendente.
+
+
+## Revisão comparativa — Magnificent Mansion / Mansão Magnífica 2014 e 2024 (11 de dezembro de 2026)
+
+A revisão da ficha `5e-mansao-magnifica` encontrou um componente material incorreto e um resumo mecânico curto demais. O componente oficial 2014 não é um portal feito genericamente de marfim, prata e ouro por 15 PO: exige **um portal em miniatura esculpido em marfim, um pequeno pedaço de mármore polido e uma colher minúscula de prata, cada item valendo pelo menos 5 PO**. A ficha também foi ampliada para especificar o portal cintilante de 1,5 m × 3 m, acesso de criaturas designadas, abertura/fechamento sem ação a até 9 m, invisibilidade quando fechado, limite de 50 cubos de 3 m, banquete de nove pratos para até 100 pessoas, 100 criados quase transparentes, tarefas permitidas e proibição de atacar/danificar criaturas, restrição dos criados de não saírem da mansão e expulsão de criaturas e objetos ao fim da magia. A redação de expulsão de objetos segue a errata 2014 do PHB.
+
+A ficha 2024 `55-mansao-magnifica` foi mantida sem alteração: seu material é uma porta em miniatura no valor mínimo de 15 PO, e a regra usa o texto atualizado da versão 2024. Não houve mistura de componentes nem fusão das fichas.
+
+A CI recebeu assertions para proteger o componente e as regras dos criados da versão 2014 e para manter distinta a porta material da versão 2024.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Magnificent Mansion](https://www.dndbeyond.com/spells/2179-magnificent-mansion); [D&D Beyond — Basic Rules 2024, Mordenkainen's Magnificent Mansion](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [D&D Beyond — PHB 2014 Errata, Magnificent Mansion](https://www.dndbeyond.com/sources/dnd/sae/players-handbook-2014).
+
+**Estado:** ficha 2014 corrigida no commit `9f444d3`; assertions CI no commit `80bda81`; build Android do head atualizado pendente.
