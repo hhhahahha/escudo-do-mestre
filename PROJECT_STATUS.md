@@ -137,8 +137,8 @@ A branch `fix/frhof-remaining-spells-2026-12-09` completa as 11 regras mecânica
 
 ## Atualização de 11 de dezembro de 2026 — Paladino 2014
 
-A branch `fix/paladin-phb-2014-spells-2026-12-10` completa a lista expandida de Paladino 2014 adotada pelo catálogo: **50 magias**, distribuídas em 16 do 1º círculo, 8 do 2º, 11 do 3º, 7 do 4º e 8 do 5º. O escopo inclui as magias de classe e as opções oficiais de suplementos já representadas na biblioteca, sem incorporar opções de Unearthed Arcana e sem misturar os registros da edição 2024.
+A branch `fix/paladin-phb-2014-spells-2026-12-10` completa a lista expandida de Paladino 2014 adotada pelo catálogo: **53 magias**, distribuídas em 16 do 1º círculo, 11 do 2º, 11 do 3º, 7 do 4º e 8 do 5º. O escopo cobre a lista geral do *Player's Handbook* 2014, as três adições de *Xanathar's Guide to Everything* e as cinco opções adicionais de classe de *Tasha's Cauldron of Everything*, sem incorporar magias de juramento ou Unearthed Arcana e sem misturar os registros da edição 2024.
 
-Foram adicionadas 16 entradas ausentes, corrigidas três listas de classes e criadas assertions no workflow Android para impedir regressões. O lote usa a função `paladin2014SpellBatch`, que só retorna registros quando a biblioteca selecionada é `5e`.
+Foram adicionadas 16 entradas ausentes ao catálogo; seis listas de classes foram corrigidas ao longo da auditoria, incluindo as três opções de Tasha que já existiam no catálogo sem a classe Paladino; e as assertions do workflow Android foram ampliadas para conferir os 53 IDs. O lote usa a função `paladin2014SpellBatch`, que só retorna registros quando a biblioteca selecionada é `5e`.
 
 **Estado:** commitado na branch de trabalho; ainda não integrado à `main`. A CI da pull request, a validação do APK assinado e o teste funcional em dispositivo/emulador continuam pendentes.
