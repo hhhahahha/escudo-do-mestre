@@ -1731,3 +1731,16 @@ A CI agora exige o override 2014, o limite de alinhamento para comandos e o aume
 Fonte oficial: [D&D Beyond — Basic Rules 2014, Conjure Celestial](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells), seção da magia de 7º círculo; [D&D Beyond — Basic Rules 2024, Conjure Celestial](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
 
 **Estado:** regra 2014 corrigida no commit `fb39bc0`; assertions CI no commit `4dd1d4c`; build Android deste head pendente.
+
+
+## Revisão individual — Mirage Arcane / Miragem Arcana 2014 e 2024 (11 de dezembro de 2026)
+
+A ficha 2014 já registrava que o formato geral do terreno é preservado, que estruturas podem ser alteradas ou acrescentadas, que criaturas não são criadas/disfarçadas/ocultadas e que a ilusão tátil pode modificar Terreno Difícil. A revisão acrescentou dois esclarecimentos da regra oficial: qualquer parte do terreno ilusório removida da área da magia desaparece imediatamente; e, embora uma criatura com Visão da Verdade perceba o terreno verdadeiro, os demais elementos sensoriais da ilusão permanecem e ainda podem ser tocados e sofrer interação física.
+
+A entrada `5e-miragem-arcana` recebeu override próprio. A ficha `55-miragem-arcana` de 2024 permanece independente, sem importar automaticamente a redação histórica nem alterar a área ou seus metadados.
+
+A CI passou a exigir o override 2014, o desaparecimento imediato de partes removidas e a permanência da interação física com os elementos ilusórios restantes.
+
+Fontes oficiais: [D&D Beyond — Basic Rules 2014, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Mirage Arcane](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions).
+
+**Estado:** código 2014 no commit `3aaf8e0`; assertions CI no commit `881fa3e`; CI Android deste head pendente.
