@@ -207,11 +207,12 @@ jobs:
           grep -Fq '"55-teletransporte" -> copy(' "$SPELLS" || { echo "::error::Override da tabela de Teleporte 2024 ausente"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 minuto"' "$SPELLS" || { echo "::error::Espada Arcana 2024 deve exigir Concentração"; exit 1; }
           grep -Fq 'duration = "Concentração, até 1 hora"' "$SPELLS" || { echo "::error::Gaiola de Força 2024 deve exigir Concentração"; exit 1; }
-          grep -Fq 'círculo permanente ou objeto vinculado, 01–00 no alvo' "$SPELLS" || { echo "::error::Resultado de círculo/objeto vinculado de Teleporte ausente"; exit 1; }
+          grep -Fq 'Círculo permanente (01–00 no alvo)' "$SPELLS" || { echo "::error::Resultado de círculo permanente de Teleporte ausente"; exit 1; }
+          grep -Fq 'Objeto vinculado (01–00 no alvo)' "$SPELLS" || { echo "::error::Resultado de objeto vinculado de Teleporte ausente"; exit 1; }
           grep -Fq '01–05 contratempo, 06–13 área similar, 14–24 fora do alvo, 25–00 no alvo' "$SPELLS" || { echo "::error::Tabela para destino muito familiar de Teleporte incompleta"; exit 1; }
           grep -Fq '01–43, 44–53, 54–73, 74–00' "$SPELLS" || { echo "::error::Tabela de destino visto uma vez de Teleporte incompleta"; exit 1; }
-          grep -Fq '2d12 milhas em direção aleatória, determinada por 1d8' "$SPELLS" || { echo "::error::Regra de desvio de Teleporte incompleta"; exit 1; }
-          grep -Fq 'cada criatura transportada ou o objeto sofre 3d10 de dano de força' "$SPELLS" || { echo "::error::Dano de contratempo de Teleporte ausente"; exit 1; }
+          grep -Fq 'aparece a 2d12 milhas do destino, em direção aleatória' "$SPELLS" || { echo "::error::Regra de desvio de Teleporte incompleta"; exit 1; }
+          grep -Fq 'cada criatura transportada ou o objeto-alvo sofre 3d10 de dano de força' "$SPELLS" || { echo "::error::Dano de contratempo de Teleporte ausente"; exit 1; }
           # Auditoria mecânica de magias adicionais de 7º círculo 2024 — lote 5.
           grep -Fq '"55-ressurreicao" -> copy(' "$SPELLS" || { echo "::error::Override de Ressurreição 2024 ausente"; exit 1; }
           grep -Fq 'a penalidade diminui em 1 até chegar a 0' "$SPELLS" || { echo "::error::Penalidade progressiva de Ressurreição ausente"; exit 1; }
