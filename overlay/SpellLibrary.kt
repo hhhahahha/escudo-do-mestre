@@ -2484,6 +2484,11 @@ private fun LibrarySpell.withCompletedSupplementMechanics(): LibrarySpell = when
         savingThrow = "Destreza inicial; Constituição no efeito índigo; Sabedoria no efeito violeta.",
         mechanics = "Cada criatura no cone faz um teste de resistência de Destreza; role 1d8 separadamente para cada alvo. 1 — Vermelho: 10d6 de fogo; 2 — Laranja: 10d6 de ácido; 3 — Amarelo: 10d6 elétrico; 4 — Verde: 10d6 de veneno; 5 — Azul: 10d6 de frio. Nos resultados 1–5, sucesso na salvaguarda reduz o dano à metade. 6 — Índigo: em falha na salvaguarda inicial, fica Contida e faz um teste de Constituição no fim de cada turno; três sucessos encerram o efeito, mas três falhas fazem a criatura virar pedra permanentemente e ficar Petrificada. Sucessos e falhas não precisam ser consecutivos. 7 — Violeta: em falha na salvaguarda inicial, fica Cega e faz um teste de Sabedoria no início do seu próximo turno; sucesso encerra a cegueira, mas falha também encerra a cegueira e transporta a criatura para outro plano escolhido pelo Mestre. 8 — Especial: a criatura é atingida por dois raios; role duas vezes novamente, repetindo qualquer resultado 8."
     )
+
+    // Mordenkainen's Sword 2014 — preserve the exact miniature's material detail.
+    "5e-espada-arcana" -> copy(
+        components = "V, S, M (uma espada em miniatura de platina com empunhadura e pomo de cobre e zinco, no valor de 250 PO)"
+    )
     else -> this
 }
 
