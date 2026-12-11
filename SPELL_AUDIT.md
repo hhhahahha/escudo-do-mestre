@@ -2334,3 +2334,41 @@ As fichas abaixo são de suplementos 5.5e lançados depois do PHB 2024; não sã
 *Arcana Unleashed* é catalogado como 5.5e; *Forgotten Realms: Heroes of Faerûn* também pertence à linha de suplementos 2024/5.5e. Nenhuma dessas seis entradas é contabilizada no inventário de 2014. A deduplicação por origem impede que *Invulnerabilidade* AU seja absorvida por XGE e que *Lâmina do Desastre* FRHOF seja absorvida por TCE.
 
 Fontes de cotejo: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/sources/dnd/au); [D&D Beyond — artigo com os feitiços de alto círculo de Arcana Unleashed](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [D&D Beyond — Forgotten Realms: Heroes of Faerûn](https://www.dndbeyond.com/sources/dnd/frhof).
+
+
+## Suplementos 5.5e — 7º e 8º círculos, cotejo individual por origem (11 de dezembro de 2026)
+
+### *Arcana Unleashed* (2026), 7º círculo
+
+| Magia | Conferência individual |
+|---|---|
+| **Aura de Evasão** | Emanação de 9 m, Vantagem em salvaguardas de Destreza, dano reduzido em sucesso/fracasso em efeitos que permitem metade, Incapacitado não recebe benefícios. |
+| **Percepção Fraturada** | Uma criatura, salvaguarda de Inteligência, 12d10 psíquico, Desvantagem em testes de D20, Concentração, repetição no fim de cada turno com Desvantagem. |
+| **Palavra de Poder: Dor** | 6d8 de força; alvos com até 100 PV ficam Enfeitiçados, deslocamento máximo 3 m, Desvantagem em testes de D20 (exceto Constituição), risco de desperdiçar magia/ação sem gastar espaço e salvaguardas repetidas. Registro AU separado da versão XGE. |
+| **Recompor o Destino** | Reação quando criatura visível falha em teste de D20; rolagem repetida com Vantagem, obrigatória; sucesso concede 6d10 PV temporários. |
+| **Fixar** | Salvaguarda de Carisma; Enfeitiçado e Incapacitado; deslocamento forçado em sua direção sem evitar Ataques de Oportunidade; 4d8 psíquico ao terminar adjacente; teste repetido antes de entrar em terreno perigoso e escolha de novo alvo com ação Mágica. |
+
+### *Arcana Unleashed* (2026), 8º círculo
+
+| Magia | Conferência individual |
+|---|---|
+| **Espelhos Fascinantes** | Até três alvos, Inteligência, 7d6 psíquico, Atordoado e deslocamento reduzido à metade em falha; metade do dano em sucesso; teste repetido no fim do turno. |
+| **Dragão Ilusório** | Dragão tangível Enorme, imune a dano/condições, salvaguardas automáticas e ataques erram; Medo e largar itens; sopro de 18 m, 6d6 em tipo escolhido, salvaguarda de Inteligência; ação Estudar para discernir. Mantido em registro independente do Dragão Ilusório XGE 2014, cujo sopro usa 7d6. |
+| **Corpo de Ferro** | Alvo voluntário, pó de diamante de 250 PO consumido, Concentração até 1 hora; Exaustão não aumenta, Resistência a concussão/perfurante/cortante/fogo e Imunidade a veneno/Petrificado/Envenenado/Paralisado. |
+| **Anel Relampejante** | Ação Bônus, Emanação de 3 m, gatilhos ao entrar/ser atravessada/terminar turno; 3d6 elétrico + 3d6 trovejante, Surdo, salvaguarda de Constituição; ação Mágica emite Linha de 18 m por 1,5 m com 6d6 elétrico e salvaguarda de Destreza. |
+| **Momento de Presciência** | Reação quando falha em teste de D20 ou é atingido por ataque; troca o resultado do dado para 20 ou o ataque para 1, aplicando modificadores separadamente. |
+
+### *Forgotten Realms: Heroes of Faerûn* (2025)
+
+- **Sinostodweômero de Simbul (7º):** toque, 1 hora; cada magia conjurada pelo alvo usando espaço permite gastar Dados de Vida até o círculo do espaço e recuperar o total rolado + modificador de conjuração do conjurador desta magia.
+- **Estrela Sagrada de Mystra (8º):** mote luminoso, ataque mágico à distância de 4d10 + modificador, dano de força/radiante; Cobertura de Três Quartos; pode refletir magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie área, usando sua reação.
+
+### *D&D Beyond Drops* (junho de 2026)
+
+- **Estrela do Vazio (7º):** ataque mágico à distância, 6d12 necrótico em acerto; hit ou miss, 3d12 necrótico ao fim do próximo turno do alvo e cura ao conjurador pelo dano retardado; ambos aumentam 1d12 por círculo acima do 7º.
+
+### Separação e cobertura pendente
+
+Os treze registros são mantidos por origem: AU 2026, FRHOF 2025 e D&D Beyond Drops junho de 2026. Eles não entram na contagem 2014. A lista antiga de XGE/TCE/EGW e as versões 2014 de magias de mesmo nome continuam intactas. Restam cotejos de outros suplementos e variantes, e a CI do head ampliado ainda precisa validar extração, build, assinatura e empacotamento.
+
+Fontes de cotejo: D&D Beyond, *Arcana Unleashed* e artigo oficial de magias de alto círculo; *Forgotten Realms: Heroes of Faerûn*; *D&D Beyond Drops* de junho de 2026. Para os blocos de regras individuais, consultar as páginas de referência listadas no diff e as transcrições resumidas das mecânicas.
