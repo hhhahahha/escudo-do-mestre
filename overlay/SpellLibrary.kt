@@ -1560,6 +1560,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         higherLevels = "O dano-base aumenta em 1d6 por nível do espaço acima do 7º."
     )
     "55-gaiola-de-forca", "55-jaula-forca" -> copy(
+        duration = "Concentração, até 1 hora",
         areaOfEffect = "Cubo de força: jaula de até 6 m de lado, com barras de 1,3 cm de diâmetro separadas por 1,3 cm; ou caixa sólida de até 3 m de lado.",
         savingThrow = "Carisma para tentar escapar por teletransporte ou viagem planar; sucesso permite sair, falha desperdiça a magia ou efeito.",
         mechanics = "A prisão é imóvel, invisível e cúbica. Criaturas totalmente dentro da área ficam presas; criaturas parcialmente dentro ou grandes demais para caber são empurradas para fora, afastando-se do centro. Não é possível sair por meios não mágicos. Na forma de caixa, nenhuma matéria atravessa e magias não podem ser conjuradas para dentro ou para fora; na forma de jaula, as barras permitem a passagem de magias. A prisão também se estende ao Plano Etéreo e bloqueia viagem etérea. A magia não pode ser dissipada por Dissipar Magia."
@@ -1567,7 +1568,7 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-espada-arcana" -> copy(
         range = "27 m",
         components = "V, S, M (uma espada em miniatura no valor de 250 PO ou mais)",
-        duration = "1 minuto",
+        duration = "Concentração, até 1 minuto",
         damageOrHealing = "4d12 + seu modificador de habilidade de conjuração de dano de força.",
         attack = "Ataque mágico corpo a corpo contra um alvo a até 1,5 m da espada.",
         mechanics = "Uma espada espectral flutua em um espaço dentro do alcance. Quando aparece, você faz um ataque mágico corpo a corpo contra um alvo a até 1,5 m dela; em um acerto, causa 4d12 + seu modificador de habilidade de conjuração de dano de força. Nos turnos seguintes, você pode usar uma Ação Bônus para mover a espada até 9 m para um espaço que possa ver e repetir o ataque contra o mesmo alvo ou outro."
