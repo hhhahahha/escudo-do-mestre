@@ -1689,14 +1689,44 @@ jobs:
           grep -Fq 'Bardo, Clérigo, Druida, Bruxo, Mago' "$SPELLS" || { echo "::error::Planar Binding 2024: classe Bruxo ausente"; exit 1; }
           grep -Fq 'Cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
 
+          # Auditoria alfabética — lotes 10 a 12, magias P–R: diferenças 2014/2024.
+          for helper in withAlphabeticalSpellBatch10Rules2026 withAlphabeticalSpellBatch11Rules2026 withAlphabeticalSpellBatch12Rules2026; do
+            grep -Fq "$helper()" "$SPELLS" || { echo "::error::Lotes 10–12: helper ausente: $helper"; exit 1; }
+          done
+          for spell_id in 5e-muralha-prismatica 55-muralha-prismatica 5e-ilusao-programada 55-ilusao-programada 5e-projetar-imagem 55-projetar-imagem 5e-protecao-energia 55-protecao-energia 5e-protecao-bem-mal 55-protecao-bem-mal 5e-protecao-veneno 55-protecao-veneno 5e-purificar-alimentos 55-purificar-alimentos 5e-regeneracao 55-regeneracao 5e-remover-maldicao 55-remover-maldicao 5e-reviver 55-reviver 5e-erguer-mortos 55-erguer-mortos 5e-vinculo-telepatico 55-vinculo-telepatico 5e-reencarnacao 55-reencarnacao 5e-ressurreicao 55-ressurreicao 5e-ressurreicao-verdadeira 55-ressurreicao-verdadeira; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Até 10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2014: progressão de dano ausente"; exit 1; }
+          grep -Fq '12d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2024: progressão de dano ausente"; exit 1; }
+          grep -Fq 'gatilho deve se basear em condições visuais ou audíveis que ocorram a até 9 m' "$SPELLS" || { echo "::error::Programmed Illusion: limite do gatilho ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem' "$SPELLS" || { echo "::error::Project Image 2014: alternância de sentidos ausente"; exit 1; }
+          grep -Fq 'Com uma Ação Mágica, pode movê-la até 18 m' "$SPELLS" || { echo "::error::Project Image 2024: movimento pela Ação Mágica ausente"; exit 1; }
+          grep -Fq 'um frasco de água benta no valor mínimo de 25 PO, consumido' "$SPELLS" || { echo "::error::Protection from Evil and Good 2024: componente consumido ausente"; exit 1; }
+          grep -Fq 'neutraliza-se um veneno conhecido por você ou um escolhido aleatoriamente' "$SPELLS" || { echo "::error::Protection from Poison 2014: múltiplos venenos não auditados"; exit 1; }
+          grep -Fq 'encerra a condição Envenenado sobre ela' "$SPELLS" || { echo "::error::Protection from Poison 2024: encerramento da condição ausente"; exit 1; }
+          grep -Fq 'livres de veneno e doença' "$SPELLS" || { echo "::error::Purify Food and Drink 2014: doença removida ausente"; exit 1; }
+          grep -Fq 'remove veneno e deterioração' "$SPELLS" || { echo "::error::Purify Food and Drink 2024: deterioração ausente"; exit 1; }
+          grep -Fq 'mantiver junto ao coto' "$SPELLS" || { echo "::error::Regenerate 2014: reanexação de membro ausente"; exit 1; }
+          grep -Fq 'rompe a Sintonia do portador' "$SPELLS" || { echo "::error::Remove Curse: item amaldiçoado não auditado"; exit 1; }
+          grep -Fq 'alma dela estiver livre e disposta a retornar' "$SPELLS" || { echo "::error::Revivify 2014: condição da alma ausente"; exit 1; }
+          grep -Fq 'não pode reviver uma criatura que morreu de velhice' "$SPELLS" || { echo "::error::Revivify 2024: exclusão de morte por velhice ausente"; exit 1; }
+          grep -Fq 'cura doenças não mágicas' "$SPELLS" || { echo "::error::Raise Dead 2014: doença não mágica ausente"; exit 1; }
+          grep -Fq 'sofre –4 em Testes de D20' "$SPELLS" || { echo "::error::Raise Dead 2024: provação não auditada"; exit 1; }
+          grep -Fq 'Inteligência 2 ou menos não são afetadas' "$SPELLS" || { echo "::error::Rary 2014: limite de Inteligência ausente"; exit 1; }
+          grep -Fq 'não consigam comunicar-se em nenhum idioma' "$SPELLS" || { echo "::error::Rary 2024: critério de idioma ausente"; exit 1; }
+          grep -Fq 'Mestre rola 1d100 para determinar a raça do corpo' "$SPELLS" || { echo "::error::Reincarnate 2014: tabela de raça ausente"; exit 1; }
+          grep -Fq 'Role 1d10 para definir a espécie' "$SPELLS" || { echo "::error::Reincarnate 2024: tabela de espécie ausente"; exit 1; }
+          grep -Fq 'não remove doenças mágicas, maldições ou efeitos semelhantes' "$SPELLS" || { echo "::error::Resurrection 2014: limites de cura ausentes"; exit 1; }
+          grep -Fq 'cura contágios mágicos' "$SPELLS" || { echo "::error::True Resurrection 2024: contágios mágicos ausentes"; exit 1; }
 
 
-          grep -Fq 'versionCode = 113' "$GRADLE" || {
-            echo "::error::versionCode 113 nao encontrado."
+
+          grep -Fq 'versionCode = 114' "$GRADLE" || {
+            echo "::error::versionCode 114 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.12"' "$GRADLE" || {
-            echo "::error::versionName 2.12 nao encontrado."
+          grep -Fq 'versionName = "2.13"' "$GRADLE" || {
+            echo "::error::versionName 2.13 nao encontrado."
             exit 1
           }
 
@@ -1790,7 +1820,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.12 concluida."
+          echo "Auditoria EDM2.0 v2.13 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1845,18 +1875,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.12.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.13.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.12
+          name: EDM2.0-APK-v2.13
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.12
-          path: EDM2.0-PROJETO-FONTE-v2.12.zip
+          name: EDM2.0-PROJETO-FONTE-v2.13
+          path: EDM2.0-PROJETO-FONTE-v2.13.zip
           if-no-files-found: error
