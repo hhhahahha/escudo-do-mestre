@@ -72,15 +72,18 @@ A última revisão concentrou-se em documentação, consistência dos registros 
 
 ## Biblioteca de magias
 
-Após a deduplicação atual:
-- D&D 5e (2014): **487 magias únicas**.
-- D&D 5.5e (2024): **567 magias únicas**.
+A auditoria estática atual da fonte canônica overlay/SpellLibrary.kt, usando a mesma expressão de contagem do workflow Android, encontrou:
 
-A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e; substitui os 215 marcadores genéricos de classe por mapeamentos específicos; e dá regras individualizadas às 92 entradas que antes exibiam progressão genérica em níveis superiores.
+- IDs com prefixo 5e-: **361**.
+- IDs com prefixo 55-: **375**.
+- IDs com prefixo supp-: **300**.
+- Total: **1.036 declarações e 1.036 IDs únicos**, sem declarações duplicadas.
 
-Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
+Esses números são uma contagem estrutural dos identificadores estáticos. Magias personalizadas salvas pelo usuário não entram nessa contagem.
 
-A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
+A biblioteca mantém D&D 5e 2014 e D&D 5.5e 2024 separadas. As 15 magias D&D Beyond Drops foram adicionadas apenas à edição 5.5e. A revisão editorial das fichas e a auditoria de materiais crossover, incluindo *D&D: World of Warcraft Gameplay Expansion*, continuam sendo tarefas de conteúdo, não duplicatas de código.
+
+A atualização também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
 
 ## Revisão editorial em andamento
 
