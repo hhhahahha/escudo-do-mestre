@@ -705,3 +705,12 @@ Execuções ainda em andamento no último estado consultado:
 - #1076: Eterealidade 2014 com unidade de dano corrigida; auditoria/build Android em execução.
 
 A validação de cada execução cobre apenas o commit a que está associada. A branch de trabalho ainda não foi integrada à `main`. Não houve teste de instalação em dispositivo físico. A auditoria do 7º círculo continua aberta até concluir a revisão dos registros restantes, obter CI do head final e revisar o diff consolidado.
+
+## Estado — auditoria 2014 e suplementos de 8º círculo (11 de dezembro de 2026)
+- Branch de trabalho: audit/supplements-2014-8th-circle-2026-12-11.
+- A auditoria de Antipatia/Simpatia, Clone e Controlar o Clima foi realizada sobre os registros 5e-* (2014), mantendo os registros 55-* (2024) separados.
+- O componente de Clone agora especifica 1 polegada cúbica de carne (aproximadamente 16,4 cm³); o componente de Controlar o Clima foi completado; os gatilhos e salvaguardas de Antipatia/Simpatia foram detalhados.
+- Seis registros suplementares de 8º círculo foram reabertos: quatro de XGE/EEPC e dois de EGW. A fonte final de Definhamento Horrendo de Abi-Dalzim está identificada como EEPC, apesar do prefixo histórico supp-xge.
+- Escuridão Enlouquecedora agora apresenta o componente material específico, além da área, da restrição de iluminação e do dano psíquico com teste no início do turno.
+- O workflow Android recebeu assertions estáticas para os três registros 2014 e para a fonte, o círculo e as listas de acesso dos suplementos.
+- A PR desta rodada ainda precisa de CI concluída e revisão antes de qualquer integração. O trabalho não declara encerrada a auditoria geral de suplementos ou de variantes 2014.

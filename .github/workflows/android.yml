@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main, fix/spell-library-content-audit-2026-12-09, validation/supplement-audit-current-2026-12-09]
   push:
-    branches: [main, 'integration/**', 'validation/**']
+    branches: [main, 'integration/**', 'validation/**', 'audit/**']
 
 jobs:
   build:
@@ -880,8 +880,8 @@ jobs:
           component_block = source[component_start:component_end]
           component_pairs = re.findall(r'"(supp-[^"]+)" to "([^"]+)"', component_block)
           component_ids = {spell_id for spell_id, _ in component_pairs}
-          if len(component_pairs) != 93 or len(component_ids) != 93:
-              raise SystemExit(f"Esperadas 93 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
+          if len(component_pairs) != 94 or len(component_ids) != 94:
+              raise SystemExit(f"Esperadas 94 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente suplementar genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
@@ -1432,6 +1432,31 @@ jobs:
           grep -Fq '5e-tsunami' "$SPELLS"
           grep -Fq '5e-conjurar-fada' "$SPELLS"
           grep -Fq '5e-sono' "$SPELLS"
+
+          # Auditoria separada das variantes D&D 2014 de 8º círculo.
+          grep -Fq '"5e-antipatia-simpatia" -> copy(' "$SPELLS"
+          grep -Fq 'tipo de criatura inteligente' "$SPELLS"
+          grep -Fq 'reconhece a atração ou repulsa como mágica' "$SPELLS"
+          grep -Fq '"5e-clone" -> copy(' "$SPELLS"
+          grep -Fq '16,4 cm³ de carne da criatura' "$SPELLS"
+          grep -Fq 'Os restos físicos do original tornam-se inertes' "$SPELLS"
+          grep -Fq '"5e-controlar-clima" -> copy(' "$SPELLS"
+          grep -Fq 'caminho desimpedido até o céu' "$SPELLS"
+          grep -Fq 'Precipitação: céu limpo' "$SPELLS"
+          grep -Fq 'Temperatura: calor insuportável' "$SPELLS"
+          grep -Fq 'Vento: calmaria' "$SPELLS"
+
+          # Suplementos 2014: fontes, círculos, regras e listas de classes não se misturam com 2024.
+          grep -Fq '"supp-xge-abidalzimshorridwilting" -> result.copy(' "$SPELLS"
+          grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS"
+          grep -Fq '"supp-xge-illusorydragon" -> result.copy(' "$SPELLS"
+          grep -Fq '"supp-xge-maddeningdarkness" -> result.copy(' "$SPELLS"
+          grep -Fq 'uma gota de piche misturada a uma gota de mercúrio' "$SPELLS"
+          grep -Fq '"supp-xge-mightyfortress" -> result.copy(' "$SPELLS"
+          grep -Fq '"supp-egw-darkstar" -> copy(' "$SPELLS"
+          grep -Fq '"supp-egw-realitybreak" -> copy(' "$SPELLS"
+          grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS"
+          grep -Fq '"supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)"' "$SPELLS"
 
           grep -Fq 'versionCode = 100' "$GRADLE" || {
             echo "::error::versionCode 100 nao encontrado."

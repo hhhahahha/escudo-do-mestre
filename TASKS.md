@@ -1498,3 +1498,12 @@ A contagem anterior de 35 entradas ficou desatualizada após duas inclusões pos
 - +1 `55-palavra-de-poder-fortificar`, adicionada dinamicamente pela `level7Rules2024SpellBatch` a partir do *Player's Handbook* 2024.
 
 A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-inverter-gravidade` e é consolidada com a declaração já existente; não representa uma magia adicional. As versões 2014 não entram nesta contagem da biblioteca 5.5e.
+
+## Rodada seguinte — variantes 2014 de 8º círculo e suplementos
+- [x] Reabrir individualmente Antipatia/Simpatia, Clone e Controlar o Clima na ficha 2014, sem reaproveitar o texto 2024.
+- [x] Completar limites, gatilhos, testes, efeitos de término e componentes materiais dessas três fichas 2014.
+- [x] Reconciliar fonte e lista de classes dos seis suplementos de 8º círculo presentes no catálogo: Abi-Dalzim, Dragão Ilusório, Escuridão Enlouquecedora, Fortaleza Imponente, Estrela Negra e Ruptura da Realidade.
+- [x] Completar o componente material de Escuridão Enlouquecedora e preservar a fonte EEPC de Definhamento Horrendo apesar do prefixo histórico de seu ID.
+- [x] Acrescentar assertions de CI para as correções e para a separação entre PHB 2014, XGE, EEPC e EGW.
+- [ ] Continuar a revisão individual das demais variantes de 2014 de 8º círculo e dos suplementos ainda não cotejados por fonte.
+- [ ] Confirmar CI completa, build Android assinado e empacotamento no head desta rodada antes de solicitar integração.
