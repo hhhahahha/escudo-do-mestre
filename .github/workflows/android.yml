@@ -1644,12 +1644,29 @@ jobs:
           grep -Fq '"55-mover-terra" -> copy(' "$SPELLS" || { echo "::error::Move Earth 2024: revisão ausente"; exit 1; }
           grep -Fq 'Ao fim de cada 10 minutos de Concentração' "$SPELLS" || { echo "::error::Move Earth: ciclo de alteração ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 111' "$GRADLE" || {
-            echo "::error::versionCode 111 nao encontrado."
+          # Auditoria individual — lote alfabético 6: Nondetection, Nystul's Magic Aura, Otiluke's Freezing/Resilient Sphere e Otto's Irresistible Dance.
+          grep -Fq 'withAlphabeticalSpellBatch6Rules2026()' "$SPELLS" || { echo "::error::Lote alfabético 6: helper ausente"; exit 1; }
+          for spell_id in 5e-nao-deteccao 55-nao-deteccao 5e-aura-magica-nystul 55-aura-magica-nystul 5e-esfera-congelante 55-esfera-congelante 5e-esfera-resiliente 55-esfera-resiliente 5e-danca-irresistivel 55-danca-irresistivel; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lote alfabético 6: override ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Uma criatura voluntária, um lugar ou um objeto de até 3 m em qualquer dimensão' "$SPELLS" || { echo "::error::Nondetection: limite de tamanho do alvo ausente"; exit 1; }
+          grep -Fq '25+ PO, consumido pela magia' "$SPELLS" || { echo "::error::Nondetection 2024: componente material incorreto"; exit 1; }
+          grep -Fq 'um objeto que não esteja sendo vestido ou carregado' "$SPELLS" || { echo "::error::Nystul 2024: restrição de objeto ausente"; exit 1; }
+          grep -Fq 'tendência escolhidos' "$SPELLS" || { echo "::error::Nystul 2014: máscara de tendência ausente"; exit 1; }
+          grep -Fq 'Criaturas que nadavam na superfície ficam Contidas no gelo' "$SPELLS" || { echo "::error::Freezing Sphere: criaturas nadadoras não são contidas"; exit 1; }
+          grep -Fq 'O dano aumenta em 1d6 por nível do espaço acima do 6º.' "$SPELLS" || { echo "::error::Freezing Sphere: progressão de dano ausente"; exit 1; }
+          grep -Fq 'duration = "1 minuto"' "$SPELLS" || { echo "::error::Resilient Sphere 2024: duração sem Concentração ausente"; exit 1; }
+          grep -Fq 'Clérigo, Paladino, Mago' "$SPELLS" || { echo "::error::Resilient Sphere 2024: classes ausentes"; exit 1; }
+          grep -Fq 'Em sucesso, dança de forma cômica até o fim do próximo turno' "$SPELLS" || { echo "::error::Otto 2024: resultado de sucesso ausente"; exit 1; }
+          grep -Fq 'Esta versão não exige Concentração.' "$SPELLS" || { echo "::error::Otto 2024: duração sem Concentração ausente"; exit 1; }
+
+
+          grep -Fq 'versionCode = 112' "$GRADLE" || {
+            echo "::error::versionCode 112 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.10"' "$GRADLE" || {
-            echo "::error::versionName 2.10 nao encontrado."
+          grep -Fq 'versionName = "2.11"' "$GRADLE" || {
+            echo "::error::versionName 2.11 nao encontrado."
             exit 1
           }
 
@@ -1743,7 +1760,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.10 concluida."
+          echo "Auditoria EDM2.0 v2.11 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1798,18 +1815,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.10.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.11.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.10
+          name: EDM2.0-APK-v2.11
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.10
-          path: EDM2.0-PROJETO-FONTE-v2.10.zip
+          name: EDM2.0-PROJETO-FONTE-v2.11
+          path: EDM2.0-PROJETO-FONTE-v2.11.zip
           if-no-files-found: error
