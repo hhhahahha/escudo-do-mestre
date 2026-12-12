@@ -1812,6 +1812,22 @@ jobs:
           grep -Fq 'tappedRoll.second.breakdown' "$MAIN"
           grep -Fq 'val isSimpleTap' "$MAIN"
 
+          # Funções locais Kotlin precisam ser declaradas antes de serem chamadas.
+          python3 - "$MAIN" <<'PYROLLORDER'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          inline = re.search(r"(?m)^\\s*fun\\s+rollInlineDice\\s*\\(", source)
+          note = re.search(r"(?m)^\\s*fun\\s+rollNoteDice\\s*\\(", source)
+          if inline is None or note is None:
+              raise SystemExit("Declaração de rolagem genérica ou de nota ausente.")
+          if inline.start() >= note.start():
+              raise SystemExit("rollInlineDice precisa ser declarada antes de rollNoteDice.")
+          print("Ordem das funções locais de rolagem validada.")
+          PYROLLORDER
+
           # Garantir que o parser existente continua aceitando termos mistos.
           grep -Fq 'val tokenRegex = Regex("[+-]?(?:\\d*d\\d+|\\d+)")' "$MAIN"
           grep -Fq 'require(totalDice <= 200)' "$MAIN"
