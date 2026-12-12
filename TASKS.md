@@ -1,11 +1,21 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.17 / versionCode 118  
-**CI:** workflows #1480 e #1487 concluídos com sucesso; APK v2.17 assinado e projeto-fonte empacotado. #1487 validou o head final da PR.  
+**Versão candidata:** EDM2.0 v2.18 / versionCode 119  
+**CI:** workflows #1498 e #1499 validaram a v2.17; a nova candidata v2.18 aguarda build e validação após a implementação dos atalhos.  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
-**Atualização de interface:** fichas de magia nas caixinhas usam linhas compactas de largura total; expressões de dados ficam destacadas e tocáveis.
+**Atualização de interface:** fichas de magia em linhas compactas e três atalhos de rolagem no editor: ATQ configurável, bônus de dano das magias e acesso à mesa completa de dados.
+
+## Atalhos de rolagem no editor — v2.18
+
+- [x] Adicionar botão ATQ no canto inferior direito, com toque para rolar e toque longo para configurar dado, quantidade, modificador e dado extra.
+- [x] Persistir as configurações de acerto e o bônus de dano nas preferências locais do aplicativo.
+- [x] Adicionar configuração do bônus fixo e aplicá-lo às rolagens no campo de dano das magias colecionadas, sem somá-lo a campos reconhecidos como cura.
+- [x] Adicionar terceiro atalho para abrir a mesa completa de dados existente.
+- [x] Integrar a alteração ao overlay oficial e preparar versão v2.18 / versionCode 119.
+- [ ] Confirmar auditoria, compilação, assinatura e empacotamento na CI Android da v2.18.
+- [ ] Testar visual e funcionalmente os três botões em dispositivo ou emulador.
 
 ## Limpeza geral — plano de três rondas
 

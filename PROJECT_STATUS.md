@@ -4,13 +4,21 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
-**Versão candidata:** EDM2.0 v2.17 / versionCode 118  
+**Versão candidata:** EDM2.0 v2.18 / versionCode 119  
 **Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
-**CI validada:** workflows #1480 e #1487 concluídos com sucesso; auditoria estática, compilação Gradle, assinatura APK, empacotamento e verificação contra backups aprovados. A execução #1487 validou o head final da PR #41.
+**CI validada:** workflows #1498 e #1499 concluídos com sucesso para a v2.17. A nova candidata v2.18 aguarda a execução da CI após esta implementação.
 
 ## Estado atual da aplicação
 
-A v2.17 mantém a função de colecionar magias da biblioteca nas caixinhas e apresenta a ficha de magia em linhas compactas de largura total. Os dados ficam destacados e tocáveis para abrir a rolagem rápida. O usuário confirmou visualmente o novo layout no aparelho. A rolagem já havia sido confirmada funcional na v2.16; a revalidação completa de todas as expressões na v2.17 permanece pendente.
+A candidata v2.18 adiciona três atalhos independentes no canto inferior direito do editor de notas:
+
+- **ATQ:** toque para rolar a expressão de acerto; toque longo para configurar dado principal, quantidade, modificador e dado extra opcional.
+- **DANO:** toque longo para definir o bônus fixo somado às expressões roladas no campo de dano das magias colecionadas. O valor fica salvo no aparelho.
+- **Dados:** abre diretamente a mesa completa de dados já existente no aplicativo.
+
+As configurações de acerto e dano persistem entre notas e reinicializações. O bônus de dano é aplicado no campo estruturado de dano/cura somente quando o texto não é reconhecido como cura.
+
+**Validação desta candidata:** implementação incorporada ao overlay; CI Android pendente nesta atualização. Ainda não foi realizado teste visual/funcional em dispositivo ou emulador para a v2.18.
 
 ## Ronda 1 — limpeza geral do projeto
 

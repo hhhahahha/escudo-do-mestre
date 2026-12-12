@@ -350,3 +350,13 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - CI #1487: auditoria estática, Gradle, assinatura, verificação e empacotamento aprovados.
 - Nenhum outro arquivo de código, dependência ou asset foi removido nesta ronda por não haver prova de redundância.
 
+
+
+## EDM2.0 v2.18 — atalhos de rolagem no editor (12 de dezembro de 2026)
+
+- Adicionados três botões independentes no canto inferior direito da área de edição da nota.
+- ATQ: rolagem imediata da expressão configurada; toque longo abre a configuração de dado, quantidade, modificador e dado extra opcional.
+- DANO: permite configurar um bônus fixo aplicado às expressões roladas no campo de dano das magias colecionadas; campos reconhecidos como cura não recebem o bônus.
+- O terceiro atalho abre a mesa completa de dados existente.
+- As configurações são salvas localmente e permanecem disponíveis entre notas e reinicializações.
+- Versão Android candidata: versionCode 119 / versionName 2.18. A validação final depende da CI desta atualização.
