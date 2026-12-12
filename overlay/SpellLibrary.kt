@@ -4969,6 +4969,66 @@ private fun LibrarySpell.withAuditedCoreSpellRules2026(): LibrarySpell = when (i
     else -> this
 }
 
+
+private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026(): LibrarySpell = when (id) {
+    "5e-enganar" -> copy(
+        classes = "Bardo, Mago",
+        mechanics = "Você fica Invisível enquanto uma duplicata ilusória sua aparece no espaço que ocupava. A invisibilidade termina se você atacar ou conjurar uma magia; a duplicata permanece pela duração. Com sua ação, mova a duplicata até o dobro do seu deslocamento e faça-a gesticular, falar e agir como escolher. Você vê pelos olhos dela e ouve pelos ouvidos dela como se estivesse no espaço dela. Em cada um dos seus turnos, pode usar uma Ação Bônus para alternar entre os próprios sentidos e os da duplicata. Enquanto usa os sentidos dela, fica Cego e Surdo em relação ao próprio ambiente."
+    )
+    "55-enganar" -> copy(
+        classes = "Bardo, Bruxo, Mago",
+        mechanics = "Você recebe a condição Invisível enquanto uma duplicata ilusória aparece no espaço que ocupava. A invisibilidade termina imediatamente depois que você faz uma jogada de ataque, causa dano ou conjura uma magia; a duplicata permanece pela duração. Com uma Ação Mágica, mova a duplicata até o dobro do seu Deslocamento e faça-a gesticular, falar e agir como escolher. Ela é intangível e invulnerável. Você pode ver pelos olhos dela e ouvir pelos ouvidos dela como se estivesse no espaço dela."
+    )
+    "5e-modificar-memoria" -> copy(
+        classes = "Bardo, Mago",
+        savingThrow = "Sabedoria; Vantagem se você ou seus aliados estiverem lutando contra o alvo.",
+        mechanics = "Uma criatura que você possa ver faz um teste de resistência de Sabedoria; se estiver lutando contra você, tem Vantagem. Em uma falha, fica Enfeitiçada e Incapacitada pela duração, sem consciência do ambiente, embora ainda possa ouvir você. Se sofrer qualquer dano ou for alvo de outra magia, a magia termina e nenhuma memória é alterada. Enquanto o alvo estiver Enfeitiçado, você pode modificar a memória de um evento ocorrido nas últimas 24 horas e que tenha durado até 10 minutos: apagá-la, torná-la perfeitamente clara e detalhada, alterar seus detalhes ou criar a lembrança de outro evento. Você deve falar com o alvo para descrever a alteração, e ele precisa compreender seu idioma. A mente preenche lacunas. Se a magia terminar antes de você concluir a descrição, a memória não muda; caso contrário, a memória modificada se estabelece quando a magia termina. A mudança não necessariamente altera o comportamento do alvo, especialmente se contrariar suas inclinações, tendência ou crenças; uma lembrança ilógica pode ser descartada como sonho ruim. Remover Maldição ou Restauração Maior restaura a memória verdadeira.",
+        higherLevels = "Com um espaço de 6º círculo, o evento pode ter ocorrido até 7 dias atrás; com 7º, até 30 dias; com 8º, até 1 ano; com 9º, em qualquer momento do passado da criatura."
+    )
+    "55-modificar-memoria" -> copy(
+        classes = "Bardo, Mago",
+        savingThrow = "Sabedoria; Vantagem se você ou seus aliados estiverem lutando contra o alvo.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Sabedoria; se estiver lutando contra você, tem Vantagem. Em uma falha, fica Enfeitiçada e Incapacitada pela duração, sem consciência do ambiente, embora ainda possa ouvir você. Se sofrer qualquer dano ou for alvo de outra magia, a magia termina e nenhuma memória é alterada. Enquanto o alvo estiver Enfeitiçado, você pode modificar a memória de um evento ocorrido nas últimas 24 horas e que tenha durado até 10 minutos: apagá-la, torná-la perfeitamente clara, alterar seus detalhes ou criar a lembrança de outro evento. Você deve falar com o alvo para descrever a alteração, e ele precisa compreender seu idioma. A mente preenche lacunas. Se a magia terminar antes de você concluir a descrição, a memória não muda; caso contrário, a memória modificada se estabelece quando a magia termina. A mudança não necessariamente altera o comportamento do alvo, especialmente se contrariar suas inclinações, tendência ou crenças; uma lembrança ilógica pode ser descartada como sonho ruim. Remover Maldição ou Restauração Maior restaura a memória verdadeira.",
+        higherLevels = "Com um espaço de 6º círculo, o evento pode ter ocorrido até 7 dias atrás; com 7º, até 30 dias; com 8º, até 365 dias; com 9º, em qualquer momento do passado da criatura."
+    )
+    "5e-cao-fiel" -> copy(
+        components = "V, S, M (um pequeno apito de prata, um pedaço de osso e um fio)",
+        areaOfEffect = "Alerta a até 9 m; mordida contra criatura hostil a até 1,5 m",
+        damageOrHealing = "4d8 de dano perfurante por acerto",
+        savingThrow = null,
+        attack = "Ataque do cão: modificador do atributo de conjuração + bônus de proficiência; alcance 1,5 m.",
+        mechanics = "Você conjura um cão de guarda fantasmagórico em espaço desocupado visível. Ele permanece ali por até 8 horas, até você dispensá-lo com uma ação ou até você se afastar mais de 30 m dele. Só você o vê e ele não pode ser ferido. Quando uma criatura Pequena ou maior se aproxima a até 9 m sem dizer a senha definida na conjuração, o cão late alto. Ele vê criaturas Invisíveis, enxerga o Plano Etéreo e ignora ilusões. No início de cada um dos seus turnos, tenta morder uma criatura hostil a você a até 1,5 m; faz uma jogada de ataque com bônus igual ao seu modificador do atributo de conjuração + seu bônus de proficiência e, se acertar, causa 4d8 de dano perfurante."
+    )
+    "55-cao-fiel" -> copy(
+        components = "V, S, M (um apito de prata)",
+        areaOfEffect = "Alerta a até 9 m; mordida contra inimigo a até 1,5 m",
+        damageOrHealing = "4d8 de dano de força",
+        savingThrow = "Destreza; falha: sofre 4d8 de dano de força.",
+        attack = null,
+        mechanics = "Você conjura um cão de guarda fantasmagórico em um espaço desocupado que possa ver. Ele permanece por 8 horas ou até que você e ele fiquem separados por mais de 91 m. Ninguém além de você pode vê-lo; ele é intangível e invulnerável. Quando uma criatura Pequena ou maior entra a até 9 m sem dizer a senha escolhida na conjuração, o cão começa a latir alto. Ele possui Visão Verdadeira a até 9 m. No início de cada um dos seus turnos, tenta morder um inimigo a até 1,5 m; o alvo faz um teste de resistência de Destreza ou sofre 4d8 de dano de força. Em turnos posteriores, você pode usar uma Ação Mágica para movê-lo até 9 m."
+    )
+    "5e-mansao-magnifica" -> copy(
+        areaOfEffect = "Mansão extradimensional de até 50 cubos de 3 m de lado; entrada de 1,5 m por 3 m",
+        mechanics = "Você cria uma entrada cintilante de 1,5 m de largura por 3 m de altura no local escolhido dentro do alcance. Você e as criaturas designadas ao conjurar podem entrar enquanto o portal estiver aberto. Se estiver a até 9 m, pode abri-lo ou fechá-lo; fechado, fica invisível. Do outro lado há um vestíbulo e numerosas câmaras, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos de 3 m de lado, e a mobília e decoração. Há comida para um banquete de nove pratos para até 100 pessoas. Cem criados quase transparentes obedecem às suas ordens e realizam tarefas comuns, mas não podem atacar nem executar ações que causem dano direto a outra criatura. Eles podem circular por toda a mansão, mas não sair dela. Mobília e objetos criados pela magia se dissipam em fumaça se forem retirados. Quando a magia termina, criaturas e objetos restantes são expelidos para espaços desocupados próximos à entrada."
+    )
+    "55-mansao-magnifica" -> copy(
+        components = "V, S, M (uma porta em miniatura que vale pelo menos 15 PO)",
+        areaOfEffect = "Mansão extradimensional de até 50 cubos contíguos de 3 m de lado; porta de 1,5 m por 3 m",
+        mechanics = "Você conjura uma porta cintilante dentro do alcance, com 1,5 m de largura e 3 m de altura, que leva a uma morada extradimensional e permanece por 24 horas. Você e as criaturas designadas ao conjurar podem entrar enquanto a porta estiver aberta. Se estiver a até 9 m, pode abri-la ou fechá-la sem gastar ação; fechada, fica imperceptível. A morada tem vestíbulo e numerosas câmaras, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos contíguos de 3 m de lado, além da mobília e decoração. Há comida para um banquete de nove pratos para até 100 pessoas. Cem criados quase transparentes, invulneráveis, obedecem às suas ordens e realizam tarefas comuns, mas não podem atacar nem executar ações que causem dano direto a outra criatura; não podem sair da morada. Mobília e objetos criados pela magia se dissipam em fumaça se forem retirados. Quando a magia termina, criaturas e objetos restantes são expelidos para espaços desocupados próximos à entrada."
+    )
+    "5e-mover-terra" -> copy(
+        components = "V, S, M (uma lâmina de ferro e um pequeno saco com mistura de argila, terra franca e areia)",
+        areaOfEffect = "Área de terreno de até 12 m por lado; cada alteração limitada a metade da maior dimensão",
+        mechanics = "Escolha uma área de terreno de até 12 m de lado dentro do alcance. Você pode remodelar terra, areia ou argila: elevar ou rebaixar o terreno, abrir ou preencher um fosso, erguer ou achatar uma parede ou formar um pilar. A extensão de cada alteração não pode exceder metade da maior dimensão da área; em um quadrado de 12 m, por exemplo, um pilar pode ter até 6 m e um fosso pode ter até 6 m de profundidade. Cada alteração leva 10 minutos para se completar. Ao fim de cada 10 minutos de Concentração, você pode escolher uma nova área dentro do alcance. A transformação lenta normalmente não prende nem fere criaturas. A magia não manipula pedra natural ou construções de pedra; rochas e estruturas se ajustam ao novo terreno, mas uma estrutura pode desabar se ficar instável. A magia não afeta diretamente o crescimento de plantas; a terra deslocada leva as plantas consigo."
+    )
+    "55-mover-terra" -> copy(
+        components = "V, S, M (uma pequena pá em miniatura)",
+        areaOfEffect = "Área de terreno de até 12 m por lado; cada alteração limitada a metade da maior dimensão",
+        mechanics = "Escolha uma área de terreno de até 12 m de lado dentro do alcance. Você pode remodelar terra, areia ou argila: elevar ou rebaixar o terreno, abrir ou preencher um fosso, erguer ou achatar uma parede ou formar um pilar. A extensão de cada alteração não pode exceder metade da maior dimensão da área; em um quadrado de 12 m, por exemplo, um pilar pode ter até 6 m e um fosso pode ter até 6 m de profundidade. Cada alteração leva 10 minutos para se completar. Ao fim de cada 10 minutos de Concentração, você pode escolher uma nova área dentro do alcance. A transformação lenta normalmente não prende nem fere criaturas. A magia não manipula pedra natural ou construções de pedra; rochas e estruturas se ajustam ao novo terreno, mas uma estrutura pode desabar se ficar instável. A magia não afeta diretamente o crescimento de plantas; a terra deslocada leva as plantas consigo."
+    )
+    else -> this
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -5012,7 +5072,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     worldOfWarcraftSpellBatch(edition) +
                     auditedCoreSpellAdditions(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
