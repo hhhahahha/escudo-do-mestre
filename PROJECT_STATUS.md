@@ -3,9 +3,22 @@
 **Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão candidata preparada:** EDM2.0 v2.13 / versionCode 114  
+**Versão candidata preparada:** EDM2.0 v2.15 / versionCode 116  
 **Último estado de CI confirmado na main:** workflow #1315 concluído com sucesso no código v2.09; os artefatos foram nomeados incorretamente como v2.08. A correção de nomenclatura está na candidata v2.10.  
-**Atualização atual:** lotes alfabéticos 10–12 na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI Android pendente.
+**Atualização atual:** lotes alfabéticos 5–15 e nova função de colecionar magias em caixinhas, na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI Android da v2.15 em validação.
+
+## Função nova — colecionar magias nas caixinhas (12 de dezembro de 2026)
+
+A candidata EDM2.0 v2.15 / versionCode 116 adiciona ao editor de caixinhas a ação **Colecionar magia da biblioteca**.
+
+- O seletor alterna entre D&D 5e (2014) e D&D 5.5e (2024), pesquisa por nome PT-BR/inglês e aliases e filtra por círculo.
+- O catálogo do seletor combina as magias oficiais da edição com as magias personalizadas salvas naquela mesma edição.
+- Ao selecionar uma magia, o título da caixinha passa a ser o nome dela e o corpo recebe os metadados e campos mecânicos disponíveis.
+- A caixinha guarda um snapshot estruturado da magia e da edição, além do texto renderizado, para que futuras alterações no catálogo não modifiquem uma coleção já salva.
+- Se já houver texto pessoal, o aplicativo solicita confirmação antes de substituí-lo; a imagem da caixinha é preservada.
+- Caixinhas antigas e notas sem magia colecionada mantêm o comportamento original.
+
+**Estado da validação:** a auditoria estática da CI v2.15 passou e o job iniciou a compilação do APK assinado. A verificação da assinatura, empacotamento e salvamento dos artefatos ainda dependem da conclusão desse workflow. Testes visuais e funcionais em dispositivo/emulador continuam pendentes.
 
 ## Situação atual
 
