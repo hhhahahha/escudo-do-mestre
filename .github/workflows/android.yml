@@ -1819,8 +1819,8 @@ jobs:
           import sys
 
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          inline = re.search(r"(?m)^\\s*fun\\s+rollInlineDice\\s*\\(", source)
-          note = re.search(r"(?m)^\\s*fun\\s+rollNoteDice\\s*\\(", source)
+          inline = re.search(r"(?m)^\s*fun\s+rollInlineDice\s*\(", source)
+          note = re.search(r"(?m)^\s*fun\s+rollNoteDice\s*\(", source)
           if inline is None or note is None:
               raise SystemExit("Declaração de rolagem genérica ou de nota ausente.")
           if inline.start() >= note.start():
