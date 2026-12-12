@@ -1523,12 +1523,12 @@ jobs:
           grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS"
           grep -Fq '"supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)"' "$SPELLS"
 
-          grep -Fq 'versionCode = 100' "$GRADLE" || {
-            echo "::error::versionCode 100 nao encontrado."
+          grep -Fq 'versionCode = 101' "$GRADLE" || {
+            echo "::error::versionCode 101 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.99"' "$GRADLE" || {
-            echo "::error::versionName 1.99 nao encontrado."
+          grep -Fq 'versionName = "2.00"' "$GRADLE" || {
+            echo "::error::versionName 2.00 nao encontrado."
             exit 1
           }
 
@@ -1622,7 +1622,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.99 concluida."
+          echo "Auditoria EDM2.0 v2.00 concluida."
 
       - name: Preparar assinatura permanente
         env:
