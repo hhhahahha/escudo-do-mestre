@@ -2,7 +2,7 @@
 
 **Data:** 8 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão-base auditada:** EDM2.0 v1.98 / versionCode 99; próxima versão candidata: v1.99 / versionCode 100  
+**Versão-base auditada:** EDM2.0 v1.99 / versionCode 100; próxima versão candidata: v2.00 / versionCode 101  
 **Integrações:** PRs #3 a #9 e #18; último merge em `main`: `45dd64aacbaaeff52ed0e9152164c4509a4ba37c`.
 
 ## 1. Contagem após as alterações
@@ -2268,6 +2268,285 @@ Os aliases que reduzem três declarações estáticas são: Bola de Fogo Adiáve
 
 A reabertura da função `withCompletedSupplementMechanics` confirmou que Sonho do Véu Azul (TCE), Vínculo Essencial (EGW), Transformação Dracônica (FTD) e Criar Magen (IDRotF) já possuem overrides mecânicos individualizados, componentes específicos e, no caso de Criar Magen, os três blocos de estatísticas. Não foram adicionados overrides redundantes nem alterados esses registros nesta rodada. As fichas de Coroa Estelar, Palavra de Poder: Dor (XGE), Templo dos Deuses e Redemoinho também já possuem overrides completos.
 
+
+## Auditoria individual — 9º círculo D&D 5e 2014 e suplementos (11 de dezembro de 2026)
+
+### PHB 2014 — 15 magias distintas
+
+A revisão preserva os quinze registros do *Player's Handbook* (2014) e mantém o alias `5e-enxame-meteoros` consolidado com `5e-chuva-meteoros`, sem criar uma segunda magia.
+
+- **Projeção Astral:** componentes por criatura, corpos em animação suspensa, cordão prateado, retorno ao corpo, interrupção e efeitos separados entre forma astral e corpo.
+- **Sexto Sentido:** alvo voluntário, Vantagem em ataques/testes/salvaguardas, não pode ser Surpreendido, ataques contra o alvo com Desvantagem e encerramento ao recastar.
+- **Portal:** orientação de frente/verso, destino planar, restrição por autoridade planar e chamada de criatura pelo nome, sem aceitar título, descrição ou apelido.
+- **Aprisionamento:** lista de classes Bruxo/Mago; componente especial de 500 PO por Dado de Vida; teste de Sabedoria, imunidade após sucesso contra o mesmo conjurador, cinco modalidades, condição de libertação razoável e provável, baseada em ações ou qualidades observáveis e limite de Dissipar Magia no 9º círculo.
+- **Cura Completa em Massa:** escola corrigida para Evocação; até 700 PV, cura doenças e remove Cego/Surdo, sem efeito em Mortos-vivos e Constructos.
+- **Chuva de Meteoros:** quatro esferas de 12 m, dano separado de fogo e contundente e regra de não acumular dano em sobreposição.
+- **Palavra de Poder: Matar:** morte instantânea no limite de 100 PV; acima disso, nenhum efeito.
+- **Muralha Prismática:** sete camadas, salvaguardas e danos de cada cor, requisitos de destruição em ordem, iluminação, cegueira de aproximação, interação com Campo Antimagia e Dissipar Magia.
+- **Alterar Forma:** diadema de jade colocado na cabeça antes da conjuração; forma de exemplar comum com ND máximo igual ao nível, restrição de tipo, substituição de estatísticas, proficiências, PV da forma e equipamento.
+- **Tempestade da Vingança:** sequência por rodada, área da nuvem, chuva ácida, seis raios, granizo, frio, obscurecimento e efeitos do vento.
+- **Parar o Tempo:** turnos consecutivos e condições exatas de término, incluindo o limite de 305 m.
+- **Polimorfia Verdadeira:** opções criatura/criatura, objeto/criatura e criatura/objeto, salvaguarda, limites de ND/tamanho, PV, equipamento e permanência após Concentração integral.
+- **Ressurreição Verdadeira:** água benta e diamantes consumidos, limite de 200 anos, alma livre/disposta, cura de doenças/venenos/maldições e criação de novo corpo.
+- **Encarnação Fantasmagórica:** teste de Sabedoria inicial, condição Amedrontado e repetição no **fim** de cada turno; os 4d10 psíquicos ocorrem apenas quando o teste repetido falha.
+- **Desejo:** origem 2014 explicitada, sem importar as opções adicionais próprias da ficha 2024.
+
+### Suplementos 2014 — cotejo por livro
+
+| Livro | Magia | Conferência individual |
+|---|---|---|
+| *Xanathar's Guide to Everything* (2017), p. 160 | Invulnerabilidade | Mago; adamantina de 500 PO consumida; Imunidade a todo dano; Concentração até 10 minutos. |
+| *Xanathar's Guide to Everything* (2017), p. 160 | Metamorfose em Massa | Até dez alvos, CD de Sabedoria, restrição de metamorfos, Besta escolhida, limite de ND/nível, PV preservados, PV temporários exclusivos e equipamento fundido. |
+| *Xanathar's Guide to Everything* (2017), p. 163 | Grito Psíquico | Até dez alvos, imunidade de Inteligência 2 ou inferior, 14d6 psíquico, Atordoado, salvaguarda repetida e explosão da cabeça se o dano matar um alvo que a possua. |
+| *Tasha's Cauldron of Everything* (2020), p. 106 | Lâmina do Desastre | Fenda planar, dois ataques por ativação, crítico 18–20, 4d12/12d12 força, movimento de 9 m como Ação Bônus e passagem inofensiva por barreiras. |
+| *Explorer's Guide to Wildemount* (2020), p. 189 | Vazio Voraz | Esfera de 6 m, terreno difícil até 30 m, atração de objetos/criaturas, 5d10 força, Contido, pairar e aniquilação a 0 PV. |
+| *Explorer's Guide to Wildemount* (2020), p. 189–190 | Devastação Temporal | Ampulheta de 5.000 PO consumida, salvaguarda de Constituição, 10d12 necrótico e envelhecimento até 30 dias de vida restante, com as condições de encerramento específicas. |
+
+### Separação do catálogo
+
+A deduplicação agora usa três escopos: `5e-` para a edição 2014, `55-` para a edição 2024 e o texto da origem para cada registro `supp-`. Aliases dentro da mesma edição continuam podendo ser consolidados; uma magia homônima de outro livro ou outra edição deixa de ser eliminada como duplicata. Os pares de variantes explicitamente independentes continuam protegidos pelo conjunto `independentSpellVariantIds`.
+
+**Estado desta rodada:** regras incorporadas à branch de trabalho; CI Android ainda pendente. O restante do inventário suplementar e das variantes históricas continua aberto.
+
+Fontes de cotejo: [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); *Xanathar's Guide to Everything*, pp. 160 e 163; *Tasha's Cauldron of Everything*, p. 106; *Explorer's Guide to Wildemount*, pp. 189–190.
+
+
+## Suplementos 5.5e de 9º círculo — revisão individual e separação por livro
+
+As fichas abaixo são de suplementos 5.5e lançados depois do PHB 2024; não são variantes 2014. Mantêm IDs e origens próprias, inclusive quando repetem uma magia de um livro anterior.
+
+### *Arcana Unleashed* (2026) — cinco entradas
+
+| Magia | Regras cotejadas |
+|---|---|
+| **Detonar** | Feiticeiro/Bruxo/Mago; semente explosiva dentro do alvo; 10d10 fogo com teste de Constituição; emanação de 18 m depois, com teste de Destreza e Desvantagem se o alvo cair a 0 PV pela primeira parte; dano aos objetos não mágicos e ignição dos inflamáveis. |
+| **Visão do Passado** | Mago; conjuração de 10 minutos; ampulheta de 500 PO consumida; Concentração até 1 hora; visões dos últimos dez anos a aproximadamente um dia por segundo, com controle de velocidade, pausa, retrocesso e avanço. |
+| **Invulnerabilidade** | Mago; fragmento de adamantina de 500 PO consumido; Concentração até 10 minutos; Imunidade a todo dano. Mantida como registro independente da edição de *Xanathar's Guide to Everything* (2017). |
+| **Visão das Eras Passageiras** | Bardo/Feiticeiro/Bruxo/Mago; teste de Inteligência; 10d12 psíquico e Paralisado em falha; testes repetidos no fim de cada turno, Exaustão em falha e libertação por aliado adjacente usando ação. |
+| **Lamento da Banshee** | Feiticeiro/Bruxo/Mago; até dez alvos audíveis; morte automática com 50 PV ou menos; acima desse limite, 12d10 psíquico e Surdo por 1 hora em falha de Constituição; metade do dano sem Surdez em sucesso. |
+
+### *Forgotten Realms: Heroes of Faerûn* (2025) — uma entrada
+
+**Lâmina do Desastre:** registro separado da ficha TCE 2020. A versão FRHOF usa 10d6 de dano de força por acerto, dois ataques mágicos corpo a corpo por ativação, crítico com 18–20 e deslocamento da fenda de até 18 m como Ação Bônus nos turnos seguintes. A ficha TCE permanece com sua própria origem e expressão de dano (4d12 por acerto).
+
+### Controle de edição e origem
+
+*Arcana Unleashed* é catalogado como 5.5e; *Forgotten Realms: Heroes of Faerûn* também pertence à linha de suplementos 2024/5.5e. Nenhuma dessas seis entradas é contabilizada no inventário de 2014. A deduplicação por origem impede que *Invulnerabilidade* AU seja absorvida por XGE e que *Lâmina do Desastre* FRHOF seja absorvida por TCE.
+
+Fontes de cotejo: [D&D Beyond — Arcana Unleashed](https://www.dndbeyond.com/sources/dnd/au); [D&D Beyond — artigo com os feitiços de alto círculo de Arcana Unleashed](https://www.dndbeyond.com/posts/2217-master-the-weave-12-new-high-level-spells-from); [D&D Beyond — Forgotten Realms: Heroes of Faerûn](https://www.dndbeyond.com/sources/dnd/frhof).
+
+
+## Suplementos 5.5e — 7º e 8º círculos, cotejo individual por origem (11 de dezembro de 2026)
+
+### *Arcana Unleashed* (2026), 7º círculo
+
+| Magia | Conferência individual |
+|---|---|
+| **Aura de Evasão** | Emanação de 9 m, Vantagem em salvaguardas de Destreza, dano reduzido em sucesso/fracasso em efeitos que permitem metade, Incapacitado não recebe benefícios. |
+| **Percepção Fraturada** | Uma criatura, salvaguarda de Inteligência, 12d10 psíquico, Desvantagem em testes de D20, Concentração, repetição no fim de cada turno com Desvantagem. |
+| **Palavra de Poder: Dor** | 6d8 de força; alvos com até 100 PV ficam Enfeitiçados, deslocamento máximo 3 m, Desvantagem em testes de D20 (exceto Constituição), risco de desperdiçar magia/ação sem gastar espaço e salvaguardas repetidas. Registro AU separado da versão XGE. |
+| **Recompor o Destino** | Reação quando criatura visível falha em teste de D20; rolagem repetida com Vantagem, obrigatória; sucesso concede 6d10 PV temporários. |
+| **Fixar** | Salvaguarda de Carisma; Enfeitiçado e Incapacitado; deslocamento forçado em sua direção sem evitar Ataques de Oportunidade; 4d8 psíquico ao terminar adjacente; teste repetido antes de entrar em terreno perigoso e escolha de novo alvo com ação Mágica. |
+
+### *Arcana Unleashed* (2026), 8º círculo
+
+| Magia | Conferência individual |
+|---|---|
+| **Espelhos Fascinantes** | Até três alvos, Inteligência, 7d6 psíquico, Atordoado e deslocamento reduzido à metade em falha; metade do dano em sucesso; teste repetido no fim do turno. |
+| **Dragão Ilusório** | Dragão tangível Enorme, imune a dano/condições, salvaguardas automáticas e ataques erram; Medo e largar itens; sopro de 18 m, 6d6 em tipo escolhido, salvaguarda de Inteligência; ação Estudar para discernir. Mantido em registro independente do Dragão Ilusório XGE 2014, cujo sopro usa 7d6. |
+| **Corpo de Ferro** | Alvo voluntário, pó de diamante de 250 PO consumido, Concentração até 1 hora; Exaustão não aumenta, Resistência a concussão/perfurante/cortante/fogo e Imunidade a veneno/Petrificado/Envenenado/Paralisado. |
+| **Anel Relampejante** | Ação Bônus, Emanação de 3 m, gatilhos ao entrar/ser atravessada/terminar turno; 3d6 elétrico + 3d6 trovejante, Surdo, salvaguarda de Constituição; ação Mágica emite Linha de 18 m por 1,5 m com 6d6 elétrico e salvaguarda de Destreza. |
+| **Momento de Presciência** | Reação quando falha em teste de D20 ou é atingido por ataque; troca o resultado do dado para 20 ou o ataque para 1, aplicando modificadores separadamente. |
+
+### *Forgotten Realms: Heroes of Faerûn* (2025)
+
+- **Sinostodweômero de Simbul (7º):** toque, 1 hora; cada magia conjurada pelo alvo usando espaço permite gastar Dados de Vida até o círculo do espaço e recuperar o total rolado + modificador de conjuração do conjurador desta magia.
+- **Estrela Sagrada de Mystra (8º):** mote luminoso, ataque mágico à distância de 4d10 + modificador, dano de força/radiante; Cobertura de Três Quartos; pode refletir magia de 7º círculo ou inferior que tenha apenas você como alvo e não crie área, usando sua reação.
+
+### *D&D Beyond Drops* (junho de 2026)
+
+- **Estrela do Vazio (7º):** ataque mágico à distância, 6d12 necrótico em acerto; hit ou miss, 3d12 necrótico ao fim do próximo turno do alvo e cura ao conjurador pelo dano retardado; ambos aumentam 1d12 por círculo acima do 7º.
+
+### Separação e cobertura pendente
+
+Os treze registros são mantidos por origem: AU 2026, FRHOF 2025 e D&D Beyond Drops junho de 2026. Eles não entram na contagem 2014. A lista antiga de XGE/TCE/EGW e as versões 2014 de magias de mesmo nome continuam intactas. Restam cotejos de outros suplementos e variantes, e a CI do head ampliado ainda precisa validar extração, build, assinatura e empacotamento.
+
+Fontes de cotejo: D&D Beyond, *Arcana Unleashed* e artigo oficial de magias de alto círculo; *Forgotten Realms: Heroes of Faerûn*; *D&D Beyond Drops* de junho de 2026. Para os blocos de regras individuais, consultar as páginas de referência listadas no diff e as transcrições resumidas das mecânicas.
+
+
+## Reimpressão separada — *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*
+
+**Definhamento Horrendo de Abi-Dalzim** aparece em *Elemental Evil Player's Companion* (EEPC, 2015) e foi reimpresso em *Xanathar's Guide to Everything* (XGE, 2017). A biblioteca agora mantém duas fichas independentes: `supp-eepc-abidalzimshorridwilting` e `supp-xge-abidalzimshorridwilting`. Ambas preservam o texto mecânico (cubo de 9 m, salvaguarda de Constituição, 12d8 necrótico, imunidade de Constructos/Mortos-vivos e Desvantagem para plantas/elementais da água), mas exibem o livro correto. A chave de deduplicação usa a origem, portanto não funde as reimpressões.
+
+### XGE — magias de 8º círculo cotejadas
+
+- **Definhamento Horrendo de Abi-Dalzim:** 1 ação, 45 m, V/S/M (pedaço de esponja), cubo de 9 m; Con, 12d8 necrótico, metade em sucesso. Construtos e mortos-vivos não são afetados; plantas e elementais da água rolam com Desvantagem; plantas não mágicas comuns definham e morrem.
+- **Dragão Ilusório:** Mago; 1 ação, 36 m, S, Concentração até 1 minuto. Dragão sombrio Enorme, medo em salvaguarda de Sabedoria, movimento de 18 m como Ação Bônus, sopro em cone de 18 m (7d6 do tipo escolhido, salvaguarda de Inteligência), resistência completa à interação física, investigação para discernir a ilusão.
+- **Escuridão Enlouquecedora:** Bruxo/Mago; 1 ação, 45 m, V/M (gota de piche misturada com gota de mercúrio), Concentração até 10 minutos; esfera de escuridão de 18 m de raio que contorna esquinas, não atravessada por Visão no Escuro nem iluminada por luz não mágica ou magias até 8º; criaturas que começam o turno na área fazem teste de Sabedoria, 8d8 psíquico ou metade.
+- **Fortaleza Imponente:** Mago; 1 minuto, 1,6 km; V/S/M (diamante de 500 PO consumido), duração instantânea com estrutura de 7 dias; fortaleza de pedra em área quadrada de 36,6 m, quatro torres, muralhas, até quatro portas, torre de menagem de três andares, servos invisíveis, mobiliário/alimentos que viram pó ao sair; CA 15 e 30 PV por 2,5 cm para seções de pedra; permanência após conjurar no mesmo local semanalmente por um ano.
+
+Fontes consultadas: *Xanathar's Guide to Everything*, pp. 157 e 160–162; *Elemental Evil Player's Companion*, p. 15; D&D Beyond, fichas legadas de Abi-Dalzim, Dragão Ilusório e Escuridão Enlouquecedora.
+
+
+## D&D Beyond Drops — 14 fichas com revisão individual por publicação (2026)
+
+A varredura do catálogo encontrou 14 magias de Drops sem override individual. Todas receberam ficha própria em `withReviewed2025And2026SupplementMechanics`, mantendo a data da publicação e o conteúdo disponível em cada fonte.
+
+| Publicação | Magias cotejadas |
+|---|---|
+| Maio de 2026 | Buzzing Bee, Insidious Rhythm, Leomund's Lamentable Belaborment e Sticks to Snakes |
+| Junho de 2026 | Searing Orb e Tortoise Shell |
+| Setembro de 2026 | Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear |
+| Dezembro de 2026 | Bolster from Death, Chilling Fog e Conjure Vermin |
+| Maio + errata de agosto de 2026 | Astral Flood |
+
+### Pontos específicos registrados
+
+- **Buzzing Bee:** abelha espectral a até 0,9 m do alvo; Desvantagem em Percepção, Furtividade e salvaguardas de Constituição para manter Concentração; impede benefício da condição Invisível.
+- **Insidious Rhythm:** salvaguarda de Sabedoria, Desvantagem em testes de Inteligência e salvaguardas de Constituição para manter Concentração, com repetição ao final de cada turno e alvo adicional por espaço acima do 1º.
+- **Leomund's Lamentable Belaborment:** esfera de 3 m de raio; salvaguarda de Inteligência; Enfeitiçado, deslocamento 0, Cego/Surdo em relação a outras criaturas e discussão compulsiva; criaturas sem idioma compartilhado ou Inteligência abaixo de 3 passam automaticamente.
+- **Sticks to Snakes:** até quatro objetos, salvaguarda opcional de Carisma para quem segura o objeto, cobras aliadas, comando por Ação Bônus e retorno ao objeto quando chegam a 0 PV.
+- **Searing Orb:** ataque mágico à distância, 3d4 radiante em acerto, explosão mesmo em erro e teste de Constituição para Cego; dano aumenta 1d4 por espaço acima do 2º.
+- **Tortoise Shell:** +3 CA enquanto o alvo permanece no lugar; após mover-se por deslocamento, ação, Ação Bônus ou Reação, bônus cai para +1 até o início do próximo turno. Ficha ajustada à errata de agosto.
+- **Astral Flood:** cone de 9 m, escolha entre frio e radiante, 4d10 (e +1d10 por espaço); efeito secundário só em falha na salvaguarda de Destreza. O efeito Cego não ganha restrição extra de distância. Bruxo permanece na lista de classes após errata.
+- **Bolster from Death:** cadáver recente (até 1 minuto), 15 PV temporários, +4,5 m deslocamento, Vantagem em salvaguardas de Força/Destreza/Constituição e +2d6 necrótico uma vez por rodada; a magia termina quando perde os PV temporários.
+- **Chilling Fog:** Emanação de 6 m que acompanha o conjurador; criaturas escolhidas enxergam normalmente, demais veem a área como fortemente obscurecida; todas recebem Resistência a fogo; +3 m por espaço acima do 3º.
+- **Conjure Vermin:** enxame Grande, Meia Cobertura a até 1,5 m, movimento até 4,5 m, salvaguarda de Destreza, 3d10 perfurante e Envenenado em falha, uma vez por turno por criatura; +1d10 por espaço acima do 4º.
+- **Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear:** limites de uso, duração, itens afetados e gatilhos foram transcritos individualmente, sem herdar texto de outra magia de nome semelhante.
+
+### Pendência de origem EEPC/XGE
+
+Além da correção de Abi-Dalzim, a auditoria identificou 32 casos em que fichas com ID `supp-xge-` ainda recebem a origem EEPC na função de enriquecimento. Eles não serão corrigidos em lote por suposição: cada reimpressão precisa ser cotejada com os dois livros, e só então receber IDs separados quando os registros realmente existirem em ambas as fontes.
+
+Fontes de cotejo: páginas oficiais D&D Beyond Drops publicadas em maio, junho, setembro e dezembro de 2026; atualização oficial de agosto de 2026 para Astral Flood e Tortoise Shell.
+
+
+### Errata e componentes materiais conferidos
+
+- **Searing Orb:** material correto é limalhas metálicas e uma pitada de fósforo, não enxofre.
+- **Bolster from Death:** componente material de duas peças de prata, consumidas.
+- **Conjure Vermin:** gatilho de salvaguarda é quando uma criatura que você vê entra no espaço do enxame ou começa seu turno a até 1,5 m; cada criatura só é afetada uma vez por turno.
+
+
+## Separação estrutural das 43 reimpressões EEPC/XGE
+
+*Elemental Evil Player's Companion* publicou 43 magias elementais que foram posteriormente reimpressas em *Xanathar's Guide to Everything*. A biblioteca agora gera uma ficha por publicação para cada magia: `supp-eepc-<slug>` e `supp-xge-<slug>`. Os IDs XGE permanecem associados a *Xanathar's Guide to Everything (XGE)*; os registros paralelos usam *Elemental Evil Player's Companion (EEPC)*. Abi-Dalzim mantém a declaração EEPC explícita já existente, em vez de criar uma terceira ficha.
+
+**Limite importante:** a geração dos pares resolve a separação bibliográfica e impede que uma origem sobrescreva a outra; ela não declara que os textos das duas publicações são mecanicamente idênticos. A comparação individual dos 43 pares, incluindo diferenças de errata, componentes, classe e texto de regra, continua aberta e deve ocorrer por lotes.
+
+Fontes: [Elemental Evil Player's Companion — capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=12); [D&D Beyond — Xanathar's Guide to Everything, capítulo 3: Spells](https://www.dndbeyond.com/sources/dnd/xgte); [referência cruzada das 43 magias EEPC reimpressas em XGE](https://rpg.stackexchange.com/questions/137791/which-spells-are-hidden-in-adventures-and-other-sources/137794).
+
+
+## Cotejo individual EEPC/XGE — lote 1 (5 de 43)
+
+**Escopo:** cinco primeiras entradas alfabéticas do conjunto de reimpressões. A comparação distingue a primeira impressão EEPC (2015), a versão publicada em XGE (2017) e a atualização/errata posterior do EEPC (novembro de 2017). Não se fundem IDs nem livros.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-abidalzimshorridwilting` | `supp-xge-abidalzimshorridwilting` | **Diferença confirmada entre a primeira impressão EEPC e XGE:** 10d8 necrótico no PDF EEPC de 2015; 12d8 na versão XGE. O EEPC foi posteriormente atualizado para incorporar as revisões publicadas em XGE; a ficha EEPC da biblioteca deve representar a versão corrigida do próprio EEPC, mantendo a diferença histórica documentada. |
+| `supp-eepc-absorbelements` | `supp-xge-absorbelements` | **Sem diferença mecânica identificada no cotejo textual disponível:** reação ao receber dano ácido, frio, fogo, elétrico ou trovejante; Resistência até o início do próximo turno; primeiro acerto corpo a corpo no turno seguinte causa 1d6 adicional; +1d6 por círculo acima do 1º. |
+| `supp-eepc-aganazzarsscorcher` | `supp-xge-aganazzarsscorcher` | **Sem diferença mecânica identificada:** linha de 9 m × 1,5 m, teste de Destreza, 3d8 fogo e +1d8 por círculo acima do 2º. Componente material: escama de dragão vermelho. |
+| `supp-eepc-beastbond` | `supp-xge-beastbond` | **Sem diferença mecânica identificada:** vínculo com besta amigável ou enfeitiçada; falha se Inteligência 4 ou superior; vínculo ativo com linha de visão; comunicação telepática simples e Vantagem da besta contra criaturas a até 1,5 m do conjurador que ele possa ver. |
+| `supp-eepc-bonesoftheearth` | `supp-xge-bonesoftheearth` | **Sem diferença mecânica identificada:** até seis pilares, 1,5 m de diâmetro e até 9 m de altura; CA 5 e 30 PV; escombros em raio de 3 m; teste de Destreza para ser erguido; 6d6 contundente e Contido se o pilar for bloqueado; escape por teste de Força ou Destreza; +2 pilares por círculo acima do 6º. |
+
+### Correções de registro e cautelas deste lote
+
+- Os dez registros correspondentes (cinco IDs EEPC e cinco IDs XGE) permanecem separados por livro; nenhum ID foi renomeado ou eliminado.
+- A diferença de Abi-Dalzim não deve ser apagada: a ficha EEPC atualizada e a primeira impressão de 2015 são estados editoriais distintos. A ficha do catálogo EEPC deve refletir a atualização oficial de 2017, enquanto o histórico registra o valor original de 10d8.
+- Para os outros quatro pares, “sem diferença mecânica identificada” não significa identidade tipográfica absoluta. A comparação de listas de classe, grafia, pontuação e erratas permanece vinculada à revisão de cada par.
+- A evidência consultada confirma que XGE refinou magias originalmente publicadas no EEPC e que o EEPC recebeu atualização para refletir essas mudanças. A cópia de 2015 não deve ser tratada como a versão corrigida de 2017.
+
+**Progresso do cotejo individual:** 5/43 pares examinados neste lote; 38 pares restantes. Este lote não conclui a auditoria geral dos suplementos.
+
+Fontes do lote: [EEPC, primeira impressão, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf#page=15); [EEPC, PDF oficial hospedado pela Wizards](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf); [XGE, texto das magias reimpressas](https://dungeon.pisaucer.com/books/expansion/Xanathars%20Guide%20To%20Everything.pdf#page=151); [referência à atualização de novembro de 2017 do EEPC](https://www.dndbeyond.com/forums/dungeons-dragons-discussion/d-d-organized-play/20201-interaction-between-elemental-evil-spells).
+
+
+## Cotejo individual EEPC/XGE — lote 2 (10 de 43)
+
+**Escopo:** os cinco pares seguintes em ordem alfabética. Foram comparadas a primeira impressão de *Elemental Evil Player's Companion* (EEPC, março de 2015), a versão de *Xanathar's Guide to Everything* (XGE, 2017) e a cópia de EEPC identificada como atualizada em novembro de 2017. A cópia atualizada consultada é um espelho de terceiros; por isso, os resultados que dependem dela ficam identificados como cotejo dessa edição atualizada, não como consulta direta ao arquivo original da Wizards.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-catapult` | `supp-xge-catapult` | **Diferença de primeira impressão corrigida na atualização do EEPC:** o EEPC de 2015 traz alcance de 150 pés; XGE e o EEPC atualizado em novembro de 2017 trazem 60 pés. A trajetória máxima continua em 90 pés, o objeto pesa de 1 a 5 libras e o impacto causa 3d8 contundente ao objeto e ao que ele atinge. O registro ativo permanece com alcance de 18 m, correspondente a 60 pés; o aumento de peso e dano por círculo superior é preservado. |
+| `supp-eepc-createbonfire` | `supp-xge-createbonfire` | **Diferença de primeira impressão corrigida na atualização do EEPC:** o texto de 2015 não inclui a regra de que a fogueira incendeia objetos inflamáveis na área que não estejam sendo vestidos ou carregados. XGE inclui essa regra e o EEPC atualizado em novembro de 2017 também a apresenta. A ficha ativa mantém a ignição de objetos inflamáveis, além dos testes de Destreza e da progressão do dano nos níveis de personagem 5, 11 e 17. |
+| `supp-eepc-controlflames` | `supp-xge-controlflames` | **Sem diferença mecânica identificada:** chama não mágica que caiba em cubo de 5 pés; opções de ampliar, apagar, alterar a área de luz ou a cor, e criar formas animadas; alterações de luz e formas duram 1 hora; até três efeitos não instantâneos podem permanecer ativos. A redação do limite de três efeitos foi normalizada no texto atualizado, sem alteração de regra. |
+| `supp-eepc-controlwinds` | `supp-xge-controlwinds` | **Diferença de redação mecânica na primeira impressão, corrigida no EEPC atualizado:** em Rajadas, o EEPC de 2015 aplica Desvantagem a ataques à distância que atravessem o vento ou sejam feitos contra alvos dentro do cubo. XGE usa a formulação “entrem no cubo, saiam dele ou passem através dele”; o EEPC atualizado em novembro de 2017 adota essa mesma formulação. A regra de Corrente Descendente permanece separada: ataques que atravessem o cubo ou sejam feitos contra alvos dentro dele têm Desvantagem, e criaturas voadoras podem cair após falha na salvaguarda de Força. Corrente Ascendente reduz pela metade o dano de quedas no cubo e aumenta saltos verticais em 10 pés. |
+| `supp-eepc-dustdevil` | `supp-xge-dustdevil` | **Diferença terminológica corrigida na atualização do EEPC:** a primeira impressão EEPC usa “small gravel”; XGE e o EEPC atualizado usam “light gravel”. Não muda dano, empurrão, movimento do redemoinho nem área da nuvem. O texto português ativo foi ajustado para “cascalho leve”, sem alterar a mecânica. |
+
+### Correções e estado dos registros
+
+- Os cinco pares mantêm dez IDs independentes. A rotina de separação preserva `supp-eepc-*` como EEPC e `supp-xge-*` como XGE; nenhum registro foi fundido ou removido.
+- A ficha ativa de Catapulta já usa alcance de 18 m (60 pés), refletindo XGE/EEPC atualizado, não o valor de 150 pés da primeira impressão de 2015.
+- Criar Fogueira já inclui a ignição de objetos inflamáveis na versão ativa.
+- Controlar Ventos teve a descrição de Rajadas e Corrente Descendente separada com a redação correta de cada efeito.
+- Demônio da Poeira foi ajustado para “cascalho leve”, conforme XGE e EEPC atualizado.
+- As classes e os componentes não apresentaram divergências adicionais que justificassem alterar os registros neste lote. As listas de classe foram cotejadas com as listas do EEPC e mantidas separadas da nota de disponibilidade posterior de Artífice.
+
+**Progresso do cotejo individual:** 10/43 pares examinados; 33 pares restantes. A auditoria geral dos suplementos continua aberta.
+
+Fontes do lote: [EEPC, primeira impressão de 2015, capítulo de magias](https://orc-news.ru/PDF/Elemental_Evil_Players_Companion.pdf); [EEPC, exemplar identificado como atualizado em novembro de 2017 (espelho)](https://anyflip.com/oqhx/sjea/basic); [XGE, capítulo de magias, páginas do texto consultado](https://anyflip.com/khwsh/xvok/basic/151-195); [Catapult — D&D Beyond](https://www.dndbeyond.com/spells/2372-catapult); [Create Bonfire — D&D Beyond](https://www.dndbeyond.com/spells/2373-create-bonfire); [Control Flames — D&D Beyond](https://www.dndbeyond.com/spells/2374-control-flames); [Control Winds — D&D Beyond](https://www.dndbeyond.com/spells/2375-control-winds); [Dust Devil — D&D Beyond](https://www.dndbeyond.com/spells/2376-dust-devil).
+
+
+## Cotejo individual EEPC/XGE — lote 3 (15 de 43)
+
+**Escopo:** os cinco pares seguintes em ordem alfabética. Foram cotejados o EEPC de primeira impressão (2015), o texto de XGE (2017) e a errata oficial de *Princes of the Apocalypse* v1.5 (2017), que corrige o texto das magias do apêndice de EEPC e identifica quais ajustes entraram em impressão posterior ou ficaram marcados para impressão futura.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-earthbind` | `supp-xge-earthbind` | **Correção de errata incorporada em XGE:** a primeira impressão EEPC termina com “desce a 60 pés por rodada”; a errata oficial altera para “desce com segurança a 60 pés por rodada” (marcada para impressão futura). XGE usa “safely descends”. Sem outra diferença mecânica identificada. |
+| `supp-eepc-earthtremor` | `supp-xge-earthtremor` | **Correção de errata incorporada em XGE:** EEPC de primeira impressão usa alcance “Pessoal (raio de 10 pés)” e não informa tempo para limpar o terreno. A errata altera o alcance para 10 pés e acrescenta que cada trecho de 5 pés de diâmetro exige pelo menos 1 minuto para ser limpo (impressão futura). XGE apresenta alcance de 10 pés e a mesma regra de limpeza. A ficha também foi corrigida: o teste bem-sucedido não causa dano; os 1d6 e a condição Caído ocorrem apenas em falha. |
+| `supp-eepc-elementalbane` | `supp-xge-elementalbane` | **Sem diferença mecânica identificada:** escolha de ácido, frio, fogo, elétrico ou trovejante; salvaguarda de Constituição; +2d6 do tipo escolhido na primeira vez em cada turno que o alvo recebe esse dano; o alvo perde a Resistência correspondente. Em espaços de 5º círculo ou superior, cada nível acima do 4º permite escolher mais um alvo, mantendo-os a até 30 pés uns dos outros. |
+| `supp-eepc-eruptingearth` | `supp-xge-eruptingearth` | **Erro de escalonamento corrigido por errata:** a primeira impressão EEPC diz, incorretamente, que espaços de 3º círculo ou superior aumentam o dano por nível acima do 2º. A errata oficial muda 3º para 4º e 2º para 3º (correção indicada para a 5ª impressão). XGE traz a forma corrigida: o dano aumenta com espaços de 4º círculo ou superior, em +1d12 por nível acima do 3º. O registro ativo já usa a progressão corrigida. |
+| `supp-eepc-flamearrows` | `supp-xge-flamearrows` | **Sem diferença mecânica identificada:** até 12 flechas ou virotes de uma aljava recebem o efeito; cada munição causa +1d6 de fogo quando acerta e perde a magia ao acertar ou errar; a magia termina quando 12 munições são retiradas ou a duração acaba. Concentração até 1 hora. A partir de espaços de 4º círculo, afeta mais duas munições por nível acima do 3º. |
+
+### Correções e estado dos registros
+
+- Os dez registros continuam separados em cinco IDs EEPC e cinco IDs XGE. Nenhuma publicação foi fundida ou removida.
+- Earthbind e Earth Tremor foram cotejadas com a errata oficial do suplemento de origem; XGE já apresenta as redações corrigidas.
+- Earth Tremor tinha um erro na ficha: o campo de dano indicava metade do dano em sucesso, mas a magia só causa 1d6 e deixa Caído em falha. O campo e a descrição foram corrigidos. A regra de terreno difícil e o tempo de limpeza permanecem individualizados.
+- Erupting Earth já utiliza no registro ativo a progressão corrigida de 4º círculo em diante; a redação incorreta da primeira impressão ficou preservada no histórico desta auditoria.
+- Elemental Bane e Flame Arrows não apresentaram diferenças adicionais de regra, componente, duração ou progressão entre os textos cotejados.
+- As listas de classe correspondentes foram verificadas separadamente; não foi identificada divergência de classes nestes cinco pares.
+
+**Progresso do cotejo individual:** 15/43 pares examinados; 28 pares restantes. A auditoria dos suplementos continua aberta.
+
+Fontes do lote: [EEPC, PDF oficial da primeira impressão de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [Princes of the Apocalypse Errata v1.5 (2017), apêndice B](https://media.wizards.com/2016/downloads/DND/PotA-Errata.pdf); [Earthbind — D&D Beyond](https://www.dndbeyond.com/spells/2377-earthbind); [Earth Tremor — D&D Beyond](https://www.dndbeyond.com/spells/2378-earth-tremor); [Elemental Bane — D&D Beyond](https://www.dndbeyond.com/spells/2379-elemental-bane); [Erupting Earth — D&D Beyond](https://www.dndbeyond.com/spells/2380-erupting-earth); [Flame Arrows — D&D Beyond](https://www.dndbeyond.com/spells/2381-flame-arrows); [Xanathar's Guide to Everything — Sage Advice & Errata](https://www.dndbeyond.com/sources/dnd/sae/xanathars-guide-to-everything).
+
+
+## Cotejo individual EEPC/XGE — lote 4 (20 de 43)
+
+**Escopo:** cinco pares consecutivos, cotejados entre o texto do *Elemental Evil Player's Companion* (EEPC, impressão de 2015) e a versão publicada em *Xanathar's Guide to Everything* (XGE, 2017). Os registros permanecem separados por ID e fonte; a comparação não presume que uma reimpressão seja idêntica à versão original.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-frostbite` | `supp-xge-frostbite` | **Sem diferença mecânica identificada:** teste de Constituição; 1d6 de frio e Desvantagem no próximo ataque com arma do alvo antes do fim do próximo turno em falha; progressão para 2d6, 3d6 e 4d6 nos níveis de personagem 5, 11 e 17. |
+| `supp-eepc-gust` | `supp-xge-gust` | **Sem diferença mecânica identificada:** escolha entre empurrar uma criatura Média ou menor até 1,5 m após falha em teste de Força; mover um objeto não segurado nem carregado de até 2,3 kg por até 3 m sem força para causar dano; ou criar um efeito sensorial inofensivo com o ar. |
+| `supp-eepc-iceknife` | `supp-xge-iceknife` | **Redação ajustada, valores mecânicos preservados:** ataque mágico à distância, 1d10 perfurante no acerto e explosão que causa 2d6 de frio com teste de Destreza, metade em sucesso; +1d6 de frio por nível do espaço acima do 1º. EEPC descreve a área como criaturas a até 1,5 m do ponto da explosão; XGE usa “o alvo e cada criatura a até 1,5 m dele”. A redação da área e do componente material foi mantida por publicação: EEPC usa “gota de água ou pedaço de gelo” e localiza o raio no ponto da explosão; XGE acrescenta “um” antes de “pedaço de gelo” e usa “o alvo” na redação da área. |
+| `supp-eepc-immolation` | `supp-xge-immolation` | **Diferença mecânica confirmada:** EEPC usa 7d6 de dano inicial e 3d6 no fim dos turnos em que o alvo falhar; XGE eleva esses valores para 8d6 e 4d6. Também muda a formulação do gatilho de transformação em cinzas: EEPC diz que o dano reduzir o alvo a 0 PV; XGE diz que o dano matar o alvo. As duas fichas mantêm o teste de Destreza inicial, a metade do dano em sucesso, a repetição do teste ao fim dos turnos enquanto queima e a concentração de até 1 minuto. |
+| `supp-eepc-investitureofflame` | `supp-xge-investitureofflame` | **Sem diferença mecânica identificada:** imunidade a fogo, Resistência a frio, 1d10 de fogo para criatura que entre a até 1,5 m pela primeira vez no turno ou termine o turno ali; ação para criar linha de fogo de 4,5 m por 1,5 m, com 4d8 de fogo e teste de Destreza para metade. Concentração até 10 minutos. |
+
+### Classes e integridade das fichas
+
+- **Mordida Gélida:** Druida, Feiticeiro, Bruxo e Mago.
+- **Rajada:** Druida, Feiticeiro e Mago.
+- **Faca de Gelo:** Druida, Feiticeiro e Mago.
+- **Imolação:** Feiticeiro e Mago.
+- **Investidura das Chamas:** Druida, Feiticeiro, Bruxo e Mago.
+
+As listas de classes do catálogo foram conferidas com as listas de magias de EEPC e com os registros atuais do XGE. Não foram acrescentadas classes de suplementos posteriores às listas originais destas publicações.
+
+### Correções aplicadas
+
+- Os cinco registros `supp-xge-` agora identificam XGE como fonte, e as cópias `supp-eepc-` identificam EEPC.
+- Imolação recebeu regras específicas por publicação: 7d6/3d6 em EEPC e 8d6/4d6 em XGE. O gatilho de cinzas também foi diferenciado conforme cada texto.
+- Faca de Gelo preserva a redação da área da explosão em cada edição: o ponto da explosão em EEPC e o alvo na formulação XGE.
+- Os outros três pares mantêm mecânica equivalente, mas seguem com IDs e fontes independentes.
+- A lista de 43 reimpressões permanece aberta; este lote conclui somente os pares 16 a 20.
+
+**Progresso do cotejo individual:** 20/43 pares examinados; 23 pares restantes. A auditoria dos suplementos continua aberta.
+
+Fontes do lote: [EEPC — PDF oficial de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [lista de reimpressões EEPC/XGE e observação de limitação de fonte única no D&D Beyond](https://www.dndbeyond.com/forums/d-d-beyond-general/bugs-support/20755-spells-from-eepg-reprinted-in-xgte-have-wrong-page); [comparação das alterações de XGE, incluindo Imolação e Faca de Gelo](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/9090-ee-spells-that-are-updated-in-xanathars); [Mordida Gélida — D&D Beyond](https://www.dndbeyond.com/spells/2382-frostbite); [Rajada — D&D Beyond](https://www.dndbeyond.com/spells/2383-gust); [Faca de Gelo — D&D Beyond](https://www.dndbeyond.com/spells/2384-ice-knife); [Imolação — D&D Beyond](https://www.dndbeyond.com/spells/2385-immolation); [Investidura das Chamas — D&D Beyond](https://www.dndbeyond.com/spells/2386-investiture-of-flame).
+
 ## Auditoria mecânica — variantes 2014 de 8º círculo e suplementos (11 de dezembro de 2026)
 Este lote é exclusivamente D&D 5e 2014. Não altera nem reclassifica as revisões PHB 2024 integradas pela PR #34.
 
@@ -2297,3 +2576,8 @@ O identificador legado de Definhamento Horrendo permanece com o prefixo históri
 Foram adicionadas verificações estáticas para os três registros 2014 revisados, o componente material de Escuridão Enlouquecedora, os seis IDs suplementares, a correção de fonte EEPC e as listas de acesso Dunamancy. O build Android e a execução completa do workflow precisam ser confirmados no head da PR.
 
 Este lote não declara concluída a auditoria de todas as variantes 2014 de 8º círculo nem de todos os suplementos. A próxima etapa continua por lotes e por fonte, mantendo as versões 2014 e 2024 isoladas.
+
+
+## Integração candidata v2.00 — 11 de dezembro de 2026
+
+Os lotes de 8º círculo 2014 e 9º círculo 2014/suplementos foram reconciliados com a base atual, mantendo as distinções de edição e publicação. As 43 entradas EEPC e as 43 reimpressões XGE permanecem como registros bibliográficos independentes; o cotejo de suas regras, componentes, classes e erratas continua explicitamente pendente. A versão candidata Android é v2.00 / versionCode 101; aguardar CI completa antes de declarar release validada.
