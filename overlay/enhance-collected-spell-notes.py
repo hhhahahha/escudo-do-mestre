@@ -35,6 +35,7 @@ new_formatter = '''private fun formatCollectedSpellText(spell: LibrarySpell, edi
     spell.statBlock?.takeIf { it.isNotBlank() }?.let { add("Bloco de estatísticas\\n" + it) }
     spell.higherLevels?.takeIf { it.isNotBlank() }?.let { add("Em níveis superiores\\n" + it) }
 }.joinToString("\\n\\n")
+'''
 
 start_anchor = "private fun formatCollectedSpellText("
 end_anchor = "\\n\\nprivate fun NoteBox.withCollectedSpell"
