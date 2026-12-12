@@ -2,8 +2,8 @@
 
 **Data da atualização mais recente:** 12 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão anterior validada em CI:** EDM2.0 v2.07 / versionCode 108, workflow #1310.  
-**Lote atual preparado:** EDM2.0 v2.08 / versionCode 109; CI do novo head pendente.  
+**Última versão candidata:** EDM2.0 v2.11 / versionCode 112; CI do novo head pendente.  
+**Lotes alfabéticos recentes:** lotes 5 e 6 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
 
 ## 1. Contagem após as alterações
@@ -2653,3 +2653,28 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Faithful Hound 2014](https://www.dndbeyond.com/spells/2092-faithful-hound); [Magnificent Mansion 2014](https://www.dndbeyond.com/spells/2179-magnificent-mansion); [Move Earth 2014](https://www.dndbeyond.com/spells/2198-move-earth); [Faithful Hound 2024](https://www.dndbeyond.com/spells/2619110-mordenkainens-faithful-hound); [Magnificent Mansion 2024](https://www.dndbeyond.com/spells/2619112-mordenkainens-magnificent-mansion); [Move Earth 2024](https://www.dndbeyond.com/spells/2619120-move-earth).
 
 **Estado:** alterações de código e assertions registradas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
+
+## Auditoria mecânica — lote alfabético 6 (12 de dezembro de 2026)
+
+**Escopo:** cinco magias após *Mover Terra*, com as fichas 2014 e 2024 tratadas separadamente.
+
+| Magia | Revisão registrada |
+|---|---|
+| Indetectável (*Nondetection*) | Corrigidos os alvos válidos e o limite de tamanho: criatura voluntária, lugar ou objeto de até 10 pés em qualquer dimensão. Componentes consumidos mantidos distintos: 25 PO em 2014 e 25+ PO em 2024. |
+| Aura Mágica de Nystul (*Nystul's Magic Aura*) | Completados Aura Falsa e Máscara. 2014 também mascara tendência; 2024 limita Máscara ao tipo de criatura e exige criatura voluntária, além de excluir objetos vestidos ou carregados. Mantida a permanência após conjuração diária por 30 dias. |
+| Esfera Congelante de Otiluke (*Otiluke's Freezing Sphere*) | Corrigido o efeito sobre água, a condição Contido para criaturas nadando na superfície congelada, o globo retido/arremessado e a progressão de dano. Removida a regra incorreta que congelava criaturas reduzidas a 0 PV. |
+| Esfera Resiliente de Otiluke (*Otiluke's Resilient Sphere*) | Completadas barreira, proteção contra dano, imunidade da esfera, movimento por criatura interna ou externa e destruição por Desintegrar. 2014 permanece Evocação/Mago/Concentração; 2024 é Abjuração/Clérigo, Paladino e Mago, com duração de 1 minuto sem Concentração. |
+| Dança Irresistível de Otto (*Otto's Irresistible Dance*) | 2014: sem teste inicial, imunidade para criaturas imunes a Enfeitiçado e teste de Sabedoria usando ação para encerrar. 2024: teste inicial, sucesso causa dança breve, falha aplica Enfeitiçado; ação para repetir o teste em turnos posteriores e duração sem Concentração. |
+
+### Proteção automatizada e validação
+
+- [x] Criados overrides individuais para os dez registros 2014/2024.
+- [x] Preservadas diferenças mecânicas entre edições.
+- [x] Adicionadas assertions de CI para alvos de Nondetection, efeitos de Nystul, globo de Freezing Sphere, duração/classes de Resilient Sphere e testes de Otto.
+- [x] Atualizada a versão candidata para EDM2.0 v2.11 / versionCode 112.
+- [ ] Executar CI Android completa da branch, incluindo auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Nondetection 2014](https://www.dndbeyond.com/spells/2199-nondetection); [Nondetection 2024](https://www.dndbeyond.com/spells/2619122-nondetection); [Nystul's Magic Aura 2024](https://www.dndbeyond.com/spells/2619124-nystuls-magic-aura); [Otiluke's Freezing Sphere 2024](https://www.dndbeyond.com/spells/2619126-otilukes-freezing-sphere); [Otiluke's Resilient Sphere 2014](https://www.dndbeyond.com/spells/2230-resilient-sphere); [Otiluke's Resilient Sphere 2024](https://www.dndbeyond.com/spells/2619128-otilukes-resilient-sphere); [Otto's Irresistible Dance 2014](https://www.dndbeyond.com/spells/2160-ottos-irresistible-dance); [Otto's Irresistible Dance 2024](https://www.dndbeyond.com/spells/2619130-ottos-irresistible-dance).
+
+**Estado:** alterações preparadas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
