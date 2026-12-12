@@ -1,0 +1,13 @@
+EDM2.0 v2.04
+
+Auditoria individual — Passos Longos / Longstrider (2014 e 2024):
+- Conferidos separadamente os registros de ambas as edições com as respectivas regras oficiais.
+- Corrigida a lista de classes 2014 para incluir Bardo e Artífice (acesso do Artífice pela lista oficial de classe publicada posteriormente).
+- Adicionada à ficha 2014 a progressão: um alvo adicional por nível do espaço acima do 1º.
+- Simplificada a descrição 2014 para refletir diretamente o efeito de aumentar o deslocamento em 3 m.
+- Confirmados na versão 2024 os mesmos parâmetros fundamentais e sua própria regra de espaço superior; nenhuma correção mecânica foi necessária nessa ficha.
+- Confirmados 1º círculo, Transmutação, 1 ação, toque, V/S/M (pitada de terra), duração de 1 hora sem Concentração e sem Ritual.
+- Confirmada a ausência de salvaguarda, ataque, dano e condições.
+- Adicionadas validações CI para as classes e a progressão das duas versões.
+
+Versão Android: versionCode 105 / versionName 2.04.

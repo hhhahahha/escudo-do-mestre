@@ -1540,13 +1540,17 @@ jobs:
           grep -Fq 'a até 9 m' "$SPELLS" || { echo "::error::Critério de familiaridade de Localizar Objeto ausente"; exit 1; }
           grep -Fq 'qualquer espessura de chumbo' "$SPELLS" || { echo "::error::Bloqueio por chumbo de Localizar Objeto ausente"; exit 1; }
           grep -Fq 'mesmo uma folha fina' "$SPELLS" || { echo "::error::Detalhe específico de chumbo da versão 2014 ausente"; exit 1; }
+          grep -Fq '"5e-passo-longo" to "Artífice, Bardo, Druida, Patrulheiro, Mago"' "$SPELLS" || { echo "::error::Classes de Passos Longos 2014 incompletas"; exit 1; }
+          grep -Fq 'up="Ao conjurar esta magia usando um espaço de 2º círculo ou superior, você pode escolher uma criatura adicional por nível do espaço acima do 1º."' "$SPELLS" || { echo "::error::Progressão de Passos Longos 2014 ausente"; exit 1; }
+          grep -Fq 's("55-passo-longo","Passos Largos",1,"Transmutação","1 ação","Toque","V, S, M (pitada de terra)","1 hora","Bardo, Druida, Patrulheiro, Mago",' "$SPELLS" || { echo "::error::Ficha 2024 de Passos Longos incompleta"; exit 1; }
+          grep -Fq 'Você pode escolher uma criatura adicional por nível do espaço acima do 1º.' "$SPELLS" || { echo "::error::Progressão de Passos Longos 2024 ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 104' "$GRADLE" || {
-            echo "::error::versionCode 104 nao encontrado."
+          grep -Fq 'versionCode = 105' "$GRADLE" || {
+            echo "::error::versionCode 105 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.03"' "$GRADLE" || {
-            echo "::error::versionName 2.03 nao encontrado."
+          grep -Fq 'versionName = "2.04"' "$GRADLE" || {
+            echo "::error::versionName 2.04 nao encontrado."
             exit 1
           }
 
@@ -1640,7 +1644,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.03 concluida."
+          echo "Auditoria EDM2.0 v2.04 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1695,18 +1699,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.03.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.04.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.03
+          name: EDM2.0-APK-v2.04
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.03
-          path: EDM2.0-PROJETO-FONTE-v2.03.zip
+          name: EDM2.0-PROJETO-FONTE-v2.04
+          path: EDM2.0-PROJETO-FONTE-v2.04.zip
           if-no-files-found: error

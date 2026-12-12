@@ -163,3 +163,12 @@ A auditoria integral dos pares de reimpressões EEPC/XGE e dos suplementos ainda
 - Confirmadas as regras da versão 2024 e mantidas as duas edições como registros independentes.
 - Confirmados nível, escola, conjuração, alcance, componentes, duração e limite de detecção de 300 m; não há salvaguarda, dano, condições ou progressão por nível de espaço.
 - Adicionadas assertions CI para as duas fichas.
+
+## 12 de dezembro de 2026 — EDM2.0 v2.04: auditoria de Passos Longos
+
+- Revisadas individualmente as versões 2014 e 2024.
+- Corrigida a lista 2014 para incluir Bardo e Artífice, conforme as listas de classe aplicáveis.
+- Adicionada à versão 2014 a progressão de um alvo adicional por nível do espaço acima do 1º.
+- Simplificada a descrição mecânica de 2014; a ficha 2024 permaneceu sem alterações mecânicas.
+- Confirmados nível, escola, conjuração, alcance, componentes, duração sem Concentração e efeito de aumento de deslocamento em ambas as edições.
+- Adicionadas assertions CI para impedir regressões nas classes e na progressão de alvos.
