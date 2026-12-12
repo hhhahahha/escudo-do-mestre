@@ -1,0 +1,12 @@
+EDM2.0 v2.02
+
+Auditoria individual — Localizar Animais ou Plantas (2014 e 2024):
+- Conferidos separadamente os dois registros com as referências oficiais de cada edição.
+- Restaurada na ficha 2014 a formulação própria sobre concentrar-se na voz da natureza ao redor.
+- Mantida em 2014 a seleção de um tipo específico de Besta ou planta, sem importar a distinção terminológica introduzida em 2024.
+- Preservada em 2024 a distinção explícita entre Besta, criatura do tipo Planta e planta não mágica.
+- Confirmados círculo 2, Adivinhação, conjuração por ação ou ritual, alcance Pessoal, componentes materiais de pelo de cão de caça, duração Instantânea, classes Bardo/Druida/Patrulheiro e detecção do exemplar mais próximo em até 8 km.
+- Confirmada a ausência de teste de resistência, ataque, dano e progressão por espaço superior.
+- Adicionadas validações CI para proteger as duas entradas e a separação entre edições.
+
+Versão Android: versionCode 103 / versionName 2.02.

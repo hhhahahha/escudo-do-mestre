@@ -146,3 +146,11 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - CI passa a validar as novas entradas, a versão Android 2.01 e os artefatos correspondentes.
 
 A auditoria integral dos pares de reimpressões EEPC/XGE e dos suplementos ainda não está concluída. Esta versão consolida somente o conteúdo já revisado e identificado.
+
+## 12 de dezembro de 2026 — EDM2.0 v2.02: auditoria de Localizar Animais ou Plantas
+
+- Revisadas individualmente as versões 2014 e 2024, preservando as diferenças de redação e escopo.
+- Restaurada na ficha 2014 a regra de concentrar-se na voz da natureza ao redor; a ficha 2024 mantém a distinção entre Besta, criatura Planta e planta não mágica.
+- Confirmados nível, escola, conjuração, alcance, componentes, duração, classes e raio de detecção de ambas as versões.
+- Confirmada a ausência de salvaguarda, ataque, dano e progressão por nível de espaço.
+- Assertions CI adicionadas para impedir regressão ou mistura entre as duas edições.

@@ -1530,13 +1530,17 @@ jobs:
           grep -Fq 'Emanação de 3 m centrada em você' "$SPELLS" || { echo "::error::Área de Pequeno Refúgio 2024 incorreta"; exit 1; }
           grep -Fq 'Esta versão não inclui a regra de incendiar objetos inflamáveis' "$SPELLS" || { echo "::error::Relâmpago 2024 ainda contém regra de ignição"; exit 1; }
           grep -Fq 'O dano aumenta em 1d6 por nível do espaço acima do 3º' "$SPELLS" || { echo "::error::Progressão de Relâmpago auditada ausente"; exit 1; }
+          grep -Fq 's("5e-localizar-animais-plantas","Localizar Animais ou Plantas",2,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (um pouco de pelo de cão de caça)","Instantânea","Bardo, Druida, Patrulheiro",' "$SPELLS" || { echo "::error::Ficha de Localizar Animais ou Plantas 2014 incompleta"; exit 1; }
+          grep -Fq 'Concentrando-se na voz da natureza ao seu redor' "$SPELLS" || { echo "::error::Regra original de Localizar Animais ou Plantas 2014 ausente"; exit 1; }
+          grep -Fq 's("55-localizar-animais-plantas","Localizar Animais ou Plantas",2,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (pelo de cão de caça)","Instantânea","Bardo, Druida, Patrulheiro",' "$SPELLS" || { echo "::error::Ficha de Localizar Animais ou Plantas 2024 incompleta"; exit 1; }
+          grep -Fq 'Descreva ou nomeie uma espécie específica de Besta, criatura Planta ou planta não mágica.' "$SPELLS" || { echo "::error::Distinção mecânica da versão 2024 ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 102' "$GRADLE" || {
-            echo "::error::versionCode 102 nao encontrado."
+          grep -Fq 'versionCode = 103' "$GRADLE" || {
+            echo "::error::versionCode 103 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.01"' "$GRADLE" || {
-            echo "::error::versionName 2.01 nao encontrado."
+          grep -Fq 'versionName = "2.02"' "$GRADLE" || {
+            echo "::error::versionName 2.02 nao encontrado."
             exit 1
           }
 
@@ -1630,7 +1634,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.01 concluida."
+          echo "Auditoria EDM2.0 v2.02 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1685,18 +1689,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.01.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.02.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.01
+          name: EDM2.0-APK-v2.02
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.01
-          path: EDM2.0-PROJETO-FONTE-v2.01.zip
+          name: EDM2.0-PROJETO-FONTE-v2.02
+          path: EDM2.0-PROJETO-FONTE-v2.02.zip
           if-no-files-found: error
