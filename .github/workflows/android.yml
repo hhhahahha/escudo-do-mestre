@@ -1534,13 +1534,19 @@ jobs:
           grep -Fq 'Concentrando-se na voz da natureza ao seu redor' "$SPELLS" || { echo "::error::Regra original de Localizar Animais ou Plantas 2014 ausente"; exit 1; }
           grep -Fq 's("55-localizar-animais-plantas","Localizar Animais ou Plantas",2,"Adivinhação","1 ação ou ritual","Pessoal","V, S, M (pelo de cão de caça)","Instantânea","Bardo, Druida, Patrulheiro",' "$SPELLS" || { echo "::error::Ficha de Localizar Animais ou Plantas 2024 incompleta"; exit 1; }
           grep -Fq 'Descreva ou nomeie uma espécie específica de Besta, criatura Planta ou planta não mágica.' "$SPELLS" || { echo "::error::Distinção mecânica da versão 2024 ausente"; exit 1; }
+          grep -Fq 's("5e-localizar-objeto","Localizar Objeto",2,"Adivinhação","1 ação","Pessoal","V, S, M (galho bifurcado)","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago",' "$SPELLS" || { echo "::error::Ficha 2014 de Localizar Objeto ou lista de classes incompleta"; exit 1; }
+          grep -Fq 's("55-localizar-objeto","Localizar Objeto",2,"Adivinhação","1 ação","Pessoal","V, S, M (galho bifurcado)","Concentração, até 10 minutos","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago",' "$SPELLS" || { echo "::error::Ficha 2024 de Localizar Objeto ou lista de classes incompleta"; exit 1; }
+          grep -Fq 'Se o objeto estiver em movimento, você sabe a direção do movimento.' "$SPELLS" || { echo "::error::Direção de movimento ausente em Localizar Objeto"; exit 1; }
+          grep -Fq 'a até 9 m' "$SPELLS" || { echo "::error::Critério de familiaridade de Localizar Objeto ausente"; exit 1; }
+          grep -Fq 'qualquer espessura de chumbo' "$SPELLS" || { echo "::error::Bloqueio por chumbo de Localizar Objeto ausente"; exit 1; }
+          grep -Fq 'mesmo uma folha fina' "$SPELLS" || { echo "::error::Detalhe específico de chumbo da versão 2014 ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 103' "$GRADLE" || {
-            echo "::error::versionCode 103 nao encontrado."
+          grep -Fq 'versionCode = 104' "$GRADLE" || {
+            echo "::error::versionCode 104 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.02"' "$GRADLE" || {
-            echo "::error::versionName 2.02 nao encontrado."
+          grep -Fq 'versionName = "2.03"' "$GRADLE" || {
+            echo "::error::versionName 2.03 nao encontrado."
             exit 1
           }
 
@@ -1634,7 +1640,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.02 concluida."
+          echo "Auditoria EDM2.0 v2.03 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1689,18 +1695,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.02.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.03.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.02
+          name: EDM2.0-APK-v2.03
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.02
-          path: EDM2.0-PROJETO-FONTE-v2.02.zip
+          name: EDM2.0-PROJETO-FONTE-v2.03
+          path: EDM2.0-PROJETO-FONTE-v2.03.zip
           if-no-files-found: error

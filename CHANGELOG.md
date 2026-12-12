@@ -154,3 +154,12 @@ A auditoria integral dos pares de reimpressões EEPC/XGE e dos suplementos ainda
 - Confirmados nível, escola, conjuração, alcance, componentes, duração, classes e raio de detecção de ambas as versões.
 - Confirmada a ausência de salvaguarda, ataque, dano e progressão por nível de espaço.
 - Assertions CI adicionadas para impedir regressão ou mistura entre as duas edições.
+
+## 12 de dezembro de 2026 — EDM2.0 v2.03: auditoria de Localizar Objeto
+
+- Revisadas individualmente as versões 2014 e 2024.
+- Corrigida a ficha 2014 com a direção de movimento, o critério de familiaridade de 9 m e o bloqueio por qualquer espessura de chumbo no caminho direto.
+- Corrigida a lista principal de classes da versão 2014, incluindo Paladino.
+- Confirmadas as regras da versão 2024 e mantidas as duas edições como registros independentes.
+- Confirmados nível, escola, conjuração, alcance, componentes, duração e limite de detecção de 300 m; não há salvaguarda, dano, condições ou progressão por nível de espaço.
+- Adicionadas assertions CI para as duas fichas.
