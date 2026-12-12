@@ -328,3 +328,18 @@ Estado: CI Android em validação. Não declarar release publicada até concluir
 - Não foram encontrados arquivos temporários, backups, logs de debug, marcadores TODO/FIXME/XXX ou duplicatas binárias na fonte expandida.
 - Os recursos examinados estão referenciados; não foram apagados assets, layouts ou dados históricos que ainda têm função.
 - Corrigido o loop de incorporação das notas incrementais para incluir as versões v1.71, v1.72 e v1.73, já presentes em overlay/ mas anteriormente ignoradas.
+
+
+## Manutenção — limpeza geral, ronda 2 (12 de dezembro de 2026)
+
+- Removido do ZIP-base o workflow antigo android.yml da raiz; o workflow ativo em .github/workflows/android.yml permanece.
+- Removido o helper sem chamadas appendDiceTerm.
+- Removidos três Composables de textura sem consumidores (PaperGrungeOverlay, PaperCloudOverlay e PaperLeavesOverlay) e a estrutura PaperLeafMark.
+- Removidos três imports sem uso: StrokeCap, drawscope.rotate e android.view.Gravity em NoteWidgetConfigureActivity.
+- Removidas duas declarações de IDs XML sem referências (widget_note_root e widget_note_separator); as views do widget foram preservadas.
+- Removida a rotina redundante que repetia essa limpeza em cada build, pois o ZIP-base passou a manter a fonte limpa.
+- Corrigido o backup MainActivity.kt.orig, gerado automaticamente pelo patch: o script o elimina e a CI bloqueia arquivos .orig, .rej, .bak, ~ e .tmp.
+- ZIP-base: 949.229 → 944.329 bytes; 27 → 26 arquivos.
+- Projeto-fonte final: 28 arquivos, sem backups ou temporários.
+- Workflow #1480: auditoria estática, compilação Gradle, assinatura APK, verificação e empacotamento aprovados.
+- Sem alteração de versionCode/versionName; a limpeza não altera as funcionalidades da v2.17.
