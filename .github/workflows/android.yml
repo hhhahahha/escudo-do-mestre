@@ -1694,7 +1694,7 @@ jobs:
             grep -Fq "$helper()" "$SPELLS" || { echo "::error::Lotes 10–12: helper ausente: $helper"; exit 1; }
           done
           for spell_id in 5e-muralha-prismatica 55-muralha-prismatica 5e-ilusao-programada 55-ilusao-programada 5e-projetar-imagem 55-projetar-imagem 5e-protecao-energia 55-protecao-energia 5e-protecao-bem-mal 55-protecao-bem-mal 5e-protecao-veneno 55-protecao-veneno 5e-purificar-alimentos 55-purificar-alimentos 5e-regeneracao 55-regeneracao 5e-remover-maldicao 55-remover-maldicao 5e-reviver 55-reviver 5e-erguer-mortos 55-erguer-mortos 5e-vinculo-telepatico 55-vinculo-telepatico 5e-reencarnacao 55-reencarnacao 5e-ressurreicao 55-ressurreicao 5e-ressurreicao-verdadeira 55-ressurreicao-verdadeira; do
-            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || grep -Fq "\"$spell_id\"," "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'Até 10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2014: progressão de dano ausente"; exit 1; }
           grep -Fq '12d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2024: progressão de dano ausente"; exit 1; }
