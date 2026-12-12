@@ -1763,6 +1763,11 @@ jobs:
           grep -Fq 'findDiceExpressionAt(value, it)' "$MAIN" || { echo "::error::Toque não está ligado ao parser de dados"; exit 1; }
           grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
           grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
+          grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
+          grep -Fq 'label = "ATQ"' "$MAIN" || { echo "::error::Atalho de acerto ausente"; exit 1; }
+          grep -Fq 'onRollDamage = ::rollSpellDamage' "$MAIN" || { echo "::error::Bônus de dano não está ligado à ficha de magia"; exit 1; }
+          grep -Fq 'getSharedPreferences("edm_note_roll_shortcuts"' "$MAIN" || { echo "::error::Preferências dos atalhos não estão persistidas"; exit 1; }
+          grep -Fq 'DiceTrayDialog(onDismiss = { showQuickDiceTray = false })' "$MAIN" || { echo "::error::Atalho para a mesa de dados ausente"; exit 1; }
           grep -Fq 'title = spell.name' "$MAIN" || { echo "::error::Título da caixinha não recebe o nome da magia"; exit 1; }
           grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
