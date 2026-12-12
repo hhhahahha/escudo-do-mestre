@@ -1,5 +1,14 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.20 — rolagens rápidas nas notas (em validação)
+
+- Corrige a detecção de toque em expressões de dados, exigindo que o toque atinja os caracteres da expressão.
+- Adiciona o atalho N.DANO para configurar bônus de dados nas rolagens do texto da nota, separado do dano das caixas de magia.
+- Permite excluir rolagens com d20 do bônus de dano das notas.
+- Adiciona histórico persistente por nota, com limpeza manual e confirmação.
+- Reúne quatro controles independentes em Configurações → Rolagens rápidas.
+- Versão candidata: versionCode 121 / versionName 2.20. CI e testes em dispositivo ainda em validação.
+
 ## EDM2.0 v2.00 — atualização da biblioteca de magias (11 de dezembro de 2026)
 
 - Integradas as revisões auditadas do 8º círculo 2014 e do 9º círculo 2014/suplementos.
