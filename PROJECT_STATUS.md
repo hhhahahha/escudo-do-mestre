@@ -3,15 +3,15 @@
 **Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base preparada:** EDM2.0 v2.09 / versionCode 110  
-**Último estado de CI confirmado:** v2.08, workflow #1313, concluído com sucesso.  
-**Atualização atual:** lote alfabético 4, aguardando execução da CI no novo commit.
+**Versão candidata preparada:** EDM2.0 v2.10 / versionCode 111  
+**Último estado de CI confirmado na main:** workflow #1315 concluído com sucesso no código v2.09; os artefatos foram nomeados incorretamente como v2.08. A correção de nomenclatura está na candidata v2.10.  
+**Atualização atual:** lote alfabético 5 na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI Android pendente.
 
 ## Situação atual
 
-A atualização candidata v2.09 amplia a auditoria mecânica com cinco magias em sequência alfabética: Chuva de Meteoros, Mente em Branco, Espinho Mental, Farpas Mentais e Ilusão Menor. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
+A candidata v2.10 amplia a auditoria mecânica com cinco magias após Ilusão Menor: Despistar, Modificar Memória, Cão Fiel de Mordenkainen, Mansão Magnífica de Mordenkainen e Mover Terra. Os registros 2014 e 2024 permanecem separados. A execução #1315 da main concluiu a compilação e a verificação de assinatura, mas publicou artefatos com o rótulo v2.08 embora o código fosse v2.09; o workflow da candidata corrige os nomes e exige v2.10 / versionCode 111. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
 
-A atualização inclui registros 2014 e 2024 ausentes, correções de componentes, classes, regras de bloqueio e efeitos de término, além de assertions de regressão no workflow Android. A CI do novo head ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento. Não há afirmação de teste físico em aparelho.
+A atualização inclui registros 2014 e 2024 ausentes, correções de componentes, classes, regras de bloqueio e efeitos de término, além de assertions de regressão no workflow Android. A CI do novo head da candidata v2.10 ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento. Não há afirmação de teste físico em aparelho.
 
 O estado detalhado e as pendências históricas abaixo foram preservados como histórico e não substituem este resumo atual.
 
