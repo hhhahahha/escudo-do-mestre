@@ -256,36 +256,45 @@ import sys
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 
-if not re.search(r"\bfun\s+rollInlineDice\s*\(", source):
-    anchor = "    fun rollNoteDice(rawExpression: String) {"
-    if source.count(anchor) != 1:
-        raise SystemExit("Ponto de inserção da rolagem genérica não encontrado de forma única.")
-    function = """    fun rollInlineDice(rawExpression: String) {
-        val modifierOnly = Regex("^[ \\t]*[+-][ \\t]*[0-9]+[ \\t]*$").matches(rawExpression)
-        val compact = rawExpression.replace(Regex("[ \\t]+"), "")
-        val expressionToRoll = if (modifierOnly) "1d20$compact" else rawExpression
-        runCatching { rollDiceExpression(expressionToRoll) }
-            .onSuccess {
-                inlineDiceRoll = expressionToRoll to it
-                inlineDiceError = null
-                inlineDiceUsedDefaultD20 = modifierOnly
-            }
-            .onFailure {
-                inlineDiceRoll = null
-                inlineDiceError = it.message ?: "Não foi possível rolar os dados."
-                inlineDiceUsedDefaultD20 = false
-            }
-    }
+def extract_local_function(text, name):
+    pattern = re.compile(r"(?m)^    fun " + re.escape(name) + r"\\s*\\([^\\n]*\\)\\s*\\{")
+    matches = list(pattern.finditer(text))
+    if len(matches) != 1:
+        raise SystemExit(f"Esperada uma declaração local de {name}; encontradas {len(matches)}.")
+    match = matches[0]
+    opening = text.find("{", match.start(), match.end())
+    depth = 0
+    closing = None
+    for index in range(opening, len(text)):
+        char = text[index]
+        if char == "{":
+            depth += 1
+        elif char == "}":
+            depth -= 1
+            if depth == 0:
+                closing = index
+                break
+    if closing is None:
+        raise SystemExit(f"Bloco Kotlin de {name} não foi fechado.")
+    newline = text.find("\\n", closing)
+    end = len(text) if newline < 0 else newline + 1
+    return match.start(), end, text[match.start():end]
 
-"""
-    source = source.replace(anchor, function + anchor, 1)
+inline_start, inline_end, inline_block = extract_local_function(source, "rollInlineDice")
+note_start, note_end, note_block = extract_local_function(source, "rollNoteDice")
 
-if not re.search(r"\bfun\s+rollInlineDice\s*\(", source):
-    raise SystemExit("Função genérica rollInlineDice não foi restaurada.")
-if "fun rollNoteDice(" not in source:
-    raise SystemExit("Função específica rollNoteDice da v2.20 não foi encontrada.")
+if inline_start > note_start:
+    source = source[:inline_start] + source[inline_end:]
+    note_start, _, _ = extract_local_function(source, "rollNoteDice")
+    source = source[:note_start] + inline_block + source[note_start:]
+
+inline_start, _, _ = extract_local_function(source, "rollInlineDice")
+note_start, _, _ = extract_local_function(source, "rollNoteDice")
+if inline_start >= note_start:
+    raise SystemExit("Não foi possível posicionar rollInlineDice antes de rollNoteDice.")
+
 path.write_text(source, encoding="utf-8")
-print("Compatibilidade entre rollInlineDice e rollNoteDice validada.")
+print("Ordem local corrigida: rollInlineDice vem antes de rollNoteDice.")
 PYROLLCOMPAT
 
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
