@@ -1671,7 +1671,7 @@ jobs:
           grep -Fq 'não pode ser rastreada, exceto por meios mágicos' "$SPELLS" || { echo "::error::Pass without Trace 2014: rastreamento mágico não auditado"; exit 1; }
           grep -Fq 'Emanação de 9 m centrada em você' "$SPELLS" || { echo "::error::Pass without Trace 2024: emanação não auditada"; exit 1; }
           grep -Fq 'ação Estudar para examiná-la' "$SPELLS" || { echo "::error::Phantasmal Force 2024: ação Estudar ausente"; exit 1; }
-          grep -Fq 'a magia não causa dano no teste inicial' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: gatilho de dano não diferenciado"; exit 1; }
+          grep -Fq 'A magia não causa dano no teste inicial' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: gatilho de dano não diferenciado"; exit 1; }
           grep -Fq 'No início de cada turno do alvo' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: salvaguarda repetida sem gatilho correto"; exit 1; }
           grep -Fq 'mais de 3 m de distância da montaria' "$SPELLS" || { echo "::error::Phantom Steed: equipamento não auditado"; exit 1; }
           grep -Fq 'entidade deve ser conhecida por você' "$SPELLS" || { echo "::error::Planar Ally 2014: vínculo com entidade não auditado"; exit 1; }
