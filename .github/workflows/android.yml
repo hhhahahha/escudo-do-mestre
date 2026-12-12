@@ -1530,6 +1530,12 @@ jobs:
           grep -Fq 'Emanação de 3 m centrada em você' "$SPELLS" || { echo "::error::Área de Pequeno Refúgio 2024 incorreta"; exit 1; }
           grep -Fq 'Esta versão não inclui a regra de incendiar objetos inflamáveis' "$SPELLS" || { echo "::error::Relâmpago 2024 ainda contém regra de ignição"; exit 1; }
           grep -Fq 'O dano aumenta em 1d6 por nível do espaço acima do 3º' "$SPELLS" || { echo "::error::Progressão de Relâmpago auditada ausente"; exit 1; }
+          # Localizar Animais ou Plantas: preservar a redação de cada edição.
+          grep -Fq '"5e-localizar-animais-plantas"' "$SPELLS" || { echo "::error::Localizar Animais ou Plantas 2014 ausente"; exit 1; }
+          grep -Fq '"55-localizar-animais-plantas"' "$SPELLS" || { echo "::error::Localizar Animais ou Plantas 2024 ausente"; exit 1; }
+          grep -Fq 'tipo específico de Besta ou planta' "$SPELLS" || { echo "::error::Formulação 2014 de Localizar Animais ou Plantas ausente"; exit 1; }
+          grep -Fq 'Concentrando-se na voz da natureza ao seu redor' "$SPELLS" || { echo "::error::Regra de foco na voz da natureza 2014 ausente"; exit 1; }
+          grep -Fq 'espécie específica de Besta, criatura Planta ou planta não mágica' "$SPELLS" || { echo "::error::Categorias de busca de Localizar Animais ou Plantas 2024 ausentes"; exit 1; }
 
           grep -Fq 'versionCode = 102' "$GRADLE" || {
             echo "::error::versionCode 102 nao encontrado."

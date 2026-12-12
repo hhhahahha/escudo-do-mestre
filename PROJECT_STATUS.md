@@ -724,3 +724,14 @@ A validação de cada execução cobre apenas o commit a que está associada. A 
 - A candidata altera a versão Android para versionCode 101 / versionName 2.00.
 - Estado da validação: aguardando CI da candidata; não declarar APK validado até auditoria estática, compilação, assinatura e empacotamento concluírem.
 - Pendências mantidas: auditoria lado a lado dos 43 pares EEPC/XGE, demais variantes e suplementos, testes funcionais e instalação em dispositivo/emulador.
+
+
+## Continuidade da auditoria — Localizar Animais ou Plantas (12 de dezembro de 2026)
+
+- A auditoria comparou os registros 2014 e 2024 com as descrições oficiais dos Basic Rules de cada edição.
+- Os dois IDs já existiam; não foi necessário cadastrar uma magia nova.
+- Corrigida a formulação de 2014 para restaurar a referência à voz da natureza ao redor e evitar importar a distinção explícita de categorias da redação 2024.
+- O registro 2024 foi preservado, com as categorias Besta, criatura do tipo Planta e planta não mágica.
+- A branch de trabalho é `audit/locate-animals-plants-2014-2024-2026-12-12`, baseada na `main` após a integração EDM2.0 v2.01 (commit `390960792af90e8085662a2fc3059e4970024b86`).
+- A workflow recebeu assertions para os IDs e textos mecânicos das duas versões. A integração aguarda a CI deste head.
+- Próxima magia da sequência alfabética: **Localizar Criatura (Locate Creature)**.

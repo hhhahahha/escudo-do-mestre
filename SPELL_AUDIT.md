@@ -2581,3 +2581,31 @@ Este lote não declara concluída a auditoria de todas as variantes 2014 de 8º 
 ## Integração candidata v2.00 — 11 de dezembro de 2026
 
 Os lotes de 8º círculo 2014 e 9º círculo 2014/suplementos foram reconciliados com a base atual, mantendo as distinções de edição e publicação. As 43 entradas EEPC e as 43 reimpressões XGE permanecem como registros bibliográficos independentes; o cotejo de suas regras, componentes, classes e erratas continua explicitamente pendente. A versão candidata Android é v2.00 / versionCode 101; aguardar CI completa antes de declarar release validada.
+
+
+## Auditoria mecânica — Localizar Animais ou Plantas (12 de dezembro de 2026)
+
+**Resultado:** os dois registros já existiam e permanecem separados por edição. A auditoria encontrou uma contaminação textual na ficha 2014: sua descrição reproduzia a formulação mais explícita de 2024 e omitia a referência à voz da natureza presente no texto de 2014.
+
+| Campo | D&D 5e 2014 | D&D 5.5e 2024 |
+|---|---|---|
+| ID | `5e-localizar-animais-plantas` | `55-localizar-animais-plantas` |
+| Círculo/escola | 2º, Adivinhação | 2º, Adivinhação |
+| Classes | Bardo, Druida, Patrulheiro | Bardo, Druida, Patrulheiro |
+| Tempo | 1 ação; também pode ser conjurada como ritual | Ação ou Ritual |
+| Alcance | Pessoal | Pessoal |
+| Componentes | V, S, M (um pouco de pelo de cão de caça) | V, S, M (pelo de cão de caça) |
+| Duração | Instantânea | Instantânea |
+| Busca | Tipo específico de besta ou planta; concentração na voz da natureza ao redor | Besta, criatura do tipo Planta ou planta não mágica |
+| Resultado | Direção e distância até o exemplar mais próximo em até 5 milhas (8 km) | Direção e distância até o exemplar mais próximo em até 5 milhas (8 km) |
+
+### Correção aplicada
+
+- **2014:** a descrição agora preserva “um tipo específico de Besta ou planta”; a regra mecânica registra que o conjurador se concentra na voz da natureza ao redor e descobre a direção e a distância até a criatura ou planta mais próxima daquele tipo, em até 8 km.
+- **2024:** preservada a redação que separa Besta, criatura do tipo Planta e planta não mágica. Não foi detectada divergência nos dados de círculo, escola, classes, alcance, componentes, duração ou distância.
+- As duas fichas continuam sem dano, salvaguarda, concentração ou progressão por espaço; a propriedade de ritual é detectada pelo metadado de conjuração e permanece ativa nas duas edições.
+- Foram acrescentadas verificações estáticas para os dois IDs e para as expressões mecânicas específicas de cada edição.
+
+Fontes: [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [D&D Beyond — entrada legada de Locate Animals or Plants](https://www.dndbeyond.com/spells/2168-locate-animals-or-plants).
+
+A correção de conteúdo está preparada na branch `audit/locate-animals-plants-2014-2024-2026-12-12`. A integração depende da CI completa do head desta branch; não há alegação de teste em aparelho físico.
