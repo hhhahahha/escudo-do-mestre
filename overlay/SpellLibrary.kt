@@ -5589,6 +5589,336 @@ private fun alphabeticalAuditBatch7to9(edition: String): List<LibrarySpell> {
     )
 }
 
+
+
+/** Alphabetical batch 10: P spells, editions are independently sourced and corrected. */
+private fun LibrarySpell.withAlphabeticalSpellBatch10Rules2026(): LibrarySpell = when (id) {
+    "5e-muralha-prismatica" -> copy(
+        name = "Muralha Prismática",
+        level = 9,
+        school = "Abjuração",
+        range = "18 m",
+        classes = "Mago",
+        areaOfEffect = "Parede vertical de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura, ou esfera de até 9 m de diâmetro",
+        damageOrHealing = "10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida",
+        savingThrow = "Destreza para cada camada; Constituição para a camada anil; Sabedoria para a camada violeta.",
+        mechanics = "Uma parede opaca e vertical de luz multicolorida forma sete camadas; alternativamente, você pode moldá-la como esfera de até 9 m de diâmetro. Se surgir no espaço de uma criatura, a magia falha e o espaço é gasto. Emite Luz Plena a 30 m e Penumbra por mais 30 m. Você e criaturas designadas ao conjurar podem atravessar e ficar próximas sem dano. Outra criatura que veja a parede e se aproxime a 6 m, ou comece o turno nessa distância, faz salvaguarda de Constituição ou fica Cega por 1 minuto. Ao alcançar ou atravessar a parede, a criatura enfrenta cada camada em ordem e faz salvaguarda de Destreza para cada uma. Vermelha: 10d6 fogo; bloqueia ataques à distância não mágicos e é destruída por 25 ou mais de dano de frio. Laranja: 10d6 ácido; bloqueia ataques à distância mágicos e é destruída por vento forte. Amarela: 10d6 elétrico; é destruída por 60 ou mais de dano de força. Verde: 10d6 veneno; é destruída por Passagem ou magia de nível igual ou superior que abra portal em superfície sólida. Azul: 10d6 frio; é destruída por 25 ou mais de dano de fogo. Anil: em falha, fica Contida e repete salvaguarda de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas a deixam Petrificada até ser libertada; magias não atravessam e Luz Plena de Luz do Dia destrói a camada. Violeta: em falha, fica Cega e faz salvaguarda de Sabedoria no início do seu próximo turno; sucesso encerra a cegueira, falha também teletransporta para outro plano escolhido pelo Mestre; Dissipar Magia destrói a camada. As camadas são destruídas em ordem, da vermelha à violeta; uma camada destruída permanece ausente. Campo Antimagia não afeta a parede e Dissipar Magia só afeta a camada violeta."
+    )
+    "55-muralha-prismatica" -> copy(
+        name = "Muralha Prismática",
+        level = 9,
+        school = "Abjuração",
+        range = "18 m",
+        classes = "Bardo, Mago",
+        areaOfEffect = "Parede vertical de até 27 m de comprimento, 9 m de altura e 2,5 cm de espessura, ou globo de até 9 m de diâmetro",
+        damageOrHealing = "12d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida",
+        savingThrow = "Destreza para cada camada colorida; Constituição para cegueira próxima; Constituição para a camada anil; Sabedoria para a camada violeta.",
+        mechanics = "Uma parede opaca e vertical de luz multicolorida forma sete camadas; alternativamente, você pode moldá-la como globo de até 9 m de diâmetro. Se surgir no espaço de uma criatura, a magia termina sem efeito. Emite Luz Plena a 30 m e Penumbra por mais 30 m. Você e criaturas designadas ao conjurar podem atravessar e ficar próximas sem dano. Outra criatura que veja a parede e se aproxime a 6 m, ou comece o turno nessa distância, faz salvaguarda de Constituição ou fica Cega por 1 minuto. Ao alcançar ou atravessar a parede, a criatura enfrenta cada camada em ordem e faz salvaguarda de Destreza para cada uma. Vermelha: 12d6 fogo; bloqueia ataques à distância não mágicos e é destruída por 25 ou mais de dano de frio. Laranja: 12d6 ácido; bloqueia ataques à distância mágicos e é destruída por vento forte. Amarela: 12d6 elétrico; é destruída por 60 ou mais de dano de força. Verde: 12d6 veneno; é destruída por Passagem ou magia de nível igual ou superior que abra portal em superfície sólida. Azul: 12d6 frio; é destruída por 25 ou mais de dano de fogo. Anil: em falha, fica Contida e repete salvaguarda de Constituição ao fim de cada turno; três sucessos encerram a condição, três falhas a deixam Petrificada até ser libertada por Restauração Maior; magias não atravessam e Luz Plena de Luz do Dia destrói a camada. Violeta: em falha, fica Cega e faz salvaguarda de Sabedoria no início do seu próximo turno; sucesso encerra a cegueira, falha também teletransporta para outro plano escolhido pelo Mestre; Dissipar Magia destrói a camada. A muralha tem CA 10 e é destruída uma camada por vez, da vermelha à violeta. Campo Antimagia não a afeta e Dissipar Magia só afeta a camada violeta."
+    )
+    "5e-ilusao-programada" -> copy(
+        name = "Ilusão Programada",
+        level = 6,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S, M (um pouco de lã e pó de jade no valor mínimo de 25 PO)",
+        duration = "Até ser dissipada",
+        classes = "Bardo, Mago",
+        areaOfEffect = "Cubo de até 9 m de lado",
+        mechanics = "Você cria uma ilusão de objeto, criatura ou outro fenômeno visível dentro do alcance, ativada por uma condição específica. A ilusão é imperceptível até ser ativada, não pode exceder um cubo de 9 m de lado e você determina, ao conjurar, como se comporta e quais sons produz. A apresentação programada pode durar até 5 minutos. O gatilho deve se basear em condições visuais ou audíveis que ocorram a até 9 m da área. Quando o gatilho ocorre, a ilusão surge e executa a apresentação descrita; ao terminar, desaparece e permanece inativa por 10 minutos, podendo então ser ativada novamente."
+    )
+    "55-ilusao-programada" -> copy(
+        name = "Ilusão Programada",
+        level = 6,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S, M (pó de jade no valor mínimo de 25 PO)",
+        duration = "Até ser dissipada",
+        classes = "Bardo, Mago",
+        areaOfEffect = "Cubo de até 9 m de lado",
+        mechanics = "Você cria uma ilusão de objeto, criatura ou outro fenômeno visível dentro do alcance, ativada por um gatilho específico. A ilusão é imperceptível até ser ativada, não pode exceder um cubo de 9 m de lado e você determina, ao conjurar, como se comporta e quais sons produz. A apresentação programada pode durar até 5 minutos. Quando o gatilho ocorre, a ilusão surge e executa a apresentação descrita; ao terminar, desaparece e permanece inativa por 10 minutos, podendo então ser ativada novamente."
+    )
+    "5e-projetar-imagem" -> copy(
+        name = "Projetar Imagem",
+        level = 7,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "800 km",
+        components = "V, S, M (uma pequena réplica sua feita de materiais no valor mínimo de 5 PO)",
+        duration = "Concentração, até 1 dia",
+        classes = "Bardo, Mago",
+        mechanics = "Você cria uma cópia ilusória de si mesmo em um local dentro do alcance que já tenha visto, independentemente de obstáculos. A cópia parece e soa como você, mas é intangível; se sofrer qualquer dano, desaparece e a magia termina. Você pode ver pelos olhos e ouvir pelos ouvidos da imagem como se estivesse no espaço dela. Com uma ação, pode movê-la até o dobro do seu deslocamento e fazê-la gesticular, falar e comportar-se como escolher; ela imita perfeitamente seus maneirismos. No seu turno, pode usar uma Ação Bônus para alternar entre os sentidos da imagem e os seus; enquanto usa os sentidos dela, fica Cego e Surdo em relação ao próprio ambiente. A interação física revela a ilusão. Uma criatura pode usar sua ação para examiná-la com Investigação contra sua CD de magia; em sucesso, percebe a ilusão, enxerga através dela e ouve os sons da imagem como ocos."
+    )
+    "55-projetar-imagem" -> copy(
+        name = "Projetar Imagem",
+        level = 7,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "800 km",
+        components = "V, S, M (uma estatueta sua no valor mínimo de 5 PO)",
+        duration = "Concentração, até 1 dia",
+        classes = "Bardo, Mago",
+        mechanics = "Você cria uma cópia ilusória de si mesmo em um local dentro do alcance que já tenha visto, independentemente de obstáculos. A cópia parece e soa como você, mas é intangível; se sofrer qualquer dano, desaparece e a magia termina. Você pode ver pelos olhos e ouvir pelos ouvidos da imagem como se estivesse no espaço dela. Com uma Ação Mágica, pode movê-la até 18 m e fazê-la gesticular, falar e comportar-se como escolher, imitando seus maneirismos. A interação física revela a ilusão. Uma criatura pode usar a ação Estudar para examiná-la com Investigação contra sua CD de magia; em sucesso, percebe a ilusão, enxerga através dela e ouve a voz como um som oco."
+    )
+    "5e-protecao-energia", "55-protecao-energia" -> copy(
+        name = "Proteção contra Energia",
+        level = 3,
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "Concentração, até 1 hora",
+        classes = "Clérigo, Druida, Patrulheiro, Feiticeiro, Mago",
+        mechanics = "Você toca uma criatura voluntária, que recebe Resistência a um tipo de dano à sua escolha: ácido, frio, fogo, elétrico ou trovejante, pela duração."
+    )
+    "5e-protecao-bem-mal", "55-protecao-bem-mal" -> copy(
+        name = "Proteção contra o Bem e o Mal",
+        level = 1,
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = if (id == "5e-protecao-bem-mal") "V, S, M (água benta ou prata em pó e ferro, consumidos)" else "V, S, M (um frasco de água benta no valor mínimo de 25 PO, consumido)",
+        duration = "Concentração, até 10 minutos",
+        classes = "Clérigo, Druida, Paladino, Bruxo, Mago",
+        mechanics = "Você toca uma criatura voluntária, que fica protegida contra Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos. Essas criaturas têm Desvantagem nas jogadas de ataque contra o alvo, que não pode ser Enfeitiçado, Amedrontado ou Possuído por elas. Se o alvo já estiver Enfeitiçado, Amedrontado ou Possuído por uma dessas criaturas, tem Vantagem em novos testes de resistência contra o efeito."
+    )
+    else -> this
+}
+
+/** Alphabetical batch 11: poison protection, purification, healing and curse-removal mechanics. */
+private fun LibrarySpell.withAlphabeticalSpellBatch11Rules2026(): LibrarySpell = when (id) {
+    "5e-protecao-veneno" -> copy(
+        name = "Proteção contra Veneno",
+        level = 2,
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "1 hora",
+        classes = "Clérigo, Druida, Paladino, Patrulheiro",
+        mechanics = "Você toca uma criatura. Se ela estiver Envenenada, neutraliza-se o veneno. Se mais de um veneno a afetar, neutraliza-se um veneno conhecido por você ou um escolhido aleatoriamente. Pela duração, o alvo tem Vantagem em testes de resistência para evitar ou encerrar a condição Envenenado e Resistência a dano de veneno."
+    )
+    "55-protecao-veneno" -> copy(
+        name = "Proteção contra Veneno",
+        level = 2,
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "1 hora",
+        classes = "Clérigo, Druida, Paladino, Patrulheiro",
+        mechanics = "Você toca uma criatura e encerra a condição Envenenado sobre ela. Pela duração, o alvo tem Vantagem em testes de resistência para evitar ou encerrar a condição Envenenado e Resistência a dano de veneno."
+    )
+    "5e-purificar-alimentos" -> copy(
+        name = "Purificar Alimentos e Bebidas",
+        level = 1,
+        school = "Transmutação",
+        castingTime = "1 ação (ritual)",
+        range = "3 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida, Paladino",
+        areaOfEffect = "Esfera de 1,5 m de raio centrada em um ponto no alcance",
+        mechanics = "Todos os alimentos e bebidas não mágicos dentro da esfera são purificados e ficam livres de veneno e doença."
+    )
+    "55-purificar-alimentos" -> copy(
+        name = "Purificar Alimentos e Bebidas",
+        level = 1,
+        school = "Transmutação",
+        castingTime = "1 ação ou ritual",
+        range = "3 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida, Paladino",
+        areaOfEffect = "Esfera de 1,5 m de raio centrada em um ponto no alcance",
+        mechanics = "Você remove veneno e deterioração de alimentos e bebidas não mágicos dentro da esfera."
+    )
+    "5e-regeneracao" -> copy(
+        name = "Regeneração",
+        level = 7,
+        school = "Transmutação",
+        castingTime = "1 minuto",
+        range = "Toque",
+        components = "V, S, M (uma roda de orações e água benta)",
+        duration = "1 hora",
+        classes = "Bardo, Clérigo, Druida",
+        damageOrHealing = "Cura 4d8 + 15 PV; depois recupera 1 PV no início de cada turno.",
+        mechanics = "Uma criatura que você tocar recupera 4d8 + 15 Pontos de Vida. Pela duração, recupera 1 Ponto de Vida no início de cada um de seus turnos. Partes do corpo decepadas voltam a crescer após 2 minutos. Se você tiver a parte decepada e a mantiver junto ao coto, a magia faz a parte se unir instantaneamente ao corpo."
+    )
+    "55-regeneracao" -> copy(
+        name = "Regeneração",
+        level = 7,
+        school = "Transmutação",
+        castingTime = "1 minuto",
+        range = "Toque",
+        components = "V, S, M (uma roda de orações)",
+        duration = "1 hora",
+        classes = "Bardo, Clérigo, Druida",
+        damageOrHealing = "Cura 4d8 + 15 PV; depois recupera 1 PV no início de cada turno.",
+        mechanics = "Uma criatura que você tocar recupera 4d8 + 15 Pontos de Vida. Pela duração, recupera 1 Ponto de Vida no início de cada um de seus turnos. Partes do corpo decepadas voltam a crescer após 2 minutos."
+    )
+    "5e-remover-maldicao", "55-remover-maldicao" -> copy(
+        name = "Remover Maldição",
+        level = 3,
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Clérigo, Paladino, Bruxo, Mago",
+        mechanics = "Ao tocar uma criatura ou objeto, todas as maldições que o afetam terminam. Se o alvo for um objeto mágico amaldiçoado, a maldição do objeto permanece, mas a magia rompe a Sintonia do portador com ele, permitindo que seja removido ou descartado."
+    )
+    "5e-reviver" -> copy(
+        name = "Revivificar",
+        level = 3,
+        school = "Necromancia",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 300 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Clérigo, Paladino",
+        damageOrHealing = "A criatura retorna com 1 PV.",
+        mechanics = "Você toca uma criatura que morreu no último minuto. Se a alma dela estiver livre e disposta a retornar, a criatura volta à vida com 1 Ponto de Vida. A magia não restaura partes do corpo ausentes."
+    )
+    "55-reviver" -> copy(
+        name = "Revivificar",
+        level = 3,
+        school = "Necromancia",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 300 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida, Paladino, Patrulheiro",
+        damageOrHealing = "A criatura retorna com 1 PV.",
+        mechanics = "Você toca uma criatura que morreu no último minuto e a traz de volta à vida com 1 Ponto de Vida. A magia não pode reviver uma criatura que morreu de velhice e não restaura partes do corpo ausentes."
+    )
+    else -> this
+}
+
+/** Alphabetical batch 12: restoration and resurrection spells, with edition-specific conditions preserved. */
+private fun LibrarySpell.withAlphabeticalSpellBatch12Rules2026(): LibrarySpell = when (id) {
+    "5e-erguer-mortos" -> copy(
+        name = "Reviver os Mortos",
+        level = 5,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 500 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo, Paladino",
+        damageOrHealing = "A criatura retorna com 1 PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 10 dias. Se sua alma estiver livre e disposta a retornar ao corpo, ela volta à vida com 1 Ponto de Vida. A magia neutraliza venenos e cura doenças não mágicas que afetavam a criatura quando morreu; não remove doenças mágicas, maldições ou efeitos semelhantes, que voltam a afetá-la se não forem removidos antes da conjuração. Não pode devolver à vida uma criatura Morto-Vivo. Fecha feridas mortais, mas não restaura partes ausentes; se faltarem partes ou órgãos essenciais à sobrevivência, a magia falha. O alvo sofre –4 em jogadas de ataque, testes de resistência e testes de habilidade; a penalidade diminui em 1 após cada Descanso Longo. Se o alvo estava morto há pelo menos um ano, até você concluir um Descanso Longo não pode conjurar magias e tem Desvantagem em ataques, testes de habilidade e testes de resistência."
+    )
+    "55-erguer-mortos" -> copy(
+        name = "Reviver os Mortos",
+        level = 5,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 500 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo, Paladino",
+        damageOrHealing = "A criatura retorna com 1 PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 10 dias, que não tenha sido Morto-Vivo ao morrer. Ela retorna à vida com 1 Ponto de Vida. A magia neutraliza venenos que a afetavam no momento da morte e fecha feridas mortais, mas não restaura partes do corpo ausentes; se faltarem partes ou órgãos essenciais à sobrevivência, a magia falha. O alvo sofre –4 em Testes de D20; a penalidade diminui em 1 após cada Descanso Longo, até chegar a 0."
+    )
+    "5e-vinculo-telepatico" -> copy(
+        name = "Vínculo Telepático de Rary",
+        level = 5,
+        school = "Adivinhação",
+        castingTime = "1 ação (ritual)",
+        range = "9 m",
+        components = "V, S, M (ovos de duas criaturas diferentes)",
+        duration = "1 hora",
+        classes = "Bardo, Mago",
+        areaOfEffect = "Até oito criaturas voluntárias no alcance",
+        mechanics = "Você cria um vínculo telepático entre até oito criaturas voluntárias à sua escolha dentro do alcance, ligando mentalmente cada uma a todas as outras. Criaturas com Inteligência 2 ou menos não são afetadas. Pela duração, os alvos podem comunicar-se telepaticamente a qualquer distância, desde que estejam no mesmo plano de existência; não precisam compartilhar um idioma."
+    )
+    "55-vinculo-telepatico" -> copy(
+        name = "Vínculo Telepático de Rary",
+        level = 5,
+        school = "Adivinhação",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "V, S, M (dois ovos)",
+        duration = "1 hora",
+        classes = "Bardo, Clérigo, Paladino, Feiticeiro, Mago",
+        areaOfEffect = "Até oito criaturas voluntárias no alcance",
+        mechanics = "Você cria um vínculo telepático entre até oito criaturas voluntárias à sua escolha dentro do alcance, ligando mentalmente cada uma a todas as outras. Criaturas que não consigam comunicar-se em nenhum idioma não são afetadas. Pela duração, os alvos podem comunicar-se telepaticamente a qualquer distância, mesmo sem compartilhar um idioma, mas não podem estender a comunicação a outros planos."
+    )
+    "5e-reencarnacao" -> copy(
+        name = "Reencarnação",
+        level = 5,
+        school = "Transmutação",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (óleos e unguentos raros no valor mínimo de 1.000 PO, consumidos)",
+        duration = "Instantânea",
+        classes = "Druida",
+        mechanics = "Você toca os restos mortais de um Humanoide morto há no máximo 10 dias. Se a alma estiver livre e disposta a retornar, a magia cria um novo corpo adulto para ela. O Mestre rola 1d100 para determinar a raça do corpo, conforme a tabela da magia, ou escolhe uma raça. A criatura mantém as lembranças e capacidades da vida anterior, mas troca os traços raciais antigos pelos do novo corpo."
+    )
+    "55-reencarnacao" -> copy(
+        name = "Reencarnação",
+        level = 5,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (óleos raros no valor mínimo de 1.000 PO, consumidos)",
+        duration = "Instantânea",
+        classes = "Druida",
+        mechanics = "Você toca um Humanoide morto ou parte de seu corpo. Se morreu há no máximo 10 dias, a magia forma um novo corpo e chama a alma para habitá-lo. Role 1d10 para definir a espécie: 1 Aasimar, 2 Draconato, 3 Anão, 4 Elfo, 5 Gnomo, 6 Golias, 7 Halfling, 8 Humano, 9 Orc, 10 Tiefling; o Mestre pode escolher outra espécie jogável. A criatura faz as escolhas permitidas pela descrição da espécie e lembra-se de sua vida anterior. Mantém suas capacidades anteriores, exceto que perde os traços da espécie antiga e recebe os da nova."
+    )
+    "5e-ressurreicao" -> copy(
+        name = "Ressurreição",
+        level = 7,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 1.000 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo",
+        damageOrHealing = "O alvo retorna com todos os PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 100 anos, que não tenha morrido de velhice nem fosse Morto-Vivo. Se a alma estiver livre e disposta a retornar, ela volta com todos os Pontos de Vida. A magia neutraliza venenos e cura doenças não mágicas que afetavam a criatura quando morreu, mas não remove doenças mágicas, maldições ou efeitos semelhantes, que voltam a afetá-la se não forem removidos antes. Fecha feridas mortais e restaura partes do corpo ausentes. O alvo sofre –4 em jogadas de ataque, testes de resistência e testes de habilidade; a penalidade diminui em 1 após cada Descanso Longo. Se estava morto há pelo menos um ano, até você concluir um Descanso Longo não pode conjurar magias e tem Desvantagem em ataques, testes de habilidade e testes de resistência."
+    )
+    "55-ressurreicao" -> copy(
+        name = "Ressurreição",
+        level = 7,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (um diamante no valor mínimo de 1.000 PO, consumido)",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo",
+        damageOrHealing = "O alvo retorna com todos os PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 100 anos, que não tenha morrido de velhice nem fosse Morto-Vivo. Ela retorna com todos os Pontos de Vida. A magia neutraliza venenos que afetavam a criatura quando morreu, fecha feridas mortais e restaura partes do corpo ausentes. O alvo sofre –4 em Testes de D20; a penalidade diminui em 1 após cada Descanso Longo. Se estava morta há 365 dias ou mais, até você concluir um Descanso Longo não pode conjurar magias e tem Desvantagem em Testes de D20."
+    )
+    "5e-ressurreicao-verdadeira" -> copy(
+        name = "Ressurreição Verdadeira",
+        level = 9,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (uma aspersão de água benta e diamantes no valor mínimo de 25.000 PO, consumidos)",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida",
+        damageOrHealing = "O alvo retorna com todos os PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 200 anos, que não tenha morrido de velhice. Se a alma estiver livre e disposta, ela retorna com todos os Pontos de Vida. A magia fecha feridas, neutraliza venenos, cura todas as doenças, remove maldições que afetavam a criatura quando morreu e restaura órgãos e membros danificados ou ausentes. Se o alvo era Morto-Vivo, retorna à forma que possuía antes de morrer. Se o corpo original não existir mais, você diz o nome da criatura e ela aparece em um espaço desocupado à sua escolha a até 3 m."
+    )
+    "55-ressurreicao-verdadeira" -> copy(
+        name = "Ressurreição Verdadeira",
+        level = 9,
+        school = "Necromancia",
+        castingTime = "1 hora",
+        range = "Toque",
+        components = "V, S, M (diamantes no valor mínimo de 25.000 PO, consumidos)",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida",
+        damageOrHealing = "O alvo retorna com todos os PV.",
+        mechanics = "Você toca uma criatura morta há no máximo 200 anos, que não tenha morrido de velhice. Ela retorna com todos os Pontos de Vida. A magia fecha feridas, neutraliza venenos, cura contágios mágicos e remove maldições que afetavam a criatura quando morreu, além de restaurar órgãos e membros danificados ou ausentes. Se o alvo era Morto-Vivo, retorna à forma que possuía antes de morrer. Se o corpo original não existir mais, você diz o nome da criatura e ela aparece em um espaço desocupado à sua escolha a até 3 m."
+    )
+    else -> this
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -5633,7 +5963,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     worldOfWarcraftSpellBatch(edition) +
                     auditedCoreSpellAdditions(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withAlphabeticalSpellBatch7Rules2026().withAlphabeticalSpellBatch8Rules2026().withAlphabeticalSpellBatch9Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withAlphabeticalSpellBatch7Rules2026().withAlphabeticalSpellBatch8Rules2026().withAlphabeticalSpellBatch9Rules2026().withAlphabeticalSpellBatch10Rules2026().withAlphabeticalSpellBatch11Rules2026().withAlphabeticalSpellBatch12Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
