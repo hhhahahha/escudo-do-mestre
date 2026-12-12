@@ -18,25 +18,6 @@ for line in imports:
             raise SystemExit(f"Import anchor não encontrado: {anchor.strip()}")
         source = source.replace(anchor, anchor + line, 1)
 
-old_formatter = '''private fun formatCollectedSpellText(spell: LibrarySpell, edition: String): String = buildList<String> {
-    add("D&D " + edition + " • " + (if (spell.level == 0) "Truque" else spell.level.toString() + "º círculo") + " • " + spell.school)
-    spell.englishName?.takeIf { it.isNotBlank() && !it.equals(spell.name, true) }?.let { add("Nome original: " + it) }
-    add("Fonte: " + spell.source)
-    add("Tempo de conjuração: " + spell.castingTime)
-    if (spell.ritual) add("Ritual: Sim")
-    add("Alcance: " + spell.range)
-    add("Componentes: " + spell.components)
-    add("Duração: " + spell.duration)
-    add("Classes: " + spell.classes)
-    spell.areaOfEffect?.takeIf { it.isNotBlank() }?.let { add("Área: " + it) }
-    spell.damageOrHealing?.takeIf { it.isNotBlank() }?.let { add("Dano / cura: " + it) }
-    spell.attack?.takeIf { it.isNotBlank() }?.let { add("Ataque: " + it) }
-    spell.savingThrow?.takeIf { it.isNotBlank() }?.let { add("Teste de resistência: " + it) }
-    add("Descrição\n" + spell.description)
-    spell.mechanics?.takeIf { it.isNotBlank() }?.let { add("Efeitos e regras\n" + it) }
-    spell.statBlock?.takeIf { it.isNotBlank() }?.let { add("Bloco de estatísticas\n" + it) }
-    spell.higherLevels?.takeIf { it.isNotBlank() }?.let { add("Em níveis superiores\n" + it) }
-}.joinToString("\n\n")'''
 new_formatter = '''private fun formatCollectedSpellText(spell: LibrarySpell, edition: String): String = buildList<String> {
     add("D&D " + edition + " • " + (if (spell.level == 0) "Truque" else spell.level.toString() + "º círculo") + " • " + spell.school)
     add("Conjuração: " + spell.castingTime)
@@ -49,14 +30,17 @@ new_formatter = '''private fun formatCollectedSpellText(spell: LibrarySpell, edi
     spell.damageOrHealing?.takeIf { it.isNotBlank() }?.let { add("Dano / cura: " + it) }
     spell.attack?.takeIf { it.isNotBlank() }?.let { add("Ataque: " + it) }
     spell.savingThrow?.takeIf { it.isNotBlank() }?.let { add("Teste de resistência: " + it) }
-    add("Descrição\n" + spell.description)
-    spell.mechanics?.takeIf { it.isNotBlank() }?.let { add("Efeitos e regras\n" + it) }
-    spell.statBlock?.takeIf { it.isNotBlank() }?.let { add("Bloco de estatísticas\n" + it) }
-    spell.higherLevels?.takeIf { it.isNotBlank() }?.let { add("Em níveis superiores\n" + it) }
-}.joinToString("\n\n")'''
-if source.count(old_formatter) != 1:
-    raise SystemExit("Formatador v2.15 não encontrado de forma única.")
-source = source.replace(old_formatter, new_formatter, 1)
+    add("Descrição\\n" + spell.description)
+    spell.mechanics?.takeIf { it.isNotBlank() }?.let { add("Efeitos e regras\\n" + it) }
+    spell.statBlock?.takeIf { it.isNotBlank() }?.let { add("Bloco de estatísticas\\n" + it) }
+    spell.higherLevels?.takeIf { it.isNotBlank() }?.let { add("Em níveis superiores\\n" + it) }
+}.joinToString("\\n\\n")
+
+start_anchor = "private fun formatCollectedSpellText("
+end_anchor = "\\n\\nprivate fun NoteBox.withCollectedSpell"
+formatter_start = source.index(start_anchor)
+formatter_end = source.index(end_anchor, formatter_start)
+source = source[:formatter_start] + new_formatter + source[formatter_end:]
 
 composables = r'''
 
