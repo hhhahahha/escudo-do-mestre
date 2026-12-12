@@ -1057,7 +1057,10 @@ jobs:
           grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
-          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
+          grep -Fq "\"55-flecha-acida\" to (\"Melf's Acid Arrow\" to \"Flecha Ácida de Melf\")" "$SPELLS" || { echo "::error::Nome canônico PT-BR de Melf's Acid Arrow 2024 ausente ou incorreto"; exit 1; }
+          grep -Fq '"5e-flecha-acida" to ("Melf' "$SPELLS" || { echo "::error::Nome canônico PT-BR de Melf's Acid Arrow 2014 ausente"; exit 1; }
+          grep -Fq '"5e-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra")' "$SPELLS" || { echo "::error::Nome canônico 2014 de Meld into Stone ausente"; exit 1; }
+          grep -Fq '"55-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra")' "$SPELLS" || { echo "::error::Nome canônico 2024 de Meld into Stone ausente"; exit 1; }
           grep -Fq '"55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           # A lista de Paladino 2014 inclui estas cinco magias já catalogadas.
           grep -Fq '"5e-detectar-veneno-doenca" to "Clérigo, Druida, Paladino, Patrulheiro"' "$SPELLS" || { echo "::error::Detectar Veneno e Doença ausente da lista de Paladino 2014"; exit 1; }
