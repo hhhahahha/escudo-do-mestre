@@ -708,7 +708,7 @@ private val verifiedSupplementComponents = mapOf(
     // Xanathar's Guide to Everything — requisitos materiais específicos.
     "supp-xge-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
     "supp-eepc-abidalzimshorridwilting" to "V, S, M (um pedaço de esponja)",
-    "supp-xge-maddeningdarkness" to "V, M (uma gota de piche misturada com uma gota de mercúrio)",
+    "supp-xge-maddeningdarkness" to "V, M (uma gota de piche misturada a uma gota de mercúrio)",
     "supp-xge-aganazzarsscorcher" to "V, S, M (uma escama de dragão vermelho)",
     "supp-xge-beastbond" to "V, S, M (um pouco de pelo enrolado em tecido)",
     "supp-xge-ceremony" to "V, S, M (25 PO em prata em pó, consumidos pela magia)",
