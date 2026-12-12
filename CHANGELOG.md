@@ -226,3 +226,12 @@ Auditoria mecânica individual — lote alfabético 3, sem misturar as edições
 As assertions do workflow protegem os IDs, os componentes, as distinções de edição, as progressões e as fontes. A conclusão da compilação, assinatura e empacotamento depende da CI acionada por esta atualização.
 
 Versão Android: versionCode 109 / versionName 2.08.
+
+
+## EDM2.0 v2.09 — auditoria mecânica do lote alfabético 4 (12 de dezembro de 2026)
+
+- Rechecadas Chuva de Meteoros 2014/2024 e Ilusão Menor 2014/2024, preservando diferenças de cada edição.
+- Adicionadas as fichas ausentes de Mente em Branco 2014 e 2024.
+- Corrigido Espinho Mental 2024: agora é truque de Evocação sem Concentração; a versão XGE 2014 permanece como magia de 2º círculo.
+- Revisada Farpas Mentais TCE 2014 e adicionada sua reimpressão PHB 2024 como registro separado.
+- Incluídas assertions de regressão e versão Android v2.09 / versionCode 110. A validação final depende da CI Android.

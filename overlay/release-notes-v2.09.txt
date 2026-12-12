@@ -1,0 +1,13 @@
+EDM2.0 v2.09 — 12 de dezembro de 2026
+
+Auditoria mecânica individual — lote alfabético 4:
+
+- Chuva de Meteoros (Meteor Swarm): rechecadas as fichas 2014 e 2024, preservando diferenças na redação sobre propagação da esfera e dano a objetos.
+- Mente em Branco (Mind Blank): adicionadas as fichas ausentes 2014 e 2024, com proteções próprias de cada edição.
+- Espinho Mental (Mind Spike): corrigida a ficha 2024 para truque de Evocação sem Concentração; mantida a ficha XGE 2014 como magia de 2º círculo.
+- Farpas Mentais (Mind Sliver): revisada a versão TCE 2014 e adicionada a reimpressão PHB 2024 em registro separado.
+- Ilusão Menor (Minor Illusion): completados componentes, classes, regras de som e imagem, exame da ilusão e diferenças entre a ação de dispensar 2014 e a ação Estudar 2024.
+
+As fichas de 2014, 2024 e suplementos permanecem separadas. Foram adicionadas assertions ao workflow para proteger IDs, círculos, componentes e diferenças mecânicas.
+
+Versão Android: versionCode 110 / versionName 2.09.

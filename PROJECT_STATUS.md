@@ -3,13 +3,13 @@
 **Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base preparada:** EDM2.0 v2.08 / versionCode 109  
-**Último estado de CI antes desta atualização:** v2.07, workflow #1310, concluído com sucesso.  
-**Atualização atual:** lote alfabético 3, aguardando execução da CI no novo commit.
+**Versão-base preparada:** EDM2.0 v2.09 / versionCode 110  
+**Último estado de CI confirmado:** v2.08, workflow #1313, concluído com sucesso.  
+**Atualização atual:** lote alfabético 4, aguardando execução da CI no novo commit.
 
 ## Situação atual
 
-A atualização v2.08 amplia a auditoria mecânica com cinco nomes em sequência alfabética: Fundir-se à Pedra, Flecha Ácida de Melf, Meteoros Minúsculos de Melf, Consertar/Reparar e Mensagem. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
+A atualização candidata v2.09 amplia a auditoria mecânica com cinco magias em sequência alfabética: Chuva de Meteoros, Mente em Branco, Espinho Mental, Farpas Mentais e Ilusão Menor. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
 
 A atualização inclui registros 2014 e 2024 ausentes, correções de componentes, classes, regras de bloqueio e efeitos de término, além de assertions de regressão no workflow Android. A CI do novo head ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento. Não há afirmação de teste físico em aparelho.
 
@@ -720,3 +720,8 @@ A validação de cada execução cobre apenas o commit a que está associada. A 
 - A candidata altera a versão Android para versionCode 101 / versionName 2.00.
 - Estado da validação: aguardando CI da candidata; não declarar APK validado até auditoria estática, compilação, assinatura e empacotamento concluírem.
 - Pendências mantidas: auditoria lado a lado dos 43 pares EEPC/XGE, demais variantes e suplementos, testes funcionais e instalação em dispositivo/emulador.
+
+
+## Continuidade — lote alfabético 4
+
+A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Branco nas duas edições, separa Farpas Mentais TCE 2014 da reimpressão PHB 2024 e completa a revisão de Chuva de Meteoros e Ilusão Menor. O build #1313 da v2.08 está confirmado como sucesso; a CI da v2.09 ainda precisa validar o novo head. Não há teste em dispositivo físico registrado.

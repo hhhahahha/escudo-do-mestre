@@ -2605,3 +2605,27 @@ Os lotes de 8º círculo 2014 e 9º círculo 2014/suplementos foram reconciliado
 - [Elemental Evil Player's Companion — PDF](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf)
 
 Este lote não declara concluída a auditoria integral da biblioteca. A revisão de outras magias, variantes e suplementos continua pendente; compilação CI, assinatura e empacotamento devem ser confirmados no novo head.
+
+
+# Auditoria mecânica — lote alfabético 4 (12 de dezembro de 2026)
+
+**Escopo:** cinco magias em sequência após o lote 3, com as fichas 2014, 2024 e suplementares mantidas separadas.
+
+| Magia | Revisão registrada |
+|---|---|
+| Chuva de Meteoros (*Meteor Swarm*) | Rechecadas as fichas 2014 e 2024: quatro pontos, esferas de 12 m, 20d6 de fogo + 20d6 contundente, salvaguarda de Destreza, limite de uma aplicação por criatura e dano/ignição de objetos. Preservada a regra de espalhar ao redor de esquinas apenas na redação 2014; 2024 mantém o texto próprio para objetos não mágicos. |
+| Mente em Branco (*Mind Blank*) | Identificada ausência nas duas edições e adicionadas fichas independentes 2014 e 2024. 2014 mantém imunidade a magias de Adivinhação; 2024 especifica proteção contra detecção de tendência, emoções e localização, observação remota e controle mental. |
+| Espinho Mental (*Mind Spike*) | Separadas as duas regras: XGE 2014 permanece como magia de 2º círculo, com Concentração e dano 3d8; a versão 2024 é truque de Evocação, sem Concentração, com alcance de 36 m e o mesmo dano inicial. |
+| Farpas Mentais (*Mind Sliver*) | Revisada a versão TCE 2014 e adicionada a reimpressão PHB 2024 como registro próprio. Preservados teste de Inteligência, 1d6 psíquico, penalidade de 1d4 no próximo teste de resistência e progressão por nível do personagem. |
+| Ilusão Menor (*Minor Illusion*) | Corrigidos componentes materiais, classes e regras de som/imagem. 2014 preserva a ação para dispensar; 2024 usa a ação Estudar e torna a imagem tênue para quem reconhece a ilusão. |
+
+### Fontes consultadas
+- [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
+- [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Mind Blank 2014](https://www.dndbeyond.com/spells/2190-mind-blank)
+- [D&D Beyond — Mind Spike 2024](https://www.dndbeyond.com/spells/2619038-mind-spike)
+- *Tasha's Cauldron of Everything*, p. 108 — Mind Sliver.
+- *Player's Handbook* (2024), p. 298 — Mind Sliver.
+
+A revisão é editorial e mecânica; não declara teste físico em dispositivo. A CI Android da v2.09 ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento.
+

@@ -1602,3 +1602,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar execução completa da CI Android do novo commit, APK assinado, verificação de assinatura e empacotamento.
 - [ ] Testar instalação e fluxos de biblioteca em dispositivo/emulador; o build automatizado não substitui esse teste.
 - [ ] Continuar a sequência alfabética de auditoria após Message e manter aberta a revisão de suplementos e variantes.
+
+
+## Auditoria mecânica — lote alfabético 4 (12 de dezembro de 2026)
+
+- [x] Rechecar Chuva de Meteoros 2014 e 2024, mantendo a diferença de propagação e a redação de dano a objetos.
+- [x] Adicionar Mente em Branco 2014 e 2024, ausente nas duas bibliotecas.
+- [x] Corrigir Espinho Mental 2024 para truque de Evocação sem Concentração; preservar Mind Spike 2014 de XGE como 2º círculo.
+- [x] Revisar Farpas Mentais TCE 2014 e adicionar a reimpressão PHB 2024 como ficha separada.
+- [x] Rechecar Ilusão Menor 2014 e 2024, incluindo componentes, classes, som, imagem e ação de exame.
+- [x] Atualizar assertions de regressão, nota de versão e overlay para v2.09 / versionCode 110.
+- [ ] Confirmar auditoria estática, compilação do APK, assinatura, verificação e empacotamento na CI.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador; não confundir build com teste físico.
+- [ ] Prosseguir com o lote alfabético seguinte após Ilusão Menor.

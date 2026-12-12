@@ -3218,6 +3218,118 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         mechanics = "Você convoca espíritos pestilentos que formam um enxame Grande de insetos, roedores ou morcegos em um espaço desocupado que possa ver. Você recebe Meia Cobertura enquanto estiver a até 1,5 m do enxame e pode movê-lo até 4,5 m quando se desloca no seu turno. Uma criatura que você veja entra no espaço do enxame ou começa o turno a até 1,5 m dele; você pode forçá-la a fazer um teste de Destreza. Em falha, sofre 3d10 de dano perfurante e fica Envenenada até o início do próximo turno; em sucesso, sofre metade do dano. Cada criatura só faz esse teste uma vez por turno. O dano aumenta em 1d10 por espaço acima do 4º."
     )
 
+    "5e-chuva-meteoros", "5e-enxame-meteoros" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Chuva de Meteoros",
+        englishName = "Meteor Swarm",
+        level = 9,
+        school = "Evocação",
+        castingTime = "1 ação",
+        range = "1,6 km",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Feiticeiro, Mago",
+        areaOfEffect = "Quatro esferas de 12 m de raio, centradas em pontos visíveis no alcance; a esfera se espalha ao redor de esquinas",
+        damageOrHealing = "20d6 de dano de fogo + 20d6 de dano contundente; metade em sucesso",
+        savingThrow = "Destreza; sucesso: metade do dano total",
+        mechanics = "Escolha até quatro pontos que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em um desses pontos faz um teste de resistência de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. A esfera se espalha ao redor de esquinas. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. A magia danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
+    )
+    "55-chuva-meteoros", "55-chuva-de-meteoros" -> copy(
+        source = "Player's Handbook (2024)",
+        name = "Chuva de Meteoros",
+        englishName = "Meteor Swarm",
+        level = 9,
+        school = "Evocação",
+        castingTime = "1 ação",
+        range = "1,6 km",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Feiticeiro, Mago",
+        areaOfEffect = "Quatro esferas de 12 m de raio, centradas em quatro pontos visíveis no alcance",
+        damageOrHealing = "20d6 de dano de fogo + 20d6 de dano contundente; metade em sucesso",
+        savingThrow = "Destreza; sucesso: metade do dano total",
+        mechanics = "Escolha quatro pontos diferentes que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em cada ponto faz um teste de resistência de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. Objetos não mágicos na área que não estejam sendo vestidos ou carregados também sofrem o dano; objetos inflamáveis começam a queimar."
+    )
+    "55-espinho-mental" -> copy(
+        source = "Player's Handbook (2024)",
+        name = "Espinho Mental",
+        englishName = "Mind Spike",
+        level = 0,
+        school = "Evocação",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "S",
+        duration = "1 hora",
+        classes = "Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Uma criatura que você possa ver a até 36 m",
+        damageOrHealing = "3d8 de dano psíquico; metade em sucesso",
+        savingThrow = "Sabedoria; falha: dano total e localização do alvo conhecida enquanto ambos estiverem no mesmo plano; sucesso: metade do dano",
+        mechanics = "Você lança uma ponta de energia psiônica na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; sofre 3d8 de dano psíquico em falha ou metade em sucesso. Em falha, você também sempre conhece a localização do alvo até a magia terminar, mas somente enquanto ambos estiverem no mesmo plano de existência. Enquanto tiver esse conhecimento, o alvo não pode se esconder de você e, se estiver Invisível, não recebe os benefícios dessa condição contra você.",
+        higherLevels = "Se conjurar esta magia usando um espaço de magia de 3º círculo ou superior, o dano aumenta em 1d8 por nível do espaço acima do 2º."
+    )
+    "supp-xge-mindspike" -> copy(
+        source = "Xanathar's Guide to Everything (XGE)",
+        name = "Espinho Mental",
+        englishName = "Mind Spike",
+        level = 2,
+        school = "Adivinhação",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "S",
+        duration = "Concentração, até 1 hora",
+        classes = "Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Uma criatura que você possa ver a até 18 m",
+        damageOrHealing = "3d8 de dano psíquico; metade em sucesso",
+        savingThrow = "Sabedoria; falha: dano total e localização do alvo conhecida enquanto ambos estiverem no mesmo plano; sucesso: metade do dano",
+        mechanics = "Você lança uma ponta de energia psiônica na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; sofre 3d8 de dano psíquico em falha ou metade em sucesso. Em falha, você também sempre conhece a localização do alvo até a magia terminar, mas somente enquanto ambos estiverem no mesmo plano de existência. Enquanto tiver esse conhecimento, o alvo não pode se esconder de você e, se estiver Invisível, não recebe os benefícios dessa condição contra você.",
+        higherLevels = "O dano psíquico aumenta em 1d8 por nível do espaço acima do 2º."
+    )
+    "supp-tce-mindsliver" -> copy(
+        source = "Tasha's Cauldron of Everything (TCE)",
+        name = "Farpas Mentais",
+        englishName = "Mind Sliver",
+        level = 0,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "1 rodada",
+        classes = "Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Uma criatura que você possa ver a até 18 m",
+        damageOrHealing = "1d6 de dano psíquico; aumenta por nível do personagem",
+        savingThrow = "Inteligência; em falha, sofre dano e subtrai 1d4 do próximo teste de resistência antes do fim do próximo turno",
+        mechanics = "Você lança uma farpa desorientadora de energia psíquica na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência; em falha, sofre 1d6 de dano psíquico e subtrai 1d4 do próximo teste de resistência que fizer antes do fim do seu próximo turno.",
+        higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+    )
+    "5e-ilusao-menor" -> copy(
+        source = "Player's Handbook (2014)",
+        name = "Ilusão Menor",
+        englishName = "Minor Illusion",
+        level = 0,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "S, M (um pouco de lã)",
+        duration = "1 minuto",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Som ou imagem de objeto contido em um cubo de 1,5 m",
+        mechanics = "Crie um som ou a imagem de um objeto dentro do alcance. O som pode variar de um sussurro a um grito e pode ser sua voz, a voz de outra pessoa, o rugido de um leão, uma batida de tambores ou qualquer outro som; ele continua durante a duração ou pode ocorrer em momentos distintos. A imagem não pode ser maior que um cubo de 1,5 m e não produz som, luz, cheiro ou outro efeito sensorial. Interagir fisicamente com a imagem revela a ilusão, pois objetos passam através dela. Uma criatura pode usar uma ação para examinar o som ou a imagem e fazer um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, reconhece a ilusão, que fica tênue para ela. Você pode dispensar a ilusão com uma ação ou conjurar a magia novamente."
+    )
+    "55-ilusao-menor" -> copy(
+        source = "Player's Handbook (2024)",
+        name = "Ilusão Menor",
+        englishName = "Minor Illusion",
+        level = 0,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "S, M (um pouco de lã)",
+        duration = "1 minuto",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Som audível a até 9 m ou imagem de objeto contida em um cubo de 1,5 m",
+        mechanics = "Crie um som ou uma imagem de objeto no alcance; a ilusão termina se você conjurar esta magia novamente. Se criar um som, seu volume pode variar de sussurro a grito e pode ser sua voz, a voz de outra pessoa, um rugido, batidas de tambor ou outro som escolhido. O som pode continuar sem interrupção ou ocorrer em momentos distintos. Se criar a imagem de um objeto, ela não pode ser maior que um cubo de 1,5 m e não produz som, luz, cheiro ou outro efeito sensorial. Interação física revela a ilusão, pois as coisas atravessam a imagem. Uma criatura pode usar a ação Estudar para examinar o som ou a imagem e fazer um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, reconhece a ilusão, que fica tênue para ela."
+    )
+
     else -> this
 }
 
@@ -4894,6 +5006,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch24(edition) +
                     nextSpellBatch25(edition) +
                     nextSpellBatch26(edition) +
+                    alphabeticAuditBatch4(edition) +
                     playerHandbook2024SpellBatch(edition) +
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition) +
@@ -8416,6 +8529,68 @@ private fun level7Rules2024SpellBatch(edition: String): List<LibrarySpell> {
             areaOfEffect = "Até seis criaturas que você possa ver a até 18 m.",
             damageOrHealing = "120 pontos de vida temporários, divididos entre as criaturas escolhidas.",
             mechanics = "Escolha até seis criaturas que você possa ver no alcance. A magia concede um total de 120 pontos de vida temporários, que você distribui entre as criaturas escolhidas na proporção que desejar."
+        )
+    )
+}
+
+
+
+/** Alphabetical audit batch 4: Meteor Swarm, Mind Blank, Mind Spike, Mind Sliver and Minor Illusion. */
+private fun alphabeticAuditBatch4(edition: String): List<LibrarySpell> {
+    return if (edition == "5.5e") listOf(
+        LibrarySpell(
+            id = "55-mente-em-branco",
+            name = "Mente em Branco",
+            englishName = "Mind Blank",
+            level = 8,
+            school = "Abjuração",
+            castingTime = "1 ação",
+            range = "Toque",
+            components = "V, S",
+            duration = "24 horas",
+            classes = "Bardo, Mago",
+            description = "Você protege uma criatura voluntária contra invasões psíquicas, leitura mental e tentativas mágicas de localizar, observar ou controlar sua mente.",
+            source = "Player's Handbook (2024), p. 259",
+            areaOfEffect = "Uma criatura voluntária tocada",
+            damageOrHealing = "Imunidade a dano psíquico e à condição Enfeitiçado",
+            mechanics = "Até o fim da magia, uma criatura voluntária que você tocar fica Imune a dano psíquico e à condição Enfeitiçado. O alvo também não é afetado por efeitos que detectem suas emoções ou tendência, leiam seus pensamentos ou detectem magicamente sua localização. Nenhuma magia pode obter informações sobre o alvo, observá-lo remotamente ou controlar sua mente."
+        ),
+        LibrarySpell(
+            id = "55-farpas-mentais",
+            name = "Farpas Mentais",
+            englishName = "Mind Sliver",
+            level = 0,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V",
+            duration = "1 rodada",
+            classes = "Feiticeiro, Bruxo, Mago",
+            description = "Você tenta ferir temporariamente a mente de uma criatura que possa ver no alcance. Uma farpa psíquica causa dano e prejudica a próxima resistência do alvo.",
+            source = "Player's Handbook (2024), p. 298",
+            areaOfEffect = "Uma criatura que você possa ver a até 18 m",
+            damageOrHealing = "1d6 de dano psíquico; aumenta por nível do personagem",
+            savingThrow = "Inteligência; em falha, sofre dano e subtrai 1d4 do próximo teste de resistência antes do fim do próximo turno",
+            mechanics = "Escolha uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência; em falha, sofre 1d6 de dano psíquico e subtrai 1d4 do próximo teste de resistência que fizer antes do fim do seu próximo turno. Em sucesso, não sofre dano nem penalidade.",
+            higherLevels = "O dano aumenta para 2d6 no 5º nível, 3d6 no 11º nível e 4d6 no 17º nível do personagem."
+        )
+    ) else listOf(
+        LibrarySpell(
+            id = "5e-mente-em-branco",
+            name = "Mente em Branco",
+            englishName = "Mind Blank",
+            level = 8,
+            school = "Abjuração",
+            castingTime = "1 ação",
+            range = "Toque",
+            components = "V, S",
+            duration = "24 horas",
+            classes = "Bardo, Mago",
+            description = "Você protege uma criatura voluntária contra dano psíquico, leitura mental, magia de Adivinhação e efeitos que tentem invadir sua mente.",
+            source = "Player's Handbook (2014), p. 259",
+            areaOfEffect = "Uma criatura voluntária tocada",
+            damageOrHealing = "Imunidade a dano psíquico e à condição Enfeitiçado",
+            mechanics = "Até o fim da magia, uma criatura voluntária que você tocar fica Imune a dano psíquico, a qualquer efeito que detecte suas emoções ou leia seus pensamentos, a magias de Adivinhação e à condição Enfeitiçado. A proteção também impede magias ou efeitos de poder comparável que tentem afetar a mente do alvo ou obter informações sobre ele."
         )
     )
 }

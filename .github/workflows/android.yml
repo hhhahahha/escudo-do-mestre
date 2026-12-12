@@ -1602,12 +1602,31 @@ jobs:
           grep -Fq 's("55-mensagem","Mensagem"' "$SPELLS" || { echo "::error::Message 2024 ausente"; exit 1; }
           grep -Fq '2,5 cm de metal comum' "$SPELLS" || { echo "::error::Message 2014: barreira metálica incorreta"; exit 1; }
           grep -Fq '30 cm de pedra, metal ou madeira' "$SPELLS" || { echo "::error::Message 2024: barreiras incorretas"; exit 1; }
-          grep -Fq 'versionCode = 109' "$GRADLE" || {
-            echo "::error::versionCode 109 nao encontrado."
+
+          # Auditoria individual — lote alfabético 4: Meteor Swarm, Mind Blank, Mind Spike, Mind Sliver e Minor Illusion.
+          for spell_id in 5e-mente-em-branco 55-mente-em-branco 55-farpas-mentais; do
+            grep -Fq "id = \"$spell_id\"" "$SPELLS" || { echo "::error::Lote alfabético 4: ficha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '\"55-espinho-mental\" -> copy(' "$SPELLS" || { echo "::error::Mind Spike 2024: override ausente"; exit 1; }
+          grep -Fq 'level = 0' "$SPELLS" || { echo "::error::Mind Spike 2024 deve ser truque"; exit 1; }
+          grep -Fq '\"supp-xge-mindspike\" -> copy(' "$SPELLS" || { echo "::error::Mind Spike XGE 2014: revisão ausente"; exit 1; }
+          grep -Fq '\"supp-tce-mindsliver\" -> copy(' "$SPELLS" || { echo "::error::Mind Sliver TCE: revisão ausente"; exit 1; }
+          grep -Fq '\"5e-chuva-meteoros\", \"5e-enxame-meteoros\" -> copy(' "$SPELLS" || { echo "::error::Meteor Swarm 2014: revisão ausente"; exit 1; }
+          grep -Fq '\"55-chuva-meteoros\", \"55-chuva-de-meteoros\" -> copy(' "$SPELLS" || { echo "::error::Meteor Swarm 2024: revisão ausente"; exit 1; }
+          grep -Fq '\"5e-ilusao-menor\" -> copy(' "$SPELLS" || { echo "::error::Minor Illusion 2014: revisão ausente"; exit 1; }
+          grep -Fq '\"55-ilusao-menor\" -> copy(' "$SPELLS" || { echo "::error::Minor Illusion 2024: revisão ausente"; exit 1; }
+          grep -Fq 'a proteção também impede magias ou efeitos de poder comparável' "$SPELLS" || { echo "::error::Mind Blank 2014: proteção contra efeitos mentais ausente"; exit 1; }
+          grep -Fq 'Nenhuma magia pode obter informações sobre o alvo' "$SPELLS" || { echo "::error::Mind Blank 2024: proteção contra observação e controle ausente"; exit 1; }
+          grep -Fq 'subtrai 1d4 do próximo teste de resistência' "$SPELLS" || { echo "::error::Mind Sliver: penalidade no próximo teste ausente"; exit 1; }
+          grep -Fq 'a esfera se espalha ao redor de esquinas' "$SPELLS" || { echo "::error::Meteor Swarm 2014: propagação da esfera ausente"; exit 1; }
+          grep -Fq 'a ação Estudar para examinar' "$SPELLS" || { echo "::error::Minor Illusion 2024: ação Estudar ausente"; exit 1; }
+
+          grep -Fq 'versionCode = 110' "$GRADLE" || {
+            echo "::error::versionCode 110 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.08"' "$GRADLE" || {
-            echo "::error::versionName 2.08 nao encontrado."
+          grep -Fq 'versionName = "2.09"' "$GRADLE" || {
+            echo "::error::versionName 2.09 nao encontrado."
             exit 1
           }
 
@@ -1701,7 +1720,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.08 concluida."
+          echo "Auditoria EDM2.0 v2.09 concluida."
 
       - name: Preparar assinatura permanente
         env:
