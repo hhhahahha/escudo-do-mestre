@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.11 / versionCode 112 (CI da branch de auditoria pendente)  
+**Versão candidata:** EDM2.0 v2.12 / versionCode 113 (CI da branch de auditoria pendente)  
 **Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
 **Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Atualização atual:** lote alfabético 6; validar CI e confirmar os nomes dos artefatos v2.11 antes de marcar como concluído.
+**Atualização atual:** lotes alfabéticos 7–9; validar CI e confirmar os nomes dos artefatos v2.12 antes de marcar como concluído.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -1640,3 +1640,17 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] CI Android completa, assinatura e empacotamento.
 - [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
 - [ ] Prosseguir para o próximo lote alfabético e manter a auditoria de suplementos/reimpressões aberta.
+
+## Auditoria mecânica — lotes alfabéticos 7–9
+
+- [x] Lote 7: Passwall, Pass without Trace, Phantasmal Force, Phantasmal Killer e Phantom Steed.
+- [x] Lote 8: Planar Ally, Planar Binding, Plane Shift, Plant Growth e Poison Spray.
+- [x] Lote 9: Polymorph, Power Word Stun, Power Word Kill, Power Word Heal e Prayer of Healing.
+- [x] Inclusão da ficha 2014 ausente de Força Fantasmagórica.
+- [x] Inclusão da ficha 2014 ausente de Palavra de Poder: Curar.
+- [x] Inclusão da ficha 2024 ausente de Aliado Planar.
+- [x] Mantidas diferenças de classe, escola, componente, alcance, teste, dano e duração entre 2014 e 2024.
+- [x] Assertions de regressão atualizadas e candidata elevada para versionCode 113 / versionName 2.12.
+- [ ] CI Android completa, assinatura e empacotamento.
+- [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
+- [ ] Prosseguir com os lotes seguintes; suplementos e reimpressões continuam pendentes.
