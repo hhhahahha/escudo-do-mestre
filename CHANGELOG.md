@@ -269,3 +269,14 @@ A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.
 - Versão candidata: versionCode 113 / versionName 2.12.
 
 A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.12.
+
+## EDM2.0 v2.13 — auditoria dos lotes alfabéticos 10–12 (12 de dezembro de 2026)
+
+- **Lote 10:** Muralha Prismática, Ilusão Programada, Projetar Imagem, Proteção contra Energia e Proteção contra o Bem e o Mal. Corrigidas diferenças de dano por camada (10d6/12d6), gatilhos e reativação de ilusão, alternância de sentidos e componente material.
+- **Lote 11:** Proteção contra Veneno, Purificar Alimentos e Bebidas, Regeneração, Remover Maldição e Revivificar. Separados neutralização de veneno versus condição Envenenado, doença versus deterioração, regeneração/reanexação, quebra de Sintonia e condição da alma.
+- **Lote 12:** Reviver os Mortos, Vínculo Telepático de Rary, Reencarnação, Ressurreição e Ressurreição Verdadeira. Corrigidos requisitos da alma, cura de doenças, penalidades de retorno, tabela d100/d10, classes e componentes.
+- Mantidas diferenças próprias de 2014 e 2024 sem fundir fichas.
+- Três helpers independentes e assertions de CI adicionados para os trinta registros.
+- Candidata atualizada para versionCode 114 / versionName 2.13.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.13.
