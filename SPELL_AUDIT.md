@@ -2,8 +2,8 @@
 
 **Data da atualização mais recente:** 12 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Última versão candidata:** EDM2.0 v2.11 / versionCode 112; CI do novo head pendente.  
-**Lotes alfabéticos recentes:** lotes 5 e 6 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
+**Última versão candidata:** EDM2.0 v2.12 / versionCode 113; CI do novo head pendente.  
+**Lotes alfabéticos recentes:** lotes 5 a 9 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
 
 ## 1. Contagem após as alterações
@@ -2678,3 +2678,38 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Nondetection 2014](https://www.dndbeyond.com/spells/2199-nondetection); [Nondetection 2024](https://www.dndbeyond.com/spells/2619122-nondetection); [Nystul's Magic Aura 2024](https://www.dndbeyond.com/spells/2619124-nystuls-magic-aura); [Otiluke's Freezing Sphere 2024](https://www.dndbeyond.com/spells/2619126-otilukes-freezing-sphere); [Otiluke's Resilient Sphere 2014](https://www.dndbeyond.com/spells/2230-resilient-sphere); [Otiluke's Resilient Sphere 2024](https://www.dndbeyond.com/spells/2619128-otilukes-resilient-sphere); [Otto's Irresistible Dance 2014](https://www.dndbeyond.com/spells/2160-ottos-irresistible-dance); [Otto's Irresistible Dance 2024](https://www.dndbeyond.com/spells/2619130-ottos-irresistible-dance).
 
 **Estado:** alterações preparadas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
+
+## Auditoria mecânica — lotes alfabéticos 7, 8 e 9 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com as edições 2014 e 2024 revisadas como registros independentes. O lote mantém *Planar Ally* nas duas edições após acrescentar a ficha 2024 ausente.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 7 | Criar Passagem (*Passwall*) | Em ambas: superfície de madeira, gesso ou pedra, dimensões de 5 × 8 × 20 pés, estrutura sem instabilidade e ejeção segura ao fim. |
+| 7 | Passo Sem Rastro (*Pass without Trace*) | 2014: bônus +10, sem rastros e impossibilidade de rastreamento não mágico. 2024: bônus +10 dentro de Emanação de 30 pés e sem rastros. Componentes separados. |
+| 7 | Força Fantasmagórica (*Phantasmal Force*) | Criada ficha 2014 ausente. 2014 mantém Concentração, dano 1d6 e Investigação com ação; 2024 dura 1 minuto sem Concentração, dano 2d8 e ação Estudar. |
+| 7 | Assassino Fantasmagórico (*Phantasmal Killer*) | 2014: primeiro teste aplica Amedrontado sem dano; falhas no teste repetido causam 4d10 no início do turno. 2024: primeiro teste já causa 4d10 e Desvantagem; testes seguintes ocorrem no final do turno. |
+| 7 | Montaria Fantasmagórica (*Phantom Steed*) | Completados aparência, sela/freio/rédeas, desaparecimento do equipamento a mais de 10 pés, bloco de Cavalo de Montaria, velocidade de viagem, término antecipado por dano e 1 minuto para desmontar. |
+| 8 | Aliado Planar (*Planar Ally*) | Mantida a versão 2014 e adicionada a 2024 ausente. Registrados entidade conhecida, escolha do servo, ausência de compulsão, necessidade de comunicação e negociação de pagamento (100 PO/minuto, 1.000 PO/hora, 10.000 PO/dia). |
+| 8 | Vínculo Planar (*Planar Binding*) | Completados alvo, teste de Carisma ao fim da conjuração de 1 hora, obediência, possibilidade de distorção por criatura hostil, extensão da magia de invocação e retorno após o serviço. Classes, componente e progressão por edição foram separados. |
+| 8 | Transição Planar (*Plane Shift*) | 2014 preserva a opção de ataque mágico corpo a corpo contra criatura involuntária e salvaguarda de Carisma para evitar o banimento; 2024 transporta apenas grupo voluntário. |
+| 8 | Crescimento de Plantas (*Plant Growth*) | Completadas as modalidades de crescimento excessivo e enriquecimento agrícola, proporção de movimento de 4:1, áreas excluíveis em 2024 e duração do benefício agrícola. |
+| 8 | Rajada de Veneno (*Poison Spray*) | 2014: Conjuração, 10 pés, salvaguarda de Constituição. 2024: Necromancia, 30 pés, ataque mágico à distância; removida a salvaguarda e a restrição incorreta sobre respiração. |
+| 9 | Metamorfose (*Polymorph*) | 2014: imunidade de Metamorfos e alvo com 0 PV, estatísticas/PV da Besta e transferência do dano excedente. 2024: mantém tipo, tendência, personalidade, PV e Dados de Vida; recebe PV temporários. |
+| 9 | Palavra de Poder: Atordoar (*Power Word Stun*) | Separadas as versões: ambas usam limiar de 150 PV e salvaguardas repetidas; 2024 também reduz a 0 o deslocamento de alvo acima do limiar até o próximo turno. |
+| 9 | Palavra de Poder: Matar (*Power Word Kill*) | 2014: acima de 100 PV não produz efeito. 2024: acima de 100 PV causa 12d12 de dano psíquico. |
+| 9 | Palavra de Poder: Curar (*Power Word Heal*) | Adicionada ficha 2014 ausente e corrigidas as diferenças: 2014 é Evocação, Toque e V/S; 2024 é Encantamento, 60 pés e V. Ambas restauram todos os PV e removem condições especificadas. |
+| 9 | Prece de Cura (*Prayer of Healing*) | 2014: até seis criaturas, 2d8 + atributo de conjuração. 2024: até cinco criaturas, cura com atributo, benefício de Descanso Curto e limite de uma aplicação por Descanso Longo por alvo. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers independentes para os lotes 7, 8 e 9.
+- [x] Trinta fichas/combinações de edição revisadas, incluindo registros já existentes, uma ficha 2024 de Aliado Planar e duas fichas 2014 ausentes.
+- [x] Assertions de CI para os IDs, testes, efeitos e distinções de regras.
+- [x] Atualizada a candidata para EDM2.0 v2.12 / versionCode 113.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes em dispositivo/emulador.
+
+**Fontes principais:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Planar Binding 2014](https://www.dndbeyond.com/spells/2205-planar-binding); [Planar Ally 2024](https://www.dndbeyond.com/spells/2618861-planar-ally); [Planar Binding 2024](https://www.dndbeyond.com/spells/2618864-planar-binding).
+
+**Estado:** código e assertions registrados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.12 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
