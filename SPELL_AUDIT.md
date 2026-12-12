@@ -2747,3 +2747,37 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Prismatic Wall 2024](https://www.dndbeyond.com/spells/2618898-prismatic-wall); [Rary's Telepathic Bond 2024](https://www.dndbeyond.com/spells/2618925-rarys-telepathic-bond); [True Resurrection 2014](https://www.dndbeyond.com/spells/2285-true-resurrection); [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection).
 
 **Estado:** alterações e assertions na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.13 pendente. Auditoria integral e suplementos/reimpressões continuam abertos.
+
+## Auditoria mecânica — lotes alfabéticos 13, 14 e 15 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com as versões 2014 e 2024 tratadas como registros independentes sempre que presentes no catálogo.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 13 | Santuário (*Sanctuary*) | Separados os gatilhos de encerramento e o procedimento de resistência do atacante; efeitos de área não são bloqueados. |
+| 13 | Silêncio (*Silence*) | Confirmados raio de 6 m, bloqueio de som, imunidade a dano trovejante, condição Surdo e impedimento de componentes Verbais. |
+| 13 | Sugestão (*Suggestion*) | Corrigidos componentes materiais e completados limite de palavras, atividade razoável, imunidade a Enfeitiçado, condições de término e interrupção por dano. |
+| 13 | Sono (*Sleep*) | 2014 mantém reserva de 5d8 e prioridade por PV atuais; 2024 usa dois testes de Sabedoria, Incapacitado e depois Inconsciente, com Concentração. |
+| 13 | Simulacro (*Simulacrum*) | Diferenciados componentes, restrições de progressão, descanso, recuperação de PV e destruição de cópias anteriores. |
+| 14 | Semiplano (*Demiplane*) | Completados porta, sala extradimensional, acesso, desaparecimento da porta e permanência de criaturas/objetos no semiplano. |
+| 14 | Símbolo (*Symbol*) | Detalhados suporte, limite de movimento do objeto, detecção, gatilhos, esfera após ativação e oito opções de efeito. |
+| 14 | Sinal de Esperança (*Beacon of Hope*) | Confirmados alvos, Vantagem em testes de Sabedoria e contra a morte e cura máxima. |
+| 14 | Sugestão em Massa (*Mass Suggestion*) | Confirmados até doze alvos, limite de 25 palavras, teste de Sabedoria, interrupção e progressão de duração sem Concentração. |
+| 14 | Sentido da Besta (*Beast Sense*) | Explicitada a percepção pelos sentidos da Besta e a perda dos próprios sentidos enquanto a conexão é usada. |
+| 15 | Servo Invisível (*Unseen Servant*) | Completados atributos básicos, limite de carga, incapacidade de atacar, tarefas simples e limite de distância. |
+| 15 | Salto (*Jump*) | Separadas a triplicação da distância de salto em 2014 e a opção de salto de 9 m gastando 3 m de deslocamento em 2024. |
+| 15 | Sexto Sentido (*Foresight*) | Confirmadas imunidade à Surpresa, Vantagem em ataques/testes e Desvantagem nos ataques contra o alvo; sem Concentração. |
+| 15 | Santuário Particular de Mordenkainen (*Mordenkainen's Private Sanctum*) | Completadas as opções contra som, visão, Adivinhação, teletransporte e viagem planar, além da permanência após conjuração diária por 365 dias. |
+| 15 | Vidência (*Scrying*) | Detalhados teste de Sabedoria, modificadores por conhecimento/conexão, sensor invisível, observação e imunidade de 24 horas após sucesso. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers independentes para os lotes 13, 14 e 15.
+- [x] Assertions de CI para os 30 IDs/variantes e principais regras mecânicas.
+- [x] Candidata preparada: EDM2.0 v2.14 / versionCode 115.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [SRD 5.1](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf); [SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+
+**Estado:** código, documentação e assertions preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.14 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
