@@ -256,7 +256,7 @@ import sys
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 
-if not re.search(r"\\bfun\\s+rollInlineDice\\s*\\(", source):
+if not re.search(r"\bfun\s+rollInlineDice\s*\(", source):
     anchor = "    fun rollSpellDamage(rawExpression: String) {"
     if source.count(anchor) != 1:
         raise SystemExit("Ponto de inserção da rolagem genérica não encontrado de forma única.")
@@ -280,7 +280,7 @@ if not re.search(r"\\bfun\\s+rollInlineDice\\s*\\(", source):
 """
     source = source.replace(anchor, function + anchor, 1)
 
-if not re.search(r"\\bfun\\s+rollInlineDice\\s*\\(", source):
+if not re.search(r"\bfun\s+rollInlineDice\s*\(", source):
     raise SystemExit("Função genérica rollInlineDice não foi restaurada.")
 if "fun rollNoteDice(" not in source:
     raise SystemExit("Função específica rollNoteDice da v2.20 não foi encontrada.")
