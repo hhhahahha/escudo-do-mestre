@@ -257,7 +257,7 @@ path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 
 def extract_local_function(text, name):
-    pattern = re.compile(r"(?m)^    fun " + re.escape(name) + r"\\s*\\([^\\n]*\\)\\s*\\{")
+    pattern = re.compile(r"(?m)^    fun " + re.escape(name) + r"\s*\([^\n]*\)\s*\{")
     matches = list(pattern.finditer(text))
     if len(matches) != 1:
         raise SystemExit(f"Esperada uma declaração local de {name}; encontradas {len(matches)}.")
@@ -276,7 +276,7 @@ def extract_local_function(text, name):
                 break
     if closing is None:
         raise SystemExit(f"Bloco Kotlin de {name} não foi fechado.")
-    newline = text.find("\\n", closing)
+    newline = text.find("\n", closing)
     end = len(text) if newline < 0 else newline + 1
     return match.start(), end, text[match.start():end]
 
