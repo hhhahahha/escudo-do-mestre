@@ -1,0 +1,22 @@
+name: Round 2 source archive inspection
+
+on:
+  push:
+    branches:
+      - audit/alphabetical-spell-batch-05-2026-12-12
+
+permissions:
+  contents: read
+
+jobs:
+  export-base-archive:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Export original project-base archive
+        uses: actions/upload-artifact@v4
+        with:
+          name: edm20-base-round2-audit
+          path: EDM2.0.zip
+          if-no-files-found: error
