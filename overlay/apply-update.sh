@@ -93,6 +93,29 @@ print(
 )
 PYPRUNE
 
+# Remover apenas IDs sem consumidores; os elementos visuais permanecem.
+python3 - "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml" <<'PYWIDGETIDS'
+from pathlib import Path
+import sys
+import xml.etree.ElementTree as ET
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+unused_ids = (
+    '    android:id="@+id/widget_note_root"\n',
+    '        android:id="@+id/widget_note_separator"\n',
+)
+for line in unused_ids:
+    count = source.count(line)
+    if count != 1:
+        raise SystemExit(f"ID redundante do widget não encontrado de forma única: {line.strip()} ({count})")
+    source = source.replace(line, "", 1)
+
+ET.fromstring(source)
+path.write_text(source, encoding="utf-8")
+print("Limpeza de recursos: removidos os IDs não referenciados widget_note_root e widget_note_separator; estrutura visual mantida.")
+PYWIDGETIDS
+
 python3 - "$MAIN" <<'PYNOTESPELL'
 from pathlib import Path
 import sys
