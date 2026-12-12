@@ -5775,11 +5775,11 @@ private fun LibrarySpell.withAlphabeticalSpellBatch11Rules2026(): LibrarySpell =
         school = "Necromancia",
         castingTime = "1 ação",
         range = "Toque",
-        components = "V, S, M (um diamante no valor mínimo de 300 PO, consumido)",
+        components = "V, S, M (diamantes no valor de 300 PO, consumidos)",
         duration = "Instantânea",
         classes = "Clérigo, Paladino",
         damageOrHealing = "A criatura retorna com 1 PV.",
-        mechanics = "Você toca uma criatura que morreu no último minuto. Se a alma dela estiver livre e disposta a retornar, a criatura volta à vida com 1 Ponto de Vida. A magia não restaura partes do corpo ausentes."
+        mechanics = "Você toca uma criatura que morreu no último minuto. Ela retorna à vida com 1 Ponto de Vida. A magia não pode trazer de volta uma criatura que tenha morrido de velhice e não restaura partes do corpo ausentes."
     )
     "55-reviver" -> copy(
         name = "Revivificar",
