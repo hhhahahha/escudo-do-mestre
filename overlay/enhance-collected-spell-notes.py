@@ -38,7 +38,7 @@ new_formatter = '''private fun formatCollectedSpellText(spell: LibrarySpell, edi
 '''
 
 start_anchor = "private fun formatCollectedSpellText("
-end_anchor = "\\n\\nprivate fun NoteBox.withCollectedSpell"
+end_anchor = chr(10) + chr(10) + "private fun NoteBox.withCollectedSpell"
 formatter_start = source.index(start_anchor)
 formatter_end = source.index(end_anchor, formatter_start)
 source = source[:formatter_start] + new_formatter + source[formatter_end:]
