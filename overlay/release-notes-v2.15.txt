@@ -1,0 +1,21 @@
+EDM2.0 v2.15
+
+Notas e caixinhas — colecionar magias da biblioteca:
+
+- Adicionada a ação “Colecionar magia da biblioteca” ao editor de caixinhas.
+- O seletor permite alternar entre D&D 5e (2014) e D&D 5.5e (2024), pesquisar por nome em português/inglês e filtrar por círculo.
+- O catálogo inclui as magias personalizadas salvas pelo usuário em cada edição.
+- Ao selecionar uma magia, o título da caixinha passa a ser o nome da magia e o conteúdo recebe os dados disponíveis: edição, círculo, escola, fonte, tempo, ritual, alcance, componentes, duração, classes, área, dano/cura, ataque, resistência, descrição, regras, bloco de estatísticas e progressão.
+- A ficha selecionada é salva como snapshot estruturado dentro da caixinha, junto do texto preenchido. Alterações futuras na biblioteca não modificam silenciosamente uma nota já colecionada.
+- Ao substituir conteúdo pessoal existente, o aplicativo pede confirmação e preserva a imagem da caixinha.
+- Notas antigas continuam compatíveis; caixas sem magia colecionada mantêm seu comportamento original.
+
+Biblioteca:
+- Mantidas as edições 2014 e 2024 independentes.
+- Os registros personalizados continuam separados por edição.
+
+Validação:
+- A CI Android precisa confirmar auditoria estática, compilação, assinatura, verificação e empacotamento desta candidata.
+- Teste em dispositivo/emulador ainda é necessário para validar o fluxo visual e a persistência após reabertura.
+
+Versão Android: versionCode 116 / versionName 2.15.
