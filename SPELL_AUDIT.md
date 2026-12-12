@@ -2,7 +2,7 @@
 
 **Data da atualização mais recente:** 12 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Última versão candidata:** EDM2.0 v2.12 / versionCode 113; CI do novo head pendente.  
+**Última versão candidata:** EDM2.0 v2.13 / versionCode 114; CI do novo head pendente.  
 **Lotes alfabéticos recentes:** lotes 5 a 9 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
 
@@ -2713,3 +2713,37 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Fontes principais:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Planar Binding 2014](https://www.dndbeyond.com/spells/2205-planar-binding); [Planar Ally 2024](https://www.dndbeyond.com/spells/2618861-planar-ally); [Planar Binding 2024](https://www.dndbeyond.com/spells/2618864-planar-binding).
 
 **Estado:** código e assertions registrados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.12 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
+
+## Auditoria mecânica — lotes alfabéticos 10, 11 e 12 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com cada versão 2014 e 2024 revisada como registro independente.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 10 | Muralha Prismática (*Prismatic Wall*) | Corrigidas as camadas, salvaguardas, luz e condições de destruição. A progressão de dano permanece distinta: 10d6 por camada colorida em 2014 e 12d6 em 2024. |
+| 10 | Ilusão Programada (*Programmed Illusion*) | Completados gatilho visual/audível a até 30 pés da área, limite de 30 pés cúbicos, apresentação de até 5 minutos, intervalo de 10 minutos e reativação. Componentes separados por edição. |
+| 10 | Projetar Imagem (*Project Image*) | 2014 mantém Ação Bônus para alternar sentidos, cegueira/surdez quanto ao ambiente próprio e movimento de até o dobro do deslocamento. 2024 move a imagem até 60 pés com Ação Mágica e usa a estatueta de 5+ PO. |
+| 10 | Proteção contra Energia (*Protection from Energy*) | Confirmados toque, Concentração, duração de 1 hora, lista de cinco tipos de dano e lista de classes por edição. |
+| 10 | Proteção contra o Bem e o Mal (*Protection from Evil and Good*) | Confirmados tipos protegidos, Desvantagem nos ataques, proteção contra Enfeitiçado/Amedrontado/Possessão e Vantagem em novos testes. Componentes consumidos distintos: água benta ou prata e ferro (2014); frasco de água benta de 25+ PO (2024). |
+| 11 | Proteção contra Veneno (*Protection from Poison*) | 2014 neutraliza um veneno, escolhendo um conhecido ou aleatório caso existam vários. 2024 encerra a condição Envenenado. Ambas preservam Vantagem contra envenenamento e Resistência a dano de veneno. |
+| 11 | Purificar Alimentos e Bebidas (*Purify Food and Drink*) | 2014 remove veneno e doença; 2024 remove veneno e deterioração. Mantida esfera de 5 pés e conjuração como ritual nas versões respectivas. |
+| 11 | Regeneração (*Regenerate*) | 2014: cura inicial, 1 PV por turno e crescimento em 2 minutos; se a parte decepada for mantida junto ao coto, pode ser reanexada instantaneamente. 2024 mantém a regeneração após 2 minutos sem regra de reanexação. |
+| 11 | Remover Maldição (*Remove Curse*) | Completadas as regras para todas as maldições sobre criatura/objeto e a exceção de item mágico: a maldição do item permanece, mas a Sintonia é rompida. |
+| 11 | Revivificar (*Revivify*) | 2014 mantém a exigência de alma livre e disposta; 2024 explicita que a magia não pode reviver quem morreu de velhice. Ambas retornam com 1 PV e não restauram partes ausentes. |
+| 12 | Reviver os Mortos (*Raise Dead*) | 2014 mantém alma livre/disposta, cura de doenças não mágicas, venenos e penalidade de –4 em ataques/testes; doenças mágicas e maldições persistem. 2024 usa o texto de 1 PV, neutralização de veneno, fechamento de feridas e penalidade em Testes de D20. |
+| 12 | Vínculo Telepático de Rary (*Rary's Telepathic Bond*) | 2014: Ritual e criaturas com Inteligência 2 ou menos não são afetadas. 2024: não afeta criaturas incapazes de comunicar-se em qualquer idioma; lista de classes atualizada. |
+| 12 | Reencarnação (*Reincarnate*) | 2014: corpo adulto, alma livre/disposta e tabela de raça com d100. 2024: aceita Humanoide morto ou parte do corpo, usa tabela de espécie d10 e preserva capacidades, substituindo traços da espécie. |
+| 12 | Ressurreição (*Resurrection*) | 2014: cura venenos/doenças não mágicas, preserva doenças mágicas/maldições e impõe –4 em ataques/testes. 2024: retorna com todos os PV, fecha feridas e restaura partes ausentes, com penalidade em Testes de D20 e provação ao conjurador após 365 dias. |
+| 12 | Ressurreição Verdadeira (*True Resurrection*) | 2014: alma livre/disposta e componente de água benta com diamantes. 2024: diamantes consumidos e cura de contágios mágicos, preservando criação de corpo e restauração de órgãos/membros. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers individuais adicionados para os lotes 10, 11 e 12.
+- [x] Trinta registros 2014/2024 revisados; diferenças principais cobertas por assertions de CI.
+- [x] Versão candidata atualizada para EDM2.0 v2.13 / versionCode 114.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Prismatic Wall 2024](https://www.dndbeyond.com/spells/2618898-prismatic-wall); [Rary's Telepathic Bond 2024](https://www.dndbeyond.com/spells/2618925-rarys-telepathic-bond); [True Resurrection 2014](https://www.dndbeyond.com/spells/2285-true-resurrection); [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection).
+
+**Estado:** alterações e assertions na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.13 pendente. Auditoria integral e suplementos/reimpressões continuam abertos.
