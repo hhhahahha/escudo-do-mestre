@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão-base preparada:** EDM2.0 v2.08 / versionCode 109 (CI do novo commit pendente)  
-**Último build confirmado:** EDM2.0 v2.07, workflow #1310, concluído com sucesso.  
-**Último commit validado antes desta atualização:** `23d06d04258aac7b7ff2df5a7fb8257de59fc70b`.  
-**Atualização atual:** lote alfabético 3; compilar, verificar assinatura e empacotar antes de marcar como validado.
+**Versão candidata:** EDM2.0 v2.10 / versionCode 111 (CI da branch de auditoria pendente)  
+**Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
+**Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
+**Atualização atual:** lote alfabético 5; validar CI e confirmar os nomes dos artefatos v2.10 antes de marcar como concluído.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
