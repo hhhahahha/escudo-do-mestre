@@ -1741,10 +1741,12 @@ jobs:
           grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
           grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
 
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.19.txt" || { echo "::error::Nota v2.19 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.20.txt" || { echo "::error::Nota v2.20 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls.py.zlib.b64" || { echo "::error::Enhancer de rolagem do editor ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls-v219.py.zlib.b64" || { echo "::error::Enhancer da gaveta v2.19 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls-v220.py.zlib.b64" || { echo "::error::Enhancer de rolagens rápidas v2.20 ausente"; exit 1; }
           grep -Fq 'enhance-note-roll-controls-v219.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Gaveta v2.19 não está integrada ao overlay"; exit 1; }
+          grep -Fq 'enhance-note-roll-controls-v220.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Correções v2.20 não estão integradas ao overlay"; exit 1; }
           grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
           grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
           grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
@@ -1762,7 +1764,8 @@ jobs:
           grep -Fq 'private fun SpellLongSection(' "$MAIN" || { echo "::error::Seções simples da ficha ausentes"; exit 1; }
           if grep -Fq 'private fun SpellMetaCard(' "$MAIN"; then echo "::error::Mini cartões individuais ainda existem"; exit 1; fi
           grep -Fq 'spellDiceHighlightRegex' "$MAIN" || { echo "::error::Destaque das expressões de dados ausente"; exit 1; }
-          grep -Fq 'findDiceExpressionAt(value, it)' "$MAIN" || { echo "::error::Toque não está ligado ao parser de dados"; exit 1; }
+          grep -Fq 'findTappedDiceExpression(textLayout, value, tapOffset)' "$MAIN" || { echo "::error::Hit-test de dados por toque real ausente"; exit 1; }
+          grep -Fq 'layout.getBoundingBox(index).contains(tapOffset)' "$MAIN" || { echo "::error::Validação de toque sobre os caracteres ausente"; exit 1; }
           grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
           grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
           grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
@@ -1771,6 +1774,13 @@ jobs:
           grep -Fq 'drawer_expanded' "$MAIN" || { echo "::error::Estado recolhível da gaveta não está persistido"; exit 1; }
           grep -Fq 'custom_roll_shortcuts' "$MAIN" || { echo "::error::Persistência dos botões adicionais ausente"; exit 1; }
           grep -Fq 'spell_damage_bonus_expression' "$MAIN" || { echo "::error::Dano extra com expressão completa ausente"; exit 1; }
+          grep -Fq 'note_damage_bonus_expression' "$MAIN" || { echo "::error::Bônus de dano nas notas ausente"; exit 1; }
+          grep -Fq 'note_damage_bonus_exclude_d20' "$MAIN" || { echo "::error::Exclusão de d20 no bônus da nota ausente"; exit 1; }
+          grep -Fq 'noteRollHistoryPrefs' "$MAIN" || { echo "::error::Histórico persistente por nota ausente"; exit 1; }
+          grep -Fq 'showNoteRollHistory' "$MAIN" || { echo "::error::Botão de histórico no editor ausente"; exit 1; }
+          grep -Fq 'Text("Limpar", color = Danger)' "$MAIN" || { echo "::error::Ação explícita de limpeza do histórico ausente"; exit 1; }
+          grep -Fq 'Text("Rolagens rápidas"' "$MAIN" || { echo "::error::Seção de configurações de rolagem rápida ausente"; exit 1; }
+          grep -Fq 'N.DANO' "$MAIN" || { echo "::error::Atalho de dano das notas ausente"; exit 1; }
           grep -Fq '.clip(RoundedCornerShape(10.dp))' "$MAIN" || { echo "::error::Botões quadrados da gaveta ausentes"; exit 1; }
           grep -Fq 'customRollShortcuts.forEach' "$MAIN" || { echo "::error::Renderização dos atalhos adicionais ausente"; exit 1; }
           grep -Fq 'label = "ATQ"' "$MAIN" || { echo "::error::Atalho de acerto ausente"; exit 1; }
@@ -1782,20 +1792,20 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 120' "$GRADLE" || {
-            echo "::error::versionCode 120 nao encontrado."
+          grep -Fq 'versionCode = 121' "$GRADLE" || {
+            echo "::error::versionCode 121 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.19"' "$GRADLE" || {
-            echo "::error::versionName 2.19 nao encontrado."
+          grep -Fq 'versionName = "2.20"' "$GRADLE" || {
+            echo "::error::versionName 2.20 nao encontrado."
             exit 1
           }
 
           # Rolagem direta a partir de expressoes dentro do texto da nota.
           grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
           grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
-          grep -Fq 'onDiceExpressionTap?.invoke(tappedExpression)' "$MAIN"
-          grep -Fq 'onDiceExpressionTap = ::rollInlineDice' "$MAIN"
+          grep -Fq 'diceTapCallback.invoke(tappedExpression)' "$MAIN"
+          grep -Fq 'onDiceExpressionTap = if (noteInlineRollsEnabled) ::rollNoteDice else null' "$MAIN"
           grep -Fq 'private fun rollDiceExpression' "$MAIN"
           grep -Fq 'if (modifierOnly) "1d20$compact" else rawExpression' "$MAIN"
           grep -Fq 'Text("Rolagem rápida"' "$MAIN"
@@ -1894,7 +1904,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.19 concluida."
+          echo "Auditoria EDM2.0 v2.20 concluida."
 
       - name: Preparar assinatura permanente
         env:
