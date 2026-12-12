@@ -235,3 +235,15 @@ Versão Android: versionCode 109 / versionName 2.08.
 - Corrigido Espinho Mental 2024: agora é truque de Evocação sem Concentração; a versão XGE 2014 permanece como magia de 2º círculo.
 - Revisada Farpas Mentais TCE 2014 e adicionada sua reimpressão PHB 2024 como registro separado.
 - Incluídas assertions de regressão e versão Android v2.09 / versionCode 110. A validação final depende da CI Android.
+
+## EDM2.0 v2.10 — auditoria mecânica do lote alfabético 5 (12 de dezembro de 2026)
+
+- Despistar (Mislead): separados os efeitos de 2014 e 2024, incluindo a troca de sentidos por Ação Bônus apenas em 2014 e o término adicional da Invisibilidade ao causar dano em 2024.
+- Modificar Memória (Modify Memory): completados os testes, condições, interrupções, fala compreensível, fixação da memória, restauração e progressões de espaços superiores.
+- Cão Fiel de Mordenkainen: corrigidos os modos de ataque e as diferenças entre 2014 (ataque, perfurante, 100 pés) e 2024 (salvaguarda, força, 300 pés).
+- Mansão Magnífica de Mordenkainen: rechecados dimensões, cubos, servos, objetos e término nas duas edições.
+- Mover Terra: completados os limites geométricos, o intervalo de 10 minutos, as restrições de pedra e os efeitos sobre estruturas e vegetação; componentes 2014/2024 separados.
+- Acrescentadas assertions de regressão para os dez registros.
+- Corrigida a identificação dos artefatos do workflow, que antes nomeava os artefatos da candidata v2.09 como v2.08.
+
+A CI Android da candidata v2.10 ainda precisa confirmar auditoria estática, APK assinado, verificação de assinatura e empacotamento.
