@@ -10,6 +10,8 @@ NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 if ! grep -Fq 'var spellLibraryEdition by remember' "$MAIN"; then
   patch --batch --forward -d "$PROJECT_DIR" -p1 < "$OVERLAY_DIR/spell-libraries.patch" || echo "::warning::Patch de interface parcialmente aplicado; as verificações seguintes confirmarão os componentes obrigatórios."
 fi
+# GNU patch can leave an .orig snapshot beside MainActivity.kt; it is not source and must not ship.
+rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
