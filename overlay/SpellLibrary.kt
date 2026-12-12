@@ -5245,7 +5245,7 @@ private fun LibrarySpell.withAlphabeticalSpellBatch7Rules2026(): LibrarySpell = 
 }
 
 private fun LibrarySpell.withAlphabeticalSpellBatch8Rules2026(): LibrarySpell = when (id) {
-    "5e-aliado-planar" -> copy(
+    "5e-aliado-planar", "55-aliado-planar" -> copy(
         name = "Aliado Planar",
         englishName = "Planar Ally",
         level = 6,
@@ -5266,10 +5266,10 @@ private fun LibrarySpell.withAlphabeticalSpellBatch8Rules2026(): LibrarySpell = 
         range = "18 m",
         components = "V, S, M (uma joia de pelo menos 1.000 PO, consumida)",
         duration = "24 horas",
-        classes = "Bardo, Clérigo, Druida, Bruxo, Mago",
+        classes = "Bardo, Clérigo, Druida, Mago",
         savingThrow = "Carisma; sucesso: a criatura resiste ao vínculo.",
         mechanics = "Escolha um Celestial, Elemental, Feérico ou Corruptor dentro do alcance durante toda a conjuração. Ao concluir a hora, o alvo faz um teste de resistência de Carisma. Em falha, fica vinculado a você pela duração e deve seguir suas instruções da melhor maneira possível. Uma criatura hostil tenta distorcer suas palavras para cumprir ordens ao pé da letra e alcançar seus próprios objetivos. Se a criatura tiver sido convocada ou criada por outra magia, a duração dessa magia é estendida para corresponder à duração de Vínculo Planar. Quando conclui o serviço, se você estiver no mesmo plano, a criatura viaja até você para relatar; caso contrário, retorna ao local onde foi vinculada e permanece ali até a magia terminar.",
-        higherLevels = "Espaço de 6º círculo: 10 dias; 7º: 30 dias; 8º: 180 dias; 9º: 366 dias."
+        higherLevels = "Espaço de 6º círculo: 10 dias; 7º: 30 dias; 8º: 180 dias; 9º: 1 ano e 1 dia."
     )
     "55-vinculo-planar" -> copy(
         name = "Vínculo Planar",
@@ -5471,11 +5471,11 @@ private fun LibrarySpell.withAlphabeticalSpellBatch9Rules2026(): LibrarySpell = 
         level = 9,
         school = "Evocação",
         castingTime = "1 ação",
-        range = "18 m",
-        components = "V",
+        range = "Toque",
+        components = "V, S",
         duration = "Instantânea",
         classes = "Bardo, Clérigo",
-        areaOfEffect = "Uma criatura visível no alcance",
+        areaOfEffect = "Uma criatura tocada",
         damageOrHealing = "O alvo recupera todos os seus Pontos de Vida.",
         savingThrow = null,
         attack = null,
@@ -5531,9 +5531,9 @@ private fun LibrarySpell.withAlphabeticalSpellBatch9Rules2026(): LibrarySpell = 
 }
 
 private fun alphabeticalAuditBatch7to9(edition: String): List<LibrarySpell> {
-    if (edition != "5e") return emptyList()
-    val source = "Player's Handbook (2014), resumo mecânico em português"
-    return listOf(
+    val source = if (edition == "5.5e") "Basic Rules 2024, resumo mecânico em português"
+        else "Player's Handbook (2014), resumo mecânico em português"
+    return if (edition == "5e") listOf(
         LibrarySpell(
             id = "5e-forca-fantasmagorica",
             name = "Força Fantasmagórica",
@@ -5559,15 +5559,32 @@ private fun alphabeticalAuditBatch7to9(edition: String): List<LibrarySpell> {
             level = 9,
             school = "Evocação",
             castingTime = "1 ação",
-            range = "18 m",
-            components = "V",
+            range = "Toque",
+            components = "V, S",
             duration = "Instantânea",
             classes = "Bardo, Clérigo",
             description = "Uma palavra de poder restaura instantaneamente a vitalidade de uma criatura.",
             source = source,
-            areaOfEffect = "Uma criatura visível no alcance.",
+            areaOfEffect = "Uma criatura tocada.",
             damageOrHealing = "O alvo recupera todos os seus Pontos de Vida.",
-            mechanics = "Uma onda de energia curativa envolve uma criatura que você possa ver no alcance. O alvo recupera todos os seus Pontos de Vida. Se estiver Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, a condição termina. Se estiver Caído, pode usar sua Reação para se levantar."
+            mechanics = "Uma onda de energia curativa envolve uma criatura que você tocar. O alvo recupera todos os seus Pontos de Vida. Se estiver Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, a condição termina. Se estiver Caído, pode usar sua Reação para se levantar."
+        )
+    ) else listOf(
+        LibrarySpell(
+            id = "55-aliado-planar",
+            name = "Aliado Planar",
+            englishName = "Planar Ally",
+            level = 6,
+            school = "Conjuração",
+            castingTime = "10 minutos",
+            range = "18 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Clérigo",
+            description = "Você implora a uma entidade extraplanar conhecida por você por auxílio e negocia um serviço com um servo dela.",
+            source = source,
+            areaOfEffect = "Um Celestial, Elemental ou Corruptor que aparece em um espaço desocupado dentro do alcance.",
+            mechanics = "Você implora a uma entidade de outro plano conhecida por você, como um deus, príncipe demoníaco ou outro poder cósmico. Ela envia um Celestial, Elemental ou Corruptor leal a ela para ajudar, que aparece em um espaço desocupado dentro do alcance. Se souber o nome de uma criatura específica, pode pedir por ela, mas o Mestre pode enviar outra. A criatura não é obrigada a agir de uma forma específica nem a aceitar o serviço. Você precisa conseguir se comunicar com ela para negociar o serviço e o pagamento. Um serviço medido em minutos costuma exigir 100 PO por minuto; em horas, 1.000 PO por hora; e em dias, até 10 dias, 10.000 PO por dia. O Mestre pode ajustar o pagamento; tarefas alinhadas à ética da criatura podem custar menos ou nada, tarefas não perigosas podem custar metade e tarefas especialmente perigosas podem exigir mais. Se não houver acordo, a criatura retorna ao seu plano. Ao concluir o serviço ou expirar o prazo negociado, ela retorna ao seu plano natal e, se possível, relata o resultado."
         )
     )
 }
