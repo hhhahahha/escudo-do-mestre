@@ -5029,6 +5029,89 @@ private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026(): LibrarySpell = 
     else -> this
 }
 
+
+private fun LibrarySpell.withAlphabeticalSpellBatch6Rules2026(): LibrarySpell = when (id) {
+    "5e-nao-deteccao" -> copy(
+        name = "Indetectável",
+        classes = "Bardo, Patrulheiro, Mago",
+        components = "V, S, M (uma pitada de pó de diamante no valor de 25 PO, espalhado sobre o alvo e consumido pela magia)",
+        areaOfEffect = "Uma criatura voluntária, um lugar ou um objeto de até 3 m em qualquer dimensão",
+        mechanics = "Você oculta o alvo tocado contra magia de Adivinhação pela duração. O alvo pode ser uma criatura voluntária, um lugar ou um objeto que não exceda 3 m em qualquer dimensão. Nenhuma magia de Adivinhação pode ter o alvo como alvo, e ele não pode ser percebido por sensores mágicos de espionagem."
+    )
+    "55-nao-deteccao" -> copy(
+        name = "Indetectável",
+        classes = "Bardo, Patrulheiro, Mago",
+        components = "V, S, M (uma pitada de pó de diamante no valor de 25+ PO, consumido pela magia)",
+        areaOfEffect = "Uma criatura voluntária, um lugar ou um objeto de até 3 m em qualquer dimensão",
+        mechanics = "Você oculta o alvo tocado contra magias de Adivinhação pela duração. O alvo pode ser uma criatura voluntária, um lugar ou um objeto que não exceda 3 m em qualquer dimensão. Nenhuma magia de Adivinhação pode ter o alvo como alvo, e ele não pode ser percebido por sensores mágicos de espionagem."
+    )
+    "5e-aura-magica-nystul" -> copy(
+        name = "Aura Mágica de Nystul",
+        classes = "Mago",
+        components = "V, S, M (um pequeno quadrado de seda)",
+        mechanics = "Você toca uma criatura ou objeto e altera a maneira como ele aparece para magias e efeitos mágicos que detectam auras. Aura Falsa: um objeto não mágico pode parecer mágico, um item mágico pode parecer não mágico, ou sua aura pode parecer pertencer à escola de magia escolhida. Máscara: escolha um tipo de criatura e/ou tendência; magias e efeitos que detectam tipos de criatura ou tendências tratam o alvo como se tivesse o tipo e/ou a tendência escolhidos. Se conjurar a magia no mesmo alvo todos os dias por 30 dias, a ilusão permanece até ser dissipada."
+    )
+    "55-aura-magica-nystul" -> copy(
+        name = "Aura Mágica de Nystul",
+        classes = "Mago",
+        components = "V, S, M (um pequeno quadrado de seda)",
+        mechanics = "Você toca uma criatura voluntária ou um objeto que não esteja sendo vestido ou carregado. A criatura recebe Máscara e o objeto recebe Aura Falsa. Máscara: escolha um tipo de criatura diferente do tipo verdadeiro do alvo; magias e efeitos mágicos tratam o alvo como se fosse desse tipo. Aura Falsa: altere a aparência da aura do objeto para efeitos que detectam auras, como Detectar Magia; ele pode parecer mágico ou não mágico, ou parecer pertencer à escola de magia escolhida. Se conjurar a magia no mesmo alvo todos os dias por 30 dias, a ilusão permanece até ser dissipada."
+    )
+    "5e-esfera-congelante" -> copy(
+        name = "Esfera Congelante de Otiluke",
+        classes = "Mago",
+        areaOfEffect = "Esfera de 18 m de raio",
+        damageOrHealing = "10d6 de dano de frio",
+        savingThrow = "Constituição; metade do dano em sucesso.",
+        mechanics = "Um globo de frio dispara até um ponto dentro do alcance e explode. Cada criatura na esfera faz o teste de resistência. Se o globo atingir um corpo de água ou líquido principalmente composto de água, congela-o até 15 cm de profundidade em uma área quadrada de 9 m; o gelo dura 1 minuto. Criaturas que nadavam na superfície ficam Contidas no gelo e podem usar uma ação para fazer um teste de Força (Atletismo) contra sua CD de magia para se libertar. Você pode não lançar o globo ao concluir a conjuração; ele aparece em sua mão como uma esfera do tamanho de uma bala de funda. Você ou outra criatura pode arremessá-lo até 12 m ou lançá-lo com uma funda, usando o alcance normal da funda. Ele explode ao atingir algo; também pode ser colocado no chão sem quebrar e explode após 1 minuto.",
+        higherLevels = "O dano aumenta em 1d6 por nível do espaço acima do 6º."
+    )
+    "55-esfera-congelante" -> copy(
+        name = "Esfera Congelante de Otiluke",
+        classes = "Feiticeiro, Mago",
+        areaOfEffect = "Esfera de 18 m de raio",
+        damageOrHealing = "10d6 de dano de frio",
+        savingThrow = "Constituição; metade do dano em sucesso.",
+        mechanics = "Um globo de frio extremo dispara até o ponto escolhido dentro do alcance e explode. Cada criatura na esfera faz o teste de resistência. Se atingir um corpo de água, congela uma camada de 15 cm em uma área quadrada de 9 m por 1 minuto; criaturas que nadavam na superfície ficam Contidas no gelo e podem usar uma ação e um teste de Força (Atletismo) contra sua CD de magia para se libertar. Você pode reter o globo após concluir a conjuração; ele pode ser arremessado até 12 m ou lançado com uma funda, usando o alcance normal dela. O globo explode ao atingir algo ou após 1 minuto, se ainda não tiver sido quebrado.",
+        higherLevels = "O dano aumenta em 1d6 por nível do espaço acima do 6º."
+    )
+    "5e-esfera-resiliente" -> copy(
+        name = "Esfera Resiliente de Otiluke",
+        classes = "Mago",
+        components = "V, S, M (uma hemisfera de cristal transparente e outra hemisfera correspondente de goma-arábica)",
+        areaOfEffect = "Esfera que envolve uma criatura ou objeto Grande ou menor",
+        savingThrow = "Destreza; falha: o alvo é encerrado na esfera.",
+        mechanics = "Uma esfera de força cintilante envolve uma criatura ou objeto Grande ou menor no alcance. Uma criatura involuntária faz um teste de resistência de Destreza; em falha, fica encerrada pela duração. Nada físico, energia ou outro efeito mágico atravessa a barreira em qualquer direção. A esfera é imune a todo dano; criaturas e objetos dentro não podem ser danificados por ataques ou efeitos originados do lado de fora, e uma criatura dentro não pode causar dano ao exterior. A esfera é leve e tem o tamanho exato para conter o alvo. Uma criatura dentro pode usar sua ação para empurrar as paredes e rolar até metade do próprio deslocamento; outras criaturas também podem erguer e mover a esfera. Desintegrar lançada contra a esfera a destrói sem ferir o que está dentro."
+    )
+    "55-esfera-resiliente" -> copy(
+        name = "Esfera Resiliente de Otiluke",
+        school = "Abjuração",
+        classes = "Clérigo, Paladino, Mago",
+        components = "V, S, M (uma esfera de vidro)",
+        duration = "1 minuto",
+        areaOfEffect = "Esfera que envolve uma criatura ou objeto Grande ou menor",
+        savingThrow = "Destreza; falha: o alvo é encerrado na esfera.",
+        mechanics = "Uma esfera cintilante envolve uma criatura ou objeto Grande ou menor no alcance. Uma criatura involuntária faz um teste de resistência de Destreza; em falha, fica encerrada pela duração. Nada físico, energia ou outro efeito mágico atravessa a barreira em qualquer direção, embora uma criatura dentro possa respirar. A esfera é imune a todo dano; ataques e efeitos originados do lado de fora não podem danificar o que está dentro, e uma criatura dentro não pode danificar o exterior. A esfera é leve e tem o tamanho exato para conter o alvo. Uma criatura dentro pode usar sua ação para empurrar as paredes e rolar até metade do próprio deslocamento; outras criaturas também podem erguer e mover a esfera. Desintegrar lançada contra a esfera a destrói sem ferir o que está dentro. Esta versão não exige Concentração."
+    )
+    "5e-danca-irresistivel" -> copy(
+        name = "Dança Irresistível de Otto",
+        range = "9 m",
+        duration = "Concentração, até 1 minuto",
+        classes = "Bardo, Mago",
+        savingThrow = null,
+        mechanics = "Escolha uma criatura que possa ver no alcance. Ela começa a dançar de forma cômica, arrastando os pés e sapateando, e fica incapaz de controlar os movimentos. Criaturas imunes à condição Enfeitiçado são imunes à magia. A criatura deve usar todo o deslocamento para dançar sem sair do espaço; tem Desvantagem em testes de resistência de Destreza e jogadas de ataque, e outras criaturas têm Vantagem nas jogadas de ataque contra ela. A criatura pode usar sua ação para fazer um teste de resistência de Sabedoria; em sucesso, recupera o controle e a magia termina."
+    )
+    "55-danca-irresistivel" -> copy(
+        name = "Dança Irresistível de Otto",
+        range = "9 m",
+        duration = "1 minuto",
+        classes = "Bardo, Mago",
+        savingThrow = "Sabedoria; sucesso: dança até o fim do próximo turno. Falha: fica Enfeitiçada e dança pela duração.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Sabedoria. Em sucesso, dança de forma cômica até o fim do próximo turno e deve gastar todo o deslocamento dançando no próprio espaço. Em falha, fica Enfeitiçada pela duração; enquanto Enfeitiçada, dança no próprio espaço, deve gastar todo o deslocamento dançando, tem Desvantagem em testes de resistência de Destreza e jogadas de ataque, e outras criaturas têm Vantagem nas jogadas de ataque contra ela. Em cada um dos turnos dela, pode usar uma ação para se recompor e repetir o teste de Sabedoria, encerrando a magia sobre si em sucesso. Esta versão não exige Concentração."
+    )
+    else -> this
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -5072,7 +5155,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     worldOfWarcraftSpellBatch(edition) +
                     auditedCoreSpellAdditions(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
