@@ -1,0 +1,48 @@
+EDM2.0 v2.12
+
+Auditoria mecânica em lote — lotes alfabéticos 7, 8 e 9 (15 magias):
+
+Lote 7
+- Criar Passagem (Passwall), 2014 e 2024: superfície permitida, dimensões da abertura, estabilidade da estrutura e ejeção segura ao término.
+- Passo Sem Rastro (Pass without Trace), 2014 e 2024: bônus de Furtividade, ausência de rastros, impedimento de rastreamento mágico em 2014 e Emanação em 2024.
+- Força Fantasmagórica (Phantasmal Force), 2014 e 2024: adicionada a ficha 2014 ausente; separadas Concentração, dano e ação para examinar ilusão entre as edições.
+- Assassino Fantasmagórico (Phantasmal Killer), 2014 e 2024: corrigidos o momento do dano, os testes repetidos e os efeitos distintos do primeiro teste.
+- Montaria Fantasmagórica (Phantom Steed), 2014 e 2024: completados equipamento, distância em que ele desaparece, deslocamento, viagem e término.
+
+Lote 8
+- Aliado Planar (Planar Ally), 2014 e 2024: registrada a convocação de servos de entidade conhecida, ausência de compulsão e negociação com tabela de pagamento.
+- Vínculo Planar (Planar Binding), 2014 e 2024: completados alvo, salvaguarda, obediência, criatura hostil e durações por espaço; mantidos componentes e listas de classe próprias de cada edição.
+- Transição Planar (Plane Shift), 2014 e 2024: preservado em 2014 o ataque de toque e o banimento de criatura involuntária; versão 2024 mantém apenas o transporte de criaturas voluntárias.
+- Crescimento de Plantas (Plant Growth), 2014 e 2024: completadas as duas modalidades, a proporção de movimento, exclusões e enriquecimento agrícola.
+- Rajada de Veneno (Poison Spray), 2014 e 2024: 2014 mantém salvaguarda de Constituição; 2024 usa ataque mágico à distância e escola de Necromancia.
+
+Lote 9
+- Metamorfose (Polymorph), 2014 e 2024: corrigidas exceções, estatísticas, PV, PV temporários e equipamento.
+- Palavra de Poder: Atordoar (Power Word Stun), 2014 e 2024: limiar de PV e salvaguardas repetidas; em 2024, deslocamento 0 quando o alvo excede o limiar.
+- Palavra de Poder: Matar (Power Word Kill), 2014 e 2024: 2014 não afeta alvos acima de 100 PV; 2024 causa 12d12 de dano psíquico.
+- Palavra de Poder: Curar (Power Word Heal), 2014 e 2024: adicionada a ficha 2014 ausente; corrigidas escola, alcance e componentes distintos.
+- Prece de Cura (Prayer of Healing), 2014 e 2024: corrigidos número de alvos, cura, progressão e benefício de Descanso Curto em 2024.
+
+Infraestrutura:
+- Criadas fichas 2014 ausentes para Força Fantasmagórica e Palavra de Poder: Curar.
+- Adicionada a ficha 2024 de Aliado Planar, ausente na biblioteca.
+- Criados helpers separados para os três lotes e assertions de CI para as 30 combinações de edição/registro.
+- Atualizados SPELL_AUDIT.md, TASKS.md, PROJECT_STATUS.md e CHANGELOG.md.
+- Candidata Android: versionCode 113 / versionName 2.12.
+
+Limites:
+- Auditoria de toda a biblioteca, suplementos e reimpressões ainda aberta.
+- CI automatizada não substitui teste funcional de instalação e uso em dispositivo físico.
+
+Fontes principais:
+- D&D Beyond — Basic Rules 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- D&D Beyond — Basic Rules 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- Passwall / Pass without Trace 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- Passwall / Pass without Trace 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- Planar Binding 2014: https://www.dndbeyond.com/spells/2205-planar-binding
+- Planar Ally 2024: https://www.dndbeyond.com/spells/2618861-planar-ally
+- Planar Binding 2024: https://www.dndbeyond.com/spells/2618864-planar-binding
+- Phantasmal Force, Phantasmal Killer e Phantom Steed 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- Power Word Heal / Kill / Stun 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- Plant Growth 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+
