@@ -1687,7 +1687,7 @@ jobs:
           grep -Fq 'components = "V, S"' "$SPELLS" || { echo "::error::Power Word Heal 2014: componentes V/S ausentes"; exit 1; }
           grep -Fq '100 PO por minuto' "$SPELLS" || { echo "::error::Planar Ally: tabela de pagamento ausente"; exit 1; }
           grep -Fq 'Bardo, Clérigo, Druida, Bruxo, Mago' "$SPELLS" || { echo "::error::Planar Binding 2024: classe Bruxo ausente"; exit 1; }
-          grep -Fq 'cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
+          grep -Fq 'Cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
 
 
 
