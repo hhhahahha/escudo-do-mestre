@@ -1666,3 +1666,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] CI Android completa e verificação dos dois artefatos v2.13.
 - [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
 - [ ] Prosseguir com as próximas sequências alfabéticas; suplementos e reimpressões continuam pendentes.
+
+## Auditoria mecânica — lotes alfabéticos 13–15
+
+- [x] Lote 13: Santuário, Silêncio, Sugestão, Sono e Simulacro.
+- [x] Lote 14: Semiplano, Símbolo, Sinal de Esperança, Sugestão em Massa e Sentido da Besta.
+- [x] Lote 15: Servo Invisível, Salto, Sexto Sentido, Santuário Particular de Mordenkainen e Vidência.
+- [x] Preservar diferenças de regras entre 2014 e 2024, sem fundir fichas.
+- [x] Adicionar três helpers independentes e assertions de CI para os 30 IDs/variantes.
+- [x] Preparar overlay e notas para EDM2.0 v2.14 / versionCode 115.
+- [ ] Confirmar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Conferir os APK e projeto-fonte gerados para v2.14.
+- [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
+- [ ] Prosseguir para o próximo lote alfabético; auditoria de suplementos e reimpressões continua aberta.
