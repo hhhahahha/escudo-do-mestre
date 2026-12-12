@@ -10,27 +10,33 @@
 ## Limpeza geral — plano de três rondas
 
 ### Ronda 1 — inventário e limpeza segura (concluída)
-- [x] Inventariar os arquivos rastreados na raiz, overlay e workflow.
-- [x] Inspecionar os 28 arquivos da fonte Android expandida produzida pelo build v2.17.
-- [x] Conferir referências de layouts, XMLs, IDs, strings, ícone e texturas.
-- [x] Procurar backups, temporários, logs de debug, marcadores TODO/FIXME/XXX e duplicatas binárias.
-- [x] Conferir a auditoria de identidade dos registros de magia: 1.036 declarações e 1.036 IDs únicos.
-- [x] Corrigir o script para incluir as notas históricas v1.71–v1.73, que estavam guardadas no overlay mas eram ignoradas pelo loop de incorporação.
-- [x] Atualizar os resumos de versão que ainda indicavam v2.00 ou v2.15.
-- [x] Preservar recursos ativos e notas históricas; nenhum arquivo de uso comprovado foi apagado.
-- [ ] Executar a CI após a correção do script de notas e confirmar os artefatos.
+- [x] Inventariar arquivos rastreados na raiz, overlay e workflow.
+- [x] Inspecionar a fonte Android expandida e conferir referências de layouts, XMLs, IDs, strings, ícone e texturas.
+- [x] Procurar backups, temporários, logs de depuração, marcadores TODO/FIXME/XXX e duplicatas binárias.
+- [x] Confirmar 1.036 declarações de catálogo e 1.036 IDs únicos.
+- [x] Corrigir a incorporação das notas históricas v1.71–v1.73.
+- [x] Atualizar README, PROJECT_STATUS, TASKS e CHANGELOG para refletirem a candidata v2.17.
+- [x] Validar o script atualizado na CI #1462; build assinado, assinatura e empacotamento passaram.
 
-### Ronda 2 — auditoria profunda do código e do ZIP-base
-- [ ] Inspecionar as fontes originais dentro de EDM2.0.zip, não apenas a versão já limpa que sai do build.
-- [ ] Mapear funções, classes, imports, dependências Gradle, recursos e assets com referências diretas e indiretas.
-- [ ] Identificar código morto, cópias redundantes e recursos sem consumidores; remover somente após confirmar ausência de uso, reflexão ou entrada pelo Manifest.
-- [ ] Validar compilação e assinatura depois das remoções.
+### Ronda 2 — auditoria profunda do código e do ZIP-base (concluída)
+- [x] Inspecionar o ZIP-base original e a fonte extraída.
+- [x] Remover o workflow antigo android.yml da raiz do ZIP-base.
+- [x] Remover o helper sem chamadas appendDiceTerm.
+- [x] Remover PaperGrungeOverlay, PaperCloudOverlay, PaperLeavesOverlay e a estrutura PaperLeafMark, todos sem consumidores.
+- [x] Remover imports sem uso StrokeCap, drawscope.rotate e android.view.Gravity na tela de configuração.
+- [x] Remover as declarações de IDs XML sem referências widget_note_root e widget_note_separator, preservando as views e o visual do widget.
+- [x] Remover a geração de backup MainActivity.kt.orig do artefato final; o workflow também rejeita .orig, .rej, .bak, ~ e .tmp.
+- [x] Retirar a rotina de limpeza redundante de apply-update.sh, pois o ZIP-base já está limpo.
+- [x] Reduzir o ZIP-base de 949.229 para 944.329 bytes e de 27 para 26 arquivos.
+- [x] Inspecionar o artefato-fonte final: 28 arquivos, sem temporários ou backups.
+- [x] Validar auditoria estática, compilação, assinatura, empacotamento e salvamento dos artefatos na CI #1480.
 
-### Ronda 3 — higiene final e validação
+### Ronda 3 — higiene final e validação (pendente)
 - [ ] Revisar documentação, scripts, workflows, notas históricas e resíduos de build.
 - [ ] Verificar tamanhos do APK, ZIP-base e pacote-fonte antes e depois.
 - [ ] Executar auditoria estática e build completo; conferir que nenhuma funcionalidade existente foi perdida.
 - [ ] Registrar o inventário final e fechar somente os itens efetivamente verificados.
+
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
