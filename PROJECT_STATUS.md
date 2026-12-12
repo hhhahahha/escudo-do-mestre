@@ -725,3 +725,13 @@ A validação de cada execução cobre apenas o commit a que está associada. A 
 ## Continuidade — lote alfabético 4
 
 A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Branco nas duas edições, separa Farpas Mentais TCE 2014 da reimpressão PHB 2024 e completa a revisão de Chuva de Meteoros e Ilusão Menor. O build #1313 da v2.08 está confirmado como sucesso; a CI da v2.09 ainda precisa validar o novo head. Não há teste em dispositivo físico registrado.
+
+## Continuidade — auditoria alfabética dos lotes 13–15 (12 de dezembro de 2026)
+
+- A branch `audit/alphabetical-spell-batch-05-2026-12-12` recebeu três novos helpers de revisão mecânica, cobrindo Santuário, Silêncio, Sugestão, Sono, Simulacro, Semiplano, Símbolo, Sinal de Esperança, Sugestão em Massa, Sentido da Besta, Servo Invisível, Salto, Sexto Sentido, Santuário Particular e Vidência.
+- As fichas 2014 e 2024 permanecem separadas, com diferenças explícitas para Sono, Simulacro, Salto e demais efeitos revisados.
+- O workflow recebeu assertions para os 30 IDs/variantes e a candidata passou a EDM2.0 v2.14 / versionCode 115.
+- A nota incremental v2.14 e o overlay de atualização foram preparados.
+- A CI da v2.14 ainda precisa confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento. Não declarar APK pronto antes dessa execução.
+- Não há teste de instalação em dispositivo físico/emulador registrado nesta rodada.
+- A auditoria integral da biblioteca e dos suplementos/reimpressões permanece aberta.
