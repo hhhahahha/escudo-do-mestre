@@ -301,3 +301,30 @@ A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.
 - Candidata Android: versionCode 116 / versionName 2.15.
 
 Estado: CI Android em validação. Não declarar release publicada até concluir compilação, assinatura, verificação e empacotamento. Teste funcional em dispositivo/emulador ainda pendente.
+
+
+## EDM2.0 v2.15 — colecionar magias nas caixinhas
+
+- Adicionado o seletor de magias da biblioteca ao editor de caixinhas, com edições 2014/2024 e suporte a magias personalizadas.
+- A caixinha recebe o nome da magia, um snapshot estruturado e a descrição mecânica disponível.
+- Substituições de texto pessoal pedem confirmação e preservam a imagem.
+
+## EDM2.0 v2.16 — ficha visual e dados tocáveis
+
+- A ficha de magia ganhou apresentação visual própria e expressões de dados destacadas e tocáveis.
+- A rolagem chama o mecanismo de dados já existente no aplicativo.
+
+## EDM2.0 v2.17 — layout compacto das notas de magia
+
+- Removidos os mini cartões que comprimiam textos longos.
+- Conjuração, alcance, componentes, duração, classes, área, ataque e teste de resistência passaram a usar linhas de largura total.
+- Descrição, dano/cura, efeitos e progressão usam seções simples com divisores discretos.
+- As expressões de dados mantêm destaque e interação por toque.
+- CI #1454 e #1455: auditoria estática, compilação, assinatura e empacotamento concluídos com sucesso.
+
+## Manutenção — limpeza geral, ronda 1
+
+- Inspecionada a árvore do repositório e a fonte Android expandida do build v2.17.
+- Não foram encontrados arquivos temporários, backups, logs de debug, marcadores TODO/FIXME/XXX ou duplicatas binárias na fonte expandida.
+- Os recursos examinados estão referenciados; não foram apagados assets, layouts ou dados históricos que ainda têm função.
+- Corrigido o loop de incorporação das notas incrementais para incluir as versões v1.71, v1.72 e v1.73, já presentes em overlay/ mas anteriormente ignoradas.
