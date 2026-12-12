@@ -2629,3 +2629,27 @@ Este lote não declara concluída a auditoria integral da biblioteca. A revisão
 
 A revisão é editorial e mecânica; não declara teste físico em dispositivo. A CI Android da v2.09 ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento.
 
+## Auditoria mecânica — lote alfabético 5 (12 de dezembro de 2026)
+
+**Escopo:** cinco magias consecutivas após *Minor Illusion*, com registros 2014 e 2024 revisados separadamente. Nenhuma ficha foi fundida entre edições.
+
+| Magia | Revisão registrada |
+|---|---|
+| Despistar (*Mislead*) | 2014: preservada a troca de sentidos por Ação Bônus e a cegueira/surdez em relação ao ambiente próprio; Invisibilidade termina ao atacar ou conjurar. 2024: a Invisibilidade também termina ao causar dano; a duplicata é intangível e invulnerável e é movida por Ação Mágica. |
+| Modificar Memória (*Modify Memory*) | Completados vantagem quando o alvo está em combate com o conjurador, condições Enfeitiçado/Incapacitado, encerramento por dano ou outra magia, necessidade de falar e ser compreendido, momento em que a lembrança se fixa, possibilidade de restauração e progressão por espaços superiores. As janelas de 2014 e 2024 permanecem distintas: 1 ano versus 365 dias no espaço de 8º círculo. |
+| Cão Fiel de Mordenkainen (*Mordenkainen's Faithful Hound*) | 2014: corrigidos apito/osso/fio, dispensa por ação, limite de 100 pés, visão de invisíveis/Plano Etéreo, ignorar ilusões e ataque contra criatura hostil com bônus de ataque e 4d8 perfurante. 2024: mantidos 300 pés de separação, Visão Verdadeira, salvaguarda de Destreza, 4d8 de força e movimento por Ação Mágica. |
+| Mansão Magnífica de Mordenkainen (*Mordenkainen's Magnificent Mansion*) | Rechecados entrada, dimensões, planta de 50 cubos, banquete, 100 servos, restrições de atuação/saída, dissipação de objetos removidos e expulsão ao término. 2024 mantém cubos contíguos e porta em miniatura de 15 PO ou mais. |
+| Mover Terra (*Move Earth*) | Corrigidos componentes distintos: lâmina de ferro e mistura de solos em 2014; pequena pá em miniatura em 2024. Completados limite de 40 pés por lado, alterações de até metade da maior dimensão, conclusão em 10 minutos, escolha de nova área a cada 10 minutos, restrições sobre pedra/estruturas e transporte da vegetação com o solo. |
+
+### Proteção automatizada e validação
+
+- [x] Criado override individual para os dez registros 2014/2024.
+- [x] Preservadas diferenças mecânicas entre edições e fontes.
+- [x] Adicionadas assertions de CI para IDs, gatilhos de Invisibilidade, controle de memória, modos de ataque do cão, planta da mansão e ciclo de Mover Terra.
+- [x] Corrigida a divergência dos nomes de artefatos: a execução anterior #1315 validou o código 2.09, mas publicou artefatos identificados como v2.08; a candidata atual passa a publicar v2.10.
+- [ ] Executar CI Android completa da branch, incluindo auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Faithful Hound 2014](https://www.dndbeyond.com/spells/2092-faithful-hound); [Magnificent Mansion 2014](https://www.dndbeyond.com/spells/2179-magnificent-mansion); [Move Earth 2014](https://www.dndbeyond.com/spells/2198-move-earth); [Faithful Hound 2024](https://www.dndbeyond.com/spells/2619110-mordenkainens-faithful-hound); [Magnificent Mansion 2024](https://www.dndbeyond.com/spells/2619112-mordenkainens-magnificent-mansion); [Move Earth 2024](https://www.dndbeyond.com/spells/2619120-move-earth).
+
+**Estado:** alterações de código e assertions registradas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
