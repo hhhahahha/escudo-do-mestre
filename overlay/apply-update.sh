@@ -231,30 +231,20 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYROLL219
 
-# TEMPORARY v2.20 source inspection for precise note-roll patches.
-python3 - "$MAIN" <<'PYINSPECT'
+# Terceira etapa: hit-testing estrito, histórico persistente e controles de rolagem rápida.
+python3 - "$OVERLAY_DIR/enhance-note-roll-controls-v220.py.zlib.b64" "$MAIN" <<'PYROLL220'
 from pathlib import Path
-import re, sys
-s = Path(sys.argv[1]).read_text(encoding="utf-8")
-lines = s.splitlines()
-print("::group::V220 function map")
-for i, line in enumerate(lines, 1):
-    if re.search(r'^\\s*(?:private\\s+)?fun\\s+\\w+.*(?:Settings|Dice|Roll|Note|Editor)', line):
-        print(f"{i}: {line[:240]}")
-print("::endgroup::")
-patterns = [r'rollInlineDice', r'inlineDiceRoll', r'DiceAware', r'ClickableText', r'detectTapGestures', r'Rolagem rápida', r'Configurações', r'SettingsScreen', r'EditorScreen']
-seen = set()
-for pat in patterns:
-    hits = [i for i, line in enumerate(lines) if re.search(pat, line, re.I)]
-    print(f"::group::V220 {pat} ({len(hits)} hits)")
-    for i in hits[:5]:
-        a, b = max(0, i-4), min(len(lines), i+8)
-        if (a,b) in seen: continue
-        seen.add((a,b))
-        print(f"--- lines {a+1}-{b} ---")
-        for j in range(a,b): print(f"{j+1}: {lines[j][:300]}")
-    print("::endgroup::")
-PYINSPECT
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "enhance-note-roll-controls-v220.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYROLL220
+
 
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
@@ -273,7 +263,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -284,9 +274,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 120' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 121' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 120/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.19"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "2.20"' "$GRADLE"; then
   sed -i -E 's/versionName = "[^"]+"/versionName = "2.19"/' "$GRADLE"
 fi
