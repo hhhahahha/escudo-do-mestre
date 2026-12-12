@@ -258,3 +258,14 @@ A CI Android da candidata v2.10 ainda precisa confirmar auditoria estática, APK
 - Adicionadas assertions de regressão para os dez registros e atualizada a candidata para versionCode 112 / versionName 2.11.
 
 A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.11.
+
+## EDM2.0 v2.12 — auditoria dos lotes alfabéticos 7–9 (12 de dezembro de 2026)
+
+- **Lote 7:** Passwall, Pass without Trace, Phantasmal Force, Phantasmal Killer e Phantom Steed. Corrigidos estrutura/dimensões de passagem, aura e rastreamento, ilusões e testes, gatilhos de dano e regras/equipamento da montaria. Criada a ficha 2014 de Phantasmal Force.
+- **Lote 8:** Planar Ally, Planar Binding, Plane Shift, Plant Growth e Poison Spray. Adicionada a ficha 2024 de Planar Ally; completadas negociação/pagamento, vínculo, opção de banimento exclusiva de 2014, enriquecimento vegetal e diferença entre salvaguarda de veneno 2014 e ataque mágico 2024.
+- **Lote 9:** Polymorph, Power Word Stun, Power Word Kill, Power Word Heal e Prayer of Healing. Corrigidas exceções e PV de Polymorph, limiares de palavras de poder, dano adicional da versão 2024 de Power Word Kill, cura e benefícios de descanso. Criada a ficha 2014 de Power Word Heal; ajustados escola, alcance e componentes.
+- Mantidas as redações de edição distintas; não foram criadas equivalências 2024 sem fonte oficial.
+- Adicionadas assertions de regressão para IDs e diferenças mecânicas dos três lotes.
+- Versão candidata: versionCode 113 / versionName 2.12.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.12.
