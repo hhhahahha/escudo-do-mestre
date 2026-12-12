@@ -6,7 +6,7 @@
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Versão candidata:** EDM2.0 v2.19 / versionCode 120  
 **Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
-**CI validada:** v2.18 aprovada nos workflows #1506 e #1507. A nova candidata v2.19 aguarda auditoria e build da gaveta de rolagem.
+**CI validada:** v2.19 aprovada nos workflows #1510 e #1511; auditoria estática, compilação Gradle, assinatura APK, verificação e empacotamento dos artefatos concluídos com sucesso.
 
 ## Estado atual da aplicação
 
@@ -18,7 +18,7 @@ A candidata v2.19 reorganiza os atalhos de rolagem numa gaveta vertical no canto
 - O botão + permite criar até oito atalhos personalizados, com rótulo e expressão próprios. Toque rola; toque longo edita ou remove.
 - As configurações existentes de acerto e o bônus numérico anterior são preservados.
 
-**Validação desta candidata:** alterações integradas ao overlay e às verificações estáticas. CI v2.19 pendente. Ainda não foi realizado teste visual/funcional em dispositivo ou emulador para a v2.19.
+**Validação desta candidata:** workflows #1510 e #1511 concluídos com sucesso. Auditoria estática, compilação Gradle, APK assinado, verificação da assinatura e empacotamento do projeto-fonte aprovados. O teste visual/funcional em dispositivo ou emulador continua pendente.
 
 ## Ronda 1 — limpeza geral do projeto
 

@@ -369,4 +369,4 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - A configuração do dano adicional de magia aceita expressões completas de dados e modificadores, como 1d8+4.
 - Permite criar até oito atalhos personalizados, cada um com rótulo e expressão de rolagem; toque longo permite editar ou remover.
 - A gaveta e as preferências ficam salvas no aparelho; as configurações de acerto existentes são preservadas.
-- Versão Android candidata: versionCode 120 / versionName 2.19. A validação final depende da CI desta atualização.
+- Versão Android candidata: versionCode 120 / versionName 2.19. CI #1510 e #1511 aprovadas: auditoria, compilação, APK assinado, verificação da assinatura e pacote-fonte concluídos com sucesso.

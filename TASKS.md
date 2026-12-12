@@ -2,7 +2,7 @@
 
 **Revisado em:** 12 de dezembro de 2026  
 **Versão candidata:** EDM2.0 v2.19 / versionCode 120  
-**CI:** v2.18 validada nos workflows #1506 e #1507; v2.19 aguarda build após a revisão da gaveta de rolagem.  
+**CI:** v2.19 validada nos workflows #1510 e #1511; APK assinado, verificação da assinatura e projeto-fonte empacotado.  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -15,7 +15,7 @@
 - [x] Permitir expressão completa de dados e modificadores no bônus de dano das magias.
 - [x] Permitir criar até oito atalhos extras com rótulo e expressão próprios; toque rola e toque longo edita/remove.
 - [x] Preservar configurações de acerto e migrar bônus numérico anterior.
-- [ ] Confirmar auditoria, compilação, assinatura e empacotamento na CI Android v2.19.
+- [x] Confirmar auditoria, compilação, assinatura e empacotamento na CI Android v2.19 (#1510 e #1511).
 - [ ] Testar visual e funcionalmente a gaveta, o dano extra e os atalhos personalizados em dispositivo ou emulador.
 
 ## Atalhos de rolagem no editor — v2.18
