@@ -109,18 +109,20 @@ for version in 68 {74..99}; do
   fi
 done
 
-note="$OVERLAY_DIR/release-notes-v2.00.txt"
-if [ ! -s "$note" ]; then
-  echo "::error::Nota de versão obrigatória ausente: $note"
-  exit 1
-fi
-if ! grep -Fq "EDM2.0 v2.00" "$NOTES"; then
-  cat "$note" >> "$NOTES"
-fi
+for release in 2.00 2.01; do
+  note="$OVERLAY_DIR/release-notes-v${release}.txt"
+  if [ ! -s "$note" ]; then
+    echo "::error::Nota de versão obrigatória ausente: $note"
+    exit 1
+  fi
+  if ! grep -Fq "EDM2.0 v${release}" "$NOTES"; then
+    cat "$note" >> "$NOTES"
+  fi
+done
 
-if ! grep -Fq 'versionCode = 101' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 101/' "$GRADLE"
+if ! grep -Fq 'versionCode = 102' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 102/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.00"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.00"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.01"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.01"/' "$GRADLE"
 fi
