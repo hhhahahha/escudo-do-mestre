@@ -135,3 +135,14 @@ As notas incrementais mantidas no overlay começam na v1.68 (dependência ativa 
 - Reconfirmado Portal sem alteração mecânica.
 - Com os dois lotes, concluída a revisão individual das 16 magias de 9º círculo do PHB 2024.
 - Assertions de CI adicionadas; build Android e teste funcional aguardam validação.
+
+## 12 de dezembro de 2026 — EDM2.0 v2.01: consolidação das magias auditadas
+
+- Adicionada Levitação 2014 como registro próprio, separada da versão 2024.
+- Adicionada Tempestade Radiante de Jallarzi (PHB 2024), com área, dano, salvaguarda, condições e progressão.
+- Corrigidos tempo de conjuração de Salto 2014, componentes e regras de Levitação 2024 e Relâmpago 2014/2024.
+- Corrigidas a área, a exigência de encapsulamento e as limitações mágicas de Pequeno Refúgio 2024.
+- Preservadas as diferenças mecânicas entre Restauração Menor 2014 e 2024.
+- CI passa a validar as novas entradas, a versão Android 2.01 e os artefatos correspondentes.
+
+A auditoria integral dos pares de reimpressões EEPC/XGE e dos suplementos ainda não está concluída. Esta versão consolida somente o conteúdo já revisado e identificado.

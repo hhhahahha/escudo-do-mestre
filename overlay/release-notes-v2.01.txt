@@ -1,0 +1,16 @@
+EDM2.0 v2.01
+
+Biblioteca de magias — consolidação do conteúdo já auditado:
+- Adicionada Levitação 2014 como ficha separada da versão 2024.
+- Adicionada Tempestade Radiante de Jallarzi (PHB 2024).
+- Corrigidos tempo de conjuração de Salto 2014, componentes e regras de Levitação 2024 e Relâmpago 2014/2024.
+- Corrigidas a área, a exigência de encapsulamento e as limitações mágicas de Pequeno Refúgio 2024.
+- Preservadas as diferenças mecânicas entre Restauração Menor 2014 e 2024.
+- Mantidos separados os registros das duas edições e preservado o restante do catálogo.
+
+Limites conhecidos:
+- A auditoria integral dos 43 pares de reimpressões EEPC/XGE ainda está pendente.
+- A auditoria de todos os suplementos não está declarada como concluída.
+- A compilação automatizada não substitui testes funcionais em aparelho físico.
+
+Versão Android: versionCode 102 / versionName 2.01.

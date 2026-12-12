@@ -1522,13 +1522,21 @@ jobs:
           grep -Fq '"supp-egw-realitybreak" -> copy(' "$SPELLS"
           grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS"
           grep -Fq '"supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)"' "$SPELLS"
+          grep -Fq 'auditedCoreSpellAdditions(edition)' "$SPELLS" || { echo "::error::Lote das magias auditadas não foi integrado"; exit 1; }
+          grep -Fq 'private fun LibrarySpell.withAuditedCoreSpellRules2026()' "$SPELLS" || { echo "::error::Regras finais auditadas ausentes"; exit 1; }
+          grep -Fq 'id = "5e-levitacao"' "$SPELLS" || { echo "::error::Levitação 2014 ausente"; exit 1; }
+          grep -Fq 'id = "55-jallarzis-storm-of-radiance"' "$SPELLS" || { echo "::error::Tempestade Radiante de Jallarzi ausente"; exit 1; }
+          grep -Fq 'components = "V, S, M (uma mola de metal)"' "$SPELLS" || { echo "::error::Componente de Levitação 2024 incorreto"; exit 1; }
+          grep -Fq 'Emanação de 3 m centrada em você' "$SPELLS" || { echo "::error::Área de Pequeno Refúgio 2024 incorreta"; exit 1; }
+          grep -Fq 'Esta versão não inclui a regra de incendiar objetos inflamáveis' "$SPELLS" || { echo "::error::Relâmpago 2024 ainda contém regra de ignição"; exit 1; }
+          grep -Fq 'O dano aumenta em 1d6 por nível do espaço acima do 3º' "$SPELLS" || { echo "::error::Progressão de Relâmpago auditada ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 101' "$GRADLE" || {
-            echo "::error::versionCode 101 nao encontrado."
+          grep -Fq 'versionCode = 102' "$GRADLE" || {
+            echo "::error::versionCode 102 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.00"' "$GRADLE" || {
-            echo "::error::versionName 2.00 nao encontrado."
+          grep -Fq 'versionName = "2.01"' "$GRADLE" || {
+            echo "::error::versionName 2.01 nao encontrado."
             exit 1
           }
 
@@ -1622,7 +1630,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.00 concluida."
+          echo "Auditoria EDM2.0 v2.01 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1677,18 +1685,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.00.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.01.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.00
+          name: EDM2.0-APK-v2.01
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.00
-          path: EDM2.0-PROJETO-FONTE-v2.00.zip
+          name: EDM2.0-PROJETO-FONTE-v2.01
+          path: EDM2.0-PROJETO-FONTE-v2.01.zip
           if-no-files-found: error
