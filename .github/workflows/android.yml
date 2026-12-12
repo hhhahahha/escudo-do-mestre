@@ -1741,7 +1741,7 @@ jobs:
           grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
           grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
 
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.15.txt" || { echo "::error::Nota v2.15 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.16.txt" || { echo "::error::Nota v2.16 ausente"; exit 1; }
           grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
           grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
           grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
@@ -1752,17 +1752,23 @@ jobs:
           grep -Fq 'filter { it.custom }' "$SPELLS" || { echo "::error::Magias personalizadas não foram incluídas no seletor"; exit 1; }
           grep -Fq 'val collectedSpell: LibrarySpell? = null' "$MAIN" || { echo "::error::Snapshot da magia não é persistido na caixinha"; exit 1; }
           grep -Fq 'private fun formatCollectedSpellText(spell: LibrarySpell, edition: String)' "$MAIN" || { echo "::error::Formatação de ficha para a caixinha ausente"; exit 1; }
+grep -Fq 'private fun CollectedSpellNoteContent(' "$MAIN" || { echo "::error::Ficha visual de magia ausente"; exit 1; }
+grep -Fq 'private fun DiceAwareSpellText(' "$MAIN" || { echo "::error::Texto com dados tocáveis ausente"; exit 1; }
+grep -Fq 'spellDiceHighlightRegex' "$MAIN" || { echo "::error::Destaque das expressões de dados ausente"; exit 1; }
+grep -Fq 'findDiceExpressionAt(value, it)' "$MAIN" || { echo "::error::Toque não está ligado ao parser de dados"; exit 1; }
+grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
+grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
           grep -Fq 'title = spell.name' "$MAIN" || { echo "::error::Título da caixinha não recebe o nome da magia"; exit 1; }
           grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 116' "$GRADLE" || {
-            echo "::error::versionCode 116 nao encontrado."
+          grep -Fq 'versionCode = 117' "$GRADLE" || {
+            echo "::error::versionCode 117 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.15"' "$GRADLE" || {
-            echo "::error::versionName 2.15 nao encontrado."
+          grep -Fq 'versionName = "2.16"' "$GRADLE" || {
+            echo "::error::versionName 2.16 nao encontrado."
             exit 1
           }
 
@@ -1856,7 +1862,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.15 concluida."
+          echo "Auditoria EDM2.0 v2.16 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1911,18 +1917,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.15.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.16.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.15
+          name: EDM2.0-APK-v2.16
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.15
-          path: EDM2.0-PROJETO-FONTE-v2.15.zip
+          name: EDM2.0-PROJETO-FONTE-v2.16
+          path: EDM2.0-PROJETO-FONTE-v2.16.zip
           if-no-files-found: error
