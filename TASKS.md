@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.12 / versionCode 113 (CI da branch de auditoria pendente)  
+**Versão candidata:** EDM2.0 v2.13 / versionCode 114 (CI da branch de auditoria pendente)  
 **Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
 **Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Atualização atual:** lotes alfabéticos 7–9; validar CI e confirmar os nomes dos artefatos v2.12 antes de marcar como concluído.
+**Atualização atual:** lotes alfabéticos 10–12; validar CI e confirmar os nomes dos artefatos v2.13 antes de marcar como concluído.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -1654,3 +1654,15 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] CI Android completa, assinatura e empacotamento.
 - [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
 - [ ] Prosseguir com os lotes seguintes; suplementos e reimpressões continuam pendentes.
+
+## Auditoria mecânica — lotes alfabéticos 10–12
+
+- [x] Lote 10: Prismatic Wall, Programmed Illusion, Project Image, Protection from Energy e Protection from Evil and Good.
+- [x] Lote 11: Protection from Poison, Purify Food and Drink, Regenerate, Remove Curse e Revivify.
+- [x] Lote 12: Raise Dead, Rary's Telepathic Bond, Reincarnate, Resurrection e True Resurrection.
+- [x] Comparação individual entre 2014 e 2024, mantendo escolas, classes, componentes, gatilhos, dano, testes, custos e durações distintos.
+- [x] Assertions de regressão para 30 registros/variantes.
+- [x] Candidata atualizada para versionCode 114 / versionName 2.13.
+- [ ] CI Android completa e verificação dos dois artefatos v2.13.
+- [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
+- [ ] Prosseguir com as próximas sequências alfabéticas; suplementos e reimpressões continuam pendentes.
