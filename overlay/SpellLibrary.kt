@@ -5680,7 +5680,7 @@ private fun LibrarySpell.withAlphabeticalSpellBatch10Rules2026(): LibrarySpell =
         range = "Toque",
         components = if (id == "5e-protecao-bem-mal") "V, S, M (água benta ou prata em pó e ferro, consumidos)" else "V, S, M (um frasco de água benta no valor mínimo de 25 PO, consumido)",
         duration = "Concentração, até 10 minutos",
-        classes = "Clérigo, Druida, Paladino, Bruxo, Mago",
+        classes = if (id == "5e-protecao-bem-mal") "Clérigo, Paladino, Bruxo, Mago" else "Clérigo, Druida, Paladino, Bruxo, Mago",
         mechanics = "Você toca uma criatura voluntária, que fica protegida contra Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos. Essas criaturas têm Desvantagem nas jogadas de ataque contra o alvo, que não pode ser Enfeitiçado, Amedrontado ou Possuído por elas. Se o alvo já estiver Enfeitiçado, Amedrontado ou Possuído por uma dessas criaturas, tem Vantagem em novos testes de resistência contra o efeito."
     )
     else -> this
