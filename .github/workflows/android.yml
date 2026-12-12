@@ -1808,6 +1808,11 @@ jobs:
             exit 1
           fi
           test ! -e "$PROJECT_DIR/android.yml"
+          backup_file=$(find "$PROJECT_DIR" -type f \( -name '*.orig' -o -name '*.rej' -o -name '*.bak' -o -name '*~' -o -name '*.tmp' \) -print -quit)
+          if [ -n "$backup_file" ]; then
+            echo "::error::Arquivo temporário ou backup encontrado no projeto: $backup_file"
+            exit 1
+          fi
           if grep -Fq 'android:id="@+id/widget_note_root"' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"; then
             echo "::error::ID sem consumidor widget_note_root permaneceu no layout."
             exit 1
