@@ -1660,13 +1660,39 @@ jobs:
           grep -Fq 'Em sucesso, dança de forma cômica até o fim do próximo turno' "$SPELLS" || { echo "::error::Otto 2024: resultado de sucesso ausente"; exit 1; }
           grep -Fq 'Esta versão não exige Concentração.' "$SPELLS" || { echo "::error::Otto 2024: duração sem Concentração ausente"; exit 1; }
 
+          # Auditoria alfabética em lote — lotes 7 a 9: quinze magias, cada edição revista isoladamente.
+          grep -Fq 'withAlphabeticalSpellBatch7Rules2026()' "$SPELLS" || { echo "::error::Lote 7: helper ausente"; exit 1; }
+          grep -Fq 'withAlphabeticalSpellBatch8Rules2026()' "$SPELLS" || { echo "::error::Lote 8: helper ausente"; exit 1; }
+          grep -Fq 'withAlphabeticalSpellBatch9Rules2026()' "$SPELLS" || { echo "::error::Lote 9: helper ausente"; exit 1; }
+          grep -Fq 'alphabeticalAuditBatch7to9(edition)' "$SPELLS" || { echo "::error::Novas fichas 2014 dos lotes 7–9 não foram incluídas no catálogo"; exit 1; }
+          for spell_id in 5e-passagem-parede 55-passagem-parede 5e-sem-rastros 55-sem-rastros 5e-forca-fantasmagorica 55-forca-fantasmagorica 5e-assassino-fantasmagorico 55-assassino-fantasmagorico 5e-montaria-fantasmagorica 55-montaria-fantasmagorica 5e-aliado-planar 5e-vinculo-planar 55-vinculo-planar 5e-mudanca-plano 55-mudanca-plano 5e-crescimento-plantas 55-crescimento-plantas 5e-jato-venenoso 55-jato-venenoso 5e-metamorfose 55-polimorfia 5e-palavra-poder-atordoar 55-palavra-poder-atordoar 5e-palavra-matar 55-palavra-poder-matar 5e-palavra-de-poder-curar 55-palavra-de-poder-curar 5e-prece-cura 55-prece-cura; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes 7–9: ficha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'não pode ser rastreada, exceto por meios mágicos' "$SPELLS" || { echo "::error::Pass without Trace 2014: rastreamento mágico não auditado"; exit 1; }
+          grep -Fq 'Emanação de 9 m centrada em você' "$SPELLS" || { echo "::error::Pass without Trace 2024: emanação não auditada"; exit 1; }
+          grep -Fq 'Ação Estudar para examiná-la' "$SPELLS" || { echo "::error::Phantasmal Force 2024: ação Estudar ausente"; exit 1; }
+          grep -Fq 'a magia não causa dano no teste inicial' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: gatilho de dano não diferenciado"; exit 1; }
+          grep -Fq 'No início de cada turno do alvo' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: salvaguarda repetida sem gatilho correto"; exit 1; }
+          grep -Fq 'mais de 3 m de distância da montaria' "$SPELLS" || { echo "::error::Phantom Steed: equipamento não auditado"; exit 1; }
+          grep -Fq 'entidade deve ser conhecida por você' "$SPELLS" || { echo "::error::Planar Ally 2014: vínculo com entidade não auditado"; exit 1; }
+          grep -Fq 'hostil tenta distorcer suas palavras' "$SPELLS" || { echo "::error::Planar Binding: instruções e criatura hostil ausentes"; exit 1; }
+          grep -Fq 'Criatura involuntária: ataque mágico corpo a corpo para tocar' "$SPELLS" || { echo "::error::Plane Shift 2014: opção de banimento ausente"; exit 1; }
+          grep -Fq 'Transição Planar' "$SPELLS" || { echo "::error::Plane Shift 2024: ficha não identificada"; exit 1; }
+          grep -Fq '4 m de deslocamento para cada 1 m percorrido' "$SPELLS" || { echo "::error::Plant Growth: terreno difícil ausente"; exit 1; }
+          grep -Fq 'Ataque mágico à distância.' "$SPELLS" || { echo "::error::Poison Spray 2024: ataque mágico à distância ausente"; exit 1; }
+          grep -Fq 'Metamorfos e criaturas com 0 PV não são afetados' "$SPELLS" || { echo "::error::Polymorph 2014: exceções ao alvo ausentes"; exit 1; }
+          grep -Fq '12d12 de dano psíquico' "$SPELLS" || { echo "::error::Power Word Kill 2024: dano acima de 100 PV ausente"; exit 1; }
+          grep -Fq 'escola = "Evocação"' "$SPELLS" || { echo "::error::Power Word Heal 2014: escola de magia ausente"; exit 1; }
+          grep -Fq 'cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 112' "$GRADLE" || {
-            echo "::error::versionCode 112 nao encontrado."
+
+
+          grep -Fq 'versionCode = 113' "$GRADLE" || {
+            echo "::error::versionCode 113 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.11"' "$GRADLE" || {
-            echo "::error::versionName 2.11 nao encontrado."
+          grep -Fq 'versionName = "2.12"' "$GRADLE" || {
+            echo "::error::versionName 2.12 nao encontrado."
             exit 1
           }
 
@@ -1760,7 +1786,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.11 concluida."
+          echo "Auditoria EDM2.0 v2.12 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1815,18 +1841,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.11.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.12.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.11
+          name: EDM2.0-APK-v2.12
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.11
-          path: EDM2.0-PROJETO-FONTE-v2.11.zip
+          name: EDM2.0-PROJETO-FONTE-v2.12
+          path: EDM2.0-PROJETO-FONTE-v2.12.zip
           if-no-files-found: error
