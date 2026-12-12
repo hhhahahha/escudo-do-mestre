@@ -121,8 +121,8 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
 done
 
 if ! grep -Fq 'versionCode = 115' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 114/' "$GRADLE"
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 115/' "$GRADLE"
 fi
 if ! grep -Fq 'versionName = "2.14"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.13"/' "$GRADLE"
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.14"/' "$GRADLE"
 fi
