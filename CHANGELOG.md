@@ -172,3 +172,16 @@ A auditoria integral dos pares de reimpressões EEPC/XGE e dos suplementos ainda
 - Simplificada a descrição mecânica de 2014; a ficha 2024 permaneceu sem alterações mecânicas.
 - Confirmados nível, escola, conjuração, alcance, componentes, duração sem Concentração e efeito de aumento de deslocamento em ambas as edições.
 - Adicionadas assertions CI para impedir regressões nas classes e na progressão de alvos.
+
+
+## 12 de dezembro de 2026 — EDM2.0 v2.05: auditoria mecânica de cinco magias
+
+Auditoria mecânica individual — lote alfabético 1:
+- Mage Armor / Armadura Arcana: corrigida a ficha 2014 com Feiticeiro na lista de classes e o componente material específico (pedaço de couro curtido). A ficha 2024 foi conferida e mantida.
+- Mage Hand / Mãos Mágicas: completadas as regras de desaparecimento, controle, deslocamento e dispensa da edição 2014; corrigida a economia de ação e explicitado o limite de distância da edição 2024.
+- Magic Circle / Círculo Mágico: corrigido o componente material 2014, preenchido o teste de Carisma condicional e recuperados o sentido reverso, as runas e a progressão de duração. Na edição 2024, preenchido o campo estruturado de salvaguarda e explicitadas as runas; preservados seus componentes próprios.
+- Magic Jar / Receptáculo Arcano: completadas separadamente nas duas edições as regras de resistência bem-sucedida, bloqueio por 24 horas, controle do corpo possuído, retorno da alma, morte do hospedeiro e destruição do recipiente. Preservada a distinção de estatísticas substituídas em 2014 e 2024.
+- Magic Missile / Mísseis Mágicos: explicitada nas duas edições a exigência de ver cada alvo; mantidos os três dardos, dano de 1d4 + 1 de força por dardo e o aumento de um dardo por nível de espaço acima do 1º.
+- Adicionadas assertions de CI para os campos mecânicos auditados, com versões 2014 e 2024 tratadas separadamente.
+
+Versão Android: versionCode 106 / versionName 2.05.
