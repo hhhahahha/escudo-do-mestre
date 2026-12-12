@@ -1,0 +1,12 @@
+EDM2.0 v2.19
+
+Gaveta de rolagem configurável:
+
+- Atalhos ATQ, DANO e mesa de dados empilhados verticalmente no canto inferior direito.
+- Botões quadrados com fundos translúcidos e alça para recolher/expandir a gaveta.
+- Bônus de dano das magias aceita expressão completa, incluindo dados e modificadores (ex.: 1d8+4).
+- Adição de até oito botões personalizados com nome e expressão de dados.
+- Toque em botão personalizado rola; toque longo abre edição ou remoção.
+- Preferências da gaveta, dano extra e atalhos personalizados são persistidas localmente.
+
+Versão Android: versionCode 120 / versionName 2.19.

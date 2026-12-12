@@ -217,6 +217,20 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYROLL
 
+# Segunda etapa: gaveta vertical, botões quadrados e atalhos adicionais.
+python3 - "$OVERLAY_DIR/enhance-note-roll-controls-v219.py.zlib.b64" "$MAIN" <<'PYROLL219'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "enhance-note-roll-controls-v219.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYROLL219
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -234,7 +248,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -245,9 +259,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 119' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 120' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 119/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.18"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "2.19"' "$GRADLE"; then
   sed -i -E 's/versionName = "[^"]+"/versionName = "2.18"/' "$GRADLE"
 fi

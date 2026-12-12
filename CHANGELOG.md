@@ -360,3 +360,13 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - O terceiro atalho abre a mesa completa de dados existente.
 - As configurações são salvas localmente e permanecem disponíveis entre notas e reinicializações.
 - Versão Android candidata: versionCode 119 / versionName 2.18. A validação final depende da CI desta atualização.
+
+
+## EDM2.0 v2.19 — gaveta de rolagem configurável (12 de dezembro de 2026)
+
+- Reorganiza os atalhos ATQ, DANO e mesa de dados numa gaveta vertical recolhível no canto inferior direito.
+- Os botões passam a ter formato quadrado e fundos mais translúcidos.
+- A configuração do dano adicional de magia aceita expressões completas de dados e modificadores, como 1d8+4.
+- Permite criar até oito atalhos personalizados, cada um com rótulo e expressão de rolagem; toque longo permite editar ou remover.
+- A gaveta e as preferências ficam salvas no aparelho; as configurações de acerto existentes são preservadas.
+- Versão Android candidata: versionCode 120 / versionName 2.19. A validação final depende da CI desta atualização.

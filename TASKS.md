@@ -1,11 +1,22 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.18 / versionCode 119  
-**CI:** workflows #1498 e #1499 validaram a v2.17; a nova candidata v2.18 aguarda build e validação após a implementação dos atalhos.  
+**Versão candidata:** EDM2.0 v2.19 / versionCode 120  
+**CI:** v2.18 validada nos workflows #1506 e #1507; v2.19 aguarda build após a revisão da gaveta de rolagem.  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
-**Atualização de interface:** fichas de magia em linhas compactas e três atalhos de rolagem no editor: ATQ configurável, bônus de dano das magias e acesso à mesa completa de dados.
+**Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
+
+## Gaveta de rolagem configurável — v2.19
+
+- [x] Empilhar ATQ, DANO e mesa de dados em uma coluna no canto inferior direito.
+- [x] Tornar os botões quadrados e reduzir a opacidade dos fundos.
+- [x] Adicionar alça para recolher/expandir a gaveta e persistir a preferência.
+- [x] Permitir expressão completa de dados e modificadores no bônus de dano das magias.
+- [x] Permitir criar até oito atalhos extras com rótulo e expressão próprios; toque rola e toque longo edita/remove.
+- [x] Preservar configurações de acerto e migrar bônus numérico anterior.
+- [ ] Confirmar auditoria, compilação, assinatura e empacotamento na CI Android v2.19.
+- [ ] Testar visual e funcionalmente a gaveta, o dano extra e os atalhos personalizados em dispositivo ou emulador.
 
 ## Atalhos de rolagem no editor — v2.18
 

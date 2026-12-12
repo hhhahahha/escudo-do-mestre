@@ -4,21 +4,21 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
-**Versão candidata:** EDM2.0 v2.18 / versionCode 119  
+**Versão candidata:** EDM2.0 v2.19 / versionCode 120  
 **Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
-**CI validada:** workflows #1498 e #1499 concluídos com sucesso para a v2.17. A nova candidata v2.18 aguarda a execução da CI após esta implementação.
+**CI validada:** v2.18 aprovada nos workflows #1506 e #1507. A nova candidata v2.19 aguarda auditoria e build da gaveta de rolagem.
 
 ## Estado atual da aplicação
 
-A candidata v2.18 adiciona três atalhos independentes no canto inferior direito do editor de notas:
+A candidata v2.19 reorganiza os atalhos de rolagem numa gaveta vertical no canto inferior direito do editor:
 
-- **ATQ:** toque para rolar a expressão de acerto; toque longo para configurar dado principal, quantidade, modificador e dado extra opcional.
-- **DANO:** toque longo para definir o bônus fixo somado às expressões roladas no campo de dano das magias colecionadas. O valor fica salvo no aparelho.
-- **Dados:** abre diretamente a mesa completa de dados já existente no aplicativo.
+- ATQ, DANO e mesa de dados ficam empilhados verticalmente, em botões quadrados com fundo translúcido.
+- Uma alça independente recolhe ou expande a gaveta; a preferência fica salva no aparelho.
+- O bônus de dano das magias aceita expressão completa de dados e modificadores (por exemplo, 1d8+4), somada à rolagem do campo de dano das magias colecionadas.
+- O botão + permite criar até oito atalhos personalizados, com rótulo e expressão próprios. Toque rola; toque longo edita ou remove.
+- As configurações existentes de acerto e o bônus numérico anterior são preservados.
 
-As configurações de acerto e dano persistem entre notas e reinicializações. O bônus de dano é aplicado no campo estruturado de dano/cura somente quando o texto não é reconhecido como cura.
-
-**Validação desta candidata:** implementação incorporada ao overlay; CI Android pendente nesta atualização. Ainda não foi realizado teste visual/funcional em dispositivo ou emulador para a v2.18.
+**Validação desta candidata:** alterações integradas ao overlay e às verificações estáticas. CI v2.19 pendente. Ainda não foi realizado teste visual/funcional em dispositivo ou emulador para a v2.19.
 
 ## Ronda 1 — limpeza geral do projeto
 

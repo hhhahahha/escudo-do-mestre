@@ -1741,8 +1741,10 @@ jobs:
           grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
           grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
 
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.18.txt" || { echo "::error::Nota v2.18 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.19.txt" || { echo "::error::Nota v2.19 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls.py.zlib.b64" || { echo "::error::Enhancer de rolagem do editor ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls-v219.py.zlib.b64" || { echo "::error::Enhancer da gaveta v2.19 ausente"; exit 1; }
+          grep -Fq 'enhance-note-roll-controls-v219.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Gaveta v2.19 não está integrada ao overlay"; exit 1; }
           grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
           grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
           grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
@@ -1764,6 +1766,13 @@ jobs:
           grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
           grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
           grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
+          grep -Fq 'EDM_NOTE_ROLL_SHORTCUTS_V219' "$MAIN" || { echo "::error::Gaveta v2.19 ausente"; exit 1; }
+          grep -Fq 'private data class CustomNoteRollShortcut' "$MAIN" || { echo "::error::Modelo dos botões personalizados ausente"; exit 1; }
+          grep -Fq 'drawer_expanded' "$MAIN" || { echo "::error::Estado recolhível da gaveta não está persistido"; exit 1; }
+          grep -Fq 'custom_roll_shortcuts' "$MAIN" || { echo "::error::Persistência dos botões adicionais ausente"; exit 1; }
+          grep -Fq 'spell_damage_bonus_expression' "$MAIN" || { echo "::error::Dano extra com expressão completa ausente"; exit 1; }
+          grep -Fq '.clip(RoundedCornerShape(10.dp))' "$MAIN" || { echo "::error::Botões quadrados da gaveta ausentes"; exit 1; }
+          grep -Fq 'customRollShortcuts.forEach' "$MAIN" || { echo "::error::Renderização dos atalhos adicionais ausente"; exit 1; }
           grep -Fq 'label = "ATQ"' "$MAIN" || { echo "::error::Atalho de acerto ausente"; exit 1; }
           grep -Fq 'onRollDamage = ::rollSpellDamage' "$MAIN" || { echo "::error::Bônus de dano não está ligado à ficha de magia"; exit 1; }
           grep -Fq 'getSharedPreferences("edm_note_roll_shortcuts"' "$MAIN" || { echo "::error::Preferências dos atalhos não estão persistidas"; exit 1; }
@@ -1773,12 +1782,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 119' "$GRADLE" || {
-            echo "::error::versionCode 119 nao encontrado."
+          grep -Fq 'versionCode = 120' "$GRADLE" || {
+            echo "::error::versionCode 120 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.18"' "$GRADLE" || {
-            echo "::error::versionName 2.18 nao encontrado."
+          grep -Fq 'versionName = "2.19"' "$GRADLE" || {
+            echo "::error::versionName 2.19 nao encontrado."
             exit 1
           }
 
@@ -1885,7 +1894,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.18 concluida."
+          echo "Auditoria EDM2.0 v2.19 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1940,18 +1949,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.18.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.19.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.18
+          name: EDM2.0-APK-v2.19
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.18
-          path: EDM2.0-PROJETO-FONTE-v2.18.zip
+          name: EDM2.0-PROJETO-FONTE-v2.19
+          path: EDM2.0-PROJETO-FONTE-v2.19.zip
           if-no-files-found: error
