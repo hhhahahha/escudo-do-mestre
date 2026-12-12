@@ -4695,6 +4695,84 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
     return normalizedXge + eepcEntries
 }
 
+
+private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = when (edition) {
+    "5e" -> listOf(
+        LibrarySpell(
+            id = "5e-levitacao",
+            name = "Levitação",
+            level = 2,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S, M (um pequeno laço de couro ou um fio de ouro dobrado em forma de taça com uma haste longa)",
+            duration = "Concentração, até 10 minutos",
+            classes = "Feiticeiro, Mago",
+            description = "Uma criatura ou objeto solto que você vê sobe verticalmente e permanece suspenso no ar. O alvo pode ser movido verticalmente, mas não recebe deslocamento horizontal automático.",
+            source = "Player's Handbook (2014)",
+            savingThrow = "Constituição; sucesso: a criatura involuntária não é afetada.",
+            mechanics = "Escolha uma criatura ou objeto solto de até 226,8 kg. O alvo sobe até 6 m e permanece suspenso pela duração. Uma criatura involuntária faz um teste de resistência de Constituição para evitar o efeito. O alvo só pode se mover horizontalmente empurrando ou puxando um objeto ou superfície fixa ao seu alcance. Você pode usar sua ação para alterar a altitude do alvo em até 6 m por turno. Quando a magia termina, o alvo flutua suavemente até o chão se ainda estiver no ar.",
+            englishName = "Levitate"
+        )
+    )
+    "5.5e" -> listOf(
+        LibrarySpell(
+            id = "55-jallarzis-storm-of-radiance",
+            name = "Tempestade Radiante de Jallarzi",
+            level = 5,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S, M (uma pitada de fósforo)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bruxo, Mago",
+            description = "Você invoca uma tempestade de luz radiante e estrondos trovejantes em um cilindro que cega e ensurdece as criaturas na área.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Cilindro de 3 m de raio e 12 m de altura",
+            damageOrHealing = "2d10 de dano radiante + 2d10 de dano trovejante",
+            savingThrow = "Constituição; metade do dano em sucesso.",
+            mechanics = "Quando a tempestade surge, cada criatura na área faz o teste de resistência. Uma criatura também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela; cada criatura só faz esse teste uma vez por turno. Em uma falha, sofre os dois danos e fica Cega e Surda, e não pode conjurar magias com componente verbal enquanto permanecer na tempestade. Em um sucesso, sofre metade do dano, sem ficar Cega ou Surda.",
+            higherLevels = "O dano radiante e o dano trovejante aumentam, cada um, em 1d10 por nível do espaço acima do 5º.",
+            englishName = "Jallarzi's Storm of Radiance"
+        )
+    )
+    else -> emptyList()
+}
+
+private fun LibrarySpell.withAuditedCoreSpellRules2026(): LibrarySpell = when (id) {
+    "5e-salto" -> copy(
+        castingTime = "1 ação",
+        mechanics = "A distância de salto do alvo é triplicada durante a duração. A distância continua limitada pelo deslocamento disponível e pelas regras normais de salto."
+    )
+    "5e-pequena-cabana" -> copy(
+        areaOfEffect = "Hemisfério de 3 m de raio",
+        mechanics = "Um hemisfério imóvel de força envolve você e as criaturas e objetos que estavam dentro da área quando a magia foi conjurada. Até nove criaturas de tamanho Médio ou menor cabem no interior. O interior é confortável e seco; criaturas dentro podem atravessar a barreira livremente, mas outras criaturas e objetos não podem entrar. A barreira é opaca do lado de fora e transparente do lado de dentro. Magias e ataques não atravessam a cúpula. A magia termina se você sair da área."
+    )
+    "55-pequena-cabana" -> copy(
+        areaOfEffect = "Emanação de 3 m centrada em você",
+        mechanics = "A emanação deve envolver completamente todas as criaturas na área quando você conjura a magia; caso contrário, a magia falha. Criaturas e objetos que estavam dentro da emanação ao conjurar podem atravessar a barreira livremente, mas os demais não podem entrar. Magias de 3º círculo ou inferior não podem ser conjuradas através da barreira, e seus efeitos não podem se estender para dentro dela. O interior permanece confortável e seco. Você escolhe se o interior fica em Penumbra ou Escuridão; a barreira é opaca do lado de fora e transparente do lado de dentro. A magia termina se você sair da emanação ou conjurá-la novamente."
+    )
+    "55-levitacao" -> copy(
+        components = "V, S, M (uma mola de metal)",
+        mechanics = "Uma criatura ou objeto solto visível sobe verticalmente até 6 m e permanece suspenso pela duração. Um objeto pode pesar até 226,8 kg; esse limite de peso não se aplica a criaturas. Uma criatura involuntária faz um teste de resistência de Constituição para evitar o efeito. O alvo só pode se mover horizontalmente empurrando ou puxando um objeto ou superfície fixa ao seu alcance. Se o alvo for você, pode alterar sua altitude em até 6 m como parte do seu movimento; se for outra criatura ou objeto, você usa uma Ação Mágica para alterar sua altitude em até 6 m. Quando a magia termina, o alvo flutua suavemente até o chão se ainda estiver no ar."
+    )
+    "55-relampago-linha" -> copy(
+        components = "V, S, M (um pouco de pelo e uma haste de cristal)",
+        mechanics = "Um raio percorre uma linha de 30 m de comprimento e 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 8d6 de dano elétrico em falha ou metade em sucesso. Esta versão não inclui a regra de incendiar objetos inflamáveis. O dano aumenta em 1d6 por nível do espaço acima do 3º."
+    )
+    "5e-relampago" -> copy(
+        components = "V, S, M (um pouco de pelo e uma haste de âmbar, cristal ou vidro)",
+        mechanics = "Um raio percorre uma linha de 30 m de comprimento e 1,5 m de largura. Cada criatura na linha faz um teste de resistência de Destreza, sofrendo 8d6 de dano elétrico em falha ou metade em sucesso. Objetos inflamáveis na área que não estejam sendo vestidos ou carregados pegam fogo. O dano aumenta em 1d6 por nível do espaço acima do 3º."
+    )
+    "55-restauracao-menor" -> copy(
+        mechanics = "Como Ação Bônus, toque uma criatura e encerre nela uma condição: Cego, Surdo, Paralisado ou Envenenado. Esta versão não remove doenças."
+    )
+    "5e-restauracao-menor" -> copy(
+        mechanics = "Com uma ação, toque uma criatura e encerre nela uma doença ou uma condição: Cego, Surdo, Paralisado ou Envenenado."
+    )
+    else -> this
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -4734,9 +4812,10 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch26(edition) +
                     playerHandbook2024SpellBatch(edition) +
                     ddbDrops2026SpellBatch(edition) +
-                    worldOfWarcraftSpellBatch(edition)
+                    worldOfWarcraftSpellBatch(edition) +
+                    auditedCoreSpellAdditions(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
