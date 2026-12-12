@@ -1615,3 +1615,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar auditoria estática, compilação do APK, assinatura, verificação e empacotamento na CI.
 - [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador; não confundir build com teste físico.
 - [ ] Prosseguir com o lote alfabético seguinte após Ilusão Menor.
+
+## Auditoria mecânica — lote alfabético 5 (12 de dezembro de 2026)
+
+- [x] Revisar Despistar 2014/2024 e preservar os diferentes gatilhos de término da Invisibilidade e o controle da duplicata.
+- [x] Completar Modificar Memória 2014/2024, incluindo vantagem em combate, interrupções, fala necessária, momento de fixação, restauração e progressão.
+- [x] Corrigir Cão Fiel de Mordenkainen 2014/2024, mantendo ataque de mordida 2014 separado da salvaguarda e dano de força 2024.
+- [x] Rechecar Mansão Magnífica de Mordenkainen nas duas edições, inclusive os limites e o comportamento dos servos.
+- [x] Completar Mover Terra 2014/2024, com componentes e regras de alteração do terreno próprios de cada edição.
+- [x] Adicionar assertions de regressão para os dez registros e criar nota de versão v2.10.
+- [x] Corrigir os nomes dos artefatos Android para corresponder à versão real do aplicativo; o workflow anterior #1315 havia publicado artefatos v2.08 apesar do código v2.09.
+- [ ] Confirmar CI Android completa da branch: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
+- [ ] Prosseguir com a sequência alfabética após Move Earth e manter abertas as auditorias de suplementos e reimpressões EEPC/XGE.
