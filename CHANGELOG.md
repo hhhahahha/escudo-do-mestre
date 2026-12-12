@@ -247,3 +247,14 @@ Versão Android: versionCode 109 / versionName 2.08.
 - Corrigida a identificação dos artefatos do workflow, que antes nomeava os artefatos da candidata v2.09 como v2.08.
 
 A CI Android da candidata v2.10 ainda precisa confirmar auditoria estática, APK assinado, verificação de assinatura e empacotamento.
+
+## EDM2.0 v2.11 — auditoria mecânica do lote alfabético 6 (12 de dezembro de 2026)
+
+- Indetectável (Nondetection): corrigidos os alvos válidos, limite de 10 pés em qualquer dimensão e componentes consumidos, preservando 25 PO (2014) e 25+ PO (2024).
+- Aura Mágica de Nystul: completados Aura Falsa e Máscara; preservada a diferença de tendência (2014) e criatura voluntária/objeto não vestido ou carregado (2024).
+- Esfera Congelante de Otiluke: corrigidos congelamento de água, contenção de nadadores, globo retido e progressão de dano; removida a regra falsa de congelar criatura reduzida a 0 PV.
+- Esfera Resiliente de Otiluke: completadas barreira, imunidades, movimento e Desintegrar; corrigidos escola, classes e duração sem Concentração de 2024.
+- Dança Irresistível de Otto: separadas as regras de 2014 e 2024, incluindo teste inicial apenas em 2024 e duração sem Concentração em 2024.
+- Adicionadas assertions de regressão para os dez registros e atualizada a candidata para versionCode 112 / versionName 2.11.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.11.
