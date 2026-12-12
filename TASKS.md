@@ -2,7 +2,7 @@
 
 **Revisado em:** 12 de dezembro de 2026  
 **Versão candidata:** EDM2.0 v2.17 / versionCode 118  
-**CI:** workflows #1454 e #1455 concluídos com sucesso; APK v2.17 assinado e projeto-fonte empacotado.  
+**CI:** workflows #1480 e #1487 concluídos com sucesso; APK v2.17 assinado e projeto-fonte empacotado. #1487 validou o head final da PR.  
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
 **Atualização de interface:** fichas de magia nas caixinhas usam linhas compactas de largura total; expressões de dados ficam destacadas e tocáveis.
@@ -31,11 +31,14 @@
 - [x] Inspecionar o artefato-fonte final: 28 arquivos, sem temporários ou backups.
 - [x] Validar auditoria estática, compilação, assinatura, empacotamento e salvamento dos artefatos na CI #1480.
 
-### Ronda 3 — higiene final e validação (pendente)
-- [ ] Revisar documentação, scripts, workflows, notas históricas e resíduos de build.
-- [ ] Verificar tamanhos do APK, ZIP-base e pacote-fonte antes e depois.
-- [ ] Executar auditoria estática e build completo; conferir que nenhuma funcionalidade existente foi perdida.
-- [ ] Registrar o inventário final e fechar somente os itens efetivamente verificados.
+### Ronda 3 — higiene final e validação (concluída)
+- [x] Revisar README, PROJECT_STATUS, TASKS e CHANGELOG; remover a seção v2.15 duplicada e corrigir informações de CI desatualizadas.
+- [x] Confirmar que o workflow temporário foi removido e que apenas o Android workflow oficial permanece.
+- [x] Conferir scripts, intervalos e presença de todas as notas incrementais exigidas pelo apply-update.sh.
+- [x] Revisar Manifest, Gradle, IDs, strings, FileProvider paths, layouts de widget e assets visuais.
+- [x] Confirmar 28 arquivos no pacote-fonte final, sem arquivos vazios, backups/temporários, marcadores de trabalho ou duplicatas binárias.
+- [x] Comparar os tamanhos dos artefatos #1480 e #1487 e registrar o tamanho final do ZIP-base.
+- [x] Executar a CI final #1487; auditoria, compilação, assinatura, empacotamento e salvamento dos artefatos aprovados.
 
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
