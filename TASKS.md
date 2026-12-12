@@ -1,10 +1,36 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.15 / versionCode 116 (CI Android em validação)  
-**Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
-**Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Atualização atual:** lotes alfabéticos 5–15 e função de colecionar magias nas caixinhas; validar CI e artefatos v2.15 antes de concluir.
+**Versão candidata:** EDM2.0 v2.17 / versionCode 118  
+**CI:** workflows #1454 e #1455 concluídos com sucesso; APK v2.17 assinado e projeto-fonte empacotado.  
+**Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
+**Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
+**Atualização de interface:** fichas de magia nas caixinhas usam linhas compactas de largura total; expressões de dados ficam destacadas e tocáveis.
+
+## Limpeza geral — plano de três rondas
+
+### Ronda 1 — inventário e limpeza segura (concluída)
+- [x] Inventariar os arquivos rastreados na raiz, overlay e workflow.
+- [x] Inspecionar os 28 arquivos da fonte Android expandida produzida pelo build v2.17.
+- [x] Conferir referências de layouts, XMLs, IDs, strings, ícone e texturas.
+- [x] Procurar backups, temporários, logs de debug, marcadores TODO/FIXME/XXX e duplicatas binárias.
+- [x] Conferir a auditoria de identidade dos registros de magia: 1.036 declarações e 1.036 IDs únicos.
+- [x] Corrigir o script para incluir as notas históricas v1.71–v1.73, que estavam guardadas no overlay mas eram ignoradas pelo loop de incorporação.
+- [x] Atualizar os resumos de versão que ainda indicavam v2.00 ou v2.15.
+- [x] Preservar recursos ativos e notas históricas; nenhum arquivo de uso comprovado foi apagado.
+- [ ] Executar a CI após a correção do script de notas e confirmar os artefatos.
+
+### Ronda 2 — auditoria profunda do código e do ZIP-base
+- [ ] Inspecionar as fontes originais dentro de EDM2.0.zip, não apenas a versão já limpa que sai do build.
+- [ ] Mapear funções, classes, imports, dependências Gradle, recursos e assets com referências diretas e indiretas.
+- [ ] Identificar código morto, cópias redundantes e recursos sem consumidores; remover somente após confirmar ausência de uso, reflexão ou entrada pelo Manifest.
+- [ ] Validar compilação e assinatura depois das remoções.
+
+### Ronda 3 — higiene final e validação
+- [ ] Revisar documentação, scripts, workflows, notas históricas e resíduos de build.
+- [ ] Verificar tamanhos do APK, ZIP-base e pacote-fonte antes e depois.
+- [ ] Executar auditoria estática e build completo; conferir que nenhuma funcionalidade existente foi perdida.
+- [ ] Registrar o inventário final e fechar somente os itens efetivamente verificados.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
