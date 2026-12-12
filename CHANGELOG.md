@@ -300,14 +300,8 @@ A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.
 - Persiste um snapshot da magia e da edição na caixinha; substituição de texto pessoal exige confirmação e mantém a imagem existente.
 - Candidata Android: versionCode 116 / versionName 2.15.
 
-Estado: CI Android em validação. Não declarar release publicada até concluir compilação, assinatura, verificação e empacotamento. Teste funcional em dispositivo/emulador ainda pendente.
+Validação: a função foi incorporada à candidata v2.17, cuja compilação, assinatura e empacotamento foram aprovados nas execuções #1480 e #1487. O usuário confirmou o uso da coleção e da rolagem de dados em testes anteriores.
 
-
-## EDM2.0 v2.15 — colecionar magias nas caixinhas
-
-- Adicionado o seletor de magias da biblioteca ao editor de caixinhas, com edições 2014/2024 e suporte a magias personalizadas.
-- A caixinha recebe o nome da magia, um snapshot estruturado e a descrição mecânica disponível.
-- Substituições de texto pessoal pedem confirmação e preservam a imagem.
 
 ## EDM2.0 v2.16 — ficha visual e dados tocáveis
 
@@ -320,7 +314,7 @@ Estado: CI Android em validação. Não declarar release publicada até concluir
 - Conjuração, alcance, componentes, duração, classes, área, ataque e teste de resistência passaram a usar linhas de largura total.
 - Descrição, dano/cura, efeitos e progressão usam seções simples com divisores discretos.
 - As expressões de dados mantêm destaque e interação por toque.
-- CI #1454 e #1455: auditoria estática, compilação, assinatura e empacotamento concluídos com sucesso.
+- CI #1480 e #1487: auditoria estática, compilação, assinatura, verificação e empacotamento concluídos com sucesso.
 
 ## Manutenção — limpeza geral, ronda 1
 
@@ -343,3 +337,16 @@ Estado: CI Android em validação. Não declarar release publicada até concluir
 - Projeto-fonte final: 28 arquivos, sem backups ou temporários.
 - Workflow #1480: auditoria estática, compilação Gradle, assinatura APK, verificação e empacotamento aprovados.
 - Sem alteração de versionCode/versionName; a limpeza não altera as funcionalidades da v2.17.
+
+
+## Manutenção — limpeza geral, ronda 3 (12 de dezembro de 2026)
+
+- Consolidada a documentação de continuidade: README, PROJECT_STATUS, TASKS e CHANGELOG sincronizados com a candidata v2.17 e CI final #1487.
+- Removida uma segunda seção redundante da v2.15 no CHANGELOG, mantendo o histórico individual das versões e sem apagar notas históricas usadas pelo script.
+- Revisados os arquivos Gradle, plugins, dependências diretas, Manifest, IDs, strings, caminhos do FileProvider, layouts e imagens; todos os elementos examinados têm uso confirmado.
+- Projeto-fonte final: 28 arquivos e 2.655.450 bytes descompactados; sem arquivos vazios, duplicatas de conteúdo, backups, temporários ou marcadores TODO/FIXME/XXX/HACK/TEMP.
+- ZIP-base: 944.329 bytes e 26 arquivos, 4.900 bytes menor que a versão inicial.
+- Artefato APK #1487: 15.367.811 bytes; artefato de projeto-fonte #1487: 1.243.485 bytes. Em comparação com #1480, variação de +3 bytes e +10 bytes.
+- CI #1487: auditoria estática, Gradle, assinatura, verificação e empacotamento aprovados.
+- Nenhum outro arquivo de código, dependência ou asset foi removido nesta ronda por não haver prova de redundância.
+
