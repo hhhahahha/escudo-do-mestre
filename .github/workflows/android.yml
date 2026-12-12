@@ -1742,7 +1742,7 @@ jobs:
           grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
 
           grep -Fq 'versionCode = 115' "$GRADLE" || {
-            echo "::error::versionCode 114 nao encontrado."
+            echo "::error::versionCode 115 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.14"' "$GRADLE" || {
