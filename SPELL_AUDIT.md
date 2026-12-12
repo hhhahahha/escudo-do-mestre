@@ -1,17 +1,18 @@
 # Auditoria da biblioteca de magias
 
-**Data:** 8 de dezembro de 2026  
+**Data da atualização mais recente:** 12 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão-base auditada:** EDM2.0 v1.99 / versionCode 100; próxima versão candidata: v2.00 / versionCode 101  
-**Integrações:** PRs #3 a #9 e #18; último merge em `main`: `45dd64aacbaaeff52ed0e9152164c4509a4ba37c`.
+**Versão anterior validada em CI:** EDM2.0 v2.07 / versionCode 108, workflow #1310.  
+**Lote atual preparado:** EDM2.0 v2.08 / versionCode 109; CI do novo head pendente.  
+**Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
 
 ## 1. Contagem após as alterações
 
 | Edição | Declarações no código | Únicas após deduplicação |
 |---|---:|---:|
-| D&D 5e (2014) | 535 | **485** |
-| D&D 5.5e (2024) | 614 | **566** |
-| Total por edição | 1.149 | **1.051** |
+| D&D 5e (2014) | 537 | **487** |
+| D&D 5.5e (2024) | 615 | **567** |
+| Total por edição | 1.152 | **1.054** |
 
 O total mantém as versões de 2014 e 2024 separadas. As 15 magias de D&D Beyond Drops foram adicionadas somente à 5.5e. Magias personalizadas salvas localmente não estão incluídas.
 
@@ -2581,3 +2582,26 @@ Este lote não declara concluída a auditoria de todas as variantes 2014 de 8º 
 ## Integração candidata v2.00 — 11 de dezembro de 2026
 
 Os lotes de 8º círculo 2014 e 9º círculo 2014/suplementos foram reconciliados com a base atual, mantendo as distinções de edição e publicação. As 43 entradas EEPC e as 43 reimpressões XGE permanecem como registros bibliográficos independentes; o cotejo de suas regras, componentes, classes e erratas continua explicitamente pendente. A versão candidata Android é v2.00 / versionCode 101; aguardar CI completa antes de declarar release validada.
+
+
+## Auditoria mecânica — lote alfabético 3 (12 de dezembro de 2026)
+
+**Escopo:** cinco nomes em ordem alfabética após o lote 2. As fichas 2014 e 2024 foram tratadas como registros independentes; as reimpressões EEPC/XGE também permanecem separadas.
+
+| Magia | Revisão registrada |
+|---|---|
+| Fundir-se à Pedra (Meld into Stone) | Adicionadas fichas separadas 2014 e 2024. A de 2014 mantém 6d6/50 de dano contundente na expulsão; a de 2024 usa 6d6/50 de dano de força. Ambas mantêm a regra de ficar Caído ao ser expelido, com movimento e percepção próprios de cada redação. |
+| Flecha Ácida de Melf (Melf's Acid Arrow) | Adicionada a ficha 2014 ausente; corrigida a ficha 2024. Em ambas: ataque mágico à distância, 4d4 no acerto, 2d4 no final do próximo turno e metade do dano inicial em erro; ambos os danos aumentam em 1d4 por nível acima do 2º. Componentes de 2014 (ruibarbo + estômago de víbora) e 2024 (ruibarbo) preservados. |
+| Meteoros Minúsculos de Melf | Regras de seis meteoros, ação bônus para gastar um ou dois, alcance 36 m, 2d6 de fogo e salvaguarda de Destreza por explosão, raio de 1,5 m e dois meteoros adicionais por nível acima do 3º. Os IDs EEPC e XGE permanecem independentes. |
+| Consertar/Reparar (Mending) | Ambos repararam uma quebra/rasgo até 30 cm sem deixar vestígios. 2014 mantém reparo físico de item mágico ou Constructo, sem restaurar magia; 2024 mantém apenas o reparo físico de item mágico, sem restaurar magia. |
+| Mensagem (Message) | Corrigidos classes e componentes: 2014 V/S/M e cobre; 2024 S/M e cobre. 2014 bloqueia com silêncio mágico, 30 cm pedra, 2,5 cm metal comum, chumbo fino ou 90 cm madeira e explicitamente contorna esquinas/aberturas. 2024 bloqueia com silêncio mágico, 30 cm de pedra, metal ou madeira, ou chumbo fino. |
+
+### Fontes consultadas
+
+- [D&D Beyond — Basic Rules 2014, Meld into Stone, Mending e Message](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells)
+- [D&D Beyond — Basic Rules 2024, Meld into Stone, Melf's Acid Arrow, Mending e Message](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions)
+- [D&D Beyond — Acid Arrow (legacy 2014)](https://www.dndbeyond.com/spells/1988-acid-arrow)
+- [D&D Beyond — Melf's Minute Meteors](https://www.dndbeyond.com/spells/2393-melfs-minute-meteors)
+- [Elemental Evil Player's Companion — PDF](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf)
+
+Este lote não declara concluída a auditoria integral da biblioteca. A revisão de outras magias, variantes e suplementos continua pendente; compilação CI, assinatura e empacotamento devem ser confirmados no novo head.

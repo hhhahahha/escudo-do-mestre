@@ -1,29 +1,25 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 11 de dezembro de 2026
+**Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base em `main`:** EDM2.0 v2.00 / versionCode 101 (candidata)  
-**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
-**Último commit em `main`**: atualizar após integração da candidata v2.00.
-**PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#11](https://github.com/hhhahahha/escudo-do-mestre/pull/11) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18) · [#19](https://github.com/hhhahahha/escudo-do-mestre/pull/19) · [#20](https://github.com/hhhahahha/escudo-do-mestre/pull/20)
+**Versão-base preparada:** EDM2.0 v2.08 / versionCode 109  
+**Último estado de CI antes desta atualização:** v2.07, workflow #1310, concluído com sucesso.  
+**Atualização atual:** lote alfabético 3, aguardando execução da CI no novo commit.
 
-## Situação
+## Situação atual
 
-A versão v1.99 está integrada à `main`. O workflow **#305** concluiu com sucesso a compilação Kotlin/Android, a verificação da assinatura e o empacotamento do APK e do projeto-fonte. A atualização editorial seguinte está isolada na branch `fix/spell-library-content-audit-2026-12-09` e aguarda integração e novo build.
+A atualização v2.08 amplia a auditoria mecânica com cinco nomes em sequência alfabética: Fundir-se à Pedra, Flecha Ácida de Melf, Meteoros Minúsculos de Melf, Consertar/Reparar e Mensagem. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
 
-Etapas confirmadas:
-- Extração e auditoria do projeto.
-- Configuração Gradle.
-- Compilação Kotlin e construção do APK assinado.
-- Verificação do APK e da assinatura.
-- Empacotamento e salvamento dos artefatos.
+A atualização inclui registros 2014 e 2024 ausentes, correções de componentes, classes, regras de bloqueio e efeitos de término, além de assertions de regressão no workflow Android. A CI do novo head ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento. Não há afirmação de teste físico em aparelho.
+
+O estado detalhado e as pendências históricas abaixo foram preservados como histórico e não substituem este resumo atual.
 
 ## Biblioteca de magias
 
 Após a deduplicação atual:
-- D&D 5e (2014): **485 magias únicas**.
-- D&D 5.5e (2024): **566 magias únicas**.
+- D&D 5e (2014): **487 magias únicas**.
+- D&D 5.5e (2024): **567 magias únicas**.
 
 A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e; substitui os 215 marcadores genéricos de classe por mapeamentos específicos; e dá regras individualizadas às 92 entradas que antes exibiam progressão genérica em níveis superiores.
 

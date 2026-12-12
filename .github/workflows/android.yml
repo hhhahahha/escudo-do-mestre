@@ -1581,12 +1581,30 @@ jobs:
           grep -Fq 's("55-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Abjuração"' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: escola incorreta"; exit 1; }
           grep -Fq '5d8 + seu modificador de habilidade de conjuração em pontos de vida' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: cura incorreta"; exit 1; }
 
-          grep -Fq 'versionCode = 108' "$GRADLE" || {
-            echo "::error::versionCode 108 nao encontrado."
+          # Auditoria individual — lote alfabético 3: Meld into Stone, Melf's Acid Arrow, Melf's Minute Meteors, Mending e Message.
+          grep -Fq 'id = "5e-fundir-pedra"' "$SPELLS" || { echo "::error::Meld into Stone 2014 ausente"; exit 1; }
+          grep -Fq 'id = "55-fundir-pedra"' "$SPELLS" || { echo "::error::Meld into Stone 2024 ausente"; exit 1; }
+          grep -Fq '6d6 de dano contundente' "$SPELLS" || { echo "::error::Meld into Stone 2014: expulsão parcial ausente"; exit 1; }
+          grep -Fq '6d6 de dano de força' "$SPELLS" || { echo "::error::Meld into Stone 2024: expulsão parcial ausente"; exit 1; }
+          grep -Fq 'id = "5e-flecha-acida"' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2014 ausente"; exit 1; }
+          grep -Fq 'name = "Flecha Ácida de Melf"' "$SPELLS" || { echo "::error::Melf's Acid Arrow: nome canônico ausente"; exit 1; }
+          grep -Fq 'pó de folha de ruibarbo e estômago de víbora' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2014: componentes incompletos"; exit 1; }
+          grep -Fq 'pó de folha de ruibarbo)' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2024: componente incorreto"; exit 1; }
+          grep -Fq 'supp-xge-melfsminutemeteors' "$SPELLS" || { echo "::error::Melf's Minute Meteors: registro suplementar ausente"; exit 1; }
+          grep -Fq 'supp-eepc-' "$SPELLS" || { echo "::error::Reimpressões EEPC/XGE: separação de origem ausente"; exit 1; }
+          grep -Fq 'Você cria dois meteoros adicionais por espaço acima do 3º.' "$SPELLS" || { echo "::error::Melf's Minute Meteors: progressão ausente"; exit 1; }
+          grep -Fq 's("5e-consertar","Consertar"' "$SPELLS" || { echo "::error::Mending 2014 ausente"; exit 1; }
+          grep -Fq 's("55-consertar","Reparar"' "$SPELLS" || { echo "::error::Mending 2024 ausente"; exit 1; }
+          grep -Fq 's("5e-mensagem","Mensagem"' "$SPELLS" || { echo "::error::Message 2014 ausente"; exit 1; }
+          grep -Fq 's("55-mensagem","Mensagem"' "$SPELLS" || { echo "::error::Message 2024 ausente"; exit 1; }
+          grep -Fq '2,5 cm de metal comum' "$SPELLS" || { echo "::error::Message 2014: barreira metálica incorreta"; exit 1; }
+          grep -Fq '30 cm de pedra, metal ou madeira' "$SPELLS" || { echo "::error::Message 2024: barreiras incorretas"; exit 1; }
+          grep -Fq 'versionCode = 109' "$GRADLE" || {
+            echo "::error::versionCode 109 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.07"' "$GRADLE" || {
-            echo "::error::versionName 2.07 nao encontrado."
+          grep -Fq 'versionName = "2.08"' "$GRADLE" || {
+            echo "::error::versionName 2.08 nao encontrado."
             exit 1
           }
 
@@ -1680,7 +1698,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.07 concluida."
+          echo "Auditoria EDM2.0 v2.08 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1735,18 +1753,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.07.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.08.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.07
+          name: EDM2.0-APK-v2.08
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.07
-          path: EDM2.0-PROJETO-FONTE-v2.07.zip
+          name: EDM2.0-PROJETO-FONTE-v2.08
+          path: EDM2.0-PROJETO-FONTE-v2.08.zip
           if-no-files-found: error

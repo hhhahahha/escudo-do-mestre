@@ -209,3 +209,20 @@ Auditoria mecânica individual — lote alfabético 2:
 Fontes cotejadas: Basic Rules 2014, Basic Rules 2024 / SRD 5.2.1 e fichas individuais D&D Beyond de Magic Mouth, Magic Weapon e Mordenkainen's Magnificent Mansion.
 
 Versão Android: versionCode 108 / versionName 2.07.
+
+
+## 12 de dezembro de 2026 — EDM2.0 v2.08: auditoria mecânica de cinco magias
+
+EDM2.0 v2.08 — 12 de dezembro de 2026
+
+Auditoria mecânica individual — lote alfabético 3, sem misturar as edições:
+
+- Fundir-se à Pedra (Meld into Stone): adicionada separadamente ao catálogo 2014 e 2024. Preservados tempo ritual, alcance, duração, movimento para entrar/sair, percepção durante a fusão e as diferenças de dano na expulsão (contundente em 2014; força em 2024), além da condição Caído.
+- Flecha Ácida de Melf (Melf's Acid Arrow): adicionada a ficha 2014 ausente e completada a ficha 2024. Preservados componentes materiais diferentes, ataque mágico à distância, dano inicial e posterior, metade do dano inicial em erro e progressão de ambos os danos.
+- Meteoros Minúsculos de Melf: completadas as regras individuais dos seis meteoros, ação bônus para gastar um ou dois, alcance de 36 m, explosões separadas, raio de 1,5 m, dano de 2d6 e progressão de dois meteoros por nível de espaço acima do 3º. EEPC e XGE continuam como registros independentes; não foi criada uma ficha 2024 inexistente.
+- Consertar/Reparar (Mending): completados limite de 30 cm e reparo sem vestígios. Mantida a diferença: 2014 permite reparo físico de item mágico ou Constructo sem restaurar magia; 2024 só registra o reparo físico de item mágico sem restaurar magia. Confirmados componentes e listas de classe.
+- Mensagem (Message): corrigidos componentes e listas de classe por edição. 2014 preserva V, S e fio de cobre; 2024 usa S e fio de cobre. Diferenciados os bloqueios: metal comum com espessura de 2,5 cm e madeira de 90 cm em 2014; pedra, metal ou madeira de 30 cm em 2024. A edição 2014 também mantém a regra explícita de contornar esquinas e atravessar aberturas.
+
+As assertions do workflow protegem os IDs, os componentes, as distinções de edição, as progressões e as fontes. A conclusão da compilação, assinatura e empacotamento depende da CI acionada por esta atualização.
+
+Versão Android: versionCode 109 / versionName 2.08.

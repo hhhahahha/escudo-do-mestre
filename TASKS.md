@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
-**Revisado em:** 11 de dezembro de 2026
-**Versão-base em `main`:** EDM2.0 v2.00 / versionCode 101 (candidata)  
-**Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
-**Último build confirmado em `main`:** v1.99 (workflow #1212); candidata v2.00 em validação.
-**Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após PR #20)
+**Revisado em:** 12 de dezembro de 2026  
+**Versão-base preparada:** EDM2.0 v2.08 / versionCode 109 (CI do novo commit pendente)  
+**Último build confirmado:** EDM2.0 v2.07, workflow #1310, concluído com sucesso.  
+**Último commit validado antes desta atualização:** `23d06d04258aac7b7ff2df5a7fb8257de59fc70b`.  
+**Atualização atual:** lote alfabético 3; compilar, verificar assinatura e empacotar antes de marcar como validado.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -1589,3 +1589,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar CI completa da release v2.00: auditoria estática, APK assinado, verificação de assinatura e empacotamento.
 - [ ] Fazer cotejo mecânico lado a lado dos 43 pares EEPC/XGE; registros separados não significam regras idênticas.
 - [ ] Continuar auditorias restantes de variantes e suplementos e testar os fluxos de biblioteca em dispositivo/emulador.
+
+
+## Auditoria mecânica — lote alfabético 3 (12 de dezembro de 2026)
+
+- [x] Adicionar separadamente Fundir-se à Pedra (Meld into Stone) às edições 2014 e 2024.
+- [x] Adicionar Flecha Ácida de Melf 2014 e completar sua ficha 2024, preservando componentes, dano no acerto/erro e progressão.
+- [x] Completar Meteoros Minúsculos de Melf e manter EEPC e XGE como registros independentes; não criar variante PHB 2024.
+- [x] Corrigir Consertar/Reparar (Mending) com limites, reparo de itens mágicos e diferenças entre 2014 e 2024.
+- [x] Corrigir Mensagem (Message), componentes, classes e barreiras por edição.
+- [x] Adicionar assertions de CI e atualizar overlay, changelog e versão Android para v2.08 / versionCode 109.
+- [ ] Confirmar execução completa da CI Android do novo commit, APK assinado, verificação de assinatura e empacotamento.
+- [ ] Testar instalação e fluxos de biblioteca em dispositivo/emulador; o build automatizado não substitui esse teste.
+- [ ] Continuar a sequência alfabética de auditoria após Message e manter aberta a revisão de suplementos e variantes.

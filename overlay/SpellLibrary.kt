@@ -1162,6 +1162,9 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-cura-massa" to ("Mass Heal" to "Cura Completa em Massa"),
     "5e-labia" to ("Glibness" to "Loquacidade"),
     "5e-medo" to ("Fear" to "Medo"),
+    "5e-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra"),
+    "55-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra"),
+    "5e-flecha-acida" to ("Melf's Acid Arrow" to "Flecha Ácida de Melf"),
     "5e-mensagem" to ("Message" to "Mensagem"),
     "5e-muralha-energia" to ("Wall of Force" to "Muralha de Energia"),
     "5e-gaiola-forca" to ("Forcecage" to "Cárcere de Energia"),
@@ -1276,7 +1279,10 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-animar-objetos" to ("Animate Objects" to "Animar Objetos"),
     "55-animar-mortos" to ("Animate Dead" to "Animar Mortos"),
     "55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria"),
-    "55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida"),
+    "5e-flecha-acida" to ("Melf's Acid Arrow" to "Flecha Ácida de Melf"),
+    "55-flecha-acida" to ("Melf's Acid Arrow" to "Flecha Ácida de Melf"),
+    "5e-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra"),
+    "55-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra"),
     "55-mensageiro-animal" to ("Animal Messenger" to "Mensageiro Animal"),
     "55-escuridao" to ("Darkness" to "Escuridão"),
     "55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro"),
@@ -3696,7 +3702,7 @@ private fun LibrarySpell.withVerifiedSupplementData(): LibrarySpell {
             source = "Elemental Evil Player's Companion (EEPC)",
             areaOfEffect = "Explosão de raio de 1,5 m em cada ponto escolhido",
             damageOrHealing = "2d6 de fogo por meteoro; seis meteoros iniciais",
-            mechanics = "Seis pequenos meteoros orbitam você enquanto mantiver a Concentração. Ao conjurar e, depois, como ação bônus em cada turno, você pode gastar um ou dois meteoros e enviá-los a um ou dois pontos visíveis a até 36 m. Quando um meteoro chega ao destino ou atinge uma superfície sólida, explode. Cada criatura a até 1,5 m do ponto da explosão faz teste de Destreza, sofrendo 2d6 de dano de fogo em falha ou metade em sucesso. Cada meteoro é resolvido separadamente; meteoros usados são consumidos."
+            mechanics = "Seis pequenos meteoros surgem no seu espaço e orbitam você enquanto mantiver a Concentração, por até 10 minutos. Ao conjurar e, depois, como Ação Bônus em cada um de seus turnos, você pode gastar um ou dois meteoros e enviá-los a um ou dois pontos escolhidos a até 36 m de você. Quando um meteoro chega ao destino ou atinge uma superfície sólida, explode. Cada criatura a até 1,5 m do ponto de explosão faz um teste de resistência de Destreza, sofrendo 2d6 de dano de fogo em falha ou metade em sucesso. Cada meteoro explode e é resolvido separadamente; os meteoros usados são consumidos."
         )
         "supp-xge-primalsavagery" -> result.copy(
             damageOrHealing = "1d10 de ácido; 2d10 no nível 5, 3d10 no nível 11 e 4d10 no nível 17",
@@ -4714,6 +4720,40 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             savingThrow = "Constituição; sucesso: a criatura involuntária não é afetada.",
             mechanics = "Escolha uma criatura ou objeto solto de até 226,8 kg. O alvo sobe até 6 m e permanece suspenso pela duração. Uma criatura involuntária faz um teste de resistência de Constituição para evitar o efeito. O alvo só pode se mover horizontalmente empurrando ou puxando um objeto ou superfície fixa ao seu alcance. Você pode usar sua ação para alterar a altitude do alvo em até 6 m por turno. Quando a magia termina, o alvo flutua suavemente até o chão se ainda estiver no ar.",
             englishName = "Levitate"
+        ),
+        LibrarySpell(
+            id = "5e-fundir-pedra",
+            name = "Fundir-se à Pedra",
+            level = 3,
+            school = "Transmutação",
+            castingTime = "1 ação (ritual)",
+            range = "Toque",
+            components = "V, S",
+            duration = "8 horas",
+            classes = "Clérigo, Druida",
+            description = "Você entra em um objeto ou superfície de pedra grande o bastante para conter completamente seu corpo e o equipamento que carrega.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Você e o equipamento que carrega, integrados à pedra tocada",
+            mechanics = "Use seu deslocamento para entrar na pedra em um ponto que possa tocar. Sua presença não pode ser percebida por sentidos não mágicos. Enquanto estiver fundido, você não pode ver o exterior; testes de Sabedoria (Percepção) para ouvir sons externos são feitos com Desvantagem. Você percebe a passagem do tempo e pode conjurar magias em si mesmo, mas não pode se mover de outra forma. Use seu deslocamento para sair pelo ponto de entrada, encerrando a magia. Dano físico menor à pedra não o afeta. Se a destruição parcial ou a alteração da forma da pedra fizer com que você não caiba mais nela, você é expelido e sofre 6d6 de dano contundente. A destruição completa ou transmutação da pedra em outra substância o expulsa e causa 50 de dano contundente. Ao ser expelido, você cai Caído em um espaço desocupado o mais próximo possível do ponto de entrada.",
+            englishName = "Meld into Stone"
+        ),
+        LibrarySpell(
+            id = "5e-flecha-acida",
+            name = "Flecha Ácida de Melf",
+            level = 2,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "27 m",
+            components = "V, S, M (pó de folha de ruibarbo e estômago de víbora)",
+            duration = "Instantânea",
+            classes = "Mago, Artífice (Alquimista)",
+            description = "Uma flecha verde cintilante atinge um alvo e se rompe em um jato de ácido.",
+            source = "Player's Handbook (2014)",
+            damageOrHealing = "4d4 de dano ácido no acerto, mais 2d4 no final do próximo turno do alvo; em erro, metade do dano inicial",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 4d4 de dano ácido e sofre mais 2d4 de dano ácido no final do próximo turno dele. Em um erro, o ácido ainda atinge o alvo e causa metade do dano inicial; não causa o dano posterior.",
+            higherLevels = "O dano inicial e o dano posterior aumentam, cada um, em 1d4 por nível do espaço acima do 2º.",
+            englishName = "Melf's Acid Arrow"
         )
     )
     "5.5e" -> listOf(
@@ -4735,6 +4775,22 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             mechanics = "Quando a tempestade surge, cada criatura na área faz o teste de resistência. Uma criatura também faz o teste quando entra na área pela primeira vez em um turno ou termina o turno nela; cada criatura só faz esse teste uma vez por turno. Em uma falha, sofre os dois danos e fica Cega e Surda, e não pode conjurar magias com componente verbal enquanto permanecer na tempestade. Em um sucesso, sofre metade do dano, sem ficar Cega ou Surda.",
             higherLevels = "O dano radiante e o dano trovejante aumentam, cada um, em 1d10 por nível do espaço acima do 5º.",
             englishName = "Jallarzi's Storm of Radiance"
+        ),
+        LibrarySpell(
+            id = "55-fundir-pedra",
+            name = "Fundir-se à Pedra",
+            level = 3,
+            school = "Transmutação",
+            castingTime = "1 ação ou ritual",
+            range = "Toque",
+            components = "V, S",
+            duration = "8 horas",
+            classes = "Clérigo, Druida, Patrulheiro",
+            description = "Você entra em um objeto ou superfície de pedra grande o bastante para conter completamente seu corpo e o equipamento que carrega.",
+            source = "Basic Rules 2024 / SRD 5.2.1",
+            areaOfEffect = "Você e o equipamento que carrega, integrados à pedra tocada",
+            mechanics = "Toque a pedra e use 1,5 m de deslocamento para entrar nela. Sua presença não pode ser percebida por sentidos não mágicos. Enquanto estiver fundido, você não pode ver o exterior; testes de Sabedoria (Percepção) para ouvir sons externos são feitos com Desvantagem. Você percebe a passagem do tempo e pode conjurar magias em si mesmo, mas não pode se mover de outra forma. Use 1,5 m de deslocamento para sair pelo ponto de entrada, encerrando a magia. Dano físico menor à pedra não o afeta. Se a destruição parcial ou a alteração da forma da pedra fizer com que você não caiba mais nela, você é expelido e sofre 6d6 de dano de força. A destruição completa ou transmutação da pedra em outra substância o expulsa e causa 50 de dano de força. Ao ser expelido, você aparece no espaço desocupado mais próximo do ponto de entrada e fica Caído.",
+            englishName = "Meld into Stone"
         )
     )
     else -> emptyList()
@@ -4770,6 +4826,36 @@ private fun LibrarySpell.withAuditedCoreSpellRules2026(): LibrarySpell = when (i
     )
     "5e-restauracao-menor" -> copy(
         mechanics = "Com uma ação, toque uma criatura e encerre nela uma doença ou uma condição: Cego, Surdo, Paralisado ou Envenenado."
+    )
+    "55-flecha-acida" -> copy(
+        name = "Flecha Ácida de Melf",
+        components = "V, S, M (pó de folha de ruibarbo)",
+        classes = "Mago",
+        damageOrHealing = "4d4 de dano ácido no acerto, mais 2d4 no final do próximo turno do alvo; em erro, metade do dano inicial",
+        attack = "Ataque mágico à distância",
+        mechanics = "Faça um ataque mágico à distância contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 4d4 de dano ácido e sofre mais 2d4 de dano ácido no final do próximo turno dele. Em um erro, o ácido ainda atinge o alvo e causa metade do dano inicial; não causa o dano posterior.",
+        higherLevels = "O dano inicial e o dano posterior aumentam, cada um, em 1d4 por nível do espaço acima do 2º.",
+        englishName = "Melf's Acid Arrow"
+    )
+    "5e-consertar" -> copy(
+        components = "V, S, M (duas pedras-ímã)",
+        classes = "Artífice, Bardo, Clérigo, Druida, Feiticeiro, Mago",
+        mechanics = "Repare uma única quebra ou rasgo em um objeto tocado, desde que a parte danificada não tenha mais de 30 cm em qualquer dimensão. O reparo não deixa vestígios do dano. A magia pode reparar fisicamente um item mágico ou um Constructo, mas não restaura a magia de um item."
+    )
+    "55-consertar" -> copy(
+        components = "V, S, M (duas pedras-ímã)",
+        classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago",
+        mechanics = "Repare uma única quebra ou rasgo em um objeto tocado, desde que a parte danificada não tenha mais de 30 cm em qualquer dimensão. O reparo não deixa vestígios do dano. A magia pode reparar fisicamente um item mágico, mas não restaura a magia dele."
+    )
+    "5e-mensagem" -> copy(
+        components = "V, S, M (um pequeno pedaço de fio de cobre)",
+        classes = "Artífice, Bardo, Feiticeiro, Mago",
+        mechanics = "Aponte o dedo para uma criatura dentro do alcance e sussurre uma mensagem. Somente o alvo a ouve e pode responder em um sussurro que apenas você ouve. Você pode conjurar a magia através de objetos sólidos se conhecer o alvo e souber que ele está além da barreira. Silêncio mágico, 30 cm de pedra, 2,5 cm de metal comum, uma fina folha de chumbo ou 90 cm de madeira bloqueiam a magia. A mensagem não precisa seguir linha reta e pode contornar esquinas ou atravessar aberturas."
+    )
+    "55-mensagem" -> copy(
+        components = "S, M (um fio de cobre)",
+        classes = "Bardo, Druida, Feiticeiro, Mago",
+        mechanics = "Aponte para uma criatura dentro do alcance e sussurre uma mensagem. Somente o alvo a ouve e pode responder em um sussurro que apenas você ouve. Você pode conjurar a magia através de objetos sólidos se conhecer o alvo e souber que ele está além da barreira. Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia."
     )
     else -> this
 }
@@ -5552,8 +5638,8 @@ private fun additionalBatchStarterSpells(edition: String): List<LibrarySpell> {
         s("5e-raio-de-fogo","Raio de Fogo",0,"Evocação","1 ação","36 m","V, S","Instantânea","Feiticeiro, Mago","Você lança uma centelha flamejante contra uma criatura ou objeto dentro do alcance. O projétil causa dano de fogo e pode iniciar um incêndio ao atingir materiais combustíveis que não estejam sendo vestidos ou carregados.",dm="1d10 de fogo.",at="Ataque mágico à distância.",fx="Objeto inflamável atingido que não esteja sendo vestido ou carregado pega fogo.",up="2d10 no nível 5, 3d10 no 11 e 4d10 no 17."),
         s("5e-luz","Luz",0,"Evocação","1 ação","Toque","V, M (vaga-lume ou musgo fosforescente)","1 hora","Bardo, Clérigo, Feiticeiro, Mago","Você toca um objeto e o envolve em luz mágica, transformando-o em uma fonte de iluminação constante. O brilho acompanha o objeto durante a duração e pode ser coberto para ocultá-lo, permitindo iluminar caminhos, sinalizar posições ou afastar a escuridão sem produzir calor.",area="Luz plena em 6 m e penumbra por mais 6 m",fx="O objeto não pode exceder 3 m em qualquer dimensão. Uma criatura hostil segurando-o pode fazer teste de Destreza para evitar a magia."),
         s("5e-mao-magica","Mãos Mágicas",0,"Conjuração","1 ação","9 m","V, S","1 minuto","Artífice, Bardo, Bruxo, Feiticeiro, Mago","Uma mão espectral flutuante aparece em um ponto escolhido dentro do alcance e realiza manipulações simples à distância.",fx="A mão desaparece se ficar a mais de 9 m de você ou se conjurar esta magia novamente. Você também pode dispensá-la como uma ação. Com uma ação, controla a mão para manipular um objeto, abrir uma porta ou recipiente destrancado, guardar ou retirar um item de recipiente aberto ou despejar o conteúdo de um frasco; como parte dessa ação, pode movê-la até 9 m. Não pode atacar, ativar itens mágicos ou carregar mais de 4,5 kg."),
-        s("5e-consertar","Consertar",0,"Transmutação","1 minuto","Toque","V, S, M (dois ímãs)","Instantânea","Bardo, Clérigo, Druida, Feiticeiro, Mago","Você toca um objeto e recompõe magicamente uma quebra ou rasgo pequeno em sua estrutura. A magia restaura a continuidade do material e é útil para reparar ferramentas, roupas, peças e outros itens danificados dentro dos limites do efeito.",fx="O dano não pode ter dimensão maior que 30 cm em qualquer direção. Repara uma única quebra ou rasgo."),
-        s("5e-mensagem","Mensagem",0,"Transmutação","1 ação","36 m","V, S, M (fio de cobre)","1 rodada","Bardo, Druida, Feiticeiro, Mago","Você sussurra uma mensagem e a envia magicamente a uma criatura escolhida. Apenas o destinatário escuta as palavras e pode responder em segredo, permitindo comunicação discreta mesmo quando há distância ou obstáculos simples entre vocês.",fx="O alvo pode responder em um sussurro que só você ouve. A magia contorna esquinas e passa por aberturas, mas é bloqueada por silêncio mágico e barreiras espessas."),
+        s("5e-consertar","Consertar",0,"Transmutação","1 minuto","Toque","V, S, M (dois ímãs)","Instantânea","Artífice, Bardo, Clérigo, Druida, Feiticeiro, Mago","Você toca um objeto e recompõe magicamente uma quebra ou rasgo pequeno em sua estrutura. A magia restaura a continuidade do material e é útil para reparar ferramentas, roupas, peças e outros itens danificados dentro dos limites do efeito.",fx="O dano não pode ter dimensão maior que 30 cm em qualquer direção. Repara uma única quebra ou rasgo."),
+        s("5e-mensagem","Mensagem",0,"Transmutação","1 ação","36 m","V, S, M (fio de cobre)","1 rodada","Artífice, Bardo, Feiticeiro, Mago","Você sussurra uma mensagem e a envia magicamente a uma criatura escolhida. Apenas o destinatário escuta as palavras e pode responder em segredo, permitindo comunicação discreta mesmo quando há distância ou obstáculos simples entre vocês.",fx="O alvo pode responder em um sussurro que só você ouve. A magia contorna esquinas e passa por aberturas, mas é bloqueada por silêncio mágico e barreiras espessas."),
         s("5e-ilusao-menor","Ilusão Menor",0,"Ilusão","1 ação","9 m","S","1 minuto","Bardo, Bruxo, Feiticeiro, Mago","Você cria uma pequena manifestação ilusória em um ponto próximo: pode reproduzir um som localizado ou fazer surgir a imagem de um objeto. A ilusão é simples e limitada, mas pode distrair, esconder um detalhe, simular um ruído ou servir como recurso de engano.",area="Objeto ilusório contido em um cubo de 1,5 m",fx="A imagem não produz som, luz, cheiro ou outro efeito sensorial. Uma criatura pode usar uma ação e Investigação contra sua CD de magia para examinar a ilusão."),
         s("5e-jato-venenoso","Rajada de Veneno",0,"Conjuração","1 ação","3 m","V, S","Instantânea","Druida, Feiticeiro, Bruxo, Mago","Você expele um jato de gás venenoso contra uma criatura próxima. O alvo precisa resistir à nuvem tóxica; em uma falha, sofre o dano de veneno indicado pelo truque.",dm="1d12 de veneno.",sv="Constituição; falha: dano total.",up="2d12 no nível 5, 3d12 no 11 e 4d12 no 17.",
             fx="O alvo faz um teste de resistência de Constituição. A magia não exige jogada de ataque; em sucesso, a criatura evita todo o dano."),
