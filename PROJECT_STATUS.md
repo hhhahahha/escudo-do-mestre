@@ -2,31 +2,29 @@
 
 **Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** `main`  
-**Versão candidata preparada:** EDM2.0 v2.15 / versionCode 116  
-**Último estado de CI confirmado na main:** workflow #1315 concluído com sucesso no código v2.09; os artefatos foram nomeados incorretamente como v2.08. A correção de nomenclatura está na candidata v2.10.  
-**Atualização atual:** lotes alfabéticos 5–15 e nova função de colecionar magias em caixinhas, na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI Android da v2.15 em validação.
+**Branch principal:** main  
+**Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
+**Versão candidata:** EDM2.0 v2.17 / versionCode 118  
+**Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
+**CI validada:** workflows #1454 e #1455 concluídos com sucesso; auditoria estática, compilação Gradle, assinatura APK e empacotamento aprovados. Artefatos v2.17 publicados.
 
-## Função nova — colecionar magias nas caixinhas (12 de dezembro de 2026)
+## Estado atual da aplicação
 
-A candidata EDM2.0 v2.15 / versionCode 116 adiciona ao editor de caixinhas a ação **Colecionar magia da biblioteca**.
+A v2.17 mantém a função de colecionar magias da biblioteca nas caixinhas e apresenta a ficha de magia em linhas compactas de largura total. Os dados ficam destacados e tocáveis para abrir a rolagem rápida. O usuário confirmou visualmente o novo layout no aparelho. A rolagem já havia sido confirmada funcional na v2.16; a revalidação completa de todas as expressões na v2.17 permanece pendente.
 
-- O seletor alterna entre D&D 5e (2014) e D&D 5.5e (2024), pesquisa por nome PT-BR/inglês e aliases e filtra por círculo.
-- O catálogo do seletor combina as magias oficiais da edição com as magias personalizadas salvas naquela mesma edição.
-- Ao selecionar uma magia, o título da caixinha passa a ser o nome dela e o corpo recebe os metadados e campos mecânicos disponíveis.
-- A caixinha guarda um snapshot estruturado da magia e da edição, além do texto renderizado, para que futuras alterações no catálogo não modifiquem uma coleção já salva.
-- Se já houver texto pessoal, o aplicativo solicita confirmação antes de substituí-lo; a imagem da caixinha é preservada.
-- Caixinhas antigas e notas sem magia colecionada mantêm o comportamento original.
+## Ronda 1 — limpeza geral do projeto
 
-**Estado da validação:** a auditoria estática da CI v2.15 passou e o job iniciou a compilação do APK assinado. A verificação da assinatura, empacotamento e salvamento dos artefatos ainda dependem da conclusão desse workflow. Testes visuais e funcionais em dispositivo/emulador continuam pendentes.
+Inspeção da árvore do repositório, scripts, workflow e fonte Android expandida produzida pelo build v2.17:
 
-## Situação atual
+- Foram inventariados os arquivos da raiz, overlay e workflow, além dos 28 arquivos da fonte Android expandida.
+- Os layouts de widgets, XMLs, IDs, strings, ícone e três texturas foram encontrados referenciados no código ou no manifesto.
+- Não foram encontrados arquivos temporários, backups, logs de depuração, marcadores TODO/FIXME/XXX ou arquivos binários duplicados na fonte expandida.
+- A auditoria CI contou 1.036 declarações de catálogo e 1.036 IDs únicos, sem duplicatas apontadas.
+- As rotinas existentes no apply-update.sh já removem do projeto extraído um helper de dados antigo, overlays de textura legados, imports sem uso e o workflow android.yml obsoleto.
+- Foi corrigido um salto no script de notas: as versões históricas v1.71–v1.73 existiam no overlay, mas não eram incorporadas ao histórico de release do aplicativo. O loop agora inclui as notas v1.71–v1.99.
+- Não foram apagados recursos do aplicativo nesta ronda: os candidatos examinados têm uso atual ou valor histórico comprovado. A inspeção aprofundada do ZIP-base e a busca por dependências indiretas continuam nas rondas 2 e 3.
 
-A candidata v2.13 amplia a auditoria mecânica com os lotes alfabéticos 5 a 12, totalizando 40 nomes de magias revisados em oito lotes, sempre preservando registros 2014 e 2024 independentes. Os lotes 10 a 12 cobrem Muralha Prismática, Ilusão Programada, Projetar Imagem, Proteção contra Energia, Proteção contra o Bem e o Mal, Proteção contra Veneno, Purificar Alimentos e Bebidas, Regeneração, Remover Maldição, Revivificar, Reviver os Mortos, Vínculo Telepático de Rary, Reencarnação, Ressurreição e Ressurreição Verdadeira. A auditoria estática da CI #1382 passou após a correção das assertions para casos combinados; a compilação do APK assinado, verificação e empacotamento ainda precisam concluir. A execução #1315 da main concluiu a compilação e a verificação de assinatura, mas publicou artefatos com rótulo v2.08 embora o código fosse v2.09. Meteoros Minúsculos de Melf continua classificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
-
-A atualização corrige componentes, classes, condições, gatilhos e consequências de várias magias, adiciona assertions de regressão e mantém as edições separadas. A compilação Android da v2.13 está em validação; ainda não há teste de instalação em dispositivo físico.
-
-O estado detalhado e as pendências históricas abaixo foram preservados como histórico e não substituem este resumo atual.
+**Resultado:** manutenção documental e correção do script de notas concluídas. Nenhuma funcionalidade ou recurso usado foi removido.
 
 ## Biblioteca de magias
 
