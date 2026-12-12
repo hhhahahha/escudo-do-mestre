@@ -3,10 +3,22 @@
 **Última revisão:** 12 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
-**Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
-**Versão candidata:** EDM2.0 v2.19 / versionCode 120  
-**Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
-**CI validada:** v2.19 aprovada nos workflows #1510 e #1511; auditoria estática, compilação Gradle, assinatura APK, verificação e empacotamento dos artefatos concluídos com sucesso.
+**Branch de trabalho:** fix/quick-rolls-history-v220  
+**Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
+**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — correções das rolagens rápidas v2.20](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
+**CI:** v2.19 aprovada nos workflows #1510 e #1511. A validação v2.20 está na execução #1518, após uma primeira rodada detectar verificações estáticas antigas de v2.19; o workflow foi atualizado para validar o novo comportamento.
+
+## Correções de rolagem e histórico — v2.20 (em validação)
+
+A PR #42 acrescenta as seguintes alterações ao editor de notas:
+
+- O hit-testing de dados foi restringido à área real dos caracteres da expressão. Abrir painéis, tocar em espaços próximos ou selecionar outras partes do texto não deve iniciar rolagens.
+- O atalho **N.DANO** configura um bônus exclusivo das expressões de dados roladas no corpo da nota, sem alterar o bônus das caixas de magia.
+- A configuração do bônus permite excluir expressões com d20; modificadores isolados tratados como testes d20 também são excluídos.
+- O histórico é salvo localmente por nota. Ele permanece até o usuário escolher **Limpar** dentro do histórico e confirmar.
+- **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas.
+
+**Estado de validação:** a primeira execução falhou porque o workflow ainda exigia o callback antigo e a versão 2.19. Essas verificações foram atualizadas; a nova execução #1518 está em andamento. Teste em dispositivo físico/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
