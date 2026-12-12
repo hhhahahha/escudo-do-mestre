@@ -1621,12 +1621,35 @@ jobs:
           grep -Fq 'a esfera se espalha ao redor de esquinas' "$SPELLS" || { echo "::error::Meteor Swarm 2014: propagação da esfera ausente"; exit 1; }
           grep -Fq 'a ação Estudar para examinar' "$SPELLS" || { echo "::error::Minor Illusion 2024: ação Estudar ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 110' "$GRADLE" || {
-            echo "::error::versionCode 110 nao encontrado."
+          # Auditoria individual — lote alfabético 5: Mislead, Modify Memory, Faithful Hound, Magnificent Mansion e Move Earth.
+          grep -Fq 'withAlphabeticalSpellBatch5Rules2026()' "$SPELLS" || { echo "::error::Lote alfabético 5: helper ausente"; exit 1; }
+          for spell_id in 5e-enganar 55-enganar 5e-modificar-memoria 55-modificar-memoria 5e-cao-fiel 55-cao-fiel 5e-mansao-magnifica 55-mansao-magnifica 5e-mover-terra 55-mover-terra; do
+            grep -Fq "s(\"$spell_id\"" "$SPELLS" || grep -Fq "id = \"$spell_id\"" "$SPELLS" || { echo "::error::Lote alfabético 5: ficha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '"5e-enganar" -> copy(' "$SPELLS" || { echo "::error::Mislead 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-enganar" -> copy(' "$SPELLS" || { echo "::error::Mislead 2024: revisão ausente"; exit 1; }
+          grep -Fq 'causa dano ou conjura uma magia' "$SPELLS" || { echo "::error::Mislead 2024: gatilho de invisibilidade ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os próprios sentidos' "$SPELLS" || { echo "::error::Mislead 2014: alternância de sentidos ausente"; exit 1; }
+          grep -Fq '"5e-modificar-memoria" -> copy(' "$SPELLS" || { echo "::error::Modify Memory 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-modificar-memoria" -> copy(' "$SPELLS" || { echo "::error::Modify Memory 2024: revisão ausente"; exit 1; }
+          grep -Fq 'Remover Maldição ou Restauração Maior restaura a memória verdadeira' "$SPELLS" || { echo "::error::Modify Memory: restauração de memória ausente"; exit 1; }
+          grep -Fq '"5e-cao-fiel" -> copy(' "$SPELLS" || { echo "::error::Faithful Hound 2014: revisão ausente"; exit 1; }
+          grep -Fq 'Plano Etéreo e ignora ilusões' "$SPELLS" || { echo "::error::Faithful Hound 2014: sentidos ausentes"; exit 1; }
+          grep -Fq '"55-cao-fiel" -> copy(' "$SPELLS" || { echo "::error::Faithful Hound 2024: revisão ausente"; exit 1; }
+          grep -Fq '91 m' "$SPELLS" || { echo "::error::Faithful Hound 2024: distância de 300 pés ausente"; exit 1; }
+          grep -Fq '"5e-mansao-magnifica" -> copy(' "$SPELLS" || { echo "::error::Magnificent Mansion 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-mansao-magnifica" -> copy(' "$SPELLS" || { echo "::error::Magnificent Mansion 2024: revisão ausente"; exit 1; }
+          grep -Fq '50 cubos contíguos de 3 m' "$SPELLS" || { echo "::error::Magnificent Mansion 2024: limite de planta ausente"; exit 1; }
+          grep -Fq '"5e-mover-terra" -> copy(' "$SPELLS" || { echo "::error::Move Earth 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-mover-terra" -> copy(' "$SPELLS" || { echo "::error::Move Earth 2024: revisão ausente"; exit 1; }
+          grep -Fq 'Ao fim de cada 10 minutos de Concentração' "$SPELLS" || { echo "::error::Move Earth: ciclo de alteração ausente"; exit 1; }
+
+          grep -Fq 'versionCode = 111' "$GRADLE" || {
+            echo "::error::versionCode 111 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.09"' "$GRADLE" || {
-            echo "::error::versionName 2.09 nao encontrado."
+          grep -Fq 'versionName = "2.10"' "$GRADLE" || {
+            echo "::error::versionName 2.10 nao encontrado."
             exit 1
           }
 
@@ -1720,7 +1743,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.09 concluida."
+          echo "Auditoria EDM2.0 v2.10 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1775,18 +1798,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.08.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.10.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.08
+          name: EDM2.0-APK-v2.10
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.08
-          path: EDM2.0-PROJETO-FONTE-v2.08.zip
+          name: EDM2.0-PROJETO-FONTE-v2.10
+          path: EDM2.0-PROJETO-FONTE-v2.10.zip
           if-no-files-found: error
