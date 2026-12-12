@@ -257,7 +257,7 @@ path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 
 if not re.search(r"\bfun\s+rollInlineDice\s*\(", source):
-    anchor = "    fun rollSpellDamage(rawExpression: String) {"
+    anchor = "    fun rollNoteDice(rawExpression: String) {"
     if source.count(anchor) != 1:
         raise SystemExit("Ponto de inserção da rolagem genérica não encontrado de forma única.")
     function = """    fun rollInlineDice(rawExpression: String) {
@@ -287,12 +287,6 @@ if "fun rollNoteDice(" not in source:
 path.write_text(source, encoding="utf-8")
 print("Compatibilidade entre rollInlineDice e rollNoteDice validada.")
 PYROLLCOMPAT
-
-echo "::group::Diagnóstico dos callbacks de dados no Kotlin gerado"
-grep -n -C 2 -E 'rollInlineDice|rollNoteDice|rollSpellDamage' "$MAIN" || true
-nl -ba "$MAIN" | sed -n '6748,6768p'
-echo "::endgroup::"
-
 
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
