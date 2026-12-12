@@ -43,6 +43,8 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -71,7 +73,7 @@ private val SpellMuted = Color(0xFFAAA69D)
 private val SpellGold = Color(0xFFD6C9A8)
 private val SpellRed = Color(0xFFE58A82)
 
-private data class LibrarySpell(
+data class LibrarySpell(
     val id: String,
     val name: String,
     val level: Int,
@@ -9583,3 +9585,129 @@ private fun alphabeticAuditBatch4(edition: String): List<LibrarySpell> {
         )
     )
 }
+
+/** Returns the full selectable catalog, including custom spells saved for this edition. */
+fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibrarySpell> {
+    val prefs = context.getSharedPreferences("escudo_spell_libraries", Context.MODE_PRIVATE)
+    val customKey = if (edition == "5.5e") "custom_spells_55e" else "custom_spells_5e"
+    val listType = object : TypeToken<List<LibrarySpell>>() {}.type
+    val customSpells = runCatching {
+        Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
+    }.getOrNull().orEmpty().filter { it.custom }
+
+    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+        .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+}
+
+/** Search-and-select dialog used when collecting a library spell inside a note box. */
+@Composable
+fun SpellCollectionPickerDialog(
+    initialEdition: String = "5.5e",
+    onDismissRequest: () -> Unit,
+    onSpellSelected: (LibrarySpell, String) -> Unit
+) {
+    val context = LocalContext.current
+    var edition by remember { mutableStateOf(if (initialEdition == "5e") "5e" else "5.5e") }
+    var search by remember(edition) { mutableStateOf("") }
+    var selectedLevel by remember(edition) { mutableStateOf<Int?>(null) }
+    val spells = remember(context, edition) { loadSpellCollectionCatalog(context, edition) }
+    val filteredSpells = remember(spells, search, selectedLevel) {
+        spells.filter { spell ->
+            (selectedLevel == null || spell.level == selectedLevel) &&
+                (search.isBlank() || spell.name.contains(search, true) ||
+                    spell.englishName?.contains(search, true) == true ||
+                    spellMatchesNameAlias(spell, search) ||
+                    spell.school.contains(search, true) || spell.classes.contains(search, true) ||
+                    spell.source.contains(search, true))
+        }
+    }
+
+    Dialog(
+        onDismissRequest = onDismissRequest,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Surface(
+            modifier = Modifier.fillMaxWidth(0.94f).heightIn(max = 720.dp),
+            shape = RoundedCornerShape(20.dp),
+            color = SpellPanel,
+            border = androidx.compose.foundation.BorderStroke(1.dp, SpellGold.copy(alpha = 0.55f))
+        ) {
+            Column(Modifier.fillMaxWidth().padding(16.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Column(Modifier.weight(1f)) {
+                        Text("Colecionar magia", color = SpellInk, fontSize = 18.sp, fontWeight = FontWeight.Bold)
+                        Text("Escolha uma magia para colocar nesta caixinha.", color = SpellMuted, fontSize = 10.sp)
+                    }
+                    TextButton(onClick = onDismissRequest) { Text("Fechar", color = SpellGold) }
+                }
+                Spacer(Modifier.height(9.dp))
+                Row(horizontalArrangement = Arrangement.spacedBy(7.dp)) {
+                    CircleChip("D&D 5e • 2014", edition == "5e") { edition = "5e" }
+                    CircleChip("D&D 5.5e • 2024", edition == "5.5e") { edition = "5.5e" }
+                }
+                Spacer(Modifier.height(9.dp))
+                OutlinedTextField(
+                    value = search,
+                    onValueChange = { search = it },
+                    modifier = Modifier.fillMaxWidth(),
+                    singleLine = true,
+                    leadingIcon = { Icon(Icons.Outlined.Search, contentDescription = null, tint = SpellMuted) },
+                    placeholder = { Text("Buscar magia por nome, escola ou classe...", fontSize = 11.sp) },
+                    shape = RoundedCornerShape(14.dp)
+                )
+                Spacer(Modifier.height(8.dp))
+                Row(Modifier.horizontalScroll(rememberScrollState()), horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                    CircleChip("Todos", selectedLevel == null) { selectedLevel = null }
+                    (0..9).forEach { level ->
+                        CircleChip(if (level == 0) "Truques" else level.toString() + "º", selectedLevel == level) {
+                            selectedLevel = if (selectedLevel == level) null else level
+                        }
+                    }
+                }
+                Spacer(Modifier.height(7.dp))
+                Text(filteredSpells.size.toString() + " magia(s) • D&D " + edition, color = SpellMuted, fontSize = 10.sp)
+                Spacer(Modifier.height(6.dp))
+                if (filteredSpells.isEmpty()) {
+                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
+                        Text("Nenhuma magia encontrada.", color = SpellMuted, fontSize = 12.sp)
+                    }
+                } else {
+                    LazyColumn(
+                        Modifier.weight(1f).fillMaxWidth(),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
+                        items(filteredSpells, key = { it.id }) { spell ->
+                            Card(
+                                modifier = Modifier.fillMaxWidth()
+                                    .border(1.dp, SpellGold.copy(alpha = 0.16f), RoundedCornerShape(14.dp))
+                                    .clickable { onSpellSelected(spell, edition) },
+                                shape = RoundedCornerShape(14.dp),
+                                colors = CardDefaults.cardColors(containerColor = SpellCardColor)
+                            ) {
+                                Row(
+                                    Modifier.fillMaxWidth().padding(horizontal = 11.dp, vertical = 10.dp),
+                                    verticalAlignment = Alignment.CenterVertically
+                                ) {
+                                    Column(Modifier.weight(1f)) {
+                                        Text(spell.name, color = SpellInk, fontSize = 13.sp, fontWeight = FontWeight.SemiBold)
+                                        spell.englishName?.let { Text(it, color = SpellMuted, fontSize = 9.sp) }
+                                        Text(
+                                            (if (spell.level == 0) "Truque" else spell.level.toString() + "º círculo") +
+                                                " • " + spell.school + " • " + spell.classes,
+                                            color = SpellMuted, fontSize = 9.sp, maxLines = 2,
+                                            overflow = TextOverflow.Ellipsis
+                                        )
+                                    }
+                                    TextButton(onClick = { onSpellSelected(spell, edition) }) {
+                                        Text("Selecionar", color = SpellGold, fontSize = 10.sp)
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
