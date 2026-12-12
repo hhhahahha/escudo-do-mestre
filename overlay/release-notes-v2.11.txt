@@ -1,0 +1,17 @@
+EDM2.0 v2.11
+
+Biblioteca de magias — auditoria mecânica do lote alfabético 6:
+- Indetectável (Nondetection), 2014 e 2024: corrigidos alvo, dimensões máximas e componentes consumidos, mantendo a distinção de custo entre edições.
+- Aura Mágica de Nystul, 2014 e 2024: completados os efeitos Aura Falsa e Máscara. Preservadas as diferenças: a versão 2014 também mascara tendência; a versão 2024 exige criatura voluntária e restringe objetos vestidos ou carregados.
+- Esfera Congelante de Otiluke, 2014 e 2024: corrigida a regra de congelamento de água, contenção de criaturas nadadoras, arremesso/lançamento do globo e progressão de dano. Removida a afirmação incorreta de que criaturas reduzidas a 0 PV congelam.
+- Esfera Resiliente de Otiluke, 2014 e 2024: completadas barreira, imunidades, movimento da esfera e interação com Desintegrar. Corrigidos escola, classes, componente e duração sem Concentração da versão 2024.
+- Dança Irresistível de Otto, 2014 e 2024: separados os gatilhos de resistência. 2014 não permite teste inicial; 2024 permite teste inicial e não exige Concentração.
+
+- Adicionadas assertions de CI para os dez registros 2014/2024.
+- Corrigidos artefatos para EDM2.0 v2.11 / versionCode 112.
+
+Limites conhecidos:
+- A auditoria geral da biblioteca, dos suplementos e das reimpressões EEPC/XGE permanece aberta.
+- A CI automatizada não substitui testes funcionais e instalação em dispositivo físico.
+
+Versão Android: versionCode 112 / versionName 2.11.
