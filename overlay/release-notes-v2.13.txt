@@ -14,7 +14,7 @@ Lote 11
 - Purificar Alimentos e Bebidas: 2014 remove veneno e doença; 2024 remove veneno e deterioração.
 - Regeneração: 2014 mantém a possibilidade de reanexar uma parte se ela for mantida junto ao coto; 2024 regenera partes decepadas após 2 minutos.
 - Remover Maldição: completado o encerramento de maldições em criatura/objeto e a quebra de Sintonia com item amaldiçoado.
-- Revivificar: 2014 mantém a exigência de alma livre e disposta; 2024 explicita a exclusão de morte por velhice.
+- Revivificar: 2014 exige diamantes no valor de 300 PO consumidos, retorna a criatura com 1 PV e não restaura partes ausentes; não impõe requisito de alma livre/disposta. 2024 usa diamante de 300+ PO, também retorna com 1 PV e exclui a morte por velhice.
 
 Lote 12
 - Reviver os Mortos: 2014 exige alma livre e disposta, cura doenças não mágicas e mantém doenças mágicas/maldições; 2024 não exige teste de disposição da alma e neutraliza venenos, com regras de PV/ferimentos e provação próprias.
