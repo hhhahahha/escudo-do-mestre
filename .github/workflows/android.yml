@@ -1665,7 +1665,7 @@ jobs:
           grep -Fq 'withAlphabeticalSpellBatch8Rules2026()' "$SPELLS" || { echo "::error::Lote 8: helper ausente"; exit 1; }
           grep -Fq 'withAlphabeticalSpellBatch9Rules2026()' "$SPELLS" || { echo "::error::Lote 9: helper ausente"; exit 1; }
           grep -Fq 'alphabeticalAuditBatch7to9(edition)' "$SPELLS" || { echo "::error::Novas fichas 2014 dos lotes 7–9 não foram incluídas no catálogo"; exit 1; }
-          for spell_id in 5e-passagem-parede 55-passagem-parede 5e-sem-rastros 55-sem-rastros 5e-forca-fantasmagorica 55-forca-fantasmagorica 5e-assassino-fantasmagorico 55-assassino-fantasmagorico 5e-montaria-fantasmagorica 55-montaria-fantasmagorica 5e-aliado-planar 5e-vinculo-planar 55-vinculo-planar 5e-mudanca-plano 55-mudanca-plano 5e-crescimento-plantas 55-crescimento-plantas 5e-jato-venenoso 55-jato-venenoso 5e-metamorfose 55-polimorfia 5e-palavra-poder-atordoar 55-palavra-poder-atordoar 5e-palavra-matar 55-palavra-poder-matar 5e-palavra-de-poder-curar 55-palavra-de-poder-curar 5e-prece-cura 55-prece-cura; do
+          for spell_id in 5e-passagem-parede 55-passagem-parede 5e-sem-rastros 55-sem-rastros 5e-forca-fantasmagorica 55-forca-fantasmagorica 5e-assassino-fantasmagorico 55-assassino-fantasmagorico 5e-montaria-fantasmagorica 55-montaria-fantasmagorica 5e-aliado-planar 55-aliado-planar 5e-vinculo-planar 55-vinculo-planar 5e-mudanca-plano 55-mudanca-plano 5e-crescimento-plantas 55-crescimento-plantas 5e-jato-venenoso 55-jato-venenoso 5e-metamorfose 55-polimorfia 5e-palavra-poder-atordoar 55-palavra-poder-atordoar 5e-palavra-matar 55-palavra-poder-matar 5e-palavra-de-poder-curar 55-palavra-de-poder-curar 5e-prece-cura 55-prece-cura; do
             grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes 7–9: ficha ausente: $spell_id"; exit 1; }
           done
           grep -Fq 'não pode ser rastreada, exceto por meios mágicos' "$SPELLS" || { echo "::error::Pass without Trace 2014: rastreamento mágico não auditado"; exit 1; }
@@ -1683,6 +1683,10 @@ jobs:
           grep -Fq 'Um metamorfo e uma criatura com 0 PV não são afetados' "$SPELLS" || { echo "::error::Polymorph 2014: exceções ao alvo ausentes"; exit 1; }
           grep -Fq '12d12 de dano psíquico' "$SPELLS" || { echo "::error::Power Word Kill 2024: dano acima de 100 PV ausente"; exit 1; }
           grep -Fq 'school = "Evocação"' "$SPELLS" || { echo "::error::Power Word Heal 2014: escola de magia ausente"; exit 1; }
+          grep -Fq 'range = "Toque"' "$SPELLS" || { echo "::error::Power Word Heal 2014: alcance de toque ausente"; exit 1; }
+          grep -Fq 'components = "V, S"' "$SPELLS" || { echo "::error::Power Word Heal 2014: componentes V/S ausentes"; exit 1; }
+          grep -Fq '100 PO por minuto' "$SPELLS" || { echo "::error::Planar Ally: tabela de pagamento ausente"; exit 1; }
+          grep -Fq 'Bardo, Clérigo, Druida, Bruxo, Mago' "$SPELLS" || { echo "::error::Planar Binding 2024: classe Bruxo ausente"; exit 1; }
           grep -Fq 'cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
 
 
