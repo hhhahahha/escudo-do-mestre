@@ -1752,12 +1752,12 @@ jobs:
           grep -Fq 'filter { it.custom }' "$SPELLS" || { echo "::error::Magias personalizadas não foram incluídas no seletor"; exit 1; }
           grep -Fq 'val collectedSpell: LibrarySpell? = null' "$MAIN" || { echo "::error::Snapshot da magia não é persistido na caixinha"; exit 1; }
           grep -Fq 'private fun formatCollectedSpellText(spell: LibrarySpell, edition: String)' "$MAIN" || { echo "::error::Formatação de ficha para a caixinha ausente"; exit 1; }
-grep -Fq 'private fun CollectedSpellNoteContent(' "$MAIN" || { echo "::error::Ficha visual de magia ausente"; exit 1; }
-grep -Fq 'private fun DiceAwareSpellText(' "$MAIN" || { echo "::error::Texto com dados tocáveis ausente"; exit 1; }
-grep -Fq 'spellDiceHighlightRegex' "$MAIN" || { echo "::error::Destaque das expressões de dados ausente"; exit 1; }
-grep -Fq 'findDiceExpressionAt(value, it)' "$MAIN" || { echo "::error::Toque não está ligado ao parser de dados"; exit 1; }
-grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
-grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
+          grep -Fq 'private fun CollectedSpellNoteContent(' "$MAIN" || { echo "::error::Ficha visual de magia ausente"; exit 1; }
+          grep -Fq 'private fun DiceAwareSpellText(' "$MAIN" || { echo "::error::Texto com dados tocáveis ausente"; exit 1; }
+          grep -Fq 'spellDiceHighlightRegex' "$MAIN" || { echo "::error::Destaque das expressões de dados ausente"; exit 1; }
+          grep -Fq 'findDiceExpressionAt(value, it)' "$MAIN" || { echo "::error::Toque não está ligado ao parser de dados"; exit 1; }
+          grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
+          grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
           grep -Fq 'title = spell.name' "$MAIN" || { echo "::error::Título da caixinha não recebe o nome da magia"; exit 1; }
           grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
