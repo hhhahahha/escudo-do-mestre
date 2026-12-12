@@ -92,6 +92,171 @@ print(
     f"android.yml obsoleto={removed_stale_workflow}"
 )
 PYPRUNE
+
+python3 - "$MAIN" <<'PYNOTESPELL'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+if "private fun formatCollectedSpellText(" in source:
+    print("Coleção de magias nas caixinhas já aplicada.")
+    raise SystemExit(0)
+
+old_box = """data class NoteBox(
+    val id: String = UUID.randomUUID().toString(),
+    val title: String = "Nova caixa",
+    val text: String = "",
+    val image: String = ""
+)"""
+new_box = """data class NoteBox(
+    val id: String = UUID.randomUUID().toString(),
+    val title: String = "Nova caixa",
+    val text: String = "",
+    val image: String = "",
+    // A collected spell is a snapshot, so later library edits do not silently change this note.
+    val collectedSpell: LibrarySpell? = null,
+    val collectedSpellEdition: String = ""
+)"""
+if source.count(old_box) != 1:
+    raise SystemExit("Modelo NoteBox não encontrado de forma única.")
+source = source.replace(old_box, new_box, 1)
+
+format_helper = """
+private fun formatCollectedSpellText(spell: LibrarySpell, edition: String): String = buildList<String> {
+    add("D&D " + edition + " • " + (if (spell.level == 0) "Truque" else spell.level.toString() + "º círculo") + " • " + spell.school)
+    spell.englishName?.takeIf { it.isNotBlank() && !it.equals(spell.name, true) }?.let { add("Nome original: " + it) }
+    add("Fonte: " + spell.source)
+    add("Tempo de conjuração: " + spell.castingTime)
+    if (spell.ritual) add("Ritual: Sim")
+    add("Alcance: " + spell.range)
+    add("Componentes: " + spell.components)
+    add("Duração: " + spell.duration)
+    add("Classes: " + spell.classes)
+    spell.areaOfEffect?.takeIf { it.isNotBlank() }?.let { add("Área: " + it) }
+    spell.damageOrHealing?.takeIf { it.isNotBlank() }?.let { add("Dano / cura: " + it) }
+    spell.attack?.takeIf { it.isNotBlank() }?.let { add("Ataque: " + it) }
+    spell.savingThrow?.takeIf { it.isNotBlank() }?.let { add("Teste de resistência: " + it) }
+    add("Descrição\\n" + spell.description)
+    spell.mechanics?.takeIf { it.isNotBlank() }?.let { add("Efeitos e regras\\n" + it) }
+    spell.statBlock?.takeIf { it.isNotBlank() }?.let { add("Bloco de estatísticas\\n" + it) }
+    spell.higherLevels?.takeIf { it.isNotBlank() }?.let { add("Em níveis superiores\\n" + it) }
+}.joinToString("\\n\\n")
+
+private fun NoteBox.withCollectedSpell(spell: LibrarySpell, edition: String): NoteBox = copy(
+    title = spell.name,
+    text = formatCollectedSpellText(spell, edition),
+    collectedSpell = spell,
+    collectedSpellEdition = edition
+)
+
+"""
+page_anchor = "data class NotePage(\\n"
+if source.count(page_anchor) != 1:
+    raise SystemExit("Ponto de inserção do formatador da magia não encontrado.")
+source = source.replace(page_anchor, format_helper + page_anchor, 1)
+
+state_anchor = '    var boxDialogTarget by remember(note.id) { mutableStateOf<Pair<Int, String>?>(null) }\\n'
+if source.count(state_anchor) != 1:
+    raise SystemExit("Estado de edição das caixinhas não encontrado.")
+source = source.replace(state_anchor, state_anchor +
+'''    var showSpellCollectionPicker by remember(note.id) { mutableStateOf(false) }
+    var pendingSpellCollection by remember(note.id) { mutableStateOf<Pair<LibrarySpell, String>?>(null) }
+''', 1)
+
+button_anchor = '''                        TextButton(onClick = { boxDialogTarget = null }) { Text("Concluir", color = Accent, fontWeight = FontWeight.SemiBold) }
+                    }
+                    HorizontalDivider(color = Accent.copy(alpha = 0.25f))
+                    BasicTextField(
+                        value = dialogBox.text,'''
+button_replacement = '''                        TextButton(onClick = { boxDialogTarget = null }) { Text("Concluir", color = Accent, fontWeight = FontWeight.SemiBold) }
+                    }
+                    if (dialogBox.collectedSpell != null) {
+                        Text(
+                            "MAGIA COLECIONADA • D&D " + dialogBox.collectedSpellEdition.orEmpty(),
+                            color = Accent, fontSize = 9.sp, fontWeight = FontWeight.Bold
+                        )
+                    }
+                    TextButton(onClick = { showSpellCollectionPicker = true }) {
+                        Text(
+                            if (dialogBox.collectedSpell == null) "Colecionar magia da biblioteca" else "Trocar magia colecionada",
+                            color = Accent, fontSize = 11.sp, fontWeight = FontWeight.SemiBold
+                        )
+                    }
+                    HorizontalDivider(color = Accent.copy(alpha = 0.25f))
+                    BasicTextField(
+                        value = dialogBox.text,'''
+if source.count(button_anchor) != 1:
+    raise SystemExit("Barra de título da caixinha não encontrada de forma única.")
+source = source.replace(button_anchor, button_replacement, 1)
+
+picker_ui = """
+    if (showSpellCollectionPicker) {
+        SpellCollectionPickerDialog(
+            onDismissRequest = { showSpellCollectionPicker = false },
+            onSpellSelected = { selectedSpell, edition ->
+                val target = boxTarget
+                val currentBox = target?.let { pair ->
+                    pages.getOrNull(pair.first)?.boxes?.firstOrNull { it.id == pair.second }
+                }
+                if (target != null && currentBox != null) {
+                    val existingTextIsPersonal = currentBox.text.isNotBlank() &&
+                        (currentBox.collectedSpell == null ||
+                            currentBox.text != formatCollectedSpellText(currentBox.collectedSpell, currentBox.collectedSpellEdition.orEmpty()))
+                    showSpellCollectionPicker = false
+                    if (existingTextIsPersonal) {
+                        pendingSpellCollection = selectedSpell to edition
+                    } else {
+                        updateBox(target.first, currentBox.withCollectedSpell(selectedSpell, edition))
+                    }
+                } else {
+                    showSpellCollectionPicker = false
+                }
+            }
+        )
+    }
+
+    pendingSpellCollection?.let { pending ->
+        val selectedSpell = pending.first
+        val edition = pending.second
+        AlertDialog(
+            onDismissRequest = { pendingSpellCollection = null },
+            title = { Text("Substituir o conteúdo da caixinha?", color = Ink) },
+            text = {
+                Text(
+                    "Ao colecionar " + selectedSpell.name + ", o texto atual será substituído pelas informações da magia. A imagem da caixinha será mantida.",
+                    color = Muted
+                )
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val target = boxDialogTarget
+                    val currentBox = target?.let { pair ->
+                        pages.getOrNull(pair.first)?.boxes?.firstOrNull { it.id == pair.second }
+                    }
+                    if (target != null && currentBox != null) {
+                        updateBox(target.first, currentBox.withCollectedSpell(selectedSpell, edition))
+                    }
+                    pendingSpellCollection = null
+                }) { Text("Substituir", color = Accent) }
+            },
+            dismissButton = {
+                TextButton(onClick = { pendingSpellCollection = null }) { Text("Cancelar", color = Muted) }
+            },
+            containerColor = Panel
+        )
+    }
+
+"""
+paper_anchor = "    if (showPaperDialog) {\n        AlertDialog("
+if source.count(paper_anchor) != 1:
+    raise SystemExit("Ponto de inserção do seletor de magias não encontrado.")
+source = source.replace(paper_anchor, picker_ui + paper_anchor, 1)
+
+path.write_text(source, encoding="utf-8")
+print("Coleção de magias nas caixinhas aplicada.")
+PYNOTESPELL
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -109,7 +274,7 @@ for version in 68 {74..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -120,9 +285,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 115' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 115/' "$GRADLE"
+if ! grep -Fq 'versionCode = 116' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 116/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.14"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.14"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.15"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.15"/' "$GRADLE"
 fi
