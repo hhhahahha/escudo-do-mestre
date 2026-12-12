@@ -17,7 +17,7 @@ jobs:
         with:
           persist-credentials: true
 
-      - name: Remove proven obsolete content from base archive
+      - name: Remove unused import from base archive
         shell: bash
         run: |
           set -euo pipefail
@@ -27,80 +27,19 @@ jobs:
           python3 - "$work_dir" <<'PY'
           from pathlib import Path
           import sys
-          import xml.etree.ElementTree as ET
 
           root = Path(sys.argv[1])
-          main = root / "app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          layout = root / "app/src/main/res/layout/widget_note.xml"
-          source = main.read_text(encoding="utf-8")
-
-          def remove_exact_block(text: str, start: str, end: str, label: str) -> str:
-              if text.count(start) != 1:
-                  raise SystemExit(f"{label}: início não encontrado de forma única")
-              begin = text.index(start)
-              finish = text.find(end, begin)
-              if finish < 0:
-                  raise SystemExit(f"{label}: fim não encontrado")
-              return text[:begin] + text[finish:]
-
-          source = remove_exact_block(
-              source,
-              "private fun appendDiceTerm(current: String, sides: Int): String {",
-              "/** Returns the full dice expression under a tapped character",
-              "helper antigo appendDiceTerm"
-          )
-          source = remove_exact_block(
-              source,
-              "/** Fine grain and irregular dark/light stains, inspired by the distressed-paper reference. */",
-              "@Composable\nprivate fun PaperTextureSample(",
-              "geradores de textura antigos"
-          )
-          for line in (
-              "import androidx.compose.ui.graphics.StrokeCap\n",
-              "import androidx.compose.ui.graphics.drawscope.rotate\n",
-          ):
-              if source.count(line) != 1:
-                  raise SystemExit(f"Import legado não encontrado de forma única: {line.strip()}")
-              source = source.replace(line, "", 1)
-
-          for stale_name in (
-              "appendDiceTerm",
-              "PaperGrungeOverlay",
-              "PaperCloudOverlay",
-              "PaperLeafMark",
-              "PaperLeavesOverlay",
-          ):
-              if stale_name in source:
-                  raise SystemExit(f"Símbolo legado permaneceu após limpeza: {stale_name}")
-
-          main.write_text(source, encoding="utf-8")
-
-          widget = layout.read_text(encoding="utf-8")
-          for line in (
-              '    android:id="@+id/widget_note_root"\n',
-              '        android:id="@+id/widget_note_separator"\n',
-          ):
-              if widget.count(line) != 1:
-                  raise SystemExit(f"ID de layout sem consumidor ausente/ambíguo: {line.strip()}")
-              widget = widget.replace(line, "", 1)
-          ET.fromstring(widget)
-          layout.write_text(widget, encoding="utf-8")
-
-          stale_workflow = root / "android.yml"
-          if not stale_workflow.is_file():
-              raise SystemExit("Workflow antigo esperado não existe no ZIP-base")
-          stale_workflow.unlink()
-
-          print("ZIP-base limpo: 1 workflow obsoleto, 1 helper, 3 geradores de textura, 2 imports e 2 IDs sem consumidor removidos.")
+          config = root / "app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
+          source = config.read_text(encoding="utf-8")
+          unused = "import android.view.Gravity\n"
+          if source.count(unused) != 1:
+              raise SystemExit("Import Gravity esperado não foi encontrado de forma única.")
+          source = source.replace(unused, "", 1)
+          if "Gravity" in source:
+              raise SystemExit("Referência Gravity permaneceu após remover o import.")
+          config.write_text(source, encoding="utf-8")
+          print("Removido 1 import sem uso de NoteWidgetConfigureActivity.kt.")
           PY
-
-          test ! -e "$work_dir/android.yml"
-          ! grep -Fq 'appendDiceTerm' "$work_dir/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          ! grep -Fq 'PaperGrungeOverlay' "$work_dir/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          ! grep -Fq 'PaperCloudOverlay' "$work_dir/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          ! grep -Fq 'PaperLeavesOverlay' "$work_dir/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
-          ! grep -Fq '@+id/widget_note_root' "$work_dir/app/src/main/res/layout/widget_note.xml"
-          ! grep -Fq '@+id/widget_note_separator' "$work_dir/app/src/main/res/layout/widget_note.xml"
 
           rm -f EDM2.0.zip
           (cd "$work_dir" && zip -qr "$GITHUB_WORKSPACE/EDM2.0.zip" .)
@@ -111,5 +50,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add EDM2.0.zip
-          git commit -m "cleanup: prune obsolete code and workflow from base archive [skip ci]"
+          git commit -m "cleanup: remove unused Gravity import from base archive [skip ci]"
           git push origin HEAD:refs/heads/audit/alphabetical-spell-batch-05-2026-12-12
