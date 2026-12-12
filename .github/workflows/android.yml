@@ -1808,6 +1808,14 @@ jobs:
             exit 1
           fi
           test ! -e "$PROJECT_DIR/android.yml"
+          if grep -Fq 'android:id="@+id/widget_note_root"' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"; then
+            echo "::error::ID sem consumidor widget_note_root permaneceu no layout."
+            exit 1
+          fi
+          if grep -Fq 'android:id="@+id/widget_note_separator"' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"; then
+            echo "::error::ID sem consumidor widget_note_separator permaneceu no layout."
+            exit 1
+          fi
           for obsolete_import in \
             'import androidx.compose.ui.graphics.StrokeCap' \
             'import androidx.compose.ui.graphics.drawscope.rotate'
