@@ -290,3 +290,14 @@ A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.
 - Candidata Android: versionCode 115 / versionName 2.14.
 
 A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.14.
+
+## EDM2.0 v2.15 — colecionar magias nas caixinhas (12 de dezembro de 2026)
+
+- Adiciona a ação **Colecionar magia da biblioteca** no editor das caixinhas de notas.
+- O seletor permite alternar entre D&D 5e 2014 e D&D 5.5e 2024, pesquisar por nome em português/inglês e aliases e filtrar por círculo.
+- Inclui magias personalizadas salvas separadamente por edição.
+- A escolha preenche o título com o nome da magia e o conteúdo com os metadados, descrição, regras, bloco de estatísticas e progressões disponíveis.
+- Persiste um snapshot da magia e da edição na caixinha; substituição de texto pessoal exige confirmação e mantém a imagem existente.
+- Candidata Android: versionCode 116 / versionName 2.15.
+
+Estado: CI Android em validação. Não declarar release publicada até concluir compilação, assinatura, verificação e empacotamento. Teste funcional em dispositivo/emulador ainda pendente.
