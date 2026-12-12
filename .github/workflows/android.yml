@@ -91,8 +91,73 @@ jobs:
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
           grep -Fq 'val identity = spellIdentityKey(spell)' "$SPELLS"
-          grep -Fq 'return origin + identity +' "$SPELLS"
-          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS"
+          grep -Fq 'val editionScope = when {' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("55-") -> "2024:"' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("5e-") -> "2014:"' "$SPELLS"
+          grep -Fq 'spell.id.startsWith("supp-") -> "source:" + spell.source.trim().lowercase() + ":"' "$SPELLS"
+          grep -Fq 'return origin + editionScope + identity +' "$SPELLS"
+          grep -Fq 'if (spell.id in independentSpellVariantIds)' "$SPELLS"
+          grep -Fq '.withReviewed2014NinthCircle()' "$SPELLS"
+          for spell_id in 5e-projecao-astral 5e-previsao 5e-portal 5e-aprisionamento 5e-cura-massa 5e-chuva-meteoros 5e-palavra-matar 5e-muralha-prismatica 5e-alterar-forma 5e-tempestade-vinganca 5e-parar-tempo 5e-polimorfia-verdadeira 5e-ressurreicao-verdadeira 5e-estranheza 5e-desejo; do
+            grep -Fq "$spell_id" "$SPELLS" || { echo "::error::Revisão PHB 2014 de 9º círculo ausente: $spell_id"; exit 1; }
+          done
+          for spell_id in supp-xge-invulnerability supp-xge-masspolymorph supp-xge-psychicscream supp-tce-bladeofdisaster supp-egw-ravenousvoid supp-egw-timeravage; do
+            grep -Fq "$spell_id" "$SPELLS" || { echo "::error::Revisão suplementar individual de 9º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'school = "Evocação"' "$SPELLS" || { echo "::error::Cura Completa em Massa 2014 precisa estar em Evocação"; exit 1; }
+          grep -Fq '500 PO por Dado de Vida do alvo' "$SPELLS" || { echo "::error::Custo de componente de Aprisionamento 2014 ausente"; exit 1; }
+          grep -Fq 'O Mestre precisa concordar que ela é razoável e tem probabilidade de ocorrer' "$SPELLS" || { echo "::error::Condição de libertação de Aprisionamento 2014 incorreta"; exit 1; }
+          grep -Fq 'título, descrição ou apelido não bastam' "$SPELLS" || { echo "::error::Identificação de criatura no Portal 2014 incorreta"; exit 1; }
+          grep -Fq 'o alvo encolhe até 2,5 cm' "$SPELLS" || { echo "::error::Contenção Mínima de Aprisionamento 2014 incorreta"; exit 1; }
+          grep -Fq 'Vento e chuva contam como distração severa para manter Concentração' "$SPELLS" || { echo "::error::Distração da Tempestade da Vingança ausente"; exit 1; }
+          for spell_id in supp-au-detonate supp-au-hindsight supp-au-invulnerability supp-au-visionofelapsingeons supp-au-wailofthebanshee supp-frhof-bladeofdisaster; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Revisão individual de suplemento 5.5e de 9º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'sofre 10d10 de dano de fogo em falha ou metade em sucesso' "$SPELLS" || { echo "::error::Detonar AU sem dano/estágio inicial"; exit 1; }
+          grep -Fq 'aproximadamente um dia por segundo' "$SPELLS" || { echo "::error::Visão do Passado AU sem taxa temporal"; exit 1; }
+          grep -Fq '1,5 m do alvo usar uma ação para sacudi-lo' "$SPELLS" || { echo "::error::Visão das Eras Passageiras sem ação de libertação"; exit 1; }
+          grep -Fq '12d10 de dano psíquico' "$SPELLS" || { echo "::error::Lamento da Banshee AU sem dano"; exit 1; }
+          grep -Fq '10d6 de dano de força por acerto' "$SPELLS" || { echo "::error::Lâmina do Desastre FRHOF sem dano distinto de TCE"; exit 1; }
+          for spell_id in supp-au-auraofevasion supp-au-fracturedawareness supp-au-powerwordpain supp-au-reweavefate supp-au-transfix supp-ddb-voidstar supp-frhof-simbulssynostodweomer supp-frhof-holystarofmystra supp-au-entrancingmirrors supp-au-illusorydragon supp-au-ironbody supp-au-lightningring supp-au-momentofprescience; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Cotejo individual de suplemento 5.5e de 7º/8º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '12d10 de dano psíquico' "$SPELLS" || { echo "::error::Percepção Fraturada AU sem dano/condição"; exit 1; }
+          grep -Fq '6d10 PV temporários' "$SPELLS" || { echo "::error::Recompor o Destino AU sem PV temporários"; exit 1; }
+          grep -Fq '3d6 de dano elétrico + 3d6 trovejante' "$SPELLS" || { echo "::error::Anel Relampejante AU sem dano da emanação"; exit 1; }
+          grep -Fq 'o resultado do dado em 20' "$SPELLS" || { echo "::error::Momento de Presciência AU sem substituição de rolagem"; exit 1; }
+          grep -Fq 'ambos os danos aumentam em 1d12' "$SPELLS" || { echo "::error::Progressão da Estrela do Vazio DDB ausente"; exit 1; }
+          grep -Fq 'dano de força ou radiante' "$SPELLS" || { echo "::error::Estrela Sagrada de Mystra FRHOF sem escolha de dano"; exit 1; }
+          for spell_id in supp-ddb-buzzingbee supp-ddb-insidiousrhythm supp-ddb-feigninterest supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-tortoiseshell supp-ddb-conjuretools supp-ddb-pinkyswear supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-chillingfog supp-ddb-stickstosnakes supp-ddb-conjurevermin supp-ddb-leomundsbelaborment; do
+            pattern="$spell_id\" -> copy("; grep -Fq "$pattern" "$SPELLS" || { echo "::error::Cotejo individual de D&D Beyond Drops ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Desvantagem em testes de Sabedoria (Percepção), Destreza (Furtividade)' "$SPELLS" || { echo "::error::Buzzing Bee sem penalidades específicas"; exit 1; }
+          grep -Fq 'O dano radiante aumenta em 1d4 por espaço acima do 2º' "$SPELLS" || { echo "::error::Progressão de Searing Orb ausente"; exit 1; }
+          grep -Fq 'errata de agosto de 2026' "$SPELLS" || { echo "::error::Errata de agosto dos Drops não registrada"; exit 1; }
+          grep -Fq 'Uma criatura que você veja entra no espaço do enxame' "$SPELLS" || { echo "::error::Gatilho de Conjure Vermin ausente"; exit 1; }
+          grep -Fq 'uma vez por turno' "$SPELLS" || { echo "::error::Limite por turno de Conjure Vermin ausente"; exit 1; }
+          grep -Fq 'limalhas metálicas e uma pitada de fósforo' "$SPELLS" || { echo "::error::Componentes de Searing Orb incorretos"; exit 1; }
+          grep -Fq '2 peças de prata, consumidas' "$SPELLS" || { echo "::error::Componente de Bolster from Death incorreto"; exit 1; }
+          grep -Fq 'withSeparatedEepcReprints()' "$SPELLS" || { echo "::error::Separação estrutural EEPC/XGE ausente"; exit 1; }
+          grep -Fq 'replaceFirst("supp-xge-", "supp-eepc-")' "$SPELLS" || { echo "::error::Geração de IDs EEPC independentes ausente"; exit 1; }
+          grep -Fq "Xanathar's Guide to Everything (XGE)" "$SPELLS" || { echo "::error::Fonte XGE independente ausente"; exit 1; }
+          grep -Fq "Elemental Evil Player's Companion (EEPC)" "$SPELLS" || { echo "::error::Fonte EEPC independente ausente"; exit 1; }
+          grep -Fq 'supp-xge-whirlwind' "$SPELLS" || { echo "::error::Lista das 43 reimpressões EEPC/XGE incompleta"; exit 1; }
+          grep -Fq 'supp-eepc-abidalzimshorridwilting' "$SPELLS" || { echo "::error::Reimpressão EEPC de Abi-Dalzim ausente"; exit 1; }
+          grep -Fq "source = \"Elemental Evil Player's Companion (EEPC)\"" "$SPELLS" || { echo "::error::Origem EEPC de Abi-Dalzim ausente"; exit 1; }
+          grep -Fq "source = \"Xanathar's Guide to Everything (XGE)\"" "$SPELLS" || { echo "::error::Origem XGE das magias suplementares ausente"; exit 1; }
+          for spell_id in supp-xge-frostbite supp-xge-gust supp-xge-iceknife supp-xge-immolation supp-xge-investitureofflame; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Par EEPC/XGE ausente no lote 4: $spell_id"; exit 1; }
+          done
+          grep -Fq 'damageOrHealing = "7d6 de fogo inicial; 3d6' "$SPELLS" || { echo "::error::Dano da versão EEPC de Imolação incorreto"; exit 1; }
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Dano da versão XGE de Imolação incorreto"; exit 1; }
+          grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS" || { echo "::error::Área da explosão de Faca de Gelo EEPC incorreta"; exit 1; }
+          grep -Fq 'a até 1,5 m dele' "$SPELLS" || { echo "::error::Redação XGE da área de Faca de Gelo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou pedaço de gelo)' "$SPELLS" || { echo "::error::Componente EEPC de Faca de Gelo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Componente XGE de Faca de Gelo ausente"; exit 1; }
+          for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Ao final de cada turno de uma criatura Amedrontada' "$SPELLS" || { echo "::error::Gatilho da Encarnação Fantasmagórica 2014 incorreto"; exit 1; }
           grep -Fq 'spells.groupBy { spellDeduplicationKey(it) }' "$SPELLS"
           grep -Fq 'expandedId = customSpells.firstOrNull { spellIdentityKey(it) == spellIdentityKey(spell) }?.id' "$SPELLS"
           grep -Fq 'spellCatalogCache' "$SPELLS"
@@ -546,7 +611,7 @@ jobs:
           grep -Fq '"Instantânea", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração instantânea XGE não preservada"; exit 1; }
           grep -Fq '"Até 1 minuto", "Conforme a lista de classes da fonte oficial"' "$SPELLS" || { echo "::error::Duração da variante Arcana Unleashed não preservada"; exit 1; }
           grep -Fq 'private val independentSpellVariantIds = setOf(' "$SPELLS" || { echo "::error::Lista de variantes independentes ausente"; exit 1; }
-          grep -Fq 'if (spell.id in independentSpellVariantIds) ":${spell.id}" else ""' "$SPELLS" || { echo "::error::Chave de deduplicação não preserva variantes de fonte"; exit 1; }
+          grep -Fq 'if (spell.id in independentSpellVariantIds) ":" + spell.id else ""' "$SPELLS" || { echo "::error::Chave de deduplicação não preserva variantes de fonte"; exit 1; }
           grep -Fq 'if (spell.id in independentSpellVariantIds) {' "$SPELLS" || { echo "::error::Origem da variante não aparece na ficha recolhida"; exit 1; }
           # Preservar as cinco duplas com diferenças mecânicas reais; Catnap é consolidada com ambas as fontes.
           grep -Fq '"supp-xge-enervation", "supp-au-enervation"' "$SPELLS" || { echo "::error::Variantes de Drenar Vitalidade não preservadas"; exit 1; }
@@ -773,7 +838,7 @@ jobs:
           grep -Fq 'Uma criatura reduzida a 0 PV por esse dano é desintegrada: ela e tudo que estiver vestindo ou carregando, exceto itens mágicos, são reduzidos a um monte de pó cinzento fino.' "$SPELLS" || { echo "::error::Regra de desintegração de Estrela Negra incompleta"; exit 1; }
           grep -Fq 'a CD aumenta em 10' "$SPELLS" || { echo "::error::Progressão de Objeto Imóvel ausente"; exit 1; }
           grep -Fq '10d12 de dano necrótico' "$SPELLS" || { echo "::error::Dano de Devastação Temporal ausente"; exit 1; }
-          grep -Fq 'A magia Desejo ou Restauração Maior conjurada com espaço de 9º círculo pode encerrar esses efeitos e restaurar a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
+          grep -Fq 'Desejo ou Restauração Maior conjurada com espaço de 9º círculo encerra esses efeitos e restaura a idade anterior do alvo.' "$SPELLS" || { echo "::error::Reversão de Devastação Temporal incompleta"; exit 1; }
           # Exigir revisão mecânica individual para as sete entradas Fizban's Treasury of Dragons.
           for spell_id in supp-ftd-ashardalonsstride supp-ftd-draconictransformation supp-ftd-fizbansplatinumshield supp-ftd-nathairsmischief supp-ftd-raulothimspsychiclance supp-ftd-rimesbindingice supp-ftd-summondraconicspirit; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual FTD ausente: $spell_id"; exit 1; }
@@ -789,7 +854,7 @@ jobs:
           grep -Fq 'Se qualquer ataque dos dardos resultar em 1 no d20' "$SPELLS" || { echo "::error::Falha crítica de Míssil Mágico de Jim ausente"; exit 1; }
           grep -Fq 'taxa de realeza aumenta em 1 PO' "$SPELLS" || { echo "::error::Progressão da taxa de realeza ausente"; exit 1; }
           grep -Fq 'esquece tudo o que você disse nos últimos 6 segundos' "$SPELLS" || { echo "::error::Efeito do Dom da Lábia ausente"; exit 1; }
-          grep -Fq 'Uma criatura reduzida a 0 PV é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
+          grep -Fq 'Uma criatura reduzida a 0 PV pela magia é aniquilada' "$SPELLS" || { echo "::error::Efeito terminal de Vazio Voraz ausente"; exit 1; }
           # Exigir revisão mecânica individual para as cinco entradas Strixhaven.
           for spell_id in supp-scc-borrowedknowledge supp-scc-kineticjaunt supp-scc-silverybarbs supp-scc-vortexwarp supp-scc-witherandbloom; do
             grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Regra individual Strixhaven ausente: $spell_id"; exit 1; }
@@ -871,7 +936,7 @@ jobs:
           all_supplement_alias_ids = {
               match[0] for match in re.findall(r'"(supp-[^"]+)" to \("([^"]+)" to "([^"]+)"\)', canonical_block)
           }
-          if len(all_supplement_ids) != 299 or all_supplement_ids != all_supplement_alias_ids:
+          if len(all_supplement_ids) != 300 or all_supplement_ids != all_supplement_alias_ids:
               missing_all_aliases = sorted(all_supplement_ids - all_supplement_alias_ids)
               raise SystemExit("Cobertura de aliases suplementares incompleta: " + ", ".join(missing_all_aliases))
 
@@ -880,8 +945,8 @@ jobs:
           component_block = source[component_start:component_end]
           component_pairs = re.findall(r'"(supp-[^"]+)" to "([^"]+)"', component_block)
           component_ids = {spell_id for spell_id, _ in component_pairs}
-          if len(component_pairs) != 94 or len(component_ids) != 94:
-              raise SystemExit(f"Esperadas 94 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
+          if len(component_pairs) != 95 or len(component_ids) != 95:
+              raise SystemExit(f"Esperadas 95 correções de componentes suplementares únicos; encontrados {len(component_pairs)} pares e {len(component_ids)} IDs.")
           if ' to "V, S, M"' in component_block:
               raise SystemExit("Ainda existe componente suplementar genérico sem especificação.")
           class_start = source.index("private val xgeClassSpellSlugs")
@@ -1458,12 +1523,12 @@ jobs:
           grep -Fq '"supp-egw-darkstar" to "Mago (Graviturgista; outras classes com aprovação do Mestre)"' "$SPELLS"
           grep -Fq '"supp-egw-realitybreak" to "Mago (Cronurgista; outras classes com aprovação do Mestre)"' "$SPELLS"
 
-          grep -Fq 'versionCode = 100' "$GRADLE" || {
-            echo "::error::versionCode 100 nao encontrado."
+          grep -Fq 'versionCode = 101' "$GRADLE" || {
+            echo "::error::versionCode 101 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "1.99"' "$GRADLE" || {
-            echo "::error::versionName 1.99 nao encontrado."
+          grep -Fq 'versionName = "2.00"' "$GRADLE" || {
+            echo "::error::versionName 2.00 nao encontrado."
             exit 1
           }
 
@@ -1557,7 +1622,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v1.99 concluida."
+          echo "Auditoria EDM2.0 v2.00 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1612,18 +1677,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v1.99.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.00.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v1.99
+          name: EDM2.0-APK-v2.00
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v1.99
-          path: EDM2.0-PROJETO-FONTE-v1.99.zip
+          name: EDM2.0-PROJETO-FONTE-v2.00
+          path: EDM2.0-PROJETO-FONTE-v2.00.zip
           if-no-files-found: error

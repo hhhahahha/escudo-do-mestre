@@ -1,11 +1,11 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 11 de dezembro de 2026  
+**Última revisão:** 11 de dezembro de 2026
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
+**Versão-base em `main`:** EDM2.0 v2.00 / versionCode 101 (candidata)  
 **Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
-**Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após o PR #20)  
+**Último commit em `main`**: atualizar após integração da candidata v2.00.
 **PRs integrados:** [#3](https://github.com/hhhahahha/escudo-do-mestre/pull/3) · [#4](https://github.com/hhhahahha/escudo-do-mestre/pull/4) · [#5](https://github.com/hhhahahha/escudo-do-mestre/pull/5) · [#6](https://github.com/hhhahahha/escudo-do-mestre/pull/6) · [#7](https://github.com/hhhahahha/escudo-do-mestre/pull/7) · [#8](https://github.com/hhhahahha/escudo-do-mestre/pull/8) · [#9](https://github.com/hhhahahha/escudo-do-mestre/pull/9) · [#11](https://github.com/hhhahahha/escudo-do-mestre/pull/11) · [#18](https://github.com/hhhahahha/escudo-do-mestre/pull/18) · [#19](https://github.com/hhhahahha/escudo-do-mestre/pull/19) · [#20](https://github.com/hhhahahha/escudo-do-mestre/pull/20)
 
 ## Situação
@@ -714,3 +714,13 @@ A validação de cada execução cobre apenas o commit a que está associada. A 
 - Escuridão Enlouquecedora agora apresenta o componente material específico, além da área, da restrição de iluminação e do dano psíquico com teste no início do turno.
 - O workflow Android recebeu assertions estáticas para os três registros 2014 e para a fonte, o círculo e as listas de acesso dos suplementos.
 - A PR desta rodada ainda precisa de CI concluída e revisão antes de qualquer integração. O trabalho não declara encerrada a auditoria geral de suplementos ou de variantes 2014.
+
+
+## Candidata EDM2.0 v2.00 — atualização da biblioteca (11 de dezembro de 2026)
+
+- Integra a revisão 2014 de 8º círculo (PR #36) e as correções da revisão 2014 de 9º círculo e suplementos por publicação (PR #37, reconciliada sobre a main atual).
+- Mantém separados D&D 5e 2014, D&D 5.5e 2024 e registros de reimpressões suplementares.
+- Os nove blocos de invocação de Tasha já constavam no catálogo principal e foram preservados.
+- A candidata altera a versão Android para versionCode 101 / versionName 2.00.
+- Estado da validação: aguardando CI da candidata; não declarar APK validado até auditoria estática, compilação, assinatura e empacotamento concluírem.
+- Pendências mantidas: auditoria lado a lado dos 43 pares EEPC/XGE, demais variantes e suplementos, testes funcionais e instalação em dispositivo/emulador.

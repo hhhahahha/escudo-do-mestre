@@ -1,0 +1,13 @@
+EDM2.0 v2.00
+
+Biblioteca de magias — atualização de conteúdo:
+- Integra a revisão mecânica do 8º círculo de D&D 5e 2014: Antipatia/Simpatia, Clone, Controlar o Clima e seis magias suplementares.
+- Integra a revisão do 9º círculo de D&D 5e 2014 e os lotes suplementares auditados por edição e publicação.
+- Mantém separadas as reimpressões de Definhamento Horrendo de Abi-Dalzim de Elemental Evil Player's Companion e Xanathar's Guide to Everything.
+- Incorpora os registros auditados de Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e D&D Beyond Drops de 2026, mantendo os IDs e as edições independentes.
+- Preserva os nove blocos completos de invocação de Tasha já presentes no catálogo.
+- Atualiza verificações estáticas de cobertura e integridade do catálogo.
+
+A atualização não declara encerrada a auditoria integral de todos os suplementos nem das 43 duplas EEPC/XGE: os pares ainda exigem comparação mecânica lado a lado. Testes em aparelho físico também permanecem separados da validação automatizada.
+
+Versão Android: versionCode 101 / versionName 2.00.

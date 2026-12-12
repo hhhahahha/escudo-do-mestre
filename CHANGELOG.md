@@ -1,5 +1,14 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.00 — atualização da biblioteca de magias (11 de dezembro de 2026)
+
+- Integradas as revisões auditadas do 8º círculo 2014 e do 9º círculo 2014/suplementos.
+- Mantidas as reimpressões EEPC/XGE como registros separados por publicação.
+- Integrados os registros de suplementos auditados, com edição, origem e aliases preservados.
+- Mantidos no catálogo os nove blocos completos de invocação de Tasha.
+- Versão Android: versionCode 101 / versionName 2.00. A validade final depende da CI da versão de release.
+
+
 Este arquivo resume apenas mudanças confirmadas nos arquivos de notas e commits consultados. Para detalhes incrementais, consultar `overlay/release-notes-vX.YY.txt`.
 
 ## Correção de dados da biblioteca de magias — integrada e compilada

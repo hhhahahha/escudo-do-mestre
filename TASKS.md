@@ -1,9 +1,9 @@
 # Quadro de continuidade
 
-**Revisado em:** 9 de dezembro de 2026  
-**Versão-base em `main`:** EDM2.0 v1.99 / versionCode 100  
+**Revisado em:** 11 de dezembro de 2026
+**Versão-base em `main`:** EDM2.0 v2.00 / versionCode 101 (candidata)  
 **Atualização de conteúdo em revisão:** `fix/spell-library-content-audit-2026-12-09`  
-**Último build confirmado em `main`:** workflow #305, sucesso (v1.99)  
+**Último build confirmado em `main`:** v1.99 (workflow #1212); candidata v2.00 em validação.
 **Último commit em `main`:** `e40008810a6f9a21bc26e47837092c74db769be6` (correção Kotlin após PR #20)
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
@@ -1499,6 +1499,77 @@ A contagem anterior de 35 entradas ficou desatualizada após duas inclusões pos
 
 A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-inverter-gravidade` e é consolidada com a declaração já existente; não representa uma magia adicional. As versões 2014 não entram nesta contagem da biblioteca 5.5e.
 
+
+## Auditoria individual — 9º círculo 2014 e suplementos (11 de dezembro de 2026)
+
+- [x] Revisar individualmente as 15 magias distintas de 9º círculo do *Player's Handbook* (2014): Projeção Astral, Sexto Sentido, Portal, Aprisionamento, Cura Completa em Massa, Chuva de Meteoros, Palavra de Poder: Matar, Muralha Prismática, Alterar Forma, Tempestade da Vingança, Parar o Tempo, Polimorfia Verdadeira, Ressurreição Verdadeira, Encarnação Fantasmagórica e Desejo.
+- [x] Tratar `5e-enxame-meteoros` como alias da mesma magia de `5e-chuva-meteoros`, sem contar duas fichas.
+- [x] Corrigir detalhes individuais de PHB: escola Evocação em Cura Completa em Massa; Bruxo como classe de Aprisionamento; componente por Dado de Vida e cinco modalidades de Aprisionamento; colocação prévia do diadema em Alterar Forma; água benta em Ressurreição Verdadeira; repetição do teste de Encarnação Fantasmagórica no fim do turno; e regras completas de Muralha Prismática.
+- [x] Cotejar separadamente os seis registros suplementares de 9º círculo: três de *Xanathar's Guide to Everything* (Invulnerabilidade, Metamorfose em Massa e Grito Psíquico), um de *Tasha's Cauldron of Everything* (Lâmina do Desastre) e dois de *Explorer's Guide to Wildemount* (Vazio Voraz e Devastação Temporal).
+- [x] Corrigir a chave de deduplicação para preservar edições `5e`/`55` separadas e registros `supp-` por livro de origem.
+- [x] Adicionar assertions de regressão para escopo de edição/fonte e para as fichas de 9º círculo revisadas.
+- [ ] Confirmar a CI Android completa do head desta rodada, incluindo auditoria estática, compilação, assinatura e empacotamento.
+- [ ] Continuar o cotejo individual dos demais suplementos e variantes ainda sem revisão. A biblioteca permanece aberta; esta rodada não representa conclusão do projeto.
+
+
+## Auditoria individual — suplementos 5.5e de 9º círculo (11 de dezembro de 2026)
+
+- [x] Cotejar *Arcana Unleashed* (2026), produto 5.5e, separadamente do material 2014: Detonar, Visão do Passado, Invulnerabilidade, Visão das Eras Passageiras e Lamento da Banshee.
+- [x] Cotejar *Forgotten Realms: Heroes of Faerûn* (2025), produto 5.5e, separadamente da ficha original de *Lâmina do Desastre* em *Tasha's Cauldron of Everything* (2020).
+- [x] Registrar a diferença mecânica entre as duas impressões de *Lâmina do Desastre*: a ficha TCE mantém 4d12 por acerto; a ficha FRHOF 2025 registra 10d6 por acerto, preservando o crítico em 18–20.
+- [x] Preservar duas origens para *Invulnerabilidade*: *Xanathar's Guide to Everything* (2017) e *Arcana Unleashed* (2026), ainda que compartilhem o efeito central.
+- [x] Adicionar assertions de regressão para as cinco entradas AU e a entrada FRHOF.
+- [ ] Cotejar individualmente as demais fichas suplementares 5.5e ainda genéricas, priorizando 7º e 8º círculos de *Arcana Unleashed*, *Forgotten Realms: Heroes of Faerûn* e *D&D Beyond Drops*.
+- [ ] Manter a revisão dos suplementos 2014 separada: o inventário antigo de 7º círculo contém 28 magias distintas, sendo 20 do PHB + oito suplementares (quatro XGE e uma de cada TCE, EGW, FTD e IDRotF); revalidar cobertura/aliases antes de fechar a etapa.
+- [ ] Aguardar CI Android completa do head atualizado, incluindo compilação, assinatura, verificação e empacotamento.
+- [ ] Continuar o cotejo dos demais suplementos; a biblioteca permanece aberta e esta rodada não conclui o projeto.
+
+
+## Auditoria individual — suplementos 5.5e de 7º e 8º círculos (11 de dezembro de 2026)
+
+- [x] *Arcana Unleashed* (2026), 7º círculo: Aura de Evasão, Percepção Fraturada, Palavra de Poder: Dor, Recompor o Destino e Fixar; todas mantidas como registros AU, sem importar automaticamente a versão de XGE 2014.
+- [x] *Arcana Unleashed* (2026), 8º círculo: Espelhos Fascinantes, Dragão Ilusório, Corpo de Ferro, Anel Relampejante e Momento de Presciência; Dragão Ilusório mantém a regra AU (6d6) separada de XGE (7d6).
+- [x] *Forgotten Realms: Heroes of Faerûn* (2025): Sinostodweômero de Simbul (7º) e Estrela Sagrada de Mystra (8º), com classes, duração, alvos e efeitos próprios.
+- [x] *D&D Beyond Drops* (junho de 2026): Estrela do Vazio (7º), com ataque inicial, dano retardado, cura vinculada e progressão de círculos superiores.
+- [x] Adicionar assertions de regressão de IDs e mecânicas centrais de cada uma dessas treze fichas.
+- [ ] Cotejar os demais suplementos ainda sem revisão individual, incluindo outras fontes de D&D Beyond Drops e suplementos futuros, sem fundir nomes iguais de livros ou edições diferentes.
+- [ ] Confirmar CI Android completa no head que contém esta rodada ampliada.
+- [ ] Manter a biblioteca aberta até que toda a cobertura por livro, edição, círculo, alias e revisão mecânica individual seja revalidada; esta rodada não representa conclusão do projeto.
+
+
+## Cotejo individual — XGE 8º círculo e reimpressão EEPC (11 de dezembro de 2026)
+
+- [x] Completar o registro próprio de *Elemental Evil Player's Companion* para Definhamento Horrendo de Abi-Dalzim, com ID `supp-eepc-abidalzimshorridwilting`, sem reaproveitar o ID de XGE.
+- [x] Restaurar a origem do registro `supp-xge-abidalzimshorridwilting` para *Xanathar's Guide to Everything* (2017); a ficha EEPC passa a ter fonte e ID próprios.
+- [x] Conferir os quatro feitiços de 8º círculo do XGE: Definhamento Horrendo de Abi-Dalzim, Dragão Ilusório, Escuridão Enlouquecedora e Fortaleza Imponente.
+- [x] Manter fontes, componentes e classes específicas em cada ficha: Abi-Dalzim (Feiticeiro/Mago), Dragão Ilusório (Mago), Escuridão Enlouquecedora (Bruxo/Mago) e Fortaleza Imponente (Mago).
+- [x] Conferir os componentes específicos: esponja para Abi-Dalzim, piche e mercúrio para Escuridão Enlouquecedora e diamante de 500 PO consumido para Fortaleza Imponente.
+- [x] Criar registros independentes para os 43 feitiços de EEPC e suas reimpressões XGE, com IDs `supp-eepc-` e `supp-xge-` e fontes separadas.
+- [ ] Cotejar individualmente os 43 pares EEPC/XGE para registrar diferenças textuais, erratas e componentes por impressão; não presumir equivalência mecânica apenas porque as magias foram reimpressas.
+- [ ] Continuar a auditoria dos demais livros e entradas suplementares, reconciliando cada reimpressão por ID e origem antes de deduplicar.
+
+
+## Cotejo individual — D&D Beyond Drops 2026 (11 de dezembro de 2026)
+
+- [x] Maio/2026: Buzzing Bee, Insidious Rhythm, Leomund's Lamentable Belaborment e Sticks to Snakes.
+- [x] Junho/2026: Searing Orb e Tortoise Shell; Tortoise Shell incorpora a errata de agosto.
+- [x] Setembro/2026: Feign Interest, Quick Clothier, Conjure Tools e Pinky Swear.
+- [x] Maio/agosto/2026: Astral Flood, incorporando a correção de agosto para os efeitos adicionais da salvaguarda e para o alcance da condição Cego.
+- [x] Dezembro/2026: Bolster from Death, Chilling Fog e Conjure Vermin.
+- [x] Criar overrides individuais para as 14 entradas que anteriormente só tinham descrição resumida na lista-base; preservar mês de publicação e fonte em cada ficha.
+- [ ] Revalidar todas as erratas futuras dos Drops, inclusive mudanças publicadas depois desta rodada.
+- [ ] Continuar o cotejo individual de suplementos fora dos Drops e separar as reimpressões EEPC/XGE restantes. A varredura identificou 33 IDs XGE estavam sendo rotulados como EEPC. O catálogo agora cria os 43 pares EEPC/XGE com fontes e IDs próprios (Abi-Dalzim já tinha declaração EEPC explícita). O cotejo linha a linha de diferenças mecânicas entre as duas publicações continua pendente.
+- [ ] Continuar as revisões individuais de fontes e círculos restantes; biblioteca permanece aberta.
+
+
+## Reimpressões EEPC/XGE — separação estrutural (11 de dezembro de 2026)
+
+- [x] Confirmar a lista de 43 magias de *Elemental Evil Player's Companion* reimpressas em *Xanathar's Guide to Everything*.
+- [x] Criar 42 registros derivados `supp-eepc-` a partir dos registros `supp-xge-` existentes; o par de Abi-Dalzim permanece com declaração EEPC explícita e registro XGE próprio.
+- [x] Forçar a origem dos 43 IDs `supp-xge-` para *Xanathar's Guide to Everything* e gerar os 43 IDs `supp-eepc-` com origem *Elemental Evil Player's Companion*.
+- [x] Cotejar os pares 16–20: Frostbite, Gust, Ice Knife, Immolation e Investiture of Flame; registrar diferenças mecânicas, redação por impressão e listas de classe, mantendo os IDs EEPC/XGE separados.
+- [ ] Cotejar os 23 pares EEPC/XGE restantes lado a lado para diferenças textuais, erratas, componentes e listas de classes. O espelhamento de registros separa a origem, mas não certifica identidade mecânica entre as publicações.
+
 ## Rodada seguinte — variantes 2014 de 8º círculo e suplementos
 - [x] Reabrir individualmente Antipatia/Simpatia, Clone e Controlar o Clima na ficha 2014, sem reaproveitar o texto 2024.
 - [x] Completar limites, gatilhos, testes, efeitos de término e componentes materiais dessas três fichas 2014.
@@ -1507,3 +1578,14 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Acrescentar assertions de CI para as correções e para a separação entre PHB 2014, XGE, EEPC e EGW.
 - [ ] Continuar a revisão individual das demais variantes de 2014 de 8º círculo e dos suplementos ainda não cotejados por fonte.
 - [ ] Confirmar CI completa, build Android assinado e empacotamento no head desta rodada antes de solicitar integração.
+
+
+## Atualização de release — EDM2.0 v2.00 (11 de dezembro de 2026)
+
+- [x] Integrar o lote auditado de variantes 2014 e suplementos de 8º círculo.
+- [x] Reconciliar o lote auditado de 9º círculo 2014 e suplementos sobre a base atual, preservando as separações por edição e fonte.
+- [x] Preservar os nove blocos completos de invocação de Tasha já existentes no catálogo.
+- [x] Preparar a nota de versão v2.00 e elevar versionCode para 101.
+- [ ] Confirmar CI completa da release v2.00: auditoria estática, APK assinado, verificação de assinatura e empacotamento.
+- [ ] Fazer cotejo mecânico lado a lado dos 43 pares EEPC/XGE; registros separados não significam regras idênticas.
+- [ ] Continuar auditorias restantes de variantes e suplementos e testar os fluxos de biblioteca em dispositivo/emulador.
