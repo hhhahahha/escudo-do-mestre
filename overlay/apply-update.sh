@@ -231,6 +231,31 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYROLL219
 
+# TEMPORARY v2.20 source inspection for precise note-roll patches.
+python3 - "$MAIN" <<'PYINSPECT'
+from pathlib import Path
+import re, sys
+s = Path(sys.argv[1]).read_text(encoding="utf-8")
+lines = s.splitlines()
+print("::group::V220 function map")
+for i, line in enumerate(lines, 1):
+    if re.search(r'^\\s*(?:private\\s+)?fun\\s+\\w+.*(?:Settings|Dice|Roll|Note|Editor)', line):
+        print(f"{i}: {line[:240]}")
+print("::endgroup::")
+patterns = [r'rollInlineDice', r'inlineDiceRoll', r'DiceAware', r'ClickableText', r'detectTapGestures', r'Rolagem rápida', r'Configurações', r'SettingsScreen', r'EditorScreen']
+seen = set()
+for pat in patterns:
+    hits = [i for i, line in enumerate(lines) if re.search(pat, line, re.I)]
+    print(f"::group::V220 {pat} ({len(hits)} hits)")
+    for i in hits[:5]:
+        a, b = max(0, i-4), min(len(lines), i+8)
+        if (a,b) in seen: continue
+        seen.add((a,b))
+        print(f"--- lines {a+1}-{b} ---")
+        for j in range(a,b): print(f"{j+1}: {lines[j][:300]}")
+    print("::endgroup::")
+PYINSPECT
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
