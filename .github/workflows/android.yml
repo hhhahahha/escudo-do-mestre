@@ -1702,6 +1702,7 @@ jobs:
           grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem' "$SPELLS" || { echo "::error::Project Image 2014: alternância de sentidos ausente"; exit 1; }
           grep -Fq 'Com uma Ação Mágica, pode movê-la até 18 m' "$SPELLS" || { echo "::error::Project Image 2024: movimento pela Ação Mágica ausente"; exit 1; }
           grep -Fq 'um frasco de água benta no valor mínimo de 25 PO, consumido' "$SPELLS" || { echo "::error::Protection from Evil and Good 2024: componente consumido ausente"; exit 1; }
+          grep -Fq 'classes = if (id == "5e-protecao-bem-mal") "Clérigo, Paladino, Bruxo, Mago" else "Clérigo, Druida, Paladino, Bruxo, Mago"' "$SPELLS" || { echo "::error::Protection from Evil and Good: listas de classes 2014/2024 não diferenciadas"; exit 1; }
           grep -Fq 'neutraliza-se um veneno conhecido por você ou um escolhido aleatoriamente' "$SPELLS" || { echo "::error::Protection from Poison 2014: múltiplos venenos não auditados"; exit 1; }
           grep -Fq 'encerra a condição Envenenado sobre ela' "$SPELLS" || { echo "::error::Protection from Poison 2024: encerramento da condição ausente"; exit 1; }
           grep -Fq 'livres de veneno e doença' "$SPELLS" || { echo "::error::Purify Food and Drink 2014: doença removida ausente"; exit 1; }
