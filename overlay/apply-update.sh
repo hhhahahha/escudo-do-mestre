@@ -276,7 +276,7 @@ for version in 68 {74..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -287,9 +287,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 117' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 117/' "$GRADLE"
+if ! grep -Fq 'versionCode = 118' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 118/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.16"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.16"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.17"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.17"/' "$GRADLE"
 fi
