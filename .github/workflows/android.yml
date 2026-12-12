@@ -1737,7 +1737,7 @@ jobs:
           grep -Fq 'Vantagem em testes de resistência de Sabedoria e contra a morte' "$SPELLS" || { echo "::error::Sinal de Esperança: benefícios ausentes"; exit 1; }
           grep -Fq 'a até doze criaturas' "$SPELLS" || { echo "::error::Sugestão em Massa: limite de alvos ausente"; exit 1; }
           grep -Fq 'fica Cego e Surdo em relação aos próprios sentidos' "$SPELLS" || { echo "::error::Sentido da Besta: alternância sensorial ausente"; exit 1; }
-          grep -Fq 'não pode atacar, carregar mais de 4,5 kg' "$SPELLS" || { echo "::error::Servo Invisível: limites de tarefa/carga ausentes"; exit 1; }
+          grep -Fq 'Não pode atacar, carregar mais de 4,5 kg' "$SPELLS" || { echo "::error::Servo Invisível: limites de tarefa/carga ausentes"; exit 1; }
           grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
           grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
 
