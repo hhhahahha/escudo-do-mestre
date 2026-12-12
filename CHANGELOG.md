@@ -185,3 +185,12 @@ Auditoria mecânica individual — lote alfabético 1:
 - Adicionadas assertions de CI para os campos mecânicos auditados, com versões 2014 e 2024 tratadas separadamente.
 
 Versão Android: versionCode 106 / versionName 2.05.
+
+
+## 12 de dezembro de 2026 — EDM2.0 v2.06: complemento de lista de classe
+
+Complemento de auditoria do lote alfabético 1 — listas de classe:
+- Mage Hand / Mãos Mágicas: Artífice adicionado às listas de classes das versões 2014 e 2024, conforme as listas oficiais de magia do Artífice.
+- Adicionadas validações de CI para impedir que a classe seja removida dessas duas fichas.
+
+Versão Android: versionCode 107 / versionName 2.06.

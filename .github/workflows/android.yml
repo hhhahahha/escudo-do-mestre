@@ -1546,6 +1546,8 @@ jobs:
           grep -Fq 'Você pode escolher uma criatura adicional por nível do espaço acima do 1º.' "$SPELLS" || { echo "::error::Progressão de Passos Longos 2024 ausente"; exit 1; }
 
           # Auditoria individual — lote alfabético: Mage Armor, Mage Hand, Magic Circle, Magic Jar e Magic Missile.
+          grep -Fq 's("5e-mao-magica","Mãos Mágicas",0,"Conjuração","1 ação","9 m","V, S","1 minuto","Artífice, Bardo, Bruxo, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Mage Hand 2014: lista de classes incompleta"; exit 1; }
+          grep -Fq 's("55-mao-magica","Mãos Mágicas",0,"Conjuração","1 ação","9 m","V, S","1 minuto","Artífice, Bardo, Bruxo, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Mage Hand 2024: lista de classes incompleta"; exit 1; }
           grep -Fq 'LibrarySpell("5e-armadura", "Armadura Arcana", 1, "Abjuração", "1 ação", "Toque", "V, S, M (um pedaço de couro curtido)", "8 horas", "Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Mage Armor 2014: componentes ou classes incompletos"; exit 1; }
           grep -Fq 's("55-armadura-arcana","Armadura Arcana",1,"Abjuração","1 ação","Toque","V, S, M (um pedaço de couro curtido)","8 horas","Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Mage Armor 2024 incompleta"; exit 1; }
           grep -Fq 'Você também pode dispensá-la como uma ação.' "$SPELLS" || { echo "::error::Mage Hand 2014: dispensa como ação ausente"; exit 1; }
@@ -1559,12 +1561,12 @@ jobs:
           grep -Fq 'CD de magia; em sucesso, retorna ao recipiente' "$SPELLS" || { echo "::error::Magic Jar: teste após morte do hospedeiro incompleto"; exit 1; }
           grep -Fq 'que você possa ver dentro do alcance' "$SPELLS" || { echo "::error::Magic Missile: visibilidade dos alvos ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 106' "$GRADLE" || {
-            echo "::error::versionCode 106 nao encontrado."
+          grep -Fq 'versionCode = 107' "$GRADLE" || {
+            echo "::error::versionCode 107 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.05"' "$GRADLE" || {
-            echo "::error::versionName 2.05 nao encontrado."
+          grep -Fq 'versionName = "2.06"' "$GRADLE" || {
+            echo "::error::versionName 2.06 nao encontrado."
             exit 1
           }
 
@@ -1658,7 +1660,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.05 concluida."
+          echo "Auditoria EDM2.0 v2.06 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1713,18 +1715,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.05.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.06.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.05
+          name: EDM2.0-APK-v2.06
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.05
-          path: EDM2.0-PROJETO-FONTE-v2.05.zip
+          name: EDM2.0-PROJETO-FONTE-v2.06
+          path: EDM2.0-PROJETO-FONTE-v2.06.zip
           if-no-files-found: error

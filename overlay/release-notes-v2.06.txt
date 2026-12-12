@@ -1,0 +1,7 @@
+EDM2.0 v2.06
+
+Complemento de auditoria do lote alfabético 1 — listas de classe:
+- Mage Hand / Mãos Mágicas: Artífice adicionado às listas de classes das versões 2014 e 2024, conforme as listas oficiais de magia do Artífice.
+- Adicionadas validações de CI para impedir que a classe seja removida dessas duas fichas.
+
+Versão Android: versionCode 107 / versionName 2.06.
