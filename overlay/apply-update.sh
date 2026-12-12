@@ -151,12 +151,12 @@ private fun NoteBox.withCollectedSpell(spell: LibrarySpell, edition: String): No
 )
 
 """
-page_anchor = "data class NotePage(\\n"
+page_anchor = "data class NotePage(\n"
 if source.count(page_anchor) != 1:
     raise SystemExit("Ponto de inserção do formatador da magia não encontrado.")
 source = source.replace(page_anchor, format_helper + page_anchor, 1)
 
-state_anchor = '    var boxDialogTarget by remember(note.id) { mutableStateOf<Pair<Int, String>?>(null) }\\n'
+state_anchor = '    var boxDialogTarget by remember(note.id) { mutableStateOf<Pair<Int, String>?>(null) }\n'
 if source.count(state_anchor) != 1:
     raise SystemExit("Estado de edição das caixinhas não encontrado.")
 source = source.replace(state_anchor, state_anchor +
