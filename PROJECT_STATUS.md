@@ -6,36 +6,11 @@
 **Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
 **Versão candidata:** EDM2.0 v2.17 / versionCode 118  
 **Pull request:** [#41 — layout compacto de magias e rolagem de dados](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada.  
-**CI validada:** workflow #1480 concluído com sucesso; auditoria estática, compilação Gradle, assinatura APK, empacotamento e verificação contra backups aprovados. Artefatos v2.17 publicados. A execução PR #1481 está em validação.
+**CI validada:** workflows #1480 e #1487 concluídos com sucesso; auditoria estática, compilação Gradle, assinatura APK, empacotamento e verificação contra backups aprovados. A execução #1487 validou o head final da PR #41.
 
 ## Estado atual da aplicação
 
 A v2.17 mantém a função de colecionar magias da biblioteca nas caixinhas e apresenta a ficha de magia em linhas compactas de largura total. Os dados ficam destacados e tocáveis para abrir a rolagem rápida. O usuário confirmou visualmente o novo layout no aparelho. A rolagem já havia sido confirmada funcional na v2.16; a revalidação completa de todas as expressões na v2.17 permanece pendente.
-
-## Ronda 2 — auditoria profunda do código e do ZIP-base (concluída)
-
-A inspeção foi feita no pacote-base original, no código extraído e no artefato-fonte final da v2.17. A limpeza foi aplicada ao próprio \`EDM2.0.zip\`, e não apenas à pasta temporária do build.
-
-Itens removidos:
-- 1 workflow obsoleto \`android.yml\` na raiz do pacote-base (workflow ativo permanece em \`.github/workflows/android.yml\`).
-- 1 helper de rolagem sem chamadas: \`appendDiceTerm\`.
-- 3 geradores antigos de textura sem consumidores: \`PaperGrungeOverlay\`, \`PaperCloudOverlay\` e \`PaperLeavesOverlay\`.
-- 1 estrutura sem consumidor: \`PaperLeafMark\`.
-- 3 imports sem uso: \`StrokeCap\`, \`drawscope.rotate\` e \`android.view.Gravity\` na tela de configuração do widget.
-- 2 declarações de ID XML sem referências: \`widget_note_root\` e \`widget_note_separator\`; as views e a aparência do widget foram preservadas.
-- 1 cópia de segurança gerada automaticamente pelo patch (\`MainActivity.kt.orig\`, 407.473 bytes). O script agora a apaga após aplicar o patch, e o workflow rejeita arquivos \`.orig\`, \`.rej\`, \`.bak\`, \`~\` e \`.tmp\`.
-
-Também foram removidos aproximadamente 3.010 caracteres de limpeza redundante do \`overlay/apply-update.sh\`, pois o ZIP-base agora já é armazenado limpo.
-
-Resultado quantitativo:
-- ZIP-base: 949.229 → 944.329 bytes; redução de 4.900 bytes.
-- Arquivos no ZIP-base: 27 → 26.
-- Projeto-fonte final: 28 arquivos, sem backups ou temporários.
-- Os 3 assets de textura atuais, layouts ativos, widgets, catálogos de magia e dependências Gradle usadas foram preservados.
-
-Nenhuma outra dependência Gradle, função, classe, asset ou recurso XML foi comprovadamente sem uso nesta inspeção. Não foram encontrados arquivos duplicados nem marcadores TODO/FIXME/XXX em comentários.
-
-**Validação:** workflow #1480 passou na auditoria estática, compilação Android, verificação de assinatura e empacotamento. A cópia-fonte do artefato foi aberta e inspecionada; nenhum arquivo temporário permaneceu.
 
 ## Ronda 1 — limpeza geral do projeto
 
@@ -50,6 +25,50 @@ Inspeção da árvore do repositório, scripts, workflow e fonte Android expandi
 - A ronda 1 não apagou recursos; a inspeção do ZIP-base e a busca por dependências indiretas foram concluídas na ronda 2. A ronda 3 permanece pendente.
 
 **Resultado:** manutenção documental e correção do script de notas concluídas. Nenhuma funcionalidade ou recurso usado foi removido.
+
+## Ronda 2 — auditoria profunda do código e do ZIP-base (concluída)
+
+A inspeção foi feita no pacote-base original, no código extraído e no artefato-fonte final da v2.17. A limpeza foi aplicada ao próprio `EDM2.0.zip`, e não apenas à pasta temporária do build.
+
+Itens removidos:
+- 1 workflow obsoleto `android.yml` na raiz do pacote-base (workflow ativo permanece em `.github/workflows/android.yml`).
+- 1 helper de rolagem sem chamadas: `appendDiceTerm`.
+- 3 geradores antigos de textura sem consumidores: `PaperGrungeOverlay`, `PaperCloudOverlay` e `PaperLeavesOverlay`.
+- 1 estrutura sem consumidor: `PaperLeafMark`.
+- 3 imports sem uso: `StrokeCap`, `drawscope.rotate` e `android.view.Gravity` na tela de configuração do widget.
+- 2 declarações de ID XML sem referências: `widget_note_root` e `widget_note_separator`; as views e a aparência do widget foram preservadas.
+- 1 cópia de segurança gerada automaticamente pelo patch (`MainActivity.kt.orig`, 407.473 bytes). O script agora a apaga após aplicar o patch, e o workflow rejeita arquivos `.orig`, `.rej`, `.bak`, `~` e `.tmp`.
+
+Também foram removidos aproximadamente 3.010 caracteres de limpeza redundante do `overlay/apply-update.sh`, pois o ZIP-base agora já é armazenado limpo.
+
+Resultado quantitativo:
+- ZIP-base: 949.229 → 944.329 bytes; redução de 4.900 bytes.
+- Arquivos no ZIP-base: 27 → 26.
+- Projeto-fonte final: 28 arquivos, sem backups ou temporários.
+- Os 3 assets de textura atuais, layouts ativos, widgets, catálogos de magia e dependências Gradle usadas foram preservados.
+
+Nenhuma outra dependência Gradle, função, classe, asset ou recurso XML foi comprovadamente sem uso nesta inspeção. Não foram encontrados arquivos duplicados nem marcadores TODO/FIXME/XXX em comentários.
+
+**Validação:** workflow #1480 passou na auditoria estática, compilação Android, verificação de assinatura e empacotamento. A cópia-fonte do artefato foi aberta e inspecionada; nenhum arquivo temporário permaneceu.
+
+## Ronda 3 — revisão final e fechamento (concluída)
+
+A última revisão concentrou-se em documentação, consistência dos registros de versão, workflow, recursos Android, dependências e pacote-fonte entregue.
+
+- O README aponta para o fluxo oficial de build e identifica a candidata v2.17 / versionCode 118.
+- PROJECT_STATUS, TASKS e CHANGELOG foram sincronizados com o estado final das três rondas e com as execuções de CI mais recentes.
+- Removida uma seção duplicada da v2.15 no CHANGELOG; preservadas as notas individuais v2.15, v2.16, v2.17 e todo o histórico incremental ainda necessário ao script.
+- Corrigida a ordem cronológica das seções das rondas 1 e 2 e normalizada a marcação Markdown de código.
+- Confirmado que o repositório contém apenas o workflow Android ativo; o workflow temporário de inspeção da ronda 2 foi removido.
+- Confirmado que os loops do apply-update.sh encontram todas as notas de versão obrigatórias mantidas no overlay.
+- Revisados o Manifest, os quatro arquivos Gradle, IDs, strings, FileProvider paths, widget XML e imagens. Os três IDs de recurso declarados são referenciados; os recursos visuais e caminhos de arquivo têm consumidores.
+- Revisadas as dependências e plugins diretos do Gradle. Firebase Auth/Firestore, Gson, Compose, Activity e Core aparecem usados no código; não foi comprovada dependência Gradle órfã.
+- A inspeção do pacote-fonte final encontrou 28 arquivos, 2.655.450 bytes descompactados, nenhum arquivo vazio, nenhuma duplicata binária por SHA-256, nenhum backup/temporário e nenhum marcador TODO/FIXME/XXX/HACK/TEMP.
+- O artefato do APK da execução #1487 tem 15.367.811 bytes; o artefato do projeto-fonte tem 1.243.485 bytes. O artefato anterior #1480 tinha 15.367.808 e 1.243.475 bytes, respectivamente: diferença de +3 bytes e +10 bytes, sem alteração funcional atribuída à limpeza.
+- O ZIP-base permanece em 944.329 bytes (redução de 4.900 bytes desde os 949.229 bytes iniciais) e 26 arquivos.
+- A auditoria estática e o build da execução #1487 passaram; APK assinado, assinatura verificada, projeto-fonte empacotado e artefatos salvos.
+
+**Resultado:** nenhuma remoção adicional de código ou recurso foi justificada na terceira ronda. O único arquivo duplicado documental comprovado foi a seção repetida da v2.15, já consolidada. A limpeza geral de três rondas está concluída.
 
 ## Biblioteca de magias
 
