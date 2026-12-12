@@ -1,11 +1,23 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.19 / versionCode 120  
-**CI:** v2.19 validada nos workflows #1510 e #1511; APK assinado, verificação da assinatura e projeto-fonte empacotado.  
-**Branch de trabalho:** audit/alphabetical-spell-batch-05-2026-12-12  
-**Pull request:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41), aberta e ainda não integrada à main.  
+**Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
+**CI:** v2.19 validada nos workflows #1510 e #1511. A v2.20 está em validação na execução #1518; a primeira rodada encontrou assertions desatualizadas, já ajustadas no workflow.  
+**Branch de trabalho:** fix/quick-rolls-history-v220  
+**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
+
+## Correções das rolagens rápidas — v2.20
+
+- [x] Restringir o hit-test para que só role ao tocar nos caracteres da expressão de dados.
+- [x] Adicionar o atalho N.DANO com expressão de bônus separada do dano das caixas de magia.
+- [x] Permitir excluir rolagens com d20 do bônus das notas, incluindo modificadores isolados tratados como teste d20.
+- [x] Adicionar histórico persistente por nota no cabeçalho e ação explícita Limpar com confirmação.
+- [x] Criar Configurações → Rolagens rápidas com quatro controles independentes.
+- [x] Integrar as mudanças no overlay e atualizar a versão para v2.20 / versionCode 121.
+- [x] Atualizar as verificações estáticas do workflow para a nova ligação do toque e versão.
+- [ ] Confirmar auditoria, compilação Gradle, assinatura, verificação e empacotamento na CI v2.20 (#1518).
+- [ ] Testar o toque, os bônus, as quatro configurações e o histórico em dispositivo ou emulador.
 
 ## Gaveta de rolagem configurável — v2.19
 
