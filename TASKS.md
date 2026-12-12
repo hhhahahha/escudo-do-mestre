@@ -32,7 +32,7 @@
 - [x] Validar auditoria estática, compilação, assinatura, empacotamento e salvamento dos artefatos na CI #1480.
 
 ### Ronda 3 — higiene final e validação (concluída)
-- [x] Revisar README, PROJECT_STATUS, TASKS e CHANGELOG; remover a seção v2.15 duplicada e corrigir informações de CI desatualizadas.
+- [x] Revisar README, PROJECT_STATUS, TASKS, CHANGELOG e SPELL_AUDIT; remover a seção v2.15 duplicada, corrigir informações de CI desatualizadas e atualizar a contagem global do catálogo para 1.036 IDs únicos sem duplicatas.
 - [x] Confirmar que o workflow temporário foi removido e que apenas o Android workflow oficial permanece.
 - [x] Conferir scripts, intervalos e presença de todas as notas incrementais exigidas pelo apply-update.sh.
 - [x] Revisar Manifest, Gradle, IDs, strings, FileProvider paths, layouts de widget e assets visuais.

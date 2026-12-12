@@ -22,7 +22,7 @@ Inspeção da árvore do repositório, scripts, workflow e fonte Android expandi
 - A auditoria CI contou 1.036 declarações de catálogo e 1.036 IDs únicos, sem duplicatas apontadas.
 - Na ronda 2, os resíduos foram removidos diretamente do pacote-base e a rotina redundante de limpeza por build foi retirada de `apply-update.sh`.
 - Foi corrigido um salto no script de notas: as versões históricas v1.71–v1.73 existiam no overlay, mas não eram incorporadas ao histórico de release do aplicativo. O loop agora inclui as notas v1.71–v1.99.
-- A ronda 1 não apagou recursos; a inspeção do ZIP-base e a busca por dependências indiretas foram concluídas na ronda 2. A ronda 3 permanece pendente.
+- A ronda 1 não apagou recursos; as inspeções aprofundadas foram concluídas nas rondas 2 e 3, e a limpeza geral está encerrada.
 
 **Resultado:** manutenção documental e correção do script de notas concluídas. Nenhuma funcionalidade ou recurso usado foi removido.
 
@@ -56,9 +56,9 @@ Nenhuma outra dependência Gradle, função, classe, asset ou recurso XML foi co
 A última revisão concentrou-se em documentação, consistência dos registros de versão, workflow, recursos Android, dependências e pacote-fonte entregue.
 
 - O README aponta para o fluxo oficial de build e identifica a candidata v2.17 / versionCode 118.
-- PROJECT_STATUS, TASKS e CHANGELOG foram sincronizados com o estado final das três rondas e com as execuções de CI mais recentes.
+- PROJECT_STATUS, TASKS, CHANGELOG e SPELL_AUDIT foram sincronizados com o estado final das três rondas e com as execuções de CI mais recentes.
 - Removida uma seção duplicada da v2.15 no CHANGELOG; preservadas as notas individuais v2.15, v2.16, v2.17 e todo o histórico incremental ainda necessário ao script.
-- Corrigida a ordem cronológica das seções das rondas 1 e 2 e normalizada a marcação Markdown de código.
+- Corrigida a ordem cronológica das seções das rondas 1 e 2, normalizada a marcação Markdown e atualizado SPELL_AUDIT com a contagem atual de 1.036 IDs únicos e zero duplicatas.
 - Confirmado que o repositório contém apenas o workflow Android ativo; o workflow temporário de inspeção da ronda 2 foi removido.
 - Confirmado que os loops do apply-update.sh encontram todas as notas de versão obrigatórias mantidas no overlay.
 - Revisados o Manifest, os quatro arquivos Gradle, IDs, strings, FileProvider paths, widget XML e imagens. Os três IDs de recurso declarados são referenciados; os recursos visuais e caminhos de arquivo têm consumidores.

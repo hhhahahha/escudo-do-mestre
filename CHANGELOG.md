@@ -341,8 +341,8 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 
 ## Manutenção — limpeza geral, ronda 3 (12 de dezembro de 2026)
 
-- Consolidada a documentação de continuidade: README, PROJECT_STATUS, TASKS e CHANGELOG sincronizados com a candidata v2.17 e CI final #1487.
-- Removida uma segunda seção redundante da v2.15 no CHANGELOG, mantendo o histórico individual das versões e sem apagar notas históricas usadas pelo script.
+- Consolidada a documentação de continuidade: README, PROJECT_STATUS, TASKS, CHANGELOG e SPELL_AUDIT sincronizados com a candidata v2.17 e CI final #1487.
+- Removida uma segunda seção redundante da v2.15 no CHANGELOG, mantendo o histórico individual das versões e sem apagar notas históricas usadas pelo script. O SPELL_AUDIT foi alinhado à contagem atual: 1.036 declarações, 1.036 IDs únicos e nenhuma duplicata.
 - Revisados os arquivos Gradle, plugins, dependências diretas, Manifest, IDs, strings, caminhos do FileProvider, layouts e imagens; todos os elementos examinados têm uso confirmado.
 - Projeto-fonte final: 28 arquivos e 2.655.450 bytes descompactados; sem arquivos vazios, duplicatas de conteúdo, backups, temporários ou marcadores TODO/FIXME/XXX/HACK/TEMP.
 - ZIP-base: 944.329 bytes e 26 arquivos, 4.900 bytes menor que a versão inicial.
