@@ -288,6 +288,11 @@ path.write_text(source, encoding="utf-8")
 print("Compatibilidade entre rollInlineDice e rollNoteDice validada.")
 PYROLLCOMPAT
 
+echo "::group::Diagnóstico dos callbacks de dados no Kotlin gerado"
+grep -n -C 2 -E 'rollInlineDice|rollNoteDice|rollSpellDamage' "$MAIN" || true
+nl -ba "$MAIN" | sed -n '6748,6768p'
+echo "::endgroup::"
+
 
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
