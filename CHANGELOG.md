@@ -280,3 +280,13 @@ A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.
 - Candidata atualizada para versionCode 114 / versionName 2.13.
 
 A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.13.
+
+## EDM2.0 v2.14 — auditoria dos lotes alfabéticos 13–15 (12 de dezembro de 2026)
+
+- **Lote 13:** Santuário, Silêncio, Sugestão, Sono e Simulacro. Separados os gatilhos de término, componentes, pool de PV versus testes repetidos e as diferenças de criação/reparo do Simulacro.
+- **Lote 14:** Semiplano, Símbolo, Sinal de Esperança, Sugestão em Massa e Sentido da Besta. Detalhados os efeitos, gatilhos, alvos, limites e durações.
+- **Lote 15:** Servo Invisível, Salto, Sexto Sentido, Santuário Particular de Mordenkainen e Vidência. Corrigidos limites operacionais, salto por edição, proteções e regras do sensor.
+- Mantidas as fichas 2014 e 2024 independentes; 30 registros/variantes protegidos por assertions.
+- Candidata Android: versionCode 115 / versionName 2.14.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.14.
