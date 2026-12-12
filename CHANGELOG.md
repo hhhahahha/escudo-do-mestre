@@ -194,3 +194,18 @@ Complemento de auditoria do lote alfabético 1 — listas de classe:
 - Adicionadas validações de CI para impedir que a classe seja removida dessas duas fichas.
 
 Versão Android: versionCode 107 / versionName 2.06.
+
+
+## 12 de dezembro de 2026 — EDM2.0 v2.07: auditoria mecânica de cinco magias
+
+Auditoria mecânica individual — lote alfabético 2:
+- Magic Mouth / Boca Encantada: completadas as regras de objeto elegível, mensagem de até 25 palavras, gatilho visual/audível a 9 m, boca no objeto, volume da voz, opção de uso único ou repetição; incluído Artífice nas listas de classe 2014 e 2024. Mantidos os componentes materiais diferentes de cada edição.
+- Magic Weapon / Arma Mágica: corrigida a lista de classes 2014 (Artífice, Paladino e Mago; removido Patrulheiro) e incluído Artífice na lista 2024. Preservadas a Concentração de 2014 e a duração sem Concentração de 2024, com limiares próprios de progressão.
+- Magnificent Mansion / Mansão Magnífica: conferidas separadamente as duas versões, incluindo componentes, entrada, dimensão da morada, banquete, criados, limites dos criados e expulsão ao término. Nenhuma correção mecânica necessária.
+- Major Image / Imagem Maior: completados os limites sensoriais e de interação, detecção da ilusão e enfraquecimento dos sentidos em ambas as edições. Restaurada a progressão de duração sem Concentração: 6º círculo ou superior em 2014; 4º círculo ou superior em 2024.
+- Mass Cure Wounds / Curar Ferimentos em Massa: confirmadas escola, alvo máximo, esfera, valores de cura e progressão. Mantidas as diferenças: Evocação e 3d8, sem efeito em mortos-vivos/constructos (2014); Abjuração e 5d8, sem essa restrição no texto da magia (2024).
+- Assertions de CI adicionadas para proteger as duas fichas de cada edição e suas progressões.
+
+Fontes cotejadas: Basic Rules 2014, Basic Rules 2024 / SRD 5.2.1 e fichas individuais D&D Beyond de Magic Mouth, Magic Weapon e Mordenkainen's Magnificent Mansion.
+
+Versão Android: versionCode 108 / versionName 2.07.

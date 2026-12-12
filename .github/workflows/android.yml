@@ -1561,12 +1561,32 @@ jobs:
           grep -Fq 'CD de magia; em sucesso, retorna ao recipiente' "$SPELLS" || { echo "::error::Magic Jar: teste após morte do hospedeiro incompleto"; exit 1; }
           grep -Fq 'que você possa ver dentro do alcance' "$SPELLS" || { echo "::error::Magic Missile: visibilidade dos alvos ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 107' "$GRADLE" || {
-            echo "::error::versionCode 107 nao encontrado."
+          # Auditoria individual — lote alfabético 2: Magic Mouth, Magic Weapon, Magnificent Mansion, Major Image e Mass Cure Wounds.
+          grep -Fq 's("5e-boca-magica","Boca Encantada",2,"Ilusão","1 minuto (ritual)","9 m","V, S, M (favo de mel e pó de jade no valor mínimo de 10 PO, consumidos)","Até ser dissipada","Artífice, Bardo, Mago"' "$SPELLS" || { echo "::error::Magic Mouth 2014: componente ou classes incompletos"; exit 1; }
+          grep -Fq 's("55-boca-magica","Boca Encantada",2,"Ilusão","1 minuto ou ritual","9 m","V, S, M (pó de jade no valor mínimo de 10 PO, consumido)","Até ser dissipada","Artífice, Bardo, Mago"' "$SPELLS" || { echo "::error::Magic Mouth 2024: componente ou classes incompletos"; exit 1; }
+          grep -Fq 'se a magia termina após reproduzir a mensagem uma vez ou se permanece e repete' "$SPELLS" || { echo "::error::Magic Mouth: comportamento de repetição/encerramento ausente"; exit 1; }
+          grep -Fq 's("5e-arma-magica","Arma Mágica",2,"Transmutação","1 ação bônus","Toque","V, S","Concentração, até 1 hora","Artífice, Paladino, Mago"' "$SPELLS" || { echo "::error::Magic Weapon 2014: classes ou Concentração incorretas"; exit 1; }
+          grep -Fq 's("55-arma-magica","Arma Mágica",2,"Transmutação","1 ação bônus","Toque","V, S","1 hora","Artífice, Paladino, Patrulheiro, Feiticeiro, Mago"' "$SPELLS" || { echo "::error::Magic Weapon 2024: classes ou duração incorretas"; exit 1; }
+          grep -Fq 'Espaço de 4º ou 5º círculo: bônus +2. Espaço de 6º círculo ou superior: bônus +3.' "$SPELLS" || { echo "::error::Magic Weapon 2014: progressão incorreta"; exit 1; }
+          grep -Fq 'Espaço de 3º a 5º círculo: bônus +2. Espaço de 6º círculo ou superior: bônus +3.' "$SPELLS" || { echo "::error::Magic Weapon 2024: progressão incorreta"; exit 1; }
+          grep -Fq 's("5e-mansao-magnifica","Mansão Magnífica",7,"Conjuração","1 minuto","90 m"' "$SPELLS" || { echo "::error::Magnificent Mansion 2014 ausente"; exit 1; }
+          grep -Fq 's("55-mansao-magnifica","Mansão Magnífica de Mordenkainen",7,"Conjuração","1 minuto","90 m"' "$SPELLS" || { echo "::error::Magnificent Mansion 2024 ausente"; exit 1; }
+          grep -Fq '50 cubos contíguos de 3 m de lado' "$SPELLS" || { echo "::error::Magnificent Mansion 2024: contiguidade ausente"; exit 1; }
+          grep -Fq 's("5e-imagem-maior","Imagem Maior",3,"Ilusão","1 ação","36 m"' "$SPELLS" || { echo "::error::Major Image 2014 ausente"; exit 1; }
+          grep -Fq 's("55-imagem-maior","Imagem Maior",3,"Ilusão","1 ação","36 m"' "$SPELLS" || { echo "::error::Major Image 2024 ausente"; exit 1; }
+          grep -Fq 'Com espaço de 6º círculo ou superior, a magia dura até ser dissipada e não exige Concentração.' "$SPELLS" || { echo "::error::Major Image 2014: progressão de 6º círculo ausente"; exit 1; }
+          grep -Fq 'Com espaço de 4º círculo ou superior, a magia dura até ser dissipada, sem exigir Concentração.' "$SPELLS" || { echo "::error::Major Image 2024: progressão de 4º círculo ausente"; exit 1; }
+          grep -Fq 's("5e-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Evocação"' "$SPELLS" || { echo "::error::Mass Cure Wounds 2014: escola incorreta"; exit 1; }
+          grep -Fq '3d8 + seu modificador de habilidade de conjuração em pontos de vida' "$SPELLS" || { echo "::error::Mass Cure Wounds 2014: cura incorreta"; exit 1; }
+          grep -Fq 's("55-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Abjuração"' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: escola incorreta"; exit 1; }
+          grep -Fq '5d8 + seu modificador de habilidade de conjuração em pontos de vida' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: cura incorreta"; exit 1; }
+
+          grep -Fq 'versionCode = 108' "$GRADLE" || {
+            echo "::error::versionCode 108 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.06"' "$GRADLE" || {
-            echo "::error::versionName 2.06 nao encontrado."
+          grep -Fq 'versionName = "2.07"' "$GRADLE" || {
+            echo "::error::versionName 2.07 nao encontrado."
             exit 1
           }
 
@@ -1660,7 +1680,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.06 concluida."
+          echo "Auditoria EDM2.0 v2.07 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1715,18 +1735,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.06.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.07.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.06
+          name: EDM2.0-APK-v2.07
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.06
-          path: EDM2.0-PROJETO-FONTE-v2.06.zip
+          name: EDM2.0-PROJETO-FONTE-v2.07
+          path: EDM2.0-PROJETO-FONTE-v2.07.zip
           if-no-files-found: error
