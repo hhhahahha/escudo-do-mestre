@@ -3,7 +3,7 @@
 **Data da atualização mais recente:** 12 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`  
 **Última versão candidata:** EDM2.0 v2.13 / versionCode 114; CI do novo head pendente.  
-**Lotes alfabéticos recentes:** lotes 5 a 9 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
+**Lotes alfabéticos recentes:** lotes 5 a 12 preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
 
 ## 1. Contagem após as alterações
@@ -2729,7 +2729,7 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 | 11 | Purificar Alimentos e Bebidas (*Purify Food and Drink*) | 2014 remove veneno e doença; 2024 remove veneno e deterioração. Mantida esfera de 5 pés e conjuração como ritual nas versões respectivas. |
 | 11 | Regeneração (*Regenerate*) | 2014: cura inicial, 1 PV por turno e crescimento em 2 minutos; se a parte decepada for mantida junto ao coto, pode ser reanexada instantaneamente. 2024 mantém a regeneração após 2 minutos sem regra de reanexação. |
 | 11 | Remover Maldição (*Remove Curse*) | Completadas as regras para todas as maldições sobre criatura/objeto e a exceção de item mágico: a maldição do item permanece, mas a Sintonia é rompida. |
-| 11 | Revivificar (*Revivify*) | 2014 mantém a exigência de alma livre e disposta; 2024 explicita que a magia não pode reviver quem morreu de velhice. Ambas retornam com 1 PV e não restauram partes ausentes. |
+| 11 | Revivificar (*Revivify*) | 2014: criatura morta no último minuto retorna com 1 PV; morte por velhice e partes ausentes não são revertidas. Não há requisito de alma livre/disposta no texto da magia. 2024 mantém 1 PV, exclui morte por velhice e não restaura partes ausentes. |
 | 12 | Reviver os Mortos (*Raise Dead*) | 2014 mantém alma livre/disposta, cura de doenças não mágicas, venenos e penalidade de –4 em ataques/testes; doenças mágicas e maldições persistem. 2024 usa o texto de 1 PV, neutralização de veneno, fechamento de feridas e penalidade em Testes de D20. |
 | 12 | Vínculo Telepático de Rary (*Rary's Telepathic Bond*) | 2014: Ritual e criaturas com Inteligência 2 ou menos não são afetadas. 2024: não afeta criaturas incapazes de comunicar-se em qualquer idioma; lista de classes atualizada. |
 | 12 | Reencarnação (*Reincarnate*) | 2014: corpo adulto, alma livre/disposta e tabela de raça com d100. 2024: aceita Humanoide morto ou parte do corpo, usa tabela de espécie d10 e preserva capacidades, substituindo traços da espécie. |
