@@ -1589,3 +1589,15 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar CI completa da release v2.00: auditoria estática, APK assinado, verificação de assinatura e empacotamento.
 - [ ] Fazer cotejo mecânico lado a lado dos 43 pares EEPC/XGE; registros separados não significam regras idênticas.
 - [ ] Continuar auditorias restantes de variantes e suplementos e testar os fluxos de biblioteca em dispositivo/emulador.
+
+
+## Auditoria individual — Localizar Animais ou Plantas (12 de dezembro de 2026)
+
+- [x] Conferir os registros 2014 e 2024 contra as fontes oficiais de cada edição.
+- [x] Preservar os IDs independentes `5e-localizar-animais-plantas` e `55-localizar-animais-plantas`.
+- [x] Corrigir a ficha 2014 para preservar a referência à voz da natureza ao redor e a formulação “tipo específico de Besta ou planta”.
+- [x] Manter na ficha 2024 a distinção entre Besta, criatura do tipo Planta e planta não mágica.
+- [x] Adicionar assertions de regressão para os dois registros e suas diferenças.
+- [ ] Confirmar auditoria estática, APK assinado, verificação da assinatura e empacotamento no head da branch.
+- [ ] Revisar o diff final e integrar somente após CI bem-sucedida.
+- [ ] Continuar a sequência alfabética com Localizar Criatura; a auditoria geral da biblioteca permanece aberta.
