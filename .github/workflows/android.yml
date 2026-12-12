@@ -1732,7 +1732,7 @@ jobs:
           grep -Fq 'Role 5d8' "$SPELLS" || { echo "::error::Sono 2014: pool de 5d8 ausente"; exit 1; }
           grep -Fq 'Criaturas que não dormem, como Elfos' "$SPELLS" || { echo "::error::Sono 2024: exceções de criaturas que não dormem ausentes"; exit 1; }
           grep -Fq 'Não aprende, não ganha níveis ou capacidades e não recupera espaços de magia gastos' "$SPELLS" || { echo "::error::Simulacro 2014: limitações de progressão ausentes"; exit 1; }
-          grep -Fq 'não pode fazer Descansos Curtos ou Longos' "$SPELLS" || { echo "::error::Simulacro 2024: restrição de descanso ausente"; exit 1; }
+          grep -Fq 'nem pode fazer Descansos Curtos ou Longos' "$SPELLS" || { echo "::error::Simulacro 2024: restrição de descanso ausente"; exit 1; }
           grep -Fq 'Morte, Discórdia, Medo, Desespero, Insanidade, Dor, Sono ou Atordoamento' "$SPELLS" || { echo "::error::Símbolo: lista de oito efeitos ausente"; exit 1; }
           grep -Fq 'Vantagem em testes de resistência de Sabedoria e contra a morte' "$SPELLS" || { echo "::error::Sinal de Esperança: benefícios ausentes"; exit 1; }
           grep -Fq 'a até doze criaturas' "$SPELLS" || { echo "::error::Sugestão em Massa: limite de alvos ausente"; exit 1; }
