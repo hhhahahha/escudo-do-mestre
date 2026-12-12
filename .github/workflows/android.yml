@@ -1722,12 +1722,31 @@ jobs:
 
 
 
-          grep -Fq 'versionCode = 114' "$GRADLE" || {
+          # Auditoria mecânica individual — lotes alfabéticos 13 a 15.
+          for helper in withAlphabeticalSpellBatch13Rules2026 withAlphabeticalSpellBatch14Rules2026 withAlphabeticalSpellBatch15Rules2026; do
+            grep -Fq "$helper()" "$SPELLS" || { echo "::error::Helper de auditoria ausente: $helper"; exit 1; }
+          done
+          for spell_id in 5e-santuario 55-santuario 5e-silencio 55-silencio 5e-sugestao 55-sugestao 5e-sono 55-sono 5e-simulacro 55-simulacro 5e-semiplano 55-semiplano 5e-simbolo 55-simbolo 5e-sinal-de-esperanca 55-sinal-de-esperanca 5e-sugestao-em-massa 55-sugestao-em-massa 5e-sentido-da-besta 55-sentido-da-besta 5e-servo-invisivel 55-servo-invisivel 5e-salto 55-salto 5e-previsao 55-previsao 55-sexto-sentido 5e-santuario-privado 55-santuario-privado 5e-videncia 55-videncia; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes 13–15: registro ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Role 5d8' "$SPELLS" || { echo "::error::Sono 2014: pool de 5d8 ausente"; exit 1; }
+          grep -Fq 'Criaturas que não dormem, como Elfos' "$SPELLS" || { echo "::error::Sono 2024: exceções de criaturas que não dormem ausentes"; exit 1; }
+          grep -Fq 'Não aprende, não ganha níveis ou capacidades e não recupera espaços de magia gastos' "$SPELLS" || { echo "::error::Simulacro 2014: limitações de progressão ausentes"; exit 1; }
+          grep -Fq 'não pode fazer Descansos Curtos ou Longos' "$SPELLS" || { echo "::error::Simulacro 2024: restrição de descanso ausente"; exit 1; }
+          grep -Fq 'Morte, Discórdia, Medo, Desespero, Insanidade, Dor, Sono ou Atordoamento' "$SPELLS" || { echo "::error::Símbolo: lista de oito efeitos ausente"; exit 1; }
+          grep -Fq 'Vantagem em testes de resistência de Sabedoria e contra a morte' "$SPELLS" || { echo "::error::Sinal de Esperança: benefícios ausentes"; exit 1; }
+          grep -Fq 'a até doze criaturas' "$SPELLS" || { echo "::error::Sugestão em Massa: limite de alvos ausente"; exit 1; }
+          grep -Fq 'fica Cego e Surdo em relação aos próprios sentidos' "$SPELLS" || { echo "::error::Sentido da Besta: alternância sensorial ausente"; exit 1; }
+          grep -Fq 'não pode atacar, carregar mais de 4,5 kg' "$SPELLS" || { echo "::error::Servo Invisível: limites de tarefa/carga ausentes"; exit 1; }
+          grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
+          grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
+
+          grep -Fq 'versionCode = 115' "$GRADLE" || {
             echo "::error::versionCode 114 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.13"' "$GRADLE" || {
-            echo "::error::versionName 2.13 nao encontrado."
+          grep -Fq 'versionName = "2.14"' "$GRADLE" || {
+            echo "::error::versionName 2.14 nao encontrado."
             exit 1
           }
 
@@ -1821,7 +1840,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.13 concluida."
+          echo "Auditoria EDM2.0 v2.14 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1876,18 +1895,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.13.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.14.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.13
+          name: EDM2.0-APK-v2.14
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.13
-          path: EDM2.0-PROJETO-FONTE-v2.13.zip
+          name: EDM2.0-PROJETO-FONTE-v2.14
+          path: EDM2.0-PROJETO-FONTE-v2.14.zip
           if-no-files-found: error
