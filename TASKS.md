@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.13 / versionCode 114 (CI da branch de auditoria pendente)  
+**Versão candidata:** EDM2.0 v2.15 / versionCode 116 (CI Android em validação)  
 **Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
 **Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Atualização atual:** lotes alfabéticos 10–12; validar CI e confirmar os nomes dos artefatos v2.13 antes de marcar como concluído.
+**Atualização atual:** lotes alfabéticos 5–15 e função de colecionar magias nas caixinhas; validar CI e artefatos v2.15 antes de concluir.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -1679,3 +1679,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Conferir os APK e projeto-fonte gerados para v2.14.
 - [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
 - [ ] Prosseguir para o próximo lote alfabético; auditoria de suplementos e reimpressões continua aberta.
+
+## Nova função — colecionar magias em caixinhas (EDM2.0 v2.15)
+
+- [x] Tornar o modelo de magia acessível ao editor de notas.
+- [x] Disponibilizar no seletor as bibliotecas 2014 e 2024, com pesquisa PT-BR/inglês, aliases e filtros por círculo.
+- [x] Incluir as magias personalizadas salvas de cada edição.
+- [x] Adicionar ação no editor da caixinha para selecionar ou trocar a magia.
+- [x] Ao selecionar, preencher automaticamente o título com o nome da magia e o corpo com os dados e regras disponíveis.
+- [x] Persistir snapshot estruturado da magia e da edição dentro da caixinha.
+- [x] Pedir confirmação antes de substituir texto pessoal e preservar a imagem existente.
+- [ ] Confirmar CI Android completa da v2.15: compilação, assinatura, verificação e artefatos.
+- [ ] Testar visualmente o seletor, a seleção/troca, a persistência após fechar/reabrir e a compatibilidade com caixinhas antigas em dispositivo/emulador.
+
