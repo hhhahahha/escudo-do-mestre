@@ -50,29 +50,6 @@ private val spellDiceHighlightRegex = Regex(
 )
 
 @Composable
-private fun SpellMetaCard(label: String, value: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier.clip(RoundedCornerShape(11.dp)).background(Card).padding(horizontal = 10.dp, vertical = 9.dp),
-        verticalArrangement = Arrangement.spacedBy(4.dp)
-    ) {
-        Text(label, color = Muted, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-        Text(value, color = Ink, fontSize = 12.sp, lineHeight = 16.sp, fontWeight = FontWeight.Medium)
-    }
-}
-
-@Composable
-private fun SpellNoteSection(label: String, content: @Composable ColumnScope.() -> Unit) {
-    Column(
-        Modifier.fillMaxWidth().clip(RoundedCornerShape(12.dp)).background(Card).padding(12.dp),
-        verticalArrangement = Arrangement.spacedBy(7.dp),
-        content = {
-            Text(label.uppercase(Locale.ROOT), color = Accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
-            content()
-        }
-    )
-}
-
-@Composable
 private fun DiceAwareSpellText(value: String, onRoll: (String) -> Unit, color: Color = Ink) {
     var textLayout by remember(value) { mutableStateOf<TextLayoutResult?>(null) }
     val styledText = remember(value) {
@@ -102,16 +79,68 @@ private fun DiceAwareSpellText(value: String, onRoll: (String) -> Unit, color: C
 }
 
 @Composable
+private fun SpellInfoLine(label: String, value: String, onRollDice: (String) -> Unit) {
+    val fullText = label.uppercase(Locale.ROOT) + "  " + value
+    val labelEnd = label.length
+    var textLayout by remember(fullText) { mutableStateOf<TextLayoutResult?>(null) }
+    val styledText = remember(fullText, labelEnd) {
+        buildAnnotatedString {
+            pushStyle(SpanStyle(color = Accent, fontSize = 9.sp, fontWeight = FontWeight.Bold))
+            append(label.uppercase(Locale.ROOT))
+            pop()
+            append("  ")
+            val valueStart = length
+            append(value)
+            spellDiceHighlightRegex.findAll(value).forEach { match ->
+                addStyle(
+                    SpanStyle(color = Accent, fontWeight = FontWeight.Bold, background = Accent.copy(alpha = 0.13f)),
+                    valueStart + match.range.first,
+                    valueStart + match.range.last + 1
+                )
+            }
+        }
+    }
+    Text(
+        text = styledText,
+        modifier = Modifier.fillMaxWidth().pointerInput(fullText) {
+            detectTapGestures { tapOffset ->
+                val characterOffset = textLayout?.getOffsetForPosition(tapOffset)
+                val expression = characterOffset?.let { findDiceExpressionAt(fullText, it) }
+                if (expression != null) onRollDice(expression)
+            }
+        },
+        onTextLayout = { textLayout = it },
+        style = TextStyle(color = Ink, fontSize = 13.sp, lineHeight = 20.sp)
+    )
+    HorizontalDivider(color = Muted.copy(alpha = 0.16f), thickness = 0.6.dp)
+}
+
+@Composable
+private fun SpellLongSection(label: String, content: @Composable ColumnScope.() -> Unit) {
+    Column(
+        Modifier.fillMaxWidth().padding(top = 5.dp, bottom = 3.dp),
+        verticalArrangement = Arrangement.spacedBy(5.dp)
+    ) {
+        Text(label.uppercase(Locale.ROOT), color = Accent, fontSize = 9.sp, fontWeight = FontWeight.Bold)
+        content()
+        HorizontalDivider(color = Muted.copy(alpha = 0.16f), thickness = 0.6.dp)
+    }
+}
+
+@Composable
 private fun CollectedSpellNoteContent(
     spell: LibrarySpell,
     edition: String,
     onRollDice: (String) -> Unit
 ) {
     val spellLevel = if (spell.level == 0) "Truque" else spell.level.toString() + "º círculo"
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(3.dp)
+    ) {
         Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            modifier = Modifier.fillMaxWidth().padding(bottom = 5.dp),
+            horizontalArrangement = Arrangement.spacedBy(7.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
             Text(
@@ -131,40 +160,27 @@ private fun CollectedSpellNoteContent(
             }
         }
 
-        Row(horizontalArrangement = Arrangement.spacedBy(7.dp), modifier = Modifier.fillMaxWidth()) {
-            SpellMetaCard("CONJURAÇÃO", spell.castingTime, Modifier.weight(1f))
-            SpellMetaCard("ALCANCE", spell.range, Modifier.weight(1f))
-            SpellMetaCard("DURAÇÃO", spell.duration, Modifier.weight(1f))
-        }
+        SpellInfoLine("Conjuração", spell.castingTime, onRollDice)
+        SpellInfoLine("Alcance", spell.range, onRollDice)
+        SpellInfoLine("Componentes", spell.components, onRollDice)
+        SpellInfoLine("Duração", spell.duration, onRollDice)
+        SpellInfoLine("Classes", spell.classes, onRollDice)
+        spell.areaOfEffect?.takeIf { it.isNotBlank() }?.let { SpellInfoLine("Área", it, onRollDice) }
+        spell.attack?.takeIf { it.isNotBlank() }?.let { SpellInfoLine("Ataque", it, onRollDice) }
+        spell.savingThrow?.takeIf { it.isNotBlank() }?.let { SpellInfoLine("Teste de resistência", it, onRollDice) }
 
-        SpellNoteSection("COMPONENTES") { Text(spell.components, color = Ink, fontSize = 12.sp, lineHeight = 18.sp) }
-        SpellNoteSection("CLASSES") { Text(spell.classes, color = Ink, fontSize = 12.sp, lineHeight = 18.sp) }
-
-        spell.areaOfEffect?.takeIf { it.isNotBlank() }?.let { area ->
-            SpellNoteSection("ÁREA") { Text(area, color = Ink, fontSize = 12.sp, lineHeight = 18.sp) }
-        }
-        spell.attack?.takeIf { it.isNotBlank() }?.let { attack ->
-            SpellNoteSection("ATAQUE") { DiceAwareSpellText(attack, onRollDice) }
-        }
-        spell.savingThrow?.takeIf { it.isNotBlank() }?.let { save ->
-            SpellNoteSection("TESTE DE RESISTÊNCIA") { Text(save, color = Ink, fontSize = 12.sp, lineHeight = 18.sp) }
-        }
         spell.damageOrHealing?.takeIf { it.isNotBlank() }?.let { damage ->
-            SpellNoteSection("DANO / CURA") {
-                Text("Toque nos dados destacados para rolar", color = Muted, fontSize = 10.sp)
-                DiceAwareSpellText(damage, onRollDice)
-            }
+            SpellLongSection("Dano / cura") { DiceAwareSpellText(damage, onRollDice) }
         }
-
-        SpellNoteSection("DESCRIÇÃO") { DiceAwareSpellText(spell.description, onRollDice) }
+        SpellLongSection("Descrição") { DiceAwareSpellText(spell.description, onRollDice) }
         spell.mechanics?.takeIf { it.isNotBlank() }?.let { mechanics ->
-            SpellNoteSection("EFEITOS E REGRAS") { DiceAwareSpellText(mechanics, onRollDice) }
+            SpellLongSection("Efeitos e regras") { DiceAwareSpellText(mechanics, onRollDice) }
         }
         spell.statBlock?.takeIf { it.isNotBlank() }?.let { statBlock ->
-            SpellNoteSection("BLOCO DE ESTATÍSTICAS") { DiceAwareSpellText(statBlock, onRollDice) }
+            SpellLongSection("Bloco de estatísticas") { DiceAwareSpellText(statBlock, onRollDice) }
         }
         spell.higherLevels?.takeIf { it.isNotBlank() }?.let { higher ->
-            SpellNoteSection("EM NÍVEIS SUPERIORES") { DiceAwareSpellText(higher, onRollDice) }
+            SpellLongSection("Em níveis superiores") { DiceAwareSpellText(higher, onRollDice) }
         }
     }
 }
