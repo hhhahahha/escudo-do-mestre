@@ -1518,6 +1518,10 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-wow-treeoflife" to ("Tree of Life" to "Árvore da Vida"),
     "supp-wow-apotheosis" to ("Apotheosis" to "Apoteose"),
     "supp-wow-masspolymorph" to ("Mass Polymorph" to "Metamorfose em Massa (WoW)"),
+    "5e-forca-fantasmagorica" to ("Phantasmal Force" to "Força Fantasmagórica"),
+    "55-forca-fantasmagorica" to ("Phantasmal Force" to "Força Fantasmagórica"),
+    "5e-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
+    "55-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
 )
 
 private val explicitRitualSpellIds = setOf(
@@ -5112,6 +5116,462 @@ private fun LibrarySpell.withAlphabeticalSpellBatch6Rules2026(): LibrarySpell = 
     else -> this
 }
 
+
+
+/** Alphabetical batches 7–9: detailed mechanical corrections for P spells (2014 and 2024 kept separate). */
+private fun LibrarySpell.withAlphabeticalSpellBatch7Rules2026(): LibrarySpell = when (id) {
+    "5e-passagem-parede", "55-passagem-parede" -> copy(
+        name = "Criar Passagem",
+        englishName = "Passwall",
+        level = 5,
+        school = "Transmutação",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "V, S, M (uma pitada de sementes de gergelim)",
+        duration = "1 hora",
+        classes = "Mago",
+        areaOfEffect = "Abertura de até 1,5 m de largura, 2,4 m de altura e 6 m de profundidade",
+        mechanics = "Uma passagem aparece em um ponto de uma superfície de madeira, gesso ou pedra que você possa ver dentro do alcance. Você escolhe as dimensões da abertura, limitadas a 1,5 m de largura, 2,4 m de altura e 6 m de profundidade. A passagem não causa instabilidade à estrutura ao redor. Quando desaparece, qualquer criatura ou objeto ainda dentro dela é ejetado com segurança para o espaço desocupado mais próximo da superfície em que você conjurou a magia."
+    )
+    "5e-sem-rastros" -> copy(
+        name = "Passo Sem Rastro",
+        englishName = "Pass without Trace",
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S, M (cinzas de uma folha de visco queimada e um ramo de abeto)",
+        duration = "Concentração, até 1 hora",
+        classes = "Druida, Patrulheiro",
+        areaOfEffect = "Criaturas escolhidas a até 9 m de você, incluindo você",
+        mechanics = "Um véu de sombras e silêncio irradia de você. Pela duração, cada criatura que você escolher a até 9 m de você, incluindo você, recebe +10 nos testes de Destreza (Furtividade) e não pode ser rastreada, exceto por meios mágicos. Uma criatura beneficiada não deixa pegadas nem outros vestígios de sua passagem."
+    )
+    "55-sem-rastros" -> copy(
+        name = "Passo Sem Rastro",
+        englishName = "Pass without Trace",
+        school = "Abjuração",
+        castingTime = "1 ação",
+        range = "Pessoal",
+        components = "V, S, M (cinzas de visco queimado)",
+        duration = "Concentração, até 1 hora",
+        classes = "Druida, Patrulheiro",
+        areaOfEffect = "Emanação de 9 m centrada em você",
+        mechanics = "Você irradia uma aura ocultadora em uma Emanação de 9 m pela duração. Enquanto estiver na aura, você e cada criatura que escolher recebem +10 nos testes de Destreza (Furtividade) e não deixam rastros."
+    )
+    "5e-forca-fantasmagorica" -> copy(
+        name = "Força Fantasmagórica",
+        englishName = "Phantasmal Force",
+        level = 2,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V, S, M (um pouco de lã)",
+        duration = "Concentração, até 1 minuto",
+        classes = "Bardo, Feiticeiro, Mago",
+        areaOfEffect = "Fenômeno ilusório que não exceda um cubo de 3 m de lado, percebido apenas pelo alvo",
+        damageOrHealing = "1d6 de dano psíquico quando a ilusão representa um perigo e o alvo está nela ou a até 1,5 m dela.",
+        savingThrow = "Inteligência; sucesso: o alvo não é afetado.",
+        mechanics = "Você implanta uma ilusão na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência; em falha, você cria um objeto, criatura ou outro fenômeno ilusório com até 3 m de lado, perceptível apenas pelo alvo. A ilusão inclui som, temperatura e outros estímulos. O alvo acredita que ela é real e racionaliza resultados ilógicos da interação. Se a ilusão representar uma criatura ou perigo, no início de cada um dos seus turnos ela pode causar 1d6 de dano psíquico ao alvo se ele estiver dentro dela ou a até 1,5 m dela; o alvo percebe o dano como um tipo apropriado à ilusão. O alvo pode usar sua ação para examinar a ilusão com um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, reconhece a ilusão e a magia termina."
+    )
+    "55-forca-fantasmagorica" -> copy(
+        name = "Força Fantasmagórica",
+        englishName = "Phantasmal Force",
+        level = 2,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V, S, M (um pouco de lã)",
+        duration = "1 minuto",
+        classes = "Bardo, Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Fenômeno ilusório que não exceda um cubo de 3 m de lado, percebido apenas pelo alvo",
+        damageOrHealing = "2d8 de dano psíquico por turno do conjurador se o alvo estiver na área da ilusão ou a até 1,5 m dela.",
+        savingThrow = "Inteligência; sucesso: evita o efeito.",
+        mechanics = "Você tenta criar uma ilusão na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Inteligência. Em falha, você cria um objeto, criatura ou outro fenômeno ilusório que não exceda um cubo de 3 m de lado, perceptível apenas pelo alvo. A ilusão inclui som, temperatura e outros estímulos. O alvo a trata como real e racionaliza resultados ilógicos da interação. O alvo pode usar a ação Estudar para examiná-la com um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, percebe a ilusão e a magia termina. Se a ilusão representar um perigo, no início de cada um dos seus turnos ela causa 2d8 de dano psíquico se o alvo estiver na área ou a até 1,5 m da ilusão; o alvo percebe o dano como um tipo apropriado à ilusão."
+    )
+    "5e-assassino-fantasmagorico" -> copy(
+        name = "Assassino Fantasmagórico",
+        englishName = "Phantasmal Killer",
+        level = 4,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        classes = "Bardo, Mago",
+        damageOrHealing = "4d10 de dano psíquico no final do turno do alvo se ele falhar na salvaguarda repetida.",
+        savingThrow = "Sabedoria; falha inicial: Amedrontado. No fim de cada turno, o alvo repete o teste; sucesso encerra a magia.",
+        mechanics = "Você explora os pesadelos de uma criatura que possa ver no alcance e cria uma ilusão de seus medos mais profundos, visível apenas para ela. O alvo faz um teste de resistência de Sabedoria. Em falha, fica Amedrontado pela duração. No final de cada turno do alvo, antes de a magia terminar, ele repete o teste: em sucesso, a magia termina; em falha, sofre 4d10 de dano psíquico. A magia não causa dano no teste inicial.",
+        higherLevels = "O dano aumenta em 1d10 por nível do espaço acima do 4º."
+    )
+    "55-assassino-fantasmagorico" -> copy(
+        name = "Assassino Fantasmagórico",
+        englishName = "Phantasmal Killer",
+        level = 4,
+        school = "Ilusão",
+        castingTime = "1 ação",
+        range = "36 m",
+        components = "V, S",
+        duration = "Concentração, até 1 minuto",
+        classes = "Bardo, Mago",
+        damageOrHealing = "4d10 de dano psíquico no teste inicial e a cada falha nas salvaguardas repetidas.",
+        savingThrow = "Sabedoria; falha inicial: 4d10 de dano psíquico e Desvantagem em testes de habilidade e jogadas de ataque. Sucesso inicial: metade do dano e encerra a magia.",
+        mechanics = "Você invade os pesadelos de uma criatura que possa ver no alcance e cria a imagem de seus maiores medos, visível apenas para ela. O alvo faz um teste de resistência de Sabedoria. Em falha, sofre 4d10 de dano psíquico e tem Desvantagem em testes de habilidade e jogadas de ataque pela duração. Em sucesso, sofre metade do dano e a magia termina. Enquanto durar, o alvo repete o teste no final de cada turno: em falha, sofre novamente 4d10 de dano psíquico; em sucesso, a magia termina.",
+        higherLevels = "O dano aumenta em 1d10 por nível do espaço acima do 4º."
+    )
+    "5e-montaria-fantasmagorica" -> copy(
+        name = "Montaria Fantasmagórica",
+        englishName = "Phantom Steed",
+        level = 3,
+        school = "Ilusão",
+        castingTime = "1 minuto (ritual)",
+        range = "9 m",
+        components = "V, S",
+        duration = "1 hora",
+        classes = "Mago",
+        mechanics = "Uma criatura Grande, quase real e semelhante a um cavalo aparece no chão em um espaço desocupado à sua escolha no alcance. Você decide sua aparência; ela surge equipada com sela, freio e rédeas. Qualquer equipamento criado pela magia desaparece em uma nuvem de fumaça se for carregado para mais de 3 m de distância da montaria. Você ou uma criatura escolhida pode montá-la. Ela usa as estatísticas de um Cavalo de Montaria, mas tem deslocamento de 30 m e pode viajar 16 km em uma hora, ou 21 km em ritmo acelerado. Quando a magia termina, a montaria desaparece gradualmente e o cavaleiro tem 1 minuto para desmontar. A magia termina antes se a montaria sofrer qualquer dano."
+    )
+    "55-montaria-fantasmagorica" -> copy(
+        name = "Montaria Fantasmagórica",
+        englishName = "Phantom Steed",
+        level = 3,
+        school = "Ilusão",
+        castingTime = "1 minuto (ritual)",
+        range = "9 m",
+        components = "V, S",
+        duration = "1 hora",
+        classes = "Mago",
+        mechanics = "Uma criatura Grande, quase real e semelhante a um cavalo aparece no chão em um espaço desocupado à sua escolha no alcance. Você decide sua aparência; ela surge equipada com sela, freio e rédeas. Qualquer equipamento criado pela magia desaparece em uma nuvem de fumaça se for carregado para mais de 3 m de distância da montaria. Você ou uma criatura escolhida pode montá-la. Ela usa as estatísticas de um Cavalo de Montaria, mas tem deslocamento de 30 m e pode viajar 21 km em uma hora. Quando a magia termina, a montaria desaparece gradualmente e o cavaleiro tem 1 minuto para desmontar. A magia termina antes se a montaria sofrer qualquer dano."
+    )
+    else -> this
+}
+
+private fun LibrarySpell.withAlphabeticalSpellBatch8Rules2026(): LibrarySpell = when (id) {
+    "5e-aliado-planar" -> copy(
+        name = "Aliado Planar",
+        englishName = "Planar Ally",
+        level = 6,
+        school = "Conjuração",
+        castingTime = "10 minutos",
+        range = "18 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Clérigo",
+        mechanics = "Você implora a uma entidade de outro plano por auxílio. A entidade deve ser conhecida por você: um deus, primordial, príncipe demoníaco ou outro poder cósmico. Ela envia um Celestial, Elemental ou Corruptor leal a ela para ajudar. Se você souber o nome de uma criatura específica, pode pedir por ela, mas a entidade pode enviar outra criatura. A criatura convocada pode aceitar ou recusar o serviço; a magia não a obriga a obedecer. Se aceitar, negocie a natureza do serviço e a recompensa com o Mestre. A criatura retorna ao seu plano natal quando conclui o serviço."
+    )
+    "5e-vinculo-planar" -> copy(
+        name = "Vínculo Planar",
+        englishName = "Planar Binding",
+        level = 5,
+        school = "Abjuração",
+        castingTime = "1 hora",
+        range = "18 m",
+        components = "V, S, M (uma joia de pelo menos 1.000 PO, consumida)",
+        duration = "24 horas",
+        classes = "Bardo, Clérigo, Druida, Bruxo, Mago",
+        savingThrow = "Carisma; sucesso: a criatura resiste ao vínculo.",
+        mechanics = "Escolha um Celestial, Elemental, Feérico ou Corruptor dentro do alcance durante toda a conjuração. Ao concluir a hora, o alvo faz um teste de resistência de Carisma. Em falha, fica vinculado a você pela duração e deve seguir suas instruções da melhor maneira possível. Uma criatura hostil tenta distorcer suas palavras para cumprir ordens ao pé da letra e alcançar seus próprios objetivos. Se a criatura tiver sido convocada ou criada por outra magia, a duração dessa magia é estendida para corresponder à duração de Vínculo Planar. Quando conclui o serviço, se você estiver no mesmo plano, a criatura viaja até você para relatar; caso contrário, retorna ao local onde foi vinculada e permanece ali até a magia terminar.",
+        higherLevels = "Espaço de 6º círculo: 10 dias; 7º: 30 dias; 8º: 180 dias; 9º: 366 dias."
+    )
+    "55-vinculo-planar" -> copy(
+        name = "Vínculo Planar",
+        englishName = "Planar Binding",
+        level = 5,
+        school = "Abjuração",
+        castingTime = "1 hora",
+        range = "18 m",
+        components = "V, S, M (uma gema de pelo menos 1.000 PO, consumida)",
+        duration = "24 horas",
+        classes = "Bardo, Clérigo, Druida, Mago",
+        savingThrow = "Carisma; sucesso: a criatura resiste ao vínculo.",
+        mechanics = "Escolha um Celestial, Elemental, Feérico ou Corruptor dentro do alcance durante toda a conjuração. Ao concluir a hora, o alvo faz um teste de resistência de Carisma. Em falha, fica vinculado a você pela duração e deve seguir suas instruções da melhor maneira possível. Uma criatura hostil tenta distorcer suas palavras para cumprir ordens ao pé da letra e alcançar seus próprios objetivos. Se a criatura tiver sido convocada ou criada por outra magia, a duração dessa magia é estendida para corresponder à duração de Vínculo Planar. Quando conclui o serviço, se você estiver no mesmo plano, a criatura viaja até você para relatar; caso contrário, retorna ao local onde foi vinculada e permanece ali até a magia terminar.",
+        higherLevels = "Espaço de 6º círculo: 10 dias; 7º: 30 dias; 8º: 180 dias; 9º: 366 dias."
+    )
+    "5e-mudanca-plano", "5e-viagem-planar" -> copy(
+        name = "Transição Planar",
+        englishName = "Plane Shift",
+        level = 7,
+        school = "Conjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (uma haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico)",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida, Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Você e até oito criaturas voluntárias que deem as mãos em círculo; ou uma criatura involuntária tocada",
+        savingThrow = "Criatura involuntária: ataque mágico corpo a corpo para tocar; depois, salvaguarda de Carisma para evitar o banimento.",
+        mechanics = "Você e até oito criaturas voluntárias que deem as mãos em círculo são transportados para outro plano de existência. Você pode indicar um destino em termos gerais, e o Mestre determina o ponto de chegada. Alternativamente, se conhecer a sequência de sigilos de um Círculo de Teletransporte em outro plano, pode chegar a ele. Para banir uma criatura involuntária, faça um ataque mágico corpo a corpo para tocá-la; em um acerto, ela faz um teste de resistência de Carisma. Em falha, é transportada para um local aleatório do plano que você especificou. Em sucesso, não é transportada."
+    )
+    "55-mudanca-plano" -> copy(
+        name = "Transição Planar",
+        englishName = "Plane Shift",
+        level = 7,
+        school = "Conjuração",
+        castingTime = "1 ação",
+        range = "Toque",
+        components = "V, S, M (uma haste metálica bifurcada no valor mínimo de 250 PO, sintonizada a um plano específico)",
+        duration = "Instantânea",
+        classes = "Clérigo, Druida, Feiticeiro, Bruxo, Mago",
+        areaOfEffect = "Você e até oito criaturas voluntárias que deem as mãos em círculo",
+        savingThrow = null,
+        mechanics = "Você e até oito criaturas voluntárias que deem as mãos em círculo são transportados para outro plano de existência. Você pode indicar o destino em termos gerais, como uma cidade ou palácio em determinado plano; o Mestre determina o ponto exato, que pode ser no destino ou próximo dele. Alternativamente, se conhecer a sequência de sigilos de um Círculo de Teletransporte em outro plano, pode chegar a esse círculo. Se ele não comportar todas as criaturas transportadas, elas aparecem nos espaços desocupados mais próximos."
+    )
+    "5e-crescimento-plantas" -> copy(
+        name = "Crescimento de Plantas",
+        englishName = "Plant Growth",
+        level = 3,
+        school = "Transmutação",
+        castingTime = "1 ação ou 8 horas",
+        range = "45 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Bardo, Druida, Patrulheiro",
+        areaOfEffect = "Vegetação em uma esfera de 30 m de raio, ou plantas em uma região de 800 m de raio",
+        mechanics = "A magia tem dois usos. Crescimento excessivo (1 ação): escolha um ponto dentro do alcance; plantas normais em uma esfera de 30 m de raio centrada nele tornam-se densas e crescidas demais. Uma criatura que se mova pela área gasta 4 m de deslocamento para cada 1 m percorrido. Você pode excluir uma ou mais áreas de qualquer tamanho dentro da área da magia. Enriquecimento (8 horas): todas as plantas em uma região de até 800 m de raio centrada no ponto escolhido ficam enriquecidas por 1 ano; quando colhidas, produzem o dobro da quantidade normal de alimento."
+    )
+    "55-crescimento-plantas" -> copy(
+        name = "Crescimento de Plantas",
+        englishName = "Plant Growth",
+        level = 3,
+        school = "Transmutação",
+        castingTime = "1 ação ou 8 horas",
+        range = "45 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Bardo, Druida, Patrulheiro",
+        areaOfEffect = "Vegetação em uma esfera de 30 m de raio, ou plantas em uma região de 800 m de raio",
+        mechanics = "A magia tem dois usos. Crescimento excessivo (1 ação): escolha um ponto dentro do alcance; plantas normais em uma esfera de 30 m de raio centrada nele tornam-se densas e crescidas demais. Uma criatura que se mova pela área gasta 4 m de deslocamento para cada 1 m percorrido. Você pode excluir uma ou mais áreas de qualquer tamanho dentro da área da magia. Enriquecimento (8 horas): todas as plantas em uma região de até 800 m de raio centrada no ponto escolhido ficam enriquecidas por 1 ano; quando colhidas, produzem o dobro da quantidade normal de alimento."
+    )
+    "5e-jato-venenoso" -> copy(
+        name = "Rajada de Veneno",
+        englishName = "Poison Spray",
+        level = 0,
+        school = "Conjuração",
+        castingTime = "1 ação",
+        range = "3 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Druida, Feiticeiro, Bruxo, Mago",
+        damageOrHealing = "1d12 de dano de veneno.",
+        attack = null,
+        savingThrow = "Constituição; sucesso: nenhum dano.",
+        mechanics = "Você estende a mão em direção a uma criatura que possa ver dentro do alcance e expele um sopro de gás tóxico. O alvo faz um teste de resistência de Constituição; em falha, sofre 1d12 de dano de veneno; em sucesso, não sofre dano.",
+        higherLevels = "O dano aumenta para 2d12 no 5º nível, 3d12 no 11º nível e 4d12 no 17º nível do personagem."
+    )
+    "55-jato-venenoso" -> copy(
+        name = "Rajada de Veneno",
+        englishName = "Poison Spray",
+        level = 0,
+        school = "Necromancia",
+        castingTime = "1 ação",
+        range = "9 m",
+        components = "V, S",
+        duration = "Instantânea",
+        classes = "Druida, Feiticeiro, Bruxo, Mago",
+        damageOrHealing = "1d12 de dano de veneno.",
+        attack = "Ataque mágico à distância.",
+        savingThrow = null,
+        mechanics = "Você lança um jato de veneno concentrado contra uma criatura dentro do alcance. Faça um ataque mágico à distância; em um acerto, o alvo sofre 1d12 de dano de veneno.",
+        higherLevels = "O dano aumenta para 2d12 no 5º nível, 3d12 no 11º nível e 4d12 no 17º nível do personagem."
+    )
+    else -> this
+}
+
+private fun LibrarySpell.withAlphabeticalSpellBatch9Rules2026(): LibrarySpell = when (id) {
+    "5e-metamorfose" -> copy(
+        name = "Metamorfose",
+        englishName = "Polymorph",
+        level = 4,
+        school = "Transmutação",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V, S, M (um casulo de lagarta)",
+        duration = "Concentração, até 1 hora",
+        classes = "Bardo, Druida, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        savingThrow = "Sabedoria; sucesso evita a transformação. Metamorfos e criaturas com 0 PV não são afetados.",
+        mechanics = "A magia transforma uma criatura que você possa ver no alcance em uma Besta com ND igual ou inferior ao ND do alvo (ou ao nível dele, se não possuir ND). Um metamorfo e uma criatura com 0 PV não são afetados. Uma criatura involuntária pode fazer um teste de resistência de Sabedoria; em sucesso, a magia não produz efeito. As estatísticas do alvo são substituídas pelas da Besta, mas ele mantém sua tendência e personalidade. O alvo assume os Pontos de Vida da nova forma; ao retornar à forma normal, recupera os PV que tinha antes da transformação. Se reverter por chegar a 0 PV, qualquer dano excedente é aplicado à forma normal. O equipamento se funde à nova forma e não pode ser usado."
+    )
+    "55-polimorfia" -> copy(
+        name = "Polimorfia",
+        englishName = "Polymorph",
+        level = 4,
+        school = "Transmutação",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V, S, M (um casulo de lagarta)",
+        duration = "Concentração, até 1 hora",
+        classes = "Bardo, Druida, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        savingThrow = "Sabedoria; sucesso evita a transformação.",
+        mechanics = "Você transforma uma criatura que possa ver no alcance em uma Besta com ND igual ou inferior ao ND do alvo (ou ao nível dele, se não possuir ND). A criatura mantém seu alinhamento, personalidade, tipo de criatura, Pontos de Vida e Dados de Vida, mas assume as demais estatísticas da Besta. Recebe Pontos de Vida Temporários iguais aos PV da forma da Besta; a magia termina antecipadamente para o alvo quando não restarem PV Temporários. A anatomia da forma limita as ações que ele pode realizar; ele não pode falar nem conjurar magias. O equipamento se funde à nova forma e não pode ser usado."
+    )
+    "5e-palavra-poder-atordoar", "5e-palavra-atordoar" -> copy(
+        name = "Palavra de Poder: Atordoar",
+        englishName = "Power Word Stun",
+        level = 8,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Bruxo, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = null,
+        attack = null,
+        savingThrow = "Constituição; se ficar Atordoado, o alvo repete o teste ao final de cada turno, encerrando a condição em sucesso.",
+        mechanics = "Você profere uma palavra de poder que pode sobrecarregar a mente de uma criatura. Se o alvo tiver 150 Pontos de Vida ou menos, fica Atordoado. Ao final de cada um dos turnos dele, faz um teste de resistência de Constituição; em sucesso, a condição termina. Se tiver mais de 150 PV quando a magia é conjurada, não sofre efeito."
+    )
+    "55-palavra-poder-atordoar", "55-palavra-de-poder-atordoar" -> copy(
+        name = "Palavra de Poder: Atordoar",
+        englishName = "Power Word Stun",
+        level = 8,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Bruxo, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = null,
+        attack = null,
+        savingThrow = "Constituição; o alvo Atordoado repete o teste ao final de cada turno para encerrar a condição.",
+        mechanics = "Se o alvo tiver 150 Pontos de Vida ou menos, fica Atordoado. Ao final de cada um dos turnos dele, faz um teste de resistência de Constituição; em sucesso, a condição termina. Se tiver mais de 150 PV, seu deslocamento se torna 0 até o início do próximo turno do conjurador."
+    )
+    "5e-palavra-matar", "5e-palavra-poder-matar" -> copy(
+        name = "Palavra de Poder: Matar",
+        englishName = "Power Word Kill",
+        level = 9,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Bruxo, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = null,
+        savingThrow = null,
+        mechanics = "Você profere uma palavra de poder que pode matar uma criatura que você veja no alcance. Se o alvo tiver 100 Pontos de Vida ou menos, morre instantaneamente. Caso tenha mais de 100 PV, a magia não produz efeito."
+    )
+    "55-palavra-poder-matar", "55-palavra-de-poder-matar" -> copy(
+        name = "Palavra de Poder: Matar",
+        englishName = "Power Word Kill",
+        level = 9,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Bruxo, Feiticeiro, Mago",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = "12d12 de dano psíquico se o alvo tiver mais de 100 PV.",
+        savingThrow = null,
+        mechanics = "Você profere uma palavra de poder que pode matar uma criatura que você veja no alcance. Se o alvo tiver 100 Pontos de Vida ou menos, morre instantaneamente. Se tiver mais de 100 PV, sofre 12d12 de dano psíquico."
+    )
+    "5e-palavra-de-poder-curar" -> copy(
+        name = "Palavra de Poder: Curar",
+        englishName = "Power Word Heal",
+        level = 9,
+        school = "Evocação",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = "O alvo recupera todos os seus Pontos de Vida.",
+        savingThrow = null,
+        attack = null,
+        mechanics = "Uma onda de energia curativa envolve uma criatura que você possa ver no alcance. O alvo recupera todos os seus Pontos de Vida. Se estiver Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, a condição termina. Se estiver Caído, pode usar sua Reação para se levantar."
+    )
+    "55-palavra-de-poder-curar", "55-palavra-poder-curar" -> copy(
+        name = "Palavra de Poder: Curar",
+        englishName = "Power Word Heal",
+        level = 9,
+        school = "Encantamento",
+        castingTime = "1 ação",
+        range = "18 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Bardo, Clérigo",
+        areaOfEffect = "Uma criatura visível no alcance",
+        damageOrHealing = "O alvo recupera todos os seus Pontos de Vida.",
+        savingThrow = null,
+        attack = null,
+        mechanics = "Uma onda de energia curativa envolve uma criatura que você possa ver no alcance. O alvo recupera todos os seus Pontos de Vida. Se estiver Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, a condição termina. Se estiver Caído, pode usar sua Reação para se levantar."
+    )
+    "5e-prece-cura" -> copy(
+        name = "Prece de Cura",
+        englishName = "Prayer of Healing",
+        level = 2,
+        school = "Evocação",
+        castingTime = "10 minutos",
+        range = "9 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Clérigo",
+        areaOfEffect = "Até seis criaturas escolhidas no alcance",
+        damageOrHealing = "Cada alvo recupera 2d8 + seu modificador de habilidade de conjuração em Pontos de Vida.",
+        higherLevels = "+1d8 de cura por nível do espaço acima do 2º.",
+        mechanics = "Até seis criaturas à sua escolha dentro do alcance recuperam Pontos de Vida iguais a 2d8 + seu modificador de habilidade de conjuração."
+    )
+    "55-prece-cura" -> copy(
+        name = "Prece de Cura",
+        englishName = "Prayer of Healing",
+        level = 2,
+        school = "Abjuração",
+        castingTime = "10 minutos",
+        range = "9 m",
+        components = "V",
+        duration = "Instantânea",
+        classes = "Clérigo, Paladino",
+        areaOfEffect = "Até cinco criaturas escolhidas dentro do alcance",
+        damageOrHealing = "Cada alvo recupera 2d8 + seu modificador de habilidade de conjuração em Pontos de Vida.",
+        higherLevels = "+1d8 de cura por nível do espaço acima do 2º.",
+        mechanics = "Até cinco criaturas à sua escolha dentro do alcance recuperam Pontos de Vida iguais a 2d8 + seu modificador de habilidade de conjuração. Cada alvo também recebe os benefícios de um Descanso Curto e não pode receber esta magia novamente até terminar um Descanso Longo."
+    )
+    else -> this
+}
+
+private fun alphabeticalAuditBatch7to9(edition: String): List<LibrarySpell> {
+    if (edition != "5e") return emptyList()
+    val source = "Player's Handbook (2014), resumo mecânico em português"
+    return listOf(
+        LibrarySpell(
+            id = "5e-forca-fantasmagorica",
+            name = "Força Fantasmagórica",
+            englishName = "Phantasmal Force",
+            level = 2,
+            school = "Ilusão",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S, M (um pouco de lã)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bardo, Feiticeiro, Mago",
+            description = "Você implanta uma ilusão na mente de uma criatura, criando uma experiência que apenas ela percebe.",
+            source = source,
+            areaOfEffect = "Fenômeno ilusório de até um cubo de 3 m de lado, percebido apenas pelo alvo.",
+            damageOrHealing = "1d6 de dano psíquico por turno do conjurador se o alvo estiver dentro da ilusão ou a até 1,5 m dela.",
+            savingThrow = "Inteligência; sucesso: evita o efeito.",
+            mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Inteligência. Em falha, você cria na mente dela um objeto, criatura ou outro fenômeno ilusório que não exceda um cubo de 3 m de lado. A ilusão é perceptível apenas pelo alvo e inclui som, temperatura e outros estímulos. O alvo acredita que ela é real e racionaliza resultados ilógicos da interação. Se a ilusão representar um perigo, no início de cada um dos seus turnos ela pode causar 1d6 de dano psíquico ao alvo se ele estiver dentro dela ou a até 1,5 m dela; o alvo percebe o dano como um tipo apropriado à ilusão. O alvo pode usar sua ação para examinar a ilusão com um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, reconhece a ilusão e a magia termina."
+        ),
+        LibrarySpell(
+            id = "5e-palavra-de-poder-curar",
+            name = "Palavra de Poder: Curar",
+            englishName = "Power Word Heal",
+            level = 9,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V",
+            duration = "Instantânea",
+            classes = "Bardo, Clérigo",
+            description = "Uma palavra de poder restaura instantaneamente a vitalidade de uma criatura.",
+            source = source,
+            areaOfEffect = "Uma criatura visível no alcance.",
+            damageOrHealing = "O alvo recupera todos os seus Pontos de Vida.",
+            mechanics = "Uma onda de energia curativa envolve uma criatura que você possa ver no alcance. O alvo recupera todos os seus Pontos de Vida. Se estiver Enfeitiçado, Amedrontado, Paralisado, Envenenado ou Atordoado, a condição termina. Se estiver Caído, pode usar sua Reação para se levantar."
+        )
+    )
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -5149,13 +5609,14 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextSpellBatch24(edition) +
                     nextSpellBatch25(edition) +
                     nextSpellBatch26(edition) +
+                    alphabeticalAuditBatch7to9(edition) +
                     alphabeticAuditBatch4(edition) +
                     playerHandbook2024SpellBatch(edition) +
                     ddbDrops2026SpellBatch(edition) +
                     worldOfWarcraftSpellBatch(edition) +
                     auditedCoreSpellAdditions(edition)
 
-            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withAlphabeticalSpellBatch7Rules2026().withAlphabeticalSpellBatch8Rules2026().withAlphabeticalSpellBatch9Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
                 .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
