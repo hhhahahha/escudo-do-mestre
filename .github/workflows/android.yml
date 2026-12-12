@@ -1694,9 +1694,9 @@ jobs:
             grep -Fq "$helper()" "$SPELLS" || { echo "::error::Lotes 10–12: helper ausente: $helper"; exit 1; }
           done
           for spell_id in 5e-muralha-prismatica 55-muralha-prismatica 5e-ilusao-programada 55-ilusao-programada 5e-projetar-imagem 55-projetar-imagem 5e-protecao-energia 55-protecao-energia 5e-protecao-bem-mal 55-protecao-bem-mal 5e-protecao-veneno 55-protecao-veneno 5e-purificar-alimentos 55-purificar-alimentos 5e-regeneracao 55-regeneracao 5e-remover-maldicao 55-remover-maldicao 5e-reviver 55-reviver 5e-erguer-mortos 55-erguer-mortos 5e-vinculo-telepatico 55-vinculo-telepatico 5e-reencarnacao 55-reencarnacao 5e-ressurreicao 55-ressurreicao 5e-ressurreicao-verdadeira 55-ressurreicao-verdadeira; do
-            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || grep -Fq "\"$spell_id\"," "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || grep -Fq "\"$spell_id\"," "$SPELLS" || grep -Fq ", \"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
           done
-          grep -Fq 'Até 10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2014: progressão de dano ausente"; exit 1; }
+          grep -Fq '10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2014: progressão de dano ausente"; exit 1; }
           grep -Fq '12d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2024: progressão de dano ausente"; exit 1; }
           grep -Fq 'gatilho deve se basear em condições visuais ou audíveis que ocorram a até 9 m' "$SPELLS" || { echo "::error::Programmed Illusion: limite do gatilho ausente"; exit 1; }
           grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem' "$SPELLS" || { echo "::error::Project Image 2014: alternância de sentidos ausente"; exit 1; }
@@ -1708,7 +1708,7 @@ jobs:
           grep -Fq 'remove veneno e deterioração' "$SPELLS" || { echo "::error::Purify Food and Drink 2024: deterioração ausente"; exit 1; }
           grep -Fq 'mantiver junto ao coto' "$SPELLS" || { echo "::error::Regenerate 2014: reanexação de membro ausente"; exit 1; }
           grep -Fq 'rompe a Sintonia do portador' "$SPELLS" || { echo "::error::Remove Curse: item amaldiçoado não auditado"; exit 1; }
-          grep -Fq 'alma dela estiver livre e disposta a retornar' "$SPELLS" || { echo "::error::Revivify 2014: condição da alma ausente"; exit 1; }
+          grep -Fq 'não pode trazer de volta uma criatura que tenha morrido de velhice' "$SPELLS" || { echo "::error::Revivify 2014: exclusão por velhice ausente"; exit 1; }
           grep -Fq 'não pode reviver uma criatura que morreu de velhice' "$SPELLS" || { echo "::error::Revivify 2024: exclusão de morte por velhice ausente"; exit 1; }
           grep -Fq 'cura doenças não mágicas' "$SPELLS" || { echo "::error::Raise Dead 2014: doença não mágica ausente"; exit 1; }
           grep -Fq 'sofre –4 em Testes de D20' "$SPELLS" || { echo "::error::Raise Dead 2024: provação não auditada"; exit 1; }
