@@ -264,7 +264,7 @@ if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
 fi
 # Aplicar somente as notas incrementais ainda ausentes no projeto-base.
 # A nota v1.68 é mantida porque continua sendo uma dependência ativa do overlay.
-for version in 68 {74..99}; do
+for version in 68 {71..99}; do
   note="$OVERLAY_DIR/release-notes-v1.${version}.txt"
   marker="EDM2.0 v1.${version}"
   if [ ! -s "$note" ]; then
