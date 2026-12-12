@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 12 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.10 / versionCode 111 (CI da branch de auditoria pendente)  
+**Versão candidata:** EDM2.0 v2.11 / versionCode 112 (CI da branch de auditoria pendente)  
 **Último build confirmado na main:** workflow #1315, concluído com sucesso; artefatos identificados incorretamente como v2.08 apesar do código v2.09.  
 **Branch da atualização atual:** `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Atualização atual:** lote alfabético 5; validar CI e confirmar os nomes dos artefatos v2.10 antes de marcar como concluído.
+**Atualização atual:** lote alfabético 6; validar CI e confirmar os nomes dos artefatos v2.11 antes de marcar como concluído.
 
 A auditoria detalhada está em [SPELL_AUDIT.md](SPELL_AUDIT.md).
 
@@ -1628,3 +1628,15 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar CI Android completa da branch: auditoria estática, compilação, assinatura, verificação e empacotamento.
 - [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
 - [ ] Prosseguir com a sequência alfabética após Move Earth e manter abertas as auditorias de suplementos e reimpressões EEPC/XGE.
+
+## Auditoria mecânica — lote alfabético 6
+
+- [x] Indetectável 2014/2024: alvos, dimensões e componentes.
+- [x] Aura Mágica de Nystul 2014/2024: Aura Falsa, Máscara e diferenças de alvo.
+- [x] Esfera Congelante de Otiluke 2014/2024: água, contenção, globo e progressão.
+- [x] Esfera Resiliente de Otiluke 2014/2024: barreira, imunidades, movimento, escola, classes e Concentração.
+- [x] Dança Irresistível de Otto 2014/2024: teste inicial e encerramento separados.
+- [x] Assertions de regressão e nota v2.11 / versionCode 112.
+- [ ] CI Android completa, assinatura e empacotamento.
+- [ ] Testes de pesquisa, filtros e detalhes em dispositivo/emulador.
+- [ ] Prosseguir para o próximo lote alfabético e manter a auditoria de suplementos/reimpressões aberta.
