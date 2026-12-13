@@ -1,5 +1,14 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.23 — traduções e sugestões no reconhecimento de magias (13 de dezembro de 2026)
+
+- Ampliado o reconhecimento de nomes alternativos em português usados nas notas, mapeando-os para a ficha correta da biblioteca por identidade em inglês.
+- Incluídos aliases para Acelerar, Contrafeitiço, Gravidade Reversa, Onda de Pulso, Dolina Gravitacional, Amarrar Essência, Dádiva da Presteza, Bolso no Pulso e outros títulos equivalentes.
+- O cabeçalho “Truques (à vontade)” passa a ativar o reconhecimento de truques, além dos cabeçalhos de círculo.
+- Marcação azul continua reservada a correspondências exatas. Marcações amarelas agora são tocáveis e apresentam somente a melhor sugestão calculada, sem lista de alternativas.
+- A sugestão amarela só substitui o texto após confirmação explícita. A conversão em lote continua limitada a nomes reconhecidos com exatidão.
+- Candidata Android: versionCode 124 / versionName 2.23. CI e teste em dispositivo pendentes.
+
 ## EDM2.0 v2.22 — reconhecimento automático de magias nas notas (13 de dezembro de 2026)
 
 - O editor identifica títulos de magias nas linhas de listas e compara com os catálogos de D&D 5.5e e D&D 5e, priorizando 5.5e em caso de duplicidade.
