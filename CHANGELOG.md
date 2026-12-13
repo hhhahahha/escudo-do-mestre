@@ -1,5 +1,14 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.24 — desempenho e estabilidade de fichas extensas (13 de dezembro de 2026)
+
+- O catálogo e o índice de magias são carregados em segundo plano e reaproveitados entre notas, evitando reconstruir as duas edições a cada abertura.
+- A detecção do texto é executada em executor de segundo plano com debounce; mudanças rápidas e editores fechados invalidam callbacks obsoletos.
+- Sugestões aproximadas para nomes amarelos agora são calculadas somente ao tocar na linha, não para cada item durante a abertura da ficha.
+- Caixinhas de magia sem imagem evitam StaticLayout e reutilizam TextPaint, pincéis e geometria durante a renderização.
+- Caches de miniaturas reduzidos e resolução máxima de imagem limitada a 1440px para diminuir o consumo de memória ao abrir a imagem de uma nota com muito conteúdo.
+- Candidata Android: versionCode 125 / versionName 2.24. CI e teste funcional em aparelho ainda pendentes.
+
 ## EDM2.0 v2.23 — traduções e sugestões no reconhecimento de magias (13 de dezembro de 2026)
 
 - Ampliado o reconhecimento de nomes alternativos em português usados nas notas, mapeando-os para a ficha correta da biblioteca por identidade em inglês.
