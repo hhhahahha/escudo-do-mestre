@@ -4,8 +4,19 @@
 **Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
 **CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 inclui o cotejo EEPC/XGE completo (43/43) e aguarda CI própria.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
+**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.21, biblioteca + rolagens rápidas), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
+
+
+## Biblioteca EEPC/XGE — estado final do cotejo de reimpressões
+
+- [x] Concluir a comparação dos 43 pares EEPC/XGE, mantendo 86 registros independentes (43 por livro).
+- [x] Preservar as correções da errata EEPC v1.5 (2017) em Faca de Gelo, Imolação, Investidura da Pedra e Pirotecnia.
+- [x] Manter as diferenças de classe de Onda de Maré e Redemoinho: EEPC impresso Druida/Mago; XGE Druida/Feiticeiro/Mago.
+- [x] Corrigir o mapa de classes para incluir Mago em Transmutar Rocha, além de Druida.
+- [x] Adicionar assertions para os 43 pares, as listas XGE e as duas diferenças de classes EEPC/XGE.
+- [ ] Confirmar CI Android v2.21 completa e conferir os dois artefatos versionados.
+- [ ] Testar instalação, biblioteca, pesquisa e filtros em dispositivo/emulador.
 
 ## Correções das rolagens rápidas — v2.20
 
@@ -15,9 +26,9 @@
 - [x] Adicionar histórico persistente por nota no cabeçalho e ação explícita Limpar com confirmação.
 - [x] Criar Configurações → Rolagens rápidas com quatro controles independentes.
 - [x] Integrar as mudanças no overlay e atualizar a versão para v2.20 / versionCode 121.
-- [x] Atualizar as verificações estáticas do workflow para a nova ligação do toque e versão.
-- [x] Confirmar auditoria, compilação Gradle, assinatura, verificação e empacotamento na CI v2.20 (#1530).
-- [ ] Confirmar em nova CI que os dois artefatos publicados usam o rótulo v2.20.
+- [x] Atualizar as verificações estáticas do workflow para a nova ligação do toque, versão e padrões iniciais desativados das quatro opções de rolagem.
+- [x] Confirmar auditoria, compilação Gradle, assinatura, verificação e empacotamento na CI v2.20 (#1532 e #1536).
+- [x] Confirmar os artefatos `EDM2.0-APK-v2.20` e `EDM2.0-PROJETO-FONTE-v2.20`.
 - [ ] Testar o toque, os bônus, as quatro configurações e o histórico em dispositivo ou emulador.
 
 ## Gaveta de rolagem configurável — v2.19
