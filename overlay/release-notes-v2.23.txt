@@ -1,0 +1,12 @@
+EDM2.0 v2.23
+
+Reconhecimento de magias em notas:
+- Acrescentados aliases PT-BR para os títulos usados pelo usuário e associados a cada registro pela identidade canônica em inglês: Acelerar (Haste/Celeridade), Contrafeitiço (Counterspell/Contramagia), Gravidade Reversa (Reverse Gravity/Inverter Gravidade), Onda de Pulso (Pulse Wave/Onda Pulsante), Dolina Gravitacional (Gravity Sinkhole/Sumidouro Gravitacional), Amarrar Essência (Tether Essence/Vínculo Essencial), Dádiva da Presteza (Gift of Alacrity/Dádiva da Alacridade), Bolso no Pulso (Wristpocket/Bolso Dimensional), Teletransporte, Imobilizar Monstro e Muralha de Força.
+- O cabeçalho “Truques (à vontade)” também ativa o reconhecimento de magias.
+- Correspondências exatas recebem sublinhado azul. Itens incertos recebem sublinhado amarelo e passam a responder ao toque.
+- Ao tocar em um item amarelo, o editor mostra apenas a melhor sugestão calculada, sem lista de alternativas. O texto só é substituído quando o usuário confirma “Usar sugestão”.
+- A seleção múltipla continua convertendo apenas magias reconhecidas por correspondência exata.
+- Nenhuma conversão automática de sugestões incertas; os modelos de fichas e caixas existentes são reutilizados.
+
+Versão Android candidata: versionCode 124 / versionName 2.23.
+CI pendente; teste funcional e visual em dispositivo físico/emulador pendente.
