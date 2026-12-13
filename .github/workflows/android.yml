@@ -1805,17 +1805,17 @@ jobs:
           for spell_id in supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-maelstrom supp-xge-magicstone supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-moldearth supp-xge-primordialward supp-xge-pyrotechnics; do
             grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 5–6: registro XGE ausente: $spell_id"; exit 1; }
           done
-          # A errata EEPC corrige as diferenças da primeira impressão, por isso estes clones não podem ser reescritos com o texto antigo.
+          # EEPC v1.5 Errata (2017): as fichas ativas usam texto corrigido, não as variantes da primeira impressão.
           for corrected_id in supp-xge-iceknife supp-xge-immolation supp-xge-investitureofstone supp-xge-pyrotechnics; do
             if grep -Fq "\"$corrected_id\" -> eepc.copy(" "$SPELLS"; then
-              echo "::error::EEPC corrigido por errata não deve recuperar texto da primeira impressão: $corrected_id"
+              echo "::error::EEPC corrigido por errata não pode recuperar a primeira impressão: $corrected_id"
               exit 1
             fi
           done
-          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Imolação EEPC corrigida deve usar os valores da errata"; exit 1; }
-          grep -Fq 'ataques não mágicos' "$SPELLS" || { echo "::error::Investidura da Pedra corrigida deve usar ataques não mágicos"; exit 1; }
-          grep -Fq 'Escolha uma chama não mágica visível' "$SPELLS" || { echo "::error::Pirotecnia corrigida deve manter a restrição de chama não mágica"; exit 1; }
-          grep -Fq 'O alvo e cada criatura a até 1,5 m dele' "$SPELLS" || { echo "::error::Faca de Gelo corrigida deve usar o alvo como centro da área"; exit 1; }
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Imolação corrigida: valores 8d6/4d6 ausentes"; exit 1; }
+          grep -Fq 'ataques não mágicos' "$SPELLS" || { echo "::error::Investidura da Pedra corrigida: redação ausente"; exit 1; }
+          grep -Fq 'Escolha uma chama não mágica visível' "$SPELLS" || { echo "::error::Pirotecnia corrigida: restrição de chama não mágica ausente"; exit 1; }
+          grep -Fq 'O alvo e cada criatura a até 1,5 m dele' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: área centrada no alvo ausente"; exit 1; }
 
           # Todas as opções de rolagem rápida começam desligadas em instalações sem preferência salva.
           for preference in quick_roll_buttons_enabled note_inline_rolls_enabled spell_box_damage_rolls_enabled note_damage_bonus_enabled; do
