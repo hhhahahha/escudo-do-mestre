@@ -1760,3 +1760,11 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar CI Android completa da v2.15: compilação, assinatura, verificação e artefatos.
 - [ ] Testar visualmente o seletor, a seleção/troca, a persistência após fechar/reabrir e a compatibilidade com caixinhas antigas em dispositivo/emulador.
 
+
+## Correção de empacotamento — EDM2.0 v2.20
+
+- [x] Corrigir os nomes do APK e do ZIP de projeto-fonte no workflow: ambos devem ser identificados como v2.20, em correspondência com versionName 2.20 e versionCode 121.
+- [x] Atualizar PROJECT_STATUS.md para registrar o resultado real da CI #1529 e explicar a divergência dos nomes dos artefatos.
+- [ ] Confirmar nova CI Android após esta correção, verificando auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Confirmar que os artefatos publicados levam os nomes EDM2.0-APK-v2.20 e EDM2.0-PROJETO-FONTE-v2.20.
+- [ ] Testar rolagens nas notas, hit-testing, bônus N.DANO, exclusão de d20, histórico persistente e controles independentes em dispositivo/emulador.
