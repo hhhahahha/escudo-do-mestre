@@ -1,12 +1,23 @@
 # Quadro de continuidade
 
 **Revisado em:** 13 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.23 / versionCode 124 (CI pendente; teste em dispositivo pendente)  
+**Versão candidata:** EDM2.0 v2.24 / versionCode 125 (CI pendente; teste em dispositivo pendente)  
 **CI:** v2.21 validada no workflow #1562. A v2.22 foi aprovada no workflow #1571; a v2.23 está em nova validação e o teste funcional em dispositivo permanece pendente.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.23, biblioteca + rolagens rápidas + reconhecimento de magias), ambas abertas e ainda não integradas à main.  
+**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.24, desempenho de fichas extensas + memória), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
 
+
+## Desempenho de fichas extensas — v2.24
+
+- [x] Carregar catálogos e índice de reconhecimento de magias em segundo plano.
+- [x] Reutilizar os catálogos e o índice entre fichas, invalidando-os quando magias personalizadas mudarem.
+- [x] Executar a varredura de texto com debounce em thread de trabalho e descartar resultados antigos.
+- [x] Calcular sugestões aproximadas amarelas somente ao tocar na linha correspondente.
+- [x] Evitar StaticLayout e alocações repetidas nas caixinhas de magia sem imagem.
+- [x] Reduzir cache de bitmaps e limitar a decodificação de imagens a 1440px para reduzir pressão de memória.
+- [ ] Confirmar auditoria estática, compilação Gradle, APK assinado e empacotamento na CI v2.24.
+- [ ] Testar em dispositivo uma ficha extensa com várias magias/caixinhas, rolagem, toque em sugestões e abertura/fechamento de imagem.
 
 ## Reconhecimento e sugestões de magias nas notas — v2.23
 
