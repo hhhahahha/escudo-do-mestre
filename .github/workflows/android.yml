@@ -1809,6 +1809,14 @@ jobs:
           grep -Fq 'ataques não mágicos' "$SPELLS" || { echo "::error::Investidura da Pedra XGE: redação não encontrada"; exit 1; }
           grep -Fq 'armas não mágicas' "$SPELLS" || { echo "::error::Investidura da Pedra EEPC: redação não encontrada"; exit 1; }
 
+          # EEPC/XGE cotejo individual — lote 6 (pares 26 a 30).
+          for spell_id in supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-moldearth supp-xge-primordialward supp-xge-pyrotechnics; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lote EEPC/XGE 6: registro XGE ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '"supp-xge-pyrotechnics" -> eepc.copy(' "$SPELLS" || { echo "::error::Lote EEPC/XGE 6: variante EEPC de Pirotecnia ausente"; exit 1; }
+          grep -Fq 'areaOfEffect = eepc.areaOfEffect?.replace("Chama não mágica", "Chama")' "$SPELLS" || { echo "::error::Pirotecnia EEPC: alvo não pode ficar restrito a chama não mágica"; exit 1; }
+          grep -Fq 'mechanics = eepc.mechanics?.replace("chama não mágica", "chama")' "$SPELLS" || { echo "::error::Pirotecnia EEPC: redação mecânica não corrigida"; exit 1; }
+
           # Todas as opções de rolagem rápida começam desligadas em instalações sem preferência salva.
           for preference in quick_roll_buttons_enabled note_inline_rolls_enabled spell_box_damage_rolls_enabled note_damage_bonus_enabled; do
             expected_default="getBoolean(\"$preference\", false)"
