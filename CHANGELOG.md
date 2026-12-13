@@ -1,6 +1,14 @@
 # Histórico de versões documentado
 
-## EDM2.0 v2.20 — rolagens rápidas nas notas (em validação)
+## EDM2.0 v2.21 — auditoria EEPC/XGE lote 5 (13 de dezembro de 2026)
+
+- Cotejados cinco pares (Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica) entre EEPC 2015 e XGE 2017.
+- Mantidas dez fichas independentes, cinco por publicação. Investidura da Pedra preserva a diferença: EEPC concede Resistência a dano de ataques com armas não mágicas; XGE usa a formulação mais ampla “ataques não mágicos”.
+- As outras quatro magias não apresentaram diferença mecânica no cotejo. O saldo documentado passa a 25/43 pares, com 18 restantes; o próximo é Aperto Terrestre de Maximilian.
+- Acrescentadas assertions de CI para os cinco registros e para a redação específica de Investidura da Pedra.
+- Candidata Android: versionCode 122 / versionName 2.21. CI Android e teste em dispositivo permanecem pendentes.
+
+## EDM2.0 v2.20 — rolagens rápidas nas notas (CI aprovada)
 
 - Corrige a detecção de toque em expressões de dados, exigindo que o toque atinja os caracteres da expressão.
 - Adiciona o atalho N.DANO para configurar bônus de dados nas rolagens do texto da nota, separado do dano das caixas de magia.
@@ -8,7 +16,7 @@
 - Adiciona histórico persistente por nota, com limpeza manual e confirmação.
 - Reúne quatro controles independentes em Configurações → Rolagens rápidas.
 - As quatro opções (botões extras, rolagens dentro da nota, dano das caixas de magia e dano extra nas notas) começam desativadas em instalações sem escolha salva; cada usuário pode ativar somente as que deseja. Preferências já escolhidas são preservadas.
-- Execução #1532: auditoria estática, compilação, assinatura, verificação e empacotamento aprovados; os artefatos APK e projeto-fonte foram publicados com rótulos v2.20.
+- Execução #1532 corrigiu os nomes dos artefatos e #1536 confirmou CI, padrões iniciais desativados e os rótulos v2.20 corretos.
 - Versão candidata: versionCode 121 / versionName 2.20. Testes físicos/funcionais em dispositivo ainda pendentes.
 
 ## EDM2.0 v2.00 — atualização da biblioteca de magias (11 de dezembro de 2026)
