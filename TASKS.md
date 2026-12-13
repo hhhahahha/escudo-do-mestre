@@ -1,8 +1,8 @@
 # Quadro de continuidade
 
-**Revisado em:** 12 de dezembro de 2026  
+**Revisado em:** 13 de dezembro de 2026  
 **Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
-**CI:** v2.19 validada nos workflows #1510 e #1511. A execução #1530 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento; foi detectado que o artefato do projeto-fonte ainda recebeu o rótulo v2.19. Correção aplicada ao nome do upload nesta branch; nova CI pendente.  
+**CI:** v2.19 validada nos workflows #1510 e #1511. A execução #1532 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura, verificação e empacotamento; os dois artefatos estão publicados com os rótulos v2.20.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -1762,12 +1762,17 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Testar visualmente o seletor, a seleção/troca, a persistência após fechar/reabrir e a compatibilidade com caixinhas antigas em dispositivo/emulador.
 
 
+## Preferências de rolagem rápida — padrão inicial
+
+- [x] Desativar por padrão os botões extras, as rolagens dentro da nota, as rolagens de dano das caixas de magia e o dano extra nas notas.
+- [x] Preservar escolhas já salvas pelo usuário; o padrão `false` só vale quando a preferência ainda não existe.
+- [x] Adicionar assertions no workflow para impedir que qualquer uma das quatro opções volte a iniciar ativada.
+- [ ] Testar a ativação e desativação individual das quatro opções em dispositivo ou emulador.
+
 ## Correção de empacotamento — EDM2.0 v2.20
 
 - [x] Gerar o APK e o ZIP do projeto-fonte com nomes de arquivo internos correspondentes à v2.20.
 - [x] Corrigir o rótulo do artefato APK para `EDM2.0-APK-v2.20`.
 - [x] Corrigir o rótulo do upload do projeto-fonte para `EDM2.0-PROJETO-FONTE-v2.20` após detectar a divergência na execução #1530.
-- [x] Atualizar PROJECT_STATUS.md e TASKS.md com o resultado observado na CI #1530.
-- [ ] Confirmar nova CI Android após a correção do rótulo do projeto-fonte.
-- [ ] Confirmar que os artefatos publicados levam os nomes EDM2.0-APK-v2.20 e EDM2.0-PROJETO-FONTE-v2.20.
-- [ ] Testar rolagens nas notas, hit-testing, bônus N.DANO, exclusão de d20, histórico persistente e controles independentes em dispositivo/emulador.
+- [x] Confirmar na CI #1532 auditoria, compilação, assinatura, verificação, empacotamento e os dois nomes dos artefatos.
+- [ ] Testar rolagens nas notas, hit-testing, bônus N.DANO, exclusão de d20, histórico persistente e ativação/desativação das quatro opções em dispositivo ou emulador.
