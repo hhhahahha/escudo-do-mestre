@@ -4795,13 +4795,12 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
     val eepcEntries = xgeEntries
         .filterNot { it.id == "supp-xge-abidalzimshorridwilting" }
         .map { spell ->
-            val eepc = spell.copy(
+            // Use errata oficial do EEPC: a ficha ativa reflete o texto corrigido, não a primeira impressão de 2015.
+            // As divergências da primeira impressão ficam registradas em SPELL_AUDIT.md.
+            spell.copy(
                 id = spell.id.replaceFirst("supp-xge-", "supp-eepc-"),
                 source = "Elemental Evil Player's Companion (EEPC)"
             )
-            // Use a errata oficial do EEPC: a ficha ativa reflete o texto corrigido, não a primeira impressão de 2015.
-            // Divergências da primeira impressão (Ice Knife, Immolation, Investiture of Stone e Pyrotechnics) ficam documentadas em SPELL_AUDIT.md.
-            else -> eepc
         }
     // Abi-Dalzim already has an explicit EEPC declaration and source-specific review above.
     return normalizedXge + eepcEntries
