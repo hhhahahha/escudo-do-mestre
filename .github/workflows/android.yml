@@ -1865,6 +1865,35 @@ jobs:
           grep -Fq 'if (tappedSpell != null)' "$MAIN" || { echo "::error::Toque em marcações amarelas não está ligado ao diálogo"; exit 1; }
           grep -Fq '"Possível magia encontrada"' "$MAIN" || { echo "::error::Diálogo da melhor sugestão não está visível"; exit 1; }
           grep -Fq '"Usar sugestão"' "$MAIN" || { echo "::error::Ação de aceitar sugestão amarela ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-editor-performance-v224.py.zlib.b64" || { echo "::error::Helper de desempenho do editor v2.24 ausente"; exit 1; }
+          grep -Fq 'enhance-note-editor-performance-v224.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de desempenho não integrado ao overlay"; exit 1; }
+          grep -Fq 'private val noteSpellRecognitionExecutor' "$MAIN" || { echo "::error::Executor de reconhecimento em segundo plano ausente"; exit 1; }
+          grep -Fq 'fun scheduleSpellRecognition(catalogIndex: NoteSpellCatalogIndex)' "$MAIN" || { echo "::error::Agendamento debounce de reconhecimento ausente"; exit 1; }
+          grep -Fq 'postDelayed(work, if (catalogIndex.spellByNormalizedName.isEmpty()) 0L else 180L)' "$MAIN" || { echo "::error::Debounce para reconhecimento em segundo plano ausente"; exit 1; }
+          grep -Fq 'val loadedIndex = withContext(Dispatchers.Default)' "$MAIN" || { echo "::error::Catálogo de magias ainda é carregado na thread principal"; exit 1; }
+          grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache dos catálogos de magias ausente"; exit 1; }
+          grep -Fq 'private val spellCollectionCatalogCacheLock' "$SPELLS" || { echo "::error::Sincronização do cache de catálogos ausente"; exit 1; }
+          grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor de magias ainda carrega o catálogo na thread principal"; exit 1; }
+          grep -Fq 'private var singleLineTitle: String? = null' "$MAIN" || { echo "::error::Renderizador compacto para caixinhas sem imagem ausente"; exit 1; }
+          grep -Fq 'canvas.drawText(' "$MAIN" || { echo "::error::Desenho direto de títulos compactos ausente"; exit 1; }
+          grep -Fq 'private val cardBackgroundPaint' "$MAIN" || { echo "::error::Pincéis de caixinha não estão sendo reutilizados"; exit 1; }
+          python3 - "$MAIN" <<'PYSPELLPERF'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          detect_start = source.index("private fun detectNoteSpellMentions(")
+          detect_end = source.index("private val noteSpellRecognitionExecutor", detect_start)
+          detector = source[detect_start:detect_end]
+          if "findBestNoteSpellSuggestion" in detector:
+              raise SystemExit("Sugestões fuzzy não podem ser calculadas durante a abertura/indexação da nota.")
+          touch_start = source.index("fun findSpellMentionAtTouch(")
+          touch_end = source.index("fun startFloatingImageDrag(", touch_start)
+          if "findBestNoteSpellSuggestion" not in source[touch_start:touch_end]:
+              raise SystemExit("A sugestão única precisa ser calculada sob demanda no toque amarelo.")
+          if "val noteSpellCatalogs = remember" in source:
+              raise SystemExit("Os catálogos não podem ser construídos sincronamente durante a composição.")
+          print("Caminho de abertura da nota sem busca fuzzy; sugestão sob demanda validada.")
+          PYSPELLPERF
           grep -Fq 'NoteSpellUnderlineSpan(mention.isExactMatch)' "$MAIN" || { echo "::error::Cores azul/amarela não distinguem exato de sugestão"; exit 1; }
           grep -Fq 'it.spell != null && it.isExactMatch && it.start >= from' "$MAIN" || { echo "::error::Conversão em lote inclui apenas magias reconhecidas"; exit 1; }
 
@@ -1894,11 +1923,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 124' "$GRADLE" || {
+          grep -Fq 'versionCode = 125' "$GRADLE" || {
             echo "::error::versionCode 124 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.23"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.24"' "$GRADLE" || {
             echo "::error::versionName 2.23 nao encontrado."
             exit 1
           }
@@ -2053,7 +2082,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.23 concluida."
+          echo "Auditoria EDM2.0 v2.24 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2108,18 +2137,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.23.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.24.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.23
+          name: EDM2.0-APK-v2.24
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.23
-          path: EDM2.0-PROJETO-FONTE-v2.23.zip
+          name: EDM2.0-PROJETO-FONTE-v2.24
+          path: EDM2.0-PROJETO-FONTE-v2.24.zip
           if-no-files-found: error
