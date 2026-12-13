@@ -157,6 +157,43 @@ jobs:
             echo "::error::Faca de Gelo ainda contém a área da primeira impressão EEPC."
             exit 1
           fi
+
+          # EEPC/XGE cotejo individual — lote 7 (pares 31 a 35).
+          for spell_id in supp-xge-shapewater supp-xge-skywrite supp-xge-snillocssnowballswarm supp-xge-stormsphere supp-xge-thunderclap; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lote EEPC/XGE 7: registro XGE ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Lote EEPC/XGE 7: dados mecânicos verificados ausentes: $spell_id"; exit 1; }
+          done
+
+          # Comparar as listas oficiais das classes EEPC com o mapa XGE, sem adicionar classes de fontes posteriores.
+          python3 - "$SPELLS" <<'PYSPELLCLASSES'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          class_map = {}
+          pattern = re.compile(r'\s*"([^"]+)"\s+to librarySpellSlugSet\("([^"]*)"\)')
+          for line in source.splitlines():
+              match = pattern.search(line)
+              if match:
+                  class_name, slugs = match.groups()
+                  for slug in slugs.split():
+                      class_map.setdefault(slug, set()).add(class_name)
+
+          expected = {
+              "shapewater": {"Druida", "Feiticeiro", "Mago"},
+              "skywrite": {"Bardo", "Druida", "Mago"},
+              "snillocssnowballswarm": {"Feiticeiro", "Mago"},
+              "stormsphere": {"Feiticeiro", "Mago"},
+              "thunderclap": {"Bardo", "Druida", "Feiticeiro", "Bruxo", "Mago"},
+          }
+          for slug, classes in expected.items():
+              actual = class_map.get(slug, set())
+              if actual != classes:
+                  raise SystemExit(f"Classes EEPC/XGE incorretas para {slug}: esperadas {sorted(classes)}, recebidas {sorted(actual)}")
+          print("Listas de classes dos cinco pares EEPC/XGE do lote 7 validadas.")
+          PYSPELLCLASSES
+
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
           done
