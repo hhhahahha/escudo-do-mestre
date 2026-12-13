@@ -148,12 +148,15 @@ jobs:
           for spell_id in supp-xge-frostbite supp-xge-gust supp-xge-iceknife supp-xge-immolation supp-xge-investitureofflame; do
             grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Par EEPC/XGE ausente no lote 4: $spell_id"; exit 1; }
           done
-          grep -Fq 'damageOrHealing = "7d6 de fogo inicial; 3d6' "$SPELLS" || { echo "::error::Dano da versão EEPC de Imolação incorreto"; exit 1; }
-          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Dano da versão XGE de Imolação incorreto"; exit 1; }
-          grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS" || { echo "::error::Área da explosão de Faca de Gelo EEPC incorreta"; exit 1; }
-          grep -Fq 'a até 1,5 m dele' "$SPELLS" || { echo "::error::Redação XGE da área de Faca de Gelo ausente"; exit 1; }
-          grep -Fq 'S, M (uma gota de água ou pedaço de gelo)' "$SPELLS" || { echo "::error::Componente EEPC de Faca de Gelo ausente"; exit 1; }
-          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Componente XGE de Faca de Gelo ausente"; exit 1; }
+          # As fichas EEPC ativas usam a errata oficial v1.5 (2017), não os valores da primeira impressão.
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Imolação corrigida: danos 8d6/4d6 ausentes"; exit 1; }
+          grep -Fq 'Se o dano desta magia matar o alvo' "$SPELLS" || { echo "::error::Imolação corrigida: gatilho de cinzas ausente"; exit 1; }
+          grep -Fq 'O alvo e cada criatura a até 1,5 m dele fazem um teste de resistência de Destreza' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: área centrada no alvo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: componente material ausente"; exit 1; }
+          if grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS"; then
+            echo "::error::Faca de Gelo ainda contém a área da primeira impressão EEPC."
+            exit 1
+          fi
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
           done
