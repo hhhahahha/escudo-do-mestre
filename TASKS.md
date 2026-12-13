@@ -1781,11 +1781,11 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 ## Auditoria EEPC/XGE — lote 5 (25/43) · EDM2.0 v2.21
 
 - [x] Cotejar Investidura do Gelo (EEPC/XGE): sem diferença mecânica identificada.
-- [x] Cotejar Investidura da Pedra: preservar EEPC “armas não mágicas” e XGE “ataques não mágicos”.
+- [x] Cotejar Investidura da Pedra: registrar a primeira impressão “armas não mágicas” e aplicar a errata v1.5 para “ataques não mágicos” na ficha EEPC ativa.
 - [x] Cotejar Investidura do Vento, Vórtice Aquático e Pedra Mágica: sem diferença mecânica identificada.
 - [x] Preservar os cinco pares como dez registros independentes, com fonte e identificadores próprios.
-- [x] Atualizar o helper EEPC/XGE para manter a redação da primeira publicação em Investidura da Pedra.
-- [x] Acrescentar assertions à CI para os cinco registros e para a diferença textual de Investidura da Pedra.
+- [x] Aplicar a errata EEPC v1.5 à ficha ativa de Investidura da Pedra; manter a redação da primeira impressão apenas no histórico.
+- [x] Acrescentar assertions à CI para os cinco registros e para exigir a ficha EEPC corrigida por errata.
 - [x] Documentar o cotejo e registrar progresso em 25/43, com 18 pares restantes.
 - [ ] Confirmar CI Android v2.21: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
 - [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
@@ -1796,11 +1796,11 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 ## Auditoria EEPC/XGE — lote 6 (30/43) · EDM2.0 v2.21
 
 - [x] Cotejar Aperto Terrestre de Maximilian, Meteoros Minúsculos de Melf, Moldar Terra e Proteção Primordial: sem diferença mecânica identificada entre os dois livros.
-- [x] Cotejar Pirotecnia: manter EEPC “área de chama visível” e XGE “chama não mágica”.
+- [x] Cotejar Pirotecnia: registrar a primeira impressão e aplicar a errata v1.5 para “chama não mágica” na ficha EEPC ativa.
 - [x] Preservar os cinco pares como dez registros independentes, com origem, identificadores, classes e componentes separados.
-- [x] Corrigir a geração do clone EEPC de Pirotecnia para remover apenas a restrição não mágica adicionada em XGE.
-- [x] Tornar null-safe a correção de Investidura da Pedra, evitando falha Kotlin no campo mecânico anulável.
-- [x] Acrescentar assertions de CI para os cinco registros e para a diferença de Pirotecnia.
+- [x] Aplicar a errata EEPC v1.5 à ficha ativa de Pirotecnia; o clone EEPC usa o mesmo texto corrigido de XGE.
+- [x] Remover overrides locais que mantinham diferenças da primeira impressão quando a errata oficial exige o texto corrigido.
+- [x] Acrescentar assertions de CI para os cinco registros e para exigir a ficha EEPC corrigida por errata.
 - [x] Documentar o cotejo e registrar progresso em 30/43, com 13 pares restantes.
 - [ ] Confirmar CI Android v2.21: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
 - [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
