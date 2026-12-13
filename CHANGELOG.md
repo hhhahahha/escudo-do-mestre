@@ -6,7 +6,7 @@
 - Mantidas 46 fichas independentes nos lotes 5 a 9, 23 por publicação, preservando os 40 registros dos lotes 1 a 4. A errata oficial EEPC v1.5 (2017) corrige Investidura da Pedra e Pirotecnia para as mesmas redações de XGE; o mesmo alinhamento por errata é aplicado a Faca de Gelo e Imolação.
 - As diferenças da primeira impressão de 2015 ficam documentadas no histórico, mas não são mantidas nas fichas ativas corrigidas. Foram preservadas duas diferenças de lista de classes: Onda de Maré e Redemoinho têm Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE. Os demais pares dos lotes 5 a 9 não apresentam diferença mecânica residual ou de classe. O conjunto de 43 reimpressões está cotejado; esta conclusão não fecha toda a auditoria de suplementos.
 - Acrescentadas assertions de CI para os 23 pares novos desta candidata, os textos EEPC corrigidos pela errata oficial v1.5, as listas de classes XGE e as diferenças de classe dos clones EEPC. Corrigido o mapa de classes de Transmutar Rocha para incluir Mago, além de Druida.
-- Candidata Android: versionCode 122 / versionName 2.21. CI Android e teste em dispositivo permanecem pendentes.
+- Candidata Android: versionCode 122 / versionName 2.21. Workflow #1562 concluiu com sucesso auditoria estática, compilação, assinatura, verificação e empacotamento; os dois artefatos v2.21 foram conferidos. Teste em dispositivo permanece pendente.
 
 ## EDM2.0 v2.20 — rolagens rápidas nas notas (CI aprovada)
 
