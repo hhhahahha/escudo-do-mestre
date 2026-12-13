@@ -4,11 +4,11 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
+**Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
 **Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — correções das rolagens rápidas v2.20](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.19 aprovada nos workflows #1510 e #1511. A execução v2.20 #1532 concluiu com sucesso auditoria estática, compilação Gradle, assinatura do APK, verificação da assinatura e empacotamento. Os dois artefatos foram conferidos: `EDM2.0-APK-v2.20` e `EDM2.0-PROJETO-FONTE-v2.20`. Teste físico/funcional em dispositivo ou emulador permanece pendente.
+**CI:** v2.20 aprovada no workflow #1536: auditoria estática, compilação Gradle, assinatura, verificação, empacotamento e ambos os artefatos v2.20 confirmados. A candidata v2.21 inclui o cotejo EEPC/XGE lote 5 (25/43) e aguarda CI própria.
 
-## Correções de rolagem e histórico — v2.20 (em validação)
+## Correções de rolagem e histórico — v2.20 (CI aprovada)
 
 A PR #42 acrescenta as seguintes alterações ao editor de notas:
 
@@ -19,6 +19,14 @@ A PR #42 acrescenta as seguintes alterações ao editor de notas:
 - **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas. Todas começam desativadas quando ainda não há preferência salva; cada pessoa pode ativar somente as que deseja.
 
 **Estado de validação:** a execução #1532 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os dois artefatos foram confirmados com rótulos v2.20. A auditoria da CI também exige que as quatro opções de rolagem usem `false` como padrão nas duas leituras de preferências. Teste em dispositivo físico/emulador permanece pendente.
+
+
+
+## Atualização da biblioteca — cotejo EEPC/XGE lote 5 (v2.21)
+
+O lote 5 revisa cinco pares entre *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*: Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica. Os cinco registros de cada livro permanecem separados. Foi confirmada uma diferença textual com efeito de escopo em Investidura da Pedra: EEPC especifica armas não mágicas; XGE especifica ataques não mágicos. As outras quatro magias não apresentaram diferença mecânica no cotejo. O progresso acumulado passa a **25/43 pares**, restando **18**; o próximo é Aperto Terrestre de Maximilian.
+
+A candidata Android v2.21 / versionCode 122 inclui essa correção, a atualização de SPELL_AUDIT.md e assertions para impedir que a diferença entre as fichas EEPC e XGE desapareça. A CI v2.21 ainda precisa confirmar auditoria estática, compilação, assinatura, empacotamento e os dois artefatos. Teste físico em dispositivo/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
