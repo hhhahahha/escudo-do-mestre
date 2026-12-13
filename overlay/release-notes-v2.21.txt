@@ -1,11 +1,14 @@
 EDM2.0 v2.21
 
-Auditoria da biblioteca — EEPC/XGE, lote 5 (25/43 pares):
+Auditoria da biblioteca — EEPC/XGE, lotes 5 e 6 (30/43 pares):
 - Cotejadas Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica entre EEPC 2015 e XGE 2017.
 - Preservados os dez registros, cinco por livro.
 - Corrigida a cópia EEPC de Investidura da Pedra para manter a expressão “armas não mágicas”; a ficha XGE mantém “ataques não mágicos”.
 - As outras quatro magias não apresentaram diferença mecânica no cotejo.
-- SPELL_AUDIT.md registra 25/43 pares examinados e 18 restantes; o próximo é Aperto Terrestre de Maximilian.
+- No lote 6, cotejadas também Aperto Terrestre de Maximilian, Meteoros Minúsculos de Melf, Moldar Terra, Proteção Primordial e Pirotecnia.
+- Pirotecnia preserva a diferença de alvo: EEPC aceita uma área de chama visível; XGE exige chama não mágica.
+- Os outros quatro pares do lote 6 não apresentaram diferença mecânica.
+- SPELL_AUDIT.md registra 30/43 pares examinados e 13 restantes; o próximo é Moldar Água.
 - Assertions de CI adicionadas para os cinco registros e para a diferença de Investidura da Pedra.
 
 Versão Android: versionCode 122 / versionName 2.21.
