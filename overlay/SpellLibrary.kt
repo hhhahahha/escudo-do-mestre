@@ -4810,6 +4810,10 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
                     savingThrow = "Destreza; sucesso inicial reduz o dano à metade e evita as chamas; sucesso no teste ao fim do turno encerra a magia",
                     mechanics = "Uma criatura visível faz um teste de resistência de Destreza. Em falha, sofre 7d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m; em sucesso, sofre metade do dano e não começa a queimar. No fim de cada turno do alvo em chamas, ele repete o teste: em falha, sofre 3d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia reduzir o alvo a 0 PV, ele é transformado em cinzas."
                 )
+                // EEPC (2015) especifica armas não mágicas; XGE usa ataques não mágicos.
+                "supp-xge-investitureofstone" -> eepc.copy(
+                    mechanics = eepc.mechanics.replace("ataques não mágicos", "armas não mágicas")
+                )
                 else -> eepc
             }
         }
