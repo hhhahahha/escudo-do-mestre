@@ -24,9 +24,9 @@ A PR #42 acrescenta as seguintes alterações ao editor de notas:
 
 ## Atualização da biblioteca — cotejo EEPC/XGE lote 5 (v2.21)
 
-O lote 5 revisa cinco pares entre *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*: Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica. Os cinco registros de cada livro permanecem separados. Foi confirmada uma diferença textual com efeito de escopo em Investidura da Pedra: EEPC especifica armas não mágicas; XGE especifica ataques não mágicos. As outras quatro magias não apresentaram diferença mecânica no cotejo. O progresso acumulado passa a **25/43 pares**, restando **18**; o próximo é Aperto Terrestre de Maximilian.
+Os lotes 5 e 6 revisam dez pares entre *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*: Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático, Pedra Mágica, Aperto Terrestre de Maximilian, Meteoros Minúsculos de Melf, Moldar Terra, Proteção Primordial e Pirotecnia. Os dez registros de cada livro permanecem separados. Foram preservadas duas diferenças com efeito de escopo: Investidura da Pedra (EEPC: armas não mágicas; XGE: ataques não mágicos) e Pirotecnia (EEPC: área de chama visível; XGE: chama não mágica). As outras oito magias não apresentaram diferença mecânica no cotejo. O progresso acumulado passa a **30/43 pares**, restando **13**; o próximo é Moldar Água.
 
-A candidata Android v2.21 / versionCode 122 inclui essa correção, a atualização de SPELL_AUDIT.md e assertions para impedir que a diferença entre as fichas EEPC e XGE desapareça. A CI v2.21 ainda precisa confirmar auditoria estática, compilação, assinatura, empacotamento e os dois artefatos. Teste físico em dispositivo/emulador permanece pendente.
+A candidata Android v2.21 / versionCode 122 inclui as correções, a atualização de SPELL_AUDIT.md e assertions para impedir que as diferenças entre as fichas EEPC e XGE desapareçam. A CI v2.21 ainda precisa confirmar auditoria estática, compilação, assinatura, empacotamento e os dois artefatos. Teste físico em dispositivo/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
