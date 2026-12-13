@@ -203,19 +203,6 @@ PYNOTESPELL
 
 python3 "$OVERLAY_DIR/enhance-collected-spell-notes.py" "$MAIN"
 
-# Reconhecer magias escritas nas notas e permitir convertê-las em caixinhas.
-python3 - "$OVERLAY_DIR/enhance-note-spell-recognition.py.zlib.b64" "$MAIN" <<'PYSPELLRECOG'
-from pathlib import Path
-import base64
-import sys
-import zlib
-
-payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
-script_name = "enhance-note-spell-recognition.py"
-sys.argv = [script_name, sys.argv[2]]
-namespace = {"__name__": "__main__", "__file__": script_name}
-exec(compile(payload, script_name, "exec"), namespace)
-PYSPELLRECOG
 
 # Atalhos de rolagem rápida no editor (helper comprimido para manter o overlay leve).
 python3 - "$OVERLAY_DIR/enhance-note-roll-controls.py.zlib.b64" "$MAIN" <<'PYROLL'
@@ -338,6 +325,20 @@ path.write_text(source, encoding="utf-8")
 print("As quatro preferências de rolagem agora começam desativadas; escolhas salvas foram preservadas.")
 PYROLLDEFAULTS
 
+
+# Reconhecer magias escritas nas notas e permitir convertê-las em caixinhas.
+python3 - "$OVERLAY_DIR/enhance-note-spell-recognition.py.zlib.b64" "$MAIN" <<'PYSPELLRECOG'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "enhance-note-spell-recognition.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYSPELLRECOG
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
