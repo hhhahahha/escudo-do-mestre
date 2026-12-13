@@ -1830,6 +1830,24 @@ jobs:
           grep -Fq 'layout.getBoundingBox(index).contains(tapOffset)' "$MAIN" || { echo "::error::Validação de toque sobre os caracteres ausente"; exit 1; }
           grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
           grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-recognition.py.zlib.b64" || { echo "::error::Helper de reconhecimento de magias ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-recognition.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Reconhecimento automático não está integrado ao overlay"; exit 1; }
+          grep -Fq 'private data class NoteSpellMention(' "$MAIN" || { echo "::error::Modelo de menções de magia ausente"; exit 1; }
+          grep -Fq 'private data class NoteSpellCatalogIndex(' "$MAIN" || { echo "::error::Índice dos catálogos de magia ausente"; exit 1; }
+          grep -Fq 'private class NoteSpellUnderlineSpan(' "$MAIN" || { echo "::error::Sublinhado de reconhecimento ausente"; exit 1; }
+          grep -Fq 'private fun detectNoteSpellMentions(' "$MAIN" || { echo "::error::Detector de magias nas notas ausente"; exit 1; }
+          grep -Fq 'fun findSpellMentionAtTouch(' "$MAIN" || { echo "::error::Toque individual em magia reconhecida ausente"; exit 1; }
+          grep -Fq 'customSelectionActionModeCallback' "$MAIN" || { echo "::error::Ação no menu de seleção múltipla ausente"; exit 1; }
+          grep -Fq 'onConvertSelectedSpells' "$MAIN" || { echo "::error::Conversão em lote não está conectada"; exit 1; }
+          grep -Fq 'Criar ${selected.size} caixinhas' "$MAIN" || { echo "::error::Rótulo para converter várias magias ausente"; exit 1; }
+          grep -Fq 'pendingNoteSpellMention?.let' "$MAIN" || { echo "::error::Confirmação de criação individual ausente"; exit 1; }
+          grep -Fq 'val noteSpellCatalogIndex' "$MAIN" || { echo "::error::Índice de reconhecimento não está preparado no editor"; exit 1; }
+          grep -Fq '"5.5e" to loadSpellCollectionCatalog(context, "5.5e")' "$MAIN" || { echo "::error::Prioridade do catálogo 5.5e ausente"; exit 1; }
+          grep -Fq '"5e" to loadSpellCollectionCatalog(context, "5e")' "$MAIN" || { echo "::error::Fallback do catálogo 5e ausente"; exit 1; }
+          grep -Fq 'android.graphics.Color.rgb(74, 157, 255)' "$MAIN" || { echo "::error::Sinalização azul de magia reconhecida ausente"; exit 1; }
+          grep -Fq 'android.graphics.Color.rgb(235, 181, 55)' "$MAIN" || { echo "::error::Sinalização amarela de magia não reconhecida ausente"; exit 1; }
+          grep -Fq 'if (insideSpellCircle && bullet != null)' "$MAIN" || { echo "::error::Detecção amarela de itens incertos em listas de círculos ausente"; exit 1; }
+
           grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
           grep -Fq 'EDM_NOTE_ROLL_SHORTCUTS_V219' "$MAIN" || { echo "::error::Gaveta v2.19 ausente"; exit 1; }
           grep -Fq 'private data class CustomNoteRollShortcut' "$MAIN" || { echo "::error::Modelo dos botões personalizados ausente"; exit 1; }
@@ -1854,11 +1872,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 122' "$GRADLE" || {
+          grep -Fq 'versionCode = 123' "$GRADLE" || {
             echo "::error::versionCode 122 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.21"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.22"' "$GRADLE" || {
             echo "::error::versionName 2.21 nao encontrado."
             exit 1
           }
@@ -2013,7 +2031,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.20 concluida."
+          echo "Auditoria EDM2.0 v2.22 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2068,18 +2086,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.21.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.22.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.21
+          name: EDM2.0-APK-v2.22
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.21
-          path: EDM2.0-PROJETO-FONTE-v2.21.zip
+          name: EDM2.0-PROJETO-FONTE-v2.22
+          path: EDM2.0-PROJETO-FONTE-v2.22.zip
           if-no-files-found: error
