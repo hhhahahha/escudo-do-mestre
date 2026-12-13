@@ -1,5 +1,13 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.22 — reconhecimento automático de magias nas notas (13 de dezembro de 2026)
+
+- O editor identifica títulos de magias nas linhas de listas e compara com os catálogos de D&D 5.5e e D&D 5e, priorizando 5.5e em caso de duplicidade.
+- Correspondências recebem sublinhado azul e podem ser convertidas, mediante confirmação, em uma caixinha completa no local do nome.
+- Itens não reconhecidos em listas sob cabeçalhos de círculo recebem sublinhado amarelo; eles não são incluídos na conversão automática.
+- A seleção de várias magias reconhecidas adiciona a ação “Criar N caixinhas” ao menu de seleção do Android e converte cada magia em uma caixinha individual.
+- A implementação reutiliza os modelos LibrarySpell e NoteBox e o renderizador de caixinhas existente. A candidata usa versionCode 123 / versionName 2.22; CI e teste em dispositivo ainda pendentes.
+
 ## EDM2.0 v2.21 — auditoria EEPC/XGE lotes 5 a 9 (13 de dezembro de 2026)
 
 - Cotejados 23 pares (cinco em cada um dos lotes 5, 6, 7 e 8; três no lote 9) entre EEPC 2015 e XGE 2017, completando 43/43 no conjunto geral.
