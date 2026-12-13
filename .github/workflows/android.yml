@@ -1842,8 +1842,8 @@ jobs:
           grep -Fq 'Criar ${selected.size} caixinhas' "$MAIN" || { echo "::error::Rótulo para converter várias magias ausente"; exit 1; }
           grep -Fq 'pendingNoteSpellMention?.let' "$MAIN" || { echo "::error::Confirmação de criação individual ausente"; exit 1; }
           grep -Fq 'val noteSpellCatalogIndex' "$MAIN" || { echo "::error::Índice de reconhecimento não está preparado no editor"; exit 1; }
-          grep -Fq '"5.5e" to loadSpellCollectionCatalog(context, "5.5e")' "$MAIN" || { echo "::error::Prioridade do catálogo 5.5e ausente"; exit 1; }
-          grep -Fq '"5e" to loadSpellCollectionCatalog(context, "5e")' "$MAIN" || { echo "::error::Fallback do catálogo 5e ausente"; exit 1; }
+          grep -Fq 'val spells55e = loadSpellCollectionCatalog(appContext, "5.5e")' "$MAIN" || { echo "::error::Carregamento assíncrono do catálogo 5.5e ausente"; exit 1; }
+          grep -Fq 'val spells5e = loadSpellCollectionCatalog(appContext, "5e")' "$MAIN" || { echo "::error::Carregamento assíncrono do catálogo 5e ausente"; exit 1; }
           grep -Fq 'android.graphics.Color.rgb(74, 157, 255)' "$MAIN" || { echo "::error::Sinalização azul de magia reconhecida ausente"; exit 1; }
           grep -Fq 'android.graphics.Color.rgb(235, 181, 55)' "$MAIN" || { echo "::error::Sinalização amarela de magia não reconhecida ausente"; exit 1; }
           grep -Fq 'if (insideSpellCircle && bullet != null)' "$MAIN" || { echo "::error::Detecção amarela de itens incertos em listas de círculos ausente"; exit 1; }
