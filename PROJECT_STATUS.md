@@ -4,9 +4,18 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata:** EDM2.0 v2.23 / versionCode 124 (CI pendente; teste em dispositivo pendente)  
-**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca, rolagens rápidas + reconhecimento de magias v2.23](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.22 aprovada no workflow #1571, incluindo auditoria estática, compilação Gradle, APK assinado, verificação e empacotamento. A v2.23 foi enviada para nova validação automatizada; teste funcional em dispositivo permanece pendente.
+**Versão candidata:** EDM2.0 v2.24 / versionCode 125 (CI pendente; teste em dispositivo pendente)  
+**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — otimização de fichas extensas e memória v2.24](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
+**CI:** v2.22 aprovada no workflow #1571, incluindo auditoria estática, compilação Gradle, APK assinado, verificação e empacotamento. A v2.23 foi aprovada no workflow #1577, incluindo auditoria, compilação, assinatura, verificação e empacotamento. A v2.24 foi enviada para validação automatizada; teste funcional em dispositivo permanece pendente.
+
+## Desempenho de fichas extensas — v2.24 (CI pendente)
+
+- O catálogo e o índice de magias são carregados fora da thread principal e reutilizados entre notas enquanto os dados das edições permanecerem iguais.
+- O reconhecimento completo do texto é adiado e executado em executor de segundo plano com debounce; callbacks obsoletos são descartados se o texto mudar ou o editor fechar.
+- A busca aproximada que escolhe a melhor sugestão amarela só acontece quando o usuário toca naquela linha. A abertura da nota não compara cada linha desconhecida com o catálogo inteiro.
+- Caixinhas de magia sem imagem desenham o título diretamente em uma linha, sem criar StaticLayout; pincéis, TextPaint e retângulos são reutilizados.
+- Os caches de miniaturas foram reduzidos e a decodificação de imagens é limitada a 1440px, diminuindo o pico de memória ao abrir a imagem de uma ficha grande.
+- Candidata v2.24 / versionCode 125. CI e teste real em dispositivo ainda pendentes.
 
 ## Reconhecimento de magias nas notas — v2.23 (CI pendente)
 
