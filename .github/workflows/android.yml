@@ -1801,6 +1801,21 @@ jobs:
             exit 1
           }
 
+          # Todas as opções de rolagem rápida começam desligadas em instalações sem preferência salva.
+          for preference in quick_roll_buttons_enabled note_inline_rolls_enabled spell_box_damage_rolls_enabled note_damage_bonus_enabled; do
+            expected_default="getBoolean(\\"$preference\\", false)"
+            expected_active="getBoolean(\\"$preference\\", true)"
+            default_count=$(grep -Fc "$expected_default" "$MAIN" || true)
+            if [ "$default_count" -ne 2 ]; then
+              echo "::error::A preferência $preference precisa ter duas leituras com padrão false; encontradas $default_count."
+              exit 1
+            fi
+            if grep -Fq "$expected_active" "$MAIN"; then
+              echo "::error::A preferência $preference ainda possui padrão true."
+              exit 1
+            fi
+          done
+
           # Rolagem direta a partir de expressoes dentro do texto da nota.
           grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
           grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
