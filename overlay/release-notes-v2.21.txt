@@ -30,4 +30,4 @@ Lote 9 — pares 41 a 43:
 - Vento Protetor, Esfera Aquática e Redemoinho foram cotejados entre EEPC e XGE.
 - Redemoinho tem Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE; a diferença está aplicada às duas fichas separadas.
 - Vento Protetor e Esfera Aquática mantêm regras e listas de classes equivalentes.
-- Os 43/43 pares EEPC/XGE foram cotejados, mantendo 86 IDs independentes. Isso encerra somente o cotejo dessas reimpressões, não a auditoria integral de todos os suplementos.
+- Os 43/43 pares EEPC/XGE foram cotejados, mantendo 86 IDs independentes. A CI protege as listas de classes e as diferenças EEPC/XGE. Isso encerra somente o cotejo dessas reimpressões, não a auditoria integral de todos os suplementos.
