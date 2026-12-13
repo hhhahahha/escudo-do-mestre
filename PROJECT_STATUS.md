@@ -4,18 +4,19 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata:** EDM2.0 v2.22 / versionCode 123 (CI em validação; teste em dispositivo pendente)  
-**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca, rolagens rápidas + reconhecimento de magias v2.22](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.21 aprovada no workflow #1562. A v2.22 foi enviada para validação automatizada, incluindo auditoria estática, compilação Gradle, assinatura, verificação e empacotamento. O teste funcional em dispositivo permanece pendente.
+**Versão candidata:** EDM2.0 v2.23 / versionCode 124 (CI pendente; teste em dispositivo pendente)  
+**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca, rolagens rápidas + reconhecimento de magias v2.23](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
+**CI:** v2.22 aprovada no workflow #1571, incluindo auditoria estática, compilação Gradle, APK assinado, verificação e empacotamento. A v2.23 foi enviada para nova validação automatizada; teste funcional em dispositivo permanece pendente.
 
-## Reconhecimento automático de magias nas notas — v2.22 (em validação)
+## Reconhecimento de magias nas notas — v2.23 (CI pendente)
 
-- O editor consulta os catálogos 5.5e e 5e, priorizando 5.5e quando há títulos repetidos.
-- Magias encontradas recebem sublinhado azul; tocar nelas oferece criar uma caixinha completa no próprio lugar do nome.
-- Itens não identificados dentro de listas sob cabeçalhos de círculo recebem sublinhado amarelo e nunca são convertidos sem reconhecimento.
-- A seleção de várias linhas apresenta a ação “Criar N caixinhas”, convertendo somente as magias reconhecidas em caixinhas individuais.
-- A ficha reaproveita os modelos existentes LibrarySpell e NoteBox; nenhuma lista de candidatos é exibida.
-- A compilação/CI da v2.22 e a confirmação visual em dispositivo ainda precisam ser concluídas.
+- O índice reconhece traduções alternativas presentes nas notas, incluindo Acelerar/Celeridade, Contrafeitiço/Contramagia, Gravidade Reversa/Inverter Gravidade, Onda de Pulso/Onda Pulsante, Dolina/Sumidouro Gravitacional, Amarrar/Vínculo Essencial, Dádiva da Presteza/Alacridade e Bolso no Pulso/Bolso Dimensional.
+- A lista de magias também reconhece o cabeçalho “Truques (à vontade)”.
+- Correspondências exatas ficam azuis. Itens incertos ficam amarelos e, ao tocar, mostram somente a melhor sugestão calculada, sem lista de alternativas.
+- O usuário precisa confirmar “Usar sugestão” antes da conversão; sugestões amarelas não entram na conversão em lote.
+- A conversão em lote continua limitada às correspondências exatas selecionadas.
+- Reutiliza os dados e as caixinhas existentes, mantendo o texto da nota até a confirmação explícita.
+- Candidata v2.23 / versionCode 124; CI e teste visual em dispositivo ainda pendentes.
 
 ## Correções de rolagem e histórico — v2.20 (CI aprovada)
 
