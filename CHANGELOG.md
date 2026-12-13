@@ -7,7 +7,9 @@
 - Permite excluir rolagens com d20 do bônus de dano das notas.
 - Adiciona histórico persistente por nota, com limpeza manual e confirmação.
 - Reúne quatro controles independentes em Configurações → Rolagens rápidas.
-- Versão candidata: versionCode 121 / versionName 2.20. CI e testes em dispositivo ainda em validação.
+- As quatro opções (botões extras, rolagens dentro da nota, dano das caixas de magia e dano extra nas notas) começam desativadas em instalações sem escolha salva; cada usuário pode ativar somente as que deseja. Preferências já escolhidas são preservadas.
+- Execução #1532: auditoria estática, compilação, assinatura, verificação e empacotamento aprovados; os artefatos APK e projeto-fonte foram publicados com rótulos v2.20.
+- Versão candidata: versionCode 121 / versionName 2.20. Testes físicos/funcionais em dispositivo ainda pendentes.
 
 ## EDM2.0 v2.00 — atualização da biblioteca de magias (11 de dezembro de 2026)
 
