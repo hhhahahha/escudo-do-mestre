@@ -3,7 +3,7 @@
 **Data da atualização mais recente:** 13 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
 **Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
-**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21 inclui os lotes EEPC/XGE 5 a 7 (35/43) e aguarda CI própria no head atualizado da PR #42.  
+**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21 inclui os lotes EEPC/XGE 5 a 9 (43/43) e aguarda CI própria no head atualizado da PR #42.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
 **Nota de leitura:** as seções 1–8 apresentam o estado técnico atual. As seções seguintes preservam o histórico dos lotes editoriais e os estados de validação registrados em cada data; pendências antigas nesses relatos não substituem o estado atual da CI nem significam que a biblioteca esteja atualmente com duplicatas de ID.
@@ -2864,3 +2864,51 @@ Nenhuma diferença mecânica, de classe, componente, tempo, alcance, duração o
 **Progresso do cotejo individual:** **35/43 pares examinados; 8 pares restantes.** O próximo lote começa por Onda de Maré (*Tidal Wave*), seguido de Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água. Este lote não encerra a auditoria geral dos suplementos.
 
 **Fontes do lote:** [EEPC — listas de magias, páginas 12–14](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=12); [EEPC — descrições, página 22](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=22); [Moldar Água — D&D Beyond](https://www.dndbeyond.com/spells/2397-shape-water); [Escrita Celeste — D&D Beyond](https://www.dndbeyond.com/spells/2398-skywrite); [Enxame de Bolas de Neve de Snilloc — D&D Beyond](https://www.dndbeyond.com/spells/2399-snillocs-snowball-swarm); [Esfera Tempestuosa — D&D Beyond](https://www.dndbeyond.com/spells/2400-storm-sphere); [Estouro Trovejante — D&D Beyond](https://www.dndbeyond.com/spells/2401-thunderclap).
+
+
+## Cotejo individual EEPC/XGE — lote 8 (40 de 43)
+
+**Escopo:** pares 36 a 40, em sequência alfabética, comparados entre *Elemental Evil Player's Companion* (EEPC, 2015) e *Xanathar's Guide to Everything* (XGE, 2017). As cinco fichas de cada publicação permanecem separadas.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-tidalwave` | `supp-xge-tidalwave` | **Regras equivalentes; diferença de lista de classes.** Ambas são magias de 3º círculo de Conjuração, Ação, alcance 120 pés, V/S/M (uma gota de água) e duração instantânea. Uma onda ocupa até 30 pés de comprimento, 10 pés de largura e 10 pés de altura. Cada criatura na área faz teste de Destreza; falha causa 4d8 contundente e Caído, sucesso causa metade e não derruba. Depois, a água se espalha e apaga chamas desprotegidas na área e a até 30 pés dela. **EEPC impresso:** Druida e Mago. **XGE:** Druida, Feiticeiro e Mago. O clone EEPC remove Feiticeiro; XGE mantém a lista ampliada. |
+| `supp-eepc-transmuterock` | `supp-xge-transmuterock` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 5º círculo de Transmutação, Ação, alcance 120 pés, V/S/M (argila e água) e duração até ser dissipada. Afetam pedra ou lama não mágicas em um cubo de até 40 pés. Pedra em Lama transforma o volume em lama que custa 4 pés de movimento por pé percorrido; criaturas no chão, que entrem pela primeira vez no turno ou terminem o turno na área fazem teste de Força para evitar ficar Contidas. Se conjurada no teto, a lama cai e causa 4d8 contundente (metade em sucesso) com teste de Destreza. Lama em Pedra transforma lama/areia movediça de até 10 pés de profundidade em pedra macia; teste de Destreza evita ficar Contido, e a rocha pode ser quebrada por teste de Força CD 20 ou dano à rocha (CA 15, 25 PV, imune a veneno e psíquico). Classes: Druida e Mago. |
+| `supp-eepc-vitriolicsphere` | `supp-xge-vitriolicsphere` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 4º círculo de Evocação, Ação, alcance 150 pés, V/S/M (uma gota de bile de lesma gigante) e duração instantânea. A esfera explode em raio de 20 pés; teste de Destreza, falha causa 10d4 ácido e mais 5d4 no fim do próximo turno, sucesso causa metade do dano inicial e nenhum dano posterior. O dano inicial aumenta em 2d4 por nível do espaço acima do 4º. Classes: Feiticeiro e Mago. |
+| `supp-eepc-wallofsand` | `supp-xge-wallofsand` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 3º círculo de Evocação, Ação, alcance 90 pés, V/S/M (um punhado de areia) e Concentração de até 10 minutos. Criam muralha de areia de até 30 pés de comprimento, 10 pés de altura e 10 pés de espessura. A muralha bloqueia linha de visão, mas não movimento; criaturas dentro ficam Cegas e gastam 3 pés de deslocamento para cada pé percorrido. Classe: Mago. |
+| `supp-eepc-wallofwater` | `supp-xge-wallofwater` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 3º círculo de Evocação, Ação, alcance 60 pés, V/S/M (uma gota de água) e Concentração de até 10 minutos. Criam uma parede de até 30 pés de comprimento, 10 pés de altura e 1 pé de espessura, ou um anel de até 20 pés de diâmetro e 20 pés de altura. O espaço é terreno difícil; ataques com armas à distância que atravessem a parede têm Desvantagem; dano de fogo que a atravesse é reduzido à metade; dano de frio congela seções de pelo menos 5 pés quadrados, cada uma com CA 5 e 15 PV. Classes: Druida, Feiticeiro e Mago. |
+
+### Classes e integridade dos registros
+
+- **Onda de Maré:** EEPC impresso lista Druida e Mago; XGE inclui Druida, Feiticeiro e Mago. Essa diferença está implementada somente no clone EEPC.
+- **Transmutar Rocha:** Druida e Mago.
+- **Esfera Vitriólica:** Feiticeiro e Mago.
+- **Muralha de Areia:** Mago.
+- **Muralha de Água:** Druida, Feiticeiro e Mago.
+- Os cinco pares mantêm dez IDs independentes. A disponibilidade posterior de Artífice em algumas fontes digitais não foi misturada às listas impressas EEPC/XGE.
+
+**Progresso do cotejo individual:** **40/43 pares examinados; 3 pares restantes.** O próximo lote contém Vento Protetor (*Warding Wind*), Esfera Aquática (*Watery Sphere*) e Redemoinho (*Whirlwind*).
+
+**Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Onda de Maré — D&D Beyond](https://www.dndbeyond.com/spells/2402-tidal-wave); [Transmutar Rocha — D&D Beyond](https://www.dndbeyond.com/spells/2403-transmute-rock); [Esfera Vitriólica — D&D Beyond](https://www.dndbeyond.com/spells/2404-vitriolic-sphere); [Muralha de Areia — D&D Beyond](https://www.dndbeyond.com/spells/2405-wall-of-sand); [Muralha de Água — D&D Beyond](https://www.dndbeyond.com/spells/2406-wall-of-water).
+
+
+## Cotejo individual EEPC/XGE — lote 9 (43 de 43)
+
+**Escopo:** três últimos pares da lista de 43 reimpressões. As fichas EEPC e XGE permanecem separadas, com IDs e fontes próprios.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-wardingwind` | `supp-xge-wardingwind` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 2º círculo de Evocação, Ação, alcance Pessoal (emanação de 10 pés), V e Concentração de até 10 minutos. Um vento forte de aproximadamente 20 milhas por hora acompanha o conjurador: ensurdece criaturas na área, apaga chamas desprotegidas do tamanho de uma tocha ou menores, dispersa vapores/gases/névoa, torna a área terreno difícil para outras criaturas e impõe Desvantagem a ataques com armas à distância que atravessem o vento. Classes: Bardo, Druida, Feiticeiro e Mago. |
+| `supp-eepc-waterysphere` | `supp-xge-waterysphere` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 4º círculo de Conjuração, Ação, alcance 90 pés, V/S/M (uma gotícula de água) e Concentração de até 1 minuto. Criam uma esfera de água de 5 pés de raio que pode pairar até 10 pés do chão. Criaturas dentro fazem teste de Força; sucesso as ejeta para espaço desocupado, falha as deixa Contidas e submersas. A esfera comporta até quatro criaturas Médias ou menores ou uma Grande, pode ser movida até 30 pés como ação e, ao terminar, cai, apaga chamas comuns num raio de 30 pés, derruba as criaturas contidas e desaparece. Classes: Druida, Feiticeiro e Mago. |
+| `supp-eepc-whirlwind` | `supp-xge-whirlwind` | **Regras equivalentes; diferença de lista de classes.** Ambas são magias de 7º círculo de Evocação, Ação, alcance 300 pés, V/M (um pedaço de palha) e Concentração de até 1 minuto. Criam um cilindro de 10 pés de raio e 30 pés de altura, que pode ser movido até 30 pés pelo solo como ação. Criaturas fazem teste de Destreza na primeira vez por turno que entram ou quando o redemoinho entra no espaço; falha causa 10d6 contundente. Criaturas Grandes ou menores que falham também fazem teste de Força ou ficam Contidas, sobem 5 pés por turno e acompanham o redemoinho até a magia terminar; podem escapar com ação e teste de Força ou Destreza, sendo arremessadas 3d6 × 10 pés em direção aleatória. **EEPC impresso:** Druida e Mago. **XGE:** Druida, Feiticeiro e Mago. O clone EEPC remove Feiticeiro; XGE mantém a lista ampliada. |
+
+### Classes e integridade dos registros
+
+- **Vento Protetor:** Bardo, Druida, Feiticeiro e Mago em ambas as publicações.
+- **Esfera Aquática:** Druida, Feiticeiro e Mago em ambas as publicações.
+- **Redemoinho:** EEPC impresso lista Druida e Mago; XGE inclui Druida, Feiticeiro e Mago. Essa diferença está implementada somente no clone EEPC.
+- Os três pares mantêm seis IDs independentes. As listas EEPC não recebem Feiticeiro por herança automática do mapa de XGE.
+
+**Progresso do cotejo individual:** **43/43 pares examinados; auditoria de reimpressões EEPC/XGE concluída.** Foram preservados 86 registros (43 EEPC e 43 XGE), separados por fonte. Duas diferenças de lista de classe foram preservadas corretamente nos clones EEPC: Onda de Maré e Redemoinho. Esta conclusão cobre apenas o cotejo dessas 43 reimpressões e não declara concluída toda a auditoria de suplementos, variantes ou de D&D 5e/5.5e.
+
+**Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Vento Protetor — D&D Beyond](https://www.dndbeyond.com/spells/2407-warding-wind); [Esfera Aquática — D&D Beyond](https://www.dndbeyond.com/spells/2408-watery-sphere); [Redemoinho — D&D Beyond](https://www.dndbeyond.com/spells/2409-whirlwind); [Redemoinho — lista opcional XGE](https://5e.tools/spells/whirlwind-xge.html).
