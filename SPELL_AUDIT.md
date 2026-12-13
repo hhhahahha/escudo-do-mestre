@@ -3,7 +3,7 @@
 **Data da atualização mais recente:** 13 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
 **Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
-**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21, que inclui o lote EEPC/XGE 5, aguarda CI própria na PR #42.  
+**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21 inclui os lotes EEPC/XGE 5 a 7 (35/43) e aguarda CI própria no head atualizado da PR #42.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
 **Nota de leitura:** as seções 1–8 apresentam o estado técnico atual. As seções seguintes preservam o histórico dos lotes editoriais e os estados de validação registrados em cada data; pendências antigas nesses relatos não substituem o estado atual da CI nem significam que a biblioteca esteja atualmente com duplicatas de ID.
@@ -2835,3 +2835,32 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Progresso do cotejo individual:** 30/43 pares examinados; **13 pares restantes**. O próximo par em ordem alfabética é Moldar Água (*Shape Water*). A auditoria integral de suplementos permanece aberta.
 
 **Fontes do lote:** [EEPC — PDF oficial da Wizards (páginas 20–21)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=20); [Aperto Terrestre de Maximilian — D&D Beyond](https://www.dndbeyond.com/spells/2392-maximilians-earthen-grasp); [Meteoros Minúsculos de Melf — D&D Beyond](https://www.dndbeyond.com/spells/2393-melfs-minute-meteors); [Pirotecnia — D&D Beyond](https://www.dndbeyond.com/spells/2396-pyrotechnics).
+
+
+## Cotejo individual EEPC/XGE — lote 7 (35 de 43)
+
+**Escopo:** pares 31 a 35 em sequência alfabética, cotejados entre *Elemental Evil Player's Companion* (EEPC, 2015) e *Xanathar's Guide to Everything* (XGE, 2017). As cinco fichas de cada publicação permanecem independentes.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-shapewater` | `supp-xge-shapewater` | **Sem diferença mecânica identificada.** Ambas são truques de Transmutação, Ação, alcance 30 pés, S e duração instantânea ou até 1 hora. O conjurador escolhe água visível em cubo de 5 pés e pode mover/alterar seu fluxo até 5 pés sem causar dano; formar e animar figuras simples por 1 hora; alterar uniformemente a cor ou opacidade por 1 hora; ou congelá-la por 1 hora se não houver criaturas nela. No máximo dois efeitos não instantâneos podem ficar ativos, encerráveis com uma ação. |
+| `supp-eepc-skywrite` | `supp-xge-skywrite` | **Sem diferença mecânica identificada.** Ambas são magias de 2º círculo de Transmutação, conjuradas com Ação ou Ritual, alcance à Vista, V/S e Concentração de até 1 hora. Até dez palavras formam-se com nuvens em uma parte visível do céu e permanecem até a magia terminar; vento forte pode dispersá-las e encerrar o efeito. |
+| `supp-eepc-snillocssnowballswarm` | `supp-xge-snillocssnowballswarm` | **Sem diferença mecânica identificada.** Ambas são magias de 2º círculo de Evocação, Ação, alcance 90 pés, V/S/M (um pedaço de gelo ou pequena lasca de pedra branca) e duração instantânea. Uma esfera de 5 pés de raio explode em ponto escolhido; cada criatura faz teste de Destreza, sofrendo 3d6 de frio em falha ou metade em sucesso. Espaços de 3º círculo ou superior acrescentam 1d6 por nível acima do 2º. |
+| `supp-eepc-stormsphere` | `supp-xge-stormsphere` | **Sem diferença mecânica identificada.** Ambas são magias de 4º círculo de Evocação, Ação, alcance 150 pés, V/S e Concentração de até 1 minuto. Criam esfera de vento de 20 pés de raio e terreno difícil; criaturas que estejam nela quando surge ou terminem o turno nela fazem teste de Força, sofrendo 2d6 contundente em falha. Como Ação Bônus a cada turno, um raio ataca uma criatura a até 60 pés do centro; há Vantagem se o alvo estiver dentro da esfera e um acerto causa 4d6 elétrico. Criaturas a até 30 pés da esfera têm Desvantagem em testes de Sabedoria (Percepção) para ouvir. Espaços de 5º círculo ou superior aumentam cada dano em 1d6 por nível acima do 4º. |
+| `supp-eepc-thunderclap` | `supp-xge-thunderclap` | **Sem diferença mecânica identificada.** Ambas são truques de Evocação, Ação, alcance Pessoal (raio de 5 pés), S e duração instantânea. A explosão sonora é audível a até 100 pés; cada criatura a até 5 pés de você, exceto você, faz teste de Constituição e sofre 1d6 trovejante em falha. O dano aumenta em 1d6 nos níveis de personagem 5, 11 e 17. |
+
+### Classes, componentes e integridade dos registros
+
+As listas de classes foram comparadas com as listas impressas do EEPC e com a disponibilidade legada XGE. Os cinco pares mantêm as mesmas listas de classes:
+
+- **Moldar Água:** Druida, Feiticeiro e Mago; S.
+- **Escrita Celeste:** Bardo, Druida e Mago; V/S; Ritual.
+- **Enxame de Bolas de Neve de Snilloc:** Feiticeiro e Mago; V/S/M.
+- **Esfera Tempestuosa:** Feiticeiro e Mago; V/S.
+- **Estouro Trovejante:** Bardo, Druida, Feiticeiro, Bruxo e Mago; S.
+
+Nenhuma diferença mecânica, de classe, componente, tempo, alcance, duração ou progressão foi identificada nestes cinco pares. Os dez IDs permanecem separados por publicação; não foram adicionadas classes de listas posteriores (por exemplo, Artífice legado no catálogo atual do D&D Beyond) às listas impressas originais.
+
+**Progresso do cotejo individual:** **35/43 pares examinados; 8 pares restantes.** O próximo lote começa por Onda de Maré (*Tidal Wave*), seguido de Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água. Este lote não encerra a auditoria geral dos suplementos.
+
+**Fontes do lote:** [EEPC — listas de magias, páginas 12–14](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=12); [EEPC — descrições, página 22](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=22); [Moldar Água — D&D Beyond](https://www.dndbeyond.com/spells/2397-shape-water); [Escrita Celeste — D&D Beyond](https://www.dndbeyond.com/spells/2398-skywrite); [Enxame de Bolas de Neve de Snilloc — D&D Beyond](https://www.dndbeyond.com/spells/2399-snillocs-snowball-swarm); [Esfera Tempestuosa — D&D Beyond](https://www.dndbeyond.com/spells/2400-storm-sphere); [Estouro Trovejante — D&D Beyond](https://www.dndbeyond.com/spells/2401-thunderclap).
