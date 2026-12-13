@@ -1791,3 +1791,18 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
 - [ ] Prosseguir para o lote 6 a partir de Aperto Terrestre de Maximilian.
 - [ ] Testar a biblioteca atualizada em dispositivo/emulador.
+
+
+## Auditoria EEPC/XGE — lote 6 (30/43) · EDM2.0 v2.21
+
+- [x] Cotejar Aperto Terrestre de Maximilian, Meteoros Minúsculos de Melf, Moldar Terra e Proteção Primordial: sem diferença mecânica identificada entre os dois livros.
+- [x] Cotejar Pirotecnia: manter EEPC “área de chama visível” e XGE “chama não mágica”.
+- [x] Preservar os cinco pares como dez registros independentes, com origem, identificadores, classes e componentes separados.
+- [x] Corrigir a geração do clone EEPC de Pirotecnia para remover apenas a restrição não mágica adicionada em XGE.
+- [x] Tornar null-safe a correção de Investidura da Pedra, evitando falha Kotlin no campo mecânico anulável.
+- [x] Acrescentar assertions de CI para os cinco registros e para a diferença de Pirotecnia.
+- [x] Documentar o cotejo e registrar progresso em 30/43, com 13 pares restantes.
+- [ ] Confirmar CI Android v2.21: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
+- [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
+- [ ] Prosseguir para o lote 7 a partir de Moldar Água.
+- [ ] Testar a biblioteca atualizada em dispositivo/emulador.
