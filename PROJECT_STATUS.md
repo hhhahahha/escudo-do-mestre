@@ -4,9 +4,18 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata:** EDM2.0 v2.21 / versionCode 122 (CI aprovada; teste em dispositivo pendente)  
-**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca + rolagens rápidas v2.21](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.20 aprovada no workflow #1536. A v2.21 passou no workflow #1562: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento. Artefatos confirmados: `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`. O teste em dispositivo permanece pendente.
+**Versão candidata:** EDM2.0 v2.22 / versionCode 123 (CI em validação; teste em dispositivo pendente)  
+**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca, rolagens rápidas + reconhecimento de magias v2.22](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
+**CI:** v2.21 aprovada no workflow #1562. A v2.22 foi enviada para validação automatizada, incluindo auditoria estática, compilação Gradle, assinatura, verificação e empacotamento. O teste funcional em dispositivo permanece pendente.
+
+## Reconhecimento automático de magias nas notas — v2.22 (em validação)
+
+- O editor consulta os catálogos 5.5e e 5e, priorizando 5.5e quando há títulos repetidos.
+- Magias encontradas recebem sublinhado azul; tocar nelas oferece criar uma caixinha completa no próprio lugar do nome.
+- Itens não identificados dentro de listas sob cabeçalhos de círculo recebem sublinhado amarelo e nunca são convertidos sem reconhecimento.
+- A seleção de várias linhas apresenta a ação “Criar N caixinhas”, convertendo somente as magias reconhecidas em caixinhas individuais.
+- A ficha reaproveita os modelos existentes LibrarySpell e NoteBox; nenhuma lista de candidatos é exibida.
+- A compilação/CI da v2.22 e a confirmação visual em dispositivo ainda precisam ser concluídas.
 
 ## Correções de rolagem e histórico — v2.20 (CI aprovada)
 
