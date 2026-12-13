@@ -1847,6 +1847,27 @@ jobs:
           grep -Fq 'android.graphics.Color.rgb(74, 157, 255)' "$MAIN" || { echo "::error::Sinalização azul de magia reconhecida ausente"; exit 1; }
           grep -Fq 'android.graphics.Color.rgb(235, 181, 55)' "$MAIN" || { echo "::error::Sinalização amarela de magia não reconhecida ausente"; exit 1; }
           grep -Fq 'if (insideSpellCircle && bullet != null)' "$MAIN" || { echo "::error::Detecção amarela de itens incertos em listas de círculos ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-recognition-v223.py.zlib.b64" || { echo "::error::Enhancer de traduções/sugestões v2.23 ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-recognition-v223.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Enhancer v2.23 não foi integrado ao overlay"; exit 1; }
+          grep -Fq 'private val noteSpellTranslationAliases' "$MAIN" || { echo "::error::Mapa de aliases PT-BR ausente"; exit 1; }
+          grep -Fq '"acelerar" to "haste"' "$MAIN" || { echo "::error::Tradução alternativa de Acelerar ausente"; exit 1; }
+          grep -Fq '"contrafeitico" to "counterspell"' "$MAIN" || { echo "::error::Tradução alternativa de Contrafeitiço ausente"; exit 1; }
+          grep -Fq '"gravidadereversa" to "reversegravity"' "$MAIN" || { echo "::error::Tradução alternativa de Gravidade Reversa ausente"; exit 1; }
+          grep -Fq '"ondadepulso" to "pulsewave"' "$MAIN" || { echo "::error::Tradução alternativa de Onda de Pulso ausente"; exit 1; }
+          grep -Fq '"dolinagravitacional" to "gravitysinkhole"' "$MAIN" || { echo "::error::Tradução alternativa de Dolina Gravitacional ausente"; exit 1; }
+          grep -Fq '"amarraressencia" to "tetheressence"' "$MAIN" || { echo "::error::Tradução alternativa de Amarrar Essência ausente"; exit 1; }
+          grep -Fq '"dadivadapresteza" to "giftofalacrity"' "$MAIN" || { echo "::error::Tradução alternativa de Dádiva da Presteza ausente"; exit 1; }
+          grep -Fq '"bolsonopulso" to "wristpocket"' "$MAIN" || { echo "::error::Tradução alternativa de Bolso no Pulso ausente"; exit 1; }
+          grep -Fq 'private fun findBestNoteSpellSuggestion(' "$MAIN" || { echo "::error::Busca da sugestão única mais provável ausente"; exit 1; }
+          grep -Fq 'val isCantripHeading' "$MAIN" || { echo "::error::Cabeçalho Truques não é reconhecido como lista de magias"; exit 1; }
+          grep -Fq 'val isExactMatch: Boolean = spell != null' "$MAIN" || { echo "::error::Distinção entre correspondência exata e sugestão ausente"; exit 1; }
+          grep -Fq 'acceptSuggestion: Boolean = false' "$MAIN" || { echo "::error::Confirmação explícita para aceitar sugestão amarela ausente"; exit 1; }
+          grep -Fq 'if (tappedSpell != null)' "$MAIN" || { echo "::error::Toque em marcações amarelas não está ligado ao diálogo"; exit 1; }
+          grep -Fq '"Possível magia encontrada"' "$MAIN" || { echo "::error::Diálogo da melhor sugestão não está visível"; exit 1; }
+          grep -Fq '"Usar sugestão"' "$MAIN" || { echo "::error::Ação de aceitar sugestão amarela ausente"; exit 1; }
+          grep -Fq 'NoteSpellUnderlineSpan(mention.isExactMatch)' "$MAIN" || { echo "::error::Cores azul/amarela não distinguem exato de sugestão"; exit 1; }
+          grep -Fq 'it.spell != null && it.isExactMatch && it.start >= from' "$MAIN" || { echo "::error::Conversão em lote inclui apenas magias reconhecidas"; exit 1; }
+
           grep -Fq 'text.substring(contentStart, contentEnd) != "\uFFFC"' "$MAIN" || { echo "::error::Caixinhas inline estão sendo reconhecidas como itens desconhecidos"; exit 1; }
 
           grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
@@ -1873,11 +1894,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 123' "$GRADLE" || {
+          grep -Fq 'versionCode = 124' "$GRADLE" || {
             echo "::error::versionCode 122 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.22"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.23"' "$GRADLE" || {
             echo "::error::versionName 2.21 nao encontrado."
             exit 1
           }
@@ -2032,7 +2053,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.22 concluida."
+          echo "Auditoria EDM2.0 v2.23 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2087,18 +2108,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.22.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.23.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.22
+          name: EDM2.0-APK-v2.23
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.22
-          path: EDM2.0-PROJETO-FONTE-v2.22.zip
+          name: EDM2.0-PROJETO-FONTE-v2.23
+          path: EDM2.0-PROJETO-FONTE-v2.23.zip
           if-no-files-found: error
