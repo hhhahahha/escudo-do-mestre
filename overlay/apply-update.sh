@@ -297,6 +297,33 @@ path.write_text(source, encoding="utf-8")
 print("Ordem local corrigida: rollInlineDice vem antes de rollNoteDice.")
 PYROLLCOMPAT
 
+# Preferências de rolagem rápida começam desativadas em instalações sem escolha salva.
+# Não sobrescrever valores já escolhidos pelo usuário em versões anteriores.
+python3 - "$MAIN" <<'PYROLLDEFAULTS'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+preferences = (
+    "quick_roll_buttons_enabled",
+    "note_inline_rolls_enabled",
+    "spell_box_damage_rolls_enabled",
+    "note_damage_bonus_enabled",
+)
+for key in preferences:
+    enabled_default = f'getBoolean("{key}", true)'
+    disabled_default = f'getBoolean("{key}", false)'
+    count = source.count(enabled_default)
+    if count != 2:
+        raise SystemExit(f"Esperadas duas leituras do padrão ativo para {key}; encontradas {count}.")
+    source = source.replace(enabled_default, disabled_default)
+    if enabled_default in source or source.count(disabled_default) != 2:
+        raise SystemExit(f"Falha ao aplicar padrão desativado a {key}.")
+path.write_text(source, encoding="utf-8")
+print("As quatro preferências de rolagem agora começam desativadas; escolhas salvas foram preservadas.")
+PYROLLDEFAULTS
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
