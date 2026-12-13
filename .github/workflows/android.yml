@@ -1877,6 +1877,19 @@ jobs:
           grep -Fq 'private var singleLineTitle: String? = null' "$MAIN" || { echo "::error::Renderizador compacto para caixinhas sem imagem ausente"; exit 1; }
           grep -Fq 'canvas.drawText(' "$MAIN" || { echo "::error::Desenho direto de títulos compactos ausente"; exit 1; }
           grep -Fq 'private val cardBackgroundPaint' "$MAIN" || { echo "::error::Pincéis de caixinha não estão sendo reutilizados"; exit 1; }
+          grep -Fq 'private data class NoteSpellCatalogIndexCacheEntry' "$MAIN" || { echo "::error::Índice unificado das duas edições não está em cache"; exit 1; }
+          grep -Fq 'getCachedNoteSpellCatalogIndex(spells55e, spells5e)' "$MAIN" || { echo "::error::Cache do índice 5.5e/5e não está ligado ao editor"; exit 1; }
+          grep -Fq 'override fun onDetachedFromWindow()' "$MAIN" || { echo "::error::O editor não invalida reconhecimento antigo ao fechar a ficha"; exit 1; }
+          grep -Fq 'private var cachedTitlePaint: TextPaint? = null' "$MAIN" || { echo "::error::TextPaint das caixinhas não é reutilizado"; exit 1; }
+          grep -Fq 'private val reusableCardRect = RectF()' "$MAIN" || { echo "::error::Geometria das caixinhas ainda aloca retângulos por desenho"; exit 1; }
+          grep -Fq 'private val reusableThumbnailRect = RectF()' "$MAIN" || { echo "::error::Geometria das miniaturas ainda aloca retângulos por desenho"; exit 1; }
+          grep -Fq 'coerceIn(320, 1440)' "$MAIN" || { echo "::error::Decodificação de imagem ainda permite bitmap maior que 1440px"; exit 1; }
+          grep -Fq 'val maxKb = minOf(16 * 1024' "$MAIN" || { echo "::error::Cache de imagens não foi reduzido para aparelhos com pouca memória"; exit 1; }
+          if grep -Fq 'LruCache<String, Bitmap>(8 * 1024)' "$MAIN"; then
+            echo "::error::Cache de miniaturas ainda está com capacidade de 8MB."
+            exit 1
+          fi
+          grep -Fq 'private val noteSpellCircleHeadingRegex = Regex(' "$MAIN" || { echo "::error::Regex dos cabeçalhos precisa ser pré-compilada"; exit 1; }
           python3 - "$MAIN" <<'PYSPELLPERF'
           from pathlib import Path
           import sys
@@ -1924,11 +1937,11 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
           grep -Fq 'versionCode = 125' "$GRADLE" || {
-            echo "::error::versionCode 124 nao encontrado."
+            echo "::error::versionCode 125 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.24"' "$GRADLE" || {
-            echo "::error::versionName 2.23 nao encontrado."
+            echo "::error::versionName 2.24 nao encontrado."
             exit 1
           }
 
