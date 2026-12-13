@@ -2,7 +2,7 @@
 
 **Revisado em:** 13 de dezembro de 2026  
 **Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
-**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 acrescenta o cotejo EEPC/XGE lote 5 e aguarda CI própria.  
+**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 inclui o cotejo EEPC/XGE até 35/43 e aguarda CI própria.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -1805,4 +1805,17 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar CI Android v2.21: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
 - [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
 - [ ] Prosseguir para o lote 7 a partir de Moldar Água.
+- [ ] Testar a biblioteca atualizada em dispositivo/emulador.
+
+
+## Auditoria EEPC/XGE — lote 7 (35/43) · EDM2.0 v2.21
+
+- [x] Cotejar Moldar Água, Escrita Celeste, Enxame de Bolas de Neve de Snilloc, Esfera Tempestuosa e Estouro Trovejante.
+- [x] Comparar regras, classes, componentes, tempo, alcance, duração, dano e progressão: não foram identificadas diferenças mecânicas entre EEPC e XGE.
+- [x] Confirmar as listas impressas de classes do EEPC contra o mapa de classes XGE, sem incluir disponibilidade de fontes posteriores.
+- [x] Adicionar assertions de CI para os cinco pares e para as listas de classes.
+- [x] Documentar progresso em 35/43, com oito pares restantes.
+- [ ] Confirmar CI Android v2.21 no head atualizado: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
+- [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
+- [ ] Prosseguir para o lote 8: Onda de Maré, Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água.
 - [ ] Testar a biblioteca atualizada em dispositivo/emulador.
