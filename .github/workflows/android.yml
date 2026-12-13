@@ -1975,12 +1975,12 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.19.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.20.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.19
+          name: EDM2.0-APK-v2.20
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
@@ -1988,5 +1988,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: EDM2.0-PROJETO-FONTE-v2.19
-          path: EDM2.0-PROJETO-FONTE-v2.19.zip
+          path: EDM2.0-PROJETO-FONTE-v2.20.zip
           if-no-files-found: error
