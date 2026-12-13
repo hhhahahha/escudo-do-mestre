@@ -1792,14 +1792,22 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 121' "$GRADLE" || {
-            echo "::error::versionCode 121 nao encontrado."
+          grep -Fq 'versionCode = 122' "$GRADLE" || {
+            echo "::error::versionCode 122 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.20"' "$GRADLE" || {
-            echo "::error::versionName 2.20 nao encontrado."
+          grep -Fq 'versionName = "2.21"' "$GRADLE" || {
+            echo "::error::versionName 2.21 nao encontrado."
             exit 1
           }
+
+          # EEPC/XGE cotejo individual — lote 5 (pares 21 a 25).
+          for spell_id in supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-maelstrom supp-xge-magicstone; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lote EEPC/XGE 5: registro XGE ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '"supp-xge-investitureofstone" -> eepc.copy(' "$SPELLS" || { echo "::error::Lote EEPC/XGE 5: variante EEPC da Investidura da Pedra ausente"; exit 1; }
+          grep -Fq 'ataques não mágicos' "$SPELLS" || { echo "::error::Investidura da Pedra XGE: redação não encontrada"; exit 1; }
+          grep -Fq 'armas não mágicas' "$SPELLS" || { echo "::error::Investidura da Pedra EEPC: redação não encontrada"; exit 1; }
 
           # Todas as opções de rolagem rápida começam desligadas em instalações sem preferência salva.
           for preference in quick_roll_buttons_enabled note_inline_rolls_enabled spell_box_damage_rolls_enabled note_damage_bonus_enabled; do
@@ -1990,18 +1998,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.20.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.21.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.20
+          name: EDM2.0-APK-v2.21
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.20
-          path: EDM2.0-PROJETO-FONTE-v2.20.zip
+          name: EDM2.0-PROJETO-FONTE-v2.21
+          path: EDM2.0-PROJETO-FONTE-v2.21.zip
           if-no-files-found: error
