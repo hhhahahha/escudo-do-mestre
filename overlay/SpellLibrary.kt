@@ -4799,7 +4799,12 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
             // As divergências da primeira impressão ficam registradas em SPELL_AUDIT.md.
             spell.copy(
                 id = spell.id.replaceFirst("supp-xge-", "supp-eepc-"),
-                source = "Elemental Evil Player's Companion (EEPC)"
+                source = "Elemental Evil Player's Companion (EEPC)",
+                // XGE acrescenta Sorcerer a Tidal Wave e Whirlwind; a lista impressa do EEPC mantém Druid e Wizard.
+                classes = when (spell.id) {
+                    "supp-xge-tidalwave", "supp-xge-whirlwind" -> "Druida, Mago"
+                    else -> spell.classes
+                }
             )
         }
     // Abi-Dalzim already has an explicit EEPC declaration and source-specific review above.
