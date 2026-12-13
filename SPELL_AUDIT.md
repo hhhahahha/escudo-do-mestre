@@ -2805,6 +2805,33 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 - Os cinco registros EEPC são derivados em IDs `supp-eepc-*`, mantendo os cinco IDs `supp-xge-*` independentes. Nenhuma ficha é removida ou fundida.
 - A implementação corrige a ficha EEPC de Investidura da Pedra para usar “armas não mágicas”; a ficha XGE conserva “ataques não mágicos”. As outras quatro cópias mantêm mecânica equivalente entre livros.
 
-**Progresso do cotejo individual:** 25/43 pares examinados; **18 pares restantes**. O próximo par em ordem alfabética é Aperto Terrestre de Maximilian (*Maximilian's Earthen Grasp*). Este progresso não declara concluída a auditoria integral de suplementos.
+**Progresso do cotejo individual após o lote 6:** 30/43 pares examinados; **13 pares restantes**. O próximo par em ordem alfabética é Moldar Água (*Shape Water*). Este progresso não declara concluída a auditoria integral de suplementos.
 
 **Fontes do lote:** [EEPC — PDF oficial da Wizards (capítulo de magias, páginas 19–20)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=19); [Investiture of Ice — D&D Beyond](https://www.dndbeyond.com/spells/2387-investiture-of-ice); [Investiture of Stone — D&D Beyond](https://www.dndbeyond.com/spells/2388-investiture-of-stone); [Investiture of Wind — D&D Beyond](https://www.dndbeyond.com/spells/2389-investiture-of-wind); [Maelstrom — D&D Beyond](https://www.dndbeyond.com/spells/2390-maelstrom); [Magic Stone — D&D Beyond](https://www.dndbeyond.com/spells/2391-magic-stone).
+
+
+## Cotejo individual EEPC/XGE — lote 6 (30 de 43)
+
+**Escopo:** pares 26 a 30, em sequência alfabética, comparados entre o *Elemental Evil Player's Companion* (EEPC, edição de 2015) e *Xanathar's Guide to Everything* (XGE, edição de 2017). As dez fichas permanecem separadas por publicação.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-maximiliansearthengrasp` | `supp-xge-maximiliansearthengrasp` | **Sem diferença mecânica identificada.** Ambas permitem escolher um espaço vazio de 5 pés no chão a até 30 pés; uma mão Média de terra compactada tenta agarrar uma criatura até 5 pés dela. Falha em teste de Força causa 2d6 contundente e Contido; o conjurador pode usar uma ação para esmagar, causando 2d6 (metade em sucesso), enquanto a criatura pode gastar uma ação para escapar com teste de Força contra a CD. A mão pode ser movida ou direcionada a outra criatura como ação, liberando o alvo anterior. Componentes V/S/M (miniatura de mão de argila) e Concentração de até 1 minuto coincidem. |
+| `supp-eepc-melfsminutemeteors` | `supp-xge-melfsminutemeteors` | **Sem diferença mecânica identificada.** Ambas criam seis meteoros que orbitam durante até 10 minutos com Concentração. Na conjuração e depois como Ação Bônus em cada turno, um ou dois meteoros podem ser enviados a pontos a até 120 pés; cada um explode ao chegar ou atingir superfície sólida, causando 2d6 de fogo em raio de 5 pés, com teste de Destreza para metade. Espaços de 4º círculo ou superior criam dois meteoros adicionais por nível acima do 3º. Componentes V/S/M (salitre, enxofre e alcatrão de pinho em uma conta) coincidem. |
+| `supp-eepc-moldearth` | `supp-xge-moldearth` | **Sem diferença mecânica identificada.** Ambas são truques S de Transmutação, ação, alcance de 30 pés e duração instantânea ou até 1 hora. Afetam terra ou pedra visível dentro de um cubo de 5 pés: escavar/mover terra solta sem força para causar dano, criar formas/imagens que duram 1 hora ou tornar terreno difícil/normal por 1 hora. Até dois efeitos não instantâneos podem permanecer ativos; o conjurador pode encerrá-los com uma ação. |
+| `supp-eepc-primordialward` | `supp-xge-primordialward` | **Sem diferença mecânica identificada.** Ambas concedem Resistência a ácido, frio, fogo, elétrico e trovejante por até 1 minuto com Concentração. Ao receber dano de um desses tipos, o conjurador pode usar uma reação para ganhar Imunidade a esse tipo, inclusive contra o dano que disparou a reação; as Resistências terminam e a Imunidade permanece até o fim do próximo turno, quando a magia termina. Componentes V/S e alcance Pessoal coincidem. |
+| `supp-eepc-pyrotechnics` | `supp-xge-pyrotechnics` | **Diferença mecânica confirmada no alvo.** EEPC 2015 diz “uma área de chama visível” dentro de um cubo de 5 pés; XGE exige expressamente “chama não mágica”. O efeito escolhido continua igual: apagar o fogo e criar fogos de artifício (Constituição ou Cego até o fim do próximo turno, raio de 10 pés) ou fumaça (nuvem negra de 20 pés de raio, Pesadamente Obscurecida, 1 minuto ou até vento forte dispersar). Componentes V/S, alcance 60 pés e duração instantânea coincidem. A ficha EEPC foi ajustada para não herdar a restrição posterior de XGE; a ficha XGE preserva “chama não mágica”. |
+
+### Classes, componentes e integridade dos registros
+
+- **Aperto Terrestre de Maximilian:** Feiticeiro e Mago; V/S/M (miniatura de mão esculpida em argila).
+- **Meteoros Minúsculos de Melf:** Feiticeiro e Mago; V/S/M (salitre, enxofre e alcatrão de pinho moldados em uma conta).
+- **Moldar Terra:** Druida, Feiticeiro e Mago; somente S.
+- **Proteção Primordial:** Druida; V/S.
+- **Pirotecnia:** Bardo, Feiticeiro e Mago; V/S.
+- Os cinco registros EEPC usam IDs `supp-eepc-*`; os cinco XGE preservam `supp-xge-*`. Nenhum ID foi fundido, removido ou renomeado.
+- A diferença de Pirotecnia é preservada apenas no clone EEPC. O helper mantém a restrição de chama não mágica no registro XGE.
+
+**Progresso do cotejo individual:** 30/43 pares examinados; **13 pares restantes**. O próximo par em ordem alfabética é Moldar Água (*Shape Water*). A auditoria integral de suplementos permanece aberta.
+
+**Fontes do lote:** [EEPC — PDF oficial da Wizards (páginas 20–21)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=20); [Aperto Terrestre de Maximilian — D&D Beyond](https://www.dndbeyond.com/spells/2392-maximilians-earthen-grasp); [Meteoros Minúsculos de Melf — D&D Beyond](https://www.dndbeyond.com/spells/2393-melfs-minute-meteors); [Pirotecnia — D&D Beyond](https://www.dndbeyond.com/spells/2396-pyrotechnics).
