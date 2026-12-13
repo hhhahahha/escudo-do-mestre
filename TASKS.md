@@ -2,7 +2,7 @@
 
 **Revisado em:** 12 de dezembro de 2026  
 **Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
-**CI:** v2.19 validada nos workflows #1510 e #1511. A v2.20 está em validação na execução #1518; a primeira rodada encontrou assertions desatualizadas, já ajustadas no workflow.  
+**CI:** v2.19 validada nos workflows #1510 e #1511. A execução #1530 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento; foi detectado que o artefato do projeto-fonte ainda recebeu o rótulo v2.19. Correção aplicada ao nome do upload nesta branch; nova CI pendente.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -16,7 +16,8 @@
 - [x] Criar Configurações → Rolagens rápidas com quatro controles independentes.
 - [x] Integrar as mudanças no overlay e atualizar a versão para v2.20 / versionCode 121.
 - [x] Atualizar as verificações estáticas do workflow para a nova ligação do toque e versão.
-- [ ] Confirmar auditoria, compilação Gradle, assinatura, verificação e empacotamento na CI v2.20 (#1518).
+- [x] Confirmar auditoria, compilação Gradle, assinatura, verificação e empacotamento na CI v2.20 (#1530).
+- [ ] Confirmar em nova CI que os dois artefatos publicados usam o rótulo v2.20.
 - [ ] Testar o toque, os bônus, as quatro configurações e o histórico em dispositivo ou emulador.
 
 ## Gaveta de rolagem configurável — v2.19
@@ -1763,8 +1764,10 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 
 ## Correção de empacotamento — EDM2.0 v2.20
 
-- [x] Corrigir os nomes do APK e do ZIP de projeto-fonte no workflow: ambos devem ser identificados como v2.20, em correspondência com versionName 2.20 e versionCode 121.
-- [x] Atualizar PROJECT_STATUS.md para registrar o resultado real da CI #1529 e explicar a divergência dos nomes dos artefatos.
-- [ ] Confirmar nova CI Android após esta correção, verificando auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [x] Gerar o APK e o ZIP do projeto-fonte com nomes de arquivo internos correspondentes à v2.20.
+- [x] Corrigir o rótulo do artefato APK para `EDM2.0-APK-v2.20`.
+- [x] Corrigir o rótulo do upload do projeto-fonte para `EDM2.0-PROJETO-FONTE-v2.20` após detectar a divergência na execução #1530.
+- [x] Atualizar PROJECT_STATUS.md e TASKS.md com o resultado observado na CI #1530.
+- [ ] Confirmar nova CI Android após a correção do rótulo do projeto-fonte.
 - [ ] Confirmar que os artefatos publicados levam os nomes EDM2.0-APK-v2.20 e EDM2.0-PROJETO-FONTE-v2.20.
 - [ ] Testar rolagens nas notas, hit-testing, bônus N.DANO, exclusão de d20, histórico persistente e controles independentes em dispositivo/emulador.
