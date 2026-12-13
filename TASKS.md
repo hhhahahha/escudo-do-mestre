@@ -1,8 +1,8 @@
 # Quadro de continuidade
 
 **Revisado em:** 13 de dezembro de 2026  
-**Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
-**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 inclui o cotejo EEPC/XGE completo (43/43) e aguarda CI própria.  
+**Versão candidata:** EDM2.0 v2.21 / versionCode 122 (CI aprovada; teste em dispositivo pendente)  
+**CI:** v2.20 validada no workflow #1536. A v2.21 passou no workflow #1562: auditoria estática, compilação, assinatura, verificação e empacotamento. Artefatos v2.21 confirmados.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.21, biblioteca + rolagens rápidas), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -15,7 +15,7 @@
 - [x] Manter as diferenças de classe de Onda de Maré e Redemoinho: EEPC impresso Druida/Mago; XGE Druida/Feiticeiro/Mago.
 - [x] Corrigir o mapa de classes para incluir Mago em Transmutar Rocha, além de Druida.
 - [x] Adicionar assertions para os 43 pares, as listas XGE e as duas diferenças de classes EEPC/XGE.
-- [ ] Confirmar CI Android v2.21 completa e conferir os dois artefatos versionados.
+- [x] Confirmar CI Android v2.21 completa no workflow #1562.
 - [ ] Testar instalação, biblioteca, pesquisa e filtros em dispositivo/emulador.
 
 ## Correções das rolagens rápidas — v2.20
@@ -1842,6 +1842,6 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Confirmar que os outros seis pares mantêm as listas de classes e regras equivalentes entre as publicações.
 - [x] Adicionar assertions para os oito registros, listas XGE e diferenças de classe dos clones EEPC.
 - [x] Registrar 43/43 pares cotejados; encerrar somente o escopo específico das reimpressões EEPC/XGE.
-- [ ] Confirmar CI Android v2.21 no head atualizado: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
-- [ ] Conferir os artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
+- [x] Confirmar CI Android v2.21 no head atualizado: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
+- [x] Conferir os artefatos `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`.
 - [ ] Testar a biblioteca atualizada e a pesquisa/filtros em dispositivo/emulador.
