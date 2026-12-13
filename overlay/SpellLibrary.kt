@@ -4799,28 +4799,9 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
                 id = spell.id.replaceFirst("supp-xge-", "supp-eepc-"),
                 source = "Elemental Evil Player's Companion (EEPC)"
             )
-            when (spell.id) {
-                "supp-xge-iceknife" -> eepc.copy(
-                    components = "S, M (uma gota de água ou pedaço de gelo)",
-                    areaOfEffect = "Raio de 1,5 m centrado no ponto onde o fragmento de gelo explodiu",
-                    mechanics = "Crie um fragmento de gelo e arremesse-o contra uma criatura no alcance. Faça um ataque mágico à distância; em acerto, o alvo sofre 1d10 de dano perfurante. Acerte ou erre, o fragmento explode. O alvo e cada criatura a até 1,5 m do ponto onde o gelo explodiu fazem um teste de resistência de Destreza; sofrem 2d6 de dano de frio em falha ou metade em sucesso. O dano de frio aumenta em 1d6 por nível do espaço acima do 1º."
-                )
-                "supp-xge-immolation" -> eepc.copy(
-                    damageOrHealing = "7d6 de fogo inicial; 3d6 no fim dos turnos em que o alvo falhar no teste",
-                    savingThrow = "Destreza; sucesso inicial reduz o dano à metade e evita as chamas; sucesso no teste ao fim do turno encerra a magia",
-                    mechanics = "Uma criatura visível faz um teste de resistência de Destreza. Em falha, sofre 7d6 de dano de fogo e começa a queimar, emitindo Luz Plena em 9 m e Penumbra por mais 9 m; em sucesso, sofre metade do dano e não começa a queimar. No fim de cada turno do alvo em chamas, ele repete o teste: em falha, sofre 3d6 de dano de fogo; em sucesso, as chamas se extinguem e a magia termina. As chamas mágicas não podem ser apagadas por meios não mágicos. Se o dano desta magia reduzir o alvo a 0 PV, ele é transformado em cinzas."
-                )
-                // EEPC (2015) especifica armas não mágicas; XGE usa ataques não mágicos.
-                "supp-xge-investitureofstone" -> eepc.copy(
-                    mechanics = eepc.mechanics?.replace("ataques não mágicos", "armas não mágicas")
-                )
-                // EEPC (2015) não restringe a chama a uma origem não mágica; XGE acrescenta essa restrição.
-                "supp-xge-pyrotechnics" -> eepc.copy(
-                    areaOfEffect = eepc.areaOfEffect?.replace("Chama não mágica", "Chama"),
-                    mechanics = eepc.mechanics?.replace("chama não mágica", "chama")
-                )
-                else -> eepc
-            }
+            // Use a errata oficial do EEPC: a ficha ativa reflete o texto corrigido, não a primeira impressão de 2015.
+            // Divergências da primeira impressão (Ice Knife, Immolation, Investiture of Stone e Pyrotechnics) ficam documentadas em SPELL_AUDIT.md.
+            else -> eepc
         }
     // Abi-Dalzim already has an explicit EEPC declaration and source-specific review above.
     return normalizedXge + eepcEntries
