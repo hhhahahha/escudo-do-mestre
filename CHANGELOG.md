@@ -2,10 +2,10 @@
 
 ## EDM2.0 v2.21 — auditoria EEPC/XGE lote 5 (13 de dezembro de 2026)
 
-- Cotejados cinco pares (Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica) entre EEPC 2015 e XGE 2017.
-- Mantidas dez fichas independentes, cinco por publicação. Investidura da Pedra preserva a diferença: EEPC concede Resistência a dano de ataques com armas não mágicas; XGE usa a formulação mais ampla “ataques não mágicos”.
-- As outras quatro magias não apresentaram diferença mecânica no cotejo. O saldo documentado passa a 25/43 pares, com 18 restantes; o próximo é Aperto Terrestre de Maximilian.
-- Acrescentadas assertions de CI para os cinco registros e para a redação específica de Investidura da Pedra.
+- Cotejados dez pares (cinco no lote 5 e cinco no lote 6) entre EEPC 2015 e XGE 2017.
+- Mantidas vinte fichas independentes, dez por publicação. Preservadas as diferenças de Investidura da Pedra (EEPC: armas não mágicas; XGE: ataques não mágicos) e Pirotecnia (EEPC: chama visível; XGE: chama não mágica).
+- As outras oito magias dos lotes 5 e 6 não apresentaram diferenças mecânicas no cotejo. O saldo documentado passa a 30/43 pares, com 13 restantes; o próximo é Moldar Água.
+- Acrescentadas assertions de CI para os dez registros e para as duas distinções entre publicações.
 - Candidata Android: versionCode 122 / versionName 2.21. CI Android e teste em dispositivo permanecem pendentes.
 
 ## EDM2.0 v2.20 — rolagens rápidas nas notas (CI aprovada)
