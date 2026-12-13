@@ -6,7 +6,7 @@
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
 **Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — correções das rolagens rápidas v2.20](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.19 aprovada nos workflows #1510 e #1511. A validação v2.20 está na execução #1518, após uma primeira rodada detectar verificações estáticas antigas de v2.19; o workflow foi atualizado para validar o novo comportamento.
+**CI:** v2.19 aprovada nos workflows #1510 e #1511. A execução v2.20 #1529 concluiu com sucesso, incluindo auditoria estática, compilação Gradle, assinatura do APK, verificação da assinatura e empacotamento. A execução #1529 gerou os artefatos com rótulos v2.19 por erro no workflow; esta branch corrige os nomes para v2.20 e aguarda nova execução da CI. Teste físico/emulador permanece pendente.
 
 ## Correções de rolagem e histórico — v2.20 (em validação)
 
@@ -18,7 +18,7 @@ A PR #42 acrescenta as seguintes alterações ao editor de notas:
 - O histórico é salvo localmente por nota. Ele permanece até o usuário escolher **Limpar** dentro do histórico e confirmar.
 - **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas.
 
-**Estado de validação:** a primeira execução falhou porque o workflow ainda exigia o callback antigo e a versão 2.19. Essas verificações foram atualizadas; a nova execução #1518 está em andamento. Teste em dispositivo físico/emulador permanece pendente.
+**Estado de validação:** a execução #1529 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os artefatos foram publicados incorretamente com nomes v2.19 apesar de o APK usar versionCode 121 / versionName 2.20. Esta branch corrige os nomes; a nova CI precisa confirmar que os arquivos publicados agora são identificados como v2.20. Teste em dispositivo físico/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
