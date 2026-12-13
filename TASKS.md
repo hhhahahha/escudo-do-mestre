@@ -1,8 +1,8 @@
 # Quadro de continuidade
 
 **Revisado em:** 13 de dezembro de 2026  
-**Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
-**CI:** v2.19 validada nos workflows #1510 e #1511. A execução #1532 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura, verificação e empacotamento; os dois artefatos estão publicados com os rótulos v2.20.  
+**Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
+**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 acrescenta o cotejo EEPC/XGE lote 5 e aguarda CI própria.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -1776,3 +1776,18 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Corrigir o rótulo do upload do projeto-fonte para `EDM2.0-PROJETO-FONTE-v2.20` após detectar a divergência na execução #1530.
 - [x] Confirmar na CI #1532 auditoria, compilação, assinatura, verificação, empacotamento e os dois nomes dos artefatos.
 - [ ] Testar rolagens nas notas, hit-testing, bônus N.DANO, exclusão de d20, histórico persistente e ativação/desativação das quatro opções em dispositivo ou emulador.
+
+
+## Auditoria EEPC/XGE — lote 5 (25/43) · EDM2.0 v2.21
+
+- [x] Cotejar Investidura do Gelo (EEPC/XGE): sem diferença mecânica identificada.
+- [x] Cotejar Investidura da Pedra: preservar EEPC “armas não mágicas” e XGE “ataques não mágicos”.
+- [x] Cotejar Investidura do Vento, Vórtice Aquático e Pedra Mágica: sem diferença mecânica identificada.
+- [x] Preservar os cinco pares como dez registros independentes, com fonte e identificadores próprios.
+- [x] Atualizar o helper EEPC/XGE para manter a redação da primeira publicação em Investidura da Pedra.
+- [x] Acrescentar assertions à CI para os cinco registros e para a diferença textual de Investidura da Pedra.
+- [x] Documentar o cotejo e registrar progresso em 25/43, com 18 pares restantes.
+- [ ] Confirmar CI Android v2.21: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
+- [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
+- [ ] Prosseguir para o lote 6 a partir de Aperto Terrestre de Maximilian.
+- [ ] Testar a biblioteca atualizada em dispositivo/emulador.
