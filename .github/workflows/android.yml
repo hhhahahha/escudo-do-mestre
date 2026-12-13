@@ -191,8 +191,30 @@ jobs:
               actual = class_map.get(slug, set())
               if actual != classes:
                   raise SystemExit(f"Classes EEPC/XGE incorretas para {slug}: esperadas {sorted(classes)}, recebidas {sorted(actual)}")
-          print("Listas de classes dos cinco pares EEPC/XGE do lote 7 validadas.")
+          # Verificar classes de XGE e as duas diferenças de lista entre EEPC impresso e XGE.
+          expected.update({
+              "tidalwave": {"Druida", "Feiticeiro", "Mago"},
+              "transmuterock": {"Druida", "Mago"},
+              "vitriolicsphere": {"Feiticeiro", "Mago"},
+              "wallofsand": {"Mago"},
+              "wallofwater": {"Druida", "Feiticeiro", "Mago"},
+              "wardingwind": {"Bardo", "Druida", "Feiticeiro", "Mago"},
+              "waterysphere": {"Druida", "Feiticeiro", "Mago"},
+              "whirlwind": {"Druida", "Feiticeiro", "Mago"},
+          })
+          for slug, classes in expected.items():
+              actual = class_map.get(slug, set())
+              if actual != classes:
+                  raise SystemExit(f"Classes XGE incorretas para {slug}: esperadas {sorted(classes)}, recebidas {sorted(actual)}")
+          print("Listas de classes XGE dos lotes 7 a 9 validadas.")
           PYSPELLCLASSES
+
+          # Lotes 8 e 9 — pares 36 a 43.
+          for spell_id in supp-xge-tidalwave supp-xge-transmuterock supp-xge-vitriolicsphere supp-xge-wallofsand supp-xge-wallofwater supp-xge-wardingwind supp-xge-waterysphere supp-xge-whirlwind; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 8–9: registro XGE ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 8–9: dados mecânicos verificados ausentes: $spell_id"; exit 1; }
+          done
+          grep -Fq '"supp-xge-tidalwave", "supp-xge-whirlwind" -> "Druida, Mago"' "$SPELLS" || { echo "::error::Clones EEPC de Tidal Wave e Whirlwind devem excluir Sorcerer da lista impressa"; exit 1; }
 
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
