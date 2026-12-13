@@ -4812,7 +4812,12 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
                 )
                 // EEPC (2015) especifica armas não mágicas; XGE usa ataques não mágicos.
                 "supp-xge-investitureofstone" -> eepc.copy(
-                    mechanics = eepc.mechanics.replace("ataques não mágicos", "armas não mágicas")
+                    mechanics = eepc.mechanics?.replace("ataques não mágicos", "armas não mágicas")
+                )
+                // EEPC (2015) não restringe a chama a uma origem não mágica; XGE acrescenta essa restrição.
+                "supp-xge-pyrotechnics" -> eepc.copy(
+                    areaOfEffect = eepc.areaOfEffect?.replace("Chama não mágica", "Chama"),
+                    mechanics = eepc.mechanics?.replace("chama não mágica", "chama")
                 )
                 else -> eepc
             }
