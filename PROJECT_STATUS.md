@@ -1,12 +1,12 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 12 de dezembro de 2026  
+**Última revisão:** 13 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Versão candidata em validação:** EDM2.0 v2.20 / versionCode 121  
 **Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — correções das rolagens rápidas v2.20](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.19 aprovada nos workflows #1510 e #1511. A execução v2.20 #1530 concluiu com sucesso a auditoria estática, compilação Gradle, assinatura do APK, verificação da assinatura e empacotamento. Porém, a lista de artefatos confirmou `EDM2.0-APK-v2.20` e `EDM2.0-PROJETO-FONTE-v2.19`; o rótulo do projeto-fonte ainda estava incorreto. A correção foi aplicada ao workflow nesta branch e depende de nova execução para confirmação. Teste físico/emulador permanece pendente.
+**CI:** v2.19 aprovada nos workflows #1510 e #1511. A execução v2.20 #1532 concluiu com sucesso auditoria estática, compilação Gradle, assinatura do APK, verificação da assinatura e empacotamento. Os dois artefatos foram conferidos: `EDM2.0-APK-v2.20` e `EDM2.0-PROJETO-FONTE-v2.20`. Teste físico/funcional em dispositivo ou emulador permanece pendente.
 
 ## Correções de rolagem e histórico — v2.20 (em validação)
 
@@ -16,9 +16,9 @@ A PR #42 acrescenta as seguintes alterações ao editor de notas:
 - O atalho **N.DANO** configura um bônus exclusivo das expressões de dados roladas no corpo da nota, sem alterar o bônus das caixas de magia.
 - A configuração do bônus permite excluir expressões com d20; modificadores isolados tratados como testes d20 também são excluídos.
 - O histórico é salvo localmente por nota. Ele permanece até o usuário escolher **Limpar** dentro do histórico e confirmar.
-- **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas.
+- **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas. Todas começam desativadas quando ainda não há preferência salva; cada pessoa pode ativar somente as que deseja.
 
-**Estado de validação:** a execução #1530 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. A lista de artefatos mostra o APK como v2.20, mas o projeto-fonte ainda foi publicado sob o rótulo v2.19, apesar de o ZIP interno usar o nome v2.20. O rótulo do upload foi corrigido nesta branch; é necessário confirmar o resultado na próxima CI. Teste em dispositivo físico/emulador permanece pendente.
+**Estado de validação:** a execução #1532 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os dois artefatos foram confirmados com rótulos v2.20. A auditoria da CI também exige que as quatro opções de rolagem usem `false` como padrão nas duas leituras de preferências. Teste em dispositivo físico/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
