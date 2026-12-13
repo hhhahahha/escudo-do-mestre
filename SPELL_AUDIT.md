@@ -1,10 +1,10 @@
 # Auditoria da biblioteca de magias
 
-**Data da atualização mais recente:** 12 de dezembro de 2026  
-**Código auditado:** `overlay/SpellLibrary.kt`, head final da branch `audit/alphabetical-spell-batch-05-2026-12-12`.  
-**Versão candidata:** EDM2.0 v2.17 / versionCode 118.  
-**CI atual:** workflow #1487 concluído com sucesso; auditoria estática, APK assinado, verificação da assinatura e projeto-fonte empacotado. PR #41 permanece aberta, sem merge.  
-**Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
+**Data da atualização mais recente:** 13 de dezembro de 2026  
+**Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
+**Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
+**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21, que inclui o lote EEPC/XGE 5, aguarda CI própria na PR #42.  
+**Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
 **Nota de leitura:** as seções 1–8 apresentam o estado técnico atual. As seções seguintes preservam o histórico dos lotes editoriais e os estados de validação registrados em cada data; pendências antigas nesses relatos não substituem o estado atual da CI nem significam que a biblioteca esteja atualmente com duplicatas de ID.
 
@@ -2783,3 +2783,28 @@ A revisão é editorial e mecânica; não declara teste físico em dispositivo. 
 **Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [SRD 5.1](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf); [SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
 
 **Estado:** código, documentação e assertions preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.14 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
+
+
+## Cotejo individual EEPC/XGE — lote 5 (25 de 43)
+
+**Escopo:** pares 21 a 25 em sequência alfabética, comparados entre o *Elemental Evil Player's Companion* (EEPC, edição de 2015) e *Xanathar's Guide to Everything* (XGE, edição de 2017). Os registros continuam independentes, com um ID por livro. O texto de cada publicação foi comparado, e não apenas os IDs e a fonte bibliográfica.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-investitureofice` | `supp-xge-investitureofice` | **Sem diferença mecânica identificada.** Ambas concedem imunidade a frio e Resistência a fogo; permitem atravessar terreno difícil de gelo/neve; criam terreno difícil para outras criaturas em raio de 10 pés que acompanha o conjurador; e permitem um cone de vento congelante de 15 pés, com teste de Constituição, 4d6 de frio (metade em sucesso) e deslocamento reduzido à metade até o início do próximo turno em falha. Componentes V/S e Concentração de até 10 minutos coincidem. |
+| `supp-eepc-investitureofstone` | `supp-xge-investitureofstone` | **Diferença textual com efeito de escopo confirmada.** EEPC diz Resistência a dano contundente, perfurante e cortante de **armas não mágicas**; XGE diz de **ataques não mágicos**. O raio de 15 pés do terremoto, o teste de Destreza para evitar ficar Caído e a travessia de terra/pedra sólida, incluindo ejeção, término da magia e Atordoado, permanecem equivalentes. A ficha EEPC recebe a redação própria; a ficha XGE conserva a redação de XGE. |
+| `supp-eepc-investitureofwind` | `supp-xge-investitureofwind` | **Sem diferença mecânica identificada.** Ambas impõem Desvantagem a ataques com armas à distância feitos contra o conjurador, concedem voo de 60 pés e permitem criar um cubo de vento de 15 pés em ponto visível a 60 pés, com teste de Constituição, 2d10 contundente (metade em sucesso) e empurrão de até 10 pés para criaturas Grandes ou menores que falhem. Componentes V/S e Concentração de até 10 minutos coincidem. |
+| `supp-eepc-maelstrom` | `supp-xge-maelstrom` | **Sem diferença mecânica identificada.** Ambas criam água em redemoinho com 5 pés de profundidade e raio de 30 pés, em ponto visível no solo ou corpo d'água; a área é terreno difícil; criaturas que começam o turno nela fazem teste de Força ou sofrem 6d6 contundente e são puxadas 10 pés para o centro. Alcance de 120 pés, componente material (papel ou folha em forma de funil) e Concentração de até 1 minuto coincidem. Nenhuma das duas versões apresenta progressão em espaços superiores. |
+| `supp-eepc-magicstone` | `supp-xge-magicstone` | **Sem diferença mecânica identificada.** Ambas são truques de Transmutação, conjurados como Ação Bônus, com alcance Toque, V/S e duração de 1 minuto. Imbuem de uma a três pedrinhas; o ataque é mágico à distância, com alcance de 60 pés se arremessada; quem ataca com a pedra usa o modificador de conjuração do conjurador na jogada de ataque e no dano; o acerto causa 1d6 + modificador de conjuração contundente; a magia termina na pedra após acerto ou erro e uma nova conjuração encerra os efeitos restantes. |
+
+### Classes, componentes e integridade dos registros
+
+- As listas originais do EEPC identificam Investidura do Gelo, da Pedra e do Vento para Druida, Feiticeiro, Bruxo e Mago; Vórtice Aquático para Druida; e Pedra Mágica para Druida e Bruxo.
+- A página atual de Pedra Mágica no D&D Beyond também exibe Artífice (Legacy). Essa disponibilidade posterior não foi confundida com a lista de classes impressa no EEPC de 2015.
+- Os componentes são V/S nas três Investiduras e em Pedra Mágica; V/S/M (papel ou folha em forma de funil) em Vórtice Aquático.
+- Os cinco registros EEPC são derivados em IDs `supp-eepc-*`, mantendo os cinco IDs `supp-xge-*` independentes. Nenhuma ficha é removida ou fundida.
+- A implementação corrige a ficha EEPC de Investidura da Pedra para usar “armas não mágicas”; a ficha XGE conserva “ataques não mágicos”. As outras quatro cópias mantêm mecânica equivalente entre livros.
+
+**Progresso do cotejo individual:** 25/43 pares examinados; **18 pares restantes**. O próximo par em ordem alfabética é Aperto Terrestre de Maximilian (*Maximilian's Earthen Grasp*). Este progresso não declara concluída a auditoria integral de suplementos.
+
+**Fontes do lote:** [EEPC — PDF oficial da Wizards (capítulo de magias, páginas 19–20)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=19); [Investiture of Ice — D&D Beyond](https://www.dndbeyond.com/spells/2387-investiture-of-ice); [Investiture of Stone — D&D Beyond](https://www.dndbeyond.com/spells/2388-investiture-of-stone); [Investiture of Wind — D&D Beyond](https://www.dndbeyond.com/spells/2389-investiture-of-wind); [Maelstrom — D&D Beyond](https://www.dndbeyond.com/spells/2390-maelstrom); [Magic Stone — D&D Beyond](https://www.dndbeyond.com/spells/2391-magic-stone).
