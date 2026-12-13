@@ -1847,6 +1847,7 @@ jobs:
           grep -Fq 'android.graphics.Color.rgb(74, 157, 255)' "$MAIN" || { echo "::error::Sinalização azul de magia reconhecida ausente"; exit 1; }
           grep -Fq 'android.graphics.Color.rgb(235, 181, 55)' "$MAIN" || { echo "::error::Sinalização amarela de magia não reconhecida ausente"; exit 1; }
           grep -Fq 'if (insideSpellCircle && bullet != null)' "$MAIN" || { echo "::error::Detecção amarela de itens incertos em listas de círculos ausente"; exit 1; }
+          grep -Fq 'text.substring(contentStart, contentEnd) != "\\uFFFC"' "$MAIN" || { echo "::error::Caixinhas inline estão sendo reconhecidas como itens desconhecidos"; exit 1; }
 
           grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
           grep -Fq 'EDM_NOTE_ROLL_SHORTCUTS_V219' "$MAIN" || { echo "::error::Gaveta v2.19 ausente"; exit 1; }
