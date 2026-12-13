@@ -3,7 +3,7 @@
 **Data da atualização mais recente:** 13 de dezembro de 2026  
 **Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
 **Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
-**CI anterior:** workflow #1536 da v2.20 concluiu com sucesso auditoria estática, compilação, assinatura e empacotamento. A v2.21 inclui os lotes EEPC/XGE 5 a 9 (43/43) e aguarda CI própria no head atualizado da PR #42.  
+**CI:** workflow #1562 da v2.21 concluído com sucesso: auditoria estática, compilação Gradle, APK assinado, verificação da assinatura e empacotamento. Artefatos confirmados: `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
 **Nota de leitura:** as seções 1–8 apresentam o estado técnico atual. As seções seguintes preservam o histórico dos lotes editoriais e os estados de validação registrados em cada data; pendências antigas nesses relatos não substituem o estado atual da CI nem significam que a biblioteca esteja atualmente com duplicatas de ID.
