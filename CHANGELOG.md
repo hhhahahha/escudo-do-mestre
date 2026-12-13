@@ -1,11 +1,11 @@
 # Histórico de versões documentado
 
-## EDM2.0 v2.21 — auditoria EEPC/XGE lotes 5 a 7 (13 de dezembro de 2026)
+## EDM2.0 v2.21 — auditoria EEPC/XGE lotes 5 a 9 (13 de dezembro de 2026)
 
-- Cotejados quinze pares (cinco em cada um dos lotes 5, 6 e 7) entre EEPC 2015 e XGE 2017.
+- Cotejados 23 pares (cinco em cada um dos lotes 5, 6, 7 e 8; três no lote 9) entre EEPC 2015 e XGE 2017, completando 43/43 no conjunto geral.
 - Mantidas vinte fichas independentes, dez por publicação. A errata oficial EEPC v1.5 (2017) corrige Investidura da Pedra e Pirotecnia para as mesmas redações de XGE; o mesmo alinhamento por errata é aplicado a Faca de Gelo e Imolação.
-- As diferenças da primeira impressão de 2015 ficam documentadas no histórico, mas não são mantidas nas fichas ativas corrigidas. Os dez pares dos lotes 5 e 6 não apresentam diferenças mecânicas residuais após a errata; os cinco pares do lote 7 também não apresentaram diferenças mecânicas ou de classe. O saldo documentado passa a 35/43 pares, com 8 restantes; o próximo lote começa em Onda de Maré.
-- Acrescentadas assertions de CI para os quinze pares, os textos EEPC corrigidos pela errata oficial v1.5 e as listas de classes do lote 7.
+- As diferenças da primeira impressão de 2015 ficam documentadas no histórico, mas não são mantidas nas fichas ativas corrigidas. Foram preservadas duas diferenças de lista de classes: Onda de Maré e Redemoinho têm Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE. Os demais pares dos lotes 5 a 9 não apresentam diferença mecânica residual ou de classe. O conjunto de 43 reimpressões está cotejado; esta conclusão não fecha toda a auditoria de suplementos.
+- Acrescentadas assertions de CI para os 23 pares novos desta candidata, os textos EEPC corrigidos pela errata oficial v1.5, as listas de classes XGE e as diferenças de classe dos clones EEPC.
 - Candidata Android: versionCode 122 / versionName 2.21. CI Android e teste em dispositivo permanecem pendentes.
 
 ## EDM2.0 v2.20 — rolagens rápidas nas notas (CI aprovada)
