@@ -339,6 +339,22 @@ sys.argv = [script_name, sys.argv[2]]
 namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYSPELLRECOG
+
+# Caixinhas já inseridas usam U+FFFC; não devem receber o sublinhado amarelo de itens desconhecidos.
+python3 - "$MAIN" <<'PYSPELLPLACEHOLDER'
+from pathlib import Path
+import sys
+
+path = Path(sys.argv[1])
+source = path.read_text(encoding="utf-8")
+old = "                if (contentStart < contentEnd) {"
+new = "                if (contentStart < contentEnd && text.substring(contentStart, contentEnd) != \\"\\uFFFC\\") {"
+if "text.substring(contentStart, contentEnd) != \\"\\uFFFC\\" " not in source:
+    if source.count(old) != 1:
+        raise SystemExit("Bloco do detector de magias não encontrado para excluir caixinhas.")
+    source = source.replace(old, new, 1)
+path.write_text(source, encoding="utf-8")
+PYSPELLPLACEHOLDER
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
