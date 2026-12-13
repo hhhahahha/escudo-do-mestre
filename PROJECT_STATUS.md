@@ -4,9 +4,9 @@
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** main  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
+**Versão candidata:** EDM2.0 v2.21 / versionCode 122 (CI aprovada; teste em dispositivo pendente)  
 **Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — biblioteca + rolagens rápidas v2.21](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.20 aprovada no workflow #1536: auditoria estática, compilação Gradle, assinatura, verificação, empacotamento e ambos os artefatos v2.20 confirmados. A candidata v2.21 inclui o cotejo de 43/43 pares EEPC/XGE e aguarda CI própria.
+**CI:** v2.20 aprovada no workflow #1536. A v2.21 passou no workflow #1562: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento. Artefatos confirmados: `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`. O teste em dispositivo permanece pendente.
 
 ## Correções de rolagem e histórico — v2.20 (CI aprovada)
 
@@ -26,7 +26,7 @@ A PR #42 acrescenta as seguintes alterações ao editor de notas:
 
 Os lotes 5 a 9 completam o cotejo individual das 43 reimpressões entre *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*. As diferenças da primeira impressão em Faca de Gelo, Imolação, Investidura da Pedra e Pirotecnia foram corrigidas pela errata oficial EEPC v1.5 (2017), e as fichas EEPC ativas usam o texto corrigido. O lote 7 não encontrou diferenças mecânicas. Nos lotes 8 e 9, Onda de Maré e Redemoinho têm uma diferença de lista: o EEPC impresso lista Druida/Mago, enquanto XGE também inclui Feiticeiro; os clones EEPC agora preservam a lista impressa e os registros XGE mantêm a lista ampliada. As outras seis magias finais não apresentaram diferenças mecânicas ou de classe. A CI detectou e a biblioteca corrigiu a ausência de Mago na lista de Transmutar Rocha. Foram cotejados **43/43 pares** e preservados **86 registros independentes**, 43 por livro.
 
-A candidata Android v2.21 / versionCode 122 inclui os lotes 5 a 9, o cotejo das 43 reimpressões e assertions para preservar fontes, registros, listas XGE e as duas diferenças de classe dos clones EEPC. A CI v2.21 ainda precisa confirmar auditoria estática, compilação, assinatura, empacotamento e os dois artefatos. Teste físico em dispositivo/emulador permanece pendente.
+A candidata Android v2.21 / versionCode 122 inclui os lotes 5 a 9, o cotejo das 43 reimpressões e assertions para preservar fontes, registros, listas XGE e as duas diferenças de classe dos clones EEPC. A CI v2.21 foi aprovada no workflow #1562 e os dois artefatos v2.21 foram conferidos. Teste físico em dispositivo/emulador permanece pendente.
 
 ## Estado atual da aplicação
 
