@@ -1,12 +1,22 @@
 # Quadro de continuidade
 
 **Revisado em:** 13 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.21 / versionCode 122 (CI aprovada; teste em dispositivo pendente)  
-**CI:** v2.20 validada no workflow #1536. A v2.21 passou no workflow #1562: auditoria estática, compilação, assinatura, verificação e empacotamento. Artefatos v2.21 confirmados.  
+**Versão candidata:** EDM2.0 v2.22 / versionCode 123 (CI em validação; teste em dispositivo pendente)  
+**CI:** v2.21 validada no workflow #1562. A v2.22 está em validação automatizada; teste funcional em dispositivo permanece pendente.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.21, biblioteca + rolagens rápidas), ambas abertas e ainda não integradas à main.  
+**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.22, biblioteca + rolagens rápidas + reconhecimento de magias), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
 
+
+## Reconhecimento de magias nas notas — v2.22
+
+- [x] Indexar os catálogos 5.5e e 5e e priorizar um único resultado, sem exibir candidatos.
+- [x] Sublinhar em azul os nomes encontrados e em amarelo os itens incertos em listas sob cabeçalhos de círculo.
+- [x] Ao tocar em uma magia reconhecida, oferecer criação de caixinha completa no lugar do nome.
+- [x] Adicionar ação ao menu de seleção para converter várias magias reconhecidas em caixinhas individuais.
+- [x] Reutilizar os modelos de caixinha e ficha de magia já existentes.
+- [ ] Confirmar auditoria estática, compilação Gradle, APK assinado e empacotamento na CI v2.22.
+- [ ] Testar em dispositivo: cor dos sublinhados, toque individual, seleção múltipla, preservação de texto e abertura das caixinhas.
 
 ## Biblioteca EEPC/XGE — estado final do cotejo de reimpressões
 
