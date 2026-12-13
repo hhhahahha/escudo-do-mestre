@@ -379,3 +379,15 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - Permite criar até oito atalhos personalizados, cada um com rótulo e expressão de rolagem; toque longo permite editar ou remover.
 - A gaveta e as preferências ficam salvas no aparelho; as configurações de acerto existentes são preservadas.
 - Versão Android candidata: versionCode 120 / versionName 2.19. CI #1510 e #1511 aprovadas: auditoria, compilação, APK assinado, verificação da assinatura e pacote-fonte concluídos com sucesso.
+
+
+## EDM2.0 v2.20 — rolagens rápidas nas notas e histórico (12 de dezembro de 2026)
+
+- Corrige o hit-testing das expressões de dados no texto: somente toques sobre os caracteres da expressão acionam a rolagem.
+- Adiciona o atalho **N.DANO** para configurar bônus de dano nas expressões roladas no corpo da nota, separado do bônus aplicado às magias colecionadas.
+- Permite excluir expressões com d20 do bônus de dano das notas, incluindo modificadores isolados interpretados como testes d20.
+- Adiciona histórico persistente por nota, que só é removido pela ação explícita **Limpar**, mediante confirmação.
+- Reúne quatro controles independentes em **Configurações → Rolagens rápidas**: botões extras, rolagens no texto das notas, dano das caixas de magia e bônus de dano nas notas.
+- Versão Android candidata: versionCode 121 / versionName 2.20.
+
+Validação: a CI #1529 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os artefatos dessa execução receberam incorretamente rótulos v2.19; a correção dos nomes está nesta branch e aguarda nova execução da CI. Teste em dispositivo/emulador permanece pendente.
