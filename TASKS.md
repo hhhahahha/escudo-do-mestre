@@ -2,7 +2,7 @@
 
 **Revisado em:** 13 de dezembro de 2026  
 **Versão candidata em validação:** EDM2.0 v2.21 / versionCode 122  
-**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 inclui o cotejo EEPC/XGE até 35/43 e aguarda CI própria.  
+**CI:** v2.20 validada no workflow #1536, com padrões de rolagem desativados e artefatos v2.20 corretos. A v2.21 inclui o cotejo EEPC/XGE completo (43/43) e aguarda CI própria.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
 **Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.20), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
@@ -1819,3 +1819,18 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Conferir os dois artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
 - [ ] Prosseguir para o lote 8: Onda de Maré, Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água.
 - [ ] Testar a biblioteca atualizada em dispositivo/emulador.
+
+
+## Auditoria EEPC/XGE — lotes 8 e 9 (43/43) · EDM2.0 v2.21
+
+- [x] Cotejar Onda de Maré, Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água.
+- [x] Cotejar Vento Protetor, Esfera Aquática e Redemoinho.
+- [x] Manter separadas as 86 fichas, 43 EEPC e 43 XGE, com IDs e fontes próprios.
+- [x] Corrigir a lista EEPC de Onda de Maré para Druida/Mago; XGE permanece Druida/Feiticeiro/Mago.
+- [x] Corrigir a lista EEPC de Redemoinho para Druida/Mago; XGE permanece Druida/Feiticeiro/Mago.
+- [x] Confirmar que os outros seis pares mantêm as listas de classes e regras equivalentes entre as publicações.
+- [x] Adicionar assertions para os oito registros, listas XGE e diferenças de classe dos clones EEPC.
+- [x] Registrar 43/43 pares cotejados; encerrar somente o escopo específico das reimpressões EEPC/XGE.
+- [ ] Confirmar CI Android v2.21 no head atualizado: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
+- [ ] Conferir os artefatos EDM2.0-APK-v2.21 e EDM2.0-PROJETO-FONTE-v2.21.
+- [ ] Testar a biblioteca atualizada e a pesquisa/filtros em dispositivo/emulador.
