@@ -348,8 +348,8 @@ import sys
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 old = "                if (contentStart < contentEnd) {"
-new = "                if (contentStart < contentEnd && text.substring(contentStart, contentEnd) != \\"\\uFFFC\\") {"
-if "text.substring(contentStart, contentEnd) != \\"\\uFFFC\\" " not in source:
+new = r'                if (contentStart < contentEnd && text.substring(contentStart, contentEnd) != "\uFFFC") {'
+if new not in source:
     if source.count(old) != 1:
         raise SystemExit("Bloco do detector de magias não encontrado para excluir caixinhas.")
     source = source.replace(old, new, 1)
