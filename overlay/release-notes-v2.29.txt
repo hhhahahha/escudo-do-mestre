@@ -1,0 +1,9 @@
+# EDM2.0 v2.29 — fundação para pacotes oficiais de biblioteca
+- Adiciona `OfficialSpellPackageStore`, com leitura offline de catálogos oficiais em GZIP/JSON.
+- Define manifesto com edição, versão, versão de esquema, quantidade de registros, tamanho compactado, SHA-256 e URL HTTPS.
+- Valida tamanho, hash, esquema, contagem, IDs únicos, origem oficial e separação entre registros 2014 e 2024 antes de ativar um pacote.
+- Faz o download em segundo plano e ativa a nova versão somente depois da validação, gravando o ponteiro com `AtomicFile`.
+- Permite remover somente o pacote oficial da edição, mantendo as magias personalizadas nos armazenamentos existentes.
+- Mantém o catálogo embutido como fallback. Ainda não há pacotes publicados, manifesto hospedado nem controles de download/remoção na interface.
+- Especificação do formato: `SPELL_PACKAGE_FORMAT.md`.
+- Candidata Android: versionCode 130 / versionName 2.29. CI e testes funcionais em dispositivo/emulador pendentes.
