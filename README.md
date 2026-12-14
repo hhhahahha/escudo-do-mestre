@@ -13,6 +13,7 @@ Leia estes documentos antes de iniciar qualquer alteração:
 - [Decisões técnicas e regras permanentes](DECISIONS.md)
 - [Instruções para assistentes de IA](AI_INSTRUCTIONS.md)
 - [Quadro de continuidade e pendências](TASKS.md)
+- [Formato dos pacotes baixáveis da biblioteca](SPELL_LIBRARY_PACKAGE_FORMAT.md)
 - [Histórico de versões](CHANGELOG.md)
 
 ## Compilação
