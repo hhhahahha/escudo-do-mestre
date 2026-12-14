@@ -17,6 +17,16 @@
 - [ ] Continuar revisão mecânica das 69 magias de WoW. A presença dos 69 IDs não prova que todas as fichas tenham regras completas verificadas.
 - [ ] Continuar cotejo de suplementos e variantes 2014/2024 que ainda não têm comparação individual.
 
+## Cobertura de suplementos — atualização de 14 de dezembro de 2026
+
+- [x] Confirmar a contagem de 20 magias novas de *Obojima: Tales from Yatamon* com a editora e localizar a seção de magias no sumário oficial do D&D Beyond.
+- [ ] Extrair os 20 títulos de Yatamon e comparar com o catálogo; confrontar 5.5e original com a conversão 2014 sem duplicar por nome.
+- [x] Identificar os sete títulos de magia de *Frontiers of Eberron: Quickstone* no índice oficial.
+- [ ] Cotejar as fichas de Absorb Elements, Earthbind, Earth Tremor e Mold Earth contra as respectivas fontes de origem.
+- [ ] Comparar Magecraft com *Exploring Eberron* e decidir se é reimpressão ou variante mecânica.
+- [ ] Obter e revisar as fichas de Gray Gaze e Orien Step antes de cadastrar.
+- [ ] Manter *Obojima: Tales from Yatamon* (20, 5.5e com conversão) separado de *Tales from the Tall Grass* (50, 2014).
+
 ## Pacotes oficiais — EDM2.0 v2.29
 
 - [x] Definir manifesto por edição e versão de esquema.
