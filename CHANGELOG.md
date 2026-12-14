@@ -7,6 +7,14 @@
 - A matriz distingue comparação secundária de validação final contra o texto licenciado.
 - A auditoria das 69 magias continua aberta; a divergência de progressão de Eye Beam permanece sem alteração por falta de fonte primária.
 
+## Pacote de dados — D&D 5.5e v1.0.0 (14 de dezembro de 2026)
+
+- Publica o primeiro catálogo externo independente para D&D 5.5e em `packages/spells/55e/`.
+- Inclui 338 registros do catálogo atual com origem SRD 5.2.1, consolidados por identidade para evitar aliases duplicados; não inclui magias personalizadas nem conteúdo identificado como exclusivo de outros livros.
+- Gera manifesto de esquema 1 com tamanho compactado de 346.181 bytes e SHA-256 `0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472`.
+- Inclui a atribuição exigida pela licença Creative Commons BY 4.0 do SRD 5.2.1.
+- A instalação, o uso offline, atualização e remoção ainda precisam ser testados no aplicativo; a auditoria da cobertura integral do SRD também permanece aberta.
+
 ## EDM2.0 v2.30 — controles de pacotes oficiais de magia (14 de dezembro de 2026)
 
 - Adiciona em Configurações a opção “Gerenciar pacotes de magias”, com ações para baixar/instalar, verificar atualizações e remover pacotes 5e/5.5e.
