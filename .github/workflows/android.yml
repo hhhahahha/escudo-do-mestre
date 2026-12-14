@@ -96,7 +96,7 @@ jobs:
           grep -Fq 'AtomicFile' "$PACKAGE_STORE" || { echo "::error::Troca atômica de pacote oficial ausente"; exit 1; }
           grep -Fq 'MessageDigest.getInstance("SHA-256")' "$PACKAGE_STORE" || { echo "::error::Validação SHA-256 do pacote ausente"; exit 1; }
           grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Catálogo não prefere o pacote oficial instalado"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Catálogo não combina pacotes oficiais com a base"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
           grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
