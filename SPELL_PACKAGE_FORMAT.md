@@ -1,6 +1,6 @@
 # Formato e ciclo de vida dos pacotes oficiais de magia
 
-**Estado:** leitor, instalador e controles da interface implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. Os pacotes e manifestos ainda não foram publicados.
+**Estado:** leitor, instalador e controles de gerenciamento em Configurações implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. Os pacotes e manifestos ainda não foram publicados.
 
 ## Objetivo
 
