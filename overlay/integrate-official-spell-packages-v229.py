@@ -34,7 +34,7 @@ if "var packagedCatalog by remember(edition)" not in source:
     source = source.replace(custom_state, package_state, 1)
 
 old_library_list = '''val allSpells = remember(edition, customSpells.toList()) {
-        deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)) + customSpells)'''
+        deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)'''
 new_library_list = '''val allSpells = remember(edition, customSpells.toList(), packagedCatalog) {
         deduplicateSpellEntries((packagedCatalog ?: baseSpellCatalog(edition)) + customSpells)'''
 if old_library_list in source:
@@ -74,17 +74,16 @@ if picker_start < 0 or empty_index < 0:
 if source[empty_index:empty_index + len(loading_block)] != loading_block:
     source = source[:empty_index] + loading_block + source[empty_index + len("if (filteredSpells.isEmpty()) {"):]
 
-# The two call sites are the ordinary library screen and the picker data loader.
-old = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
-new = "deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)) + customSpells)"
-if source.count(new) == 0:
-    count = source.count(old)
-    if count != 2:
+# The picker loader runs on Dispatchers.IO and may synchronously read the local package.
+old_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
+new_catalog_line = "deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)) + customSpells)"
+if new_catalog_line not in source:
+    if source.count(old_catalog_line) != 1:
         raise SystemExit(
-            "Expected two official-catalog integration points; "
-            f"found {count}. No catalog content was modified."
+            "Expected one remaining synchronous picker catalog expression; "
+            f"found {source.count(old_catalog_line)}."
         )
-    source = source.replace(old, new)
+    source = source.replace(old_catalog_line, new_catalog_line, 1)
 
 if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
