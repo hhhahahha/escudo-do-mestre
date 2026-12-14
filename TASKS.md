@@ -1,3 +1,27 @@
+# Continuidade — revisão editorial por edição e fonte
+
+**PR:** #50 — branch `feat/audit-export-catalogs-v231`.  
+**Data:** 14 de dezembro de 2026.
+
+## Sussurros Dissonantes — SRD 5.2.1 (2024)
+- [x] Completar mecânica detalhada: alvo visível, resistência de Sabedoria, dano, movimento pela Reação disponível, sucesso e progressão.
+- [x] Adicionar teste de regressão no JSON exportado da fonte 2024.
+- [ ] Confirmar teste e auditoria na CI do novo head.
+
+## Revisão editorial detalhada
+- [x] Criar matriz separada por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`.
+- [ ] Revisar todas as fichas do SRD 5.2.1 (2024), uma por uma.
+- [ ] Revisar todas as fichas do SRD 5.1 (2014), uma por uma.
+- [ ] Revisar o Player’s Handbook 2024 separadamente do SRD 5.2.1.
+- [ ] Revisar o Player’s Handbook 2014 separadamente do SRD 5.1.
+- [ ] Revisar suplementos individualmente, preservando reimpressões e variantes mecânicas.
+- [ ] Registrar fonte consultada, campos comparados, divergências, correções e testes para cada ficha.
+- [ ] Não marcar fonte/livro como revisado enquanto houver fichas pendentes ou bloqueadas.
+
+**Regra de aceite:** passar na auditoria estrutural não significa estar editorialmente revisado. Não inferir mecânicas ausentes; bloquear a ficha até obter fonte primária/licenciada.
+
+---
+
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
