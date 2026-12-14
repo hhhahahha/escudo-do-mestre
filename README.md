@@ -9,6 +9,7 @@ Leia estes documentos antes de iniciar qualquer alteração:
 - [Estado atual do projeto](PROJECT_STATUS.md)
 - [Auditoria e contagem de magias](SPELL_AUDIT.md)
 - [Auditoria da lista de Paladino 2014](PALADIN_2014_AUDIT.md)
+- [Formato e ciclo de vida dos pacotes de biblioteca](SPELL_PACKAGE_FORMAT.md)
 - [Arquitetura e fluxo de atualização](ARCHITECTURE.md)
 - [Decisões técnicas e regras permanentes](DECISIONS.md)
 - [Instruções para assistentes de IA](AI_INSTRUCTIONS.md)
