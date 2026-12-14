@@ -15,14 +15,13 @@ from pathlib import Path
 from build_spell_package import build_package
 
 
-LEGACY_SOURCE_ALIASES = {
-    "SRD 5.2.1 (2024), resumo mecânico em português",
-    "SRD 5.2.1, resumo mecânico em português",
-}
+LEGACY_SRD_SOURCE_ALIAS = re.compile(
+    r"SRD 5\.2\.1(?: \(2024\))?(?:, resumo(?: mecânico)? em português)?"
+)
 
 
 def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) -> list[dict]:
-    """Normalize only known SRD display aliases, including explicit combined aliases."""
+    """Normalize only known SRD 5.2.1 labels, including semicolon-combined aliases."""
     normalized = []
     for record in records:
         if not isinstance(record, dict):
@@ -32,7 +31,9 @@ def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) 
         source_label = updated.get("source")
         if canonical_source == "SRD 5.2.1" and isinstance(source_label, str):
             components = [part.strip() for part in source_label.split(";")]
-            if components and all(part in LEGACY_SOURCE_ALIASES for part in components):
+            if components and all(
+                LEGACY_SRD_SOURCE_ALIAS.fullmatch(part) for part in components
+            ):
                 updated["source"] = canonical_source
         normalized.append(updated)
     return normalized
