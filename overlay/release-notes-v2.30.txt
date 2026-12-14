@@ -6,5 +6,5 @@
 - As operações de rede e leitura dos pacotes acontecem em segundo plano, sem bloquear a interface.
 - A remoção exige confirmação e apaga apenas os dados oficiais da edição; magias personalizadas permanecem intactas.
 - A tela informa quando o manifesto ainda não foi publicado e mantém o catálogo incorporado como fallback.
-- Os manifestos serão hospedados em `packages/spells/55e/manifest.json` e `packages/spells/5e/manifest.json` no branch `main`; os pacotes ainda precisam ser gerados e publicados.
+- O primeiro pacote D&D 5.5e v1.0.0 está publicado em `packages/spells/55e/manifest.json` na `main` (338 registros SRD 5.2.1; 346.181 bytes compactados). O pacote 2014 será publicado separadamente.
 - Candidata Android: versionCode 131 / versionName 2.30. Testes de rede e fluxo completo em dispositivo/emulador continuam pendentes.
