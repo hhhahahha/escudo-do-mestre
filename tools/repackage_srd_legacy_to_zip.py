@@ -15,6 +15,26 @@ from pathlib import Path
 from build_spell_package import build_package
 
 
+LEGACY_SOURCE_ALIASES = {
+    "SRD 5.2.1 (2024), resumo mecânico em português": "SRD 5.2.1",
+}
+
+
+def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) -> list[dict]:
+    """Normalize only the known display alias used by the already-published SRD package."""
+    normalized = []
+    for record in records:
+        if not isinstance(record, dict):
+            normalized.append(record)
+            continue
+        updated = dict(record)
+        alias = updated.get("source")
+        if alias in LEGACY_SOURCE_ALIASES and LEGACY_SOURCE_ALIASES[alias] == canonical_source:
+            updated["source"] = canonical_source
+        normalized.append(updated)
+    return normalized
+
+
 def main() -> int:
     root = Path("packages/spells")
     package_root = root / "55e" / "srd-5-2-1"
@@ -34,7 +54,16 @@ def main() -> int:
         raise SystemExit("Já existe catalog.zip v1.0.1, mas o manifesto não corresponde.")
 
     legacy_manifest = json.loads(root_manifest_path.read_text(encoding="utf-8"))
-    payload = gzip.decompress(legacy_catalog_path.read_bytes())
+    legacy_records = json.loads(gzip.decompress(legacy_catalog_path.read_bytes()).decode("utf-8"))
+    normalized_records = normalize_legacy_source_aliases(
+        legacy_records,
+        legacy_manifest["source"],
+    )
+    payload = json.dumps(
+        normalized_records,
+        ensure_ascii=False,
+        separators=(",", ":"),
+    ).encode("utf-8")
     with tempfile.TemporaryDirectory(prefix="srd-spell-zip-") as temporary:
         input_json = Path(temporary) / "catalog.json"
         input_json.write_bytes(payload)
