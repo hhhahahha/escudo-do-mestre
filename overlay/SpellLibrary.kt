@@ -5981,6 +5981,14 @@ private fun LibrarySpell.withAlphabeticalSpellBatch15Rules2026(): LibrarySpell =
 }
 
 
+/**
+ * Exports the current official edition catalog into a release-ready ZIP package.
+ * The exported payload contains official spells only; custom spells stay in app storage.
+ */
+fun exportBuiltInSpellLibraryPackage(edition: String, packageVersion: String, destination: java.io.File) {
+    SpellLibraryPackageStore.exportZip(edition, baseSpellCatalog(edition), packageVersion, destination)
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -9134,7 +9142,8 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+        val officialSpells = SpellLibraryPackageStore.load(context, edition) ?: baseSpellCatalog(edition)
+        deduplicateSpellEntries(officialSpells + customSpells)
             .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = remember(allSpells, selectedLevel, search) {
@@ -9617,7 +9626,8 @@ fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibraryS
         Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
     }.getOrNull().orEmpty().filter { it.custom }
 
-    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+    val officialSpells = SpellLibraryPackageStore.load(context, edition) ?: baseSpellCatalog(edition)
+    return deduplicateSpellEntries(officialSpells + customSpells)
         .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
 }
 
