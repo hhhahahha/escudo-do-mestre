@@ -1,137 +1,125 @@
 # Formato e ciclo de vida dos pacotes oficiais de magia
 
-**Estado:** leitor, instalador e controles de gerenciamento em Configurações implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. O pacote D&D 5.5e v1.0.0 já está publicado na `main`; o pacote 2014 ainda não foi publicado.
+**Estado:** a PR #48 inicia o gerenciador por pacote. A estrutura de publicação e o armazenamento local foram separados por edição e por fonte. O primeiro pacote publicado é o conjunto SRD 5.2.1 para D&D 5.5e; ainda não há pacote 2014 nem pacotes individuais de suplementos publicados nesta árvore.
 
-## Objetivo
+## Organização exigida
 
-Separar o conteúdo oficial de magias do APK, mantendo no aplicativo o modelo `LibrarySpell`, o leitor, a pesquisa, os filtros, a renderização, as regras e o armazenamento das magias personalizadas.
+A hierarquia é sempre **edição → livro/suplemento → versão → catálogo**. Nunca agrupar todos os livros de uma edição em um único arquivo GZIP.
 
-A primeira distribuição será para D&D 5.5e (2024). D&D 5e (2014) será publicada em pacote próprio, sem misturar os registros das duas edições.
+```text
+packages/spells/
+├── 55e/
+│   ├── index.json
+│   ├── srd-5-2-1/
+│   │   ├── manifest.json
+│   │   ├── README.md
+│   │   └── 1.0.0/catalog.json.gz
+│   └── <id-do-livro-ou-suplemento>/
+│       ├── manifest.json
+│       └── <versao>/catalog.json.gz
+└── 5e/
+    ├── index.json
+    ├── phb-2014/
+    │   ├── manifest.json
+    │   └── <versao>/catalog.json.gz
+    └── <id-do-suplemento>/
+        ├── manifest.json
+        └── <versao>/catalog.json.gz
+```
 
-## Estrutura do pacote
+- `55e` representa D&D 5.5e (2024).
+- `5e` representa D&D 5e (2014).
+- Cada `packageId` identifica uma fonte individual e é único dentro da edição.
+- Livro básico e cada suplemento são pacotes separados.
+- Uma publicação adaptada para ambas as edições só pode ter dois pacotes se as fichas 2014 e 2024 tiverem sido conferidas separadamente.
+- O arquivo `index.json` lista somente pacotes realmente publicados. Não listar um pacote como disponível antes de seu manifesto e catálogo existirem.
 
-Cada edição terá um manifesto JSON e um catálogo compactado em GZIP. O conteúdo descompactado é um array JSON de objetos compatíveis com `LibrarySpell`.
+## Índice por edição
 
-Exemplo ilustrativo de manifesto, não publicado nem apontando para um download real:
+Exemplo real resumido:
 
 ```json
 {
   "edition": "5.5e",
-  "version": "1.0.0",
   "schemaVersion": 1,
-  "recordCount": 567,
-  "compressedBytes": 123456,
-  "sha256": "0000000000000000000000000000000000000000000000000000000000000000",
-  "packageUrl": "https://downloads.example.invalid/spells/5.5e/1.0.0/catalog.json.gz"
+  "packages": [
+    {
+      "packageId": "srd-5-2-1",
+      "title": "Regras básicas — SRD 5.2.1",
+      "source": "SRD 5.2.1",
+      "manifestUrl": "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/srd-5-2-1/manifest.json"
+    }
+  ]
 }
 ```
 
-Os valores de tamanho, hash, contagem, versão e URL acima são apenas exemplos. Um manifesto publicado deve conter os valores medidos do pacote real.
+Cada entrada contém:
+- `packageId`: slug minúsculo estável, com letras, números e hífens.
+- `title`: nome exibido ao usuário, normalmente o título do livro/suplemento.
+- `source`: fonte bibliográfica associada aos registros do pacote.
+- `manifestUrl`: URL HTTPS do manifesto daquele pacote, não de toda a edição.
 
-### Campos obrigatórios
+O índice tem `edition`, `schemaVersion` e `packages`. IDs duplicados, URLs inseguras, edição divergente ou quantidade excessiva de entradas invalidam o índice.
+
+## Manifesto por livro/suplemento
+
+Cada pasta de fonte contém seu próprio `manifest.json`. Os campos obrigatórios são:
 
 | Campo | Regra |
 |---|---|
-| `edition` | `5e` ou `5.5e`; deve coincidir com a edição solicitada |
-| `version` | Identificador curto de versão, limitado a letras, números, ponto, hífen e sublinhado |
-| `schemaVersion` | Versão do esquema suportada pelo aplicativo; atualmente 1 |
-| `recordCount` | Quantidade exata de registros no JSON descompactado |
-| `compressedBytes` | Tamanho exato do arquivo GZIP baixado |
-| `sha256` | SHA-256 hexadecimal de 64 caracteres calculado sobre os bytes compactados |
-| `packageUrl` | URL HTTPS do catálogo GZIP |
+| `edition` | `5e` ou `5.5e`, conforme a edição do pacote |
+| `packageId` | Deve coincidir com o ID da pasta e do índice |
+| `title` | Título do livro/suplemento |
+| `source` | Nome da fonte dos registros |
+| `version` | Versão editorial do pacote |
+| `schemaVersion` | Esquema de dados suportado; atualmente 1 |
+| `recordCount` | Quantidade exata de registros |
+| `compressedBytes` | Tamanho exato do GZIP |
+| `sha256` | SHA-256 hexadecimal dos bytes compactados |
+| `packageUrl` | URL HTTPS do GZIP versionado |
 
-O SHA-256 é calculado sobre o arquivo `catalog.json.gz`, antes de descompactá-lo. A versão do esquema é separada da versão editorial do pacote: mudanças incompatíveis na estrutura exigem um novo `schemaVersion`.
+O conteúdo descompactado é um array JSON de objetos compatíveis com `LibrarySpell`. O hash é calculado sobre o arquivo GZIP antes da descompactação.
 
-## Validação antes da ativação
+## Instalação e armazenamento local
 
-O instalador deve rejeitar o pacote quando:
-
-- A URL, edição, versão, esquema, tamanho, hash ou quantidade de registros for inválida.
-- O download não terminar com sucesso ou exceder os limites de tamanho.
-- O hash dos bytes compactados não corresponder ao manifesto.
-- O conteúdo GZIP/JSON não puder ser lido.
-- A contagem de registros for diferente de `recordCount`.
-- Houver ID vazio ou repetido, registro marcado como personalizado ou ID de outra edição.
-- O esquema não for suportado pela versão instalada do aplicativo.
-
-Limites iniciais no leitor: manifesto até 256 KiB, pacote compactado até 64 MiB e conteúdo descompactado até 128 MiB. Esses limites poderão ser elevados por uma mudança deliberada de implementação e testes.
-
-## Armazenamento local
-
-Os pacotes são guardados no armazenamento privado do aplicativo:
+O aplicativo mantém um diretório e um ponteiro ativo para cada fonte:
 
 ```text
-filesDir/
-  official_spell_packages/
-    55e/
+filesDir/official_spell_packages/
+  55e/
+    srd-5-2-1/
       1.0.0/
         manifest.json
         catalog.json.gz
       active.json
-    5e/
-      1.0.0/
-        manifest.json
-        catalog.json.gz
+    <packageId>/
+      <version>/
+      active.json
+  5e/
+    <packageId>/
+      <version>/
       active.json
 ```
 
-Cada edição tem diretório e ponteiro ativo independentes. O ponteiro identifica a versão e o hash que foram validados.
+A Biblioteca combina os catálogos dos pacotes válidos instalados na mesma edição. Se nenhum pacote externo estiver instalado, usa o catálogo incorporado como fallback. Magias personalizadas continuam nos armazenamentos locais `custom_spells_5e` e `custom_spells_55e`, sem serem gravadas nos pacotes oficiais.
 
-## Atualização transacional
+## Atualização e remoção independentes
 
-1. Baixar o manifesto por HTTPS.
-2. Validar a edição, o esquema e os metadados.
-3. Baixar o GZIP e validar tamanho e SHA-256.
-4. Descompactar e validar todo o catálogo, inclusive IDs e edição.
-5. Gravar o conteúdo e o manifesto no diretório da nova versão.
-6. Somente depois de tudo validado, substituir `active.json` com `AtomicFile`.
-7. Invalidar o cache do catálogo da edição para a próxima leitura.
+Para cada livro/suplemento:
+1. Baixar o manifesto por HTTPS e conferir edição, ID, fonte, versão e esquema.
+2. Baixar somente o GZIP daquela fonte.
+3. Conferir tamanho e SHA-256.
+4. Descompactar e validar quantidade, IDs únicos e ausência de registros personalizados.
+5. Gravar os arquivos da versão nova.
+6. Trocar apenas o `active.json` daquele pacote com `AtomicFile`.
+7. Invalidar o cache da edição para recarregar a união de pacotes instalados.
 
-Se o download ou a validação falhar, o ponteiro ativo não muda e a versão anteriormente instalada continua disponível. Uma versão já ativa não pode ser reutilizada com um hash diferente.
+Uma falha mantém o ponteiro anterior. Remover um pacote apaga apenas seu diretório; os demais livros, suplementos e magias personalizadas permanecem intactos.
 
-## Integração com as magias personalizadas
+## Publicação atual
 
-Os pacotes oficiais não contêm registros `custom=true`. As magias personalizadas continuam nos armazenamentos existentes:
-
-- `custom_spells_5e`
-- `custom_spells_55e`
-
-A leitura combina o catálogo oficial da edição com as magias personalizadas desse mesmo armazenamento. Instalar, atualizar ou remover um pacote oficial não pode apagar, sobrescrever ou migrar as magias personalizadas.
-
-Ao remover um pacote oficial, o aplicativo remove apenas os arquivos oficiais da edição e invalida o cache correspondente. O armazenamento personalizado permanece intacto.
-
-## Endereços dos manifestos
-
-A interface consulta estes endereços HTTPS, conforme a edição selecionada:
-
-- D&D 5.5e: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/manifest.json`
-- D&D 5e 2014: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/5e/manifest.json`
-
-O manifesto D&D 5.5e v1.0.0 e o catálogo compactado já estão publicados na `main`. O pacote contém 338 registros do catálogo atual com origem SRD 5.2.1, 346.181 bytes compactados e SHA-256 `0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472`. O manifesto aponta para `packages/spells/55e/1.0.0/catalog.json.gz`. O manifesto 2014 ainda não foi publicado. O catálogo embutido continua funcionando como fallback.
-
-## Estado de implementação
-
-<badge>Leitor e instalador em desenvolvimento</badge>
-
-Implementado na branch `feat/official-spell-packages-2026-12-14`:
-
-- Modelo do manifesto e ponteiro local por edição.
-- Leitura offline e validação de GZIP/JSON, esquema, contagem, IDs e edição.
-- Download HTTPS em segundo plano com limites de tamanho e SHA-256.
-- Verificação de atualizações consultando somente o manifesto por edição.
-- Controles de interface para baixar/instalar, verificar atualizações e remover, com estados de operação e mensagens de indisponibilidade.
-- Confirmação de remoção, invalidação do catálogo atual e preservação do armazenamento personalizado.
-- Ativação atômica depois de validar o pacote completo.
-- Remoção limitada aos dados oficiais e invalidação do cache.
-- Fallback para o catálogo embutido quando ainda não há pacote válido.
-
-Ainda pendente:
-
-- Exportador que produza o catálogo JSON/GZIP diretamente do catálogo auditado.
-- Gerar um exportador repetível para reconstruir o pacote diretamente do catálogo auditado (a v1.0.0 foi exportada a partir da branch validada).
-- Testar download/instalação, atualização, rollback, remoção, modo offline e preservação de magias personalizadas em dispositivo/emulador.
-- Auditar a cobertura integral do SRD 5.2.1 e identificar qualquer magia ausente; os 338 registros publicados refletem o catálogo SRD atual, não uma garantia de cobertura completa.
-- Gerar o pacote 2014 em diretório independente, sem misturar IDs ou registros 2024.
-- Testes funcionais em aparelho/emulador, incluindo falha de rede, interrupção, hash incorreto, esquema desconhecido, atualização, remoção e preservação de magias personalizadas.
-
-Até que essas etapas terminem, a biblioteca oficial ainda é fornecida pelo catálogo embutido no APK. O leitor de pacotes sozinho não disponibiliza um botão de download ao usuário.
+- D&D 5.5e: `packages/spells/55e/index.json`.
+- D&D 5e 2014: `packages/spells/5e/index.json` (sem pacotes publicados ainda).
+- Pacote disponível: `srd-5-2-1`, v1.0.0, 338 registros SRD existentes no catálogo, 346.181 bytes compactados.
+- O conteúdo SRD atual não declara cobertura integral do Livro do Jogador 2024.
+- Livros e suplementos adicionais serão publicados em diretórios próprios após auditoria e exportação dos registros da fonte correspondente.

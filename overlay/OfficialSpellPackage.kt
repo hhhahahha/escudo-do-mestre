@@ -16,14 +16,24 @@ import java.net.URL
 import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
 
-/**
- * Public manifest for an edition-specific official spell package.
- *
- * The package payload is a GZIP-compressed UTF-8 JSON array of LibrarySpell records.
- * packageUrl must be an HTTPS URL and sha256 is calculated over the compressed bytes.
- */
+data class OfficialSpellPackageIndex(
+    val edition: String,
+    val schemaVersion: Int,
+    val packages: List<OfficialSpellPackageDescriptor>
+)
+
+data class OfficialSpellPackageDescriptor(
+    val packageId: String,
+    val title: String,
+    val source: String,
+    val manifestUrl: String
+)
+
 data class OfficialSpellPackageManifest(
     val edition: String,
+    val packageId: String,
+    val title: String,
+    val source: String,
     val version: String,
     val schemaVersion: Int,
     val recordCount: Int,
@@ -34,78 +44,139 @@ data class OfficialSpellPackageManifest(
 
 data class OfficialSpellPackageInstallResult(
     val edition: String,
+    val packageId: String,
+    val title: String,
     val version: String,
     val recordCount: Int,
     val compressedBytes: Long
 )
 
 data class OfficialSpellPackageUpdateInfo(
-    val edition: String,
+    val packageId: String,
+    val title: String,
     val installedVersion: String?,
     val availableVersion: String,
     val recordCount: Int,
     val updateAvailable: Boolean
 )
 
+data class OfficialSpellPackageInstalledInfo(
+    val descriptor: OfficialSpellPackageDescriptor,
+    val installedVersion: String
+)
+
 private data class ActiveOfficialSpellPackage(
     val edition: String,
+    val packageId: String,
     val version: String,
     val schemaVersion: Int,
     val sha256: String
 )
 
 /**
- * Offline-first reader and atomic installer for official spell data packages.
- *
- * Custom spells are deliberately not read, written, or removed here. They remain in the
- * existing SharedPreferences stores custom_spells_5e and custom_spells_55e.
+ * Store for independently downloadable source packages.
+ * Local layout: official_spell_packages/{55e|5e}/{packageId}/{version}/...
+ * Every book/supplement has its own active pointer and can be updated or removed alone.
  */
 object OfficialSpellPackageStore {
     const val CURRENT_SCHEMA_VERSION = 1
 
+    private const val MAX_INDEX_BYTES = 256 * 1024
     private const val MAX_MANIFEST_BYTES = 256 * 1024
     private const val MAX_COMPRESSED_BYTES = 64L * 1024 * 1024
     private const val MAX_UNCOMPRESSED_BYTES = 128L * 1024 * 1024
+    private const val MAX_PACKAGES = 300
     private const val CONNECT_TIMEOUT_MS = 15_000
     private const val READ_TIMEOUT_MS = 30_000
 
     private val gson = Gson()
     private val spellListType = object : TypeToken<List<LibrarySpell>>() {}.type
+    private val loadedCatalogs = mutableMapOf<String, List<LibrarySpell>>()
 
-    /** Returns the active package version without loading its catalog. */
-    fun installedVersion(context: Context, edition: String): String? {
+    /** Backward-compatible name: this now returns the edition's package index URL. */
+    fun manifestUrl(edition: String): String = indexUrl(edition)
+
+    fun indexUrl(edition: String): String {
         requireSupportedEdition(edition)
-        return runCatching { readActivePointer(context, edition)?.version }.getOrNull()
+        return "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/${editionKey(edition)}/index.json"
     }
 
-    /**
-     * Stable manifest location for each independently published edition package.
-     * The files are not considered available until their manifests are published on main.
-     */
-    fun manifestUrl(edition: String): String {
+    fun manifestUrl(edition: String, packageId: String): String {
         requireSupportedEdition(edition)
-        val packageEdition = if (edition == "5.5e") "55e" else "5e"
-        return "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/$packageEdition/manifest.json"
+        requirePackageId(packageId)
+        return "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/${editionKey(edition)}/$packageId/manifest.json"
     }
 
-    /** Downloads and validates only the manifest, without downloading the catalog payload. */
+    suspend fun availablePackages(edition: String): List<OfficialSpellPackageDescriptor> =
+        withContext(Dispatchers.IO) {
+            requireSupportedEdition(edition)
+            val bytes = downloadBytes(indexUrl(edition), MAX_INDEX_BYTES.toLong())
+            val index = gson.fromJson(
+                String(bytes, Charsets.UTF_8),
+                OfficialSpellPackageIndex::class.java
+            ) ?: error("O índice de pacotes está vazio.")
+            validateIndex(index, edition)
+            index.packages
+        }
+
+    fun installedPackages(
+        context: Context,
+        edition: String
+    ): List<OfficialSpellPackageInstalledInfo> {
+        requireSupportedEdition(edition)
+        val directory = editionDirectory(context, edition)
+        val packageDirectories = directory.listFiles()
+            ?.filter { it.isDirectory }
+            ?.sortedBy { it.name }
+            .orEmpty()
+
+        return packageDirectories.mapNotNull { packageDirectory ->
+            runCatching {
+                val packageId = packageDirectory.name
+                requirePackageId(packageId)
+                val active = readActivePointer(context, edition, packageId)
+                    ?: error("Ponteiro ativo ausente.")
+                check(active.edition == edition && active.packageId == packageId)
+                check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+                val manifestFile = File(File(packageDirectory, active.version), "manifest.json")
+                check(manifestFile.isFile)
+                val manifest = parseManifest(manifestFile.readBytes())
+                validateManifest(manifest, edition, packageId)
+                check(manifest.version == active.version)
+                check(manifest.sha256.equals(active.sha256, ignoreCase = true))
+                OfficialSpellPackageInstalledInfo(
+                    descriptor = descriptorFromManifest(manifest),
+                    installedVersion = active.version
+                )
+            }.getOrNull()
+        }
+    }
+
+    fun installedVersion(context: Context, edition: String, packageId: String): String? {
+        requireSupportedEdition(edition)
+        requirePackageId(packageId)
+        return runCatching {
+            readActivePointer(context, edition, packageId)?.version
+        }.getOrNull()
+    }
+
     suspend fun checkForUpdates(
         context: Context,
         edition: String,
-        manifestUrl: String = manifestUrl(edition)
+        descriptor: OfficialSpellPackageDescriptor
     ): OfficialSpellPackageUpdateInfo = withContext(Dispatchers.IO) {
-        requireSupportedEdition(edition)
-        requireHttpsUrl(manifestUrl)
-        val manifestBytes = downloadBytes(manifestUrl, MAX_MANIFEST_BYTES.toLong())
-        val manifest = gson.fromJson(
-            String(manifestBytes, Charsets.UTF_8),
-            OfficialSpellPackageManifest::class.java
-        ) ?: error("O servidor retornou um manifesto vazio.")
-        validateManifest(manifest, edition)
-
-        val installed = installedVersion(context, edition)
+        validateDescriptor(descriptor, edition)
+        val manifest = parseManifest(
+            downloadBytes(descriptor.manifestUrl, MAX_MANIFEST_BYTES.toLong())
+        )
+        validateManifest(manifest, edition, descriptor.packageId)
+        check(manifest.title == descriptor.title && manifest.source == descriptor.source) {
+            "O manifesto não corresponde ao livro/suplemento anunciado no índice."
+        }
+        val installed = installedVersion(context, edition, descriptor.packageId)
         OfficialSpellPackageUpdateInfo(
-            edition = edition,
+            packageId = descriptor.packageId,
+            title = manifest.title,
             installedVersion = installed,
             availableVersion = manifest.version,
             recordCount = manifest.recordCount,
@@ -113,45 +184,130 @@ object OfficialSpellPackageStore {
         )
     }
 
-    /**
-     * Loads and verifies the active package. Returns null when no package is installed or
-     * when its pointer, manifest, compressed payload, hash, schema, or records are invalid.
-     * Callers should then use the embedded catalog as a safe fallback.
-     */
-    private val loadedCatalogs = mutableMapOf<String, List<LibrarySpell>>()
+    suspend fun downloadAndInstall(
+        context: Context,
+        expectedEdition: String,
+        descriptor: OfficialSpellPackageDescriptor
+    ): OfficialSpellPackageInstallResult = withContext(Dispatchers.IO) {
+        validateDescriptor(descriptor, expectedEdition)
+        val manifest = parseManifest(
+            downloadBytes(descriptor.manifestUrl, MAX_MANIFEST_BYTES.toLong())
+        )
+        validateManifest(manifest, expectedEdition, descriptor.packageId)
+        check(manifest.title == descriptor.title && manifest.source == descriptor.source) {
+            "O manifesto não corresponde ao livro/suplemento selecionado."
+        }
 
+        val compressed = downloadBytes(manifest.packageUrl, MAX_COMPRESSED_BYTES)
+        check(compressed.size.toLong() == manifest.compressedBytes) {
+            "O tamanho do pacote baixado não corresponde ao manifesto."
+        }
+        check(sha256(compressed).equals(manifest.sha256, ignoreCase = true)) {
+            "Falha na verificação SHA-256 do pacote."
+        }
+        val spells = decodeAndValidateCatalog(compressed, manifest)
+
+        val packageDirectory = packageDirectory(context, expectedEdition, descriptor.packageId)
+        val activePointer = readActivePointer(context, expectedEdition, descriptor.packageId)
+        if (activePointer?.version == manifest.version) {
+            check(activePointer.sha256.equals(manifest.sha256, ignoreCase = true)) {
+                "Uma versão publicada não pode ser sobrescrita com conteúdo diferente."
+            }
+            return@withContext installResult(manifest, compressed.size.toLong(), spells.size)
+        }
+
+        val versionDirectory = File(packageDirectory, manifest.version)
+        if (versionDirectory.exists()) {
+            check(versionDirectory.deleteRecursively()) {
+                "Não foi possível limpar uma tentativa anterior de instalação incompleta."
+            }
+        }
+        check(versionDirectory.canonicalFile.parentFile == packageDirectory.canonicalFile) {
+            "Versão de pacote inválida."
+        }
+        check(versionDirectory.mkdirs() || versionDirectory.isDirectory) {
+            "Não foi possível criar o diretório do pacote."
+        }
+
+        writeAtomically(File(versionDirectory, "catalog.json.gz"), compressed)
+        writeAtomically(
+            File(versionDirectory, "manifest.json"),
+            gson.toJson(manifest).toByteArray(Charsets.UTF_8)
+        )
+
+        val newPointer = ActiveOfficialSpellPackage(
+            edition = expectedEdition,
+            packageId = descriptor.packageId,
+            version = manifest.version,
+            schemaVersion = manifest.schemaVersion,
+            sha256 = manifest.sha256.lowercase()
+        )
+        writeAtomically(
+            File(packageDirectory, "active.json"),
+            gson.toJson(newPointer).toByteArray(Charsets.UTF_8)
+        )
+
+        invalidateCachedCatalog(expectedEdition)
+        installResult(manifest, compressed.size.toLong(), spells.size)
+    }
+
+    /** Returns every valid installed source package. Null means none are installed. */
     fun load(context: Context, edition: String): List<LibrarySpell>? {
         requireSupportedEdition(edition)
         synchronized(loadedCatalogs) {
             loadedCatalogs[edition]?.let { return it }
-            val loaded = runCatching {
-                val active = readActivePointer(context, edition) ?: return@runCatching null
-                check(active.edition == edition)
-                check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+            val directories = editionDirectory(context, edition).listFiles()
+                ?.filter { it.isDirectory }
+                ?.sortedBy { it.name }
+                .orEmpty()
 
-                val versionDirectory = File(editionDirectory(context, edition), active.version)
-                val manifestFile = File(versionDirectory, "manifest.json")
-                val catalogFile = File(versionDirectory, "catalog.json.gz")
-                check(manifestFile.isFile && catalogFile.isFile)
+            val catalogs = directories.mapNotNull { directory ->
+                runCatching { loadPackage(context, edition, directory.name) }.getOrNull()
+            }
+            if (catalogs.isEmpty()) return null
 
-                val manifest = gson.fromJson(
-                    manifestFile.readText(Charsets.UTF_8),
-                    OfficialSpellPackageManifest::class.java
-                ) ?: error("Manifesto local vazio ou inválido.")
-
-                validateManifest(manifest, edition)
-                check(manifest.version == active.version)
-                check(manifest.sha256.equals(active.sha256, ignoreCase = true))
-
-                val compressed = catalogFile.readBytes()
-                check(compressed.size.toLong() == manifest.compressedBytes)
-                check(sha256(compressed).equals(manifest.sha256, ignoreCase = true))
-
-                decodeAndValidateCatalog(compressed, manifest)
-            }.getOrNull() ?: return null
-            loadedCatalogs[edition] = loaded
-            return loaded
+            val combined = catalogs.flatten()
+            loadedCatalogs[edition] = combined
+            return combined
         }
+    }
+
+    /** Removes one source package only. Other books and all custom spells remain untouched. */
+    fun remove(context: Context, edition: String, packageId: String) {
+        requireSupportedEdition(edition)
+        requirePackageId(packageId)
+        val directory = packageDirectory(context, edition, packageId)
+        if (directory.exists() && !directory.deleteRecursively()) {
+            throw IOException("Não foi possível remover o pacote $packageId de D&D $edition.")
+        }
+        invalidateCachedCatalog(edition)
+    }
+
+    private fun loadPackage(
+        context: Context,
+        edition: String,
+        packageId: String
+    ): List<LibrarySpell> {
+        requirePackageId(packageId)
+        val active = readActivePointer(context, edition, packageId)
+            ?: error("Ponteiro ativo ausente.")
+        check(active.edition == edition && active.packageId == packageId)
+        check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+
+        val versionDirectory = File(packageDirectory(context, edition, packageId), active.version)
+        val manifestFile = File(versionDirectory, "manifest.json")
+        val catalogFile = File(versionDirectory, "catalog.json.gz")
+        check(manifestFile.isFile && catalogFile.isFile)
+
+        val manifest = parseManifest(manifestFile.readBytes())
+        validateManifest(manifest, edition, packageId)
+        check(manifest.version == active.version)
+        check(manifest.sha256.equals(active.sha256, ignoreCase = true))
+
+        val compressed = catalogFile.readBytes()
+        check(compressed.size.toLong() == manifest.compressedBytes)
+        check(sha256(compressed).equals(manifest.sha256, ignoreCase = true))
+        return decodeAndValidateCatalog(compressed, manifest)
     }
 
     private fun invalidateCachedCatalog(edition: String) {
@@ -160,113 +316,25 @@ object OfficialSpellPackageStore {
         }
     }
 
-    /**
-     * Downloads a small manifest and its GZIP catalog off the main thread. The active pointer
-     * changes only after the new package has passed every validation step. The previous active
-     * package remains usable if download, decompression, parsing, or validation fails.
-     */
-    suspend fun downloadAndInstall(
-        context: Context,
-        expectedEdition: String,
-        manifestUrl: String
-    ): OfficialSpellPackageInstallResult = withContext(Dispatchers.IO) {
-        requireSupportedEdition(expectedEdition)
-        requireHttpsUrl(manifestUrl)
+    private fun editionDirectory(context: Context, edition: String): File =
+        File(File(context.filesDir, "official_spell_packages"), editionKey(edition))
 
-        val manifestBytes = downloadBytes(manifestUrl, MAX_MANIFEST_BYTES.toLong())
-        val manifest = gson.fromJson(
-            String(manifestBytes, Charsets.UTF_8),
-            OfficialSpellPackageManifest::class.java
-        ) ?: error("O servidor retornou um manifesto vazio.")
-
-        validateManifest(manifest, expectedEdition)
-        val compressed = downloadBytes(manifest.packageUrl, MAX_COMPRESSED_BYTES)
-        check(compressed.size.toLong() == manifest.compressedBytes) {
-            "O tamanho do pacote baixado não corresponde ao manifesto."
+    private fun packageDirectory(context: Context, edition: String, packageId: String): File {
+        requirePackageId(packageId)
+        val editionDirectory = editionDirectory(context, edition)
+        val directory = File(editionDirectory, packageId)
+        check(directory.canonicalFile.parentFile == editionDirectory.canonicalFile) {
+            "Identificador de pacote inválido."
         }
-        check(sha256(compressed).equals(manifest.sha256, ignoreCase = true)) {
-            "Falha na verificação SHA-256 do pacote."
-        }
-
-        // Decode and validate before touching the currently active package pointer.
-        val spells = decodeAndValidateCatalog(compressed, manifest)
-
-        val currentPointer = readActivePointer(context, expectedEdition)
-        if (currentPointer?.version == manifest.version) {
-            check(currentPointer.sha256.equals(manifest.sha256, ignoreCase = true)) {
-                "Uma versão publicada não pode ser sobrescrita com conteúdo diferente."
-            }
-            return@withContext OfficialSpellPackageInstallResult(
-                edition = expectedEdition,
-                version = manifest.version,
-                recordCount = spells.size,
-                compressedBytes = compressed.size.toLong()
-            )
-        }
-
-        val editionDirectory = editionDirectory(context, expectedEdition)
-        val versionDirectory = File(editionDirectory, manifest.version)
-        if (versionDirectory.exists()) {
-            check(versionDirectory.deleteRecursively()) {
-                "Não foi possível limpar uma tentativa anterior de instalação incompleta."
-            }
-        }
-        check(versionDirectory.canonicalFile.parentFile == editionDirectory.canonicalFile) {
-            "Versão de pacote inválida."
-        }
-        if (!versionDirectory.exists()) {
-            check(versionDirectory.mkdirs()) { "Não foi possível criar o diretório do pacote." }
-        }
-        check(versionDirectory.isDirectory) { "O destino do pacote não é um diretório." }
-
-        writeAtomically(
-            File(versionDirectory, "catalog.json.gz"),
-            compressed
-        )
-        writeAtomically(
-            File(versionDirectory, "manifest.json"),
-            gson.toJson(manifest).toByteArray(Charsets.UTF_8)
-        )
-
-        val activePointer = ActiveOfficialSpellPackage(
-            edition = expectedEdition,
-            version = manifest.version,
-            schemaVersion = manifest.schemaVersion,
-            sha256 = manifest.sha256.lowercase()
-        )
-        writeAtomically(
-            File(editionDirectory, "active.json"),
-            gson.toJson(activePointer).toByteArray(Charsets.UTF_8)
-        )
-
-        invalidateCachedCatalog(expectedEdition)
-
-        OfficialSpellPackageInstallResult(
-            edition = expectedEdition,
-            version = manifest.version,
-            recordCount = spells.size,
-            compressedBytes = compressed.size.toLong()
-        )
-    }
-
-    /**
-     * Removes only the downloaded official package for this edition. Custom spell preferences
-     * are stored elsewhere and are intentionally untouched.
-     */
-    fun remove(context: Context, edition: String) {
-        requireSupportedEdition(edition)
-        val directory = editionDirectory(context, edition)
-        if (directory.exists() && !directory.deleteRecursively()) {
-            throw IOException("Não foi possível remover o pacote oficial de $edition.")
-        }
-        invalidateCachedCatalog(edition)
+        return directory
     }
 
     private fun readActivePointer(
         context: Context,
-        edition: String
+        edition: String,
+        packageId: String
     ): ActiveOfficialSpellPackage? {
-        val file = File(editionDirectory(context, edition), "active.json")
+        val file = File(packageDirectory(context, edition, packageId), "active.json")
         if (!file.isFile) return null
         return gson.fromJson(
             file.readText(Charsets.UTF_8),
@@ -274,23 +342,52 @@ object OfficialSpellPackageStore {
         )
     }
 
-    private fun editionDirectory(context: Context, edition: String): File {
-        requireSupportedEdition(edition)
-        val key = if (edition == "5.5e") "55e" else "5e"
-        return File(File(context.filesDir, "official_spell_packages"), key)
+    private fun validateIndex(index: OfficialSpellPackageIndex, expectedEdition: String) {
+        check(index.edition == expectedEdition) { "O índice pertence a outra edição." }
+        check(index.schemaVersion == CURRENT_SCHEMA_VERSION) {
+            "Versão de índice incompatível."
+        }
+        check(index.packages.size <= MAX_PACKAGES) { "O índice contém pacotes demais." }
+        val ids = HashSet<String>()
+        index.packages.forEach { descriptor ->
+            validateDescriptor(descriptor, expectedEdition)
+            check(ids.add(descriptor.packageId)) {
+                "O índice contém o pacote duplicado ${descriptor.packageId}."
+            }
+        }
     }
 
-    private fun requireSupportedEdition(edition: String) {
-        require(edition == "5e" || edition == "5.5e") {
-            "Edição de biblioteca não suportada: $edition"
+    private fun validateDescriptor(
+        descriptor: OfficialSpellPackageDescriptor,
+        expectedEdition: String
+    ) {
+        requireSupportedEdition(expectedEdition)
+        requirePackageId(descriptor.packageId)
+        check(descriptor.title.isNotBlank() && descriptor.title.length <= 120) {
+            "Título de pacote inválido."
         }
+        check(descriptor.source.isNotBlank() && descriptor.source.length <= 120) {
+            "Fonte de pacote inválida."
+        }
+        requireHttpsUrl(descriptor.manifestUrl)
     }
 
     private fun validateManifest(
         manifest: OfficialSpellPackageManifest,
-        expectedEdition: String
+        expectedEdition: String,
+        expectedPackageId: String
     ) {
         check(manifest.edition == expectedEdition) { "O pacote pertence a outra edição." }
+        check(manifest.packageId == expectedPackageId) {
+            "O pacote pertence a outro livro/suplemento."
+        }
+        requirePackageId(manifest.packageId)
+        check(manifest.title.isNotBlank() && manifest.title.length <= 120) {
+            "Título de pacote inválido."
+        }
+        check(manifest.source.isNotBlank() && manifest.source.length <= 120) {
+            "Fonte de pacote inválida."
+        }
         check(manifest.schemaVersion == CURRENT_SCHEMA_VERSION) {
             "Versão de esquema do pacote incompatível."
         }
@@ -352,6 +449,49 @@ object OfficialSpellPackageStore {
         return spells
     }
 
+    private fun descriptorFromManifest(
+        manifest: OfficialSpellPackageManifest
+    ): OfficialSpellPackageDescriptor = OfficialSpellPackageDescriptor(
+        packageId = manifest.packageId,
+        title = manifest.title,
+        source = manifest.source,
+        manifestUrl = manifestUrl(manifest.edition, manifest.packageId)
+    )
+
+    private fun parseManifest(bytes: ByteArray): OfficialSpellPackageManifest =
+        gson.fromJson(
+            String(bytes, Charsets.UTF_8),
+            OfficialSpellPackageManifest::class.java
+        ) ?: error("O servidor retornou um manifesto vazio.")
+
+    private fun installResult(
+        manifest: OfficialSpellPackageManifest,
+        compressedBytes: Long,
+        recordCount: Int
+    ) = OfficialSpellPackageInstallResult(
+        edition = manifest.edition,
+        packageId = manifest.packageId,
+        title = manifest.title,
+        version = manifest.version,
+        recordCount = recordCount,
+        compressedBytes = compressedBytes
+    )
+
+    private fun editionKey(edition: String): String =
+        if (edition == "5.5e") "55e" else "5e"
+
+    private fun requireSupportedEdition(edition: String) {
+        require(edition == "5e" || edition == "5.5e") {
+            "Edição de biblioteca não suportada: $edition"
+        }
+    }
+
+    private fun requirePackageId(packageId: String) {
+        require(packageId.matches(Regex("[a-z0-9][a-z0-9-]{0,63}"))) {
+            "Identificador de pacote inválido: $packageId"
+        }
+    }
+
     private fun downloadBytes(urlValue: String, maxBytes: Long): ByteArray {
         requireHttpsUrl(urlValue)
         val connection = (URL(urlValue).openConnection() as HttpURLConnection).apply {
@@ -361,7 +501,6 @@ object OfficialSpellPackageStore {
             setRequestProperty("Accept", "application/json, application/octet-stream")
             setRequestProperty("User-Agent", "Escudo-do-Mestre-SpellLibrary")
         }
-
         try {
             val status = connection.responseCode
             check(status in 200..299) { "Download do pacote falhou (HTTP $status)." }
@@ -376,7 +515,9 @@ object OfficialSpellPackageStore {
                     val read = input.read(buffer)
                     if (read < 0) break
                     total += read
-                    check(total <= maxBytes) { "O arquivo baixado excede o limite permitido." }
+                    check(total <= maxBytes) {
+                        "O arquivo baixado excede o limite permitido."
+                    }
                     output.write(buffer, 0, read)
                 }
                 return output.toByteArray()
@@ -388,7 +529,10 @@ object OfficialSpellPackageStore {
 
     private fun requireHttpsUrl(value: String) {
         val parsed = URL(value)
-        require(parsed.protocol.equals("https", ignoreCase = true) && !parsed.host.isNullOrBlank()) {
+        require(
+            parsed.protocol.equals("https", ignoreCase = true) &&
+                !parsed.host.isNullOrBlank()
+        ) {
             "Pacotes oficiais só podem ser baixados por HTTPS."
         }
     }
@@ -400,8 +544,9 @@ object OfficialSpellPackageStore {
 
     private fun writeAtomically(target: File, bytes: ByteArray) {
         val parent = target.parentFile ?: error("Destino sem diretório pai.")
-        check(parent.exists() || parent.mkdirs()) { "Não foi possível criar o diretório de destino." }
-
+        check(parent.exists() || parent.mkdirs()) {
+            "Não foi possível criar o diretório de destino."
+        }
         val atomicFile = AtomicFile(target)
         var stream: FileOutputStream? = null
         try {

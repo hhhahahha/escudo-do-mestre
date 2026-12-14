@@ -1,10 +1,11 @@
-# EDM2.0 v2.30 — controles de pacotes oficiais de magia
+# EDM2.0 v2.30 — gerenciador de pacotes oficiais por livro/suplemento
 
-- Adiciona em Configurações a opção **Gerenciar pacotes de magias**, com ações para baixar/instalar, verificar atualizações e remover pacotes 5e/5.5e.
-- Remove os controles da Biblioteca, preservando o espaço para busca, filtros e consulta.
-- A verificação consulta somente o manifesto publicado da edição; o download valida HTTPS, esquema, contagem, tamanho e SHA-256 antes de ativar a versão.
-- As operações de rede e leitura dos pacotes acontecem em segundo plano, sem bloquear a interface.
-- A remoção exige confirmação e apaga apenas os dados oficiais da edição; magias personalizadas permanecem intactas.
-- A tela informa quando o manifesto ainda não foi publicado e mantém o catálogo incorporado como fallback.
-- O primeiro pacote D&D 5.5e v1.0.0 está publicado em `packages/spells/55e/manifest.json` na `main` (338 registros SRD 5.2.1; 346.181 bytes compactados). O pacote 2014 será publicado separadamente.
-- Candidata Android: versionCode 131 / versionName 2.30. Testes de rede e fluxo completo em dispositivo/emulador continuam pendentes.
+- Separa os pacotes primeiro por edição (D&D 5.5e e D&D 5e 2014) e depois por livro ou suplemento.
+- Cada fonte tem índice, manifesto, versão e catálogo GZIP próprios; instalar, atualizar ou remover um pacote não altera os demais.
+- A Biblioteca combina os pacotes válidos instalados da edição selecionada e mantém o catálogo incorporado como fallback quando nenhum pacote externo está instalado.
+- O gerenciador continua em Configurações, fora da Biblioteca, com ações de baixar, verificar atualização e remover em cada livro/suplemento.
+- As operações validam HTTPS, edição, ID da fonte, esquema, contagem, tamanho, IDs únicos e SHA-256 antes de ativar a versão.
+- A remoção é limitada ao livro/suplemento selecionado; outros pacotes e magias personalizadas permanecem intactos.
+- O primeiro pacote publicado é Regras básicas — SRD 5.2.1 para D&D 5.5e, com 338 registros que já estavam no catálogo atual. Isso não declara cobertura integral do Livro do Jogador.
+- O índice 5e (2014) está preparado, mas ainda sem pacotes publicados. Suplementos adicionais serão adicionados individualmente após auditoria/exportação da fonte.
+- Testes completos em aparelho/emulador continuam pendentes.
