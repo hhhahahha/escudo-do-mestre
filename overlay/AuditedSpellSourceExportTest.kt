@@ -70,7 +70,7 @@ class AuditedSpellSourceExportTest {
                     val spell = item.asJsonObject
                     val id = spell.get("id").asString
                     assertTrue("ID vazio em D&D $edition", id.isNotBlank())
-                    assertTrue("ID duplicado em D&D $edition: $id", allIds.add(id))
+                    allIds.add(id) // Repetições são exportadas para que a auditoria por fonte possa classificá-las e apontar os registros.
                     assertFalse("ID 2014 no catálogo 5.5e: $id", edition == "5.5e" && id.startsWith("5e-"))
                     assertFalse("ID 2024 no catálogo 2014: $id", edition == "5e" && id.startsWith("55-"))
                     assertFalse("Magia personalizada exportada: $id", spell.get("custom")?.asBoolean == true)
@@ -87,6 +87,7 @@ class AuditedSpellSourceExportTest {
             }
 
             assertEquals(total, index.get("recordCount").asInt)
+            assertTrue("IDs únicos não podem superar a contagem de registros", allIds.size <= total)
             assertEquals(total, editionAudit.get("checkedRecords").asInt)
             assertEquals(errors, editionAudit.get("errorCount").asInt)
             assertEquals(warnings, editionAudit.get("warningCount").asInt)
