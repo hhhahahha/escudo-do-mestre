@@ -6097,13 +6097,19 @@ private data class AuditedSpellSourceIndex(
     val sources: List<AuditedSpellSourceIndexEntry>
 )
 
-private fun canonicalAuditedSpellSource(source: String): String =
-    source.trim()
+private fun canonicalAuditedSpellSource(source: String): String {
+    val canonical = source.trim()
         .replace(
             Regex(",\\s*resumo(?: mecânico)? em português$", RegexOption.IGNORE_CASE),
             ""
         )
         .trim()
+    return when (canonical) {
+        "SRD 5.1" -> "SRD 5.1 (2014)"
+        "SRD 5.2.1" -> "SRD 5.2.1 (2024)"
+        else -> canonical
+    }
+}
 
 private fun auditedSpellSourceSlug(source: String): String =
     Normalizer.normalize(source, Normalizer.Form.NFD)
