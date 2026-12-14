@@ -1,12 +1,31 @@
 # Quadro de continuidade
 
-**Revisado em:** 13 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.25 / versionCode 126 (CI pendente; teste em dispositivo pendente)  
-**CI:** v2.21 validada no workflow #1562. A v2.22 foi aprovada no workflow #1571; a v2.23 está em nova validação e o teste funcional em dispositivo permanece pendente.  
-**Branch de trabalho:** fix/quick-rolls-history-v220  
-**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.25, aliases completos e sugestão de magia sempre disponível), ambas abertas e ainda não integradas à main.  
-**Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
+**Revisado em:** 14 de dezembro de 2026  
+**Branch de trabalho:** `fix/spell-recognition-v226`  
+**Pull request:** [#43 — reconhecimento e aliases de magias, v2.27](https://github.com/hhhahahha/escudo-do-mestre/pull/43), em revisão (draft).  
+**Versão candidata:** EDM2.0 v2.27 / versionCode 128.  
+**CI:** head anterior aprovado no workflow #1597; a nova correção da biblioteca aguarda CI própria.  
+**Teste em dispositivo/emulador:** pendente.
 
+## Biblioteca — duplicata de Controlar Chamas
+
+- [x] Rastrear a duplicata até às reimpressões EEPC/XGE geradas pelo catálogo.
+- [x] Consolidar a ficha apenas para Control Flames, que tem dados idênticos nas duas fontes.
+- [x] Preservar as duas atribuições de fonte na entrada unificada.
+- [x] Manter separadas as reimpressões com diferenças mecânicas ou de classes.
+- [x] Acrescentar uma verificação de regressão ao workflow Android.
+- [ ] Confirmar CI completa no novo head.
+- [ ] Testar Biblioteca de Magias e “Colecionar magia” no aparelho/emulador.
+
+## Pendências gerais da biblioteca
+
+- [ ] Continuar a revisão editorial das magias e suplementos que ainda não foram cotejados individualmente.
+- [ ] Continuar a auditoria de variantes 2014/2024 e de publicações suplementares sem presumir que reimpressões têm regras idênticas.
+- [ ] Auditar e reconciliar as magias do crossover `D&D: World of Warcraft`.
+- [ ] Implementar a biblioteca oficial como pacote compacto opcional, baixável sob demanda, verificável por versão/hash, atualizável de forma atômica e disponível offline.
+- [ ] Separar os dados oficiais do Kotlin/APK e testar download, falha de rede, atualização e remoção sem apagar magias personalizadas.
+- [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência das magias personalizadas nas duas edições.
+- [ ] Instalar e testar o APK em dispositivo físico ou emulador.
 
 ## Busca completa de magias e sugestões garantidas — v2.25
 
