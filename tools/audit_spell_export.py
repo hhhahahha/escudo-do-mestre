@@ -172,15 +172,41 @@ def audit_archive(path: Path) -> dict:
                     source_errors.append(f"{source}: contagem de erros inválida.")
                 if source_audit.get("status") == "REPROVADO" and source_audit.get("errorCount", 0) == 0:
                     source_errors.append(f"{source}: status reprovado sem erros registrados.")
+                catalog_issues = source_audit.get("issues", [])
+                if not isinstance(catalog_issues, list):
+                    catalog_issues = []
+                    source_errors.append(f"{source}: relatório issues não é uma lista.")
+                catalog_error_count = sum(
+                    1 for issue in catalog_issues
+                    if isinstance(issue, dict) and issue.get("severity") == "ERROR"
+                )
+                catalog_warning_count = sum(
+                    1 for issue in catalog_issues
+                    if isinstance(issue, dict) and issue.get("severity") == "WARNING"
+                )
+                if catalog_error_count != source_audit.get("errorCount", 0):
+                    source_errors.append(f"{source}: quantidade de erros não corresponde aos detalhes.")
+                if catalog_warning_count != source_audit.get("warningCount", 0):
+                    source_errors.append(f"{source}: quantidade de avisos não corresponde aos detalhes.")
+                combined_status = (
+                    "REPROVADO" if catalog_error_count or source_errors
+                    else "REVISAR" if catalog_warning_count or source_warnings
+                    else "APROVADO"
+                )
                 source_reports.append({
                     "source": source,
                     "recordCount": len(records),
                     "uniqueIdCount": len(ids_in_source),
-                    "errorCount": source_audit.get("errorCount", 0),
-                    "warningCount": source_audit.get("warningCount", 0),
-                    "status": source_audit.get("status"),
+                    "errorCount": catalog_error_count + len(source_errors),
+                    "warningCount": catalog_warning_count + len(source_warnings),
+                    "status": combined_status,
+                    "catalogAuditStatus": source_audit.get("status"),
+                    "catalogAuditErrorCount": catalog_error_count,
+                    "catalogAuditWarningCount": catalog_warning_count,
+                    "catalogIssues": catalog_issues,
                     "independentErrors": len(source_errors),
                     "independentWarnings": len(source_warnings),
+                    "independentIssueDetails": source_errors + source_warnings,
                 })
                 errors.extend(f"{source}: {item}" for item in source_errors)
                 warnings.extend(f"{source}: {item}" for item in source_warnings)
@@ -193,14 +219,24 @@ def audit_archive(path: Path) -> dict:
             if edition_audit.get("warningCount") != sum(item.get("warningCount", 0) for item in edition_audit.get("sources", [])):
                 errors.append("Contagem de avisos do relatório agregado divergente.")
 
+            catalog_error_count = sum(item["catalogAuditErrorCount"] for item in source_reports)
+            catalog_warning_count = sum(item["catalogAuditWarningCount"] for item in source_reports)
+            independent_error_count = sum(item["independentErrors"] for item in source_reports) + len(errors)
+            independent_warning_count = sum(item["independentWarnings"] for item in source_reports) + len(warnings)
             report["editions"].append({
                 "edition": edition,
                 "recordCount": total,
                 "sourceCount": len(sources),
                 "uniqueIdCount": len(all_ids),
-                "errorCount": len(errors),
-                "warningCount": len(warnings),
-                "status": "REPROVADO" if errors else ("REVISAR" if warnings else "APROVADO"),
+                "errorCount": catalog_error_count + independent_error_count,
+                "warningCount": catalog_warning_count + independent_warning_count,
+                "catalogAuditErrorCount": catalog_error_count,
+                "catalogAuditWarningCount": catalog_warning_count,
+                "independentErrorCount": independent_error_count,
+                "independentWarningCount": independent_warning_count,
+                "status": "REPROVADO" if catalog_error_count or independent_error_count else (
+                    "REVISAR" if catalog_warning_count or independent_warning_count else "APROVADO"
+                ),
                 "sources": source_reports,
                 "errors": errors,
                 "warnings": warnings[:500],
@@ -214,6 +250,10 @@ def audit_archive(path: Path) -> dict:
     report["sourceCount"] = sum(item["sourceCount"] for item in report["editions"])
     report["errorCount"] = len(report["globalErrors"]) + sum(item["errorCount"] for item in report["editions"])
     report["warningCount"] = sum(item["warningCount"] for item in report["editions"])
+    report["catalogAuditErrorCount"] = sum(item["catalogAuditErrorCount"] for item in report["editions"])
+    report["catalogAuditWarningCount"] = sum(item["catalogAuditWarningCount"] for item in report["editions"])
+    report["independentErrorCount"] = sum(item["independentErrorCount"] for item in report["editions"]) + len(report["globalErrors"])
+    report["independentWarningCount"] = sum(item["independentWarningCount"] for item in report["editions"])
     report["status"] = "REPROVADO" if report["errorCount"] else ("REVISAR" if report["warningCount"] else "APROVADO")
     return report
 
@@ -222,7 +262,7 @@ def render_markdown(report: dict) -> str:
     lines = [
         "# Auditoria independente da exportação real",
         "",
-        f"**Estado:** {report['status']} | **Magias:** {report['recordCount']} | **Fontes:** {report['sourceCount']} | **Erros:** {report['errorCount']} | **Avisos:** {report['warningCount']}",
+        f"**Estado:** {report['status']} | **Magias:** {report['recordCount']} | **Fontes:** {report['sourceCount']} | **Erros da auditoria:** {report['catalogAuditErrorCount']} | **Erros independentes:** {report['independentErrorCount']} | **Avisos da auditoria:** {report['catalogAuditWarningCount']} | **Avisos independentes:** {report['independentWarningCount']}",
         "",
         "> Aprovação estrutural não certifica cobertura bibliográfica nem licença de redistribuição.",
         "",
@@ -241,6 +281,15 @@ def render_markdown(report: dict) -> str:
                 f"| {source['source']} | {source['recordCount']} | {source['uniqueIdCount']} | "
                 f"{source['status']} | {source['errorCount']} | {source['warningCount']} |"
             )
+            for issue in source.get("catalogIssues", []):
+                if isinstance(issue, dict):
+                    severity = issue.get("severity", "INFO")
+                    lines.append(
+                        f"- [{severity}] {source['source']}: {issue.get('spellName', '')} "
+                        f"({issue.get('spellId', '')}): {issue.get('message', '')}"
+                    )
+            for issue in source.get("independentIssueDetails", []):
+                lines.append(f"- [INDEPENDENTE] {source['source']}: {issue}")
         lines.append("")
         if edition["errors"]:
             lines += ["### Erros estruturais", ""] + [f"- {item}" for item in edition["errors"][:100]]
