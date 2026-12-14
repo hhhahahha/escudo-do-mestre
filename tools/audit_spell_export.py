@@ -24,7 +24,7 @@ class AuditError(ValueError):
 
 
 def canonical(value: str) -> str:
-    return re.sub(r",\\s*resumo(?: mecânico)? em português$", "", value.strip(), flags=re.I).strip()
+    return re.sub(r",\s*resumo(?: mecânico)? em português$", "", value.strip(), flags=re.I).strip()
 
 
 def normalized(value: str) -> str:
