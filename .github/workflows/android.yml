@@ -42,6 +42,7 @@ jobs:
 
           # Aplica a atualização modular das bibliotecas de magia.
           bash "$GITHUB_WORKSPACE/overlay/apply-update.sh" "$PROJECT_DIR"
+          python3 "$GITHUB_WORKSPACE/overlay/prepare-spell-export-audit-test.py" "$PROJECT_DIR"
           echo "Checkpoint: overlay update script completed."
 
           required_files=(
@@ -117,6 +118,8 @@ jobs:
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
           grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
           grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
+          test -s "$PROJECT_DIR/app/src/test/java/br/com/escudodomestre/AuditedSpellSourceExportTest.kt"
+          grep -Fq 'writeAuditedSpellSourceJsonZip(output)' "$PROJECT_DIR/app/src/test/java/br/com/escudodomestre/AuditedSpellSourceExportTest.kt"
           echo "Checkpoint: package-store assertions passed."
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
@@ -2238,6 +2241,23 @@ jobs:
         with:
           gradle-version: "8.9"
 
+      - name: Exportar e auditar catálogos reais por fonte
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+          SPELL_EXPORT_OUTPUT: ${{ runner.temp }}/audited-spell-catalogs-runtime.zip
+          SPELL_AUDIT_DIR: ${{ runner.temp }}/spell-catalog-audit
+        run: |
+          set -euo pipefail
+          mkdir -p "$SPELL_AUDIT_DIR"
+          gradle -p "$PROJECT_DIR" :app:testDebugUnitTest --tests br.com.escudodomestre.AuditedSpellSourceExportTest
+          python3 "$GITHUB_WORKSPACE/tools/audit_spell_export.py" \
+            --zip "$SPELL_EXPORT_OUTPUT" \
+            --json-out "$SPELL_AUDIT_DIR/report.json" \
+            --markdown-out "$SPELL_AUDIT_DIR/report.md"
+          cat "$SPELL_AUDIT_DIR/report.md"
+          rm -f "$SPELL_EXPORT_OUTPUT"
+
+
       - name: Construir APK assinado
         env:
           PROJECT_DIR: ${{ runner.temp }}/edm20
@@ -2279,4 +2299,13 @@ jobs:
         with:
           name: EDM2.0-PROJETO-FONTE-v2.30
           path: EDM2.0-PROJETO-FONTE-v2.30.zip
+          if-no-files-found: error
+
+      - name: Salvar relatório da auditoria por fonte
+        uses: actions/upload-artifact@v4
+        with:
+          name: EDM2.0-AUDITORIA-CATALOGOS-POR-FONTE
+          path: |
+            ${{ runner.temp }}/spell-catalog-audit/report.json
+            ${{ runner.temp }}/spell-catalog-audit/report.md
           if-no-files-found: error
