@@ -1,12 +1,18 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 13 de dezembro de 2026  
+**Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** main  
-**Branch de trabalho:** fix/quick-rolls-history-v220  
-**Versão candidata:** EDM2.0 v2.25 / versionCode 126 (CI pendente; teste em dispositivo pendente)  
-**Pull requests:** [#41 — gaveta de rolagem v2.19](https://github.com/hhhahahha/escudo-do-mestre/pull/41) e [#42 — busca completa de magias e sugestões garantidas v2.25](https://github.com/hhhahahha/escudo-do-mestre/pull/42), ambas abertas e ainda não integradas à `main`.  
-**CI:** v2.22 aprovada no workflow #1571, incluindo auditoria estática, compilação Gradle, APK assinado, verificação e empacotamento. A v2.23 foi aprovada no workflow #1577, incluindo auditoria, compilação, assinatura, verificação e empacotamento. A v2.24 foi aprovada no workflow #1583, incluindo auditoria, compilação Gradle, assinatura, verificação e empacotamento. A v2.25 está em nova validação; teste funcional em dispositivo permanece pendente.
+**Branch principal:** `main`  
+**Branch de trabalho:** `fix/spell-recognition-v226`  
+**Pull request:** [#43 — reconhecimento e aliases de magias, v2.27](https://github.com/hhhahahha/escudo-do-mestre/pull/43), em revisão (draft).  
+**Versão candidata:** EDM2.0 v2.27 / versionCode 128.  
+**CI:** o head anterior da PR #43 passou no workflow #1597. A correção de Controlar Chamas precisa de CI própria; teste em dispositivo/emulador continua pendente.
+
+## Correção da duplicata Controlar Chamas
+
+A duplicação vinha do catálogo de reimpressões: `withSeparatedEepcReprints()` gera entradas EEPC a partir das fichas XGE, e a chave de deduplicação separava todas as fontes, mesmo quando as duas fichas eram idênticas. A exceção agora consolida apenas `Control Flames`/Controlar Chamas em uma única entrada visível, preservando a atribuição combinada EEPC + XGE. As variantes de fontes diferentes que têm regras ou listas de classes distintas continuam separadas.
+
+A correção afeta tanto a Biblioteca de Magias quanto o seletor “Colecionar magia”, pois ambos usam o mesmo catálogo. O workflow Android ganhou uma verificação de regressão específica.
 
 ## Busca completa de magias e sugestões garantidas — v2.25 (CI pendente)
 
