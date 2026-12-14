@@ -1,5 +1,13 @@
 # Histórico de versões documentado
 
+## Infraestrutura inicial — pacotes oficiais da Biblioteca de Magias (em desenvolvimento)
+
+- Define o esquema 1 com manifesto por edição, contagem de registros e SHA-256.
+- Adiciona exportação ZIP, download HTTPS, validação de IDs e payload, armazenamento privado e ativação atômica com rollback.
+- A Biblioteca e “Colecionar magia” usam o pacote oficial instalado quando válido e mantêm o catálogo embutido como fallback.
+- Magias personalizadas continuam separadas e não entram no pacote oficial.
+- Ainda faltam publicar o primeiro pacote, ligar a interface/WorkManager, implementar remoção e testes de falha antes de liberar a função.
+
 ## EDM2.0 v2.28 — completar Auxílio na biblioteca 2014 (14 de dezembro de 2026)
 
 - Adiciona **Auxílio (Aid)** à lista de magias D&D 5e 2014, com até três alvos, aumento de 5 nos PV atuais e máximos e progressão de +5 por nível de espaço acima do 2º.
