@@ -5,6 +5,41 @@ private data class OfficialSpellPackageSettingsEntry(
 
 @Composable
 fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var exportBusy by remember { mutableStateOf(false) }
+    var exportMessage by remember {
+        mutableStateOf("Exporte um JSON separado para cada livro ou suplemento auditado.")
+    }
+    val exportLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.CreateDocument("application/zip")
+    ) { uri ->
+        if (uri != null) {
+            scope.launch {
+                exportBusy = true
+                exportMessage = "Preparando os catálogos por fonte..."
+                val result = runCatching {
+                    withContext(Dispatchers.IO) {
+                        val output = context.contentResolver.openOutputStream(uri)
+                            ?: error("Não foi possível abrir o arquivo escolhido.")
+                        output.use { writeAuditedSpellSourceJsonZip(it) }
+                    }
+                }
+                exportMessage = result.fold(
+                    onSuccess = { summaries ->
+                        "Exportado: " + summaries.joinToString(" • ") { summary ->
+                            "D&D ${summary.edition}: ${summary.sourceCount} fontes, ${summary.recordCount} magias"
+                        }
+                    },
+                    onFailure = { failure ->
+                        "Falha na exportação: ${failure.message ?: "erro inesperado"}"
+                    }
+                )
+                exportBusy = false
+            }
+        }
+    }
+
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text("Pacotes oficiais de magias", color = SpellInk) },
@@ -21,6 +56,57 @@ fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
                     color = SpellMuted,
                     fontSize = 12.sp
                 )
+                Card(
+                    modifier = Modifier.fillMaxWidth(),
+                    shape = RoundedCornerShape(14.dp),
+                    colors = CardDefaults.cardColors(containerColor = SpellCardColor)
+                ) {
+                    Column(
+                        Modifier.fillMaxWidth().padding(12.dp),
+                        verticalArrangement = Arrangement.spacedBy(7.dp)
+                    ) {
+                        Text(
+                            "Exportar magias auditadas",
+                            color = SpellInk,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 13.sp
+                        )
+                        Text(
+                            "Gera um ZIP com um arquivo JSON por livro/fonte, separado entre D&D 5.5e (2024) e D&D 5e (2014). Magias personalizadas e pacotes baixados não entram na exportação.",
+                            color = SpellMuted,
+                            fontSize = 11.sp,
+                            lineHeight = 15.sp
+                        )
+                        Button(
+                            onClick = {
+                                exportLauncher.launch("magias-auditadas-por-fonte.zip")
+                            },
+                            enabled = !exportBusy,
+                            modifier = Modifier.fillMaxWidth(),
+                            colors = ButtonDefaults.buttonColors(
+                                containerColor = SpellGold,
+                                contentColor = SpellBg
+                            )
+                        ) {
+                            Text(
+                                if (exportBusy) "Exportando..." else "Exportar JSONs por livro",
+                                fontSize = 11.sp
+                            )
+                        }
+                        Text(
+                            exportMessage,
+                            color = if (exportBusy) SpellGold else SpellMuted,
+                            fontSize = 10.sp,
+                            lineHeight = 14.sp
+                        )
+                        Text(
+                            "A exportação é local. Revise a licença de cada fonte antes de redistribuir seus arquivos.",
+                            color = SpellMuted,
+                            fontSize = 9.sp,
+                            lineHeight = 13.sp
+                        )
+                    }
+                }
                 OfficialSpellPackageEditionSettings(edition = "5.5e")
                 OfficialSpellPackageEditionSettings(edition = "5e")
                 Text(
