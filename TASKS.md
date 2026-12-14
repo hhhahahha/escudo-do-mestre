@@ -1,10 +1,10 @@
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`.  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**CI:** workflow #1603 aprovou a v2.27; a CI da v2.28 ainda precisa rodar.  
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de trabalho:** `feature/remote-spell-library-packages-2026-12-14`.  
+**PR:** infraestrutura inicial de pacotes em preparação; CI pendente.  
+**CI:** workflow #1622 aprovou a v2.28 (auditoria, compilação, assinatura, verificação e empacotamento).  
 **Teste físico/emulador:** pendente.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
@@ -28,16 +28,19 @@
 - [x] Encerrar PR #29 como substituída; os dados presentes no catálogo atual já cobrem seu escopo e o ID alternativo de Rajada Prismática não deve virar segunda ficha.
 - [ ] Continuar a revisão mecânica das 69 magias de WoW. Os IDs já estão no catálogo, mas a PR #32 não é prova de revisão mecânica completa; continuar a comparação por fonte e manter separadas as regras que divergirem.
 
-## Separação da biblioteca oficial — próxima frente técnica
+## Separação da biblioteca oficial — infraestrutura inicial
 
-- [ ] Definir esquema versionado do pacote e manifesto por edição.
-- [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
-- [ ] Implementar leitor e validação do manifesto, esquema, quantidade de registros, IDs únicos e SHA-256.
-- [ ] Implementar download sob demanda em segundo plano e armazenamento privado.
-- [ ] Substituir a versão ativa somente após download e validação completos, preservando a versão anterior em falha.
-- [ ] Permitir atualização e remoção do pacote oficial sem apagar magias personalizadas.
-- [ ] Manter consulta offline após download e fallback seguro enquanto o pacote não existir.
-- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção.
+- [x] Definir esquema 1 e manifesto por edição em `SPELL_LIBRARY_PACKAGE_FORMAT.md`.
+- [x] Implementar exportador Kotlin para gerar ZIP oficial com manifesto e SHA-256.
+- [x] Implementar leitor com validação de esquema, edição, quantidade, IDs únicos e SHA-256.
+- [x] Implementar API de download HTTPS e armazenamento privado; a chamada deve ocorrer em thread de I/O.
+- [x] Ativar pacote por troca atômica de diretório e preservar/restaurar a versão anterior em falha.
+- [x] Manter fallback para o catálogo embutido e combinar o pacote oficial com magias personalizadas armazenadas separadamente.
+- [x] Conectar o leitor à Biblioteca de Magias e ao seletor “Colecionar magia”.
+- [ ] Gerar o primeiro ZIP oficial 5.5e no pipeline e publicá-lo em GitHub Releases.
+- [ ] Configurar URL/versionamento de produção e ligar download/progresso à interface ou WorkManager.
+- [ ] Implementar remoção explícita do pacote oficial pela interface sem tocar nas magias personalizadas.
+- [ ] Adicionar testes automatizados para ZIP inválido, rede indisponível, download parcial, hash incorreto, pacote incompatível, rollback, atualização, remoção e offline.
 - [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
 
 ## Testes pendentes de produto
