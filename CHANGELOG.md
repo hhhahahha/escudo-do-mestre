@@ -1,5 +1,12 @@
 # Histórico de versões documentado
 
+## Auditoria WoW — Fase 13 (14 de dezembro de 2026)
+
+- Conferidas individualmente Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike), de 1º círculo, contra transcrições secundárias do Mace Compendium.
+- As fichas já coincidiam nos campos mecânicos comparados; nenhuma alteração foi feita no catálogo.
+- A matriz distingue comparação secundária de validação final contra o texto licenciado.
+- A auditoria das 69 magias continua aberta; a divergência de progressão de Eye Beam permanece sem alteração por falta de fonte primária.
+
 ## EDM2.0 v2.28 — completar Auxílio na biblioteca 2014 (14 de dezembro de 2026)
 
 - Adiciona **Auxílio (Aid)** à lista de magias D&D 5e 2014, com até três alvos, aumento de 5 nos PV atuais e máximos e progressão de +5 por nível de espaço acima do 2º.
