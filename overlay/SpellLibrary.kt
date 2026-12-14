@@ -6382,6 +6382,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
     "55-sussurros" -> copy(
         damageOrHealing = "3d6 de dano psíquico; metade em sucesso",
         savingThrow = "Sabedoria; falha: sofre 3d6 de dano psíquico e deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível de você pelo caminho mais seguro. Sucesso: sofre apenas metade do dano.",
+        mechanics = "Escolha uma criatura que você possa ver dentro do alcance. Ela ouve uma melodia dissonante em sua mente e faz um teste de resistência de Sabedoria. Em falha, sofre 3d6 de dano psíquico e deve usar imediatamente a Reação, se disponível, para se afastar o máximo possível de você pelo caminho mais seguro. Em sucesso, sofre apenas metade do dano; não se afasta. A magia não exige concentração.",
         higherLevels = "+1d6 de dano por nível do espaço acima do 1º."
     )
     "55-sopro" -> copy(
