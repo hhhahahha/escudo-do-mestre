@@ -9,7 +9,8 @@
 
 ## EDM2.0 v2.30 — controles de pacotes oficiais de magia (14 de dezembro de 2026)
 
-- Adiciona à Biblioteca os controles para baixar/instalar, verificar atualizações e remover o pacote oficial da edição selecionada.
+- Adiciona em Configurações a opção “Gerenciar pacotes de magias”, com ações para baixar/instalar, verificar atualizações e remover pacotes 5e/5.5e.
+- Remove o painel de gerenciamento da Biblioteca, deixando a tela dedicada à pesquisa, filtros e consulta das magias.
 - A verificação consulta apenas o manifesto; o download valida o catálogo completo antes de ativá-lo.
 - As operações de rede e armazenamento acontecem em segundo plano, e a lista é atualizada após instalar ou remover.
 - A remoção exige confirmação e preserva as magias personalizadas; o catálogo embutido continua como fallback.
