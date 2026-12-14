@@ -490,12 +490,23 @@ private val independentSpellVariantIds = setOf(
     "supp-scc-witherandbloom", "supp-au-witherandbloom"
 )
 
+// Control Flames has identical rules in EEPC and XGE. Keep both source attributions
+// in the merged entry instead of showing the same spell twice in the library/picker.
+private val identicalEepcXgeReprintSlugs = setOf("controlflames")
+
 private fun spellDeduplicationKey(spell: LibrarySpell): String {
     val origin = if (spell.custom) "custom:" else "official:"
     val identity = spellIdentityKey(spell)
+    val eepcXgeSlug = when {
+        spell.id.startsWith("supp-eepc-") -> spell.id.removePrefix("supp-eepc-")
+        spell.id.startsWith("supp-xge-") -> spell.id.removePrefix("supp-xge-")
+        else -> null
+    }
     val editionScope = when {
         spell.id.startsWith("55-") -> "2024:"
         spell.id.startsWith("5e-") -> "2014:"
+        eepcXgeSlug != null && eepcXgeSlug in identicalEepcXgeReprintSlugs ->
+            "source:eepc-xge-identical:"
         spell.id.startsWith("supp-") -> "source:" + spell.source.trim().lowercase() + ":"
         else -> ""
     }
