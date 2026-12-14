@@ -2250,12 +2250,14 @@ jobs:
           set -euo pipefail
           mkdir -p "$SPELL_AUDIT_DIR"
           gradle -p "$PROJECT_DIR" :app:testDebugUnitTest --tests br.com.escudodomestre.AuditedSpellSourceExportTest
+          audit_status=0
           python3 "$GITHUB_WORKSPACE/tools/audit_spell_export.py" \
             --zip "$SPELL_EXPORT_OUTPUT" \
             --json-out "$SPELL_AUDIT_DIR/report.json" \
-            --markdown-out "$SPELL_AUDIT_DIR/report.md"
+            --markdown-out "$SPELL_AUDIT_DIR/report.md" || audit_status=$?
           cat "$SPELL_AUDIT_DIR/report.md"
           rm -f "$SPELL_EXPORT_OUTPUT"
+          test "$audit_status" -eq 0
 
 
       - name: Construir APK assinado
