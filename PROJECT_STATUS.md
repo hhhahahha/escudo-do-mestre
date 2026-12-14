@@ -2,17 +2,49 @@
 
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** `main`  
-**Branch de trabalho:** `fix/spell-recognition-v226`  
-**Pull request:** [#43 — reconhecimento e aliases de magias, v2.27](https://github.com/hhhahahha/escudo-do-mestre/pull/43), em revisão (draft).  
-**Versão candidata:** EDM2.0 v2.27 / versionCode 128.  
-**CI:** o head anterior da PR #43 passou no workflow #1597. A correção de Controlar Chamas precisa de CI própria; teste em dispositivo/emulador continua pendente.
+**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
+**Branch de trabalho:** `audit/library-followups-2026-12-14`  
+**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
+**Pull requests:** PR #43 integrada; PRs #29, #37, #40 e #41 encerradas como substituídas. PR #33 ainda aberta em rascunho enquanto a correção de Auxílio 2014 é reconciliada; PR #32 permanece em rascunho para a auditoria mecânica de WoW.  
+**CI:** v2.27 validada no workflow #1603, com auditoria, build Android assinado, verificação e empacotamento. A CI da candidata v2.28 ainda está pendente.  
+**Teste em dispositivo:** pendente; não há aparelho/emulador Android ligado a esta sessão.
 
-## Correção da duplicata Controlar Chamas
+## Estado integrado — EDM2.0 v2.27
 
-A duplicação vinha do catálogo de reimpressões: `withSeparatedEepcReprints()` gera entradas EEPC a partir das fichas XGE, e a chave de deduplicação separava todas as fontes, mesmo quando as duas fichas eram idênticas. A exceção agora consolida apenas `Control Flames`/Controlar Chamas em uma única entrada visível, preservando a atribuição combinada EEPC + XGE. As variantes de fontes diferentes que têm regras ou listas de classes distintas continuam separadas.
+- PR #43 foi mesclada à `main`; ela também contém as alterações da PR #41.
+- A duplicação EEPC/XGE de **Controlar Chamas** foi corrigida: a biblioteca e o seletor de coleção mostram uma ficha, preservando as duas fontes.
+- A regra de deduplicação só consolida esse par porque a identidade mecânica foi conferida; variantes com diferenças continuam separadas.
+- A CI #1603 aprovou auditoria estática, compilação Gradle, APK assinado, verificação de assinatura e artefato-fonte.
+- A conferência visual no Android físico/emulador continua pendente.
 
-A correção afeta tanto a Biblioteca de Magias quanto o seletor “Colecionar magia”, pois ambos usam o mesmo catálogo. O workflow Android ganhou uma verificação de regressão específica.
+## Candidata de conteúdo — EDM2.0 v2.28
+
+- A biblioteca 2014 recebe a ficha **Auxílio (Aid)**, que faltava no catálogo 2014 apesar de aparecer na lista de Paladino.
+- O registro inclui nível 2, Abjuração, alcance de 9 m, duração de 8 horas, até três alvos, +5 PV atuais e máximos e +5 adicionais por nível de espaço acima do 2º.
+- A ficha usa o ID 2014 próprio e o alias em inglês `Aid`; a entrada 2024 permanece independente.
+- A classe Paladino para **Luz do Dia** já está no mapeamento efetivo da ficha 2014; não foi criada uma segunda ficha para essa magia nem para as destruições que já usam IDs canônicos.
+- A CI v2.28 verificará a declaração, classes, alias, efeito e progressão de Auxílio. Ainda não foi executada para este head.
+
+A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALADIN_2014_AUDIT.md).
+
+## Auditorias e dependências
+
+- PR #29: encerrada como substituída. A cobertura suplementar e os blocos de invocação abrangidos já aparecem no catálogo atual; a única diferença nominal identificada era um ID alternativo de Rajada Prismática, cuja ficha 2014 já existe sob ID canônico.
+- PR #37: encerrada como substituída. O helper de regras revisadas do 9º círculo 2014 já coincide com o código atual; correções EEPC/XGE antigas não foram reintroduzidas porque a main aplica a errata posterior.
+- PR #40: encerrada como já incorporada. A regra de Localizar Animais ou Plantas 2014 e sua assertion já estão na main.
+- PR #41: encerrada como integrada pela PR #43.
+- PR #33: o inventário de Paladino tem 53 magias no escopo auditado. A candidata v2.28 adiciona Auxílio 2014, que estava ausente no head atual, sem duplicar IDs alternativos que já correspondem a fichas canônicas.
+- PR #32: continua em rascunho. Os 69 IDs de WoW já existem no catálogo, mas a revisão de regras individuais permanece incompleta; não importar descrições não verificadas só para fechar a contagem.
+
+## Separação da biblioteca oficial
+
+**Estado: arquitetura planejada; recurso de download ainda não implementado.**
+
+A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
+
+## Observação sobre o histórico
+
+As seções seguintes preservam registros de trabalho de versões anteriores. Seus status históricos de CI e PR não substituem o estado atual descrito acima.
 
 ## Busca completa de magias e sugestões garantidas — v2.25 (CI pendente)
 
