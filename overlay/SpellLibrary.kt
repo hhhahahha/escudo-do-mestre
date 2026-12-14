@@ -5981,67 +5981,54 @@ private fun LibrarySpell.withAlphabeticalSpellBatch15Rules2026(): LibrarySpell =
 }
 
 
-private fun baseSpellCatalog(edition: String, context: Context): List<LibrarySpell> =
+private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
-            // An installed official package replaces only the official catalog for this edition.
-            // Personal spells are merged separately by the callers.
-            val packagedCatalog = OfficialSpellPackageStore.load(context, edition)
-            if (packagedCatalog != null) {
-                deduplicateSpellEntries(packagedCatalog)
-                    .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
-            } else {
-                val allEntries =
-                    starterSpells(edition).map { it.withCompleteRules() } +
-                        paladin2014SpellBatch(edition) +
-                        extraStarterSpells(edition) +
-                        nextBatchStarterSpells(edition) +
-                        additionalBatchStarterSpells(edition) +
-                        highCircleStarterSpells(edition) +
-                        nextSpellBatch(edition) +
-                        nextSpellBatch2(edition) +
-                        nextSpellBatch3(edition) +
-                        nextSpellBatch4(edition) +
-                        nextSpellBatch5(edition) +
-                        nextSpellBatch6(edition) +
-                        nextSpellBatch7(edition) +
-                        nextSpellBatch8(edition) +
-                        nextSpellBatch9(edition) +
-                        nextSpellBatch10(edition) +
-                        nextSpellBatch11(edition) +
-                        nextSpellBatch12(edition) +
-                        nextSpellBatch13(edition) +
-                        nextSpellBatch14(edition) +
-                        level7Rules2024SpellBatch(edition) +
-                        nextSpellBatch15(edition) +
-                        nextSpellBatch16(edition) +
-                        nextSpellBatch17(edition) +
-                        nextSpellBatch18(edition) +
-                        nextSpellBatch19(edition) +
-                        nextSpellBatch20(edition) +
-                        nextSpellBatch21(edition) +
-                        nextSpellBatch22(edition) +
-                        nextSpellBatch23(edition) +
-                        nextSpellBatch24(edition) +
-                        nextSpellBatch25(edition) +
-                        nextSpellBatch26(edition) +
-                        alphabeticalAuditBatch7to9(edition) +
-                        alphabeticAuditBatch4(edition) +
-                        playerHandbook2024SpellBatch(edition) +
-                        ddbDrops2026SpellBatch(edition) +
-                        worldOfWarcraftSpellBatch(edition) +
-                        auditedCoreSpellAdditions(edition)
-                deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withAlphabeticalSpellBatch7Rules2026().withAlphabeticalSpellBatch8Rules2026().withAlphabeticalSpellBatch9Rules2026().withAlphabeticalSpellBatch10Rules2026().withAlphabeticalSpellBatch11Rules2026().withAlphabeticalSpellBatch12Rules2026().withAlphabeticalSpellBatch13Rules2026().withAlphabeticalSpellBatch14Rules2026().withAlphabeticalSpellBatch15Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
-                    .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
-            }
+            val allEntries =
+                starterSpells(edition).map { it.withCompleteRules() } +
+                    paladin2014SpellBatch(edition) +
+                    extraStarterSpells(edition) +
+                    nextBatchStarterSpells(edition) +
+                    additionalBatchStarterSpells(edition) +
+                    highCircleStarterSpells(edition) +
+                    nextSpellBatch(edition) +
+                    nextSpellBatch2(edition) +
+                    nextSpellBatch3(edition) +
+                    nextSpellBatch4(edition) +
+                    nextSpellBatch5(edition) +
+                    nextSpellBatch6(edition) +
+                    nextSpellBatch7(edition) +
+                    nextSpellBatch8(edition) +
+                    nextSpellBatch9(edition) +
+                    nextSpellBatch10(edition) +
+                    nextSpellBatch11(edition) +
+                    nextSpellBatch12(edition) +
+                    nextSpellBatch13(edition) +
+                    nextSpellBatch14(edition) +
+                    level7Rules2024SpellBatch(edition) +
+                    nextSpellBatch15(edition) +
+                    nextSpellBatch16(edition) +
+                    nextSpellBatch17(edition) +
+                    nextSpellBatch18(edition) +
+                    nextSpellBatch19(edition) +
+                    nextSpellBatch20(edition) +
+                    nextSpellBatch21(edition) +
+                    nextSpellBatch22(edition) +
+                    nextSpellBatch23(edition) +
+                    nextSpellBatch24(edition) +
+                    nextSpellBatch25(edition) +
+                    nextSpellBatch26(edition) +
+                    alphabeticalAuditBatch7to9(edition) +
+                    alphabeticAuditBatch4(edition) +
+                    playerHandbook2024SpellBatch(edition) +
+                    ddbDrops2026SpellBatch(edition) +
+                    worldOfWarcraftSpellBatch(edition) +
+                    auditedCoreSpellAdditions(edition)
+
+            deduplicateSpellEntries(allEntries.map { it.withVerifiedSupplementData().withCanonicalPtBrName().withCompletedSpellRules().withAuditedCoreSpellRules2026().withAlphabeticalSpellBatch5Rules2026().withAlphabeticalSpellBatch6Rules2026().withAlphabeticalSpellBatch7Rules2026().withAlphabeticalSpellBatch8Rules2026().withAlphabeticalSpellBatch9Rules2026().withAlphabeticalSpellBatch10Rules2026().withAlphabeticalSpellBatch11Rules2026().withAlphabeticalSpellBatch12Rules2026().withAlphabeticalSpellBatch13Rules2026().withAlphabeticalSpellBatch14Rules2026().withAlphabeticalSpellBatch15Rules2026().withCompletedSupplementMechanics().withReviewed2014NinthCircle().withReviewed2025And2026SupplementMechanics().withRitualMetadata().withTashaSummonStatBlocks().withMagenCreatureStatBlocks().withEberronHomunculusStatBlock().withDraconicSpiritStatBlock() }.withSeparatedEepcReprints())
+                .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
         }
     }
-
-internal fun invalidateSpellLibraryCache(edition: String) {
-    synchronized(spellCatalogCache) {
-        spellCatalogCache.remove(edition)
-    }
-}
 
 private fun starterSpells(edition: String): List<LibrarySpell> {
     val source = if (edition == "5.5e") "SRD 5.2.1, resumo em português" else "SRD 5.1, resumo em português"
@@ -9147,7 +9134,7 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
-        deduplicateSpellEntries(baseSpellCatalog(edition, context) + customSpells)
+        deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
             .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = remember(allSpells, selectedLevel, search) {
@@ -9630,7 +9617,7 @@ fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibraryS
         Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
     }.getOrNull().orEmpty().filter { it.custom }
 
-    return deduplicateSpellEntries(baseSpellCatalog(edition, context) + customSpells)
+    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
         .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
 }
 
