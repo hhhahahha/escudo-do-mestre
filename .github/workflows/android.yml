@@ -95,8 +95,8 @@ jobs:
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
-          grep -Fq 'loadSpellCollectionCatalog(context, edition)' "$SPELLS" || { echo "::error::Seletor de coleção sem leitura do catálogo em segundo plano"; exit 1; }
-          grep -Fq 'if (catalogLoading)' "$SPELLS" || { echo "::error::Estado de carregamento da biblioteca no seletor ausente"; exit 1; }
+          grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
+          grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
           echo "Checkpoint: package-store assertions passed."
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
