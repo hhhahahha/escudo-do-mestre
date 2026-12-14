@@ -15,6 +15,11 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
+      - name: Testar gerador de pacotes por fonte
+        run: |
+          set -euo pipefail
+          PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_*.py'
+
       - name: Configurar Java
         uses: actions/setup-java@v5
         with:
@@ -101,7 +106,7 @@ jobs:
           grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.30.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.remove(context, edition)' "$SPELLS" || { echo "::error::Remoção oficial não está conectada ao gerenciador"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
           grep -Fq 'Gerenciar pacotes de magias' "$MAIN" || { echo "::error::Acesso ao gerenciador não está nas Configurações"; exit 1; }
           grep -Fq 'showOfficialSpellPackagesDialog' "$MAIN" || { echo "::error::Estado do gerenciador nas Configurações ausente"; exit 1; }
           grep -Fq 'OfficialSpellPackageSettingsDialog' "$MAIN" || { echo "::error::Configurações não abrem o gerenciador de pacotes"; exit 1; }

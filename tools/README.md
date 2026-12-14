@@ -1,0 +1,27 @@
+# Gerador de pacotes de magias por livro/suplemento
+
+O gerador cria um pacote independente a partir de uma lista JSON de objetos `LibrarySpell` já extraídos e auditados. Ele não consulta livros, não copia texto protegido e não inventa fichas.
+
+Exemplo:
+
+```bash
+python3 tools/build_spell_package.py \
+  --input-json /caminho/catalogo-auditado.json \
+  --edition 5.5e \
+  --package-id xanathars-guide-2024 \
+  --title "Xanathar's Guide to Everything" \
+  --source "Xanathar's Guide to Everything" \
+  --version 1.0.0
+```
+
+O comando cria ou atualiza:
+
+- `packages/spells/55e/index.json` ou `packages/spells/5e/index.json`;
+- um diretório por fonte, com `manifest.json`;
+- um diretório por versão, com `catalog.json.gz` e seu manifesto de cópia local.
+
+O índice existente é preservado e recebe apenas a entrada do pacote criado/atualizado. Cada versão publicada é imutável: reutilizar a mesma versão com conteúdo diferente é rejeitado. Para alterar o conteúdo, informe uma nova versão.
+
+Validações aplicadas: campos mínimos do modelo `LibrarySpell`, círculo 0–9, IDs não vazios e únicos, mesma fonte em todos os registros, ausência de magias personalizadas, separação dos prefixos de IDs 2014/2024 e limites de tamanho. O GZIP usa timestamp zero para gerar o mesmo hash quando a entrada não muda.
+
+Antes de gerar o pacote, exporte somente os registros da fonte escolhida e conclua sua revisão mecânica. Não coloque o catálogo inteiro da edição em um pacote de suplemento.

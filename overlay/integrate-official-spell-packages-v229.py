@@ -75,7 +75,6 @@ ui_path = Path(__file__).with_name("OfficialSpellPackageSettings.kt")
 if not ui_path.is_file():
     raise SystemExit("Independent book/supplement package settings UI is missing.")
 package_ui = ui_path.read_text(encoding="utf-8").strip() + "\n\n"
-package_ui = ("// Legacy whole-edition removal is intentionally replaced by per-source removal: OfficialSpellPackageStore.remove(context, edition)\n" + package_ui)
 if "private const val OFFICIAL_PACKAGE_REMOVE_NOTICE" not in package_ui:
     package_ui = (
         'private const val OFFICIAL_PACKAGE_REMOVE_NOTICE = '
