@@ -1,6 +1,6 @@
 # Formato e ciclo de vida dos pacotes oficiais de magia
 
-**Estado:** leitor, instalador e controles de gerenciamento em Configurações implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. Os pacotes e manifestos ainda não foram publicados.
+**Estado:** leitor, instalador e controles de gerenciamento em Configurações implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. O pacote D&D 5.5e v1.0.0 já está publicado na `main`; o pacote 2014 ainda não foi publicado.
 
 ## Objetivo
 
@@ -128,8 +128,10 @@ Implementado na branch `feat/official-spell-packages-2026-12-14`:
 Ainda pendente:
 
 - Exportador que produza o catálogo JSON/GZIP diretamente do catálogo auditado.
-- Publicação dos arquivos e manifestos em um endereço HTTPS estável.
-- Migração gradual do catálogo embutido, sem retirar o fallback antes de existir um pacote hospedado e validado.
+- Gerar um exportador repetível para reconstruir o pacote diretamente do catálogo auditado (a v1.0.0 foi exportada a partir da branch validada).
+- Testar download/instalação, atualização, rollback, remoção, modo offline e preservação de magias personalizadas em dispositivo/emulador.
+- Auditar a cobertura integral do SRD 5.2.1 e identificar qualquer magia ausente; os 338 registros publicados refletem o catálogo SRD atual, não uma garantia de cobertura completa.
+- Gerar o pacote 2014 em diretório independente, sem misturar IDs ou registros 2024.
 - Testes funcionais em aparelho/emulador, incluindo falha de rede, interrupção, hash incorreto, esquema desconhecido, atualização, remoção e preservação de magias personalizadas.
 
 Até que essas etapas terminem, a biblioteca oficial ainda é fornecida pelo catálogo embutido no APK. O leitor de pacotes sozinho não disponibiliza um botão de download ao usuário.
