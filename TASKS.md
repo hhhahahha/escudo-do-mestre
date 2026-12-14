@@ -1,12 +1,23 @@
 # Quadro de continuidade
 
 **Revisado em:** 13 de dezembro de 2026  
-**Versão candidata:** EDM2.0 v2.24 / versionCode 125 (CI pendente; teste em dispositivo pendente)  
+**Versão candidata:** EDM2.0 v2.25 / versionCode 126 (CI pendente; teste em dispositivo pendente)  
 **CI:** v2.21 validada no workflow #1562. A v2.22 foi aprovada no workflow #1571; a v2.23 está em nova validação e o teste funcional em dispositivo permanece pendente.  
 **Branch de trabalho:** fix/quick-rolls-history-v220  
-**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.24, desempenho de fichas extensas + memória), ambas abertas e ainda não integradas à main.  
+**Pull requests:** [#41](https://github.com/hhhahahha/escudo-do-mestre/pull/41) (v2.19) e [#42](https://github.com/hhhahahha/escudo-do-mestre/pull/42) (v2.25, aliases completos e sugestão de magia sempre disponível), ambas abertas e ainda não integradas à main.  
 **Atualização de interface:** fichas compactas e gaveta vertical recolhível de botões quadrados para ATQ, dano, mesa de dados e atalhos personalizados.
 
+
+## Busca completa de magias e sugestões garantidas — v2.25
+
+- [x] Fazer o reconhecimento nas notas consultar todos os aliases PT-BR já registrados na biblioteca, não apenas nome e título inglês.
+- [x] Mapear “Identificação” e “Identificar” para a magia canônica Identify nas edições 5e/5.5e.
+- [x] Incluir aliases derivados de spellIdentityAliases no índice de reconhecimento de notas.
+- [x] Remover o descarte da melhor sugestão por comprimento mínimo, score mínimo ou empate.
+- [x] Garantir que cada toque amarelo devolva uma única melhor sugestão sempre que o catálogo tiver entradas.
+- [x] Preservar confirmação explícita antes de substituir o texto e manter conversão em lote apenas para correspondências exatas.
+- [ ] Confirmar auditoria estática, compilação Gradle, APK assinado e empacotamento na CI v2.25.
+- [ ] Testar em dispositivo: “Identificação”, aliases já usados nas notas, itens com erro de digitação, toque amarelo e confirmação.
 
 ## Desempenho de fichas extensas — v2.24
 
