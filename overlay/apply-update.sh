@@ -441,22 +441,7 @@ if not all(token in source for token in required):
 PYSPELLSUGGEST226
 
 # Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
-python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS"
-# Temporary diagnostics to locate the existing Settings UI inside the source archive.
-python3 - "$MAIN" <<'PYSETTINGSDEBUG'
-from pathlib import Path
-import sys
-lines = Path(sys.argv[1]).read_text(encoding="utf-8").splitlines()
-keys = ("Configurações", "Settings", "settings", "Preferências", "Preferencias")
-hits = [i for i, line in enumerate(lines) if any(key in line for key in keys)]
-print("SETTINGS_DEBUG_HITS", len(hits))
-for index in hits[:50]:
-    start, end = max(0, index - 2), min(len(lines), index + 5)
-    print(f"--- MainActivity.kt:{index + 1} ---")
-    for line_no in range(start, end):
-        print(f"{line_no + 1}: {lines[line_no]}")
-PYSETTINGSDEBUG
-
+python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAIN"
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
