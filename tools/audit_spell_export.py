@@ -197,8 +197,8 @@ def audit_archive(path: Path) -> dict:
                     "source": source,
                     "recordCount": len(records),
                     "uniqueIdCount": len(ids_in_source),
-                    "errorCount": catalog_error_count + len(source_errors),
-                    "warningCount": catalog_warning_count + len(source_warnings),
+                    "errorCount": catalog_error_count,
+                    "warningCount": catalog_warning_count,
                     "status": combined_status,
                     "catalogAuditStatus": source_audit.get("status"),
                     "catalogAuditErrorCount": catalog_error_count,
@@ -273,8 +273,8 @@ def render_markdown(report: dict) -> str:
             "",
             f"{edition['recordCount']} magias em {edition['sourceCount']} fontes; {edition['uniqueIdCount']} IDs únicos.",
             "",
-            "| Livro/fonte | Magias | IDs únicos | Estado | Erros | Avisos |",
-            "|---|---:|---:|---|---:|---:|",
+            "| Livro/fonte | Magias | IDs únicos | Estado | Erros cat. | Avisos cat. | Erros ind. | Avisos ind. |",
+            "|---|---:|---:|---|---:|---:|---:|---:|",
         ]
         for source in edition["sources"]:
             lines.append(
