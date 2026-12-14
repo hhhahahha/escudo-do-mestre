@@ -117,7 +117,7 @@ object OfficialSpellPackageStore {
         requireSupportedEdition(expectedEdition)
         requireHttpsUrl(manifestUrl)
 
-        val manifestBytes = downloadBytes(manifestUrl, MAX_MANIFEST_BYTES)
+        val manifestBytes = downloadBytes(manifestUrl, MAX_MANIFEST_BYTES.toLong())
         val manifest = gson.fromJson(
             String(manifestBytes, Charsets.UTF_8),
             OfficialSpellPackageManifest::class.java
@@ -135,8 +135,26 @@ object OfficialSpellPackageStore {
         // Decode and validate before touching the currently active package pointer.
         val spells = decodeAndValidateCatalog(compressed, manifest)
 
+        val currentPointer = readActivePointer(context, expectedEdition)
+        if (currentPointer?.version == manifest.version) {
+            check(currentPointer.sha256.equals(manifest.sha256, ignoreCase = true)) {
+                "Uma versão publicada não pode ser sobrescrita com conteúdo diferente."
+            }
+            return@withContext OfficialSpellPackageInstallResult(
+                edition = expectedEdition,
+                version = manifest.version,
+                recordCount = spells.size,
+                compressedBytes = compressed.size.toLong()
+            )
+        }
+
         val editionDirectory = editionDirectory(context, expectedEdition)
         val versionDirectory = File(editionDirectory, manifest.version)
+        if (versionDirectory.exists()) {
+            check(versionDirectory.deleteRecursively()) {
+                "Não foi possível limpar uma tentativa anterior de instalação incompleta."
+            }
+        }
         check(versionDirectory.canonicalFile.parentFile == editionDirectory.canonicalFile) {
             "Versão de pacote inválida."
         }
