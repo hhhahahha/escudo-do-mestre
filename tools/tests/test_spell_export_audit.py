@@ -101,7 +101,7 @@ class SpellExportAuditTests(unittest.TestCase):
             write_archive(path, corrupt_source=True)
             result = audit_archive(path)
             self.assertEqual("REPROVADO", result["status"])
-            self.assertGreater(result["errorCount"], 0)
+            self.assertGreater(result["independentErrorCount"], 0)
 
 
 if __name__ == "__main__":
