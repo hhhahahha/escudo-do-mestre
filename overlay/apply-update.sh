@@ -4,6 +4,7 @@ PROJECT_DIR="$1"
 OVERLAY_DIR="$GITHUB_WORKSPACE/overlay"
 MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
 SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
+PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
 GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
@@ -15,6 +16,8 @@ rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+# O leitor/instalador de pacotes oficiais é compilado como parte do mesmo módulo Android.
+cp "$OVERLAY_DIR/OfficialSpellPackage.kt" "$PACKAGE_STORE"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
