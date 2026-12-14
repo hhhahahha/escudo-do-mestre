@@ -36,6 +36,12 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - PR #33: o inventário de Paladino tem 53 magias no escopo auditado. A candidata v2.28 adiciona Auxílio 2014, que estava ausente no head atual, sem duplicar IDs alternativos que já correspondem a fichas canônicas.
 - PR #32: continua em rascunho. Os 69 IDs de WoW já existem no catálogo, mas a revisão de regras individuais permanece incompleta; não importar descrições não verificadas só para fechar a contagem.
 
+## Cobertura de suplementos — atualização de 14 de dezembro de 2026
+
+- *Obojima: Tales from Yatamon*: editora confirma 20 magias novas; lista nominal e cotejo das conversões 2014/2024 ainda pendentes.
+- *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
+- Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
+
 ## Separação da biblioteca oficial
 
 **Estado: arquitetura planejada; recurso de download ainda não implementado.**

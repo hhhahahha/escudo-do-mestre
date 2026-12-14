@@ -28,6 +28,16 @@
 - [x] Encerrar PR #29 como substituída; os dados presentes no catálogo atual já cobrem seu escopo e o ID alternativo de Rajada Prismática não deve virar segunda ficha.
 - [ ] Continuar a revisão mecânica das 69 magias de WoW. Os IDs já estão no catálogo, mas a PR #32 não é prova de revisão mecânica completa; continuar a comparação por fonte e manter separadas as regras que divergirem.
 
+## Cobertura de suplementos — atualização de 14 de dezembro de 2026
+
+- [x] Confirmar a contagem de 20 magias novas de *Obojima: Tales from Yatamon* com a editora e localizar a seção de magias no sumário oficial do D&D Beyond.
+- [ ] Extrair os 20 títulos de Yatamon e comparar com o catálogo; confrontar 5.5e original com a conversão 2014 sem duplicar por nome.
+- [x] Identificar os sete títulos de magia de *Frontiers of Eberron: Quickstone* no índice oficial.
+- [ ] Cotejar as fichas de Absorb Elements, Earthbind, Earth Tremor e Mold Earth contra as respectivas fontes de origem.
+- [ ] Comparar Magecraft com *Exploring Eberron* e decidir se é reimpressão ou variante mecânica.
+- [ ] Obter e revisar as fichas de Gray Gaze e Orien Step antes de cadastrar.
+- [ ] Manter *Obojima: Tales from Yatamon* (20, 5.5e com conversão) separado de *Tales from the Tall Grass* (50, 2014).
+
 ## Separação da biblioteca oficial — próxima frente técnica
 
 - [ ] Definir esquema versionado do pacote e manifesto por edição.

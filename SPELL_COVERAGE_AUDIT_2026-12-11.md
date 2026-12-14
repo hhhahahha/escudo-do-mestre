@@ -109,3 +109,49 @@ Cinco desses nomes são reimpressões ou revisões de magias que já podem exist
 5. Atualizar os totais e a documentação da PR após a conferência.
 
 **Conclusão:** a etapa 1 encontrou lacunas suficientes para impedir que a biblioteca seja declarada completa. O próximo trabalho é montar a matriz título por título para as fontes acima; não adicionar centenas de entradas às cegas.
+
+
+## 8. Atualização de cobertura — 14 de dezembro de 2026
+
+### Obojima: Tales from Yatamon (5.5e, com conversão para 2014)
+
+A página oficial da editora confirma **20 magias novas** em *Tales from Yatamon*. O sumário oficial do D&D Beyond confirma a seção de magias no capítulo de opções de personagem. O livro foi escrito para 5.5e e inclui regras de conversão para 5e/2014; isso não autoriza criar duas fichas por título automaticamente. Cada magia deve ser comparada entre as regras originais 2024 e a conversão 2014, mantendo IDs separados somente quando houver diferença mecânica relevante.
+
+- Contagem confirmada pela editora: 20 magias.
+- Títulos individuais: ainda não extraídos; o índice do D&D Beyond encaminha a seção para a página do produto e não expõe os nomes nesta consulta.
+- Próxima ação: obter a lista nominal das 20 entradas a partir do conteúdo licenciado acessível e comparar cada título com IDs, nomes ingleses e aliases existentes antes de cadastrar.
+
+Fontes:
+- Editora 1985 Games — produto oficial *Tales from Yatamon*, com a contagem de 20 magias e informação de conversão 5.5e/5e: https://obojima.com/products/tales-from-yatamon-pdf
+- D&D Beyond — sumário oficial de *Obojima: Tales from Yatamon*, capítulo 5, seção Spells: https://www.dndbeyond.com/sources/dnd/otfy
+- D&D Beyond — calendário de conteúdo parceiro Q4 2026: https://www.dndbeyond.com/posts/2235-q4-2026-partnered-content-release-schedule
+
+**Não confundir:** *Tales from Yatamon* (20 magias novas, 5.5e com conversão) é uma publicação diferente de *Tales from the Tall Grass* (50 magias, 2014). Os dois pacotes devem ser auditados separadamente.
+
+### Frontiers of Eberron: Quickstone — sete títulos confirmados
+
+O sumário oficial do D&D Beyond lista sete entradas em “New and Revised Spells”:
+
+1. Absorb Elements
+2. Earthbind
+3. Earth Tremor
+4. Gray Gaze
+5. Magecraft
+6. Mold Earth
+7. Orien Step
+
+A comparação nominal indica que Absorb Elements, Earthbind, Earth Tremor e Mold Earth já são magias conhecidas de outras fontes/edições; devem ser tratadas como reimpressões/revisões até o cotejo das fichas confirmar a diferença. Magecraft exige comparação específica com *Exploring Eberron*. Gray Gaze e Orien Step são candidatos a registros novos, ainda sem ficha mecânica validada nesta rodada.
+
+- Cobertura por título: 7/7 identificados no índice oficial.
+- Cadastro e revisão mecânica: pendentes.
+- Não criar novos IDs para as quatro magias conhecidas só para registrar a nova publicação; registrar a origem e criar variante separada apenas se o texto publicado tiver mudança mecânica.
+- Para Magecraft, não assumir equivalência com *Exploring Eberron* sem comparar regra e fonte.
+
+Fonte:
+- D&D Beyond — sumário oficial de *Frontiers of Eberron: Quickstone*, seção “New and Revised Spells”: https://www.dndbeyond.com/sources/dnd/foeq
+
+### Estado após esta rodada
+
+- Yatamon: 20/20 na contagem editorial, 0/20 títulos individualizados nesta rodada.
+- Quickstone: 7/7 títulos identificados, 0/7 fichas mecânicas revisadas nesta rodada.
+- A cobertura não está concluída. Esta atualização corrige o inventário e define a próxima extração; não adiciona fichas ao catálogo.
