@@ -9,6 +9,12 @@
 **CI:** v2.27 validada no workflow #1603; v2.28 validada no workflow #1620, com auditoria, build assinado, verificação de assinatura e empacotamento. CI v2.29 ainda pendente.  
 **Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
 
+## Cobertura de suplementos — atualização de 14 de dezembro de 2026
+
+- *Obojima: Tales from Yatamon*: editora confirma 20 magias novas; lista nominal e cotejo das conversões 2014/2024 ainda pendentes.
+- *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
+- Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
+
 ## Estado integrado — EDM2.0 v2.28
 
 - PR #44 foi mesclada à `main`.
