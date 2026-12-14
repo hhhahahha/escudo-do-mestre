@@ -39,6 +39,6 @@ Em **Configurações → Gerenciar pacotes de magias → Exportar JSONs por livr
   <fonte>.json
 ```
 
-Cada arquivo `<fonte>.json` é um array JSON de objetos `LibrarySpell`, pronto para ser usado como entrada de `build_spell_package.py`. Os índices registram os nomes de fonte, aliases encontrados e a quantidade de registros. Os arquivos são ordenados de forma estável por círculo e nome.
+Cada arquivo `<fonte>.json` é um array JSON de objetos `LibrarySpell`, pronto para ser usado como entrada de `build_spell_package.py`. Os índices registram os nomes de fonte, aliases encontrados, quantidade de registros e status da auditoria. O ZIP também inclui `<fonte>.audit.json` para cada livro/suplemento e `audit.json` por edição. Os relatórios verificam campos obrigatórios vazios, círculos inválidos, IDs repetidos, prefixos de edição incompatíveis e nomes duplicados dentro da mesma fonte. Os arquivos são ordenados de forma estável por círculo e nome. Erros e avisos são preservados no relatório e exibidos no resumo da exportação.
 
 A exportação lê somente `baseSpellCatalog(edition)`: não inclui magias personalizadas nem pacotes externos instalados. O ZIP é criado localmente no dispositivo e não publica nada automaticamente. Antes de transformar uma exportação em pacote público, confirme a licença e os direitos de redistribuição daquela fonte; a presença de uma magia no catálogo do aplicativo não concede esses direitos.
