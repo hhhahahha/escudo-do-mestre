@@ -2,12 +2,21 @@
 
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**Pull requests:** PR #43 integrada; PRs #29, #37, #40 e #41 encerradas como substituídas. PR #33 ainda aberta em rascunho enquanto a correção de Auxílio 2014 é reconciliada; PR #32 permanece em rascunho para a auditoria mecânica de WoW.  
-**CI:** v2.27 validada no workflow #1603, com auditoria, build Android assinado, verificação e empacotamento. A CI da candidata v2.28 ainda está pendente.  
-**Teste em dispositivo:** pendente; não há aparelho/emulador Android ligado a esta sessão.
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de trabalho:** `feat/official-spell-packages-2026-12-14`.  
+**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
+**Pull requests:** PR #43 integrada (v2.27); PR #44 integrada (v2.28); PR #33 encerrada como substituída; PR #32 permanece em rascunho para revisão mecânica de WoW.  
+**CI:** v2.27 validada no workflow #1603; v2.28 validada no workflow #1620, com auditoria, build assinado, verificação de assinatura e empacotamento. CI v2.29 ainda pendente.  
+**Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
+
+## Estado integrado — EDM2.0 v2.28
+
+- PR #44 foi mesclada à `main`.
+- **Auxílio (Aid)** foi adicionado à lista de Paladino 2014, com efeito de até três alvos, +5 PV atuais e máximos e progressão por espaço acima do 2º círculo.
+- A versão 2014 tem ID e alias próprios; Auxílio 2024 permanece separado.
+- A auditoria da lista de Paladino 2014 (53 magias no escopo PHB + opções XGE/TCE) foi reconciliada.
+- A PR #33 foi encerrada como substituída pela integração da PR #44.
+- PRs #29, #37, #40 e #41 foram encerradas como integradas ou substituídas por conteúdo já presente na main. PR #32 permanece draft; seus 69 IDs já existem, mas a revisão mecânica individual ainda não está concluída.
 
 ## Estado integrado — EDM2.0 v2.27
 
@@ -17,39 +26,29 @@
 - A CI #1603 aprovou auditoria estática, compilação Gradle, APK assinado, verificação de assinatura e artefato-fonte.
 - A conferência visual no Android físico/emulador continua pendente.
 
-## Candidata de conteúdo — EDM2.0 v2.28
+## Separação da biblioteca oficial — EDM2.0 v2.29
 
-- A biblioteca 2014 recebe a ficha **Auxílio (Aid)**, que faltava no catálogo 2014 apesar de aparecer na lista de Paladino.
-- O registro inclui nível 2, Abjuração, alcance de 9 m, duração de 8 horas, até três alvos, +5 PV atuais e máximos e +5 adicionais por nível de espaço acima do 2º.
-- A ficha usa o ID 2014 próprio e o alias em inglês `Aid`; a entrada 2024 permanece independente.
-- A classe Paladino para **Luz do Dia** já está no mapeamento efetivo da ficha 2014; não foi criada uma segunda ficha para essa magia nem para as destruições que já usam IDs canônicos.
-- A CI v2.28 verificará a declaração, classes, alias, efeito e progressão de Auxílio. Ainda não foi executada para este head.
+**Estado: primeira camada de código implementada na branch desta candidata; ainda não é uma funcionalidade disponível ao usuário.**
 
-A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALADIN_2014_AUDIT.md).
+- `overlay/OfficialSpellPackage.kt` implementa manifesto versionado, leitor GZIP/JSON, validação SHA-256, limites, IDs únicos, separação por edição e instalador HTTPS assíncrono.
+- A nova versão só se torna ativa depois de validar conteúdo e gravar o ponteiro com `AtomicFile`.
+- `baseSpellCatalog` tenta ler o pacote oficial instalado antes de usar o catálogo embutido como fallback.
+- Remover o pacote oficial não toca nos armazenamentos `custom_spells_5e` e `custom_spells_55e`.
+- A especificação está em [SPELL_PACKAGE_FORMAT.md](SPELL_PACKAGE_FORMAT.md).
+- Ainda faltam o exportador, pacotes reais, publicação do manifesto, controles de baixar/atualizar/remover na interface e testes em dispositivo.
 
-## Auditorias e dependências
+A próxima etapa é gerar e publicar primeiro o pacote 5.5e; a edição 2014 permanece em pacote independente.
 
-- PR #29: encerrada como substituída. A cobertura suplementar e os blocos de invocação abrangidos já aparecem no catálogo atual; a única diferença nominal identificada era um ID alternativo de Rajada Prismática, cuja ficha 2014 já existe sob ID canônico.
-- PR #37: encerrada como substituída. O helper de regras revisadas do 9º círculo 2014 já coincide com o código atual; correções EEPC/XGE antigas não foram reintroduzidas porque a main aplica a errata posterior.
-- PR #40: encerrada como já incorporada. A regra de Localizar Animais ou Plantas 2014 e sua assertion já estão na main.
-- PR #41: encerrada como integrada pela PR #43.
-- PR #33: o inventário de Paladino tem 53 magias no escopo auditado. A candidata v2.28 adiciona Auxílio 2014, que estava ausente no head atual, sem duplicar IDs alternativos que já correspondem a fichas canônicas.
-- PR #32: continua em rascunho. Os 69 IDs de WoW já existem no catálogo, mas a revisão de regras individuais permanece incompleta; não importar descrições não verificadas só para fechar a contagem.
+## Auditorias pendentes
 
-## Separação da biblioteca oficial
-
-**Estado:** primeira camada de código na branch `feat/official-spell-packages-2026-12-14`, empilhada sobre a candidata de conteúdo v2.28.
-
-- `OfficialSpellPackage.kt` acrescenta manifesto versionado, leitura GZIP/JSON, validação SHA-256, limites de tamanho, validação de IDs/edição e instalador HTTPS assíncrono.
-- A nova versão só se torna ativa depois da validação completa e da gravação atômica do ponteiro.
-- `baseSpellCatalog` tenta ler o pacote oficial instalado antes de usar o catálogo embutido.
-- As magias personalizadas continuam em SharedPreferences independentes; instalar/remover pacote oficial não toca nesses armazenamentos.
-- **Ainda não há pacote oficial publicado, manifesto hospedado, exportador de release nem botão de download/remoção na interface.** O catálogo embutido permanece como fallback. O recurso ainda não está disponível ao usuário.
-- A próxima entrega precisa gerar/publicar os pacotes e ligar a interface ao manifesto. Começar pela 5.5e e manter o catálogo 2014 separado.
+- Continuar a revisão mecânica das 69 magias de `D&D: World of Warcraft Gameplay Expansion`. Os IDs existem, mas não confundir presença nominal com auditoria de regras concluída.
+- Prosseguir com auditorias de suplementos e variantes 2014/2024 não cotejadas por fonte.
+- Testar pesquisa, filtros, detalhes, rolagem e persistência das magias personalizadas nas duas edições.
+- Instalar e testar o APK em dispositivo físico/emulador.
 
 ## Observação sobre o histórico
 
-As seções seguintes preservam registros de trabalho de versões anteriores. Seus status históricos de CI e PR não substituem o estado atual descrito acima.
+As seções seguintes preservam registros de trabalho de versões anteriores. Seus estados históricos de CI e PR não substituem o resumo atual acima.
 
 ## Busca completa de magias e sugestões garantidas — v2.25 (CI pendente)
 
