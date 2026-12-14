@@ -16,12 +16,12 @@ def main() -> None:
 
     gradle = gradle_file.read_text(encoding="utf-8")
     if "junit:junit:" not in gradle and "libs.junit" not in gradle:
-        anchor = re.search(r"(?m)^dependencies\\s*\\{", gradle)
+        anchor = re.search(r"(?m)^dependencies\s*\{", gradle)
         if anchor is None:
             raise SystemExit("Bloco dependencies não encontrado no app/build.gradle.kts.")
         gradle = (
             gradle[:anchor.end()]
-            + '\\n    testImplementation("junit:junit:4.13.2")'
+            + '\n    testImplementation("junit:junit:4.13.2")'
             + gradle[anchor.end():]
         )
         gradle_file.write_text(gradle, encoding="utf-8")
