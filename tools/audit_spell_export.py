@@ -24,8 +24,11 @@ class AuditError(ValueError):
 
 
 def canonical(value: str) -> str:
-    return re.sub(r",\s*resumo(?: mecânico)? em português$", "", value.strip(), flags=re.I).strip()
-
+    value = re.sub(r",\s*resumo(?: mecânico)? em português$", "", value.strip(), flags=re.I).strip()
+    return {
+        "SRD 5.1": "SRD 5.1 (2014)",
+        "SRD 5.2.1": "SRD 5.2.1 (2024)",
+    }.get(value, value)
 
 def normalized(value: str) -> str:
     return "".join(c for c in unicodedata.normalize("NFD", value.casefold()) if unicodedata.category(c) != "Mn")
