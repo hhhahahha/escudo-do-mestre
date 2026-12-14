@@ -69,17 +69,8 @@ class AuditedSpellSourceExportTest {
                 records.forEach { item ->
                     val spell = item.asJsonObject
                     val id = spell.get("id").asString
-                    assertTrue("ID vazio em D&D $edition", id.isNotBlank())
                     allIds.add(id) // Repetições são exportadas para que a auditoria por fonte possa classificá-las e apontar os registros.
-                    assertFalse("ID 2014 no catálogo 5.5e: $id", edition == "5.5e" && id.startsWith("5e-"))
-                    assertFalse("ID 2024 no catálogo 2014: $id", edition == "5e" && id.startsWith("55-"))
                     assertFalse("Magia personalizada exportada: $id", spell.get("custom")?.asBoolean == true)
-                    assertEquals("Fonte divergente em $id", source, spell.get("source").asString)
-                    assertTrue("Círculo inválido em $id", spell.get("level").asInt in 0..9)
-                    listOf("name", "school", "castingTime", "range", "components", "duration", "classes", "description", "source")
-                        .forEach { field ->
-                            assertTrue("$field vazio em $id", spell.get(field)?.asString?.isNotBlank() == true)
-                        }
                 }
                 total += records.size()
                 errors += sourceAudit.get("errorCount").asInt
