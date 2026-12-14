@@ -15,6 +15,9 @@ rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+# Optional downloadable official library package store.
+PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibraryPackageStore.kt"
+cp "$OVERLAY_DIR/SpellLibraryPackageStore.kt" "$PACKAGE_STORE"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
