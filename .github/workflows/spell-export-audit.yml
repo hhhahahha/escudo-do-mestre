@@ -1,0 +1,80 @@
+name: Audit real spell catalog export
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches: [main]
+    paths:
+      - "EDM2.0.zip"
+      - "overlay/**"
+      - "tools/audit_spell_export.py"
+      - ".github/workflows/spell-export-audit.yml"
+  push:
+    branches: ["audit/runtime-catalog-export-v232"]
+    paths:
+      - "EDM2.0.zip"
+      - "overlay/**"
+      - "tools/audit_spell_export.py"
+      - ".github/workflows/spell-export-audit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  runtime-export:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar projeto
+        uses: actions/checkout@v5
+
+      - name: Configurar Java
+        uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Configurar Gradle
+        uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: "8.9"
+
+      - name: Preparar projeto e teste de exportação
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+        run: |
+          set -euo pipefail
+          test -s "$GITHUB_WORKSPACE/EDM2.0.zip"
+          mkdir -p "$PROJECT_DIR"
+          unzip -q "$GITHUB_WORKSPACE/EDM2.0.zip" -d "$PROJECT_DIR"
+          bash "$GITHUB_WORKSPACE/overlay/apply-update.sh" "$PROJECT_DIR"
+          python3 "$GITHUB_WORKSPACE/overlay/prepare-spell-export-audit-test.py" "$PROJECT_DIR"
+          test -s "$PROJECT_DIR/app/src/test/java/br/com/escudodomestre/AuditedSpellSourceExportTest.kt"
+
+      - name: Executar exportador Kotlin sobre o catálogo real
+        env:
+          PROJECT_DIR: ${{ runner.temp }}/edm20
+          SPELL_EXPORT_OUTPUT: ${{ runner.temp }}/audited-spell-catalogs-runtime.zip
+        run: |
+          set -euo pipefail
+          gradle -p "$PROJECT_DIR" :app:testDebugUnitTest --tests br.com.escudodomestre.AuditedSpellSourceExportTest
+          test -s "$SPELL_EXPORT_OUTPUT"
+
+      - name: Auditar ZIP real independentemente
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/spell-catalog-audit"
+          python3 tools/audit_spell_export.py \
+            --zip "$RUNNER_TEMP/audited-spell-catalogs-runtime.zip" \
+            --json-out "$RUNNER_TEMP/spell-catalog-audit/report.json" \
+            --markdown-out "$RUNNER_TEMP/spell-catalog-audit/report.md"
+          cat "$RUNNER_TEMP/spell-catalog-audit/report.md"
+
+      - name: Publicar relatório da auditoria
+        uses: actions/upload-artifact@v4
+        with:
+          name: EDM2.0-AUDITORIA-EXPORTACAO-REAL-POR-FONTE
+          path: |
+            ${{ runner.temp }}/spell-catalog-audit/report.json
+            ${{ runner.temp }}/spell-catalog-audit/report.md
+          if-no-files-found: error
+          retention-days: 30
