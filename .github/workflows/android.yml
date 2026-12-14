@@ -1918,7 +1918,10 @@ jobs:
               raise SystemExit("A busca precisa tratar catálogo vazio e priorizar aliases exatos.")
           if ".take(limit)" not in body or "limit: Int = 3" not in body:
               raise SystemExit("A busca precisa limitar as opções às três melhores candidatas.")
-          if "threshold" in body or "nextDifferent" in body:
+          import re
+          executable_body = re.sub(r"/\\*[\\s\\S]*?\\*/", "", body)
+          executable_body = re.sub(r"//[^\\n]*", "", executable_body)
+          if "threshold" in executable_body or "nextDifferent" in executable_body:
               raise SystemExit("A busca não pode descartar todas as opções por limiar arbitrário.")
           print("Até três sugestões ordenadas e correspondências exatas prioritárias validadas.")
           PYSPELLSEARCH
