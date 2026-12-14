@@ -51,6 +51,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -9114,6 +9118,24 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
     var showAddDialog by remember(edition) { mutableStateOf(false) }
     var deleteTarget by remember(edition) { mutableStateOf<LibrarySpell?>(null) }
 
+    val packageScope = rememberCoroutineScope()
+    var installedPackageVersion by remember(edition) { mutableStateOf<String?>(null) }
+    var availablePackageVersion by remember(edition) { mutableStateOf<String?>(null) }
+    var packageBusy by remember(edition) { mutableStateOf(false) }
+    var packageMessage by remember(edition) {
+        mutableStateOf("Catálogo incorporado ativo. Nenhum pacote externo instalado.")
+    }
+    var showRemoveOfficialPackageDialog by remember(edition) { mutableStateOf(false) }
+
+    LaunchedEffect(context, edition) {
+        installedPackageVersion = withContext(Dispatchers.IO) {
+            OfficialSpellPackageStore.installedVersion(context, edition)
+        }
+        if (installedPackageVersion != null) {
+            packageMessage = "Pacote oficial $installedPackageVersion instalado e disponível offline."
+        }
+    }
+
     LaunchedEffect(edition) {
         val stored = runCatching {
             gson.fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]"), listType)
@@ -9131,6 +9153,94 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
         customSpells.clear()
         customSpells.addAll(uniqueCustom)
         prefs.edit().putString(customKey, gson.toJson(uniqueCustom)).apply()
+    }
+
+    fun packageFailureMessage(failure: Exception): String {
+        val detail = failure.message.orEmpty()
+        return when {
+            detail.contains("HTTP 404", ignoreCase = true) ||
+                detail.contains("Not Found", ignoreCase = true) ->
+                "Ainda não há pacote oficial publicado para D&D $edition. O catálogo incorporado continua disponível."
+            detail.contains("SHA-256", ignoreCase = true) ->
+                "O pacote foi rejeitado porque a verificação de integridade falhou. A versão instalada foi preservada."
+            else -> "Não foi possível concluir a operação do pacote: ${detail.ifBlank { "erro inesperado" }}"
+        }
+    }
+
+    fun checkOfficialPackageUpdates() {
+        packageScope.launch {
+            packageBusy = true
+            packageMessage = "Consultando a versão publicada..."
+            try {
+                val update = OfficialSpellPackageStore.checkForUpdates(
+                    context = context,
+                    edition = edition,
+                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
+                )
+                installedPackageVersion = update.installedVersion
+                availablePackageVersion = update.availableVersion
+                packageMessage = if (update.updateAvailable) {
+                    if (update.installedVersion == null) {
+                        "Pacote ${update.availableVersion} disponível para baixar (${update.recordCount} magias)."
+                    } else {
+                        "Atualização ${update.availableVersion} disponível. Instalado: ${update.installedVersion}."
+                    }
+                } else {
+                    "O pacote ${update.availableVersion} já está atualizado."
+                }
+            } catch (failure: Exception) {
+                packageMessage = packageFailureMessage(failure)
+            } finally {
+                packageBusy = false
+            }
+        }
+    }
+
+    fun downloadOfficialPackage() {
+        packageScope.launch {
+            packageBusy = true
+            packageMessage = "Baixando e validando o pacote oficial..."
+            try {
+                val result = OfficialSpellPackageStore.downloadAndInstall(
+                    context = context,
+                    expectedEdition = edition,
+                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
+                )
+                val loaded = withContext(Dispatchers.IO) {
+                    OfficialSpellPackageStore.load(context, edition)
+                }
+                check(loaded != null) { "O pacote foi instalado, mas não pôde ser reaberto para validação." }
+                packagedCatalog = loaded
+                installedPackageVersion = result.version
+                availablePackageVersion = result.version
+                packageMessage = "Pacote ${result.version} instalado: ${result.recordCount} magias disponíveis offline."
+            } catch (failure: Exception) {
+                packageMessage = packageFailureMessage(failure)
+            } finally {
+                packageBusy = false
+            }
+        }
+    }
+
+    fun removeOfficialPackage() {
+        packageScope.launch {
+            packageBusy = true
+            packageMessage = "Removendo somente os dados oficiais..."
+            try {
+                withContext(Dispatchers.IO) {
+                    OfficialSpellPackageStore.remove(context, edition)
+                }
+                packagedCatalog = null
+                installedPackageVersion = null
+                availablePackageVersion = null
+                packageMessage = "Pacote removido. Catálogo incorporado restaurado; magias personalizadas preservadas."
+            } catch (failure: Exception) {
+                packageMessage = packageFailureMessage(failure)
+            } finally {
+                packageBusy = false
+                showRemoveOfficialPackageDialog = false
+            }
+        }
     }
 
     val allSpells = remember(edition, customSpells.toList()) {
@@ -9172,6 +9282,72 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 Icon(Icons.Outlined.Add, contentDescription = "Adicionar magia", tint = SpellGold)
             }
         }
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(16.dp),
+            colors = CardDefaults.cardColors(containerColor = SpellPanel)
+        ) {
+            Column(Modifier.fillMaxWidth().padding(12.dp)) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text("PACOTE OFICIAL", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.weight(1f))
+                    Text(
+                        installedPackageVersion?.let { "v$it instalado" } ?: "não instalado",
+                        color = if (installedPackageVersion != null) SpellGold else SpellMuted,
+                        fontSize = 10.sp
+                    )
+                }
+                Spacer(Modifier.height(5.dp))
+                Text(
+                    packageMessage,
+                    color = SpellMuted,
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+                if (packageBusy) {
+                    Spacer(Modifier.height(6.dp))
+                    Text("Operação em andamento...", color = SpellGold, fontSize = 10.sp)
+                }
+                Spacer(Modifier.height(9.dp))
+                Row(
+                    Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Button(
+                        onClick = { downloadOfficialPackage() },
+                        enabled = !packageBusy,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = SpellGold,
+                            contentColor = SpellBg
+                        )
+                    ) { Text("Baixar pacote", fontSize = 11.sp, maxLines = 1) }
+                    Button(
+                        onClick = { checkOfficialPackageUpdates() },
+                        enabled = !packageBusy,
+                        modifier = Modifier.weight(1f),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = SpellRaised,
+                            contentColor = SpellInk
+                        )
+                    ) { Text("Verificar atualizações", fontSize = 10.sp, maxLines = 1) }
+                }
+                Spacer(Modifier.height(6.dp))
+                Button(
+                    onClick = { showRemoveOfficialPackageDialog = true },
+                    enabled = !packageBusy && installedPackageVersion != null,
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SpellRaised,
+                        contentColor = SpellRed,
+                        disabledContainerColor = SpellPanel,
+                        disabledContentColor = SpellMuted
+                    )
+                ) { Text("Remover pacote oficial", fontSize = 11.sp) }
+            }
+        }
+        Spacer(Modifier.height(10.dp))
 
         OutlinedTextField(
             value = search,
@@ -9247,6 +9423,34 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 }
             }
         }
+    }
+
+    if (showRemoveOfficialPackageDialog) {
+        AlertDialog(
+            onDismissRequest = {
+                if (!packageBusy) showRemoveOfficialPackageDialog = false
+            },
+            title = { Text("Remover pacote oficial?", color = SpellInk) },
+            text = {
+                Text(
+                    "Os dados oficiais baixados de D&D $edition serão removidos. Suas magias personalizadas não serão alteradas.",
+                    color = SpellMuted
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { removeOfficialPackage() },
+                    enabled = !packageBusy
+                ) { Text("Remover", color = SpellRed) }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showRemoveOfficialPackageDialog = false },
+                    enabled = !packageBusy
+                ) { Text("Cancelar", color = SpellMuted) }
+            },
+            containerColor = SpellPanel
+        )
     }
 
     if (showAddDialog) {
