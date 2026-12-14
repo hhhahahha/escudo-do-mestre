@@ -221,15 +221,15 @@ def audit_archive(path: Path) -> dict:
 
             catalog_error_count = sum(item["catalogAuditErrorCount"] for item in source_reports)
             catalog_warning_count = sum(item["catalogAuditWarningCount"] for item in source_reports)
-            independent_error_count = sum(item["independentErrors"] for item in source_reports) + len(errors)
-            independent_warning_count = sum(item["independentWarnings"] for item in source_reports) + len(warnings)
+            independent_error_count = len(errors)
+            independent_warning_count = len(warnings)
             report["editions"].append({
                 "edition": edition,
                 "recordCount": total,
                 "sourceCount": len(sources),
                 "uniqueIdCount": len(all_ids),
-                "errorCount": catalog_error_count + independent_error_count,
-                "warningCount": catalog_warning_count + independent_warning_count,
+                "errorCount": catalog_error_count,
+                "warningCount": catalog_warning_count,
                 "catalogAuditErrorCount": catalog_error_count,
                 "catalogAuditWarningCount": catalog_warning_count,
                 "independentErrorCount": independent_error_count,
@@ -248,13 +248,17 @@ def audit_archive(path: Path) -> dict:
 
     report["recordCount"] = sum(item["recordCount"] for item in report["editions"])
     report["sourceCount"] = sum(item["sourceCount"] for item in report["editions"])
-    report["errorCount"] = len(report["globalErrors"]) + sum(item["errorCount"] for item in report["editions"])
-    report["warningCount"] = sum(item["warningCount"] for item in report["editions"])
+    report["errorCount"] = sum(item["catalogAuditErrorCount"] for item in report["editions"])
+    report["warningCount"] = sum(item["catalogAuditWarningCount"] for item in report["editions"])
     report["catalogAuditErrorCount"] = sum(item["catalogAuditErrorCount"] for item in report["editions"])
     report["catalogAuditWarningCount"] = sum(item["catalogAuditWarningCount"] for item in report["editions"])
     report["independentErrorCount"] = sum(item["independentErrorCount"] for item in report["editions"]) + len(report["globalErrors"])
     report["independentWarningCount"] = sum(item["independentWarningCount"] for item in report["editions"])
-    report["status"] = "REPROVADO" if report["errorCount"] else ("REVISAR" if report["warningCount"] else "APROVADO")
+    report["status"] = (
+        "REPROVADO" if report["errorCount"] or report["independentErrorCount"] else
+        "REVISAR" if report["warningCount"] or report["independentWarningCount"] else
+        "APROVADO"
+    )
     return report
 
 
