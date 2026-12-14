@@ -7,6 +7,7 @@
 - Acrescenta “Imagem Espelhada” → “Reflexos” (Mirror Image), “Voar” → “Voo” (Fly), “Previsão” → “Sexto Sentido” (Foresight) e “Prisão” → “Aprisionamento” (Imprisonment).
 - As quatro formas passam a ser reconhecidas como aliases exatos no catálogo e nas notas, por meio do mapa central de identidade de magias.
 - “Prisão” permanece distinta de “Prisão Mental”.
+- Corrige a duplicação de **Controlar Chamas** no catálogo: as reimpressões EEPC/XGE, com regras idênticas, passam a aparecer como uma única entrada com as duas fontes preservadas. Variantes com diferenças mecânicas continuam separadas.
 - Mantém a correção v2.26 de reaplicação dos sublinhados após criar caixinhas e de até três sugestões manuais ao tocar em marcações amarelas.
 - Candidata Android: versionCode 128 / versionName 2.27. CI e teste em dispositivo pendentes.
 
