@@ -37,6 +37,25 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
         self.assertIn("recordCount = recordCount", self.library)
         self.assertIn("publicationNote =", self.library)
 
+
+    def test_export_contains_per_source_and_per_edition_audit_reports(self) -> None:
+        self.assertIn("AuditedSpellSourceAuditReport", self.library)
+        self.assertIn("AuditedSpellEditionAuditReport", self.library)
+        self.assertIn('ZipEntry("$editionKey/$auditFile")', self.library)
+        self.assertIn('ZipEntry("$editionKey/audit.json")', self.library)
+        self.assertIn('"missing-$field"', self.library)
+        self.assertIn('"invalid-level"', self.library)
+        self.assertIn('"duplicate-id"', self.library)
+        self.assertIn('"edition-id-mismatch"', self.library)
+        self.assertIn('"duplicate-name-in-source"', self.library)
+
+    def test_audit_status_and_findings_are_exposed_in_export_index(self) -> None:
+        self.assertIn("auditStatus = editionReport.status", self.library)
+        self.assertIn("errorCount = errorCount", self.library)
+        self.assertIn("warningCount = warningCount", self.library)
+        self.assertIn("${summary.errorCount}", self.ui)
+        self.assertIn("${summary.warningCount}", self.ui)
+
     def test_settings_exposes_user_selected_zip_export(self) -> None:
         self.assertIn('CreateDocument("application/zip")', self.ui)
         self.assertIn("writeAuditedSpellSourceJsonZip(it)", self.ui)
