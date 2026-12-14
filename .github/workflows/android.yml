@@ -37,6 +37,7 @@ jobs:
 
           # Aplica a atualização modular das bibliotecas de magia.
           bash "$GITHUB_WORKSPACE/overlay/apply-update.sh" "$PROJECT_DIR"
+          echo "Checkpoint: overlay update script completed."
 
           required_files=(
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
@@ -92,6 +93,7 @@ jobs:
           grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Catálogo não prefere o pacote oficial instalado"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
+          echo "Checkpoint: package-store assertions passed."
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
