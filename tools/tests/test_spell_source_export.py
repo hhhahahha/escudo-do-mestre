@@ -89,8 +89,10 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
             "baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells",
             self.integration,
         )
-        self.assertNotIn(
-            "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)",
+        # The migration script keeps the old expression as a guarded replacement
+        # anchor; the generated SpellLibrary.kt runtime source is checked by CI.
+        self.assertIn(
+            'old_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"',
             self.integration,
         )
         self.assertIn("Biblioteca não instalada", self.integration)
