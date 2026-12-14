@@ -1980,3 +1980,20 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Acrescentar assertions para a função de identidade e registros canônicos 5e/5.5e.
 - [ ] Confirmar CI v2.27 após o novo commit e os artefatos correspondentes.
 - [ ] Instalar/testar no aparelho que “Prisão” recebe a marcação azul.
+
+## Exportação e auditoria real por livro/fonte — 14 de dezembro de 2026
+
+- [x] Executar o exportador Kotlin sobre o catálogo incorporado real de D&D 5e 2014 e D&D 5.5e 2024.
+- [x] Gerar ZIP com JSON independente por fonte, índices por edição e relatórios de auditoria por fonte/edição.
+- [x] Executar verificador Python independente e publicar relatório JSON/Markdown como artefato da CI.
+- [x] Identificar 1.230 registros em 60 fontes: 682 registros/37 fontes em 5.5e e 548 registros/23 fontes em 5e 2014.
+- [x] Classificar 55 fontes como estruturalmente aprovadas, uma para revisão e quatro reprovadas.
+- [ ] Corrigir a colisão do ID 55-mente-em-branco entre Mente em Branco e Limpar a Mente na edição 2024.
+- [ ] Corrigir a colisão do ID 5e-mente-em-branco entre Mente em Branco e Limpar a Mente na edição 2014.
+- [ ] Corrigir os três IDs com prefixo 55- que foram exportados dentro do SRD 5.1 (2014): Convocar Montaria, Animar Mortos e Animar Objetos.
+- [ ] Cotejar Convocar Montaria no SRD 5.1: as entradas 55-encontrar-montaria e 5e-encontrar-montaria devem ser comparadas antes de qualquer deduplicação.
+- [ ] Completar e conferir a mecânica de Sussurros Dissonantes no SRD 5.2.1.
+- [ ] Reexecutar a exportação e a auditoria independente após as correções; não marcar uma fonte como aprovada até que o novo relatório confirme o resultado.
+- [ ] Manter a revisão mecânica individual das 69 magias de World of Warcraft em aberto; aprovação estrutural não equivale a aprovação editorial.
+- [ ] Conferir licença e direitos de distribuição de cada fonte antes de publicar pacotes externos.
+- Relatório detalhado: [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
