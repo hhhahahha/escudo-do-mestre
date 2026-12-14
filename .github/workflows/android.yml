@@ -41,6 +41,7 @@ jobs:
           required_files=(
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
             app/src/main/java/br/com/escudodomestre/SpellLibrary.kt
+            app/src/main/java/br/com/escudodomestre/SpellLibraryPackageStore.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt
@@ -87,6 +88,13 @@ jobs:
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibraryPackageStore.kt"
+          grep -Fq 'SpellLibraryPackageStore.load(context, edition) ?: baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Fallback da biblioteca oficial ausente"; exit 1; }
+          grep -Fq 'schemaVersion' "$PACKAGE_STORE" || { echo "::error::Manifesto versionado do pacote ausente"; exit 1; }
+          grep -Fq 'payloadSha256' "$PACKAGE_STORE" || { echo "::error::Validação SHA-256 do pacote ausente"; exit 1; }
+          grep -Fq 'downloadAndInstall' "$PACKAGE_STORE" || { echo "::error::Instalador sob demanda ausente"; exit 1; }
+          grep -Fq 'renameTo(active)' "$PACKAGE_STORE" || { echo "::error::Ativação atômica do pacote ausente"; exit 1; }
+          grep -Fq 'it.custom' "$PACKAGE_STORE" || { echo "::error::Isolamento das magias personalizadas ausente"; exit 1; }
           # Custom spells with the same name as official spells remain separate and selectable.
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
