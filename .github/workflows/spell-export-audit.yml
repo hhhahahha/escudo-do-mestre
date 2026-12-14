@@ -16,6 +16,7 @@ on:
       - "EDM2.0.zip"
       - "overlay/**"
       - "tools/audit_spell_export.py"
+      - "tools/tests/**"
       - ".github/workflows/spell-export-audit.yml"
 
 permissions:
