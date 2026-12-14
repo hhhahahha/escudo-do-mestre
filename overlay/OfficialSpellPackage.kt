@@ -75,33 +75,46 @@ object OfficialSpellPackageStore {
      * when its pointer, manifest, compressed payload, hash, schema, or records are invalid.
      * Callers should then use the embedded catalog as a safe fallback.
      */
+    private val loadedCatalogs = mutableMapOf<String, List<LibrarySpell>>()
+
     fun load(context: Context, edition: String): List<LibrarySpell>? {
         requireSupportedEdition(edition)
-        return runCatching {
-            val active = readActivePointer(context, edition) ?: return@runCatching null
-            check(active.edition == edition)
-            check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+        synchronized(loadedCatalogs) {
+            loadedCatalogs[edition]?.let { return it }
+            val loaded = runCatching {
+                val active = readActivePointer(context, edition) ?: return@runCatching null
+                check(active.edition == edition)
+                check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
 
-            val versionDirectory = File(editionDirectory(context, edition), active.version)
-            val manifestFile = File(versionDirectory, "manifest.json")
-            val catalogFile = File(versionDirectory, "catalog.json.gz")
-            check(manifestFile.isFile && catalogFile.isFile)
+                val versionDirectory = File(editionDirectory(context, edition), active.version)
+                val manifestFile = File(versionDirectory, "manifest.json")
+                val catalogFile = File(versionDirectory, "catalog.json.gz")
+                check(manifestFile.isFile && catalogFile.isFile)
 
-            val manifest = gson.fromJson(
-                manifestFile.readText(Charsets.UTF_8),
-                OfficialSpellPackageManifest::class.java
-            ) ?: error("Manifesto local vazio ou inválido.")
+                val manifest = gson.fromJson(
+                    manifestFile.readText(Charsets.UTF_8),
+                    OfficialSpellPackageManifest::class.java
+                ) ?: error("Manifesto local vazio ou inválido.")
 
-            validateManifest(manifest, edition)
-            check(manifest.version == active.version)
-            check(manifest.sha256.equals(active.sha256, ignoreCase = true))
+                validateManifest(manifest, edition)
+                check(manifest.version == active.version)
+                check(manifest.sha256.equals(active.sha256, ignoreCase = true))
 
-            val compressed = catalogFile.readBytes()
-            check(compressed.size.toLong() == manifest.compressedBytes)
-            check(sha256(compressed).equals(manifest.sha256, ignoreCase = true))
+                val compressed = catalogFile.readBytes()
+                check(compressed.size.toLong() == manifest.compressedBytes)
+                check(sha256(compressed).equals(manifest.sha256, ignoreCase = true))
 
-            decodeAndValidateCatalog(compressed, manifest)
-        }.getOrNull()
+                decodeAndValidateCatalog(compressed, manifest)
+            }.getOrNull() ?: return null
+            loadedCatalogs[edition] = loaded
+            return loaded
+        }
+    }
+
+    private fun invalidateCachedCatalog(edition: String) {
+        synchronized(loadedCatalogs) {
+            loadedCatalogs.remove(edition)
+        }
     }
 
     /**
@@ -183,7 +196,7 @@ object OfficialSpellPackageStore {
             gson.toJson(activePointer).toByteArray(Charsets.UTF_8)
         )
 
-        invalidateSpellLibraryCache(expectedEdition)
+        invalidateCachedCatalog(expectedEdition)
 
         OfficialSpellPackageInstallResult(
             edition = expectedEdition,
@@ -203,7 +216,7 @@ object OfficialSpellPackageStore {
         if (directory.exists() && !directory.deleteRecursively()) {
             throw IOException("Não foi possível remover o pacote oficial de $edition.")
         }
-        invalidateSpellLibraryCache(edition)
+        invalidateCachedCatalog(edition)
     }
 
     private fun readActivePointer(
