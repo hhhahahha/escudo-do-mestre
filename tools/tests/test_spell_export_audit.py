@@ -8,7 +8,7 @@ import zipfile
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from audit_spell_export import audit_archive
+from audit_spell_export import audit_archive, canonical
 
 
 def sample_records(edition: str, source: str):
@@ -85,6 +85,12 @@ def write_archive(path: Path, corrupt_source: bool = False):
 
 
 class SpellExportAuditTests(unittest.TestCase):
+    def test_canonicalizes_srd_source_aliases_by_rules_edition(self):
+        self.assertEqual("SRD 5.1 (2014)", canonical("SRD 5.1, resumo mecânico em português"))
+        self.assertEqual("SRD 5.1 (2014)", canonical("SRD 5.1"))
+        self.assertEqual("SRD 5.2.1 (2024)", canonical("SRD 5.2.1, resumo em português"))
+        self.assertEqual("SRD 5.2.1 (2024)", canonical("SRD 5.2.1 (2024)"))
+
     def test_accepts_valid_two_edition_archive(self):
         with tempfile.TemporaryDirectory() as temp:
             path = Path(temp) / "valid.zip"
