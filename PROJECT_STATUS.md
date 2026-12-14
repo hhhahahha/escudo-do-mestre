@@ -1,18 +1,21 @@
-# Atualização prioritária — auditoria real por fonte (14 de dezembro de 2026)
+# Atualização prioritária — separação correta entre D&D 2014 e 2024
 
-**PR #50:** candidata EDM2.0 v2.31, aberta e ainda não integrada.  
-**Exportação real:** 1.230 registros em 60 fontes, separados por edição: 682 registros/37 fontes em 5.5e e 548 registros/23 fontes em 5e 2014.  
-**Classificação estrutural:** 55 fontes aprovadas, uma para revisão e quatro reprovadas.  
+**PR #50:** aberta, candidata EDM2.0 v2.31; alterações ainda não integradas à main.  
+**Auditoria real:** CI #31 aprovada; exportação Kotlin executada e relatório independente publicado.  
+**Catálogo 5.5e (2024):** 685 registros, 685 IDs únicos, 36 grupos de fonte.  
+**Catálogo 5e (2014):** 545 registros, 545 IDs únicos, 22 grupos de fonte.  
+**Total:** 1.230 registros e 58 grupos de fonte; zero IDs duplicados e zero mistura dos prefixos 2014/2024 na auditoria independente.
+
+Correções concluídas:
+- IDs independentes para Limpar a Mente no SRD 5.1 e SRD 5.2.1, preservando Mente em Branco dos respectivos PHBs.
+- Animar Objetos, Animar Mortos e Convocar Montaria de 2024 movidas ao ramo 5.5e; as fichas 2014 permanecem no catálogo 5e.
+- Exportador e auditor normalizam aliases de SRD 5.1 (2014) e SRD 5.2.1 (2024).
+- Teste JVM verifica que cada ID permanece na edição e fonte corretas.
+
+**Única revisão editorial identificada:** Sussurros Dissonantes, no SRD 5.2.1, ainda está sem mecânica detalhada. Por isso 5e está estruturalmente APROVADA e 5.5e está em REVISAR, não reprovada. A revisão mecânica das 69 magias de World of Warcraft também continua aberta, embora seus registros tenham passado pela verificação estrutural.
+
+**Build Android:** validação estática já passou; compilação/assinatura da execução mais recente ainda em andamento no momento desta atualização.  
 **Relatório:** [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
-
-Pendências editoriais confirmadas:
-- IDs duplicados de Mente em Branco / Limpar a Mente nas duas edições.
-- Três IDs com prefixo 2024 dentro do SRD 5.1 (2014).
-- Duas entradas de Convocar Montaria no SRD 2014 precisam de cotejo antes de deduplicar.
-- Sussurros Dissonantes no SRD 5.2.1 está sem mecânica detalhada.
-- A revisão mecânica individual das 69 magias de World of Warcraft continua incompleta, apesar da aprovação estrutural da exportação.
-
-A execução de auditoria real #15 completou exportação, verificação independente e publicação do relatório. Após essa execução, foi refinada a contagem agregada do auditor para separar erros próprios do catálogo dos achados independentes; a reexecução dessa última alteração ainda precisa ser confirmada. Não considerar a aprovação estrutural como prova de cobertura integral, conferência editorial completa ou licença de redistribuição.
 
 ---
 
