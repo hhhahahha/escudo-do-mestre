@@ -7,6 +7,15 @@
 - A matriz distingue comparação secundária de validação final contra o texto licenciado.
 - A auditoria das 69 magias continua aberta; a divergência de progressão de Eye Beam permanece sem alteração por falta de fonte primária.
 
+## EDM2.0 v2.30 — controles de pacotes oficiais de magia (14 de dezembro de 2026)
+
+- Adiciona à Biblioteca os controles para baixar/instalar, verificar atualizações e remover o pacote oficial da edição selecionada.
+- A verificação consulta apenas o manifesto; o download valida o catálogo completo antes de ativá-lo.
+- As operações de rede e armazenamento acontecem em segundo plano, e a lista é atualizada após instalar ou remover.
+- A remoção exige confirmação e preserva as magias personalizadas; o catálogo embutido continua como fallback.
+- Os manifestos e pacotes ainda precisam ser gerados e publicados. A interface informa quando o manifesto da edição não está disponível.
+- Candidata Android: versionCode 131 / versionName 2.30. CI e testes funcionais em dispositivo/emulador pendentes.
+
 ## EDM2.0 v2.29 — fundação para pacotes oficiais de biblioteca (14 de dezembro de 2026)
 
 - Adiciona `OfficialSpellPackageStore`, com leitura offline de catálogos oficiais em GZIP/JSON.
