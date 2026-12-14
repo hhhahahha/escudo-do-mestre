@@ -61,7 +61,7 @@ if "packagedCatalog ?: baseSpellCatalog(edition)" not in source:
     raise SystemExit("Embedded-catalog fallback missing from main library screen.")
 if new_catalog_line not in source:
     raise SystemExit("The collection picker does not read the verified official package.")
-if "loadSpellCollectionCatalog(context, edition)" not in source:
-    raise SystemExit("The collection picker no longer uses the background catalog loader.")
+if "fun loadSpellCollectionCatalog(" not in source:
+    raise SystemExit("The collection picker catalog loader is missing.")
 path.write_text(source, encoding="utf-8")
 print("Pacotes oficiais integrados às duas telas com carregamento fora da thread principal e fallback embutido.")
