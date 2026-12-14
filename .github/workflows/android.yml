@@ -95,13 +95,17 @@ jobs:
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
           grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
-          grep -Fq 'Baixar pacote' "$SPELLS" || { echo "::error::Botão de baixar pacote ausente"; exit 1; }
-          grep -Fq 'Verificar atualizações' "$SPELLS" || { echo "::error::Botão de verificar atualizações ausente"; exit 1; }
-          grep -Fq 'Remover pacote oficial' "$SPELLS" || { echo "::error::Botão de remover pacote ausente"; exit 1; }
+          grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
+          grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
+          grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
           grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.30.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition)' "$SPELLS" || { echo "::error::Remoção oficial não está conectada ao gerenciador"; exit 1; }
+          grep -Fq 'Gerenciar pacotes de magias' "$MAIN" || { echo "::error::Acesso ao gerenciador não está nas Configurações"; exit 1; }
+          grep -Fq 'showOfficialSpellPackagesDialog' "$MAIN" || { echo "::error::Estado do gerenciador nas Configurações ausente"; exit 1; }
+          grep -Fq 'OfficialSpellPackageSettingsDialog' "$MAIN" || { echo "::error::Configurações não abrem o gerenciador de pacotes"; exit 1; }
+          if grep -Fq 'PACOTE OFICIAL' "$SPELLS"; then echo "::error::Controles de pacote ainda aparecem na Biblioteca"; exit 1; fi
           grep -Fq 'Suas magias personalizadas não serão alteradas.' "$SPELLS" || { echo "::error::Confirmação não protege magias personalizadas"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.30.txt" || { echo "::error::Nota v2.30 ausente"; exit 1; }
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
