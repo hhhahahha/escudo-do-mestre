@@ -99,6 +99,9 @@ internal object SpellLibraryPackageStore {
         val manifest = File(directory, MANIFEST_FILE)
         val payload = File(directory, PAYLOAD_FILE)
         require(manifest.isFile && payload.isFile) { "Pacote oficial não instalado." }
+        require(manifest.length() <= 64 * 1024 && payload.length() <= MAX_PAYLOAD_BYTES) {
+            "Pacote instalado excede o tamanho permitido."
+        }
         parseAndValidate(manifest.readBytes(), payload.readBytes(), edition)
     }.getOrNull()
 
@@ -165,6 +168,7 @@ internal object SpellLibraryPackageStore {
 
     /** Downloads and atomically installs one ZIP package. Call from an IO/background thread. */
     fun downloadAndInstall(context: Context, edition: String, packageUrl: String): Int {
+        require(packageUrl.startsWith("https://", ignoreCase = true)) { "O pacote oficial deve ser baixado por HTTPS." }
         val temporary = File(context.cacheDir, "spell-library-$edition-download.tmp")
         val connection = (URL(packageUrl).openConnection() as HttpURLConnection).apply {
             connectTimeout = 15_000
