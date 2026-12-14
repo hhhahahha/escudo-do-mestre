@@ -21,6 +21,7 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - Manter os catálogos D&D 5e e D&D 5.5e separados.
 - Não considerar duas magias duplicadas apenas por terem nomes iguais ou parecidos; comparar identidade, edição e regras.
 - Ao deduplicar, considerar nomes em português, nomes originais, grafias alternativas e aliases já mapeados.
+- Reimpressões de fontes diferentes só podem compartilhar uma entrada visível quando a auditoria confirmar identidade integral de regras e acesso; preservar todas as atribuições de fonte. Se houver diferença mecânica ou de classes, manter as entradas separadas.
 - Preservar a entrada com os dados mecânicos mais completos. Não descartar alcance, componentes, duração, classes, descrição, área, dano/cura, teste, ataque, mecânicas ou efeitos em níveis superiores.
 - Preservar as magias adicionais e entradas personalizadas; não substituir o catálogo inteiro por uma lista menor.
 - Manter o armazenamento personalizado de cada edição independente.
