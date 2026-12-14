@@ -1,0 +1,6 @@
+# EDM2.0 v2.28 — completar Auxílio na biblioteca 2014
+- Adiciona **Auxílio (Aid)** à lista D&D 5e 2014, com até três alvos, aumento de 5 nos PV atuais e máximos e progressão de +5 por nível de espaço acima do 2º.
+- Mantém a ficha 2014 separada de Auxílio 2024 e registra “Aid” como nome original pesquisável.
+- Protege por CI o ID, a lista de classes Clérigo/Paladino, o efeito nos PV e a progressão.
+- Mantém as correções anteriores de reconhecimento de nomes, caixinhas e deduplicação de Controlar Chamas.
+- Candidata Android: versionCode 129 / versionName 2.28. Aguardar CI completa e teste em dispositivo.
