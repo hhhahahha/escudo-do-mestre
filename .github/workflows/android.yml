@@ -93,6 +93,16 @@ jobs:
           grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Catálogo não prefere o pacote oficial instalado"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
+          grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
+          grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
+          grep -Fq 'Baixar pacote' "$SPELLS" || { echo "::error::Botão de baixar pacote ausente"; exit 1; }
+          grep -Fq 'Verificar atualizações' "$SPELLS" || { echo "::error::Botão de verificar atualizações ausente"; exit 1; }
+          grep -Fq 'Remover pacote oficial' "$SPELLS" || { echo "::error::Botão de remover pacote ausente"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.remove(context, edition)' "$SPELLS" || { echo "::error::Remoção oficial não está conectada ao gerenciador"; exit 1; }
+          grep -Fq 'Suas magias personalizadas não serão alteradas.' "$SPELLS" || { echo "::error::Confirmação não protege magias personalizadas"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.30.txt" || { echo "::error::Nota v2.30 ausente"; exit 1; }
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
           grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
@@ -2029,11 +2039,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 130' "$GRADLE" || {
+          grep -Fq 'versionCode = 131' "$GRADLE" || {
             echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.29"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.30"' "$GRADLE" || {
             echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
@@ -2188,7 +2198,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.29 concluida."
+          echo "Auditoria EDM2.0 v2.30 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2243,18 +2253,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.29.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.30.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.29
+          name: EDM2.0-APK-v2.30
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.29
+          name: EDM2.0-PROJETO-FONTE-v2.30
           path: EDM2.0-PROJETO-FONTE-v2.29.zip
           if-no-files-found: error
