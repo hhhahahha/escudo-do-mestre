@@ -1,4 +1,14 @@
-# Atualização prioritária — separação correta entre D&D 2014 e 2024
+# Atualização prioritária — revisão editorial por edição e fonte
+
+**PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.
+
+**Sussurros Dissonantes (SRD 5.2.1 / 2024):** mecânica detalhada adicionada e protegida por teste de exportação. A ficha agora explicita alvo visível, teste de Sabedoria, dano, deslocamento com Reação, resultado em sucesso e progressão. A validação automática desta alteração ainda depende da CI do novo head.
+
+**Revisão editorial:** iniciada com matriz independente por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`. A revisão é por ficha, não por nome isolado; versões com regras diferentes permanecem separadas. Nenhum livro será marcado como revisado apenas por passar na auditoria estrutural.
+
+**Próxima fila:** concluir o SRD 5.2.1 (2024) e SRD 5.1 (2014), depois revisar cada grupo do Player’s Handbook e suplementos, sem consolidar reimpressões ou variantes antes de comparar as mecânicas.
+
+---
 
 **PR #50:** aberta, candidata EDM2.0 v2.31; alterações ainda não integradas à main.  
 **Auditoria real:** CI #31 aprovada; exportação Kotlin executada e relatório independente publicado.  
