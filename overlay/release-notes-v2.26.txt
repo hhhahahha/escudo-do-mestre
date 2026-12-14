@@ -6,4 +6,4 @@
 - Ao tocar em uma marcação amarela, mostra até três magias prováveis ordenadas pela semelhança, com edição, círculo e escola para diferenciá-las.
 - A escolha da sugestão é manual e o texto original permanece intacto até a confirmação explícita.
 - Candidata Android: versionCode 127 / versionName 2.26.
-- CI Android, assinatura, empacotamento e teste funcional em dispositivo/emulador pendentes nesta etapa.
+- CI #1593 aprovada: auditoria estática, compilação, assinatura, verificação do APK e empacotamento concluídos. Teste funcional em dispositivo/emulador permanece pendente.

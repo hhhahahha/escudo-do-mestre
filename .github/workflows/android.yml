@@ -1902,6 +1902,10 @@ jobs:
           grep -Fq 'enhance-note-spell-search-v225.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de busca v2.25 não integrado ao overlay"; exit 1; }
           grep -Fq '"identificacao" to "identify"' "$SPELLS" || { echo "::error::Alias de Identificação para Identify ausente"; exit 1; }
           grep -Fq '"identificar" to "identify"' "$SPELLS" || { echo "::error::Alias verbal Identificar para Identify ausente"; exit 1; }
+          grep -Fq '"imagemespelhada" to "mirrorimage"' "$SPELLS" || { echo "::error::Alias Imagem Espelhada para Mirror Image ausente"; exit 1; }
+          grep -Fq '"voar" to "fly"' "$SPELLS" || { echo "::error::Alias Voar para Fly ausente"; exit 1; }
+          grep -Fq '"previsao" to "foresight"' "$SPELLS" || { echo "::error::Alias Previsão para Foresight ausente"; exit 1; }
+          grep -Fq '"prisao" to "imprisonment"' "$SPELLS" || { echo "::error::Alias Prisão para Imprisonment ausente"; exit 1; }
           grep -Fq 'fun noteSpellSearchAliases(spell: LibrarySpell): List<String>' "$SPELLS" || { echo "::error::Busca não reutiliza aliases completos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(spell)' "$MAIN" || { echo "::error::Índice não inclui nomes traduzidos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(pair.first)' "$MAIN" || { echo "::error::Ranking não compara aliases traduzidos"; exit 1; }
@@ -1982,11 +1986,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 127' "$GRADLE" || {
+          grep -Fq 'versionCode = 128' "$GRADLE" || {
             echo "::error::versionCode 127 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.26"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.27"' "$GRADLE" || {
             echo "::error::versionName 2.26 nao encontrado."
             exit 1
           }
@@ -2141,7 +2145,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.25 concluida."
+          echo "Auditoria EDM2.0 v2.27 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2196,18 +2200,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.25.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.27.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.25
+          name: EDM2.0-APK-v2.27
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.25
+          name: EDM2.0-PROJETO-FONTE-v2.27
           path: EDM2.0-PROJETO-FONTE-v2.25.zip
           if-no-files-found: error

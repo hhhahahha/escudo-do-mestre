@@ -857,3 +857,12 @@ A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Bran
 - A indexação também é refeita quando o catálogo é carregado e ao trocar de página; a atualização forçada não depende de o texto final ter mudado.
 - Marcações amarelas passam a abrir uma lista de até três candidatas, ordenadas por semelhança, com edição, círculo e escola. A substituição continua condicionada à escolha e confirmação explícitas.
 - Versão candidata: EDM2.0 v2.26 / versionCode 127. A CI Android e o teste funcional em dispositivo/emulador ainda precisam validar esta rodada.
+
+
+## Correção dos quatro nomes sem marcação — EDM2.0 v2.27 (13 de dezembro de 2026)
+
+- O teste de tela identificou quatro nomes usados nas notas que não correspondiam ao título canônico atual da biblioteca: Imagem Espelhada/Reflexos, Voar/Voo, Previsão/Sexto Sentido e Prisão/Aprisionamento.
+- Acrescentados os aliases `imagemespelhada` → `mirrorimage`, `voar` → `fly`, `previsao` → `foresight` e `prisao` → `imprisonment` no mapa central de identidade.
+- O índice do editor já reutiliza os aliases de `noteSpellSearchAliases`; com isso, as grafias usadas na nota passam a ser correspondências exatas para a mesma magia. Prisão Mental continua separada.
+- A CI v2.26 #1593 passou em auditoria, Gradle, assinatura, verificação e empacotamento. O teste funcional em dispositivo continua pendente.
+- Candidata atual: EDM2.0 v2.27 / versionCode 128. CI e teste no aparelho ainda pendentes.

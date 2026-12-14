@@ -1887,5 +1887,15 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Reindexar a nota quando o catálogo termina de carregar e ao mudar de página.
 - [x] Ao tocar em uma marcação amarela, mostrar até três candidatas ordenadas por semelhança e permitir selecionar uma delas.
 - [x] Preservar a confirmação explícita antes de substituir o nome original na nota.
-- [ ] Confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento da v2.26 na CI.
+- [x] Confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento da v2.26 na CI #1593.
 - [ ] Testar em dispositivo/emulador a persistência dos sublinhados após criar múltiplas caixinhas e a escolha entre até três sugestões.
+
+
+## Aliases dos nomes de magia sem marcação — EDM2.0 v2.27
+- [x] Identificar os títulos canônicos diferentes dos nomes usados na nota: Imagem Espelhada, Voar, Previsão e Prisão.
+- [x] Adicionar aliases para Mirror Image, Fly, Foresight e Imprisonment no mapa central de identidade.
+- [x] Preservar a distinção entre Prisão e Prisão Mental.
+- [x] Adicionar assertions de CI para os quatro aliases.
+- [ ] Confirmar auditoria estática, compilação Gradle, assinatura, verificação e empacotamento da v2.27.
+- [ ] Testar em aparelho se Imagem Espelhada, Voar, Previsão e Prisão recebem a marcação depois de converter outras magias em caixinhas.
+- [ ] Testar se as marcações de todas as magias restantes reaparecem após cada conversão e se o toque mostra até três opções.

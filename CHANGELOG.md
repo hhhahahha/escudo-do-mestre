@@ -1,12 +1,20 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.27 — aliases de nomes alternativos de magia (13 de dezembro de 2026)
+
+- Acrescenta “Imagem Espelhada” → “Reflexos” (Mirror Image), “Voar” → “Voo” (Fly), “Previsão” → “Sexto Sentido” (Foresight) e “Prisão” → “Aprisionamento” (Imprisonment).
+- As quatro formas passam a ser reconhecidas como aliases exatos no catálogo e nas notas, por meio do mapa central de identidade de magias.
+- “Prisão” permanece distinta de “Prisão Mental”.
+- Mantém a correção v2.26 de reaplicação dos sublinhados após criar caixinhas e de até três sugestões manuais ao tocar em marcações amarelas.
+- Candidata Android: versionCode 128 / versionName 2.27. CI e teste em dispositivo pendentes.
+
 ## EDM2.0 v2.26 — reconhecimento contínuo e até três sugestões de magia (13 de dezembro de 2026)
 
 - Reaplica o reconhecimento das magias quando o editor recria o texto após converter ou atualizar caixinhas, preservando os sublinhados das outras magias.
 - Invalida o cache dos spans anteriores mesmo quando o texto final é igual e repete a indexação quando o catálogo termina de carregar.
 - Ao tocar em uma marcação amarela, apresenta até três correspondências prováveis, ordenadas por semelhança e identificadas por edição/círculo/escola.
 - O usuário escolhe uma opção e confirma antes de substituir o texto da nota.
-- Candidata Android: versionCode 127 / versionName 2.26. CI e teste em dispositivo pendentes.
+- Candidata Android: versionCode 127 / versionName 2.26. CI #1593 aprovada para auditoria, build, assinatura e empacotamento; teste funcional em dispositivo pendente.
 
 ## EDM2.0 v2.25 — aliases completos e sugestão de magia sempre disponível (13 de dezembro de 2026)
 
