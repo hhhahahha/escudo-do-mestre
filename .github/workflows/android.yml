@@ -2014,11 +2014,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 129' "$GRADLE" || {
+          grep -Fq 'versionCode = 130' "$GRADLE" || {
             echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.28"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.29"' "$GRADLE" || {
             echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
@@ -2173,7 +2173,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.28 concluida."
+          echo "Auditoria EDM2.0 v2.29 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2228,18 +2228,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.28.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.29.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.28
+          name: EDM2.0-APK-v2.29
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.28
-          path: EDM2.0-PROJETO-FONTE-v2.28.zip
+          name: EDM2.0-PROJETO-FONTE-v2.29
+          path: EDM2.0-PROJETO-FONTE-v2.29.zip
           if-no-files-found: error
