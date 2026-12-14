@@ -28,7 +28,7 @@ fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
                 exportMessage = result.fold(
                     onSuccess = { summaries ->
                         "Exportado: " + summaries.joinToString(" • ") { summary ->
-                            "D&D ${summary.edition}: ${summary.sourceCount} fontes, ${summary.recordCount} magias"
+                            "D&D ${summary.edition}: ${summary.sourceCount} fontes, ${summary.recordCount} magias, ${summary.errorCount} erros, ${summary.warningCount} avisos"
                         }
                     },
                     onFailure = { failure ->
