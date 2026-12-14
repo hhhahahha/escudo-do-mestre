@@ -440,6 +440,9 @@ if not all(token in source for token in required):
     raise SystemExit("Correção de reconhecimento/sugestões v2.26 incompleta.")
 PYSPELLSUGGEST226
 
+# Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
+python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS"
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
