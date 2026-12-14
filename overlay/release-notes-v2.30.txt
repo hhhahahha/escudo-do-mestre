@@ -1,0 +1,9 @@
+# EDM2.0 v2.30 — controles de pacotes oficiais de magia
+
+- Adiciona à Biblioteca os controles **Baixar pacote**, **Verificar atualizações** e **Remover pacote oficial**.
+- A verificação consulta somente o manifesto publicado da edição; o download valida HTTPS, esquema, contagem, tamanho e SHA-256 antes de ativar a versão.
+- As operações de rede e leitura dos pacotes acontecem em segundo plano, sem bloquear a interface.
+- A remoção exige confirmação e apaga apenas os dados oficiais da edição; magias personalizadas permanecem intactas.
+- A tela informa quando o manifesto ainda não foi publicado e mantém o catálogo incorporado como fallback.
+- Os manifestos serão hospedados em `packages/spells/55e/manifest.json` e `packages/spells/5e/manifest.json` no branch `main`; os pacotes ainda precisam ser gerados e publicados.
+- Candidata Android: versionCode 131 / versionName 2.30. Testes de rede e fluxo completo em dispositivo/emulador continuam pendentes.
