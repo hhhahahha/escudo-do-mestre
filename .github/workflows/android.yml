@@ -95,7 +95,7 @@ jobs:
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
-          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          grep -Fq 'baseSpellCatalog(edition, context)' "$SPELLS"
           # Custom spells with the same name as official spells remain separate and selectable.
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
