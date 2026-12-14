@@ -1,5 +1,14 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.25 — aliases completos e sugestão de magia sempre disponível (13 de dezembro de 2026)
+
+- A indexação das notas passa a consultar o mapa completo de aliases/traduções de SpellLibrary, além do título localizado e do nome inglês.
+- Acrescentados “Identificação” e “Identificar” como aliases da identidade canônica Identify, cobrindo a diferença de grafia presente entre entradas das edições 5e e 5.5e.
+- As traduções alternativas em português já existentes em spellIdentityAliases são incluídas automaticamente na busca do editor.
+- A sugestão amarela não é mais descartada por comprimento mínimo, pontuação mínima ou empate entre resultados. Com catálogo carregado, o sistema sempre retorna uma única melhor correspondência; o diálogo não fica sem opções.
+- O texto da nota só é substituído após confirmação explícita. A conversão em lote segue limitada a correspondências exatas.
+- Candidata Android: versionCode 126 / versionName 2.25. CI e teste em dispositivo pendentes.
+
 ## EDM2.0 v2.24 — desempenho e estabilidade de fichas extensas (13 de dezembro de 2026)
 
 - O catálogo e o índice de magias são carregados em segundo plano e reaproveitados entre notas, evitando reconstruir as duas edições a cada abertura.
