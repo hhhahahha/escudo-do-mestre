@@ -61,7 +61,9 @@ if "packagedCatalog ?: baseSpellCatalog(edition)" not in source:
     raise SystemExit("Embedded-catalog fallback missing from main library screen.")
 if new_catalog_line not in source:
     raise SystemExit("The collection picker does not read the verified official package.")
-if "fun loadSpellCollectionCatalog(" not in source:
-    raise SystemExit("The collection picker catalog loader is missing.")
+if "private data class SpellCollectionCatalogCacheEntry" not in source:
+    raise SystemExit("The v2.24 spell catalog cache was not applied before package integration.")
+if "spells = withContext(Dispatchers.Default)" not in source:
+    raise SystemExit("The picker is not using the v2.24 background catalog loader.")
 path.write_text(source, encoding="utf-8")
 print("Pacotes oficiais integrados às duas telas com carregamento fora da thread principal e fallback embutido.")
