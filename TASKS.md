@@ -1,11 +1,30 @@
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`.  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**CI:** workflow #1603 aprovou a v2.27; a CI da v2.28 ainda precisa rodar.  
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
+**Frente arquitetural:** PR #45 (v2.29), draft; CI #1639 aprovada no commit validado, #1643 em execução no head atual.  
 **Teste físico/emulador:** pendente.
+
+## WoW — Fase 13
+
+- [x] Comparar Nova Gélida (Frost Nova) com transcrição secundária e registrar os campos examinados.
+- [x] Comparar Golpe do Flagelo (Scourge Strike) com transcrição secundária e registrar gatilho, dano, condição e progressão.
+- [x] Confirmar que os campos já coincidem com o catálogo; não criar alterações mecânicas sem necessidade.
+- [x] Atualizar a matriz para distinguir comparação mecânica secundária de validação contra texto licenciado.
+- [x] Acrescentar assertions de regressão para IDs e regras centrais das duas fichas.
+- [ ] Conferir as duas fichas com o texto licenciado da publicação.
+- [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
+
+## Pacotes oficiais — PR #45
+
+- [x] Implementar leitor/instalador GZIP/JSON, manifesto por edição, validação HTTPS/SHA-256 e ativação atômica.
+- [x] Integrar a leitura em segundo plano à Biblioteca e preservar o carregador assíncrono do seletor.
+- [x] CI #1639 passou no commit validado; CI #1643 está em execução no head mais recente.
+- [ ] Confirmar CI completa no head atual da PR #45.
+- [ ] Gerar e publicar o primeiro pacote 5.5e e seu manifesto.
+- [ ] Acrescentar controles visíveis para baixar, atualizar e remover pacote.
+- [ ] Testar falha de rede, pacote corrompido, fallback offline e preservação de magias personalizadas em dispositivo.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
 
@@ -15,9 +34,9 @@
 - [x] Registrar o efeito nos PV atuais e máximos, três alvos, duração e progressão de círculos.
 - [x] Proteger a ficha com assertions de CI.
 - [x] Documentar a auditoria de cobertura 53/53 no arquivo `PALADIN_2014_AUDIT.md`.
-- [ ] Executar CI completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [x] Executar CI completa: auditoria estática, compilação, assinatura, verificação e empacotamento (#1620).
 - [ ] Testar busca por `Aid`/Auxílio e filtro Paladino 2014 em dispositivo/emulador.
-- [ ] Encerrar PR #33 como substituída após validar e integrar esta correção.
+- [x] Encerrar PR #33 como substituída após integração da PR #44.
 
 ## PRs e auditorias reconciliadas
 
