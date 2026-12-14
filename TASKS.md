@@ -25,8 +25,10 @@
 - [x] Ativar nova versão somente após validação, usando `AtomicFile` para preservar o ponteiro anterior em falha.
 - [x] Integrar a Biblioteca e o seletor de coleção ao pacote, mantendo o catálogo embutido como fallback.
 - [x] Manter magias personalizadas separadas dos pacotes oficiais.
-- [x] Adicionar botão para baixar/instalar o pacote com validação integral antes da ativação.
+- [x] Adicionar em Configurações um gerenciador de pacotes para as edições 5e e 5.5e, removendo o painel da tela da Biblioteca.
+- [x] Adicionar ação para baixar/instalar o pacote com validação integral antes da ativação.
 - [x] Adicionar verificação de manifesto e indicação de atualização disponível.
+- [x] Adicionar remoção com confirmação dentro de Configurações, preservando os dados personalizados.
 - [x] Adicionar remoção com confirmação, limpeza do cache e preservação das magias personalizadas.
 - [x] Executar operações de rede e leitura em segundo plano.
 - [ ] Gerar e publicar o primeiro pacote 5.5e e o manifesto HTTPS nos caminhos documentados.
