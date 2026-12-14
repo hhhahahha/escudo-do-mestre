@@ -59,7 +59,7 @@ def audit_archive(path: Path) -> dict:
             report["globalErrors"].append("Há caminhos ZIP duplicados.")
         for name in names:
             item = PurePosixPath(name)
-            if item.is_absolute() or ".." in item.parts or "\\\\" in name:
+            if item.is_absolute() or ".." in item.parts or "\\" in name:
                 report["globalErrors"].append(f"Caminho inseguro no ZIP: {name}")
 
         referenced = set()
@@ -168,7 +168,7 @@ def audit_archive(path: Path) -> dict:
                 )
                 if source_audit.get("status") not in {"APROVADO", "REVISAR", "REPROVADO"}:
                     source_errors.append(f"{source}: status de auditoria desconhecido.")
-                if source_audit.get("errorCount") != len(source_audit.get("issues", [])) and source_audit.get("errorCount", 0) < 0:
+                if source_audit.get("errorCount") != sum(1 for issue in source_audit.get("issues", []) if issue.get("severity") == "ERROR"):
                     source_errors.append(f"{source}: contagem de erros inválida.")
                 if source_audit.get("status") == "REPROVADO" and source_audit.get("errorCount", 0) == 0:
                     source_errors.append(f"{source}: status reprovado sem erros registrados.")
