@@ -388,6 +388,23 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYPERFV224
 
+# Ampliar a busca com todas as traduções da biblioteca e garantir uma sugestão
+# provável para qualquer marcação amarela enquanto houver catálogo carregado.
+python3 - "$OVERLAY_DIR/enhance-note-spell-search-v225.py.zlib.b64" "$MAIN" "$SPELLS" <<'PYSPELLSEARCH225'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "enhance-note-spell-search-v225.py"
+main_path, spell_path = sys.argv[2], sys.argv[3]
+sys.argv = [script_name, main_path, spell_path]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYSPELLSEARCH225
+
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -405,7 +422,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -416,9 +433,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 125' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 125/' "$GRADLE"
+if ! grep -Fq 'versionCode = 126' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 126/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.24"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.24"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.25"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.25"/' "$GRADLE"
 fi
