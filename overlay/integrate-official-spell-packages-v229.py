@@ -15,6 +15,8 @@ imports_anchor = "import com.google.gson.reflect.TypeToken\n"
 for import_line in (
     "import kotlinx.coroutines.Dispatchers\n",
     "import kotlinx.coroutines.withContext\n",
+    "import androidx.activity.compose.rememberLauncherForActivityResult\n",
+    "import androidx.activity.result.contract.ActivityResultContracts\n",
 ):
     if import_line not in source:
         if source.count(imports_anchor) != 1:
