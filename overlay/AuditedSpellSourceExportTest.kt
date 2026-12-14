@@ -44,6 +44,7 @@ class AuditedSpellSourceExportTest {
             assertEquals(sources.size(), editionAudit.get("sourceCount").asInt)
 
             val allIds = mutableSetOf<String>()
+            val idsBySource = linkedMapOf<String, MutableSet<String>>()
             var total = 0
             var errors = 0
             var warnings = 0
@@ -69,7 +70,8 @@ class AuditedSpellSourceExportTest {
                 records.forEach { item ->
                     val spell = item.asJsonObject
                     val id = spell.get("id").asString
-                    allIds.add(id) // Repetições são exportadas para que a auditoria por fonte possa classificá-las e apontar os registros.
+                    allIds.add(id)
+                    idsBySource.getOrPut(source) { mutableSetOf() }.add(id)
                     assertFalse("Magia personalizada exportada: $id", spell.get("custom")?.asBoolean == true)
                 }
                 total += records.size()
@@ -78,7 +80,23 @@ class AuditedSpellSourceExportTest {
             }
 
             assertEquals(total, index.get("recordCount").asInt)
-            assertTrue("IDs únicos não podem superar a contagem de registros", allIds.size <= total)
+            if (edition == "5.5e") {
+                val srdIds = idsBySource["SRD 5.2.1 (2024)"].orEmpty()
+                assertTrue("Magias 2024 ausentes do SRD 5.2.1", srdIds.containsAll(
+                    setOf("55-animar-objetos", "55-animar-mortos", "55-encontrar-montaria", "55-srd-limpar-a-mente")
+                ))
+                assertTrue("Mente em Branco do PHB 2024 perdeu seu ID",
+                    idsBySource["Player's Handbook (2024), p. 259"].orEmpty().contains("55-mente-em-branco"))
+                assertFalse("ID 2014 misturado no catálogo 5.5e", allIds.any { it.startsWith("5e-") })
+            } else {
+                val srdIds = idsBySource["SRD 5.1 (2014)"].orEmpty()
+                assertTrue("Magias 2014 ausentes do SRD 5.1", srdIds.containsAll(
+                    setOf("5e-animar-objetos", "5e-animar-mortos", "5e-encontrar-montaria", "5e-srd-limpar-a-mente")
+                ))
+                assertTrue("Mente em Branco do PHB 2014 perdeu seu ID",
+                    idsBySource["Player's Handbook (2014), p. 259"].orEmpty().contains("5e-mente-em-branco"))
+                assertFalse("ID 2024 misturado no catálogo 5e", allIds.any { it.startsWith("55-") })
+            }
             assertEquals(total, editionAudit.get("checkedRecords").asInt)
             assertEquals(errors, editionAudit.get("errorCount").asInt)
             assertEquals(warnings, editionAudit.get("warningCount").asInt)
