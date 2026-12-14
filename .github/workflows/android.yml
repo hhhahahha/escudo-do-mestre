@@ -1160,13 +1160,17 @@ jobs:
           ]
           if missing:
               raise SystemExit("Magias ausentes da lista complementar do Paladino 2014: " + ", ".join(missing))
-          if not re.search(r'\\bp\\(\\s*"5e-auxilio"\\s*,\\s*"Auxílio"\\s*,\\s*2\\s*,\\s*"Abjuração"', batch):
-              raise SystemExit("Auxílio 2014 não foi declarado na lista complementar do Paladino.")
+          aid_start = batch.find('"5e-auxilio"')
+          aid_block_start = batch.rfind('p(', 0, aid_start)
+          aid_block_end = batch.find('\n        ),', aid_start)
+          aid_block = batch[aid_block_start:aid_block_end] if aid_start >= 0 and aid_block_start >= 0 and aid_block_end >= 0 else ""
+          if not aid_block or '"Clérigo, Paladino"' not in aid_block:
+              raise SystemExit("Auxílio 2014 deve estar atribuído a Clérigo e Paladino.")
           if '"5e-auxilio" to ("Aid" to "Auxílio")' not in source:
               raise SystemExit("Alias inglês Aid para a ficha 2014 de Auxílio ausente.")
-          if 'Escolha até três criaturas dentro do alcance. O máximo de pontos de vida e os pontos de vida atuais de cada alvo aumentam em 5 pela duração.' not in source:
+          if 'Escolha até três criaturas dentro do alcance. O máximo de pontos de vida e os pontos de vida atuais de cada alvo aumentam em 5 pela duração.' not in aid_block:
               raise SystemExit("Regra de pontos de vida atuais e máximos de Auxílio 2014 ausente.")
-          if 'Os pontos de vida atuais e máximos aumentam em 5 adicionais por nível do espaço acima do 2º.' not in source:
+          if 'Os pontos de vida atuais e máximos aumentam em 5 adicionais por nível do espaço acima do 2º.' not in aid_block:
               raise SystemExit("Progressão de Auxílio 2014 ausente.")
           PY
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
@@ -2001,11 +2005,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 128' "$GRADLE" || {
+          grep -Fq 'versionCode = 129' "$GRADLE" || {
             echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.27"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.28"' "$GRADLE" || {
             echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
@@ -2160,7 +2164,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.27 concluida."
+          echo "Auditoria EDM2.0 v2.28 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2215,18 +2219,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.27.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.28.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.27
+          name: EDM2.0-APK-v2.28
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.27
-          path: EDM2.0-PROJETO-FONTE-v2.27.zip
+          name: EDM2.0-PROJETO-FONTE-v2.28
+          path: EDM2.0-PROJETO-FONTE-v2.28.zip
           if-no-files-found: error
