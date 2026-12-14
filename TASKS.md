@@ -4,8 +4,8 @@
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
 **Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
 **PR:** #48 — pacotes oficiais de magia, em revisão.  
-**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
-**CI:** v2.28 aprovada no workflow #1640; implementação equivalente da v2.29 aprovada no #1639. CI #1652 da PR #48 aprovada; a CI do head documental atual está em execução.  
+**Versão candidata:** EDM2.0 v2.30 / versionCode 131.  
+**CI:** a implementação v2.29 passou anteriormente; a CI da candidata v2.30 precisa validar os novos controles e o build assinado.  
 **Teste físico/emulador:** pendente.
 ## WoW — Fase 13
 
@@ -17,7 +17,7 @@
 - [ ] Conferir as duas fichas com o texto licenciado da publicação.
 - [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
 
-## Pacotes oficiais — PR #48 (EDM2.0 v2.29)
+## Pacotes oficiais — PR #48 (EDM2.0 v2.30)
 
 - [x] Definir manifesto versionado e formato GZIP/JSON por edição.
 - [x] Implementar leitor com validação de esquema, edição, contagem, IDs únicos e SHA-256.
@@ -25,10 +25,13 @@
 - [x] Ativar nova versão somente após validação, usando `AtomicFile` para preservar o ponteiro anterior em falha.
 - [x] Integrar a Biblioteca e o seletor de coleção ao pacote, mantendo o catálogo embutido como fallback.
 - [x] Manter magias personalizadas separadas dos pacotes oficiais.
-- [x] CI #1652 passou no head de código; CI do head documental atual ainda está em execução.
-- [ ] Gerar e publicar o primeiro pacote 5.5e e o manifesto HTTPS.
-- [ ] Adicionar controles na interface para baixar, atualizar e remover pacotes.
-- [ ] Testar falha de rede, pacote corrompido, rollback, modo offline e preservação de magias personalizadas em dispositivo.
+- [x] Adicionar botão para baixar/instalar o pacote com validação integral antes da ativação.
+- [x] Adicionar verificação de manifesto e indicação de atualização disponível.
+- [x] Adicionar remoção com confirmação, limpeza do cache e preservação das magias personalizadas.
+- [x] Executar operações de rede e leitura em segundo plano.
+- [ ] Gerar e publicar o primeiro pacote 5.5e e o manifesto HTTPS nos caminhos documentados.
+- [ ] Executar CI completa da candidata v2.30.
+- [ ] Testar falha de rede, pacote corrompido, rollback, atualização, remoção, modo offline e preservação de magias personalizadas em dispositivo.
 - [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
