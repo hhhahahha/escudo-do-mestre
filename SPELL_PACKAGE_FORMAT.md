@@ -80,6 +80,19 @@ Cada pasta de fonte contém seu próprio `manifest.json`. Os campos obrigatório
 
 O conteúdo descompactado é um array JSON de objetos compatíveis com `LibrarySpell`. O hash é calculado sobre o arquivo GZIP antes da descompactação.
 
+## Exportação local dos dados auditados
+
+A tela **Configurações → Gerenciar pacotes de magias** oferece a ação **Exportar JSONs por livro**. O aplicativo gera um ZIP local com a estrutura `55e/` e `5e/`; em cada edição há um `index.json` e um array JSON separado para cada valor canônico de `LibrarySpell.source`.
+
+O exportador:
+- lê somente o catálogo auditado incorporado de cada edição;
+- agrupa registros pela obra/fonte e conserva os rótulos originais em `sourceAliases` no índice;
+- normaliza o campo `source` dos registros para o nome canônico do grupo, compatível com o gerador de pacotes;
+- exclui magias personalizadas e pacotes externos baixados;
+- ordena registros por círculo e nome e grava entradas ZIP com data fixa.
+
+A exportação é feita no dispositivo e não publica arquivos automaticamente. **Não publique um pacote de livro comercial apenas porque ele aparece no catálogo ou no ZIP.** Confirme a licença e os direitos de redistribuição da fonte antes de enviar seus registros ao repositório. O gerador de pacotes continua exigindo uma entrada JSON já revisada e homogênea.
+
 ## Instalação e armazenamento local
 
 O aplicativo mantém um diretório e um ponteiro ativo para cada fonte:
