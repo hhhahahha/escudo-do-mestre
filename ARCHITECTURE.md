@@ -58,7 +58,7 @@ A interface oferece bibliotecas distintas para D&D 5e e D&D 5.5e. Manter essa se
 
 ## Biblioteca oficial em pacotes — primeira camada em desenvolvimento
 
-**Estado:** leitor/instalador de pacotes implementado na branch `feat/official-spell-packages-2026-12-14`; ainda não há pacote publicado nem URL pública de manifesto.
+**Estado:** leitor/instalador de pacotes implementado na candidata v2.29; ainda não há pacote publicado nem URL pública de manifesto. A especificação operacional está em [SPELL_PACKAGE_FORMAT.md](SPELL_PACKAGE_FORMAT.md).
 
 O arquivo `overlay/OfficialSpellPackage.kt` define o formato e o armazenamento de pacotes oficiais:
 
