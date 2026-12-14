@@ -27,6 +27,9 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
+      - name: Testar auditor independente
+        run: PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_spell_export_audit.py'
+
       - name: Configurar Java
         uses: actions/setup-java@v5
         with:
