@@ -50,12 +50,13 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 
 ## Separação da biblioteca oficial — EDM2.0 v2.30 / PR #48
 
-**Estado: controles implementados na interface; publicação dos pacotes e validação funcional ainda pendentes.**
+**Estado: gerenciamento de pacotes disponível em Configurações; a tela da Biblioteca permanece dedicada à busca e consulta. Publicação dos pacotes e validação funcional ainda pendentes.**
 
-- A Biblioteca exibe ações para baixar/instalar, verificar atualizações e remover o pacote oficial da edição selecionada.
+- Configurações contém a entrada “Gerenciar pacotes de magias”, que abre controles independentes para D&D 5.5e e D&D 5e: baixar/instalar, verificar atualizações e remover.
 - A verificação consulta o manifesto por edição sem baixar o catálogo; a instalação só ativa o pacote depois de validar HTTPS, esquema, contagem, tamanho, IDs e SHA-256.
 - Download, leitura e remoção executam em segundo plano; a lista é atualizada após instalar ou remover.
 - A remoção exige confirmação, limpa o cache e apaga somente os dados oficiais. As magias personalizadas continuam no armazenamento separado.
+- A tela da Biblioteca não exibe mais botões ou painel de download/remoção.
 - O catálogo embutido segue como fallback. Os manifestos esperados são `packages/spells/55e/manifest.json` e `packages/spells/5e/manifest.json` na `main`, mas ainda não foram publicados; os botões de baixar/verificar informarão essa ausência até a publicação.
 - Próximos passos: gerar/publicar primeiro o pacote 5.5e, executar a CI v2.30 e testar download, atualização, rollback, remoção e uso offline em dispositivo/emulador.
 - A edição 2014 continua independente e não será misturada ao pacote 5.5e.
