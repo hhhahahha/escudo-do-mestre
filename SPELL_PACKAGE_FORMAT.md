@@ -107,7 +107,7 @@ A interface consulta estes endereços HTTPS, conforme a edição selecionada:
 - D&D 5.5e: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/manifest.json`
 - D&D 5e 2014: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/5e/manifest.json`
 
-Os arquivos ainda não existem na branch `main`. Até que o pacote compactado e o manifesto com tamanho/hash reais sejam publicados nesses caminhos, os botões de baixar e verificar atualização devem informar que o pacote não está disponível. O catálogo embutido continua funcionando normalmente.
+O manifesto D&D 5.5e v1.0.0 e o catálogo compactado já estão publicados na `main`. O pacote contém 338 registros do catálogo atual com origem SRD 5.2.1, 346.181 bytes compactados e SHA-256 `0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472`. O manifesto aponta para `packages/spells/55e/1.0.0/catalog.json.gz`. O manifesto 2014 ainda não foi publicado. O catálogo embutido continua funcionando como fallback.
 
 ## Estado de implementação
 
