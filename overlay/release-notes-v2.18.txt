@@ -1,0 +1,11 @@
+EDM2.0 v2.18
+
+Atalhos de rolagem rápida no editor de notas:
+
+- Três botões separados no canto inferior direito da área de edição.
+- ATQ: toque para rolar; toque longo para definir dado principal, quantidade, modificador e dado extra opcional.
+- DANO: configurar um bônus fixo que é somado às expressões roladas no campo de dano das magias colecionadas.
+- O terceiro botão abre a mesa completa de dados.
+- Configurações persistidas localmente entre notas e reinicializações.
+
+Versão Android: versionCode 119 / versionName 2.18.

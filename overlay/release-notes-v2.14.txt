@@ -1,0 +1,41 @@
+EDM2.0 v2.14
+
+Auditoria mecânica em lote — lotes alfabéticos 13, 14 e 15 (15 magias, edições 2014 e 2024 mantidas separadas).
+
+Lote 13
+- Santuário: separados os gatilhos de encerramento e o procedimento de teste do atacante nas edições 2014 e 2024; efeitos de área não são bloqueados.
+- Silêncio: confirmados esfera de 6 m de raio, imunidade a dano trovejante, condição Surdo e impossibilidade de conjurar magias com componente Verbal.
+- Sugestão: corrigidos os componentes materiais e detalhados limite de palavras, atividade razoável, imunidade a Enfeitiçado, condição de término e interrupção por dano.
+- Sono: 2014 preserva a reserva de 5d8, ordem por PV atuais e exclusões; 2024 usa dois testes de Sabedoria, Incapacitado e depois Inconsciente, com Concentração.
+- Simulacro: 2014 e 2024 separados quanto a componentes, restrições de progressão, descanso, recuperação de PV e destruição de cópias anteriores.
+
+Lote 14
+- Semiplano: completadas porta, sala extradimensional, acesso, desaparecimento da porta e permanência de criaturas/objetos no semiplano.
+- Símbolo: detalhados suporte, limite de movimento do objeto, detecção, configuração de gatilho, esfera após ativação e oito opções de efeito.
+- Sinal de Esperança: confirmados alvos, Vantagem em testes de Sabedoria e contra a morte e cura máxima.
+- Sugestão em Massa: confirmados até doze alvos, limite de 25 palavras, teste de Sabedoria, interrupção e progressão de duração sem Concentração.
+- Sentido da Besta: explicitada a percepção pelos sentidos da Besta e a perda dos próprios sentidos enquanto a conexão é usada.
+
+Lote 15
+- Servo Invisível: completados atributos básicos, limite de carga, incapacidade de atacar, tarefas simples e limite de distância.
+- Salto: separadas a triplicação da distância de salto em 2014 e a opção de salto de 9 m gastando 3 m de deslocamento em 2024.
+- Sexto Sentido: confirmadas imunidade à Surpresa, Vantagem em ataques/testes e Desvantagem nos ataques contra o alvo; sem Concentração.
+- Santuário Particular de Mordenkainen: completadas as opções de proteção contra som, visão, Adivinhação, teletransporte e viagem planar, além da permanência após conjuração diária por 365 dias.
+- Vidência: detalhados teste de Sabedoria, modificadores por conhecimento/conexão, sensor invisível, observação e imunidade de 24 horas após sucesso.
+
+Infraestrutura
+- Três helpers independentes (lotes 13, 14 e 15) aplicados à biblioteca.
+- Assertions de CI para os 30 IDs/variantes de edição e as principais regras auditadas.
+- Candidata Android: versionCode 115 / versionName 2.14.
+- Artefatos esperados: EDM2.0-APK-v2.14 e EDM2.0-PROJETO-FONTE-v2.14.
+
+Limites
+- Esta rodada revisa os registros existentes no catálogo; não declara completa a biblioteca.
+- A CI precisa confirmar auditoria estática, compilação, assinatura, verificação e empacotamento.
+- Testes funcionais em dispositivo/emulador ainda não foram executados.
+
+Fontes oficiais principais:
+- D&D Beyond — Basic Rules 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- D&D Beyond — Basic Rules 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- SRD 5.1: https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf
+- SRD 5.2.1: https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf

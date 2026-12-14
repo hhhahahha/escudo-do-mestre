@@ -1,0 +1,33 @@
+EDM2.0 v2.21
+
+Auditoria da biblioteca — EEPC/XGE, lotes 5 a 9 (43/43 pares):
+- Cotejadas Investidura do Gelo, Investidura da Pedra, Investidura do Vento, Vórtice Aquático e Pedra Mágica entre EEPC 2015 e XGE 2017.
+- Preservados os dez registros, cinco por livro.
+- Aplicada a errata EEPC v1.5 à Investidura da Pedra: a primeira impressão dizia “armas não mágicas”, mas o texto corrigido usa “ataques não mágicos”, igual a XGE.
+- As outras quatro magias não apresentaram diferença mecânica no cotejo.
+- No lote 6, cotejadas também Aperto Terrestre de Maximilian, Meteoros Minúsculos de Melf, Moldar Terra, Proteção Primordial e Pirotecnia.
+- Aplicada a errata EEPC v1.5 à Pirotecnia: a primeira impressão dizia “área de chama visível”, mas a impressão corrigida restringe o alvo a chama não mágica, igual a XGE.
+- Os outros quatro pares do lote 6 não apresentaram diferença mecânica.
+- Faca de Gelo e Imolação também foram alinhadas às correções EEPC v1.5: área centrada no alvo e danos de 8d6/4d6 com cinzas quando o dano mata o alvo.
+- SPELL_AUDIT.md registra 30/43 pares examinados e 13 restantes; o próximo é Moldar Água.
+- Assertions de CI adicionadas para os dez registros dos lotes 5 e 6 e para garantir que as fichas EEPC corrigidas por errata não regressem à primeira impressão.
+
+Versão Android: versionCode 122 / versionName 2.21.
+
+Lote 7 — cinco pares adicionais:
+- Moldar Água, Escrita Celeste, Enxame de Bolas de Neve de Snilloc, Esfera Tempestuosa e Estouro Trovejante foram cotejados entre EEPC e XGE.
+- Não foram identificadas diferenças mecânicas, de componentes, duração, progressão ou listas de classes.
+- As listas impressas do EEPC foram comparadas com o mapa de classes XGE e protegidas por assertions.
+- O saldo do cotejo passa a 35/43; oito pares restantes. O próximo lote começa por Onda de Maré.
+
+Lote 8 — pares 36 a 40:
+- Onda de Maré, Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água foram cotejadas entre EEPC e XGE.
+- Onda de Maré tem Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE; a diferença está aplicada às duas fichas separadas.
+- Os outros quatro pares não apresentaram diferenças mecânicas ou de classe.
+- Saldo após o lote 8: 40/43 pares.
+
+Lote 9 — pares 41 a 43:
+- Vento Protetor, Esfera Aquática e Redemoinho foram cotejados entre EEPC e XGE.
+- Redemoinho tem Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE; a diferença está aplicada às duas fichas separadas.
+- Vento Protetor e Esfera Aquática mantêm regras e listas de classes equivalentes.
+- Os 43/43 pares EEPC/XGE foram cotejados, mantendo 86 IDs independentes. A CI protege as listas de classes e as diferenças EEPC/XGE. Isso encerra somente o cotejo dessas reimpressões, não a auditoria integral de todos os suplementos.

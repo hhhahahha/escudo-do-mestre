@@ -1,0 +1,13 @@
+EDM2.0 v2.16
+
+Caixinhas de magia — ficha visual e rolagem integrada:
+
+- Substituída a parede de texto por uma ficha visual organizada em cabeçalho, dados rápidos e seções.
+- Removidas da visualização as informações redundantes “Fonte” e “Nome original”.
+- Mantidos os dados úteis da magia: círculo, escola, tempo de conjuração, alcance, duração, componentes, classes, área, ataque, teste de resistência, dano/cura e descrição.
+- Expressões de dados são destacadas e podem ser tocadas para abrir a rolagem rápida, incluindo dano, cura, ataques, descrição, regras e progressão.
+- A rolagem usa o mesmo motor já existente nas notas, com resultado total e detalhamento de cada dado.
+- As caixinhas de texto comum continuam editáveis; uma magia colecionada pode ser convertida em texto livre pelo botão “Editar texto”.
+- O seletor continua disponível para trocar a magia sem perder a imagem da caixinha.
+
+Versão Android: versionCode 117 / versionName 2.16.

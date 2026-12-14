@@ -1,0 +1,11 @@
+EDM2.0 v2.24
+
+Desempenho e estabilidade de fichas extensas:
+- O catálogo e o índice de magias são carregados em segundo plano e reutilizados entre notas.
+- O reconhecimento completo do texto é executado em executor de segundo plano com debounce; resultados obsoletos são descartados quando o texto muda ou o editor é fechado.
+- Sugestões aproximadas para nomes amarelos são calculadas somente quando a linha é tocada.
+- Caixinhas de magia sem imagem evitam StaticLayout e reutilizam TextPaint, pincéis e retângulos.
+- Caches de miniaturas reduzidos e resolução máxima de imagem limitada a 1440px para diminuir o consumo de memória ao abrir imagens em notas extensas.
+
+Versão Android candidata: versionCode 125 / versionName 2.24.
+CI pendente; teste funcional e visual em dispositivo físico/emulador pendente.

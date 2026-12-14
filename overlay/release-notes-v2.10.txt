@@ -1,0 +1,15 @@
+EDM2.0 v2.10
+
+Biblioteca de magias — auditoria mecânica do lote alfabético 5:
+- Corrigido Despistar (Mislead) em 2014 e 2024, preservando os diferentes gatilhos de término da Invisibilidade e as ações de controle da duplicata.
+- Completado Modificar Memória (Modify Memory) nas duas edições, incluindo vantagem em combate, condições, interrupções, fala necessária, consolidação da lembrança, restauração e progressão por círculo.
+- Corrigido Cão Fiel de Mordenkainen (Faithful Hound) nas duas edições, mantendo a diferença entre o cão 2014 com ataque de mordida e o cão 2024 com salvaguarda e dano de força.
+- Rechecadas Mansão Magnífica de Mordenkainen nas duas edições, incluindo dimensões, servos, limites da morada e expulsão ao término.
+- Completado Mover Terra nas duas edições, incluindo limite da área, extensão das alterações, intervalo de 10 minutos, interação com pedra, estruturas e vegetação.
+- Acrescentadas assertions de regressão para os dez registros e corrigida a identificação dos artefatos de CI para v2.10.
+
+Limites conhecidos:
+- A auditoria geral da biblioteca, dos suplementos e das reimpressões EEPC/XGE permanece aberta.
+- A CI automatizada não substitui testes funcionais e instalação em dispositivo físico.
+
+Versão Android: versionCode 111 / versionName 2.10.

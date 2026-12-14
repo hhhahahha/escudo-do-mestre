@@ -1,0 +1,12 @@
+EDM2.0 v2.22
+
+Reconhecimento automático de magias no editor de notas:
+- O editor compara itens em linhas de lista com os catálogos oficiais e personalizados de D&D 5.5e e D&D 5e, priorizando 5.5e quando o nome aparece nas duas edições.
+- Nomes encontrados no catálogo recebem sublinhado azul. Tocar no nome abre a confirmação para criar uma caixinha com a ficha completa, usando o modelo de magia já existente.
+- Itens em listas identificadas por cabeçalhos de círculo que não correspondem a uma magia do catálogo recebem sublinhado amarelo e não podem ser convertidos automaticamente.
+- Ao selecionar um bloco com várias magias reconhecidas, o menu nativo de seleção oferece “Criar N caixinhas”. A ação cria uma caixinha individual para cada magia reconhecida e preserva os demais itens selecionados.
+- O reconhecimento usa comparação sem diferença de maiúsculas, acentos e pontuação externa. Não abre listas de candidatos: uma correspondência exata escolhe um único registro, com prioridade da edição 5.5e.
+- As caixinhas são inseridas no lugar dos nomes e guardam um snapshot da ficha, reutilizando a estrutura NoteBox/LibrarySpell já existente.
+
+Versão Android candidata: versionCode 123 / versionName 2.22.
+Validação por CI pendente; teste funcional em dispositivo físico também pendente.

@@ -1,5 +1,78 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.27 — aliases de nomes alternativos de magia (13 de dezembro de 2026)
+
+- Correção do alias “Prisão”: agora aponta para a identidade canônica normalizada “aprisionamento”, compatível com os registros 5e e 5.5e. O slug inglês “imprisonment” não correspondia à chave calculada a partir do título localizado.
+
+- Acrescenta “Imagem Espelhada” → “Reflexos” (Mirror Image), “Voar” → “Voo” (Fly), “Previsão” → “Sexto Sentido” (Foresight) e “Prisão” → “Aprisionamento” (Imprisonment).
+- As quatro formas passam a ser reconhecidas como aliases exatos no catálogo e nas notas, por meio do mapa central de identidade de magias.
+- “Prisão” permanece distinta de “Prisão Mental”.
+- Corrige a duplicação de **Controlar Chamas** no catálogo: as reimpressões EEPC/XGE, com regras idênticas, passam a aparecer como uma única entrada com as duas fontes preservadas. Variantes com diferenças mecânicas continuam separadas.
+- Mantém a correção v2.26 de reaplicação dos sublinhados após criar caixinhas e de até três sugestões manuais ao tocar em marcações amarelas.
+- Candidata Android: versionCode 128 / versionName 2.27. CI e teste em dispositivo pendentes.
+
+## EDM2.0 v2.26 — reconhecimento contínuo e até três sugestões de magia (13 de dezembro de 2026)
+
+- Reaplica o reconhecimento das magias quando o editor recria o texto após converter ou atualizar caixinhas, preservando os sublinhados das outras magias.
+- Invalida o cache dos spans anteriores mesmo quando o texto final é igual e repete a indexação quando o catálogo termina de carregar.
+- Ao tocar em uma marcação amarela, apresenta até três correspondências prováveis, ordenadas por semelhança e identificadas por edição/círculo/escola.
+- O usuário escolhe uma opção e confirma antes de substituir o texto da nota.
+- Candidata Android: versionCode 127 / versionName 2.26. CI #1593 aprovada para auditoria, build, assinatura e empacotamento; teste funcional em dispositivo pendente.
+
+## EDM2.0 v2.25 — aliases completos e sugestão de magia sempre disponível (13 de dezembro de 2026)
+
+- A indexação das notas passa a consultar o mapa completo de aliases/traduções de SpellLibrary, além do título localizado e do nome inglês.
+- Acrescentados “Identificação” e “Identificar” como aliases da identidade canônica Identify, cobrindo a diferença de grafia presente entre entradas das edições 5e e 5.5e.
+- As traduções alternativas em português já existentes em spellIdentityAliases são incluídas automaticamente na busca do editor.
+- A sugestão amarela não é mais descartada por comprimento mínimo, pontuação mínima ou empate entre resultados. Com catálogo carregado, o sistema sempre retorna uma única melhor correspondência; o diálogo não fica sem opções.
+- O texto da nota só é substituído após confirmação explícita. A conversão em lote segue limitada a correspondências exatas.
+- Candidata Android: versionCode 126 / versionName 2.25. CI e teste em dispositivo pendentes.
+
+## EDM2.0 v2.24 — desempenho e estabilidade de fichas extensas (13 de dezembro de 2026)
+
+- O catálogo e o índice de magias são carregados em segundo plano e reaproveitados entre notas, evitando reconstruir as duas edições a cada abertura.
+- A detecção do texto é executada em executor de segundo plano com debounce; mudanças rápidas e editores fechados invalidam callbacks obsoletos.
+- Sugestões aproximadas para nomes amarelos agora são calculadas somente ao tocar na linha, não para cada item durante a abertura da ficha.
+- Caixinhas de magia sem imagem evitam StaticLayout e reutilizam TextPaint, pincéis e geometria durante a renderização.
+- Caches de miniaturas reduzidos e resolução máxima de imagem limitada a 1440px para diminuir o consumo de memória ao abrir a imagem de uma nota com muito conteúdo.
+- Candidata Android: versionCode 125 / versionName 2.24. CI e teste funcional em aparelho ainda pendentes.
+
+## EDM2.0 v2.23 — traduções e sugestões no reconhecimento de magias (13 de dezembro de 2026)
+
+- Ampliado o reconhecimento de nomes alternativos em português usados nas notas, mapeando-os para a ficha correta da biblioteca por identidade em inglês.
+- Incluídos aliases para Acelerar, Contrafeitiço, Gravidade Reversa, Onda de Pulso, Dolina Gravitacional, Amarrar Essência, Dádiva da Presteza, Bolso no Pulso e outros títulos equivalentes.
+- O cabeçalho “Truques (à vontade)” passa a ativar o reconhecimento de truques, além dos cabeçalhos de círculo.
+- Marcação azul continua reservada a correspondências exatas. Marcações amarelas agora são tocáveis e apresentam somente a melhor sugestão calculada, sem lista de alternativas.
+- A sugestão amarela só substitui o texto após confirmação explícita. A conversão em lote continua limitada a nomes reconhecidos com exatidão.
+- Candidata Android: versionCode 124 / versionName 2.23. CI e teste em dispositivo pendentes.
+
+## EDM2.0 v2.22 — reconhecimento automático de magias nas notas (13 de dezembro de 2026)
+
+- O editor identifica títulos de magias nas linhas de listas e compara com os catálogos de D&D 5.5e e D&D 5e, priorizando 5.5e em caso de duplicidade.
+- Correspondências recebem sublinhado azul e podem ser convertidas, mediante confirmação, em uma caixinha completa no local do nome.
+- Itens não reconhecidos em listas sob cabeçalhos de círculo recebem sublinhado amarelo; eles não são incluídos na conversão automática.
+- A seleção de várias magias reconhecidas adiciona a ação “Criar N caixinhas” ao menu de seleção do Android e converte cada magia em uma caixinha individual.
+- A implementação reutiliza os modelos LibrarySpell e NoteBox e o renderizador de caixinhas existente. A candidata usa versionCode 123 / versionName 2.22; CI e teste em dispositivo ainda pendentes.
+
+## EDM2.0 v2.21 — auditoria EEPC/XGE lotes 5 a 9 (13 de dezembro de 2026)
+
+- Cotejados 23 pares (cinco em cada um dos lotes 5, 6, 7 e 8; três no lote 9) entre EEPC 2015 e XGE 2017, completando 43/43 no conjunto geral.
+- Mantidas 46 fichas independentes nos lotes 5 a 9, 23 por publicação, preservando os 40 registros dos lotes 1 a 4. A errata oficial EEPC v1.5 (2017) corrige Investidura da Pedra e Pirotecnia para as mesmas redações de XGE; o mesmo alinhamento por errata é aplicado a Faca de Gelo e Imolação.
+- As diferenças da primeira impressão de 2015 ficam documentadas no histórico, mas não são mantidas nas fichas ativas corrigidas. Foram preservadas duas diferenças de lista de classes: Onda de Maré e Redemoinho têm Druida/Mago no EEPC impresso e Druida/Feiticeiro/Mago em XGE. Os demais pares dos lotes 5 a 9 não apresentam diferença mecânica residual ou de classe. O conjunto de 43 reimpressões está cotejado; esta conclusão não fecha toda a auditoria de suplementos.
+- Acrescentadas assertions de CI para os 23 pares novos desta candidata, os textos EEPC corrigidos pela errata oficial v1.5, as listas de classes XGE e as diferenças de classe dos clones EEPC. Corrigido o mapa de classes de Transmutar Rocha para incluir Mago, além de Druida.
+- Candidata Android: versionCode 122 / versionName 2.21. Workflow #1562 concluiu com sucesso auditoria estática, compilação, assinatura, verificação e empacotamento; os dois artefatos v2.21 foram conferidos. Teste em dispositivo permanece pendente.
+
+## EDM2.0 v2.20 — rolagens rápidas nas notas (CI aprovada)
+
+- Corrige a detecção de toque em expressões de dados, exigindo que o toque atinja os caracteres da expressão.
+- Adiciona o atalho N.DANO para configurar bônus de dados nas rolagens do texto da nota, separado do dano das caixas de magia.
+- Permite excluir rolagens com d20 do bônus de dano das notas.
+- Adiciona histórico persistente por nota, com limpeza manual e confirmação.
+- Reúne quatro controles independentes em Configurações → Rolagens rápidas.
+- As quatro opções (botões extras, rolagens dentro da nota, dano das caixas de magia e dano extra nas notas) começam desativadas em instalações sem escolha salva; cada usuário pode ativar somente as que deseja. Preferências já escolhidas são preservadas.
+- Execução #1532 corrigiu os nomes dos artefatos e #1536 confirmou CI, padrões iniciais desativados e os rótulos v2.20 corretos.
+- Versão candidata: versionCode 121 / versionName 2.20. Testes físicos/funcionais em dispositivo ainda pendentes.
+
 ## EDM2.0 v2.00 — atualização da biblioteca de magias (11 de dezembro de 2026)
 
 - Integradas as revisões auditadas do 8º círculo 2014 e do 9º círculo 2014/suplementos.
@@ -235,3 +308,150 @@ Versão Android: versionCode 109 / versionName 2.08.
 - Corrigido Espinho Mental 2024: agora é truque de Evocação sem Concentração; a versão XGE 2014 permanece como magia de 2º círculo.
 - Revisada Farpas Mentais TCE 2014 e adicionada sua reimpressão PHB 2024 como registro separado.
 - Incluídas assertions de regressão e versão Android v2.09 / versionCode 110. A validação final depende da CI Android.
+
+## EDM2.0 v2.10 — auditoria mecânica do lote alfabético 5 (12 de dezembro de 2026)
+
+- Despistar (Mislead): separados os efeitos de 2014 e 2024, incluindo a troca de sentidos por Ação Bônus apenas em 2014 e o término adicional da Invisibilidade ao causar dano em 2024.
+- Modificar Memória (Modify Memory): completados os testes, condições, interrupções, fala compreensível, fixação da memória, restauração e progressões de espaços superiores.
+- Cão Fiel de Mordenkainen: corrigidos os modos de ataque e as diferenças entre 2014 (ataque, perfurante, 100 pés) e 2024 (salvaguarda, força, 300 pés).
+- Mansão Magnífica de Mordenkainen: rechecados dimensões, cubos, servos, objetos e término nas duas edições.
+- Mover Terra: completados os limites geométricos, o intervalo de 10 minutos, as restrições de pedra e os efeitos sobre estruturas e vegetação; componentes 2014/2024 separados.
+- Acrescentadas assertions de regressão para os dez registros.
+- Corrigida a identificação dos artefatos do workflow, que antes nomeava os artefatos da candidata v2.09 como v2.08.
+
+A CI Android da candidata v2.10 ainda precisa confirmar auditoria estática, APK assinado, verificação de assinatura e empacotamento.
+
+## EDM2.0 v2.11 — auditoria mecânica do lote alfabético 6 (12 de dezembro de 2026)
+
+- Indetectável (Nondetection): corrigidos os alvos válidos, limite de 10 pés em qualquer dimensão e componentes consumidos, preservando 25 PO (2014) e 25+ PO (2024).
+- Aura Mágica de Nystul: completados Aura Falsa e Máscara; preservada a diferença de tendência (2014) e criatura voluntária/objeto não vestido ou carregado (2024).
+- Esfera Congelante de Otiluke: corrigidos congelamento de água, contenção de nadadores, globo retido e progressão de dano; removida a regra falsa de congelar criatura reduzida a 0 PV.
+- Esfera Resiliente de Otiluke: completadas barreira, imunidades, movimento e Desintegrar; corrigidos escola, classes e duração sem Concentração de 2024.
+- Dança Irresistível de Otto: separadas as regras de 2014 e 2024, incluindo teste inicial apenas em 2024 e duração sem Concentração em 2024.
+- Adicionadas assertions de regressão para os dez registros e atualizada a candidata para versionCode 112 / versionName 2.11.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.11.
+
+## EDM2.0 v2.12 — auditoria dos lotes alfabéticos 7–9 (12 de dezembro de 2026)
+
+- **Lote 7:** Passwall, Pass without Trace, Phantasmal Force, Phantasmal Killer e Phantom Steed. Corrigidos estrutura/dimensões de passagem, aura e rastreamento, ilusões e testes, gatilhos de dano e regras/equipamento da montaria. Criada a ficha 2014 de Phantasmal Force.
+- **Lote 8:** Planar Ally, Planar Binding, Plane Shift, Plant Growth e Poison Spray. Adicionada a ficha 2024 de Planar Ally; completadas negociação/pagamento, vínculo, opção de banimento exclusiva de 2014, enriquecimento vegetal e diferença entre salvaguarda de veneno 2014 e ataque mágico 2024.
+- **Lote 9:** Polymorph, Power Word Stun, Power Word Kill, Power Word Heal e Prayer of Healing. Corrigidas exceções e PV de Polymorph, limiares de palavras de poder, dano adicional da versão 2024 de Power Word Kill, cura e benefícios de descanso. Criada a ficha 2014 de Power Word Heal; ajustados escola, alcance e componentes.
+- Mantidas as redações de edição distintas; não foram criadas equivalências 2024 sem fonte oficial.
+- Adicionadas assertions de regressão para IDs e diferenças mecânicas dos três lotes.
+- Versão candidata: versionCode 113 / versionName 2.12.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.12.
+
+## EDM2.0 v2.13 — auditoria dos lotes alfabéticos 10–12 (12 de dezembro de 2026)
+
+- **Lote 10:** Muralha Prismática, Ilusão Programada, Projetar Imagem, Proteção contra Energia e Proteção contra o Bem e o Mal. Corrigidas diferenças de dano por camada (10d6/12d6), gatilhos e reativação de ilusão, alternância de sentidos e componente material.
+- **Lote 11:** Proteção contra Veneno, Purificar Alimentos e Bebidas, Regeneração, Remover Maldição e Revivificar. Separados neutralização de veneno versus condição Envenenado, doença versus deterioração, regeneração/reanexação, quebra de Sintonia, componente de diamantes de 300 PO em 2014 e exceção de morte por velhice em 2024.
+- **Lote 12:** Reviver os Mortos, Vínculo Telepático de Rary, Reencarnação, Ressurreição e Ressurreição Verdadeira. Corrigidos requisitos da alma, cura de doenças, penalidades de retorno, tabela d100/d10, classes e componentes.
+- Mantidas diferenças próprias de 2014 e 2024 sem fundir fichas.
+- Três helpers independentes e assertions de CI adicionados para os trinta registros.
+- Candidata atualizada para versionCode 114 / versionName 2.13.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.13.
+
+## EDM2.0 v2.14 — auditoria dos lotes alfabéticos 13–15 (12 de dezembro de 2026)
+
+- **Lote 13:** Santuário, Silêncio, Sugestão, Sono e Simulacro. Separados os gatilhos de término, componentes, pool de PV versus testes repetidos e as diferenças de criação/reparo do Simulacro.
+- **Lote 14:** Semiplano, Símbolo, Sinal de Esperança, Sugestão em Massa e Sentido da Besta. Detalhados os efeitos, gatilhos, alvos, limites e durações.
+- **Lote 15:** Servo Invisível, Salto, Sexto Sentido, Santuário Particular de Mordenkainen e Vidência. Corrigidos limites operacionais, salto por edição, proteções e regras do sensor.
+- Mantidas as fichas 2014 e 2024 independentes; 30 registros/variantes protegidos por assertions.
+- Candidata Android: versionCode 115 / versionName 2.14.
+
+A CI Android e os testes em dispositivo ainda precisam confirmar a candidata v2.14.
+
+## EDM2.0 v2.15 — colecionar magias nas caixinhas (12 de dezembro de 2026)
+
+- Adiciona a ação **Colecionar magia da biblioteca** no editor das caixinhas de notas.
+- O seletor permite alternar entre D&D 5e 2014 e D&D 5.5e 2024, pesquisar por nome em português/inglês e aliases e filtrar por círculo.
+- Inclui magias personalizadas salvas separadamente por edição.
+- A escolha preenche o título com o nome da magia e o conteúdo com os metadados, descrição, regras, bloco de estatísticas e progressões disponíveis.
+- Persiste um snapshot da magia e da edição na caixinha; substituição de texto pessoal exige confirmação e mantém a imagem existente.
+- Candidata Android: versionCode 116 / versionName 2.15.
+
+Validação: a função foi incorporada à candidata v2.17, cuja compilação, assinatura e empacotamento foram aprovados nas execuções #1480 e #1487. O usuário confirmou o uso da coleção e da rolagem de dados em testes anteriores.
+
+
+## EDM2.0 v2.16 — ficha visual e dados tocáveis
+
+- A ficha de magia ganhou apresentação visual própria e expressões de dados destacadas e tocáveis.
+- A rolagem chama o mecanismo de dados já existente no aplicativo.
+
+## EDM2.0 v2.17 — layout compacto das notas de magia
+
+- Removidos os mini cartões que comprimiam textos longos.
+- Conjuração, alcance, componentes, duração, classes, área, ataque e teste de resistência passaram a usar linhas de largura total.
+- Descrição, dano/cura, efeitos e progressão usam seções simples com divisores discretos.
+- As expressões de dados mantêm destaque e interação por toque.
+- CI #1480 e #1487: auditoria estática, compilação, assinatura, verificação e empacotamento concluídos com sucesso.
+
+## Manutenção — limpeza geral, ronda 1
+
+- Inspecionada a árvore do repositório e a fonte Android expandida do build v2.17.
+- Não foram encontrados arquivos temporários, backups, logs de debug, marcadores TODO/FIXME/XXX ou duplicatas binárias na fonte expandida.
+- Os recursos examinados estão referenciados; não foram apagados assets, layouts ou dados históricos que ainda têm função.
+- Corrigido o loop de incorporação das notas incrementais para incluir as versões v1.71, v1.72 e v1.73, já presentes em overlay/ mas anteriormente ignoradas.
+
+
+## Manutenção — limpeza geral, ronda 2 (12 de dezembro de 2026)
+
+- Removido do ZIP-base o workflow antigo android.yml da raiz; o workflow ativo em .github/workflows/android.yml permanece.
+- Removido o helper sem chamadas appendDiceTerm.
+- Removidos três Composables de textura sem consumidores (PaperGrungeOverlay, PaperCloudOverlay e PaperLeavesOverlay) e a estrutura PaperLeafMark.
+- Removidos três imports sem uso: StrokeCap, drawscope.rotate e android.view.Gravity em NoteWidgetConfigureActivity.
+- Removidas duas declarações de IDs XML sem referências (widget_note_root e widget_note_separator); as views do widget foram preservadas.
+- Removida a rotina redundante que repetia essa limpeza em cada build, pois o ZIP-base passou a manter a fonte limpa.
+- Corrigido o backup MainActivity.kt.orig, gerado automaticamente pelo patch: o script o elimina e a CI bloqueia arquivos .orig, .rej, .bak, ~ e .tmp.
+- ZIP-base: 949.229 → 944.329 bytes; 27 → 26 arquivos.
+- Projeto-fonte final: 28 arquivos, sem backups ou temporários.
+- Workflow #1480: auditoria estática, compilação Gradle, assinatura APK, verificação e empacotamento aprovados.
+- Sem alteração de versionCode/versionName; a limpeza não altera as funcionalidades da v2.17.
+
+
+## Manutenção — limpeza geral, ronda 3 (12 de dezembro de 2026)
+
+- Consolidada a documentação de continuidade: README, PROJECT_STATUS, TASKS, CHANGELOG e SPELL_AUDIT sincronizados com a candidata v2.17 e CI final #1487.
+- Removida uma segunda seção redundante da v2.15 no CHANGELOG, mantendo o histórico individual das versões e sem apagar notas históricas usadas pelo script. O SPELL_AUDIT foi alinhado à contagem atual: 1.036 declarações, 1.036 IDs únicos e nenhuma duplicata.
+- Revisados os arquivos Gradle, plugins, dependências diretas, Manifest, IDs, strings, caminhos do FileProvider, layouts e imagens; todos os elementos examinados têm uso confirmado.
+- Projeto-fonte final: 28 arquivos e 2.655.450 bytes descompactados; sem arquivos vazios, duplicatas de conteúdo, backups, temporários ou marcadores TODO/FIXME/XXX/HACK/TEMP.
+- ZIP-base: 944.329 bytes e 26 arquivos, 4.900 bytes menor que a versão inicial.
+- Artefato APK #1487: 15.367.811 bytes; artefato de projeto-fonte #1487: 1.243.485 bytes. Em comparação com #1480, variação de +3 bytes e +10 bytes.
+- CI #1487: auditoria estática, Gradle, assinatura, verificação e empacotamento aprovados.
+- Nenhum outro arquivo de código, dependência ou asset foi removido nesta ronda por não haver prova de redundância.
+
+
+
+## EDM2.0 v2.18 — atalhos de rolagem no editor (12 de dezembro de 2026)
+
+- Adicionados três botões independentes no canto inferior direito da área de edição da nota.
+- ATQ: rolagem imediata da expressão configurada; toque longo abre a configuração de dado, quantidade, modificador e dado extra opcional.
+- DANO: permite configurar um bônus fixo aplicado às expressões roladas no campo de dano das magias colecionadas; campos reconhecidos como cura não recebem o bônus.
+- O terceiro atalho abre a mesa completa de dados existente.
+- As configurações são salvas localmente e permanecem disponíveis entre notas e reinicializações.
+- Versão Android candidata: versionCode 119 / versionName 2.18. A validação final depende da CI desta atualização.
+
+
+## EDM2.0 v2.19 — gaveta de rolagem configurável (12 de dezembro de 2026)
+
+- Reorganiza os atalhos ATQ, DANO e mesa de dados numa gaveta vertical recolhível no canto inferior direito.
+- Os botões passam a ter formato quadrado e fundos mais translúcidos.
+- A configuração do dano adicional de magia aceita expressões completas de dados e modificadores, como 1d8+4.
+- Permite criar até oito atalhos personalizados, cada um com rótulo e expressão de rolagem; toque longo permite editar ou remover.
+- A gaveta e as preferências ficam salvas no aparelho; as configurações de acerto existentes são preservadas.
+- Versão Android candidata: versionCode 120 / versionName 2.19. CI #1510 e #1511 aprovadas: auditoria, compilação, APK assinado, verificação da assinatura e pacote-fonte concluídos com sucesso.
+
+
+## EDM2.0 v2.20 — rolagens rápidas nas notas e histórico (12 de dezembro de 2026)
+
+- Corrige o hit-testing das expressões de dados no texto: somente toques sobre os caracteres da expressão acionam a rolagem.
+- Adiciona o atalho **N.DANO** para configurar bônus de dano nas expressões roladas no corpo da nota, separado do bônus aplicado às magias colecionadas.
+- Permite excluir expressões com d20 do bônus de dano das notas, incluindo modificadores isolados interpretados como testes d20.
+- Adiciona histórico persistente por nota, que só é removido pela ação explícita **Limpar**, mediante confirmação.
+- Reúne quatro controles independentes em **Configurações → Rolagens rápidas**: botões extras, rolagens no texto das notas, dano das caixas de magia e bônus de dano nas notas.
+- Versão Android candidata: versionCode 121 / versionName 2.20.
+
+Validação: a CI #1529 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os artefatos dessa execução receberam incorretamente rótulos v2.19; a correção dos nomes está nesta branch e aguarda nova execução da CI. Teste em dispositivo/emulador permanece pendente.

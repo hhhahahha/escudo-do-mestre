@@ -1,0 +1,43 @@
+EDM2.0 v2.13
+
+Auditoria mecânica em lote — lotes alfabéticos 10, 11 e 12 (15 magias, edições 2014 e 2024).
+
+Lote 10
+- Muralha Prismática (Prismatic Wall): dano por camada distinguido entre 2014 (10d6) e 2024 (12d6); preservados os sete efeitos, testes, condições de destruição e regras de luz.
+- Ilusão Programada (Programmed Illusion): completados tamanho, gatilho visual/audível, duração de até 5 minutos, intervalo de 10 minutos e reativação. Componentes mantidos distintos.
+- Projetar Imagem (Project Image): 2014 preserva alternância de sentidos por Ação Bônus e movimento de até o dobro do deslocamento; 2024 usa Ação Mágica e movimento de 18 m.
+- Proteção contra Energia: listagem de classes e resistência aos cinco tipos de dano.
+- Proteção contra o Bem e o Mal: componentes consumidos distintos (água benta ou prata/ferro em 2014; água benta de 25+ PO em 2024), alvos e proteções.
+
+Lote 11
+- Proteção contra Veneno: 2014 neutraliza uma substância venenosa específica; 2024 encerra a condição Envenenado. Ambas concedem Vantagem nos testes contra veneno e Resistência a dano de veneno.
+- Purificar Alimentos e Bebidas: 2014 remove veneno e doença; 2024 remove veneno e deterioração.
+- Regeneração: 2014 mantém a possibilidade de reanexar uma parte se ela for mantida junto ao coto; 2024 regenera partes decepadas após 2 minutos.
+- Remover Maldição: completado o encerramento de maldições em criatura/objeto e a quebra de Sintonia com item amaldiçoado.
+- Revivificar: 2014 exige diamantes no valor de 300 PO consumidos, retorna a criatura com 1 PV e não restaura partes ausentes; não impõe requisito de alma livre/disposta. 2024 usa diamante de 300+ PO, também retorna com 1 PV e exclui a morte por velhice.
+
+Lote 12
+- Reviver os Mortos: 2014 exige alma livre e disposta, cura doenças não mágicas e mantém doenças mágicas/maldições; 2024 não exige teste de disposição da alma e neutraliza venenos, com regras de PV/ferimentos e provação próprias.
+- Vínculo Telepático de Rary: 2014 usa Ritual e não afeta Inteligência 2 ou menos; 2024 não afeta criaturas incapazes de comunicar-se em qualquer idioma e atualiza classes.
+- Reencarnação: 2014 usa tabela de raça com d100 e exige alma livre/disposta; 2024 usa tabela de espécie com d10 e aceita restos do corpo.
+- Ressurreição: 2014 cura doenças não mágicas e mantém doenças mágicas/maldições; 2024 usa a penalidade de Testes de D20 e não repete o efeito de cura de doenças mágicas.
+- Ressurreição Verdadeira: 2014 exige alma livre/disposta e componente inclui água benta; 2024 usa diamantes consumidos e cura contágios mágicos.
+
+Infraestrutura:
+- Três helpers independentes para lotes 10, 11 e 12.
+- Assertions de CI para os 30 registros e as principais diferenças mecânicas.
+- Candidata Android: versionCode 114 / versionName 2.13.
+- Artefatos esperados: EDM2.0-APK-v2.13 e EDM2.0-PROJETO-FONTE-v2.13.
+
+Limites:
+- A auditoria integral da biblioteca, suplementos e reimpressões permanece aberta.
+- A CI precisa confirmar auditoria estática, compilação, assinatura e empacotamento.
+- Testes funcionais em dispositivo/emulador ainda não foram executados.
+
+Fontes oficiais principais:
+- D&D Beyond — Basic Rules 2014: https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells
+- D&D Beyond — Basic Rules 2024: https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions
+- Prismatic Wall 2024: https://www.dndbeyond.com/spells/2618898-prismatic-wall
+- Rary's Telepathic Bond 2024: https://www.dndbeyond.com/spells/2618925-rarys-telepathic-bond
+- True Resurrection 2014: https://www.dndbeyond.com/spells/2285-true-resurrection
+- True Resurrection 2024: https://www.dndbeyond.com/spells/2619199-true-resurrection

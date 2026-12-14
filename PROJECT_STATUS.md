@@ -1,31 +1,151 @@
 # Estado atual do projeto — Escudo do Mestre
 
-**Última revisão:** 12 de dezembro de 2026  
+**Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main`  
-**Versão-base preparada:** EDM2.0 v2.09 / versionCode 110  
-**Último estado de CI confirmado:** v2.08, workflow #1313, concluído com sucesso.  
-**Atualização atual:** lote alfabético 4, aguardando execução da CI no novo commit.
+**Branch de trabalho:** `fix/spell-recognition-v226`  
+**Pull request:** [#43 — reconhecimento e aliases de magias, v2.27](https://github.com/hhhahahha/escudo-do-mestre/pull/43), em revisão (draft).  
+**Versão candidata:** EDM2.0 v2.27 / versionCode 128.  
+**CI:** o head anterior da PR #43 passou no workflow #1597. A correção de Controlar Chamas precisa de CI própria; teste em dispositivo/emulador continua pendente.
 
-## Situação atual
+## Correção da duplicata Controlar Chamas
 
-A atualização candidata v2.09 amplia a auditoria mecânica com cinco magias em sequência alfabética: Chuva de Meteoros, Mente em Branco, Espinho Mental, Farpas Mentais e Ilusão Menor. A versão 2014 e a versão 2024 permanecem separadas. Meteoros Minúsculos de Melf continua identificado como magia de suplemento EEPC/XGE, com registros bibliográficos independentes, não como magia do PHB 2024.
+A duplicação vinha do catálogo de reimpressões: `withSeparatedEepcReprints()` gera entradas EEPC a partir das fichas XGE, e a chave de deduplicação separava todas as fontes, mesmo quando as duas fichas eram idênticas. A exceção agora consolida apenas `Control Flames`/Controlar Chamas em uma única entrada visível, preservando a atribuição combinada EEPC + XGE. As variantes de fontes diferentes que têm regras ou listas de classes distintas continuam separadas.
 
-A atualização inclui registros 2014 e 2024 ausentes, correções de componentes, classes, regras de bloqueio e efeitos de término, além de assertions de regressão no workflow Android. A CI do novo head ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento. Não há afirmação de teste físico em aparelho.
+A correção afeta tanto a Biblioteca de Magias quanto o seletor “Colecionar magia”, pois ambos usam o mesmo catálogo. O workflow Android ganhou uma verificação de regressão específica.
 
-O estado detalhado e as pendências históricas abaixo foram preservados como histórico e não substituem este resumo atual.
+## Busca completa de magias e sugestões garantidas — v2.25 (CI pendente)
+
+- A busca das notas agora reutiliza o mapa completo de aliases/traduções da biblioteca, em vez de comparar apenas o nome exibido e o nome em inglês.
+- Adicionado o alias “Identificação” e “Identificar” para a identidade canônica Identify, cobrindo a grafia usada no conteúdo da nota e as variantes das edições 5e/5.5e.
+- As outras traduções PT-BR já existentes em spellIdentityAliases também passam a ser pesquisáveis pelo reconhecimento do editor.
+- Ao tocar em um item amarelo, o algoritmo sempre retorna uma única melhor correspondência quando o catálogo está carregado; não descarta todos os candidatos por limite de pontuação nem por empate.
+- A conversão só ocorre após confirmação explícita. A seleção em lote continua limitada aos nomes reconhecidos exatamente.
+- Candidata v2.25 / versionCode 126. CI e teste real em dispositivo pendentes.
+
+## Desempenho de fichas extensas — v2.24 (CI aprovada)
+
+- O catálogo e o índice de magias são carregados fora da thread principal e reutilizados entre notas enquanto os dados das edições permanecerem iguais.
+- O reconhecimento completo do texto é adiado e executado em executor de segundo plano com debounce; callbacks obsoletos são descartados se o texto mudar ou o editor fechar.
+- A busca aproximada que escolhe a melhor sugestão amarela só acontece quando o usuário toca naquela linha. A abertura da nota não compara cada linha desconhecida com o catálogo inteiro.
+- Caixinhas de magia sem imagem desenham o título diretamente em uma linha, sem criar StaticLayout; pincéis, TextPaint e retângulos são reutilizados.
+- Os caches de miniaturas foram reduzidos e a decodificação de imagens é limitada a 1440px, diminuindo o pico de memória ao abrir a imagem de uma ficha grande.
+- Candidata v2.24 / versionCode 125. CI aprovada no workflow #1583; teste real em dispositivo ainda pendente.
+
+## Reconhecimento de magias nas notas — v2.23 (CI pendente)
+
+- O índice reconhece traduções alternativas presentes nas notas, incluindo Acelerar/Celeridade, Contrafeitiço/Contramagia, Gravidade Reversa/Inverter Gravidade, Onda de Pulso/Onda Pulsante, Dolina/Sumidouro Gravitacional, Amarrar/Vínculo Essencial, Dádiva da Presteza/Alacridade e Bolso no Pulso/Bolso Dimensional.
+- A lista de magias também reconhece o cabeçalho “Truques (à vontade)”.
+- Correspondências exatas ficam azuis. Itens incertos ficam amarelos e, ao tocar, mostram somente a melhor sugestão calculada, sem lista de alternativas.
+- O usuário precisa confirmar “Usar sugestão” antes da conversão; sugestões amarelas não entram na conversão em lote.
+- A conversão em lote continua limitada às correspondências exatas selecionadas.
+- Reutiliza os dados e as caixinhas existentes, mantendo o texto da nota até a confirmação explícita.
+- Candidata v2.23 / versionCode 124; CI e teste visual em dispositivo ainda pendentes.
+
+## Correções de rolagem e histórico — v2.20 (CI aprovada)
+
+A PR #42 acrescenta as seguintes alterações ao editor de notas:
+
+- O hit-testing de dados foi restringido à área real dos caracteres da expressão. Abrir painéis, tocar em espaços próximos ou selecionar outras partes do texto não deve iniciar rolagens.
+- O atalho **N.DANO** configura um bônus exclusivo das expressões de dados roladas no corpo da nota, sem alterar o bônus das caixas de magia.
+- A configuração do bônus permite excluir expressões com d20; modificadores isolados tratados como testes d20 também são excluídos.
+- O histórico é salvo localmente por nota. Ele permanece até o usuário escolher **Limpar** dentro do histórico e confirmar.
+- **Configurações → Rolagens rápidas** reúne quatro opções independentes: botões extras, rolagens dentro da nota, rolagens de dano das caixas de magia e bônus de dano nas notas. Todas começam desativadas quando ainda não há preferência salva; cada pessoa pode ativar somente as que deseja.
+
+**Estado de validação:** a execução #1532 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os dois artefatos foram confirmados com rótulos v2.20. A auditoria da CI também exige que as quatro opções de rolagem usem `false` como padrão nas duas leituras de preferências. Teste em dispositivo físico/emulador permanece pendente.
+
+
+
+## Atualização da biblioteca — cotejo EEPC/XGE lotes 5 a 9 (v2.21)
+
+Os lotes 5 a 9 completam o cotejo individual das 43 reimpressões entre *Elemental Evil Player's Companion* e *Xanathar's Guide to Everything*. As diferenças da primeira impressão em Faca de Gelo, Imolação, Investidura da Pedra e Pirotecnia foram corrigidas pela errata oficial EEPC v1.5 (2017), e as fichas EEPC ativas usam o texto corrigido. O lote 7 não encontrou diferenças mecânicas. Nos lotes 8 e 9, Onda de Maré e Redemoinho têm uma diferença de lista: o EEPC impresso lista Druida/Mago, enquanto XGE também inclui Feiticeiro; os clones EEPC agora preservam a lista impressa e os registros XGE mantêm a lista ampliada. As outras seis magias finais não apresentaram diferenças mecânicas ou de classe. A CI detectou e a biblioteca corrigiu a ausência de Mago na lista de Transmutar Rocha. Foram cotejados **43/43 pares** e preservados **86 registros independentes**, 43 por livro.
+
+A candidata Android v2.21 / versionCode 122 inclui os lotes 5 a 9, o cotejo das 43 reimpressões e assertions para preservar fontes, registros, listas XGE e as duas diferenças de classe dos clones EEPC. A CI v2.21 foi aprovada no workflow #1562 e os dois artefatos v2.21 foram conferidos. Teste físico em dispositivo/emulador permanece pendente.
+
+## Estado atual da aplicação
+
+A candidata v2.19 reorganiza os atalhos de rolagem numa gaveta vertical no canto inferior direito do editor:
+
+- ATQ, DANO e mesa de dados ficam empilhados verticalmente, em botões quadrados com fundo translúcido.
+- Uma alça independente recolhe ou expande a gaveta; a preferência fica salva no aparelho.
+- O bônus de dano das magias aceita expressão completa de dados e modificadores (por exemplo, 1d8+4), somada à rolagem do campo de dano das magias colecionadas.
+- O botão + permite criar até oito atalhos personalizados, com rótulo e expressão próprios. Toque rola; toque longo edita ou remove.
+- As configurações existentes de acerto e o bônus numérico anterior são preservados.
+
+**Validação desta candidata:** workflows #1510 e #1511 concluídos com sucesso. Auditoria estática, compilação Gradle, APK assinado, verificação da assinatura e empacotamento do projeto-fonte aprovados. O teste visual/funcional em dispositivo ou emulador continua pendente.
+
+## Ronda 1 — limpeza geral do projeto
+
+Inspeção da árvore do repositório, scripts, workflow e fonte Android expandida produzida pelo build v2.17:
+
+- Foram inventariados os arquivos da raiz, overlay e workflow, além dos 28 arquivos da fonte Android expandida.
+- Os layouts de widgets, XMLs, IDs, strings, ícone e três texturas foram encontrados referenciados no código ou no manifesto.
+- Na inspeção inicial da ronda 1 não foram encontrados temporários ou duplicatas na fonte expandida; a ronda 2 rastreou a geração de um backup `.orig` pelo patch e eliminou sua inclusão no artefato final.
+- A auditoria CI contou 1.036 declarações de catálogo e 1.036 IDs únicos, sem duplicatas apontadas.
+- Na ronda 2, os resíduos foram removidos diretamente do pacote-base e a rotina redundante de limpeza por build foi retirada de `apply-update.sh`.
+- Foi corrigido um salto no script de notas: as versões históricas v1.71–v1.73 existiam no overlay, mas não eram incorporadas ao histórico de release do aplicativo. O loop agora inclui as notas v1.71–v1.99.
+- A ronda 1 não apagou recursos; as inspeções aprofundadas foram concluídas nas rondas 2 e 3, e a limpeza geral está encerrada.
+
+**Resultado:** manutenção documental e correção do script de notas concluídas. Nenhuma funcionalidade ou recurso usado foi removido.
+
+## Ronda 2 — auditoria profunda do código e do ZIP-base (concluída)
+
+A inspeção foi feita no pacote-base original, no código extraído e no artefato-fonte final da v2.17. A limpeza foi aplicada ao próprio `EDM2.0.zip`, e não apenas à pasta temporária do build.
+
+Itens removidos:
+- 1 workflow obsoleto `android.yml` na raiz do pacote-base (workflow ativo permanece em `.github/workflows/android.yml`).
+- 1 helper de rolagem sem chamadas: `appendDiceTerm`.
+- 3 geradores antigos de textura sem consumidores: `PaperGrungeOverlay`, `PaperCloudOverlay` e `PaperLeavesOverlay`.
+- 1 estrutura sem consumidor: `PaperLeafMark`.
+- 3 imports sem uso: `StrokeCap`, `drawscope.rotate` e `android.view.Gravity` na tela de configuração do widget.
+- 2 declarações de ID XML sem referências: `widget_note_root` e `widget_note_separator`; as views e a aparência do widget foram preservadas.
+- 1 cópia de segurança gerada automaticamente pelo patch (`MainActivity.kt.orig`, 407.473 bytes). O script agora a apaga após aplicar o patch, e o workflow rejeita arquivos `.orig`, `.rej`, `.bak`, `~` e `.tmp`.
+
+Também foram removidos aproximadamente 3.010 caracteres de limpeza redundante do `overlay/apply-update.sh`, pois o ZIP-base agora já é armazenado limpo.
+
+Resultado quantitativo:
+- ZIP-base: 949.229 → 944.329 bytes; redução de 4.900 bytes.
+- Arquivos no ZIP-base: 27 → 26.
+- Projeto-fonte final: 28 arquivos, sem backups ou temporários.
+- Os 3 assets de textura atuais, layouts ativos, widgets, catálogos de magia e dependências Gradle usadas foram preservados.
+
+Nenhuma outra dependência Gradle, função, classe, asset ou recurso XML foi comprovadamente sem uso nesta inspeção. Não foram encontrados arquivos duplicados nem marcadores TODO/FIXME/XXX em comentários.
+
+**Validação:** workflow #1480 passou na auditoria estática, compilação Android, verificação de assinatura e empacotamento. A cópia-fonte do artefato foi aberta e inspecionada; nenhum arquivo temporário permaneceu.
+
+## Ronda 3 — revisão final e fechamento (concluída)
+
+A última revisão concentrou-se em documentação, consistência dos registros de versão, workflow, recursos Android, dependências e pacote-fonte entregue.
+
+- O README aponta para o fluxo oficial de build e identifica a candidata v2.17 / versionCode 118.
+- PROJECT_STATUS, TASKS, CHANGELOG e SPELL_AUDIT foram sincronizados com o estado final das três rondas e com as execuções de CI mais recentes.
+- Removida uma seção duplicada da v2.15 no CHANGELOG; preservadas as notas individuais v2.15, v2.16, v2.17 e todo o histórico incremental ainda necessário ao script.
+- Corrigida a ordem cronológica das seções das rondas 1 e 2, normalizada a marcação Markdown e atualizado SPELL_AUDIT com a contagem atual de 1.036 IDs únicos e zero duplicatas.
+- Confirmado que o repositório contém apenas o workflow Android ativo; o workflow temporário de inspeção da ronda 2 foi removido.
+- Confirmado que os loops do apply-update.sh encontram todas as notas de versão obrigatórias mantidas no overlay.
+- Revisados o Manifest, os quatro arquivos Gradle, IDs, strings, FileProvider paths, widget XML e imagens. Os três IDs de recurso declarados são referenciados; os recursos visuais e caminhos de arquivo têm consumidores.
+- Revisadas as dependências e plugins diretos do Gradle. Firebase Auth/Firestore, Gson, Compose, Activity e Core aparecem usados no código; não foi comprovada dependência Gradle órfã.
+- A inspeção do pacote-fonte final encontrou 28 arquivos, 2.655.450 bytes descompactados, nenhum arquivo vazio, nenhuma duplicata binária por SHA-256, nenhum backup/temporário e nenhum marcador TODO/FIXME/XXX/HACK/TEMP.
+- O artefato do APK da execução #1487 tem 15.367.811 bytes; o artefato do projeto-fonte tem 1.243.485 bytes. O artefato anterior #1480 tinha 15.367.808 e 1.243.475 bytes, respectivamente: diferença de +3 bytes e +10 bytes, sem alteração funcional atribuída à limpeza.
+- O ZIP-base permanece em 944.329 bytes (redução de 4.900 bytes desde os 949.229 bytes iniciais) e 26 arquivos.
+- A auditoria estática e o build da execução #1487 passaram; APK assinado, assinatura verificada, projeto-fonte empacotado e artefatos salvos.
+
+**Resultado:** nenhuma remoção adicional de código ou recurso foi justificada na terceira ronda. O único arquivo duplicado documental comprovado foi a seção repetida da v2.15, já consolidada. A limpeza geral de três rondas está concluída.
 
 ## Biblioteca de magias
 
-Após a deduplicação atual:
-- D&D 5e (2014): **487 magias únicas**.
-- D&D 5.5e (2024): **567 magias únicas**.
+A auditoria estática atual da fonte canônica overlay/SpellLibrary.kt, usando a mesma expressão de contagem do workflow Android, encontrou:
 
-A atualização adiciona 15 magias oficiais de D&D Beyond Drops somente à 5.5e; substitui os 215 marcadores genéricos de classe por mapeamentos específicos; e dá regras individualizadas às 92 entradas que antes exibiam progressão genérica em níveis superiores.
+- IDs com prefixo 5e-: **361**.
+- IDs com prefixo 55-: **375**.
+- IDs com prefixo supp-: **300**.
+- Total: **1.036 declarações e 1.036 IDs únicos**, sem declarações duplicadas.
 
-Também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
+Esses números são uma contagem estrutural dos identificadores estáticos. Magias personalizadas salvas pelo usuário não entram nessa contagem.
 
-A compilação passou, mas isso não equivale a teste de jogabilidade em dispositivo. Permanecem a revisão editorial magia por magia, a remoção das declarações redundantes no código e a auditoria separada do conteúdo *D&D: World of Warcraft*.
+A biblioteca mantém D&D 5e 2014 e D&D 5.5e 2024 separadas. As 15 magias D&D Beyond Drops foram adicionadas apenas à edição 5.5e. A revisão editorial das fichas e a auditoria de materiais crossover, incluindo *D&D: World of Warcraft Gameplay Expansion*, continuam sendo tarefas de conteúdo, não duplicatas de código.
+
+A atualização também completa os registros de *Ravenous Void* (Vazio Voraz), *Life Transference* (Transferência de Vida), *Galder's Tower* (Torre de Galder) e *Galder's Speedy Courier*, além de aplicar erratas de Xanathar a quatro magias.
 
 ## Revisão editorial em andamento
 
@@ -725,3 +845,38 @@ A validação de cada execução cobre apenas o commit a que está associada. A 
 ## Continuidade — lote alfabético 4
 
 A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Branco nas duas edições, separa Farpas Mentais TCE 2014 da reimpressão PHB 2024 e completa a revisão de Chuva de Meteoros e Ilusão Menor. O build #1313 da v2.08 está confirmado como sucesso; a CI da v2.09 ainda precisa validar o novo head. Não há teste em dispositivo físico registrado.
+
+## Continuidade — auditoria alfabética dos lotes 13–15 (12 de dezembro de 2026)
+
+- A branch `audit/alphabetical-spell-batch-05-2026-12-12` recebeu três novos helpers de revisão mecânica, cobrindo Santuário, Silêncio, Sugestão, Sono, Simulacro, Semiplano, Símbolo, Sinal de Esperança, Sugestão em Massa, Sentido da Besta, Servo Invisível, Salto, Sexto Sentido, Santuário Particular e Vidência.
+- As fichas 2014 e 2024 permanecem separadas, com diferenças explícitas para Sono, Simulacro, Salto e demais efeitos revisados.
+- O workflow recebeu assertions para os 30 IDs/variantes e a candidata passou a EDM2.0 v2.14 / versionCode 115.
+- A nota incremental v2.14 e o overlay de atualização foram preparados.
+- A CI da v2.14 ainda precisa confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento. Não declarar APK pronto antes dessa execução.
+- Não há teste de instalação em dispositivo físico/emulador registrado nesta rodada.
+- A auditoria integral da biblioteca e dos suplementos/reimpressões permanece aberta.
+
+
+## Atualização — reconhecimento de magias e sugestões múltiplas (13 de dezembro de 2026)
+
+- O editor agora invalida e reaplica os spans de reconhecimento depois de recriar o texto ao inserir/atualizar caixinhas, evitando que as marcações das magias restantes desapareçam.
+- A indexação também é refeita quando o catálogo é carregado e ao trocar de página; a atualização forçada não depende de o texto final ter mudado.
+- Marcações amarelas passam a abrir uma lista de até três candidatas, ordenadas por semelhança, com edição, círculo e escola. A substituição continua condicionada à escolha e confirmação explícitas.
+- Versão candidata: EDM2.0 v2.26 / versionCode 127. A CI Android e o teste funcional em dispositivo/emulador ainda precisam validar esta rodada.
+
+
+## Correção dos quatro nomes sem marcação — EDM2.0 v2.27 (13 de dezembro de 2026)
+
+- O teste de tela identificou quatro nomes usados nas notas que não correspondiam ao título canônico atual da biblioteca: Imagem Espelhada/Reflexos, Voar/Voo, Previsão/Sexto Sentido e Prisão/Aprisionamento.
+- Acrescentados os aliases `imagemespelhada` → `mirrorimage`, `voar` → `fly`, `previsao` → `foresight` e `prisao` → `imprisonment` no mapa central de identidade.
+- O índice do editor já reutiliza os aliases de `noteSpellSearchAliases`; com isso, as grafias usadas na nota passam a ser correspondências exatas para a mesma magia. Prisão Mental continua separada.
+- A CI v2.26 #1593 passou em auditoria, Gradle, assinatura, verificação e empacotamento. O teste funcional em dispositivo continua pendente.
+- Candidata atual: EDM2.0 v2.27 / versionCode 128. CI e teste no aparelho ainda pendentes.
+
+
+## Correção final do alias Prisão — 14 de dezembro de 2026
+
+- A captura do aparelho confirmou que “Previsão” já recebia o sublinhado, mas “Prisão” ainda não.
+- A causa foi identificada no algoritmo: `spellIdentityKey` compara a chave normalizada de `LibrarySpell.name`, não o slug inglês do registro. O título canônico é “Aprisionamento”, portanto o alias correto é `"prisao" to "aprisionamento"`.
+- Corrigido o destino do alias e adicionadas assertions para a função de identidade e para os registros canônicos 5e e 5.5e de Aprisionamento.
+- A validação da v2.27 precisa ser repetida no novo commit; testar no aparelho após instalar o APK resultante.

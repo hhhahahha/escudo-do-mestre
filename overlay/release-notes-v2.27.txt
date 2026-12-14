@@ -1,0 +1,12 @@
+# EDM2.0 v2.27 — aliases de nomes alternativos de magia
+- Acrescenta “Imagem Espelhada” como alias da magia canônica “Reflexos” (Mirror Image).
+- Acrescenta “Voar” como alias de “Voo” (Fly).
+- Acrescenta “Previsão” como alias de “Sexto Sentido” (Foresight).
+- Acrescenta “Prisão” como alias de “Aprisionamento” (Imprisonment), sem confundir com “Prisão Mental”.
+- Os aliases são registrados no mapa central de identidade e passam a ser usados pelo índice de reconhecimento das notas e pela busca da biblioteca.
+- Mantém a correção v2.26: reaplicação dos sublinhados após inserir caixinhas e até três sugestões ao tocar em marcações amarelas.
+- Candidata Android: versionCode 128 / versionName 2.27.
+- CI Android e teste funcional em dispositivo/emulador pendentes nesta etapa.
+
+
+Correção pontual do alias Prisão: o mapa de identidade agora aponta para `aprisionamento`, que é a forma normalizada do título canônico exibido nos registros 5e e 5.5e. A versão anterior apontava para o slug inglês `imprisonment`, mas a comparação usa o nome canônico normalizado da ficha. A CI verifica o alias e os dois registros canônicos.

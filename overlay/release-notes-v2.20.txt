@@ -1,0 +1,12 @@
+EDM2.0 v2.20
+
+Correção das rolagens rápidas nas notas:
+
+- A rolagem por toque só é acionada quando o toque atinge a área real dos caracteres da expressão de dados. Espaços em branco ou regiões próximas não provocam rolagens.
+- Adicionado o atalho N.DANO para configurar um bônus de dados e modificadores aplicado às expressões roladas no texto da nota, separado do bônus de dano das caixas de magia.
+- O bônus de dano das notas pode ser configurado para não ser aplicado a expressões com d20. Modificadores isolados que representam testes d20 também são excluídos.
+- Adicionado o botão de histórico no cabeçalho da nota. O histórico é salvo localmente por nota, permanece após fechar e reabrir o editor e só é removido pela ação explícita Limpar, com confirmação.
+- Adicionada a seção Configurações → Rolagens rápidas com quatro controles independentes: botões extras, rolagens dentro da nota, dano das caixas de magia e bônus de dano nas notas.
+- O controle de rolagens dentro da nota não interfere nas rolagens de dano das caixas de magia; essas funções têm controles separados.
+
+Versão Android: versionCode 121 / versionName 2.20.

@@ -148,12 +148,74 @@ jobs:
           for spell_id in supp-xge-frostbite supp-xge-gust supp-xge-iceknife supp-xge-immolation supp-xge-investitureofflame; do
             grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Par EEPC/XGE ausente no lote 4: $spell_id"; exit 1; }
           done
-          grep -Fq 'damageOrHealing = "7d6 de fogo inicial; 3d6' "$SPELLS" || { echo "::error::Dano da versão EEPC de Imolação incorreto"; exit 1; }
-          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Dano da versão XGE de Imolação incorreto"; exit 1; }
-          grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS" || { echo "::error::Área da explosão de Faca de Gelo EEPC incorreta"; exit 1; }
-          grep -Fq 'a até 1,5 m dele' "$SPELLS" || { echo "::error::Redação XGE da área de Faca de Gelo ausente"; exit 1; }
-          grep -Fq 'S, M (uma gota de água ou pedaço de gelo)' "$SPELLS" || { echo "::error::Componente EEPC de Faca de Gelo ausente"; exit 1; }
-          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Componente XGE de Faca de Gelo ausente"; exit 1; }
+          # As fichas EEPC ativas usam a errata oficial v1.5 (2017), não os valores da primeira impressão.
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Imolação corrigida: danos 8d6/4d6 ausentes"; exit 1; }
+          grep -Fq 'Se o dano desta magia matar o alvo' "$SPELLS" || { echo "::error::Imolação corrigida: gatilho de cinzas ausente"; exit 1; }
+          grep -Fq 'O alvo e cada criatura a até 1,5 m dele fazem um teste de resistência de Destreza' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: área centrada no alvo ausente"; exit 1; }
+          grep -Fq 'S, M (uma gota de água ou um pedaço de gelo)' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: componente material ausente"; exit 1; }
+          if grep -Fq 'do ponto onde o gelo explodiu' "$SPELLS"; then
+            echo "::error::Faca de Gelo ainda contém a área da primeira impressão EEPC."
+            exit 1
+          fi
+
+          # EEPC/XGE cotejo individual — lote 7 (pares 31 a 35).
+          for spell_id in supp-xge-shapewater supp-xge-skywrite supp-xge-snillocssnowballswarm supp-xge-stormsphere supp-xge-thunderclap; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lote EEPC/XGE 7: registro XGE ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Lote EEPC/XGE 7: dados mecânicos verificados ausentes: $spell_id"; exit 1; }
+          done
+
+          # Comparar as listas oficiais das classes EEPC com o mapa XGE, sem adicionar classes de fontes posteriores.
+          python3 - "$SPELLS" <<'PYSPELLCLASSES'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          class_map = {}
+          pattern = re.compile(r'\s*"([^"]+)"\s+to librarySpellSlugSet\("([^"]*)"\)')
+          for line in source.splitlines():
+              match = pattern.search(line)
+              if match:
+                  class_name, slugs = match.groups()
+                  for slug in slugs.split():
+                      class_map.setdefault(slug, set()).add(class_name)
+
+          expected = {
+              "shapewater": {"Druida", "Feiticeiro", "Mago"},
+              "skywrite": {"Bardo", "Druida", "Mago"},
+              "snillocssnowballswarm": {"Feiticeiro", "Mago"},
+              "stormsphere": {"Feiticeiro", "Mago"},
+              "thunderclap": {"Bardo", "Druida", "Feiticeiro", "Bruxo", "Mago"},
+          }
+          for slug, classes in expected.items():
+              actual = class_map.get(slug, set())
+              if actual != classes:
+                  raise SystemExit(f"Classes EEPC/XGE incorretas para {slug}: esperadas {sorted(classes)}, recebidas {sorted(actual)}")
+          # Verificar classes de XGE e as duas diferenças de lista entre EEPC impresso e XGE.
+          expected.update({
+              "tidalwave": {"Druida", "Feiticeiro", "Mago"},
+              "transmuterock": {"Druida", "Mago"},
+              "vitriolicsphere": {"Feiticeiro", "Mago"},
+              "wallofsand": {"Mago"},
+              "wallofwater": {"Druida", "Feiticeiro", "Mago"},
+              "wardingwind": {"Bardo", "Druida", "Feiticeiro", "Mago"},
+              "waterysphere": {"Druida", "Feiticeiro", "Mago"},
+              "whirlwind": {"Druida", "Feiticeiro", "Mago"},
+          })
+          for slug, classes in expected.items():
+              actual = class_map.get(slug, set())
+              if actual != classes:
+                  raise SystemExit(f"Classes XGE incorretas para {slug}: esperadas {sorted(classes)}, recebidas {sorted(actual)}")
+          print("Listas de classes XGE dos lotes 7 a 9 validadas.")
+          PYSPELLCLASSES
+
+          # Lotes 8 e 9 — pares 36 a 43.
+          for spell_id in supp-xge-tidalwave supp-xge-transmuterock supp-xge-vitriolicsphere supp-xge-wallofsand supp-xge-wallofwater supp-xge-wardingwind supp-xge-waterysphere supp-xge-whirlwind; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 8–9: registro XGE ausente: $spell_id"; exit 1; }
+            grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 8–9: dados mecânicos verificados ausentes: $spell_id"; exit 1; }
+          done
+          grep -Fq '"supp-xge-tidalwave", "supp-xge-whirlwind" -> "Druida, Mago"' "$SPELLS" || { echo "::error::Clones EEPC de Tidal Wave e Whirlwind devem excluir Sorcerer da lista impressa"; exit 1; }
+
           for spell_id in supp-xge-abidalzimshorridwilting supp-xge-illusorydragon supp-xge-maddeningdarkness supp-xge-mightyfortress; do
             grep -Fq "\"$spell_id\" -> result.copy(" "$SPELLS" || { echo "::error::Ficha individual XGE 8º círculo ausente: $spell_id"; exit 1; }
           done
@@ -627,6 +689,10 @@ jobs:
           grep -Fq '"supp-au-catnap" to "S, M (uma pitada de areia)"' "$SPELLS" || { echo "::error::Componente de Sesta Mágica AU ausente"; exit 1; }
           grep -Fq '"Artífice" to librarySpellSlugSet("catapult catnap")' "$SPELLS" || { echo "::error::Classe Artífice de Sesta Mágica XGE ausente"; exit 1; }
           grep -Fq 'source = preferredEdition?.source ?: group.map { it.source }.distinct().joinToString("; ")' "$SPELLS" || { echo "::error::Fontes de magias consolidadas não são preservadas"; exit 1; }
+          # Controlar Chamas is identical in EEPC/XGE: collapse its duplicate card but retain both sources.
+          grep -Fq 'private val identicalEepcXgeReprintSlugs = setOf("controlflames")' "$SPELLS" || { echo "::error::Exceção de reimpressão idêntica de Controlar Chamas ausente"; exit 1; }
+          grep -Fq 'eepcXgeSlug != null && eepcXgeSlug in identicalEepcXgeReprintSlugs ->' "$SPELLS" || { echo "::error::Deduplicação EEPC/XGE de Controlar Chamas ausente"; exit 1; }
+          grep -Fq '"supp-xge-controlflames",' "$SPELLS" || { echo "::error::Registro XGE de Controlar Chamas ausente"; exit 1; }
           grep -Fq '"supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º."' "$SPELLS" || { echo "::error::Progressão de Drenar Vitalidade AU ausente"; exit 1; }
           grep -Fq '"supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam."' "$SPELLS" || { echo "::error::Progressão de Inundação de Energia Negativa AU ausente"; exit 1; }
           # Garantir que variantes com IDs alternativos mantenham alias pesquisável e chave única.
@@ -1621,25 +1687,378 @@ jobs:
           grep -Fq 'a esfera se espalha ao redor de esquinas' "$SPELLS" || { echo "::error::Meteor Swarm 2014: propagação da esfera ausente"; exit 1; }
           grep -Fq 'a ação Estudar para examinar' "$SPELLS" || { echo "::error::Minor Illusion 2024: ação Estudar ausente"; exit 1; }
 
-          grep -Fq 'versionCode = 110' "$GRADLE" || {
-            echo "::error::versionCode 110 nao encontrado."
+          # Auditoria individual — lote alfabético 5: Mislead, Modify Memory, Faithful Hound, Magnificent Mansion e Move Earth.
+          grep -Fq 'withAlphabeticalSpellBatch5Rules2026()' "$SPELLS" || { echo "::error::Lote alfabético 5: helper ausente"; exit 1; }
+          for spell_id in 5e-enganar 55-enganar 5e-modificar-memoria 55-modificar-memoria 5e-cao-fiel 55-cao-fiel 5e-mansao-magnifica 55-mansao-magnifica 5e-mover-terra 55-mover-terra; do
+            grep -Fq "s(\"$spell_id\"" "$SPELLS" || grep -Fq "id = \"$spell_id\"" "$SPELLS" || { echo "::error::Lote alfabético 5: ficha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '"5e-enganar" -> copy(' "$SPELLS" || { echo "::error::Mislead 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-enganar" -> copy(' "$SPELLS" || { echo "::error::Mislead 2024: revisão ausente"; exit 1; }
+          grep -Fq 'causa dano ou conjura uma magia' "$SPELLS" || { echo "::error::Mislead 2024: gatilho de invisibilidade ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os próprios sentidos' "$SPELLS" || { echo "::error::Mislead 2014: alternância de sentidos ausente"; exit 1; }
+          grep -Fq '"5e-modificar-memoria" -> copy(' "$SPELLS" || { echo "::error::Modify Memory 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-modificar-memoria" -> copy(' "$SPELLS" || { echo "::error::Modify Memory 2024: revisão ausente"; exit 1; }
+          grep -Fq 'Remover Maldição ou Restauração Maior restaura a memória verdadeira' "$SPELLS" || { echo "::error::Modify Memory: restauração de memória ausente"; exit 1; }
+          grep -Fq '"5e-cao-fiel" -> copy(' "$SPELLS" || { echo "::error::Faithful Hound 2014: revisão ausente"; exit 1; }
+          grep -Fq 'Plano Etéreo e ignora ilusões' "$SPELLS" || { echo "::error::Faithful Hound 2014: sentidos ausentes"; exit 1; }
+          grep -Fq '"55-cao-fiel" -> copy(' "$SPELLS" || { echo "::error::Faithful Hound 2024: revisão ausente"; exit 1; }
+          grep -Fq '91 m' "$SPELLS" || { echo "::error::Faithful Hound 2024: distância de 300 pés ausente"; exit 1; }
+          grep -Fq '"5e-mansao-magnifica" -> copy(' "$SPELLS" || { echo "::error::Magnificent Mansion 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-mansao-magnifica" -> copy(' "$SPELLS" || { echo "::error::Magnificent Mansion 2024: revisão ausente"; exit 1; }
+          grep -Fq '50 cubos contíguos de 3 m' "$SPELLS" || { echo "::error::Magnificent Mansion 2024: limite de planta ausente"; exit 1; }
+          grep -Fq '"5e-mover-terra" -> copy(' "$SPELLS" || { echo "::error::Move Earth 2014: revisão ausente"; exit 1; }
+          grep -Fq '"55-mover-terra" -> copy(' "$SPELLS" || { echo "::error::Move Earth 2024: revisão ausente"; exit 1; }
+          grep -Fq 'Ao fim de cada 10 minutos de Concentração' "$SPELLS" || { echo "::error::Move Earth: ciclo de alteração ausente"; exit 1; }
+
+          # Auditoria individual — lote alfabético 6: Nondetection, Nystul's Magic Aura, Otiluke's Freezing/Resilient Sphere e Otto's Irresistible Dance.
+          grep -Fq 'withAlphabeticalSpellBatch6Rules2026()' "$SPELLS" || { echo "::error::Lote alfabético 6: helper ausente"; exit 1; }
+          for spell_id in 5e-nao-deteccao 55-nao-deteccao 5e-aura-magica-nystul 55-aura-magica-nystul 5e-esfera-congelante 55-esfera-congelante 5e-esfera-resiliente 55-esfera-resiliente 5e-danca-irresistivel 55-danca-irresistivel; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lote alfabético 6: override ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Uma criatura voluntária, um lugar ou um objeto de até 3 m em qualquer dimensão' "$SPELLS" || { echo "::error::Nondetection: limite de tamanho do alvo ausente"; exit 1; }
+          grep -Fq '25+ PO, consumido pela magia' "$SPELLS" || { echo "::error::Nondetection 2024: componente material incorreto"; exit 1; }
+          grep -Fq 'um objeto que não esteja sendo vestido ou carregado' "$SPELLS" || { echo "::error::Nystul 2024: restrição de objeto ausente"; exit 1; }
+          grep -Fq 'tendência escolhidos' "$SPELLS" || { echo "::error::Nystul 2014: máscara de tendência ausente"; exit 1; }
+          grep -Fq 'Criaturas que nadavam na superfície ficam Contidas no gelo' "$SPELLS" || { echo "::error::Freezing Sphere: criaturas nadadoras não são contidas"; exit 1; }
+          grep -Fq 'O dano aumenta em 1d6 por nível do espaço acima do 6º.' "$SPELLS" || { echo "::error::Freezing Sphere: progressão de dano ausente"; exit 1; }
+          grep -Fq 'duration = "1 minuto"' "$SPELLS" || { echo "::error::Resilient Sphere 2024: duração sem Concentração ausente"; exit 1; }
+          grep -Fq 'Clérigo, Paladino, Mago' "$SPELLS" || { echo "::error::Resilient Sphere 2024: classes ausentes"; exit 1; }
+          grep -Fq 'Em sucesso, dança de forma cômica até o fim do próximo turno' "$SPELLS" || { echo "::error::Otto 2024: resultado de sucesso ausente"; exit 1; }
+          grep -Fq 'Esta versão não exige Concentração.' "$SPELLS" || { echo "::error::Otto 2024: duração sem Concentração ausente"; exit 1; }
+
+          # Auditoria alfabética em lote — lotes 7 a 9: quinze magias, cada edição revista isoladamente.
+          grep -Fq 'withAlphabeticalSpellBatch7Rules2026()' "$SPELLS" || { echo "::error::Lote 7: helper ausente"; exit 1; }
+          grep -Fq 'withAlphabeticalSpellBatch8Rules2026()' "$SPELLS" || { echo "::error::Lote 8: helper ausente"; exit 1; }
+          grep -Fq 'withAlphabeticalSpellBatch9Rules2026()' "$SPELLS" || { echo "::error::Lote 9: helper ausente"; exit 1; }
+          grep -Fq 'alphabeticalAuditBatch7to9(edition)' "$SPELLS" || { echo "::error::Novas fichas 2014 dos lotes 7–9 não foram incluídas no catálogo"; exit 1; }
+          for spell_id in 5e-passagem-parede 55-passagem-parede 5e-sem-rastros 55-sem-rastros 5e-forca-fantasmagorica 55-forca-fantasmagorica 5e-assassino-fantasmagorico 55-assassino-fantasmagorico 5e-montaria-fantasmagorica 55-montaria-fantasmagorica 5e-aliado-planar 55-aliado-planar 5e-vinculo-planar 55-vinculo-planar 5e-mudanca-plano 55-mudanca-plano 5e-crescimento-plantas 55-crescimento-plantas 5e-jato-venenoso 55-jato-venenoso 5e-metamorfose 55-polimorfia 5e-palavra-poder-atordoar 55-palavra-poder-atordoar 5e-palavra-matar 55-palavra-poder-matar 5e-palavra-de-poder-curar 55-palavra-de-poder-curar 5e-prece-cura 55-prece-cura; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes 7–9: ficha ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'não pode ser rastreada, exceto por meios mágicos' "$SPELLS" || { echo "::error::Pass without Trace 2014: rastreamento mágico não auditado"; exit 1; }
+          grep -Fq 'Emanação de 9 m centrada em você' "$SPELLS" || { echo "::error::Pass without Trace 2024: emanação não auditada"; exit 1; }
+          grep -Fq 'ação Estudar para examiná-la' "$SPELLS" || { echo "::error::Phantasmal Force 2024: ação Estudar ausente"; exit 1; }
+          grep -Fq 'A magia não causa dano no teste inicial' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: gatilho de dano não diferenciado"; exit 1; }
+          grep -Fq 'No início de cada turno do alvo' "$SPELLS" || { echo "::error::Phantasmal Killer 2014: salvaguarda repetida sem gatilho correto"; exit 1; }
+          grep -Fq 'mais de 3 m de distância da montaria' "$SPELLS" || { echo "::error::Phantom Steed: equipamento não auditado"; exit 1; }
+          grep -Fq 'entidade deve ser conhecida por você' "$SPELLS" || { echo "::error::Planar Ally 2014: vínculo com entidade não auditado"; exit 1; }
+          grep -Fq 'hostil tenta distorcer suas palavras' "$SPELLS" || { echo "::error::Planar Binding: instruções e criatura hostil ausentes"; exit 1; }
+          grep -Fq 'Criatura involuntária: ataque mágico corpo a corpo para tocar' "$SPELLS" || { echo "::error::Plane Shift 2014: opção de banimento ausente"; exit 1; }
+          grep -Fq 'Transição Planar' "$SPELLS" || { echo "::error::Plane Shift 2024: ficha não identificada"; exit 1; }
+          grep -Fq '4 m de deslocamento para cada 1 m percorrido' "$SPELLS" || { echo "::error::Plant Growth: terreno difícil ausente"; exit 1; }
+          grep -Fq 'Ataque mágico à distância.' "$SPELLS" || { echo "::error::Poison Spray 2024: ataque mágico à distância ausente"; exit 1; }
+          grep -Fq 'Um metamorfo e uma criatura com 0 PV não são afetados' "$SPELLS" || { echo "::error::Polymorph 2014: exceções ao alvo ausentes"; exit 1; }
+          grep -Fq '12d12 de dano psíquico' "$SPELLS" || { echo "::error::Power Word Kill 2024: dano acima de 100 PV ausente"; exit 1; }
+          grep -Fq 'school = "Evocação"' "$SPELLS" || { echo "::error::Power Word Heal 2014: escola de magia ausente"; exit 1; }
+          grep -Fq 'range = "Toque"' "$SPELLS" || { echo "::error::Power Word Heal 2014: alcance de toque ausente"; exit 1; }
+          grep -Fq 'components = "V, S"' "$SPELLS" || { echo "::error::Power Word Heal 2014: componentes V/S ausentes"; exit 1; }
+          grep -Fq '100 PO por minuto' "$SPELLS" || { echo "::error::Planar Ally: tabela de pagamento ausente"; exit 1; }
+          grep -Fq 'Bardo, Clérigo, Druida, Bruxo, Mago' "$SPELLS" || { echo "::error::Planar Binding 2024: classe Bruxo ausente"; exit 1; }
+          grep -Fq 'Cada alvo também recebe os benefícios de um Descanso Curto' "$SPELLS" || { echo "::error::Prayer of Healing 2024: benefício do Descanso Curto ausente"; exit 1; }
+
+          # Auditoria alfabética — lotes 10 a 12, magias P–R: diferenças 2014/2024.
+          for helper in withAlphabeticalSpellBatch10Rules2026 withAlphabeticalSpellBatch11Rules2026 withAlphabeticalSpellBatch12Rules2026; do
+            grep -Fq "$helper()" "$SPELLS" || { echo "::error::Lotes 10–12: helper ausente: $helper"; exit 1; }
+          done
+          for spell_id in 5e-muralha-prismatica 55-muralha-prismatica 5e-ilusao-programada 55-ilusao-programada 5e-projetar-imagem 55-projetar-imagem 5e-protecao-energia 55-protecao-energia 5e-protecao-bem-mal 55-protecao-bem-mal 5e-protecao-veneno 55-protecao-veneno 5e-purificar-alimentos 55-purificar-alimentos 5e-regeneracao 55-regeneracao 5e-remover-maldicao 55-remover-maldicao 5e-reviver 55-reviver 5e-erguer-mortos 55-erguer-mortos 5e-vinculo-telepatico 55-vinculo-telepatico 5e-reencarnacao 55-reencarnacao 5e-ressurreicao 55-ressurreicao 5e-ressurreicao-verdadeira 55-ressurreicao-verdadeira; do
+            grep -Fq "\"$spell_id\" -> copy(" "$SPELLS" || grep -Fq "\"$spell_id\"," "$SPELLS" || grep -Fq ", \"$spell_id\" -> copy(" "$SPELLS" || { echo "::error::Lotes 10–12: override ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq '10d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2014: progressão de dano ausente"; exit 1; }
+          grep -Fq '12d6 de dano de fogo, ácido, elétrico, veneno ou frio por camada colorida' "$SPELLS" || { echo "::error::Prismatic Wall 2024: progressão de dano ausente"; exit 1; }
+          grep -Fq 'gatilho deve se basear em condições visuais ou audíveis que ocorram a até 9 m' "$SPELLS" || { echo "::error::Programmed Illusion: limite do gatilho ausente"; exit 1; }
+          grep -Fq 'Ação Bônus para alternar entre os sentidos da imagem' "$SPELLS" || { echo "::error::Project Image 2014: alternância de sentidos ausente"; exit 1; }
+          grep -Fq 'Com uma Ação Mágica, pode movê-la até 18 m' "$SPELLS" || { echo "::error::Project Image 2024: movimento pela Ação Mágica ausente"; exit 1; }
+          grep -Fq 'um frasco de água benta no valor mínimo de 25 PO, consumido' "$SPELLS" || { echo "::error::Protection from Evil and Good 2024: componente consumido ausente"; exit 1; }
+          grep -Fq 'classes = if (id == "5e-protecao-bem-mal") "Clérigo, Paladino, Bruxo, Mago" else "Clérigo, Druida, Paladino, Bruxo, Mago"' "$SPELLS" || { echo "::error::Protection from Evil and Good: listas de classes 2014/2024 não diferenciadas"; exit 1; }
+          grep -Fq 'neutraliza-se um veneno conhecido por você ou um escolhido aleatoriamente' "$SPELLS" || { echo "::error::Protection from Poison 2014: múltiplos venenos não auditados"; exit 1; }
+          grep -Fq 'encerra a condição Envenenado sobre ela' "$SPELLS" || { echo "::error::Protection from Poison 2024: encerramento da condição ausente"; exit 1; }
+          grep -Fq 'livres de veneno e doença' "$SPELLS" || { echo "::error::Purify Food and Drink 2014: doença removida ausente"; exit 1; }
+          grep -Fq 'remove veneno e deterioração' "$SPELLS" || { echo "::error::Purify Food and Drink 2024: deterioração ausente"; exit 1; }
+          grep -Fq 'mantiver junto ao coto' "$SPELLS" || { echo "::error::Regenerate 2014: reanexação de membro ausente"; exit 1; }
+          grep -Fq 'rompe a Sintonia do portador' "$SPELLS" || { echo "::error::Remove Curse: item amaldiçoado não auditado"; exit 1; }
+          grep -Fq 'não pode trazer de volta uma criatura que tenha morrido de velhice' "$SPELLS" || { echo "::error::Revivify 2014: exclusão por velhice ausente"; exit 1; }
+          grep -Fq 'não pode reviver uma criatura que morreu de velhice' "$SPELLS" || { echo "::error::Revivify 2024: exclusão de morte por velhice ausente"; exit 1; }
+          grep -Fq 'cura doenças não mágicas' "$SPELLS" || { echo "::error::Raise Dead 2014: doença não mágica ausente"; exit 1; }
+          grep -Fq 'sofre –4 em Testes de D20' "$SPELLS" || { echo "::error::Raise Dead 2024: provação não auditada"; exit 1; }
+          grep -Fq 'Inteligência 2 ou menos não são afetadas' "$SPELLS" || { echo "::error::Rary 2014: limite de Inteligência ausente"; exit 1; }
+          grep -Fq 'não consigam comunicar-se em nenhum idioma' "$SPELLS" || { echo "::error::Rary 2024: critério de idioma ausente"; exit 1; }
+          grep -Fq 'Mestre rola 1d100 para determinar a raça do corpo' "$SPELLS" || { echo "::error::Reincarnate 2014: tabela de raça ausente"; exit 1; }
+          grep -Fq 'Role 1d10 para definir a espécie' "$SPELLS" || { echo "::error::Reincarnate 2024: tabela de espécie ausente"; exit 1; }
+          grep -Fq 'não remove doenças mágicas, maldições ou efeitos semelhantes' "$SPELLS" || { echo "::error::Resurrection 2014: limites de cura ausentes"; exit 1; }
+          grep -Fq 'cura contágios mágicos' "$SPELLS" || { echo "::error::True Resurrection 2024: contágios mágicos ausentes"; exit 1; }
+
+
+
+          # Auditoria mecânica individual — lotes alfabéticos 13 a 15.
+          for helper in withAlphabeticalSpellBatch13Rules2026 withAlphabeticalSpellBatch14Rules2026 withAlphabeticalSpellBatch15Rules2026; do
+            grep -Fq "$helper()" "$SPELLS" || { echo "::error::Helper de auditoria ausente: $helper"; exit 1; }
+          done
+          for spell_id in 5e-santuario 55-santuario 5e-silencio 55-silencio 5e-sugestao 55-sugestao 5e-sono 55-sono 5e-simulacro 55-simulacro 5e-semiplano 55-semiplano 5e-simbolo 55-simbolo 5e-sinal-de-esperanca 55-sinal-de-esperanca 5e-sugestao-em-massa 55-sugestao-em-massa 5e-sentido-da-besta 55-sentido-da-besta 5e-servo-invisivel 55-servo-invisivel 5e-salto 55-salto 5e-previsao 55-previsao 55-sexto-sentido 5e-santuario-privado 55-santuario-privado 5e-videncia 55-videncia; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes 13–15: registro ausente: $spell_id"; exit 1; }
+          done
+          grep -Fq 'Role 5d8' "$SPELLS" || { echo "::error::Sono 2014: pool de 5d8 ausente"; exit 1; }
+          grep -Fq 'Criaturas que não dormem, como Elfos' "$SPELLS" || { echo "::error::Sono 2024: exceções de criaturas que não dormem ausentes"; exit 1; }
+          grep -Fq 'Não aprende, não ganha níveis ou capacidades e não recupera espaços de magia gastos' "$SPELLS" || { echo "::error::Simulacro 2014: limitações de progressão ausentes"; exit 1; }
+          grep -Fq 'nem pode fazer Descansos Curtos ou Longos' "$SPELLS" || { echo "::error::Simulacro 2024: restrição de descanso ausente"; exit 1; }
+          grep -Fq 'Morte, Discórdia, Medo, Desespero, Insanidade, Dor, Sono ou Atordoamento' "$SPELLS" || { echo "::error::Símbolo: lista de oito efeitos ausente"; exit 1; }
+          grep -Fq 'Vantagem em testes de resistência de Sabedoria e contra a morte' "$SPELLS" || { echo "::error::Sinal de Esperança: benefícios ausentes"; exit 1; }
+          grep -Fq 'a até doze criaturas' "$SPELLS" || { echo "::error::Sugestão em Massa: limite de alvos ausente"; exit 1; }
+          grep -Fq 'fica Cego e Surdo em relação aos próprios sentidos' "$SPELLS" || { echo "::error::Sentido da Besta: alternância sensorial ausente"; exit 1; }
+          grep -Fq 'Não pode atacar, carregar mais de 4,5 kg' "$SPELLS" || { echo "::error::Servo Invisível: limites de tarefa/carga ausentes"; exit 1; }
+          grep -Fq 'não pode ser Surpreendido' "$SPELLS" || { echo "::error::Sexto Sentido: proteção contra surpresa ausente"; exit 1; }
+          grep -Fq 'não pode ser alvo desta magia por 24 horas' "$SPELLS" || { echo "::error::Vidência: imunidade temporária após sucesso ausente"; exit 1; }
+
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.20.txt" || { echo "::error::Nota v2.20 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls.py.zlib.b64" || { echo "::error::Enhancer de rolagem do editor ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls-v219.py.zlib.b64" || { echo "::error::Enhancer da gaveta v2.19 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-roll-controls-v220.py.zlib.b64" || { echo "::error::Enhancer de rolagens rápidas v2.20 ausente"; exit 1; }
+          grep -Fq 'enhance-note-roll-controls-v219.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Gaveta v2.19 não está integrada ao overlay"; exit 1; }
+          grep -Fq 'enhance-note-roll-controls-v220.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Correções v2.20 não estão integradas ao overlay"; exit 1; }
+          grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
+          grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
+          grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
+          grep -Fq 'fun SpellCollectionPickerDialog(' "$SPELLS" || { echo "::error::Seletor de magias ausente"; exit 1; }
+          grep -Fq 'D&D 5e • 2014' "$SPELLS" || { echo "::error::Edição 2014 não está disponível no seletor"; exit 1; }
+          grep -Fq 'D&D 5.5e • 2024' "$SPELLS" || { echo "::error::Edição 2024 não está disponível no seletor"; exit 1; }
+          grep -Fq 'spellMatchesNameAlias(spell, search)' "$SPELLS" || { echo "::error::Busca por aliases de magia ausente"; exit 1; }
+          grep -Fq 'filter { it.custom }' "$SPELLS" || { echo "::error::Magias personalizadas não foram incluídas no seletor"; exit 1; }
+          grep -Fq 'val collectedSpell: LibrarySpell? = null' "$MAIN" || { echo "::error::Snapshot da magia não é persistido na caixinha"; exit 1; }
+          grep -Fq 'private fun formatCollectedSpellText(spell: LibrarySpell, edition: String)' "$MAIN" || { echo "::error::Formatação de ficha para a caixinha ausente"; exit 1; }
+          grep -Fq 'private fun CollectedSpellNoteContent(' "$MAIN" || { echo "::error::Ficha visual de magia ausente"; exit 1; }
+          grep -Fq 'private fun DiceAwareSpellText(' "$MAIN" || { echo "::error::Texto com dados tocáveis ausente"; exit 1; }
+          grep -Fq 'private fun SpellInfoLine(' "$MAIN" || { echo "::error::Linhas de informação em largura total ausentes"; exit 1; }
+          grep -Fq 'SpellInfoLine("Conjuração", spell.castingTime, onRollDice)' "$MAIN" || { echo "::error::Conjuração ainda não usa linha de largura total"; exit 1; }
+          grep -Fq 'private fun SpellLongSection(' "$MAIN" || { echo "::error::Seções simples da ficha ausentes"; exit 1; }
+          if grep -Fq 'private fun SpellMetaCard(' "$MAIN"; then echo "::error::Mini cartões individuais ainda existem"; exit 1; fi
+          grep -Fq 'spellDiceHighlightRegex' "$MAIN" || { echo "::error::Destaque das expressões de dados ausente"; exit 1; }
+          grep -Fq 'findTappedDiceExpression(textLayout, value, tapOffset)' "$MAIN" || { echo "::error::Hit-test de dados por toque real ausente"; exit 1; }
+          grep -Fq 'layout.getBoundingBox(index).contains(tapOffset)' "$MAIN" || { echo "::error::Validação de toque sobre os caracteres ausente"; exit 1; }
+          grep -Fq 'onRollDice = ::rollInlineDice' "$MAIN" || { echo "::error::Rolagem da ficha não está ligada ao motor de dados"; exit 1; }
+          grep -Fq 'enhance-collected-spell-notes.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Melhoria visual/dados não está integrada ao build"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-recognition.py.zlib.b64" || { echo "::error::Helper de reconhecimento de magias ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-recognition.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Reconhecimento automático não está integrado ao overlay"; exit 1; }
+          grep -Fq 'private data class NoteSpellMention(' "$MAIN" || { echo "::error::Modelo de menções de magia ausente"; exit 1; }
+          grep -Fq 'private data class NoteSpellCatalogIndex(' "$MAIN" || { echo "::error::Índice dos catálogos de magia ausente"; exit 1; }
+          grep -Fq 'private class NoteSpellUnderlineSpan(' "$MAIN" || { echo "::error::Sublinhado de reconhecimento ausente"; exit 1; }
+          grep -Fq 'private fun detectNoteSpellMentions(' "$MAIN" || { echo "::error::Detector de magias nas notas ausente"; exit 1; }
+          grep -Fq 'fun findSpellMentionAtTouch(' "$MAIN" || { echo "::error::Toque individual em magia reconhecida ausente"; exit 1; }
+          grep -Fq 'customSelectionActionModeCallback' "$MAIN" || { echo "::error::Ação no menu de seleção múltipla ausente"; exit 1; }
+          grep -Fq 'onConvertSelectedSpells' "$MAIN" || { echo "::error::Conversão em lote não está conectada"; exit 1; }
+          grep -Fq 'Criar ${selected.size} caixinhas' "$MAIN" || { echo "::error::Rótulo para converter várias magias ausente"; exit 1; }
+          grep -Fq 'pendingNoteSpellMention?.let' "$MAIN" || { echo "::error::Confirmação de criação individual ausente"; exit 1; }
+          grep -Fq 'val noteSpellCatalogIndex' "$MAIN" || { echo "::error::Índice de reconhecimento não está preparado no editor"; exit 1; }
+          grep -Fq 'val spells55e = loadSpellCollectionCatalog(appContext, "5.5e")' "$MAIN" || { echo "::error::Carregamento assíncrono do catálogo 5.5e ausente"; exit 1; }
+          grep -Fq 'val spells5e = loadSpellCollectionCatalog(appContext, "5e")' "$MAIN" || { echo "::error::Carregamento assíncrono do catálogo 5e ausente"; exit 1; }
+          grep -Fq 'android.graphics.Color.rgb(74, 157, 255)' "$MAIN" || { echo "::error::Sinalização azul de magia reconhecida ausente"; exit 1; }
+          grep -Fq 'android.graphics.Color.rgb(235, 181, 55)' "$MAIN" || { echo "::error::Sinalização amarela de magia não reconhecida ausente"; exit 1; }
+          grep -Fq 'if (insideSpellCircle && bullet != null)' "$MAIN" || { echo "::error::Detecção amarela de itens incertos em listas de círculos ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-recognition-v223.py.zlib.b64" || { echo "::error::Enhancer de traduções/sugestões v2.23 ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-recognition-v223.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Enhancer v2.23 não foi integrado ao overlay"; exit 1; }
+          grep -Fq 'private val noteSpellTranslationAliases' "$MAIN" || { echo "::error::Mapa de aliases PT-BR ausente"; exit 1; }
+          grep -Fq '"acelerar" to "haste"' "$MAIN" || { echo "::error::Tradução alternativa de Acelerar ausente"; exit 1; }
+          grep -Fq '"contrafeitico" to "counterspell"' "$MAIN" || { echo "::error::Tradução alternativa de Contrafeitiço ausente"; exit 1; }
+          grep -Fq '"gravidadereversa" to "reversegravity"' "$MAIN" || { echo "::error::Tradução alternativa de Gravidade Reversa ausente"; exit 1; }
+          grep -Fq '"ondadepulso" to "pulsewave"' "$MAIN" || { echo "::error::Tradução alternativa de Onda de Pulso ausente"; exit 1; }
+          grep -Fq '"dolinagravitacional" to "gravitysinkhole"' "$MAIN" || { echo "::error::Tradução alternativa de Dolina Gravitacional ausente"; exit 1; }
+          grep -Fq '"amarraressencia" to "tetheressence"' "$MAIN" || { echo "::error::Tradução alternativa de Amarrar Essência ausente"; exit 1; }
+          grep -Fq '"dadivadapresteza" to "giftofalacrity"' "$MAIN" || { echo "::error::Tradução alternativa de Dádiva da Presteza ausente"; exit 1; }
+          grep -Fq '"bolsonopulso" to "wristpocket"' "$MAIN" || { echo "::error::Tradução alternativa de Bolso no Pulso ausente"; exit 1; }
+          grep -Fq 'private fun findBestNoteSpellSuggestions(' "$MAIN" || { echo "::error::Busca das três melhores sugestões ausente"; exit 1; }
+          grep -Fq '.take(limit)' "$MAIN" || { echo "::error::Limite de até três sugestões ausente"; exit 1; }
+          grep -Fq 'limit = 3' "$MAIN" || { echo "::error::Toque amarelo não solicita até três opções"; exit 1; }
+          grep -Fq 'suggestions = suggestions' "$MAIN" || { echo "::error::Lista de sugestões não chega ao diálogo"; exit 1; }
+          grep -Fq 'val candidates = mention.suggestions.ifEmpty' "$MAIN" || { echo "::error::Diálogo não recebe as candidatas da marcação amarela"; exit 1; }
+          grep -Fq 'selectedSuggestionId' "$MAIN" || { echo "::error::Seleção manual entre as candidatas está ausente"; exit 1; }
+          grep -Fq 'fun refreshSpellRecognition(catalogIndex: NoteSpellCatalogIndex)' "$MAIN" || { echo "::error::Atualização forçada dos sublinhados após recriar o editor ausente"; exit 1; }
+          grep -Fq 'LaunchedEffect(noteSpellCatalogIndex, activePageIndex)' "$MAIN" || { echo "::error::Reconhecimento não é reaplicado quando o catálogo termina de carregar"; exit 1; }
+          grep -Fq 'editor.refreshSpellRecognition(noteSpellCatalogIndex)' "$MAIN" || { echo "::error::Reconhecimento não é reaplicado após criar caixinhas"; exit 1; }
+          grep -Fq 'val isCantripHeading' "$MAIN" || { echo "::error::Cabeçalho Truques não é reconhecido como lista de magias"; exit 1; }
+          grep -Fq 'val isExactMatch: Boolean = spell != null' "$MAIN" || { echo "::error::Distinção entre correspondência exata e sugestão ausente"; exit 1; }
+          grep -Fq 'acceptSuggestion: Boolean = false' "$MAIN" || { echo "::error::Confirmação explícita para aceitar sugestão amarela ausente"; exit 1; }
+          grep -Fq 'if (tappedSpell != null)' "$MAIN" || { echo "::error::Toque em marcações amarelas não está ligado ao diálogo"; exit 1; }
+          grep -Fq '"Possíveis magias encontradas"' "$MAIN" || { echo "::error::Diálogo com até três possibilidades não está visível"; exit 1; }
+          grep -Fq '"Usar esta magia"' "$MAIN" || { echo "::error::Ação de aceitar uma das sugestões amarelas ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-editor-performance-v224.py.zlib.b64" || { echo "::error::Helper de desempenho do editor v2.24 ausente"; exit 1; }
+          grep -Fq 'enhance-note-editor-performance-v224.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de desempenho não integrado ao overlay"; exit 1; }
+          grep -Fq 'private val noteSpellRecognitionExecutor' "$MAIN" || { echo "::error::Executor de reconhecimento em segundo plano ausente"; exit 1; }
+          grep -Fq 'fun scheduleSpellRecognition(catalogIndex: NoteSpellCatalogIndex)' "$MAIN" || { echo "::error::Agendamento debounce de reconhecimento ausente"; exit 1; }
+          grep -Fq 'postDelayed(work, if (catalogIndex.spellByNormalizedName.isEmpty()) 0L else 180L)' "$MAIN" || { echo "::error::Debounce para reconhecimento em segundo plano ausente"; exit 1; }
+          grep -Fq 'val loadedIndex = withContext(Dispatchers.Default)' "$MAIN" || { echo "::error::Catálogo de magias ainda é carregado na thread principal"; exit 1; }
+          grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache dos catálogos de magias ausente"; exit 1; }
+          grep -Fq 'private val spellCollectionCatalogCacheLock' "$SPELLS" || { echo "::error::Sincronização do cache de catálogos ausente"; exit 1; }
+          grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor de magias ainda carrega o catálogo na thread principal"; exit 1; }
+          grep -Fq 'private var singleLineTitle: String? = null' "$MAIN" || { echo "::error::Renderizador compacto para caixinhas sem imagem ausente"; exit 1; }
+          grep -Fq 'canvas.drawText(' "$MAIN" || { echo "::error::Desenho direto de títulos compactos ausente"; exit 1; }
+          grep -Fq 'private val cardBackgroundPaint' "$MAIN" || { echo "::error::Pincéis de caixinha não estão sendo reutilizados"; exit 1; }
+          grep -Fq 'private data class NoteSpellCatalogIndexCacheEntry' "$MAIN" || { echo "::error::Índice unificado das duas edições não está em cache"; exit 1; }
+          grep -Fq 'getCachedNoteSpellCatalogIndex(spells55e, spells5e)' "$MAIN" || { echo "::error::Cache do índice 5.5e/5e não está ligado ao editor"; exit 1; }
+          grep -Fq 'override fun onDetachedFromWindow()' "$MAIN" || { echo "::error::O editor não invalida reconhecimento antigo ao fechar a ficha"; exit 1; }
+          grep -Fq 'private var cachedTitlePaint: TextPaint? = null' "$MAIN" || { echo "::error::TextPaint das caixinhas não é reutilizado"; exit 1; }
+          grep -Fq 'private val reusableCardRect = RectF()' "$MAIN" || { echo "::error::Geometria das caixinhas ainda aloca retângulos por desenho"; exit 1; }
+          grep -Fq 'private val reusableThumbnailRect = RectF()' "$MAIN" || { echo "::error::Geometria das miniaturas ainda aloca retângulos por desenho"; exit 1; }
+          grep -Fq 'coerceIn(320, 1440)' "$MAIN" || { echo "::error::Decodificação de imagem ainda permite bitmap maior que 1440px"; exit 1; }
+          grep -Fq 'val maxKb = minOf(16 * 1024' "$MAIN" || { echo "::error::Cache de imagens não foi reduzido para aparelhos com pouca memória"; exit 1; }
+          if grep -Fq 'LruCache<String, Bitmap>(8 * 1024)' "$MAIN"; then
+            echo "::error::Cache de miniaturas ainda está com capacidade de 8MB."
+            exit 1
+          fi
+          grep -Fq 'private val noteSpellCircleHeadingRegex = Regex(' "$MAIN" || { echo "::error::Regex dos cabeçalhos precisa ser pré-compilada"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-search-v225.py.zlib.b64" || { echo "::error::Helper de busca de magias v2.25 ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-search-v225.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de busca v2.25 não integrado ao overlay"; exit 1; }
+          grep -Fq '"identificacao" to "identify"' "$SPELLS" || { echo "::error::Alias de Identificação para Identify ausente"; exit 1; }
+          grep -Fq '"identificar" to "identify"' "$SPELLS" || { echo "::error::Alias verbal Identificar para Identify ausente"; exit 1; }
+          grep -Fq '"imagemespelhada" to "mirrorimage"' "$SPELLS" || { echo "::error::Alias Imagem Espelhada para Mirror Image ausente"; exit 1; }
+          grep -Fq '"voar" to "fly"' "$SPELLS" || { echo "::error::Alias Voar para Fly ausente"; exit 1; }
+          grep -Fq '"previsao" to "foresight"' "$SPELLS" || { echo "::error::Alias Previsão para Foresight ausente"; exit 1; }
+          grep -Fq '"prisao" to "aprisionamento"' "$SPELLS" || { echo "::error::Alias Prisão para Aprisionamento ausente"; exit 1; }
+          grep -Fq 'private fun spellIdentityKey(spell: LibrarySpell)' "$SPELLS" || { echo "::error::Chave de identidade canônica da magia ausente"; exit 1; }
+          grep -Fq '"5e-aprisionamento"' "$SPELLS" || { echo "::error::Registro canônico 5e de Aprisionamento ausente"; exit 1; }
+          grep -Fq '"55-aprisionamento"' "$SPELLS" || { echo "::error::Registro canônico 5.5e de Aprisionamento ausente"; exit 1; }
+          grep -Fq 'fun noteSpellSearchAliases(spell: LibrarySpell): List<String>' "$SPELLS" || { echo "::error::Busca não reutiliza aliases completos da biblioteca"; exit 1; }
+          grep -Fq 'val names = noteSpellSearchAliases(spell)' "$MAIN" || { echo "::error::Índice não inclui nomes traduzidos da biblioteca"; exit 1; }
+          grep -Fq 'val names = noteSpellSearchAliases(pair.first)' "$MAIN" || { echo "::error::Ranking não compara aliases traduzidos"; exit 1; }
+          grep -Fq 'return emptyList()' "$MAIN" || { echo "::error::A busca não trata catálogo vazio de forma segura"; exit 1; }
+          grep -Fq 'return listOf(it)' "$MAIN" || { echo "::error::Correspondência exata não tem prioridade"; exit 1; }
+          python3 - "$MAIN" <<'PYSPELLSEARCH'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("private fun findBestNoteSpellSuggestions(")
+          end = source.index("private fun normalizeNoteSpellName(", start)
+          body = source[start:end]
+          if "return emptyList()" not in body or "return listOf(it)" not in body:
+              raise SystemExit("A busca precisa tratar catálogo vazio e priorizar aliases exatos.")
+          if ".take(limit)" not in body or "limit: Int = 3" not in body:
+              raise SystemExit("A busca precisa limitar as opções às três melhores candidatas.")
+          executable_body = "\\n".join(line.split("//", 1)[0] for line in body.splitlines())
+          if "threshold" in executable_body or "nextDifferent" in executable_body:
+              raise SystemExit("A busca não pode descartar todas as opções por limiar arbitrário.")
+          print("Até três sugestões ordenadas e correspondências exatas prioritárias validadas.")
+          PYSPELLSEARCH
+          python3 - "$MAIN" <<'PYSPELLPERF'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          detect_start = source.index("private fun detectNoteSpellMentions(")
+          detect_end = source.index("private val noteSpellRecognitionExecutor", detect_start)
+          detector = source[detect_start:detect_end]
+          if "findBestNoteSpellSuggestions" in detector:
+              raise SystemExit("Sugestões fuzzy não podem ser calculadas durante a abertura/indexação da nota.")
+          touch_start = source.index("fun findSpellMentionAtTouch(")
+          touch_end = source.index("fun startFloatingImageDrag(", touch_start)
+          if "findBestNoteSpellSuggestions" not in source[touch_start:touch_end] or "limit = 3" not in source[touch_start:touch_end]:
+              raise SystemExit("Até três sugestões precisam ser calculadas sob demanda no toque amarelo.")
+          if "val noteSpellCatalogs = remember" in source:
+              raise SystemExit("Os catálogos não podem ser construídos sincronamente durante a composição.")
+          print("Caminho de abertura da nota sem busca fuzzy; sugestão sob demanda validada.")
+          PYSPELLPERF
+          python3 - "$MAIN" <<'PYSPELLREFRESH'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          refresh_start = source.index("fun updatePageAndRefreshEditor(")
+          refresh_end = source.index("fun refreshEditorSpellMentions(", refresh_start)
+          refresh_body = source[refresh_start:refresh_end]
+          if "editor.refreshSpellRecognition(noteSpellCatalogIndex)" not in refresh_body:
+              raise SystemExit("A recriação de texto do editor deve invalidar e reaplicar os sublinhados.")
+          if "fun refreshSpellRecognition(catalogIndex: NoteSpellCatalogIndex)" not in source:
+              raise SystemExit("O editor não força reindexação ao recriar seu Editable.")
+          print("Sublinhados de magias reaplicados após recriar o conteúdo da nota.")
+          PYSPELLREFRESH
+          grep -Fq 'NoteSpellUnderlineSpan(mention.isExactMatch)' "$MAIN" || { echo "::error::Cores azul/amarela não distinguem exato de sugestão"; exit 1; }
+          grep -Fq 'it.spell != null && it.isExactMatch && it.start >= from' "$MAIN" || { echo "::error::Conversão em lote inclui apenas magias reconhecidas"; exit 1; }
+
+          grep -Fq 'text.substring(contentStart, contentEnd) != "\uFFFC"' "$MAIN" || { echo "::error::Caixinhas inline estão sendo reconhecidas como itens desconhecidos"; exit 1; }
+
+          grep -Fq 'private fun NoteRollShortcutButton(' "$MAIN" || { echo "::error::Botões de rolagem rápida ausentes"; exit 1; }
+          grep -Fq 'EDM_NOTE_ROLL_SHORTCUTS_V219' "$MAIN" || { echo "::error::Gaveta v2.19 ausente"; exit 1; }
+          grep -Fq 'private data class CustomNoteRollShortcut' "$MAIN" || { echo "::error::Modelo dos botões personalizados ausente"; exit 1; }
+          grep -Fq 'drawer_expanded' "$MAIN" || { echo "::error::Estado recolhível da gaveta não está persistido"; exit 1; }
+          grep -Fq 'custom_roll_shortcuts' "$MAIN" || { echo "::error::Persistência dos botões adicionais ausente"; exit 1; }
+          grep -Fq 'spell_damage_bonus_expression' "$MAIN" || { echo "::error::Dano extra com expressão completa ausente"; exit 1; }
+          grep -Fq 'note_damage_bonus_expression' "$MAIN" || { echo "::error::Bônus de dano nas notas ausente"; exit 1; }
+          grep -Fq 'note_damage_bonus_exclude_d20' "$MAIN" || { echo "::error::Exclusão de d20 no bônus da nota ausente"; exit 1; }
+          grep -Fq 'noteRollHistoryPrefs' "$MAIN" || { echo "::error::Histórico persistente por nota ausente"; exit 1; }
+          grep -Fq 'showNoteRollHistory' "$MAIN" || { echo "::error::Botão de histórico no editor ausente"; exit 1; }
+          grep -Fq 'Text("Limpar", color = Danger)' "$MAIN" || { echo "::error::Ação explícita de limpeza do histórico ausente"; exit 1; }
+          grep -Fq 'Text("Rolagens rápidas"' "$MAIN" || { echo "::error::Seção de configurações de rolagem rápida ausente"; exit 1; }
+          grep -Fq 'N.DANO' "$MAIN" || { echo "::error::Atalho de dano das notas ausente"; exit 1; }
+          grep -Fq '.clip(RoundedCornerShape(10.dp))' "$MAIN" || { echo "::error::Botões quadrados da gaveta ausentes"; exit 1; }
+          grep -Fq 'customRollShortcuts.forEach' "$MAIN" || { echo "::error::Renderização dos atalhos adicionais ausente"; exit 1; }
+          grep -Fq 'label = "ATQ"' "$MAIN" || { echo "::error::Atalho de acerto ausente"; exit 1; }
+          grep -Fq 'onRollDamage = ::rollSpellDamage' "$MAIN" || { echo "::error::Bônus de dano não está ligado à ficha de magia"; exit 1; }
+          grep -Fq 'getSharedPreferences("edm_note_roll_shortcuts"' "$MAIN" || { echo "::error::Preferências dos atalhos não estão persistidas"; exit 1; }
+          grep -Fq 'DiceTrayDialog(onDismiss = { showQuickDiceTray = false })' "$MAIN" || { echo "::error::Atalho para a mesa de dados ausente"; exit 1; }
+          grep -Fq 'title = spell.name' "$MAIN" || { echo "::error::Título da caixinha não recebe o nome da magia"; exit 1; }
+          grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
+          grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
+          test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
+
+          grep -Fq 'versionCode = 128' "$GRADLE" || {
+            echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.09"' "$GRADLE" || {
-            echo "::error::versionName 2.09 nao encontrado."
+          grep -Fq 'versionName = "2.27"' "$GRADLE" || {
+            echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
+
+          # EEPC/XGE cotejo individual — lotes 5 e 6 (pares 21 a 30).
+          for spell_id in supp-xge-investitureofice supp-xge-investitureofstone supp-xge-investitureofwind supp-xge-maelstrom supp-xge-magicstone supp-xge-maximiliansearthengrasp supp-xge-melfsminutemeteors supp-xge-moldearth supp-xge-primordialward supp-xge-pyrotechnics; do
+            grep -Fq "\"$spell_id\"" "$SPELLS" || { echo "::error::Lotes EEPC/XGE 5–6: registro XGE ausente: $spell_id"; exit 1; }
+          done
+          # EEPC v1.5 Errata (2017): as fichas ativas usam texto corrigido, não as variantes da primeira impressão.
+          for corrected_id in supp-xge-iceknife supp-xge-immolation supp-xge-investitureofstone supp-xge-pyrotechnics; do
+            if grep -Fq "\"$corrected_id\" -> eepc.copy(" "$SPELLS"; then
+              echo "::error::EEPC corrigido por errata não pode recuperar a primeira impressão: $corrected_id"
+              exit 1
+            fi
+          done
+          grep -Fq 'damageOrHealing = "8d6 de fogo inicial; 4d6' "$SPELLS" || { echo "::error::Imolação corrigida: valores 8d6/4d6 ausentes"; exit 1; }
+          grep -Fq 'ataques não mágicos' "$SPELLS" || { echo "::error::Investidura da Pedra corrigida: redação ausente"; exit 1; }
+          grep -Fq 'Escolha uma chama não mágica visível' "$SPELLS" || { echo "::error::Pirotecnia corrigida: restrição de chama não mágica ausente"; exit 1; }
+          grep -Fq 'O alvo e cada criatura a até 1,5 m dele' "$SPELLS" || { echo "::error::Faca de Gelo corrigida: área centrada no alvo ausente"; exit 1; }
+
+          # Todas as opções de rolagem rápida começam desligadas em instalações sem preferência salva.
+          for preference in quick_roll_buttons_enabled note_inline_rolls_enabled spell_box_damage_rolls_enabled note_damage_bonus_enabled; do
+            expected_default="getBoolean(\"$preference\", false)"
+            expected_active="getBoolean(\"$preference\", true)"
+            default_count=$(grep -Fc "$expected_default" "$MAIN" || true)
+            if [ "$default_count" -ne 2 ]; then
+              echo "::error::A preferência $preference precisa ter duas leituras com padrão false; encontradas $default_count."
+              exit 1
+            fi
+            if grep -Fq "$expected_active" "$MAIN"; then
+              echo "::error::A preferência $preference ainda possui padrão true."
+              exit 1
+            fi
+          done
 
           # Rolagem direta a partir de expressoes dentro do texto da nota.
           grep -Fq 'private fun findDiceExpressionAt(' "$MAIN"
           grep -Fq 'fun findDiceExpressionAtTouch(' "$MAIN"
-          grep -Fq 'onDiceExpressionTap?.invoke(tappedExpression)' "$MAIN"
-          grep -Fq 'onDiceExpressionTap = ::rollInlineDice' "$MAIN"
+          grep -Fq 'diceTapCallback.invoke(tappedExpression)' "$MAIN"
+          grep -Fq 'onDiceExpressionTap = if (noteInlineRollsEnabled) ::rollNoteDice else null' "$MAIN"
           grep -Fq 'private fun rollDiceExpression' "$MAIN"
           grep -Fq 'if (modifierOnly) "1d20$compact" else rawExpression' "$MAIN"
           grep -Fq 'Text("Rolagem rápida"' "$MAIN"
           grep -Fq 'tappedRoll.second.breakdown' "$MAIN"
           grep -Fq 'val isSimpleTap' "$MAIN"
+
+          # Funções locais Kotlin precisam ser declaradas antes de serem chamadas.
+          python3 - "$MAIN" <<'PYROLLORDER'
+          from pathlib import Path
+          import re
+          import sys
+
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          inline = re.search(r"(?m)^\s*fun\s+rollInlineDice\s*\(", source)
+          note = re.search(r"(?m)^\s*fun\s+rollNoteDice\s*\(", source)
+          if inline is None or note is None:
+              raise SystemExit("Declaração de rolagem genérica ou de nota ausente.")
+          if inline.start() >= note.start():
+              raise SystemExit("rollInlineDice precisa ser declarada antes de rollNoteDice.")
+          print("Ordem das funções locais de rolagem validada.")
+          PYROLLORDER
 
           # Garantir que o parser existente continua aceitando termos mistos.
           grep -Fq 'val tokenRegex = Regex("[+-]?(?:\\d*d\\d+|\\d+)")' "$MAIN"
@@ -1662,6 +2081,19 @@ jobs:
             exit 1
           fi
           test ! -e "$PROJECT_DIR/android.yml"
+          backup_file=$(find "$PROJECT_DIR" -type f \( -name '*.orig' -o -name '*.rej' -o -name '*.bak' -o -name '*~' -o -name '*.tmp' \) -print -quit)
+          if [ -n "$backup_file" ]; then
+            echo "::error::Arquivo temporário ou backup encontrado no projeto: $backup_file"
+            exit 1
+          fi
+          if grep -Fq 'android:id="@+id/widget_note_root"' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"; then
+            echo "::error::ID sem consumidor widget_note_root permaneceu no layout."
+            exit 1
+          fi
+          if grep -Fq 'android:id="@+id/widget_note_separator"' "$PROJECT_DIR/app/src/main/res/layout/widget_note.xml"; then
+            echo "::error::ID sem consumidor widget_note_separator permaneceu no layout."
+            exit 1
+          fi
           for obsolete_import in \
             'import androidx.compose.ui.graphics.StrokeCap' \
             'import androidx.compose.ui.graphics.drawscope.rotate'
@@ -1720,7 +2152,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.09 concluida."
+          echo "Auditoria EDM2.0 v2.27 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -1775,18 +2207,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.08.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.27.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.08
+          name: EDM2.0-APK-v2.27
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.08
-          path: EDM2.0-PROJETO-FONTE-v2.08.zip
+          name: EDM2.0-PROJETO-FONTE-v2.27
+          path: EDM2.0-PROJETO-FONTE-v2.27.zip
           if-no-files-found: error

@@ -1,0 +1,12 @@
+EDM2.0 v2.17
+
+Ajuste visual das magias nas caixinhas:
+
+- Removidos os cartões individuais e as colunas estreitas dos metadados.
+- Conjuração, alcance, componentes, duração, classes, área, ataque e teste de resistência agora aparecem em linhas de largura total, com rótulo discreto e conteúdo fluido.
+- Valores longos quebram linha usando toda a largura da notinha, sem ficarem espremidos dentro de mini cartões.
+- Descrição, dano/cura, efeitos, estatísticas e progressão usam seções simples, sem caixas preenchidas, com divisores discretos.
+- Mantido o realce das expressões de dados e o toque para abrir a rolagem integrada em dano, cura, ataque, descrição e regras.
+- O texto normal das caixinhas continua editável, e a opção de trocar/editar a magia foi preservada.
+
+Versão Android: versionCode 118 / versionName 2.17.

@@ -1,29 +1,35 @@
 # Auditoria da biblioteca de magias
 
-**Data da atualização mais recente:** 12 de dezembro de 2026  
-**Código auditado:** `overlay/SpellLibrary.kt`  
-**Versão anterior validada em CI:** EDM2.0 v2.07 / versionCode 108, workflow #1310.  
-**Lote atual preparado:** EDM2.0 v2.08 / versionCode 109; CI do novo head pendente.  
-**Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente.
+**Data da atualização mais recente:** 13 de dezembro de 2026  
+**Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
+**Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
+**CI:** workflow #1562 da v2.21 concluído com sucesso: auditoria estática, compilação Gradle, APK assinado, verificação da assinatura e empacotamento. Artefatos confirmados: `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`.  
+**Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
-## 1. Contagem após as alterações
+**Nota de leitura:** as seções 1–8 apresentam o estado técnico atual. As seções seguintes preservam o histórico dos lotes editoriais e os estados de validação registrados em cada data; pendências antigas nesses relatos não substituem o estado atual da CI nem significam que a biblioteca esteja atualmente com duplicatas de ID.
 
-| Edição | Declarações no código | Únicas após deduplicação |
-|---|---:|---:|
-| D&D 5e (2014) | 537 | **487** |
-| D&D 5.5e (2024) | 615 | **567** |
-| Total por edição | 1.152 | **1.054** |
+## 1. Contagem atual do catálogo estático
 
-O total mantém as versões de 2014 e 2024 separadas. As 15 magias de D&D Beyond Drops foram adicionadas somente à 5.5e. Magias personalizadas salvas localmente não estão incluídas.
+A verificação automatizada do workflow Android executa uma contagem de todos os construtores estáticos LibrarySpell, spell, sp, s e p no código-fonte.
 
-## 2. Duplicatas ainda presentes no código-fonte
+| Prefixo do ID | Declarações |
+|---|---:|
+| 5e- | 361 |
+| 55- | 375 |
+| supp- | 300 |
+| **Total** | **1.036** |
 
-A deduplicação de execução impede que as cópias apareçam repetidas na interface, mas as declarações redundantes ainda não foram removidas do Kotlin.
+A auditoria encontrou **1.036 declarações e 1.036 IDs únicos**. Não há ID de magia declarado mais de uma vez no head atual. Magias personalizadas persistidas em armazenamento local não fazem parte desta contagem estática.
 
-- D&D 5e: 50 grupos de duplicatas e 50 declarações excedentes.
-- D&D 5.5e: 47 grupos de duplicatas e 48 declarações excedentes.
+## 2. Duplicatas no código-fonte
 
-A limpeza continua pendente. Não fundir versões 2014 e 2024 quando as regras forem diferentes, nem apagar cópias sem preservar os campos mecânicos mais completos.
+**Estado atual: nenhuma duplicata de ID encontrada.**
+
+A auditoria estática do workflow #1487 terminou sem IDs repetidos. A deduplicação em tempo de execução continua sendo mantida como proteção para entradas personalizadas/importadas, mas não há declarações redundantes no catálogo estático a remover nesta rodada.
+
+Manter D&D 5e 2014 e D&D 5.5e 2024 independentes. Não tratar nomes semelhantes como duplicatas quando a edição, publicação ou regra for diferente.
+
+Exceção de apresentação confirmada: Controlar Chamas/Control Flames tem a mesma ficha nas reimpressões EEPC e XGE. A interface apresenta uma única entrada e mantém as duas fontes na atribuição combinada. Isso não remove os registros de origem do catálogo nem autoriza consolidar outros pares antes de cotejo individual.
 
 ## 3. D&D Beyond Drops incorporadas à 5.5e
 
@@ -82,20 +88,18 @@ A presença de registros por fonte não prova cobertura integral nem precisão e
 
 ## 7. Validação técnica
 
-- PRs #3 a #9 integrados à branch `main`.
-- Workflows **#289 a #294**: **sucesso**, com APK assinado, validação de assinatura e projeto-fonte empacotado.
-- Compilação Kotlin e construção do APK assinado: sucesso.
-- Verificação do APK e da assinatura: sucesso.
-- Empacotamento e salvamento do APK e do projeto-fonte: sucesso.
-- Não foi executado teste em dispositivo físico.
+- A fonte canônica auditada é overlay/SpellLibrary.kt; o workflow extrai EDM2.0.zip e aplica os arquivos de overlay/.
+- Workflow #1487: **sucesso**, com auditoria estática, compilação Android, assinatura, verificação e empacotamento do APK e do projeto-fonte.
+- Workflow #1480: **sucesso**, incluindo a remoção dos arquivos temporários e a verificação de assinatura.
+- PR #41 permanece aberta e não integrada à main.
+- O usuário confirmou no aplicativo a coleção de magias nas caixinhas, a rolagem de dados por toque e o novo layout compacto. Isso não substitui uma regressão completa de todos os recursos.
 
 ## 8. Próximas ações
 
-1. Continuar a revisão individual das magias que ainda não têm regras mecânicas detalhadas; na `main`, após o lote 6, restam 22 das 89 pendências originais. O lote 7 em branch separada reduz o saldo projetado para 12.
-2. Remover as declarações redundantes no código Kotlin sem fundir edições.
-3. Auditar as magias de *D&D: World of Warcraft* separadamente.
-4. Testar pesquisa, filtros, detalhes, rolagem, aliases e persistência das magias personalizadas.
-
+1. Continuar a revisão editorial individual das magias de suplementos e erratas ainda não cotejadas.
+2. Auditar separadamente o conteúdo de D&D: World of Warcraft Gameplay Expansion, sem classificá-lo como conteúdo oficial de D&D.
+3. Testar, em uma regressão direcionada, pesquisa, filtros, detalhes, rolagem, aliases e persistência de magias personalizadas nas duas edições.
+4. Manter a assertion global do workflow para impedir que novas declarações de ID duplicadas sejam adicionadas.
 
 ## 9. Revisão individual de Elemental Evil Player's Companion — lote 1
 
@@ -2522,8 +2526,8 @@ Fontes do lote: [EEPC, PDF oficial da primeira impressão de 2015](https://media
 |---|---|---|
 | `supp-eepc-frostbite` | `supp-xge-frostbite` | **Sem diferença mecânica identificada:** teste de Constituição; 1d6 de frio e Desvantagem no próximo ataque com arma do alvo antes do fim do próximo turno em falha; progressão para 2d6, 3d6 e 4d6 nos níveis de personagem 5, 11 e 17. |
 | `supp-eepc-gust` | `supp-xge-gust` | **Sem diferença mecânica identificada:** escolha entre empurrar uma criatura Média ou menor até 1,5 m após falha em teste de Força; mover um objeto não segurado nem carregado de até 2,3 kg por até 3 m sem força para causar dano; ou criar um efeito sensorial inofensivo com o ar. |
-| `supp-eepc-iceknife` | `supp-xge-iceknife` | **Redação ajustada, valores mecânicos preservados:** ataque mágico à distância, 1d10 perfurante no acerto e explosão que causa 2d6 de frio com teste de Destreza, metade em sucesso; +1d6 de frio por nível do espaço acima do 1º. EEPC descreve a área como criaturas a até 1,5 m do ponto da explosão; XGE usa “o alvo e cada criatura a até 1,5 m dele”. A redação da área e do componente material foi mantida por publicação: EEPC usa “gota de água ou pedaço de gelo” e localiza o raio no ponto da explosão; XGE acrescenta “um” antes de “pedaço de gelo” e usa “o alvo” na redação da área. |
-| `supp-eepc-immolation` | `supp-xge-immolation` | **Diferença mecânica confirmada:** EEPC usa 7d6 de dano inicial e 3d6 no fim dos turnos em que o alvo falhar; XGE eleva esses valores para 8d6 e 4d6. Também muda a formulação do gatilho de transformação em cinzas: EEPC diz que o dano reduzir o alvo a 0 PV; XGE diz que o dano matar o alvo. As duas fichas mantêm o teste de Destreza inicial, a metade do dano em sucesso, a repetição do teste ao fim dos turnos enquanto queima e a concentração de até 1 minuto. |
+| `supp-eepc-iceknife` | `supp-xge-iceknife` | **Diferença da primeira impressão corrigida por errata.** O EEPC de 2015 centrava a explosão no ponto onde o fragmento de gelo explodia. A errata oficial v1.5 altera o texto para “o alvo e cada criatura a até 5 pés dele”, alinhando a versão corrigida do EEPC a XGE. Em ambas as versões corrigidas: ataque mágico à distância, 1d10 perfurante no acerto, explosão de 2d6 frio com teste de Destreza (metade em sucesso) e +1d6 por nível do espaço acima do 1º. O componente material continua sendo uma gota de água ou um pedaço de gelo. |
+| `supp-eepc-immolation` | `supp-xge-immolation` | **Diferença da primeira impressão corrigida por errata.** O EEPC de 2015 trazia 7d6 de dano inicial e 3d6 nos turnos seguintes; a errata oficial v1.5 atualiza para 8d6 e 4d6 e muda o gatilho de cinzas para “se o dano desta magia matar o alvo”. A ficha EEPC ativa usa esses valores corrigidos, iguais aos de XGE. Ambas mantêm teste de Destreza inicial, metade do dano em sucesso, testes repetidos ao fim dos turnos e Concentração de até 1 minuto. |
 | `supp-eepc-investitureofflame` | `supp-xge-investitureofflame` | **Sem diferença mecânica identificada:** imunidade a fogo, Resistência a frio, 1d10 de fogo para criatura que entre a até 1,5 m pela primeira vez no turno ou termine o turno ali; ação para criar linha de fogo de 4,5 m por 1,5 m, com 4d8 de fogo e teste de Destreza para metade. Concentração até 10 minutos. |
 
 ### Classes e integridade das fichas
@@ -2539,14 +2543,14 @@ As listas de classes do catálogo foram conferidas com as listas de magias de EE
 ### Correções aplicadas
 
 - Os cinco registros `supp-xge-` agora identificam XGE como fonte, e as cópias `supp-eepc-` identificam EEPC.
-- Imolação recebeu regras específicas por publicação: 7d6/3d6 em EEPC e 8d6/4d6 em XGE. O gatilho de cinzas também foi diferenciado conforme cada texto.
-- Faca de Gelo preserva a redação da área da explosão em cada edição: o ponto da explosão em EEPC e o alvo na formulação XGE.
-- Os outros três pares mantêm mecânica equivalente, mas seguem com IDs e fontes independentes.
+- A errata oficial v1.5 de *Princes of the Apocalypse* corrige a primeira impressão do EEPC para alinhar **Faca de Gelo** (área centrada no alvo) e **Imolação** (8d6/4d6 e gatilho de morte) à redação de XGE. As fichas EEPC ativas usam o texto corrigido.
+- As diferenças da primeira impressão de 2015 ficam documentadas historicamente, mas não são aplicadas às fichas ativas após errata.
+- Os outros três pares mantêm mecânica equivalente, com IDs e fontes independentes.
 - A lista de 43 reimpressões permanece aberta; este lote conclui somente os pares 16 a 20.
 
 **Progresso do cotejo individual:** 20/43 pares examinados; 23 pares restantes. A auditoria dos suplementos continua aberta.
 
-Fontes do lote: [EEPC — PDF oficial de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [lista de reimpressões EEPC/XGE e observação de limitação de fonte única no D&D Beyond](https://www.dndbeyond.com/forums/d-d-beyond-general/bugs-support/20755-spells-from-eepg-reprinted-in-xgte-have-wrong-page); [comparação das alterações de XGE, incluindo Imolação e Faca de Gelo](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/9090-ee-spells-that-are-updated-in-xanathars); [Mordida Gélida — D&D Beyond](https://www.dndbeyond.com/spells/2382-frostbite); [Rajada — D&D Beyond](https://www.dndbeyond.com/spells/2383-gust); [Faca de Gelo — D&D Beyond](https://www.dndbeyond.com/spells/2384-ice-knife); [Imolação — D&D Beyond](https://www.dndbeyond.com/spells/2385-immolation); [Investidura das Chamas — D&D Beyond](https://www.dndbeyond.com/spells/2386-investiture-of-flame).
+Fontes do lote: [EEPC — PDF oficial de 2015](https://media.wizards.com/2015/downloads/dnd/EE_PlayersCompanion.pdf); [Princes of the Apocalypse Errata v1.5 (2017), apêndice B](https://media.wizards.com/2016/downloads/DND/PotA-Errata.pdf); [lista de reimpressões EEPC/XGE e observação de limitação de fonte única no D&D Beyond](https://www.dndbeyond.com/forums/d-d-beyond-general/bugs-support/20755-spells-from-eepg-reprinted-in-xgte-have-wrong-page); [comparação das alterações de XGE, incluindo Imolação e Faca de Gelo](https://www.dndbeyond.com/forums/d-d-beyond-general/general-discussion/9090-ee-spells-that-are-updated-in-xanathars); [Mordida Gélida — D&D Beyond](https://www.dndbeyond.com/spells/2382-frostbite); [Rajada — D&D Beyond](https://www.dndbeyond.com/spells/2383-gust); [Faca de Gelo — D&D Beyond](https://www.dndbeyond.com/spells/2384-ice-knife); [Imolação — D&D Beyond](https://www.dndbeyond.com/spells/2385-immolation); [Investidura das Chamas — D&D Beyond](https://www.dndbeyond.com/spells/2386-investiture-of-flame).
 
 ## Auditoria mecânica — variantes 2014 de 8º círculo e suplementos (11 de dezembro de 2026)
 Este lote é exclusivamente D&D 5e 2014. Não altera nem reclassifica as revisões PHB 2024 integradas pela PR #34.
@@ -2629,3 +2633,284 @@ Este lote não declara concluída a auditoria integral da biblioteca. A revisão
 
 A revisão é editorial e mecânica; não declara teste físico em dispositivo. A CI Android da v2.09 ainda precisa confirmar auditoria estática, compilação, assinatura e empacotamento.
 
+## Auditoria mecânica — lote alfabético 5 (12 de dezembro de 2026)
+
+**Escopo:** cinco magias consecutivas após *Minor Illusion*, com registros 2014 e 2024 revisados separadamente. Nenhuma ficha foi fundida entre edições.
+
+| Magia | Revisão registrada |
+|---|---|
+| Despistar (*Mislead*) | 2014: preservada a troca de sentidos por Ação Bônus e a cegueira/surdez em relação ao ambiente próprio; Invisibilidade termina ao atacar ou conjurar. 2024: a Invisibilidade também termina ao causar dano; a duplicata é intangível e invulnerável e é movida por Ação Mágica. |
+| Modificar Memória (*Modify Memory*) | Completados vantagem quando o alvo está em combate com o conjurador, condições Enfeitiçado/Incapacitado, encerramento por dano ou outra magia, necessidade de falar e ser compreendido, momento em que a lembrança se fixa, possibilidade de restauração e progressão por espaços superiores. As janelas de 2014 e 2024 permanecem distintas: 1 ano versus 365 dias no espaço de 8º círculo. |
+| Cão Fiel de Mordenkainen (*Mordenkainen's Faithful Hound*) | 2014: corrigidos apito/osso/fio, dispensa por ação, limite de 100 pés, visão de invisíveis/Plano Etéreo, ignorar ilusões e ataque contra criatura hostil com bônus de ataque e 4d8 perfurante. 2024: mantidos 300 pés de separação, Visão Verdadeira, salvaguarda de Destreza, 4d8 de força e movimento por Ação Mágica. |
+| Mansão Magnífica de Mordenkainen (*Mordenkainen's Magnificent Mansion*) | Rechecados entrada, dimensões, planta de 50 cubos, banquete, 100 servos, restrições de atuação/saída, dissipação de objetos removidos e expulsão ao término. 2024 mantém cubos contíguos e porta em miniatura de 15 PO ou mais. |
+| Mover Terra (*Move Earth*) | Corrigidos componentes distintos: lâmina de ferro e mistura de solos em 2014; pequena pá em miniatura em 2024. Completados limite de 40 pés por lado, alterações de até metade da maior dimensão, conclusão em 10 minutos, escolha de nova área a cada 10 minutos, restrições sobre pedra/estruturas e transporte da vegetação com o solo. |
+
+### Proteção automatizada e validação
+
+- [x] Criado override individual para os dez registros 2014/2024.
+- [x] Preservadas diferenças mecânicas entre edições e fontes.
+- [x] Adicionadas assertions de CI para IDs, gatilhos de Invisibilidade, controle de memória, modos de ataque do cão, planta da mansão e ciclo de Mover Terra.
+- [x] Corrigida a divergência dos nomes de artefatos: a execução anterior #1315 validou o código 2.09, mas publicou artefatos identificados como v2.08; a candidata atual passa a publicar v2.10.
+- [ ] Executar CI Android completa da branch, incluindo auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Faithful Hound 2014](https://www.dndbeyond.com/spells/2092-faithful-hound); [Magnificent Mansion 2014](https://www.dndbeyond.com/spells/2179-magnificent-mansion); [Move Earth 2014](https://www.dndbeyond.com/spells/2198-move-earth); [Faithful Hound 2024](https://www.dndbeyond.com/spells/2619110-mordenkainens-faithful-hound); [Magnificent Mansion 2024](https://www.dndbeyond.com/spells/2619112-mordenkainens-magnificent-mansion); [Move Earth 2024](https://www.dndbeyond.com/spells/2619120-move-earth).
+
+**Estado:** alterações de código e assertions registradas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
+
+## Auditoria mecânica — lote alfabético 6 (12 de dezembro de 2026)
+
+**Escopo:** cinco magias após *Mover Terra*, com as fichas 2014 e 2024 tratadas separadamente.
+
+| Magia | Revisão registrada |
+|---|---|
+| Indetectável (*Nondetection*) | Corrigidos os alvos válidos e o limite de tamanho: criatura voluntária, lugar ou objeto de até 10 pés em qualquer dimensão. Componentes consumidos mantidos distintos: 25 PO em 2014 e 25+ PO em 2024. |
+| Aura Mágica de Nystul (*Nystul's Magic Aura*) | Completados Aura Falsa e Máscara. 2014 também mascara tendência; 2024 limita Máscara ao tipo de criatura e exige criatura voluntária, além de excluir objetos vestidos ou carregados. Mantida a permanência após conjuração diária por 30 dias. |
+| Esfera Congelante de Otiluke (*Otiluke's Freezing Sphere*) | Corrigido o efeito sobre água, a condição Contido para criaturas nadando na superfície congelada, o globo retido/arremessado e a progressão de dano. Removida a regra incorreta que congelava criaturas reduzidas a 0 PV. |
+| Esfera Resiliente de Otiluke (*Otiluke's Resilient Sphere*) | Completadas barreira, proteção contra dano, imunidade da esfera, movimento por criatura interna ou externa e destruição por Desintegrar. 2014 permanece Evocação/Mago/Concentração; 2024 é Abjuração/Clérigo, Paladino e Mago, com duração de 1 minuto sem Concentração. |
+| Dança Irresistível de Otto (*Otto's Irresistible Dance*) | 2014: sem teste inicial, imunidade para criaturas imunes a Enfeitiçado e teste de Sabedoria usando ação para encerrar. 2024: teste inicial, sucesso causa dança breve, falha aplica Enfeitiçado; ação para repetir o teste em turnos posteriores e duração sem Concentração. |
+
+### Proteção automatizada e validação
+
+- [x] Criados overrides individuais para os dez registros 2014/2024.
+- [x] Preservadas diferenças mecânicas entre edições.
+- [x] Adicionadas assertions de CI para alvos de Nondetection, efeitos de Nystul, globo de Freezing Sphere, duração/classes de Resilient Sphere e testes de Otto.
+- [x] Atualizada a versão candidata para EDM2.0 v2.11 / versionCode 112.
+- [ ] Executar CI Android completa da branch, incluindo auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes das fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014, Spells](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024, Spell Descriptions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Nondetection 2014](https://www.dndbeyond.com/spells/2199-nondetection); [Nondetection 2024](https://www.dndbeyond.com/spells/2619122-nondetection); [Nystul's Magic Aura 2024](https://www.dndbeyond.com/spells/2619124-nystuls-magic-aura); [Otiluke's Freezing Sphere 2024](https://www.dndbeyond.com/spells/2619126-otilukes-freezing-sphere); [Otiluke's Resilient Sphere 2014](https://www.dndbeyond.com/spells/2230-resilient-sphere); [Otiluke's Resilient Sphere 2024](https://www.dndbeyond.com/spells/2619128-otilukes-resilient-sphere); [Otto's Irresistible Dance 2014](https://www.dndbeyond.com/spells/2160-ottos-irresistible-dance); [Otto's Irresistible Dance 2024](https://www.dndbeyond.com/spells/2619130-ottos-irresistible-dance).
+
+**Estado:** alterações preparadas na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI ainda pendente. Esta rodada não declara a biblioteca completa.
+
+## Auditoria mecânica — lotes alfabéticos 7, 8 e 9 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com as edições 2014 e 2024 revisadas como registros independentes. O lote mantém *Planar Ally* nas duas edições após acrescentar a ficha 2024 ausente.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 7 | Criar Passagem (*Passwall*) | Em ambas: superfície de madeira, gesso ou pedra, dimensões de 5 × 8 × 20 pés, estrutura sem instabilidade e ejeção segura ao fim. |
+| 7 | Passo Sem Rastro (*Pass without Trace*) | 2014: bônus +10, sem rastros e impossibilidade de rastreamento não mágico. 2024: bônus +10 dentro de Emanação de 30 pés e sem rastros. Componentes separados. |
+| 7 | Força Fantasmagórica (*Phantasmal Force*) | Criada ficha 2014 ausente. 2014 mantém Concentração, dano 1d6 e Investigação com ação; 2024 dura 1 minuto sem Concentração, dano 2d8 e ação Estudar. |
+| 7 | Assassino Fantasmagórico (*Phantasmal Killer*) | 2014: primeiro teste aplica Amedrontado sem dano; falhas no teste repetido causam 4d10 no início do turno. 2024: primeiro teste já causa 4d10 e Desvantagem; testes seguintes ocorrem no final do turno. |
+| 7 | Montaria Fantasmagórica (*Phantom Steed*) | Completados aparência, sela/freio/rédeas, desaparecimento do equipamento a mais de 10 pés, bloco de Cavalo de Montaria, velocidade de viagem, término antecipado por dano e 1 minuto para desmontar. |
+| 8 | Aliado Planar (*Planar Ally*) | Mantida a versão 2014 e adicionada a 2024 ausente. Registrados entidade conhecida, escolha do servo, ausência de compulsão, necessidade de comunicação e negociação de pagamento (100 PO/minuto, 1.000 PO/hora, 10.000 PO/dia). |
+| 8 | Vínculo Planar (*Planar Binding*) | Completados alvo, teste de Carisma ao fim da conjuração de 1 hora, obediência, possibilidade de distorção por criatura hostil, extensão da magia de invocação e retorno após o serviço. Classes, componente e progressão por edição foram separados. |
+| 8 | Transição Planar (*Plane Shift*) | 2014 preserva a opção de ataque mágico corpo a corpo contra criatura involuntária e salvaguarda de Carisma para evitar o banimento; 2024 transporta apenas grupo voluntário. |
+| 8 | Crescimento de Plantas (*Plant Growth*) | Completadas as modalidades de crescimento excessivo e enriquecimento agrícola, proporção de movimento de 4:1, áreas excluíveis em 2024 e duração do benefício agrícola. |
+| 8 | Rajada de Veneno (*Poison Spray*) | 2014: Conjuração, 10 pés, salvaguarda de Constituição. 2024: Necromancia, 30 pés, ataque mágico à distância; removida a salvaguarda e a restrição incorreta sobre respiração. |
+| 9 | Metamorfose (*Polymorph*) | 2014: imunidade de Metamorfos e alvo com 0 PV, estatísticas/PV da Besta e transferência do dano excedente. 2024: mantém tipo, tendência, personalidade, PV e Dados de Vida; recebe PV temporários. |
+| 9 | Palavra de Poder: Atordoar (*Power Word Stun*) | Separadas as versões: ambas usam limiar de 150 PV e salvaguardas repetidas; 2024 também reduz a 0 o deslocamento de alvo acima do limiar até o próximo turno. |
+| 9 | Palavra de Poder: Matar (*Power Word Kill*) | 2014: acima de 100 PV não produz efeito. 2024: acima de 100 PV causa 12d12 de dano psíquico. |
+| 9 | Palavra de Poder: Curar (*Power Word Heal*) | Adicionada ficha 2014 ausente e corrigidas as diferenças: 2014 é Evocação, Toque e V/S; 2024 é Encantamento, 60 pés e V. Ambas restauram todos os PV e removem condições especificadas. |
+| 9 | Prece de Cura (*Prayer of Healing*) | 2014: até seis criaturas, 2d8 + atributo de conjuração. 2024: até cinco criaturas, cura com atributo, benefício de Descanso Curto e limite de uma aplicação por Descanso Longo por alvo. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers independentes para os lotes 7, 8 e 9.
+- [x] Trinta fichas/combinações de edição revisadas, incluindo registros já existentes, uma ficha 2024 de Aliado Planar e duas fichas 2014 ausentes.
+- [x] Assertions de CI para os IDs, testes, efeitos e distinções de regras.
+- [x] Atualizada a candidata para EDM2.0 v2.12 / versionCode 113.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e detalhes em dispositivo/emulador.
+
+**Fontes principais:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Planar Binding 2014](https://www.dndbeyond.com/spells/2205-planar-binding); [Planar Ally 2024](https://www.dndbeyond.com/spells/2618861-planar-ally); [Planar Binding 2024](https://www.dndbeyond.com/spells/2618864-planar-binding).
+
+**Estado:** código e assertions registrados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.12 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
+
+## Auditoria mecânica — lotes alfabéticos 10, 11 e 12 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com cada versão 2014 e 2024 revisada como registro independente.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 10 | Muralha Prismática (*Prismatic Wall*) | Corrigidas as camadas, salvaguardas, luz e condições de destruição. A progressão de dano permanece distinta: 10d6 por camada colorida em 2014 e 12d6 em 2024. |
+| 10 | Ilusão Programada (*Programmed Illusion*) | Completados gatilho visual/audível a até 30 pés da área, limite de 30 pés cúbicos, apresentação de até 5 minutos, intervalo de 10 minutos e reativação. Componentes separados por edição. |
+| 10 | Projetar Imagem (*Project Image*) | 2014 mantém Ação Bônus para alternar sentidos, cegueira/surdez quanto ao ambiente próprio e movimento de até o dobro do deslocamento. 2024 move a imagem até 60 pés com Ação Mágica e usa a estatueta de 5+ PO. |
+| 10 | Proteção contra Energia (*Protection from Energy*) | Confirmados toque, Concentração, duração de 1 hora, lista de cinco tipos de dano e lista de classes por edição. |
+| 10 | Proteção contra o Bem e o Mal (*Protection from Evil and Good*) | Confirmados tipos protegidos, Desvantagem nos ataques, proteção contra Enfeitiçado/Amedrontado/Possessão e Vantagem em novos testes. Classes distintas: Clérigo, Paladino, Bruxo e Mago (2014); acrescenta Druida em 2024. Componentes consumidos distintos: água benta ou prata e ferro (2014); frasco de água benta de 25+ PO (2024). |
+| 11 | Proteção contra Veneno (*Protection from Poison*) | 2014 neutraliza um veneno, escolhendo um conhecido ou aleatório caso existam vários. 2024 encerra a condição Envenenado. Ambas preservam Vantagem contra envenenamento e Resistência a dano de veneno. |
+| 11 | Purificar Alimentos e Bebidas (*Purify Food and Drink*) | 2014 remove veneno e doença; 2024 remove veneno e deterioração. Mantida esfera de 5 pés e conjuração como ritual nas versões respectivas. |
+| 11 | Regeneração (*Regenerate*) | 2014: cura inicial, 1 PV por turno e crescimento em 2 minutos; se a parte decepada for mantida junto ao coto, pode ser reanexada instantaneamente. 2024 mantém a regeneração após 2 minutos sem regra de reanexação. |
+| 11 | Remover Maldição (*Remove Curse*) | Completadas as regras para todas as maldições sobre criatura/objeto e a exceção de item mágico: a maldição do item permanece, mas a Sintonia é rompida. |
+| 11 | Revivificar (*Revivify*) | 2014: criatura morta no último minuto retorna com 1 PV; morte por velhice e partes ausentes não são revertidas. Não há requisito de alma livre/disposta no texto da magia. 2024 mantém 1 PV, exclui morte por velhice e não restaura partes ausentes. |
+| 12 | Reviver os Mortos (*Raise Dead*) | 2014 mantém alma livre/disposta, cura de doenças não mágicas, venenos e penalidade de –4 em ataques/testes; doenças mágicas e maldições persistem. 2024 usa o texto de 1 PV, neutralização de veneno, fechamento de feridas e penalidade em Testes de D20. |
+| 12 | Vínculo Telepático de Rary (*Rary's Telepathic Bond*) | 2014: Ritual e criaturas com Inteligência 2 ou menos não são afetadas. 2024: não afeta criaturas incapazes de comunicar-se em qualquer idioma; lista de classes atualizada. |
+| 12 | Reencarnação (*Reincarnate*) | 2014: corpo adulto, alma livre/disposta e tabela de raça com d100. 2024: aceita Humanoide morto ou parte do corpo, usa tabela de espécie d10 e preserva capacidades, substituindo traços da espécie. |
+| 12 | Ressurreição (*Resurrection*) | 2014: cura venenos/doenças não mágicas, preserva doenças mágicas/maldições e impõe –4 em ataques/testes. 2024: retorna com todos os PV, fecha feridas e restaura partes ausentes, com penalidade em Testes de D20 e provação ao conjurador após 365 dias. |
+| 12 | Ressurreição Verdadeira (*True Resurrection*) | 2014: alma livre/disposta e componente de água benta com diamantes. 2024: diamantes consumidos e cura de contágios mágicos, preservando criação de corpo e restauração de órgãos/membros. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers individuais adicionados para os lotes 10, 11 e 12.
+- [x] Trinta registros 2014/2024 revisados; diferenças principais cobertas por assertions de CI.
+- [x] Versão candidata atualizada para EDM2.0 v2.13 / versionCode 114.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [Prismatic Wall 2024](https://www.dndbeyond.com/spells/2618898-prismatic-wall); [Rary's Telepathic Bond 2024](https://www.dndbeyond.com/spells/2618925-rarys-telepathic-bond); [True Resurrection 2014](https://www.dndbeyond.com/spells/2285-true-resurrection); [True Resurrection 2024](https://www.dndbeyond.com/spells/2619199-true-resurrection).
+
+**Estado:** alterações e assertions na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.13 pendente. Auditoria integral e suplementos/reimpressões continuam abertos.
+
+## Auditoria mecânica — lotes alfabéticos 13, 14 e 15 (12 de dezembro de 2026)
+
+**Escopo:** quinze magias, com as versões 2014 e 2024 tratadas como registros independentes sempre que presentes no catálogo.
+
+| Lote | Magia | Revisão registrada |
+|---|---|---|
+| 13 | Santuário (*Sanctuary*) | Separados os gatilhos de encerramento e o procedimento de resistência do atacante; efeitos de área não são bloqueados. |
+| 13 | Silêncio (*Silence*) | Confirmados raio de 6 m, bloqueio de som, imunidade a dano trovejante, condição Surdo e impedimento de componentes Verbais. |
+| 13 | Sugestão (*Suggestion*) | Corrigidos componentes materiais e completados limite de palavras, atividade razoável, imunidade a Enfeitiçado, condições de término e interrupção por dano. |
+| 13 | Sono (*Sleep*) | 2014 mantém reserva de 5d8 e prioridade por PV atuais; 2024 usa dois testes de Sabedoria, Incapacitado e depois Inconsciente, com Concentração. |
+| 13 | Simulacro (*Simulacrum*) | Diferenciados componentes, restrições de progressão, descanso, recuperação de PV e destruição de cópias anteriores. |
+| 14 | Semiplano (*Demiplane*) | Completados porta, sala extradimensional, acesso, desaparecimento da porta e permanência de criaturas/objetos no semiplano. |
+| 14 | Símbolo (*Symbol*) | Detalhados suporte, limite de movimento do objeto, detecção, gatilhos, esfera após ativação e oito opções de efeito. |
+| 14 | Sinal de Esperança (*Beacon of Hope*) | Confirmados alvos, Vantagem em testes de Sabedoria e contra a morte e cura máxima. |
+| 14 | Sugestão em Massa (*Mass Suggestion*) | Confirmados até doze alvos, limite de 25 palavras, teste de Sabedoria, interrupção e progressão de duração sem Concentração. |
+| 14 | Sentido da Besta (*Beast Sense*) | Explicitada a percepção pelos sentidos da Besta e a perda dos próprios sentidos enquanto a conexão é usada. |
+| 15 | Servo Invisível (*Unseen Servant*) | Completados atributos básicos, limite de carga, incapacidade de atacar, tarefas simples e limite de distância. |
+| 15 | Salto (*Jump*) | Separadas a triplicação da distância de salto em 2014 e a opção de salto de 9 m gastando 3 m de deslocamento em 2024. |
+| 15 | Sexto Sentido (*Foresight*) | Confirmadas imunidade à Surpresa, Vantagem em ataques/testes e Desvantagem nos ataques contra o alvo; sem Concentração. |
+| 15 | Santuário Particular de Mordenkainen (*Mordenkainen's Private Sanctum*) | Completadas as opções contra som, visão, Adivinhação, teletransporte e viagem planar, além da permanência após conjuração diária por 365 dias. |
+| 15 | Vidência (*Scrying*) | Detalhados teste de Sabedoria, modificadores por conhecimento/conexão, sensor invisível, observação e imunidade de 24 horas após sucesso. |
+
+### Proteção automatizada e validação
+
+- [x] Três helpers independentes para os lotes 13, 14 e 15.
+- [x] Assertions de CI para os 30 IDs/variantes e principais regras mecânicas.
+- [x] Candidata preparada: EDM2.0 v2.14 / versionCode 115.
+- [ ] Executar CI Android completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar pesquisa, filtros e fichas em dispositivo/emulador.
+
+**Fontes:** [D&D Beyond — Basic Rules 2014](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells); [D&D Beyond — Basic Rules 2024](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions); [SRD 5.1](https://media.dndbeyond.com/compendium-images/srd/5.1/SRD-OGL_V5.1.pdf); [SRD 5.2.1](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+
+**Estado:** código, documentação e assertions preparados na branch `audit/alphabetical-spell-batch-05-2026-12-12`; CI da v2.14 pendente. A auditoria integral da biblioteca, suplementos e reimpressões continua aberta.
+
+
+## Cotejo individual EEPC/XGE — lote 5 (25 de 43)
+
+**Escopo:** pares 21 a 25 em sequência alfabética, comparados entre o *Elemental Evil Player's Companion* (EEPC, edição de 2015) e *Xanathar's Guide to Everything* (XGE, edição de 2017). Os registros continuam independentes, com um ID por livro. O texto de cada publicação foi comparado, e não apenas os IDs e a fonte bibliográfica.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-investitureofice` | `supp-xge-investitureofice` | **Sem diferença mecânica identificada.** Ambas concedem imunidade a frio e Resistência a fogo; permitem atravessar terreno difícil de gelo/neve; criam terreno difícil para outras criaturas em raio de 10 pés que acompanha o conjurador; e permitem um cone de vento congelante de 15 pés, com teste de Constituição, 4d6 de frio (metade em sucesso) e deslocamento reduzido à metade até o início do próximo turno em falha. Componentes V/S e Concentração de até 10 minutos coincidem. |
+| `supp-eepc-investitureofstone` | `supp-xge-investitureofstone` | **Diferença da primeira impressão corrigida por errata.** O EEPC de 2015 usava “armas não mágicas”; a errata oficial v1.5 altera para “ataques não mágicos”, mesma formulação de XGE. O raio de 15 pés do terremoto, o teste de Destreza para evitar ficar Caído e a travessia de terra/pedra sólida, incluindo ejeção, término da magia e Atordoado, permanecem equivalentes. As fichas EEPC e XGE ativas usam a redação corrigida. |
+| `supp-eepc-investitureofwind` | `supp-xge-investitureofwind` | **Sem diferença mecânica identificada.** Ambas impõem Desvantagem a ataques com armas à distância feitos contra o conjurador, concedem voo de 60 pés e permitem criar um cubo de vento de 15 pés em ponto visível a 60 pés, com teste de Constituição, 2d10 contundente (metade em sucesso) e empurrão de até 10 pés para criaturas Grandes ou menores que falhem. Componentes V/S e Concentração de até 10 minutos coincidem. |
+| `supp-eepc-maelstrom` | `supp-xge-maelstrom` | **Sem diferença mecânica identificada.** Ambas criam água em redemoinho com 5 pés de profundidade e raio de 30 pés, em ponto visível no solo ou corpo d'água; a área é terreno difícil; criaturas que começam o turno nela fazem teste de Força ou sofrem 6d6 contundente e são puxadas 10 pés para o centro. Alcance de 120 pés, componente material (papel ou folha em forma de funil) e Concentração de até 1 minuto coincidem. Nenhuma das duas versões apresenta progressão em espaços superiores. |
+| `supp-eepc-magicstone` | `supp-xge-magicstone` | **Sem diferença mecânica identificada.** Ambas são truques de Transmutação, conjurados como Ação Bônus, com alcance Toque, V/S e duração de 1 minuto. Imbuem de uma a três pedrinhas; o ataque é mágico à distância, com alcance de 60 pés se arremessada; quem ataca com a pedra usa o modificador de conjuração do conjurador na jogada de ataque e no dano; o acerto causa 1d6 + modificador de conjuração contundente; a magia termina na pedra após acerto ou erro e uma nova conjuração encerra os efeitos restantes. |
+
+### Classes, componentes e integridade dos registros
+
+- As listas originais do EEPC identificam Investidura do Gelo, da Pedra e do Vento para Druida, Feiticeiro, Bruxo e Mago; Vórtice Aquático para Druida; e Pedra Mágica para Druida e Bruxo.
+- A página atual de Pedra Mágica no D&D Beyond também exibe Artífice (Legacy). Essa disponibilidade posterior não foi confundida com a lista de classes impressa no EEPC de 2015.
+- Os componentes são V/S nas três Investiduras e em Pedra Mágica; V/S/M (papel ou folha em forma de funil) em Vórtice Aquático.
+- Os cinco registros EEPC são derivados em IDs `supp-eepc-*`, mantendo os cinco IDs `supp-xge-*` independentes. Nenhuma ficha é removida ou fundida.
+- A errata oficial v1.5 corrige a primeira impressão de Investidura da Pedra de “armas não mágicas” para “ataques não mágicos”; a ficha EEPC ativa usa a redação corrigida, igual à XGE. As outras quatro cópias mantêm mecânica equivalente entre livros.
+
+**Progresso do cotejo individual após o lote 6:** 30/43 pares examinados; **13 pares restantes**. As diferenças da primeira impressão de Investidura da Pedra e Pirotecnia foram corrigidas pela errata EEPC v1.5, e as fichas ativas usam os textos corrigidos. O próximo par em ordem alfabética é Moldar Água (*Shape Water*). Este progresso não declara concluída a auditoria integral de suplementos.
+
+**Fontes do lote:** [EEPC — PDF oficial da Wizards (capítulo de magias, páginas 19–20)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=19); [Investiture of Ice — D&D Beyond](https://www.dndbeyond.com/spells/2387-investiture-of-ice); [Investiture of Stone — D&D Beyond](https://www.dndbeyond.com/spells/2388-investiture-of-stone); [Investiture of Wind — D&D Beyond](https://www.dndbeyond.com/spells/2389-investiture-of-wind); [Maelstrom — D&D Beyond](https://www.dndbeyond.com/spells/2390-maelstrom); [Magic Stone — D&D Beyond](https://www.dndbeyond.com/spells/2391-magic-stone).
+
+
+## Cotejo individual EEPC/XGE — lote 6 (30 de 43)
+
+**Escopo:** pares 26 a 30, em sequência alfabética, comparados entre o *Elemental Evil Player's Companion* (EEPC, edição de 2015) e *Xanathar's Guide to Everything* (XGE, edição de 2017). As dez fichas permanecem separadas por publicação.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-maximiliansearthengrasp` | `supp-xge-maximiliansearthengrasp` | **Sem diferença mecânica identificada.** Ambas permitem escolher um espaço vazio de 5 pés no chão a até 30 pés; uma mão Média de terra compactada tenta agarrar uma criatura até 5 pés dela. Falha em teste de Força causa 2d6 contundente e Contido; o conjurador pode usar uma ação para esmagar, causando 2d6 (metade em sucesso), enquanto a criatura pode gastar uma ação para escapar com teste de Força contra a CD. A mão pode ser movida ou direcionada a outra criatura como ação, liberando o alvo anterior. Componentes V/S/M (miniatura de mão de argila) e Concentração de até 1 minuto coincidem. |
+| `supp-eepc-melfsminutemeteors` | `supp-xge-melfsminutemeteors` | **Sem diferença mecânica identificada.** Ambas criam seis meteoros que orbitam durante até 10 minutos com Concentração. Na conjuração e depois como Ação Bônus em cada turno, um ou dois meteoros podem ser enviados a pontos a até 120 pés; cada um explode ao chegar ou atingir superfície sólida, causando 2d6 de fogo em raio de 5 pés, com teste de Destreza para metade. Espaços de 4º círculo ou superior criam dois meteoros adicionais por nível acima do 3º. Componentes V/S/M (salitre, enxofre e alcatrão de pinho em uma conta) coincidem. |
+| `supp-eepc-moldearth` | `supp-xge-moldearth` | **Sem diferença mecânica identificada.** Ambas são truques S de Transmutação, ação, alcance de 30 pés e duração instantânea ou até 1 hora. Afetam terra ou pedra visível dentro de um cubo de 5 pés: escavar/mover terra solta sem força para causar dano, criar formas/imagens que duram 1 hora ou tornar terreno difícil/normal por 1 hora. Até dois efeitos não instantâneos podem permanecer ativos; o conjurador pode encerrá-los com uma ação. |
+| `supp-eepc-primordialward` | `supp-xge-primordialward` | **Sem diferença mecânica identificada.** Ambas concedem Resistência a ácido, frio, fogo, elétrico e trovejante por até 1 minuto com Concentração. Ao receber dano de um desses tipos, o conjurador pode usar uma reação para ganhar Imunidade a esse tipo, inclusive contra o dano que disparou a reação; as Resistências terminam e a Imunidade permanece até o fim do próximo turno, quando a magia termina. Componentes V/S e alcance Pessoal coincidem. |
+| `supp-eepc-pyrotechnics` | `supp-xge-pyrotechnics` | **Diferença da primeira impressão corrigida por errata.** O EEPC de 2015 dizia “uma área de chama visível”; a errata oficial v1.5 muda para “área de chama não mágica”, como XGE. A ficha EEPC ativa usa a restrição corrigida. O efeito escolhido é igual nos dois livros: apagar o fogo e criar fogos de artifício (Constituição ou Cego até o fim do próximo turno, raio de 10 pés) ou fumaça (nuvem negra de 20 pés de raio, Pesadamente Obscurecida, 1 minuto ou até vento forte dispersar). Componentes V/S, alcance 60 pés e duração instantânea coincidem. |
+
+### Classes, componentes e integridade dos registros
+
+- **Aperto Terrestre de Maximilian:** Feiticeiro e Mago; V/S/M (miniatura de mão esculpida em argila).
+- **Meteoros Minúsculos de Melf:** Feiticeiro e Mago; V/S/M (salitre, enxofre e alcatrão de pinho moldados em uma conta).
+- **Moldar Terra:** Druida, Feiticeiro e Mago; somente S.
+- **Proteção Primordial:** Druida; V/S.
+- **Pirotecnia:** Bardo, Feiticeiro e Mago; V/S.
+- Os cinco registros EEPC usam IDs `supp-eepc-*`; os cinco XGE preservam `supp-xge-*`. Nenhum ID foi fundido, removido ou renomeado.
+- A errata oficial v1.5 corrige a primeira impressão EEPC de Pirotecnia para restringir o alvo a chama não mágica; o clone EEPC ativo herda esse texto corrigido, igual à ficha XGE.
+
+**Progresso do cotejo individual:** 30/43 pares examinados; **13 pares restantes**. O próximo par em ordem alfabética é Moldar Água (*Shape Water*). A auditoria integral de suplementos permanece aberta.
+
+**Fontes do lote:** [EEPC — PDF oficial da Wizards (páginas 20–21)](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=20); [Aperto Terrestre de Maximilian — D&D Beyond](https://www.dndbeyond.com/spells/2392-maximilians-earthen-grasp); [Meteoros Minúsculos de Melf — D&D Beyond](https://www.dndbeyond.com/spells/2393-melfs-minute-meteors); [Pirotecnia — D&D Beyond](https://www.dndbeyond.com/spells/2396-pyrotechnics).
+
+
+## Cotejo individual EEPC/XGE — lote 7 (35 de 43)
+
+**Escopo:** pares 31 a 35 em sequência alfabética, cotejados entre *Elemental Evil Player's Companion* (EEPC, 2015) e *Xanathar's Guide to Everything* (XGE, 2017). As cinco fichas de cada publicação permanecem independentes.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-shapewater` | `supp-xge-shapewater` | **Sem diferença mecânica identificada.** Ambas são truques de Transmutação, Ação, alcance 30 pés, S e duração instantânea ou até 1 hora. O conjurador escolhe água visível em cubo de 5 pés e pode mover/alterar seu fluxo até 5 pés sem causar dano; formar e animar figuras simples por 1 hora; alterar uniformemente a cor ou opacidade por 1 hora; ou congelá-la por 1 hora se não houver criaturas nela. No máximo dois efeitos não instantâneos podem ficar ativos, encerráveis com uma ação. |
+| `supp-eepc-skywrite` | `supp-xge-skywrite` | **Sem diferença mecânica identificada.** Ambas são magias de 2º círculo de Transmutação, conjuradas com Ação ou Ritual, alcance à Vista, V/S e Concentração de até 1 hora. Até dez palavras formam-se com nuvens em uma parte visível do céu e permanecem até a magia terminar; vento forte pode dispersá-las e encerrar o efeito. |
+| `supp-eepc-snillocssnowballswarm` | `supp-xge-snillocssnowballswarm` | **Sem diferença mecânica identificada.** Ambas são magias de 2º círculo de Evocação, Ação, alcance 90 pés, V/S/M (um pedaço de gelo ou pequena lasca de pedra branca) e duração instantânea. Uma esfera de 5 pés de raio explode em ponto escolhido; cada criatura faz teste de Destreza, sofrendo 3d6 de frio em falha ou metade em sucesso. Espaços de 3º círculo ou superior acrescentam 1d6 por nível acima do 2º. |
+| `supp-eepc-stormsphere` | `supp-xge-stormsphere` | **Sem diferença mecânica identificada.** Ambas são magias de 4º círculo de Evocação, Ação, alcance 150 pés, V/S e Concentração de até 1 minuto. Criam esfera de vento de 20 pés de raio e terreno difícil; criaturas que estejam nela quando surge ou terminem o turno nela fazem teste de Força, sofrendo 2d6 contundente em falha. Como Ação Bônus a cada turno, um raio ataca uma criatura a até 60 pés do centro; há Vantagem se o alvo estiver dentro da esfera e um acerto causa 4d6 elétrico. Criaturas a até 30 pés da esfera têm Desvantagem em testes de Sabedoria (Percepção) para ouvir. Espaços de 5º círculo ou superior aumentam cada dano em 1d6 por nível acima do 4º. |
+| `supp-eepc-thunderclap` | `supp-xge-thunderclap` | **Sem diferença mecânica identificada.** Ambas são truques de Evocação, Ação, alcance Pessoal (raio de 5 pés), S e duração instantânea. A explosão sonora é audível a até 100 pés; cada criatura a até 5 pés de você, exceto você, faz teste de Constituição e sofre 1d6 trovejante em falha. O dano aumenta em 1d6 nos níveis de personagem 5, 11 e 17. |
+
+### Classes, componentes e integridade dos registros
+
+As listas de classes foram comparadas com as listas impressas do EEPC e com a disponibilidade legada XGE. Os cinco pares mantêm as mesmas listas de classes:
+
+- **Moldar Água:** Druida, Feiticeiro e Mago; S.
+- **Escrita Celeste:** Bardo, Druida e Mago; V/S; Ritual.
+- **Enxame de Bolas de Neve de Snilloc:** Feiticeiro e Mago; V/S/M.
+- **Esfera Tempestuosa:** Feiticeiro e Mago; V/S.
+- **Estouro Trovejante:** Bardo, Druida, Feiticeiro, Bruxo e Mago; S.
+
+Nenhuma diferença mecânica, de classe, componente, tempo, alcance, duração ou progressão foi identificada nestes cinco pares. Os dez IDs permanecem separados por publicação; não foram adicionadas classes de listas posteriores (por exemplo, Artífice legado no catálogo atual do D&D Beyond) às listas impressas originais.
+
+**Progresso do cotejo individual:** **35/43 pares examinados; 8 pares restantes.** O próximo lote começa por Onda de Maré (*Tidal Wave*), seguido de Transmutar Rocha, Esfera Vitriólica, Muralha de Areia e Muralha de Água. Este lote não encerra a auditoria geral dos suplementos.
+
+**Fontes do lote:** [EEPC — listas de magias, páginas 12–14](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=12); [EEPC — descrições, página 22](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=22); [Moldar Água — D&D Beyond](https://www.dndbeyond.com/spells/2397-shape-water); [Escrita Celeste — D&D Beyond](https://www.dndbeyond.com/spells/2398-skywrite); [Enxame de Bolas de Neve de Snilloc — D&D Beyond](https://www.dndbeyond.com/spells/2399-snillocs-snowball-swarm); [Esfera Tempestuosa — D&D Beyond](https://www.dndbeyond.com/spells/2400-storm-sphere); [Estouro Trovejante — D&D Beyond](https://www.dndbeyond.com/spells/2401-thunderclap).
+
+
+## Cotejo individual EEPC/XGE — lote 8 (40 de 43)
+
+**Escopo:** pares 36 a 40, em sequência alfabética, comparados entre *Elemental Evil Player's Companion* (EEPC, 2015) e *Xanathar's Guide to Everything* (XGE, 2017). As cinco fichas de cada publicação permanecem separadas.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-tidalwave` | `supp-xge-tidalwave` | **Regras equivalentes; diferença de lista de classes.** Ambas são magias de 3º círculo de Conjuração, Ação, alcance 120 pés, V/S/M (uma gota de água) e duração instantânea. Uma onda ocupa até 30 pés de comprimento, 10 pés de largura e 10 pés de altura. Cada criatura na área faz teste de Destreza; falha causa 4d8 contundente e Caído, sucesso causa metade e não derruba. Depois, a água se espalha e apaga chamas desprotegidas na área e a até 30 pés dela. **EEPC impresso:** Druida e Mago. **XGE:** Druida, Feiticeiro e Mago. O clone EEPC remove Feiticeiro; XGE mantém a lista ampliada. |
+| `supp-eepc-transmuterock` | `supp-xge-transmuterock` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 5º círculo de Transmutação, Ação, alcance 120 pés, V/S/M (argila e água) e duração até ser dissipada. Afetam pedra ou lama não mágicas em um cubo de até 40 pés. Pedra em Lama transforma o volume em lama que custa 4 pés de movimento por pé percorrido; criaturas no chão, que entrem pela primeira vez no turno ou terminem o turno na área fazem teste de Força para evitar ficar Contidas. Se conjurada no teto, a lama cai e causa 4d8 contundente (metade em sucesso) com teste de Destreza. Lama em Pedra transforma lama/areia movediça de até 10 pés de profundidade em pedra macia; teste de Destreza evita ficar Contido, e a rocha pode ser quebrada por teste de Força CD 20 ou dano à rocha (CA 15, 25 PV, imune a veneno e psíquico). Classes: Druida e Mago. |
+| `supp-eepc-vitriolicsphere` | `supp-xge-vitriolicsphere` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 4º círculo de Evocação, Ação, alcance 150 pés, V/S/M (uma gota de bile de lesma gigante) e duração instantânea. A esfera explode em raio de 20 pés; teste de Destreza, falha causa 10d4 ácido e mais 5d4 no fim do próximo turno, sucesso causa metade do dano inicial e nenhum dano posterior. O dano inicial aumenta em 2d4 por nível do espaço acima do 4º. Classes: Feiticeiro e Mago. |
+| `supp-eepc-wallofsand` | `supp-xge-wallofsand` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 3º círculo de Evocação, Ação, alcance 90 pés, V/S/M (um punhado de areia) e Concentração de até 10 minutos. Criam muralha de areia de até 30 pés de comprimento, 10 pés de altura e 10 pés de espessura. A muralha bloqueia linha de visão, mas não movimento; criaturas dentro ficam Cegas e gastam 3 pés de deslocamento para cada pé percorrido. Classe: Mago. |
+| `supp-eepc-wallofwater` | `supp-xge-wallofwater` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 3º círculo de Evocação, Ação, alcance 60 pés, V/S/M (uma gota de água) e Concentração de até 10 minutos. Criam uma parede de até 30 pés de comprimento, 10 pés de altura e 1 pé de espessura, ou um anel de até 20 pés de diâmetro e 20 pés de altura. O espaço é terreno difícil; ataques com armas à distância que atravessem a parede têm Desvantagem; dano de fogo que a atravesse é reduzido à metade; dano de frio congela seções de pelo menos 5 pés quadrados, cada uma com CA 5 e 15 PV. Classes: Druida, Feiticeiro e Mago. |
+
+### Classes e integridade dos registros
+
+- **Onda de Maré:** EEPC impresso lista Druida e Mago; XGE inclui Druida, Feiticeiro e Mago. Essa diferença está implementada somente no clone EEPC.
+- **Transmutar Rocha:** Druida e Mago.
+- **Esfera Vitriólica:** Feiticeiro e Mago.
+- **Muralha de Areia:** Mago.
+- **Muralha de Água:** Druida, Feiticeiro e Mago.
+- Os cinco pares mantêm dez IDs independentes. A disponibilidade posterior de Artífice em algumas fontes digitais não foi misturada às listas impressas EEPC/XGE.
+
+**Progresso do cotejo individual:** **40/43 pares examinados; 3 pares restantes.** O próximo lote contém Vento Protetor (*Warding Wind*), Esfera Aquática (*Watery Sphere*) e Redemoinho (*Whirlwind*).
+
+**Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Onda de Maré — D&D Beyond](https://www.dndbeyond.com/spells/2402-tidal-wave); [Transmutar Rocha — D&D Beyond](https://www.dndbeyond.com/spells/2403-transmute-rock); [Esfera Vitriólica — D&D Beyond](https://www.dndbeyond.com/spells/2404-vitriolic-sphere); [Muralha de Areia — D&D Beyond](https://www.dndbeyond.com/spells/2405-wall-of-sand); [Muralha de Água — D&D Beyond](https://www.dndbeyond.com/spells/2406-wall-of-water).
+
+
+## Cotejo individual EEPC/XGE — lote 9 (43 de 43)
+
+**Escopo:** três últimos pares da lista de 43 reimpressões. As fichas EEPC e XGE permanecem separadas, com IDs e fontes próprios.
+
+| ID EEPC | ID XGE | Resultado do cotejo |
+|---|---|---|
+| `supp-eepc-wardingwind` | `supp-xge-wardingwind` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 2º círculo de Evocação, Ação, alcance Pessoal (emanação de 10 pés), V e Concentração de até 10 minutos. Um vento forte de aproximadamente 20 milhas por hora acompanha o conjurador: ensurdece criaturas na área, apaga chamas desprotegidas do tamanho de uma tocha ou menores, dispersa vapores/gases/névoa, torna a área terreno difícil para outras criaturas e impõe Desvantagem a ataques com armas à distância que atravessem o vento. Classes: Bardo, Druida, Feiticeiro e Mago. |
+| `supp-eepc-waterysphere` | `supp-xge-waterysphere` | **Sem diferença mecânica ou de classe identificada.** Ambas são magias de 4º círculo de Conjuração, Ação, alcance 90 pés, V/S/M (uma gotícula de água) e Concentração de até 1 minuto. Criam uma esfera de água de 5 pés de raio que pode pairar até 10 pés do chão. Criaturas dentro fazem teste de Força; sucesso as ejeta para espaço desocupado, falha as deixa Contidas e submersas. A esfera comporta até quatro criaturas Médias ou menores ou uma Grande, pode ser movida até 30 pés como ação e, ao terminar, cai, apaga chamas comuns num raio de 30 pés, derruba as criaturas contidas e desaparece. Classes: Druida, Feiticeiro e Mago. |
+| `supp-eepc-whirlwind` | `supp-xge-whirlwind` | **Regras equivalentes; diferença de lista de classes.** Ambas são magias de 7º círculo de Evocação, Ação, alcance 300 pés, V/M (um pedaço de palha) e Concentração de até 1 minuto. Criam um cilindro de 10 pés de raio e 30 pés de altura, que pode ser movido até 30 pés pelo solo como ação. Criaturas fazem teste de Destreza na primeira vez por turno que entram ou quando o redemoinho entra no espaço; falha causa 10d6 contundente. Criaturas Grandes ou menores que falham também fazem teste de Força ou ficam Contidas, sobem 5 pés por turno e acompanham o redemoinho até a magia terminar; podem escapar com ação e teste de Força ou Destreza, sendo arremessadas 3d6 × 10 pés em direção aleatória. **EEPC impresso:** Druida e Mago. **XGE:** Druida, Feiticeiro e Mago. O clone EEPC remove Feiticeiro; XGE mantém a lista ampliada. |
+
+### Classes e integridade dos registros
+
+- **Vento Protetor:** Bardo, Druida, Feiticeiro e Mago em ambas as publicações.
+- **Esfera Aquática:** Druida, Feiticeiro e Mago em ambas as publicações.
+- **Redemoinho:** EEPC impresso lista Druida e Mago; XGE inclui Druida, Feiticeiro e Mago. Essa diferença está implementada somente no clone EEPC.
+- Os três pares mantêm seis IDs independentes. As listas EEPC não recebem Feiticeiro por herança automática do mapa de XGE.
+
+**Progresso do cotejo individual:** **43/43 pares examinados; auditoria de reimpressões EEPC/XGE concluída.** Foram preservados 86 registros (43 EEPC e 43 XGE), separados por fonte. Duas diferenças de lista de classe foram preservadas corretamente nos clones EEPC: Onda de Maré e Redemoinho. Esta conclusão cobre apenas o cotejo dessas 43 reimpressões e não declara concluída toda a auditoria de suplementos, variantes ou de D&D 5e/5.5e.
+
+**Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Vento Protetor — D&D Beyond](https://www.dndbeyond.com/spells/2407-warding-wind); [Esfera Aquática — D&D Beyond](https://www.dndbeyond.com/spells/2408-watery-sphere); [Redemoinho — D&D Beyond](https://www.dndbeyond.com/spells/2409-whirlwind); [Redemoinho — lista opcional XGE](https://5e.tools/spells/whirlwind-xge.html).
