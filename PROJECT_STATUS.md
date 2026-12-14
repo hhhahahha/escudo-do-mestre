@@ -38,9 +38,14 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 
 ## Separação da biblioteca oficial
 
-**Estado: arquitetura planejada; recurso de download ainda não implementado.**
+**Estado:** primeira camada de código na branch `feat/official-spell-packages-2026-12-14`, empilhada sobre a candidata de conteúdo v2.28.
 
-A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
+- `OfficialSpellPackage.kt` acrescenta manifesto versionado, leitura GZIP/JSON, validação SHA-256, limites de tamanho, validação de IDs/edição e instalador HTTPS assíncrono.
+- A nova versão só se torna ativa depois da validação completa e da gravação atômica do ponteiro.
+- `baseSpellCatalog` tenta ler o pacote oficial instalado antes de usar o catálogo embutido.
+- As magias personalizadas continuam em SharedPreferences independentes; instalar/remover pacote oficial não toca nesses armazenamentos.
+- **Ainda não há pacote oficial publicado, manifesto hospedado, exportador de release nem botão de download/remoção na interface.** O catálogo embutido permanece como fallback. O recurso ainda não está disponível ao usuário.
+- A próxima entrega precisa gerar/publicar os pacotes e ligar a interface ao manifesto. Começar pela 5.5e e manter o catálogo 2014 separado.
 
 ## Observação sobre o histórico
 
