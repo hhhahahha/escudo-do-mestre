@@ -93,6 +93,12 @@ O exportador:
 
 A exportação é feita no dispositivo e não publica arquivos automaticamente. **Não publique um pacote de livro comercial apenas porque ele aparece no catálogo ou no ZIP.** Confirme a licença e os direitos de redistribuição da fonte antes de enviar seus registros ao repositório. O gerador de pacotes continua exigindo uma entrada JSON já revisada e homogênea.
 
+### Auditoria de execução real
+
+A CI executa o exportador Kotlin sobre o catálogo em runtime e passa cada JSON por uma auditoria independente. O relatório apresenta contagens por edição/fonte, IDs únicos, erros estruturais e alertas de possíveis reimpressões/variantes, placeholders e mecânicas ausentes. Nomes iguais não geram remoção automática.
+
+A CI retém apenas o relatório. O ZIP completo não é anexado nem transformado automaticamente em pacotes. A aprovação estrutural não declara cobertura integral, correção editorial integral ou licença de redistribuição.
+
 ## Instalação e armazenamento local
 
 O aplicativo mantém um diretório e um ponteiro ativo para cada fonte:

@@ -38,6 +38,16 @@
 - [ ] Testar falha de rede, pacote corrompido, rollback, atualização, remoção, modo offline e preservação de magias personalizadas em dispositivo.
 - [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
 
+### Auditoria e exportação real por fonte — PR #48
+
+- [x] Criar teste JVM que executa o exportador Kotlin real e grava o ZIP em diretório temporário da CI.
+- [x] Validar as duas edições, índices, JSONs por fonte, contagens, IDs, campos obrigatórios e exclusão de magias personalizadas.
+- [x] Auditar os JSONs reais com ferramenta Python independente, sinalizando duplicatas, mistura de edição, possíveis reimpressões e textos provisórios.
+- [x] Guardar o relatório JSON/Markdown como artefato, sem publicar automaticamente o ZIP completo.
+- [ ] Executar a CI da PR #48 e revisar as contagens e alertas reais de cada fonte.
+- [ ] Resolver alertas editoriais por cotejo com a publicação original, sem apagar variantes/reimpressões apenas por coincidência de nome.
+- [ ] Confirmar a licença de cada fonte antes de gerar ou publicar pacotes independentes.
+
 ## V2.28 — reconciliar a lista de Paladino 2014
 
 - [x] Adicionar Auxílio (Aid) 2014, que faltava no catálogo atual.

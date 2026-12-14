@@ -11,6 +11,7 @@ Leia estes documentos antes de iniciar qualquer alteração:
 - [Auditoria da lista de Paladino 2014](PALADIN_2014_AUDIT.md)
 - [Auditoria das magias de World of Warcraft](WOW_SPELL_AUDIT.md)
 - [Formato e ciclo de vida dos pacotes de biblioteca](SPELL_PACKAGE_FORMAT.md)
+- [Auditoria e exportação real dos catálogos por fonte](SPELL_SOURCE_EXPORT_AUDIT.md)
 - [Arquitetura e fluxo de atualização](ARCHITECTURE.md)
 - [Decisões técnicas e regras permanentes](DECISIONS.md)
 - [Instruções para assistentes de IA](AI_INSTRUCTIONS.md)

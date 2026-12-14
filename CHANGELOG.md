@@ -1,3 +1,11 @@
+## Auditoria e exportação real dos catálogos por fonte — PR #48 (14 de dezembro de 2026)
+
+- A CI passa a executar o exportador Kotlin sobre o catálogo efetivo das edições 5.5e e 5e, em vez de apenas verificar a presença do código-fonte.
+- O teste gera ZIP temporário com índice e JSON separado por fonte/livro e confere contagens, IDs, edição, campos obrigatórios, origem homogênea e exclusão de magias personalizadas.
+- Uma auditoria Python independente produz relatório por edição/fonte e sinaliza possíveis reimpressões/variantes, placeholders e campos mecânicos ausentes.
+- A CI guarda apenas o relatório de auditoria como artefato; o ZIP completo não é publicado automaticamente nem usado para criar pacotes sem revisão de licença.
+- As contagens definitivas e os alertas de cada fonte serão registrados após a execução da nova CI.
+
 # Histórico de versões documentado
 
 ## Auditoria WoW — Fase 13 (14 de dezembro de 2026)

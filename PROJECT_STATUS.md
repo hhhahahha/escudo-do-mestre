@@ -62,6 +62,14 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - Próximos passos: testar o download real do pacote 5.5e no app v2.30, verificar atualização/rollback/remoção e uso offline em dispositivo/emulador; auditar a cobertura integral do SRD; depois gerar o pacote 2014 separado.
 - A edição 2014 continua independente e não será misturada ao pacote 5.5e.
 
+## Auditoria e exportação real por fonte — PR #48
+
+A CI agora prepara um teste JVM que executa o exportador Kotlin sobre os catálogos 5.5e e 5e em runtime, gera um ZIP temporário e valida cada JSON com `tools/audit_spell_export.py`. O relatório de contagens por fonte, IDs, campos obrigatórios, possíveis reimpressões e alertas editoriais será salvo como artefato separado. O ZIP completo não é publicado automaticamente.
+
+A implementação do pipeline foi adicionada; os resultados numéricos definitivos dependem da nova CI. Teste em aparelho/emulador e revisão editorial/licença de cada livro continuam sendo etapas separadas.
+
+Documentação: [SPELL_SOURCE_EXPORT_AUDIT.md](SPELL_SOURCE_EXPORT_AUDIT.md).
+
 ## Observação sobre o histórico
 
 As seções seguintes preservam registros de trabalho de versões anteriores. Seus status históricos de CI e PR não substituem o estado atual descrito acima.

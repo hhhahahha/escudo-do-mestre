@@ -9,3 +9,7 @@
 - O primeiro pacote publicado é Regras básicas — SRD 5.2.1 para D&D 5.5e, com 338 registros que já estavam no catálogo atual. Isso não declara cobertura integral do Livro do Jogador.
 - O índice 5e (2014) está preparado, mas ainda sem pacotes publicados. Suplementos adicionais serão adicionados individualmente após auditoria/exportação da fonte.
 - Testes completos em aparelho/emulador continuam pendentes.
+
+- A CI executa o exportador Kotlin real para gerar temporariamente os catálogos JSON por fonte das duas edições.
+- Uma auditoria independente confere os dados e produz relatório por livro/fonte com contagens, duplicatas, separação de edição e alertas editoriais.
+- O ZIP completo continua sendo exportado localmente no aplicativo; o workflow publica somente o relatório e não gera pacotes para fontes sem revisão de licença.
