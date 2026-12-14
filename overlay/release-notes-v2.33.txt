@@ -1,0 +1,13 @@
+# Bibliotecas D&D opcionais em ZIP — EDM2.0 v2.33
+
+- Remove o catálogo oficial de magia como fallback de runtime: a Biblioteca e o seletor passam a usar somente pacotes oficiais instalados e magias personalizadas.
+- Torna as bibliotecas 5e (2014) e 5.5e (2024) opcionais. Sem pacote instalado, o aplicativo continua funcionando e a Biblioteca orienta a instalação em Configurações.
+- Publicações novas usam schema 2 e arquivos ZIP contendo somente `catalog.json`; o gerador produz ZIPs reproduzíveis e valida os registros antes de publicar.
+- Mantém leitura de pacotes schema 1/GZIP para compatibilidade com instalações anteriores.
+- Habilita R8 no build de release com regras para preservar os modelos serializados pelo Gson, permitindo retirar do APK os catálogos estáticos sem referências de runtime.
+- A CI verifica a configuração do R8 e procura um identificador exclusivo de catálogo no DEX para bloquear builds que ainda incorporem os dados.
+- A migração do SRD 5.2.1 preserva o pacote GZIP 1.0.0 e publica o ZIP 1.0.1 por workflow após a integração na branch principal.
+- Livros e suplementos comerciais não são publicados automaticamente; cada fonte exige verificação de licença.
+- Testes em aparelho/emulador continuam necessários para confirmar instalação, uso offline, atualização, remoção e preservação das magias personalizadas.
+
+**Candidata:** versionName 2.33 / versionCode 134.

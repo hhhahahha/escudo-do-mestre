@@ -1,5 +1,16 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.33 — bibliotecas D&D opcionais em ZIP (14 de dezembro de 2026)
+
+- Remove os catálogos oficiais do caminho de runtime: sem pacotes instalados, a Biblioteca fica vazia e orienta a instalação em Configurações.
+- Mantém as magias personalizadas e a separação entre 2014 e 2024.
+- Adota ZIP schema 2 por livro/suplemento, com um único `catalog.json`, e mantém compatibilidade de leitura com GZIP schema 1.
+- Remove o exportador do catálogo da interface de produção e preserva a auditoria no pipeline de CI.
+- Habilita R8 com regras Gson para remover do APK os catálogos sem referências de runtime; a CI verifica um identificador exclusivo no DEX.
+- Prepara a migração SRD 5.2.1 GZIP 1.0.0 → ZIP 1.0.1. A versão antiga permanece para compatibilidade.
+- Fontes comerciais continuam bloqueadas para publicação até a confirmação dos direitos de redistribuição.
+- Candidata Android: versionCode 134 / versionName 2.33. CI e testes em dispositivo/emulador pendentes.
+
 ## Auditoria WoW — Fase 13 (14 de dezembro de 2026)
 
 - Conferidas individualmente Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike), de 1º círculo, contra transcrições secundárias do Mace Compendium.

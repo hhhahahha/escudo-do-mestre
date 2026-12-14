@@ -1,3 +1,31 @@
+## Continuidade — bibliotecas D&D opcionais em ZIP (v2.33)
+
+**Branch:** `feat/optional-dnd-library-zip-v233`.  
+**Versão candidata:** EDM2.0 v2.33 / versionCode 134.
+
+- [x] Remover o catálogo embutido do caminho de runtime da Biblioteca e do seletor de magias.
+- [x] Preservar magias personalizadas separadas e disponíveis mesmo sem pacotes oficiais.
+- [x] Exibir estado vazio que orienta instalar livros/suplementos em Configurações.
+- [x] Definir schema 2 para pacotes ZIP por fonte, contendo somente `catalog.json`.
+- [x] Manter leitura de manifestos schema 1/GZIP e arquivos já instalados.
+- [x] Atualizar o gerador de pacotes para ZIP reproduzível e adaptar testes Python.
+- [x] Criar migração do SRD 5.2.1: conservar GZIP 1.0.0 e preparar ZIP 1.0.1.
+- [x] Remover a exportação do catálogo embutido da UI de produção; a auditoria permanece no teste/CI.
+- [x] Configurar R8 e regras de preservação dos modelos Gson para retirar dados de catálogo sem consumidores.
+- [x] Acrescentar verificação da ausência do marcador de catálogo no DEX do APK de release.
+- [ ] Confirmar que a CI do head v2.33 passa em testes Python, auditoria, compilação, assinatura e verificação do APK.
+- [ ] Confirmar que o marcador de magia não aparece no DEX e registrar o tamanho final do APK.
+- [ ] Confirmar a publicação automática do SRD 5.2.1 ZIP 1.0.1 após integração em main.
+- [ ] Testar instalação, leitura offline, atualização, remoção, falha de download e preservação das magias personalizadas em aparelho/emulador.
+- [ ] Auditar cobertura integral do SRD 5.2.1; os 338 registros atuais não representam certificação de completude.
+- [ ] Publicar catálogo 2014 e outros livros/suplementos individualmente somente após auditoria e aprovação de licenças.
+
+## Regra de aceite
+
+Um APK só pode ser considerado desacoplado depois de a CI demonstrar que os dados estáticos não aparecem no DEX de release. Um pacote só pode ser considerado funcional após teste no aplicativo, inclusive offline. Não declarar publicação de pacote enquanto ZIP, manifesto e índice não estiverem no repositório principal.
+
+---
+
 # Continuidade — revisão editorial por edição e fonte
 
 **PR:** #50 — branch `feat/audit-export-catalogs-v231`.  

@@ -15,6 +15,7 @@ import java.net.HttpURLConnection
 import java.net.URL
 import java.security.MessageDigest
 import java.util.zip.GZIPInputStream
+import java.util.zip.ZipInputStream
 
 data class OfficialSpellPackageIndex(
     val edition: String,
@@ -79,7 +80,8 @@ private data class ActiveOfficialSpellPackage(
  * Every book/supplement has its own active pointer and can be updated or removed alone.
  */
 object OfficialSpellPackageStore {
-    const val CURRENT_SCHEMA_VERSION = 1
+    const val CURRENT_SCHEMA_VERSION = 2
+    private const val LEGACY_SCHEMA_VERSION = 1
 
     private const val MAX_INDEX_BYTES = 256 * 1024
     private const val MAX_MANIFEST_BYTES = 256 * 1024
@@ -137,12 +139,13 @@ object OfficialSpellPackageStore {
                 val active = readActivePointer(context, edition, packageId)
                     ?: error("Ponteiro ativo ausente.")
                 check(active.edition == edition && active.packageId == packageId)
-                check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+                check(active.schemaVersion in LEGACY_SCHEMA_VERSION..CURRENT_SCHEMA_VERSION)
                 val manifestFile = File(File(packageDirectory, active.version), "manifest.json")
                 check(manifestFile.isFile)
                 val manifest = parseManifest(manifestFile.readBytes())
                 validateManifest(manifest, edition, packageId)
                 check(manifest.version == active.version)
+                check(manifest.schemaVersion == active.schemaVersion)
                 check(manifest.sha256.equals(active.sha256, ignoreCase = true))
                 OfficialSpellPackageInstalledInfo(
                     descriptor = descriptorFromManifest(manifest),
@@ -229,7 +232,7 @@ object OfficialSpellPackageStore {
             "Não foi possível criar o diretório do pacote."
         }
 
-        writeAtomically(File(versionDirectory, "catalog.json.gz"), compressed)
+        writeAtomically(File(versionDirectory, catalogFileName(manifest.schemaVersion)), compressed)
         writeAtomically(
             File(versionDirectory, "manifest.json"),
             gson.toJson(manifest).toByteArray(Charsets.UTF_8)
@@ -292,22 +295,30 @@ object OfficialSpellPackageStore {
         val active = readActivePointer(context, edition, packageId)
             ?: error("Ponteiro ativo ausente.")
         check(active.edition == edition && active.packageId == packageId)
-        check(active.schemaVersion == CURRENT_SCHEMA_VERSION)
+        check(active.schemaVersion in LEGACY_SCHEMA_VERSION..CURRENT_SCHEMA_VERSION)
 
         val versionDirectory = File(packageDirectory(context, edition, packageId), active.version)
         val manifestFile = File(versionDirectory, "manifest.json")
-        val catalogFile = File(versionDirectory, "catalog.json.gz")
-        check(manifestFile.isFile && catalogFile.isFile)
+        check(manifestFile.isFile)
 
         val manifest = parseManifest(manifestFile.readBytes())
         validateManifest(manifest, edition, packageId)
         check(manifest.version == active.version)
+        check(manifest.schemaVersion == active.schemaVersion)
         check(manifest.sha256.equals(active.sha256, ignoreCase = true))
+        val catalogFile = File(versionDirectory, catalogFileName(manifest.schemaVersion))
+        check(catalogFile.isFile)
 
         val compressed = catalogFile.readBytes()
         check(compressed.size.toLong() == manifest.compressedBytes)
         check(sha256(compressed).equals(manifest.sha256, ignoreCase = true))
         return decodeAndValidateCatalog(compressed, manifest)
+    }
+
+    private fun catalogFileName(schemaVersion: Int): String = when (schemaVersion) {
+        LEGACY_SCHEMA_VERSION -> "catalog.json.gz"
+        CURRENT_SCHEMA_VERSION -> "catalog.zip"
+        else -> error("Versão de pacote incompatível: $schemaVersion")
     }
 
     private fun invalidateCachedCatalog(edition: String) {
@@ -344,7 +355,7 @@ object OfficialSpellPackageStore {
 
     private fun validateIndex(index: OfficialSpellPackageIndex, expectedEdition: String) {
         check(index.edition == expectedEdition) { "O índice pertence a outra edição." }
-        check(index.schemaVersion == CURRENT_SCHEMA_VERSION) {
+        check(index.schemaVersion in LEGACY_SCHEMA_VERSION..CURRENT_SCHEMA_VERSION) {
             "Versão de índice incompatível."
         }
         check(index.packages.size <= MAX_PACKAGES) { "O índice contém pacotes demais." }
@@ -388,7 +399,7 @@ object OfficialSpellPackageStore {
         check(manifest.source.isNotBlank() && manifest.source.length <= 120) {
             "Fonte de pacote inválida."
         }
-        check(manifest.schemaVersion == CURRENT_SCHEMA_VERSION) {
+        check(manifest.schemaVersion in LEGACY_SCHEMA_VERSION..CURRENT_SCHEMA_VERSION) {
             "Versão de esquema do pacote incompatível."
         }
         check(manifest.version.matches(Regex("[A-Za-z0-9][A-Za-z0-9._-]{0,39}"))) {
@@ -408,7 +419,7 @@ object OfficialSpellPackageStore {
         compressed: ByteArray,
         manifest: OfficialSpellPackageManifest
     ): List<LibrarySpell> {
-        val json = GZIPInputStream(ByteArrayInputStream(compressed)).use { input ->
+        fun readLimited(input: java.io.InputStream): String {
             val output = ByteArrayOutputStream()
             val buffer = ByteArray(8 * 1024)
             var total = 0L
@@ -421,7 +432,27 @@ object OfficialSpellPackageStore {
                 }
                 output.write(buffer, 0, read)
             }
-            String(output.toByteArray(), Charsets.UTF_8)
+            return String(output.toByteArray(), Charsets.UTF_8)
+        }
+
+        val json = when (manifest.schemaVersion) {
+            LEGACY_SCHEMA_VERSION ->
+                GZIPInputStream(ByteArrayInputStream(compressed)).use { readLimited(it) }
+            CURRENT_SCHEMA_VERSION ->
+                ZipInputStream(ByteArrayInputStream(compressed)).use { archive ->
+                    val entry = archive.nextEntry
+                        ?: error("O ZIP do catálogo está vazio.")
+                    check(!entry.isDirectory && entry.name == "catalog.json") {
+                        "O ZIP deve conter somente o arquivo catalog.json na raiz."
+                    }
+                    val contents = readLimited(archive)
+                    archive.closeEntry()
+                    check(archive.nextEntry == null) {
+                        "O ZIP contém arquivos extras não permitidos."
+                    }
+                    contents
+                }
+            else -> error("Versão de formato de catálogo incompatível.")
         }
 
         val spells = gson.fromJson<List<LibrarySpell>>(json, spellListType)
