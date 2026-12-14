@@ -29,6 +29,8 @@ A auditoria estática do workflow #1487 terminou sem IDs repetidos. A deduplica�
 
 Manter D&D 5e 2014 e D&D 5.5e 2024 independentes. Não tratar nomes semelhantes como duplicatas quando a edição, publicação ou regra for diferente.
 
+Exceção de apresentação confirmada: Controlar Chamas/Control Flames tem a mesma ficha nas reimpressões EEPC e XGE. A interface apresenta uma única entrada e mantém as duas fontes na atribuição combinada. Isso não remove os registros de origem do catálogo nem autoriza consolidar outros pares antes de cotejo individual.
+
 ## 3. D&D Beyond Drops incorporadas à 5.5e
 
 As 15 magias abaixo foram adicionadas em `ddbDrops2026SpellBatch("5.5e")`:
