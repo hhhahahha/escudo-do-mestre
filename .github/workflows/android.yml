@@ -1890,6 +1890,30 @@ jobs:
             exit 1
           fi
           grep -Fq 'private val noteSpellCircleHeadingRegex = Regex(' "$MAIN" || { echo "::error::Regex dos cabeçalhos precisa ser pré-compilada"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/enhance-note-spell-search-v225.py.zlib.b64" || { echo "::error::Helper de busca de magias v2.25 ausente"; exit 1; }
+          grep -Fq 'enhance-note-spell-search-v225.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de busca v2.25 não integrado ao overlay"; exit 1; }
+          grep -Fq '"identificacao" to "identify"' "$SPELLS" || { echo "::error::Alias de Identificação para Identify ausente"; exit 1; }
+          grep -Fq '"identificar" to "identify"' "$SPELLS" || { echo "::error::Alias verbal Identificar para Identify ausente"; exit 1; }
+          grep -Fq 'fun noteSpellSearchAliases(spell: LibrarySpell): List<String>' "$SPELLS" || { echo "::error::Busca não reutiliza aliases completos da biblioteca"; exit 1; }
+          grep -Fq 'val names = noteSpellSearchAliases(spell)' "$MAIN" || { echo "::error::Índice não inclui nomes traduzidos da biblioteca"; exit 1; }
+          grep -Fq 'val names = noteSpellSearchAliases(pair.first)' "$MAIN" || { echo "::error::Ranking não compara aliases traduzidos"; exit 1; }
+          grep -Fq 'return candidates.firstOrNull()?.first ?: entries.firstOrNull()' "$MAIN" || { echo "::error::Busca aproximada ainda pode retornar zero sugestões com catálogo carregado"; exit 1; }
+          grep -Fq '?: noteSpellCatalogIndex.spellByNormalizedName.values.firstOrNull()' "$MAIN" || { echo "::error::Toque amarelo sem fallback para a primeira magia do catálogo"; exit 1; }
+          python3 - "$MAIN" <<'PYSPELLSEARCH'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("private fun findBestNoteSpellSuggestion(")
+          end = source.index("private fun normalizeNoteSpellName(", start)
+          body = source[start:end]
+          if "if (normalizedInput.length < 6) return null" in body:
+              raise SystemExit("A sugestão amarela não pode ser cancelada por comprimento mínimo.")
+          if "if (best.second < threshold) return null" in body or "nextDifferent" in body:
+              raise SystemExit("A sugestão amarela não pode ficar vazia por limite de confiança/empate.")
+          if "return candidates.firstOrNull()?.first ?: entries.firstOrNull()" not in body:
+              raise SystemExit("A busca precisa retornar uma única melhor sugestão sempre que o catálogo tiver entradas.")
+          print("Sugestão única garantida para marcações amarelas com catálogo carregado.")
+          PYSPELLSEARCH
           python3 - "$MAIN" <<'PYSPELLPERF'
           from pathlib import Path
           import sys
@@ -1936,12 +1960,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 125' "$GRADLE" || {
-            echo "::error::versionCode 125 nao encontrado."
+          grep -Fq 'versionCode = 126' "$GRADLE" || {
+            echo "::error::versionCode 126 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.24"' "$GRADLE" || {
-            echo "::error::versionName 2.24 nao encontrado."
+          grep -Fq 'versionName = "2.25"' "$GRADLE" || {
+            echo "::error::versionName 2.25 nao encontrado."
             exit 1
           }
 
@@ -2095,7 +2119,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.24 concluida."
+          echo "Auditoria EDM2.0 v2.25 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2150,18 +2174,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.24.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.25.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.24
+          name: EDM2.0-APK-v2.25
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.24
-          path: EDM2.0-PROJETO-FONTE-v2.24.zip
+          name: EDM2.0-PROJETO-FONTE-v2.25
+          path: EDM2.0-PROJETO-FONTE-v2.25.zip
           if-no-files-found: error
