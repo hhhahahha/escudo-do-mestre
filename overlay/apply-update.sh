@@ -405,6 +405,38 @@ exec(compile(payload, script_name, "exec"), namespace)
 PYSPELLSEARCH225
 
 
+# Reaplicar o reconhecimento após recriar o texto da nota e permitir até três sugestões ao tocar uma marcação amarela.
+python3 - "$OVERLAY_DIR/note-spell-suggestions-v226.patch.zlib.b64" "$PROJECT_DIR" <<'PYSPELLSUGGEST226'
+from pathlib import Path
+import base64
+import subprocess
+import sys
+import zlib
+
+patch_path = Path(sys.argv[1])
+project_dir = Path(sys.argv[2])
+main_path = project_dir / "app/src/main/java/br/com/escudodomestre/MainActivity.kt"
+required = (
+    "private fun findBestNoteSpellSuggestions(",
+    "fun refreshSpellRecognition(catalogIndex: NoteSpellCatalogIndex)",
+    "val candidates = mention.suggestions.ifEmpty",
+    "editor.refreshSpellRecognition(noteSpellCatalogIndex)",
+)
+source = main_path.read_text(encoding="utf-8")
+if not all(token in source for token in required):
+    patch_text = zlib.decompress(base64.b64decode(patch_path.read_text(encoding="ascii"))).decode("utf-8")
+    subprocess.run(
+        ["patch", "--batch", "--forward", "--fuzz=0", "-p1"],
+        input=patch_text,
+        text=True,
+        cwd=project_dir,
+        check=True,
+    )
+    source = main_path.read_text(encoding="utf-8")
+if not all(token in source for token in required):
+    raise SystemExit("Correção de reconhecimento/sugestões v2.26 incompleta.")
+PYSPELLSUGGEST226
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -422,7 +454,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25 2.26; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -433,9 +465,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 126' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 127' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 126/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.25"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "2.26"' "$GRADLE"; then
   sed -i -E 's/versionName = "[^"]+"/versionName = "2.25"/' "$GRADLE"
 fi

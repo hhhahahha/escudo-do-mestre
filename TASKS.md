@@ -1878,3 +1878,14 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Confirmar CI Android v2.21 no head atualizado: auditoria estática, compilação Gradle, assinatura, verificação e empacotamento.
 - [x] Conferir os artefatos `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`.
 - [ ] Testar a biblioteca atualizada e a pesquisa/filtros em dispositivo/emulador.
+
+
+## Correção do reconhecimento e seleção de magias — EDM2.0 v2.26
+
+- [x] Reaplicar a identificação e os sublinhados restantes após a inserção de caixinhas, invalidando spans/caches associados ao Editable anterior.
+- [x] Forçar a reindexação mesmo quando o novo texto é igual ao texto previamente reconhecido.
+- [x] Reindexar a nota quando o catálogo termina de carregar e ao mudar de página.
+- [x] Ao tocar em uma marcação amarela, mostrar até três candidatas ordenadas por semelhança e permitir selecionar uma delas.
+- [x] Preservar a confirmação explícita antes de substituir o nome original na nota.
+- [ ] Confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento da v2.26 na CI.
+- [ ] Testar em dispositivo/emulador a persistência dos sublinhados após criar múltiplas caixinhas e a escolha entre até três sugestões.

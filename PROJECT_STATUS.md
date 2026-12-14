@@ -849,3 +849,11 @@ A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Bran
 - A CI da v2.14 ainda precisa confirmar auditoria estática, compilação Android, assinatura, verificação e empacotamento. Não declarar APK pronto antes dessa execução.
 - Não há teste de instalação em dispositivo físico/emulador registrado nesta rodada.
 - A auditoria integral da biblioteca e dos suplementos/reimpressões permanece aberta.
+
+
+## Atualização — reconhecimento de magias e sugestões múltiplas (13 de dezembro de 2026)
+
+- O editor agora invalida e reaplica os spans de reconhecimento depois de recriar o texto ao inserir/atualizar caixinhas, evitando que as marcações das magias restantes desapareçam.
+- A indexação também é refeita quando o catálogo é carregado e ao trocar de página; a atualização forçada não depende de o texto final ter mudado.
+- Marcações amarelas passam a abrir uma lista de até três candidatas, ordenadas por semelhança, com edição, círculo e escola. A substituição continua condicionada à escolha e confirmação explícitas.
+- Versão candidata: EDM2.0 v2.26 / versionCode 127. A CI Android e o teste funcional em dispositivo/emulador ainda precisam validar esta rodada.

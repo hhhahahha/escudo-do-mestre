@@ -1,5 +1,13 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.26 — reconhecimento contínuo e até três sugestões de magia (13 de dezembro de 2026)
+
+- Reaplica o reconhecimento das magias quando o editor recria o texto após converter ou atualizar caixinhas, preservando os sublinhados das outras magias.
+- Invalida o cache dos spans anteriores mesmo quando o texto final é igual e repete a indexação quando o catálogo termina de carregar.
+- Ao tocar em uma marcação amarela, apresenta até três correspondências prováveis, ordenadas por semelhança e identificadas por edição/círculo/escola.
+- O usuário escolhe uma opção e confirma antes de substituir o texto da nota.
+- Candidata Android: versionCode 127 / versionName 2.26. CI e teste em dispositivo pendentes.
+
 ## EDM2.0 v2.25 — aliases completos e sugestão de magia sempre disponível (13 de dezembro de 2026)
 
 - A indexação das notas passa a consultar o mapa completo de aliases/traduções de SpellLibrary, além do título localizado e do nome inglês.

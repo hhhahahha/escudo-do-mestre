@@ -1858,13 +1858,21 @@ jobs:
           grep -Fq '"amarraressencia" to "tetheressence"' "$MAIN" || { echo "::error::Tradução alternativa de Amarrar Essência ausente"; exit 1; }
           grep -Fq '"dadivadapresteza" to "giftofalacrity"' "$MAIN" || { echo "::error::Tradução alternativa de Dádiva da Presteza ausente"; exit 1; }
           grep -Fq '"bolsonopulso" to "wristpocket"' "$MAIN" || { echo "::error::Tradução alternativa de Bolso no Pulso ausente"; exit 1; }
-          grep -Fq 'private fun findBestNoteSpellSuggestion(' "$MAIN" || { echo "::error::Busca da sugestão única mais provável ausente"; exit 1; }
+          grep -Fq 'private fun findBestNoteSpellSuggestions(' "$MAIN" || { echo "::error::Busca das três melhores sugestões ausente"; exit 1; }
+          grep -Fq '.take(limit)' "$MAIN" || { echo "::error::Limite de até três sugestões ausente"; exit 1; }
+          grep -Fq 'limit = 3' "$MAIN" || { echo "::error::Toque amarelo não solicita até três opções"; exit 1; }
+          grep -Fq 'suggestions = suggestions' "$MAIN" || { echo "::error::Lista de sugestões não chega ao diálogo"; exit 1; }
+          grep -Fq 'val candidates = mention.suggestions.ifEmpty' "$MAIN" || { echo "::error::Diálogo não recebe as candidatas da marcação amarela"; exit 1; }
+          grep -Fq 'selectedSuggestionId' "$MAIN" || { echo "::error::Seleção manual entre as candidatas está ausente"; exit 1; }
+          grep -Fq 'fun refreshSpellRecognition(catalogIndex: NoteSpellCatalogIndex)' "$MAIN" || { echo "::error::Atualização forçada dos sublinhados após recriar o editor ausente"; exit 1; }
+          grep -Fq 'LaunchedEffect(noteSpellCatalogIndex, activePageIndex)' "$MAIN" || { echo "::error::Reconhecimento não é reaplicado quando o catálogo termina de carregar"; exit 1; }
+          grep -Fq 'editor.refreshSpellRecognition(noteSpellCatalogIndex)' "$MAIN" || { echo "::error::Reconhecimento não é reaplicado após criar caixinhas"; exit 1; }
           grep -Fq 'val isCantripHeading' "$MAIN" || { echo "::error::Cabeçalho Truques não é reconhecido como lista de magias"; exit 1; }
           grep -Fq 'val isExactMatch: Boolean = spell != null' "$MAIN" || { echo "::error::Distinção entre correspondência exata e sugestão ausente"; exit 1; }
           grep -Fq 'acceptSuggestion: Boolean = false' "$MAIN" || { echo "::error::Confirmação explícita para aceitar sugestão amarela ausente"; exit 1; }
           grep -Fq 'if (tappedSpell != null)' "$MAIN" || { echo "::error::Toque em marcações amarelas não está ligado ao diálogo"; exit 1; }
-          grep -Fq '"Possível magia encontrada"' "$MAIN" || { echo "::error::Diálogo da melhor sugestão não está visível"; exit 1; }
-          grep -Fq '"Usar sugestão"' "$MAIN" || { echo "::error::Ação de aceitar sugestão amarela ausente"; exit 1; }
+          grep -Fq '"Possíveis magias encontradas"' "$MAIN" || { echo "::error::Diálogo com até três possibilidades não está visível"; exit 1; }
+          grep -Fq '"Usar esta magia"' "$MAIN" || { echo "::error::Ação de aceitar uma das sugestões amarelas ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/enhance-note-editor-performance-v224.py.zlib.b64" || { echo "::error::Helper de desempenho do editor v2.24 ausente"; exit 1; }
           grep -Fq 'enhance-note-editor-performance-v224.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Helper de desempenho não integrado ao overlay"; exit 1; }
           grep -Fq 'private val noteSpellRecognitionExecutor' "$MAIN" || { echo "::error::Executor de reconhecimento em segundo plano ausente"; exit 1; }
@@ -1897,22 +1905,22 @@ jobs:
           grep -Fq 'fun noteSpellSearchAliases(spell: LibrarySpell): List<String>' "$SPELLS" || { echo "::error::Busca não reutiliza aliases completos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(spell)' "$MAIN" || { echo "::error::Índice não inclui nomes traduzidos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(pair.first)' "$MAIN" || { echo "::error::Ranking não compara aliases traduzidos"; exit 1; }
-          grep -Fq 'return candidates.firstOrNull()?.first ?: entries.firstOrNull()' "$MAIN" || { echo "::error::Busca aproximada ainda pode retornar zero sugestões com catálogo carregado"; exit 1; }
-          grep -Fq '?: noteSpellCatalogIndex.spellByNormalizedName.values.firstOrNull()' "$MAIN" || { echo "::error::Toque amarelo sem fallback para a primeira magia do catálogo"; exit 1; }
+          grep -Fq 'return emptyList()' "$MAIN" || { echo "::error::A busca não trata catálogo vazio de forma segura"; exit 1; }
+          grep -Fq 'return listOf(it)' "$MAIN" || { echo "::error::Correspondência exata não tem prioridade"; exit 1; }
           python3 - "$MAIN" <<'PYSPELLSEARCH'
           from pathlib import Path
           import sys
           source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          start = source.index("private fun findBestNoteSpellSuggestion(")
+          start = source.index("private fun findBestNoteSpellSuggestions(")
           end = source.index("private fun normalizeNoteSpellName(", start)
           body = source[start:end]
-          if "if (normalizedInput.length < 6) return null" in body:
-              raise SystemExit("A sugestão amarela não pode ser cancelada por comprimento mínimo.")
-          if "if (best.second < threshold) return null" in body or "nextDifferent" in body:
-              raise SystemExit("A sugestão amarela não pode ficar vazia por limite de confiança/empate.")
-          if "return candidates.firstOrNull()?.first ?: entries.firstOrNull()" not in body:
-              raise SystemExit("A busca precisa retornar uma única melhor sugestão sempre que o catálogo tiver entradas.")
-          print("Sugestão única garantida para marcações amarelas com catálogo carregado.")
+          if "return emptyList()" not in body or "return listOf(it)" not in body:
+              raise SystemExit("A busca precisa tratar catálogo vazio e priorizar aliases exatos.")
+          if ".take(limit)" not in body or "limit: Int = 3" not in body:
+              raise SystemExit("A busca precisa limitar as opções às três melhores candidatas.")
+          if "threshold" in body or "nextDifferent" in body:
+              raise SystemExit("A busca não pode descartar todas as opções por limiar arbitrário.")
+          print("Até três sugestões ordenadas e correspondências exatas prioritárias validadas.")
           PYSPELLSEARCH
           python3 - "$MAIN" <<'PYSPELLPERF'
           from pathlib import Path
@@ -1921,16 +1929,29 @@ jobs:
           detect_start = source.index("private fun detectNoteSpellMentions(")
           detect_end = source.index("private val noteSpellRecognitionExecutor", detect_start)
           detector = source[detect_start:detect_end]
-          if "findBestNoteSpellSuggestion" in detector:
+          if "findBestNoteSpellSuggestions" in detector:
               raise SystemExit("Sugestões fuzzy não podem ser calculadas durante a abertura/indexação da nota.")
           touch_start = source.index("fun findSpellMentionAtTouch(")
           touch_end = source.index("fun startFloatingImageDrag(", touch_start)
-          if "findBestNoteSpellSuggestion" not in source[touch_start:touch_end]:
-              raise SystemExit("A sugestão única precisa ser calculada sob demanda no toque amarelo.")
+          if "findBestNoteSpellSuggestions" not in source[touch_start:touch_end] or "limit = 3" not in source[touch_start:touch_end]:
+              raise SystemExit("Até três sugestões precisam ser calculadas sob demanda no toque amarelo.")
           if "val noteSpellCatalogs = remember" in source:
               raise SystemExit("Os catálogos não podem ser construídos sincronamente durante a composição.")
           print("Caminho de abertura da nota sem busca fuzzy; sugestão sob demanda validada.")
           PYSPELLPERF
+          python3 - "$MAIN" <<'PYSPELLREFRESH'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          refresh_start = source.index("fun updatePageAndRefreshEditor(")
+          refresh_end = source.index("fun refreshEditorSpellMentions(", refresh_start)
+          refresh_body = source[refresh_start:refresh_end]
+          if "editor.refreshSpellRecognition(noteSpellCatalogIndex)" not in refresh_body:
+              raise SystemExit("A recriação de texto do editor deve invalidar e reaplicar os sublinhados.")
+          if "fun refreshSpellRecognition(catalogIndex: NoteSpellCatalogIndex)" not in source:
+              raise SystemExit("O editor não força reindexação ao recriar seu Editable.")
+          print("Sublinhados de magias reaplicados após recriar o conteúdo da nota.")
+          PYSPELLREFRESH
           grep -Fq 'NoteSpellUnderlineSpan(mention.isExactMatch)' "$MAIN" || { echo "::error::Cores azul/amarela não distinguem exato de sugestão"; exit 1; }
           grep -Fq 'it.spell != null && it.isExactMatch && it.start >= from' "$MAIN" || { echo "::error::Conversão em lote inclui apenas magias reconhecidas"; exit 1; }
 
@@ -1960,11 +1981,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 126' "$GRADLE" || {
+          grep -Fq 'versionCode = 127' "$GRADLE" || {
             echo "::error::versionCode 126 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.25"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.26"' "$GRADLE" || {
             echo "::error::versionName 2.25 nao encontrado."
             exit 1
           }

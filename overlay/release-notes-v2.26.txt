@@ -1,0 +1,9 @@
+# EDM2.0 v2.26 — reconhecimento contínuo e até três sugestões de magia
+
+- Corrige a perda dos sublinhados de magias restantes quando o editor recria o texto após inserir ou atualizar caixinhas.
+- Invalida spans e cache de reconhecimento antigos e reindexa o conteúdo, inclusive quando o texto final permanece igual.
+- Reaplica a identificação quando o catálogo de magias termina de carregar e ao trocar de página.
+- Ao tocar em uma marcação amarela, mostra até três magias prováveis ordenadas pela semelhança, com edição, círculo e escola para diferenciá-las.
+- A escolha da sugestão é manual e o texto original permanece intacto até a confirmação explícita.
+- Candidata Android: versionCode 127 / versionName 2.26.
+- CI Android, assinatura, empacotamento e teste funcional em dispositivo/emulador pendentes nesta etapa.
