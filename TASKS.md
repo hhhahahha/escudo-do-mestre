@@ -1,31 +1,55 @@
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
-**Branch de trabalho:** `fix/spell-recognition-v226`  
-**Pull request:** [#43 — reconhecimento e aliases de magias, v2.27](https://github.com/hhhahahha/escudo-do-mestre/pull/43), em revisão (draft).  
-**Versão candidata:** EDM2.0 v2.27 / versionCode 128.  
-**CI:** head anterior aprovado no workflow #1597; a nova correção da biblioteca aguarda CI própria.  
-**Teste em dispositivo/emulador:** pendente.
+**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
+**Branch de trabalho:** `audit/library-followups-2026-12-14`.  
+**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
+**CI:** workflow #1603 aprovou a v2.27; a CI da v2.28 ainda precisa rodar.  
+**Teste físico/emulador:** pendente.
 
-## Biblioteca — duplicata de Controlar Chamas
+## V2.28 — reconciliar a lista de Paladino 2014
 
-- [x] Rastrear a duplicata até às reimpressões EEPC/XGE geradas pelo catálogo.
-- [x] Consolidar a ficha apenas para Control Flames, que tem dados idênticos nas duas fontes.
-- [x] Preservar as duas atribuições de fonte na entrada unificada.
-- [x] Manter separadas as reimpressões com diferenças mecânicas ou de classes.
-- [x] Acrescentar uma verificação de regressão ao workflow Android.
-- [ ] Confirmar CI completa no novo head.
-- [ ] Testar Biblioteca de Magias e “Colecionar magia” no aparelho/emulador.
+- [x] Adicionar Auxílio (Aid) 2014, que faltava no catálogo atual.
+- [x] Preservar a ficha 2024 em ID independente.
+- [x] Adicionar o título original `Aid` como alias pesquisável de `Auxílio`.
+- [x] Registrar o efeito nos PV atuais e máximos, três alvos, duração e progressão de círculos.
+- [x] Proteger a ficha com assertions de CI.
+- [x] Documentar a auditoria de cobertura 53/53 no arquivo `PALADIN_2014_AUDIT.md`.
+- [ ] Executar CI completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
+- [ ] Testar busca por `Aid`/Auxílio e filtro Paladino 2014 em dispositivo/emulador.
+- [ ] Encerrar PR #33 como substituída após validar e integrar esta correção.
 
-## Pendências gerais da biblioteca
+## PRs e auditorias reconciliadas
 
-- [ ] Continuar a revisão editorial das magias e suplementos que ainda não foram cotejados individualmente.
-- [ ] Continuar a auditoria de variantes 2014/2024 e de publicações suplementares sem presumir que reimpressões têm regras idênticas.
-- [ ] Auditar e reconciliar as magias do crossover `D&D: World of Warcraft`.
-- [ ] Implementar a biblioteca oficial como pacote compacto opcional, baixável sob demanda, verificável por versão/hash, atualizável de forma atômica e disponível offline.
-- [ ] Separar os dados oficiais do Kotlin/APK e testar download, falha de rede, atualização e remoção sem apagar magias personalizadas.
-- [ ] Testar pesquisa, filtros, detalhes, rolagem e persistência das magias personalizadas nas duas edições.
-- [ ] Instalar e testar o APK em dispositivo físico ou emulador.
+- [x] Integrar PR #43 (v2.27); ela também inclui o trabalho da PR #41.
+- [x] Encerrar PR #41 como já integrada.
+- [x] Encerrar PR #40: regra de Localizar Animais ou Plantas 2014 e teste já estão na main.
+- [x] Encerrar PR #37: regras revisadas de 9º círculo 2014 já estão na main; não reintroduzir texto antigo do EEPC que foi corrigido por errata.
+- [x] Encerrar PR #29 como substituída; os dados presentes no catálogo atual já cobrem seu escopo e o ID alternativo de Rajada Prismática não deve virar segunda ficha.
+- [ ] Continuar a revisão mecânica das 69 magias de WoW. Os IDs já estão no catálogo, mas a PR #32 não é prova de revisão mecânica completa; continuar a comparação por fonte e manter separadas as regras que divergirem.
+
+## Separação da biblioteca oficial — próxima frente técnica
+
+- [ ] Definir esquema versionado do pacote e manifesto por edição.
+- [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
+- [ ] Implementar leitor e validação do manifesto, esquema, quantidade de registros, IDs únicos e SHA-256.
+- [ ] Implementar download sob demanda em segundo plano e armazenamento privado.
+- [ ] Substituir a versão ativa somente após download e validação completos, preservando a versão anterior em falha.
+- [ ] Permitir atualização e remoção do pacote oficial sem apagar magias personalizadas.
+- [ ] Manter consulta offline após download e fallback seguro enquanto o pacote não existir.
+- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção.
+- [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
+
+## Testes pendentes de produto
+
+- [ ] Testar Biblioteca de Magias e “Colecionar magia”, incluindo a duplicata Controlar Chamas.
+- [ ] Testar pesquisa em português/inglês, filtros por círculo e classe, detalhes e rolagem.
+- [ ] Testar persistência das magias personalizadas nas duas edições.
+- [ ] Instalar e testar o APK em aparelho físico ou emulador.
+
+## Regra de manutenção
+
+Marcar uma tarefa como concluída somente depois de validar o resultado. Não declarar a biblioteca completa enquanto houver fontes oficiais pendentes ou conteúdo não revisado.
 
 ## Busca completa de magias e sugestões garantidas — v2.25
 

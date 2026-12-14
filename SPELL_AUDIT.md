@@ -1,8 +1,8 @@
 # Auditoria da biblioteca de magias
 
-**Data da atualização mais recente:** 13 de dezembro de 2026  
-**Código auditado:** `overlay/SpellLibrary.kt`, branch `fix/quick-rolls-history-v220`.  
-**Versão candidata:** EDM2.0 v2.21 / versionCode 122.  
+**Data da atualização mais recente:** 14 de dezembro de 2026  
+**Código auditado:** `overlay/SpellLibrary.kt`, branch `audit/library-followups-2026-12-14`.  
+**Versão principal validada:** EDM2.0 v2.27 / versionCode 128, CI #1603 aprovada. **Candidata atual:** v2.28 / versionCode 129, CI pendente.  
 **CI:** workflow #1562 da v2.21 concluído com sucesso: auditoria estática, compilação Gradle, APK assinado, verificação da assinatura e empacotamento. Artefatos confirmados: `EDM2.0-APK-v2.21` e `EDM2.0-PROJETO-FONTE-v2.21`.  
 **Escopo:** auditoria individual de magias 2014, 2024 e suplementos, mantendo cada edição e publicação independente. As 43 reimpressões EEPC/XGE são cotejadas por publicação, não presumidas idênticas.
 
@@ -14,16 +14,16 @@ A verificação automatizada do workflow Android executa uma contagem de todos o
 
 | Prefixo do ID | Declarações |
 |---|---:|
-| 5e- | 361 |
+| 5e- | 362 |
 | 55- | 375 |
 | supp- | 300 |
-| **Total** | **1.036** |
+| **Total** | **1.037** |
 
-A auditoria encontrou **1.036 declarações e 1.036 IDs únicos**. Não há ID de magia declarado mais de uma vez no head atual. Magias personalizadas persistidas em armazenamento local não fazem parte desta contagem estática.
+A auditoria do catálogo v2.27 encontrou **1.036 declarações e 1.036 IDs únicos**. A candidata v2.28 acrescenta um único registro 2014: Auxílio (Aid), elevando o total estático esperado para **1.037 declarações e IDs únicos**, sujeito à CI desta candidata. Não há ID de magia declarado mais de uma vez no head atual. Magias personalizadas persistidas em armazenamento local não fazem parte desta contagem estática.
 
 ## 2. Duplicatas no código-fonte
 
-**Estado atual: nenhuma duplicata de ID encontrada.**
+**Estado principal v2.27: nenhuma duplicata de ID encontrada.** A v2.28 acrescenta `5e-auxilio`; a CI verificará a unicidade no novo head.
 
 A auditoria estática do workflow #1487 terminou sem IDs repetidos. A deduplicação em tempo de execução continua sendo mantida como proteção para entradas personalizadas/importadas, mas não há declarações redundantes no catálogo estático a remover nesta rodada.
 

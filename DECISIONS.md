@@ -25,6 +25,7 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - Preservar a entrada com os dados mecânicos mais completos. Não descartar alcance, componentes, duração, classes, descrição, área, dano/cura, teste, ataque, mecânicas ou efeitos em níveis superiores.
 - Preservar as magias adicionais e entradas personalizadas; não substituir o catálogo inteiro por uma lista menor.
 - Manter o armazenamento personalizado de cada edição independente.
+- A futura migração para pacotes oficiais não pode alterar nem limpar os armazenamentos `custom_spells_5e` e `custom_spells_55e`; a precedência da biblioteca oficial e a união com magias personalizadas devem ser explícitas.
 - Antes de adicionar uma magia, pesquisar primeiro no catálogo da edição, nos aliases e nas entradas personalizadas para evitar duplicação.
 
 ## Fontes, direitos e atribuição

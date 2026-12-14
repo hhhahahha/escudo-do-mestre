@@ -105,6 +105,7 @@ private fun normalizedSpellName(name: String): String =
         .replace(Regex("[^a-z0-9]"), "")
 
 private val spellIdentityAliases = mapOf(
+    "auxilio" to "aid",
     "boladefogoadiavel" to "delayedblastfireball",
     "boladefogoretardada" to "delayedblastfireball",
     "boladefogocontrolavel" to "delayedblastfireball",
@@ -937,6 +938,9 @@ private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
+    // Player's Handbook (2014).
+    "5e-auxilio" to ("Aid" to "Auxílio"),
+
     // Explorer's Guide to Wildemount — manter o título original pesquisável.
     "supp-egw-darkstar" to ("Dark Star" to "Estrela Negra"),
     "supp-egw-fortunesfavor" to ("Fortune's Favor" to "Favor da Fortuna"),
@@ -4628,6 +4632,15 @@ private fun paladin2014SpellBatch(edition: String): List<LibrarySpell> {
             "Você percebe a presença e a localização de criaturas sobrenaturais específicas e identifica lugares ou objetos consagrados ou profanados magicamente.",
             area = "Raio de 9 m centrado em você",
             mechanics = "Você sente aberrações, celestiais, elementais, feéricos, ínferos e mortos-vivos dentro da área, além de lugares ou objetos magicamente consagrados ou profanados. A detecção é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma fina folha de chumbo ou cerca de 90 cm de madeira ou terra."
+        ),
+        p(
+            "5e-auxilio", "Auxílio", 2, "Abjuração",
+            "1 ação", "9 m", "V, S, M (uma pequena tira de tecido branco)", "8 horas",
+            "Clérigo, Paladino",
+            "Sua magia fortalece até três criaturas, elevando seus pontos de vida atuais e máximos.",
+            damage = "Até três criaturas recebem +5 PV atuais e máximos.",
+            mechanics = "Escolha até três criaturas dentro do alcance. O máximo de pontos de vida e os pontos de vida atuais de cada alvo aumentam em 5 pela duração.",
+            higher = "Os pontos de vida atuais e máximos aumentam em 5 adicionais por nível do espaço acima do 2º."
         ),
         p(
             "5e-golpe-cauterizante", "Destruição Cauterizante", 1, "Evocação",
