@@ -93,6 +93,18 @@ O exportador:
 
 A exportação é feita no dispositivo e não publica arquivos automaticamente. **Não publique um pacote de livro comercial apenas porque ele aparece no catálogo ou no ZIP.** Confirme a licença e os direitos de redistribuição da fonte antes de enviar seus registros ao repositório. O gerador de pacotes continua exigindo uma entrada JSON já revisada e homogênea.
 
+### Relatórios de auditoria incluídos no ZIP
+
+Para cada edição, `audit.json` apresenta o resultado agregado. Cada fonte possui um arquivo `<slug>.audit.json` com a lista de achados daquela fonte, e o `index.json` aponta para esse relatório.
+
+- **ERRO:** campo obrigatório vazio, círculo fora de 0–9, ID repetido no catálogo da edição ou prefixo de ID incompatível com a edição.
+- **AVISO:** nomes normalizados repetidos dentro da mesma fonte, que podem indicar reimpressões, variantes ou duplicatas a revisar.
+- **APROVADO:** nenhuma ocorrência mecânica encontrada nas verificações implementadas.
+- **REVISAR:** não há erros mecânicos, mas existem avisos.
+- **REPROVADO:** existe ao menos um erro mecânico.
+
+O relatório é uma auditoria estrutural automatizada, não uma confirmação de fidelidade às regras oficiais, completude de um livro ou autorização de redistribuição. Os achados precisam ser revisados antes de gerar/publicar um pacote.
+
 ## Instalação e armazenamento local
 
 O aplicativo mantém um diretório e um ponteiro ativo para cada fonte:
