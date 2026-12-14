@@ -105,6 +105,7 @@ private fun normalizedSpellName(name: String): String =
         .replace(Regex("[^a-z0-9]"), "")
 
 private val spellIdentityAliases = mapOf(
+    "auxilio" to "aid",
     "boladefogoadiavel" to "delayedblastfireball",
     "boladefogoretardada" to "delayedblastfireball",
     "boladefogocontrolavel" to "delayedblastfireball",
