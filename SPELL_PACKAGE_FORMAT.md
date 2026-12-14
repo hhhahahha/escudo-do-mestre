@@ -1,6 +1,6 @@
 # Formato e ciclo de vida dos pacotes oficiais de magia
 
-**Estado:** especificação inicial implementada em `overlay/OfficialSpellPackage.kt`. Ainda não há pacotes oficiais publicados, manifesto hospedado ou controle de download na interface.
+**Estado:** leitor, instalador e controles da interface implementados em `overlay/OfficialSpellPackage.kt` e `overlay/SpellLibrary.kt`. Os pacotes e manifestos ainda não foram publicados.
 
 ## Objetivo
 
@@ -100,6 +100,15 @@ A leitura combina o catálogo oficial da edição com as magias personalizadas d
 
 Ao remover um pacote oficial, o aplicativo remove apenas os arquivos oficiais da edição e invalida o cache correspondente. O armazenamento personalizado permanece intacto.
 
+## Endereços dos manifestos
+
+A interface consulta estes endereços HTTPS, conforme a edição selecionada:
+
+- D&D 5.5e: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/manifest.json`
+- D&D 5e 2014: `https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/5e/manifest.json`
+
+Os arquivos ainda não existem na branch `main`. Até que o pacote compactado e o manifesto com tamanho/hash reais sejam publicados nesses caminhos, os botões de baixar e verificar atualização devem informar que o pacote não está disponível. O catálogo embutido continua funcionando normalmente.
+
 ## Estado de implementação
 
 <badge>Leitor e instalador em desenvolvimento</badge>
@@ -109,6 +118,9 @@ Implementado na branch `feat/official-spell-packages-2026-12-14`:
 - Modelo do manifesto e ponteiro local por edição.
 - Leitura offline e validação de GZIP/JSON, esquema, contagem, IDs e edição.
 - Download HTTPS em segundo plano com limites de tamanho e SHA-256.
+- Verificação de atualizações consultando somente o manifesto por edição.
+- Controles de interface para baixar/instalar, verificar atualizações e remover, com estados de operação e mensagens de indisponibilidade.
+- Confirmação de remoção, invalidação do catálogo atual e preservação do armazenamento personalizado.
 - Ativação atômica depois de validar o pacote completo.
 - Remoção limitada aos dados oficiais e invalidação do cache.
 - Fallback para o catálogo embutido quando ainda não há pacote válido.
@@ -117,7 +129,6 @@ Ainda pendente:
 
 - Exportador que produza o catálogo JSON/GZIP diretamente do catálogo auditado.
 - Publicação dos arquivos e manifestos em um endereço HTTPS estável.
-- Ações visíveis na interface para baixar, verificar atualização e remover.
 - Migração gradual do catálogo embutido, sem retirar o fallback antes de existir um pacote hospedado e validado.
 - Testes funcionais em aparelho/emulador, incluindo falha de rede, interrupção, hash incorreto, esquema desconhecido, atualização, remoção e preservação de magias personalizadas.
 
