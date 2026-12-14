@@ -16,21 +16,24 @@ from build_spell_package import build_package
 
 
 LEGACY_SOURCE_ALIASES = {
-    "SRD 5.2.1 (2024), resumo mecânico em português": "SRD 5.2.1",
+    "SRD 5.2.1 (2024), resumo mecânico em português",
+    "SRD 5.2.1, resumo mecânico em português",
 }
 
 
 def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) -> list[dict]:
-    """Normalize only the known display alias used by the already-published SRD package."""
+    """Normalize only known SRD display aliases, including explicit combined aliases."""
     normalized = []
     for record in records:
         if not isinstance(record, dict):
             normalized.append(record)
             continue
         updated = dict(record)
-        alias = updated.get("source")
-        if alias in LEGACY_SOURCE_ALIASES and LEGACY_SOURCE_ALIASES[alias] == canonical_source:
-            updated["source"] = canonical_source
+        source_label = updated.get("source")
+        if canonical_source == "SRD 5.2.1" and isinstance(source_label, str):
+            components = [part.strip() for part in source_label.split(";")]
+            if components and all(part in LEGACY_SOURCE_ALIASES for part in components):
+                updated["source"] = canonical_source
         normalized.append(updated)
     return normalized
 
