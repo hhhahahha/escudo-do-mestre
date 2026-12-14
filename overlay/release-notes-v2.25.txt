@@ -1,0 +1,11 @@
+EDM2.0 v2.25
+
+Busca de magias nas notas:
+- O índice de reconhecimento inclui todos os aliases PT-BR de spellIdentityAliases, além do nome localizado e do nome inglês.
+- “Identificação” e “Identificar” são aliases da identidade canônica Identify, corrigindo o item que aparecia sem reconhecimento nas notas.
+- Para qualquer linha amarela, quando o catálogo contém magias, a busca sempre retorna uma única melhor correspondência. Não há resultado vazio causado por limite mínimo de tamanho, limite arbitrário de pontuação ou empate entre candidatos.
+- A melhor sugestão é mostrada no diálogo e só substitui o texto após confirmação explícita.
+- A conversão em lote continua limitada às correspondências exatas.
+
+Versão Android candidata: versionCode 126 / versionName 2.25.
+CI pendente; teste funcional e visual em dispositivo físico/emulador pendente.
