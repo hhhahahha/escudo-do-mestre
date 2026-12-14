@@ -2,12 +2,12 @@
 
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**Pull requests:** PR #43 integrada; PRs #29, #37, #40 e #41 encerradas como substituídas. PR #33 ainda aberta em rascunho enquanto a correção de Auxílio 2014 é reconciliada; PR #32 permanece em rascunho para a auditoria mecânica de WoW.  
-**CI:** v2.27 validada no workflow #1603, com auditoria, build Android assinado, verificação e empacotamento. A CI da candidata v2.28 ainda está pendente.  
-**Teste em dispositivo:** pendente; não há aparelho/emulador Android ligado a esta sessão.
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de trabalho:** `feature/remote-spell-library-packages-2026-12-14`.  
+**Pull requests:** PR #44 integrada; PRs #29, #37, #40, #41 e #43 encerradas como integradas/substituídas. PR #32 permanece draft e, após retarget para `main`, apresenta conflito que precisa ser reconciliado antes da integração.  
+**CI:** v2.28 validada no workflow #1622, com auditoria, build Android assinado, verificação e empacotamento.  
+**Teste em dispositivo:** pendente; não há aparelho/emulador Android ligado a esta sessão.  
+**Pacotes da biblioteca:** infraestrutura inicial na branch de trabalho; CI e teste Android ainda pendentes.
 
 ## Estado integrado — EDM2.0 v2.27
 
@@ -38,9 +38,11 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 
 ## Separação da biblioteca oficial
 
-**Estado: arquitetura planejada; recurso de download ainda não implementado.**
+**Estado: infraestrutura inicial implementada na branch de trabalho; publicação e interface ainda pendentes.**
 
-A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
+O esquema 1 e o manifesto por edição estão documentados em [SPELL_LIBRARY_PACKAGE_FORMAT.md](SPELL_LIBRARY_PACKAGE_FORMAT.md). A branch adiciona exportador ZIP, leitura e validação por SHA-256/IDs/contagem, download HTTPS, armazenamento privado e troca atômica com rollback. A Biblioteca e “Colecionar magia” tentam carregar o pacote instalado e mantêm o catálogo embutido como fallback. Magias personalizadas permanecem no armazenamento próprio.
+
+Ainda não há pacote 5.5e publicado em Releases, URL de produção, botão/estado de download, integração com WorkManager, remoção pela interface nem testes de falha/rollback. A edição 2014 continua embutida.
 
 ## Observação sobre o histórico
 
