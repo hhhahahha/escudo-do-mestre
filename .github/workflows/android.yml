@@ -122,6 +122,8 @@ jobs:
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Fallback do catálogo embutido ausente"; exit 1; }
+          grep -Fq 'baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells' "$SPELLS" || { echo "::error::Biblioteca precisa preservar catálogo base e somar pacotes por fonte"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Seletor não combina pacotes por fonte com catálogo base"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/integrate-official-spell-packages-v229.py" || { echo "::error::Script de integração de pacotes oficiais ausente"; exit 1; }
           grep -Fq 'integrate-official-spell-packages-v229.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Script de integração de pacotes oficiais não está ligado ao build"; exit 1; }
           # Custom spells with the same name as official spells remain separate and selectable.

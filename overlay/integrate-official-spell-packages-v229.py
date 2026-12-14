@@ -37,14 +37,14 @@ if "var packagedCatalog by remember(edition)" not in source:
 old_library_list = '''val allSpells = remember(edition, customSpells.toList()) {
         deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)'''
 new_library_list = '''val allSpells = remember(edition, customSpells.toList(), packagedCatalog) {
-        deduplicateSpellEntries((packagedCatalog ?: baseSpellCatalog(edition)) + customSpells)'''
+        deduplicateSpellEntries(baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells)'''
 if old_library_list in source:
     source = source.replace(old_library_list, new_library_list, 1)
 elif new_library_list not in source:
     raise SystemExit("Library screen package state was not connected to allSpells.")
 
 old_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
-new_catalog_line = "deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)) + customSpells)"
+new_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + (OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)"
 if new_catalog_line not in source:
     if source.count(old_catalog_line) != 1:
         raise SystemExit(
@@ -55,8 +55,8 @@ if new_catalog_line not in source:
 
 if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
-if "packagedCatalog ?: baseSpellCatalog(edition)" not in source:
-    raise SystemExit("Embedded-catalog fallback missing from main library screen.")
+if "baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells" not in source:
+    raise SystemExit("The embedded catalog and independently installed source packages are not merged.")
 if new_catalog_line not in source:
     raise SystemExit("The collection picker does not read installed source packages.")
 if "private data class SpellCollectionCatalogCacheEntry" not in source:

@@ -101,7 +101,7 @@ filesDir/official_spell_packages/
       active.json
 ```
 
-A Biblioteca combina os catálogos dos pacotes válidos instalados na mesma edição. Se nenhum pacote externo estiver instalado, usa o catálogo incorporado como fallback. Magias personalizadas continuam nos armazenamentos locais `custom_spells_5e` e `custom_spells_55e`, sem serem gravadas nos pacotes oficiais.
+A Biblioteca sempre mantém o catálogo incorporado e soma a ele todos os pacotes válidos instalados da edição selecionada. Isso é necessário porque um pacote individual (como o SRD ou um suplemento) não necessariamente contém todas as magias da edição; instalar um pacote jamais pode fazer as outras magias desaparecerem. As fichas repetidas são reconciliadas pela deduplicação já existente. Magias personalizadas continuam nos armazenamentos locais `custom_spells_5e` e `custom_spells_55e`, sem serem gravadas nos pacotes oficiais.
 
 ## Atualização e remoção independentes
 
