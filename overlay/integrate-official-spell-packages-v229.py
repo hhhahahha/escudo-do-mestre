@@ -103,12 +103,12 @@ settings_screen_call = """    if (showOfficialSpellPackagesDialog) {
     }
 """
 if "OfficialSpellPackageSettingsDialog(" not in main_source:
-    main_function_end = "\\n}\\n\\n\\n@OptIn(ExperimentalFoundationApi::class)"
+    main_function_end = "\n}\n\n\n@OptIn(ExperimentalFoundationApi::class)"
     marker = main_function_end.replace("\\\\n", "\\n")
     position = main_source.rfind(marker)
     if position < 0:
         raise SystemExit("MainActivity composable end anchor not found for package settings dialog.")
-    main_source = main_source[:position] + "\\n" + settings_screen_call + main_source[position:]
+    main_source = main_source[:position] + "\n" + settings_screen_call + main_source[position:]
 
 if "var showOfficialSpellPackagesDialog by remember" not in main_source:
     raise SystemExit("Package settings dialog state was not added.")
