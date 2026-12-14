@@ -33,6 +33,11 @@ class LegacySourceAliasMigrationTests(unittest.TestCase):
         normalized = normalize_legacy_source_aliases(records, "SRD 5.2.1")
         self.assertEqual(normalized[0]["source"], "SRD 5.2.1")
 
+    def test_exact_basic_rules_source_alias_is_normalized(self) -> None:
+        records = [{"id": "55-stone-shape", "source": "Basic Rules 2024 / SRD 5.2.1"}]
+        normalized = normalize_legacy_source_aliases(records, "SRD 5.2.1")
+        self.assertEqual(normalized[0]["source"], "SRD 5.2.1")
+
     def test_unknown_source_is_not_silently_rewritten(self) -> None:
         records = [{"id": "other", "source": "Outro suplemento"}]
         normalized = normalize_legacy_source_aliases(records, "SRD 5.2.1")

@@ -18,6 +18,9 @@ from build_spell_package import build_package
 LEGACY_SRD_SOURCE_ALIAS = re.compile(
     r"SRD 5\.2\.1(?: \(2024\))?(?:, resumo(?: mecânico)? em português)?"
 )
+LEGACY_SRD_EXACT_ALIASES = {
+    "Basic Rules 2024 / SRD 5.2.1",
+}
 
 
 def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) -> list[dict]:
@@ -32,7 +35,9 @@ def normalize_legacy_source_aliases(records: list[dict], canonical_source: str) 
         if canonical_source == "SRD 5.2.1" and isinstance(source_label, str):
             components = [part.strip() for part in source_label.split(";")]
             if components and all(
-                LEGACY_SRD_SOURCE_ALIAS.fullmatch(part) for part in components
+                LEGACY_SRD_SOURCE_ALIAS.fullmatch(part)
+                or part in LEGACY_SRD_EXACT_ALIASES
+                for part in components
             ):
                 updated["source"] = canonical_source
         normalized.append(updated)
