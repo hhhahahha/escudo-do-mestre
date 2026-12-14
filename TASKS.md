@@ -1983,17 +1983,16 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 
 ## Exportação e auditoria real por livro/fonte — 14 de dezembro de 2026
 
-- [x] Executar o exportador Kotlin sobre o catálogo incorporado real de D&D 5e 2014 e D&D 5.5e 2024.
+- [x] Executar o exportador Kotlin sobre os catálogos incorporados reais de D&D 5e 2014 e D&D 5.5e 2024.
 - [x] Gerar ZIP com JSON independente por fonte, índices por edição e relatórios de auditoria por fonte/edição.
 - [x] Executar verificador Python independente e publicar relatório JSON/Markdown como artefato da CI.
-- [x] Identificar 1.230 registros em 60 fontes: 682 registros/37 fontes em 5.5e e 548 registros/23 fontes em 5e 2014.
-- [x] Classificar 55 fontes como estruturalmente aprovadas, uma para revisão e quatro reprovadas.
-- [ ] Corrigir a colisão do ID 55-mente-em-branco entre Mente em Branco e Limpar a Mente na edição 2024.
-- [ ] Corrigir a colisão do ID 5e-mente-em-branco entre Mente em Branco e Limpar a Mente na edição 2014.
-- [ ] Corrigir os três IDs com prefixo 55- que foram exportados dentro do SRD 5.1 (2014): Convocar Montaria, Animar Mortos e Animar Objetos.
-- [ ] Cotejar Convocar Montaria no SRD 5.1: as entradas 55-encontrar-montaria e 5e-encontrar-montaria devem ser comparadas antes de qualquer deduplicação.
-- [ ] Completar e conferir a mecânica de Sussurros Dissonantes no SRD 5.2.1.
-- [ ] Reexecutar a exportação e a auditoria independente após as correções; não marcar uma fonte como aprovada até que o novo relatório confirme o resultado.
+- [x] Corrigir a identidade do registro SRD de Limpar a Mente sem reutilizar o ID de Mente em Branco do PHB, nas duas edições.
+- [x] Mover Animar Objetos, Animar Mortos e Convocar Montaria do ramo de catálogo 2014 para o ramo 2024, mantendo as fichas 2014 existentes e independentes.
+- [x] Normalizar aliases das origens SRD 5.1 (2014) e SRD 5.2.1 (2024) no exportador e no auditor.
+- [x] Adicionar testes que exigem IDs do SRD na edição correta e proíbem prefixos 2014 no catálogo 2024 e vice-versa.
+- [x] Reexecutar a exportação real e auditoria independente na CI #31: 1.230 registros; 685 registros/685 IDs únicos em 5.5e; 545 registros/545 IDs únicos em 5e; zero erros estruturais e zero mistura de prefixos de edição.
+- [ ] Completar e conferir a mecânica de Sussurros Dissonantes no SRD 5.2.1; única revisão editorial independente pendente.
 - [ ] Manter a revisão mecânica individual das 69 magias de World of Warcraft em aberto; aprovação estrutural não equivale a aprovação editorial.
 - [ ] Conferir licença e direitos de distribuição de cada fonte antes de publicar pacotes externos.
-- Relatório detalhado: [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
+- [ ] Reexecutar auditoria depois da correção editorial de Sussurros Dissonantes.
+- Relatório atualizado: [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
