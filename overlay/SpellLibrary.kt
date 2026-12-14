@@ -6034,6 +6034,118 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
         }
     }
 
+
+data class AuditedSpellSourceExportSummary(
+    val edition: String,
+    val sourceCount: Int,
+    val recordCount: Int
+)
+
+private data class AuditedSpellSourceIndexEntry(
+    val source: String,
+    val sourceAliases: List<String>,
+    val file: String,
+    val recordCount: Int
+)
+
+private data class AuditedSpellSourceIndex(
+    val edition: String,
+    val schemaVersion: Int,
+    val recordCount: Int,
+    val sourceCount: Int,
+    val publicationNote: String,
+    val sources: List<AuditedSpellSourceIndexEntry>
+)
+
+private fun canonicalAuditedSpellSource(source: String): String =
+    source.trim()
+        .replace(
+            Regex(",\\s*resumo(?: mecânico)? em português$", RegexOption.IGNORE_CASE),
+            ""
+        )
+        .trim()
+
+private fun auditedSpellSourceSlug(source: String): String =
+    Normalizer.normalize(source, Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .lowercase()
+        .replace(Regex("[^a-z0-9]+"), "-")
+        .trim('-')
+        .take(64)
+        .trim('-')
+        .ifBlank { "fonte" }
+
+/**
+ * Writes one JSON array per audited book/source for both rulesets into a ZIP.
+ * It exports only the embedded audited catalog: custom and downloaded spells are excluded.
+ * The ZIP is user-generated locally; licensing must be reviewed before redistributing sources.
+ */
+fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSpellSourceExportSummary> {
+    val gson = Gson()
+    val summaries = mutableListOf<AuditedSpellSourceExportSummary>()
+    java.util.zip.ZipOutputStream(output).use { archive ->
+        listOf("5.5e", "5e").forEach { edition ->
+            val editionKey = if (edition == "5.5e") "55e" else "5e"
+            val sourceGroups = baseSpellCatalog(edition)
+                .filter { spell -> !spell.custom && spell.source.isNotBlank() }
+                .groupBy { spell -> canonicalAuditedSpellSource(spell.source) }
+                .filterKeys { source -> source.isNotBlank() }
+                .toSortedMap(String.CASE_INSENSITIVE_ORDER)
+
+            val usedFileNames = mutableSetOf<String>()
+            val indexEntries = sourceGroups.entries.map { (source, entries) ->
+                val baseSlug = auditedSpellSourceSlug(source)
+                var slug = baseSlug
+                var suffix = 2
+                while (!usedFileNames.add("$slug.json")) {
+                    slug = "$baseSlug-$suffix"
+                    suffix += 1
+                }
+                val relativeFile = "$slug.json"
+                val orderedSpells = entries
+                    .map { spell -> spell.copy(source = source) }
+                    .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+                val json = gson.toJson(orderedSpells).toByteArray(Charsets.UTF_8)
+                archive.putNextEntry(
+                    java.util.zip.ZipEntry("$editionKey/$relativeFile").apply { time = 0L }
+                )
+                archive.write(json)
+                archive.closeEntry()
+
+                AuditedSpellSourceIndexEntry(
+                    source = source,
+                    sourceAliases = entries.map { it.source.trim() }.distinct().sorted(),
+                    file = relativeFile,
+                    recordCount = orderedSpells.size
+                )
+            }
+
+            val recordCount = indexEntries.fold(0) { total, entry -> total + entry.recordCount }
+            val index = AuditedSpellSourceIndex(
+                edition = edition,
+                schemaVersion = 1,
+                recordCount = recordCount,
+                sourceCount = indexEntries.size,
+                publicationNote = "Exportação local. Revise a licença e os direitos de distribuição de cada fonte antes de publicar.",
+                sources = indexEntries
+            )
+            archive.putNextEntry(
+                java.util.zip.ZipEntry("$editionKey/index.json").apply { time = 0L }
+            )
+            archive.write(gson.toJson(index).toByteArray(Charsets.UTF_8))
+            archive.closeEntry()
+
+            summaries += AuditedSpellSourceExportSummary(
+                edition = edition,
+                sourceCount = indexEntries.size,
+                recordCount = recordCount
+            )
+        }
+        archive.finish()
+    }
+    return summaries
+}
+
 private fun starterSpells(edition: String): List<LibrarySpell> {
     val source = if (edition == "5.5e") "SRD 5.2.1, resumo em português" else "SRD 5.1, resumo em português"
     return if (edition == "5.5e") listOf(
