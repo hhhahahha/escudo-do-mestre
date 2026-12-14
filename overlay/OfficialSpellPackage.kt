@@ -39,6 +39,14 @@ data class OfficialSpellPackageInstallResult(
     val compressedBytes: Long
 )
 
+data class OfficialSpellPackageUpdateInfo(
+    val edition: String,
+    val installedVersion: String?,
+    val availableVersion: String,
+    val recordCount: Int,
+    val updateAvailable: Boolean
+)
+
 private data class ActiveOfficialSpellPackage(
     val edition: String,
     val version: String,
@@ -68,6 +76,41 @@ object OfficialSpellPackageStore {
     fun installedVersion(context: Context, edition: String): String? {
         requireSupportedEdition(edition)
         return runCatching { readActivePointer(context, edition)?.version }.getOrNull()
+    }
+
+    /**
+     * Stable manifest location for each independently published edition package.
+     * The files are not considered available until their manifests are published on main.
+     */
+    fun manifestUrl(edition: String): String {
+        requireSupportedEdition(edition)
+        val packageEdition = if (edition == "5.5e") "55e" else "5e"
+        return "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/$packageEdition/manifest.json"
+    }
+
+    /** Downloads and validates only the manifest, without downloading the catalog payload. */
+    suspend fun checkForUpdates(
+        context: Context,
+        edition: String,
+        manifestUrl: String = manifestUrl(edition)
+    ): OfficialSpellPackageUpdateInfo = withContext(Dispatchers.IO) {
+        requireSupportedEdition(edition)
+        requireHttpsUrl(manifestUrl)
+        val manifestBytes = downloadBytes(manifestUrl, MAX_MANIFEST_BYTES.toLong())
+        val manifest = gson.fromJson(
+            String(manifestBytes, Charsets.UTF_8),
+            OfficialSpellPackageManifest::class.java
+        ) ?: error("O servidor retornou um manifesto vazio.")
+        validateManifest(manifest, edition)
+
+        val installed = installedVersion(context, edition)
+        OfficialSpellPackageUpdateInfo(
+            edition = edition,
+            installedVersion = installed,
+            availableVersion = manifest.version,
+            recordCount = manifest.recordCount,
+            updateAvailable = installed != manifest.version
+        )
     }
 
     /**
