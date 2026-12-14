@@ -30,14 +30,15 @@
 
 ## Separação da biblioteca oficial — próxima frente técnica
 
-- [ ] Definir esquema versionado do pacote e manifesto por edição.
+- [x] Definir esquema versionado do pacote e manifesto por edição.
 - [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
-- [ ] Implementar leitor e validação do manifesto, esquema, quantidade de registros, IDs únicos e SHA-256.
-- [ ] Implementar download sob demanda em segundo plano e armazenamento privado.
-- [ ] Substituir a versão ativa somente após download e validação completos, preservando a versão anterior em falha.
-- [ ] Permitir atualização e remoção do pacote oficial sem apagar magias personalizadas.
-- [ ] Manter consulta offline após download e fallback seguro enquanto o pacote não existir.
-- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção.
+- [x] Implementar o leitor do pacote GZIP/JSON e validação de edição, esquema, quantidade de registros e IDs únicos.
+- [x] Implementar validação SHA-256 e limites de tamanho.
+- [x] Implementar instalador HTTPS em segundo plano e armazenamento privado.
+- [x] Ativar versão somente depois de validar pacote completo e gravar ponteiro por troca atômica.
+- [x] Manter fallback para o catálogo embutido e deixar o armazenamento personalizado independente.
+- [ ] Implementar exportador/release de pacotes, manifesto hospedado e ações de baixar/atualizar/remover na interface.
+- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção em dispositivo/emulador.
 - [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
 
 ## Testes pendentes de produto
