@@ -28,14 +28,13 @@
 - [x] Adicionar em Configurações um gerenciador de pacotes para as edições 5e e 5.5e, removendo o painel da tela da Biblioteca.
 - [x] Adicionar ação para baixar/instalar o pacote com validação integral antes da ativação.
 - [x] Adicionar verificação de manifesto e indicação de atualização disponível.
-- [x] Adicionar remoção com confirmação dentro de Configurações, preservando os dados personalizados.
-- [x] Adicionar remoção com confirmação, limpeza do cache e preservação das magias personalizadas.
+- [x] Adicionar remoção com confirmação dentro de Configurações, limpeza do cache e preservação dos dados personalizados.
 - [x] Executar operações de rede e leitura em segundo plano.
 - [x] Gerar e publicar o primeiro pacote independente D&D 5.5e, versão 1.0.0, com 338 registros do catálogo atual filtrados por SRD 5.2.1 e deduplicados.
 - [x] Publicar manifesto HTTPS, catálogo GZIP, SHA-256 e atribuição CC-BY-4.0 em `packages/spells/55e/` na `main`.
 - [ ] Testar instalação do pacote 5.5e pelo aplicativo v2.30, incluindo verificação do manifesto, integridade, uso offline e preservação das magias personalizadas.
 - [ ] Auditar a cobertura do pacote contra a lista integral do SRD 5.2.1; os 338 registros representam o conteúdo SRD presente no catálogo atual, não uma declaração de cobertura integral.
-- [ ] Executar CI completa da candidata v2.30.
+- [ ] Concluir a CI do head final da PR #48 após a publicação do pacote e o merge da `main`.
 - [ ] Testar falha de rede, pacote corrompido, rollback, atualização, remoção, modo offline e preservação de magias personalizadas em dispositivo.
 - [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
 
