@@ -15,12 +15,7 @@ PROGUARD_RULES = """# Keep Gson-backed spell/package models and persisted JSON f
 """
 
 
-def _find_block(source: str, name: str) -> tuple[int, int]:
-    match = re.search(r"\b" + re.escape(name) + r"\s*\{", source)
-    if not match:
-        raise ValueError(f"Bloco Gradle '{name}' não encontrado.")
-
-    opening = source.find("{", match.start())
+def _scan_brace_block(source: str, opening: int, name: str) -> tuple[int, int]:
     depth = 0
     quote: str | None = None
     triple = False
@@ -72,12 +67,43 @@ def _find_block(source: str, name: str) -> tuple[int, int]:
     raise ValueError(f"Bloco Gradle '{name}' não foi fechado.")
 
 
+def _find_block(source: str, name: str) -> tuple[int, int]:
+    if name == "release":
+        patterns = (
+            r"\brelease\s*\{",
+            r"\bgetByName\s*\(\s*['\"]release['\"]\s*\)\s*\{",
+            r"\bcreate\s*\(\s*['\"]release['\"]\s*\)\s*\{",
+            r"\bmaybeCreate\s*\(\s*['\"]release['\"]\s*\)\s*\{",
+        )
+    else:
+        patterns = (r"\b" + re.escape(name) + r"\s*\{",)
+
+    for pattern in patterns:
+        match = re.search(pattern, source)
+        if match:
+            opening = source.find("{", match.start(), match.end())
+            return _scan_brace_block(source, opening, name)
+
+    raise ValueError(
+        f"Bloco Gradle '{name}' não encontrado. Formatos aceitos: bloco direto, "
+        "getByName(\"release\") ou create(\"release\")."
+    )
+
+
 def enable_catalog_shrinking(gradle_path: Path) -> None:
     source = gradle_path.read_text(encoding="utf-8")
     opening, end = _find_block(source, "release")
     block = source[opening:end]
 
-    minify_pattern = re.compile(r"\b(?:isMinifyEnabled|minifyEnabled)\s*=\s*(?:true|false)\b")
+    line_start = source.rfind("\n", 0, opening) + 1
+    block_line = source[line_start:opening]
+    indent_match = re.match(r"[ \t]*", block_line)
+    block_indent = indent_match.group(0) if indent_match else ""
+    child_indent = block_indent + "    "
+
+    minify_pattern = re.compile(
+        r"\b(?:isMinifyEnabled|minifyEnabled)\s*=\s*(?:true|false)\b"
+    )
     if minify_pattern.search(block):
         block = minify_pattern.sub(
             lambda match: re.sub(r"(?:true|false)$", "true", match.group(0)),
@@ -85,16 +111,19 @@ def enable_catalog_shrinking(gradle_path: Path) -> None:
             count=1,
         )
     else:
-        indent_match = re.search(r"(?m)^(\s*)release\s*\{", source)
-        indent = (indent_match.group(1) if indent_match else "") + "        "
-        block = block[:-1] + f"\n{indent}isMinifyEnabled = true\n" + block[-1:]
+        closing = block.rfind("}")
+        block = (
+            block[:closing]
+            + f"\n{child_indent}isMinifyEnabled = true\n"
+            + block[closing:]
+        )
 
     if "proguard-rules.pro" not in block:
-        indent_match = re.search(r"(?m)^(\s*)release\s*\{", source)
-        indent = (indent_match.group(1) if indent_match else "") + "        "
-        block = block[:-1] + (
-            f'\n{indent}proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")\n'
-            + block[-1:]
+        closing = block.rfind("}")
+        block = (
+            block[:closing]
+            + f'\n{child_indent}proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")\n'
+            + block[closing:]
         )
 
     gradle_path.write_text(source[:opening] + block + source[end:], encoding="utf-8")
