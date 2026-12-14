@@ -98,6 +98,7 @@ jobs:
           grep -Fq 'Baixar pacote' "$SPELLS" || { echo "::error::Botão de baixar pacote ausente"; exit 1; }
           grep -Fq 'Verificar atualizações' "$SPELLS" || { echo "::error::Botão de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Remover pacote oficial' "$SPELLS" || { echo "::error::Botão de remover pacote ausente"; exit 1; }
+          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.30.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition)' "$SPELLS" || { echo "::error::Remoção oficial não está conectada ao gerenciador"; exit 1; }
@@ -2266,5 +2267,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: EDM2.0-PROJETO-FONTE-v2.30
-          path: EDM2.0-PROJETO-FONTE-v2.29.zip
+          path: EDM2.0-PROJETO-FONTE-v2.30.zip
           if-no-files-found: error
