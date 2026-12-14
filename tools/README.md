@@ -25,3 +25,20 @@ O índice existente é preservado e recebe apenas a entrada do pacote criado/atu
 Validações aplicadas: campos mínimos do modelo `LibrarySpell`, círculo 0–9, IDs não vazios e únicos, mesma fonte em todos os registros, ausência de magias personalizadas, separação dos prefixos de IDs 2014/2024 e limites de tamanho. O GZIP usa timestamp zero para gerar o mesmo hash quando a entrada não muda.
 
 Antes de gerar o pacote, exporte somente os registros da fonte escolhida e conclua sua revisão mecânica. Não coloque o catálogo inteiro da edição em um pacote de suplemento.
+
+## Exportação dos catálogos auditados no aplicativo
+
+Em **Configurações → Gerenciar pacotes de magias → Exportar JSONs por livro**, o aplicativo abre o seletor de arquivos do Android e grava um ZIP com os catálogos incorporados:
+
+```text
+55e/
+  index.json
+  <fonte>.json
+5e/
+  index.json
+  <fonte>.json
+```
+
+Cada arquivo `<fonte>.json` é um array JSON de objetos `LibrarySpell`, pronto para ser usado como entrada de `build_spell_package.py`. Os índices registram os nomes de fonte, aliases encontrados e a quantidade de registros. Os arquivos são ordenados de forma estável por círculo e nome.
+
+A exportação lê somente `baseSpellCatalog(edition)`: não inclui magias personalizadas nem pacotes externos instalados. O ZIP é criado localmente no dispositivo e não publica nada automaticamente. Antes de transformar uma exportação em pacote público, confirme a licença e os direitos de redistribuição daquela fonte; a presença de uma magia no catálogo do aplicativo não concede esses direitos.
