@@ -5,9 +5,9 @@
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
 **Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
 **PR ativa:** #48 — fundação de pacotes oficiais, em revisão.  
-**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
+**Versão candidata:** EDM2.0 v2.30 / versionCode 131.  
 **Pull requests:** PR #43 e #44 integradas; PR #45 encerrada como duplicata da #48; PR #32 permanece draft para revisão mecânica de WoW.  
-**CI:** v2.27 (#1603), v2.28 (#1620 e #1640) e implementação equivalente da v2.29 (#1639) aprovadas. CI #1652 aprovou o head de código da PR #48; CI do head documental atual em execução.  
+**CI:** v2.27 (#1603), v2.28 (#1620 e #1640) e implementação anterior v2.29 (#1639) aprovadas. A CI da candidata v2.30 ainda precisa validar a interface e o APK.  
 **Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
 ## Cobertura WoW — Fase 13
 
@@ -48,17 +48,17 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
 - Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
 
-## Separação da biblioteca oficial — EDM2.0 v2.29 / PR #48
+## Separação da biblioteca oficial — EDM2.0 v2.30 / PR #48
 
-**Estado: fundação técnica implementada; a biblioteca ainda não foi retirada do APK.**
+**Estado: controles implementados na interface; publicação dos pacotes e validação funcional ainda pendentes.**
 
-- Manifesto GZIP/JSON versionado por edição e verificação SHA-256.
-- Download HTTPS em segundo plano, validação de esquema, contagem, IDs únicos, origem oficial e limites de tamanho.
-- Ativação com `AtomicFile`; a versão anterior continua válida se a instalação falhar.
-- A Biblioteca e o seletor de coleção carregam o pacote oficial fora da thread principal e mantêm o catálogo embutido como fallback.
-- Os dados oficiais e as magias personalizadas permanecem separados.
-- Ainda faltam publicar o primeiro pacote 5.5e, hospedar manifesto/URL, adicionar controles de download/atualização/remoção e testar rede/offline/rollback em dispositivo.
-- A edição 2014 permanece embutida até estabilizar o primeiro pacote.
+- A Biblioteca exibe ações para baixar/instalar, verificar atualizações e remover o pacote oficial da edição selecionada.
+- A verificação consulta o manifesto por edição sem baixar o catálogo; a instalação só ativa o pacote depois de validar HTTPS, esquema, contagem, tamanho, IDs e SHA-256.
+- Download, leitura e remoção executam em segundo plano; a lista é atualizada após instalar ou remover.
+- A remoção exige confirmação, limpa o cache e apaga somente os dados oficiais. As magias personalizadas continuam no armazenamento separado.
+- O catálogo embutido segue como fallback. Os manifestos esperados são `packages/spells/55e/manifest.json` e `packages/spells/5e/manifest.json` na `main`, mas ainda não foram publicados; os botões de baixar/verificar informarão essa ausência até a publicação.
+- Próximos passos: gerar/publicar primeiro o pacote 5.5e, executar a CI v2.30 e testar download, atualização, rollback, remoção e uso offline em dispositivo/emulador.
+- A edição 2014 continua independente e não será misturada ao pacote 5.5e.
 
 ## Observação sobre o histórico
 
