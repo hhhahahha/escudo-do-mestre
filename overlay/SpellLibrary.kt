@@ -143,7 +143,7 @@ private val spellIdentityAliases = mapOf(
     "previsao" to "foresight",
     "imagemespelhada" to "mirrorimage",
     "voar" to "fly",
-    "prisao" to "imprisonment",
+    "prisao" to "aprisionamento",
     "respingosacidos" to "acidsplash",
     "bolhaacida" to "acidsplash",
     "borrifoacido" to "acidsplash",

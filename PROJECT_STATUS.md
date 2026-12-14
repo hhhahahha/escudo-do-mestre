@@ -866,3 +866,11 @@ A candidata v2.09 corrige a ficha 2024 de Espinho Mental, adiciona Mente em Bran
 - O índice do editor já reutiliza os aliases de `noteSpellSearchAliases`; com isso, as grafias usadas na nota passam a ser correspondências exatas para a mesma magia. Prisão Mental continua separada.
 - A CI v2.26 #1593 passou em auditoria, Gradle, assinatura, verificação e empacotamento. O teste funcional em dispositivo continua pendente.
 - Candidata atual: EDM2.0 v2.27 / versionCode 128. CI e teste no aparelho ainda pendentes.
+
+
+## Correção final do alias Prisão — 14 de dezembro de 2026
+
+- A captura do aparelho confirmou que “Previsão” já recebia o sublinhado, mas “Prisão” ainda não.
+- A causa foi identificada no algoritmo: `spellIdentityKey` compara a chave normalizada de `LibrarySpell.name`, não o slug inglês do registro. O título canônico é “Aprisionamento”, portanto o alias correto é `"prisao" to "aprisionamento"`.
+- Corrigido o destino do alias e adicionadas assertions para a função de identidade e para os registros canônicos 5e e 5.5e de Aprisionamento.
+- A validação da v2.27 precisa ser repetida no novo commit; testar no aparelho após instalar o APK resultante.

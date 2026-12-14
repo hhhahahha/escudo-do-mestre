@@ -2,6 +2,8 @@
 
 ## EDM2.0 v2.27 — aliases de nomes alternativos de magia (13 de dezembro de 2026)
 
+- Correção do alias “Prisão”: agora aponta para a identidade canônica normalizada “aprisionamento”, compatível com os registros 5e e 5.5e. O slug inglês “imprisonment” não correspondia à chave calculada a partir do título localizado.
+
 - Acrescenta “Imagem Espelhada” → “Reflexos” (Mirror Image), “Voar” → “Voo” (Fly), “Previsão” → “Sexto Sentido” (Foresight) e “Prisão” → “Aprisionamento” (Imprisonment).
 - As quatro formas passam a ser reconhecidas como aliases exatos no catálogo e nas notas, por meio do mapa central de identidade de magias.
 - “Prisão” permanece distinta de “Prisão Mental”.

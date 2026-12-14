@@ -1905,7 +1905,10 @@ jobs:
           grep -Fq '"imagemespelhada" to "mirrorimage"' "$SPELLS" || { echo "::error::Alias Imagem Espelhada para Mirror Image ausente"; exit 1; }
           grep -Fq '"voar" to "fly"' "$SPELLS" || { echo "::error::Alias Voar para Fly ausente"; exit 1; }
           grep -Fq '"previsao" to "foresight"' "$SPELLS" || { echo "::error::Alias Previsão para Foresight ausente"; exit 1; }
-          grep -Fq '"prisao" to "imprisonment"' "$SPELLS" || { echo "::error::Alias Prisão para Imprisonment ausente"; exit 1; }
+          grep -Fq '"prisao" to "aprisionamento"' "$SPELLS" || { echo "::error::Alias Prisão para Aprisionamento ausente"; exit 1; }
+          grep -Fq 'private fun spellIdentityKey(spell: LibrarySpell)' "$SPELLS" || { echo "::error::Chave de identidade canônica da magia ausente"; exit 1; }
+          grep -Fq '"5e-aprisionamento"' "$SPELLS" || { echo "::error::Registro canônico 5e de Aprisionamento ausente"; exit 1; }
+          grep -Fq '"55-aprisionamento"' "$SPELLS" || { echo "::error::Registro canônico 5.5e de Aprisionamento ausente"; exit 1; }
           grep -Fq 'fun noteSpellSearchAliases(spell: LibrarySpell): List<String>' "$SPELLS" || { echo "::error::Busca não reutiliza aliases completos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(spell)' "$MAIN" || { echo "::error::Índice não inclui nomes traduzidos da biblioteca"; exit 1; }
           grep -Fq 'val names = noteSpellSearchAliases(pair.first)' "$MAIN" || { echo "::error::Ranking não compara aliases traduzidos"; exit 1; }

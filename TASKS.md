@@ -1899,3 +1899,12 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [ ] Confirmar auditoria estática, compilação Gradle, assinatura, verificação e empacotamento da v2.27.
 - [ ] Testar em aparelho se Imagem Espelhada, Voar, Previsão e Prisão recebem a marcação depois de converter outras magias em caixinhas.
 - [ ] Testar se as marcações de todas as magias restantes reaparecem após cada conversão e se o toque mostra até três opções.
+
+
+## Ajuste pontual: Prisão sem sublinhado
+- [x] Reproduzir visualmente o problema pela captura enviada: Previsão já reconhecida; Prisão ainda sem marcação.
+- [x] Rastrear a chave de identidade: o editor compara o nome canônico normalizado, não o slug inglês.
+- [x] Corrigir `prisao` para `aprisionamento`.
+- [x] Acrescentar assertions para a função de identidade e registros canônicos 5e/5.5e.
+- [ ] Confirmar CI v2.27 após o novo commit e os artefatos correspondentes.
+- [ ] Instalar/testar no aparelho que “Prisão” recebe a marcação azul.

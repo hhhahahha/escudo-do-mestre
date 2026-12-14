@@ -7,3 +7,6 @@
 - Mantém a correção v2.26: reaplicação dos sublinhados após inserir caixinhas e até três sugestões ao tocar em marcações amarelas.
 - Candidata Android: versionCode 128 / versionName 2.27.
 - CI Android e teste funcional em dispositivo/emulador pendentes nesta etapa.
+
+
+Correção pontual do alias Prisão: o mapa de identidade agora aponta para `aprisionamento`, que é a forma normalizada do título canônico exibido nos registros 5e e 5.5e. A versão anterior apontava para o slug inglês `imprisonment`, mas a comparação usa o nome canônico normalizado da ficha. A CI verifica o alias e os dois registros canônicos.
