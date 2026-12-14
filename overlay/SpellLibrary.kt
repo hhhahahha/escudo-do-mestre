@@ -6086,11 +6086,15 @@ fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSp
     java.util.zip.ZipOutputStream(output).use { archive ->
         listOf("5.5e", "5e").forEach { edition ->
             val editionKey = if (edition == "5.5e") "55e" else "5e"
-            val sourceGroups = baseSpellCatalog(edition)
+            val embeddedSpells = baseSpellCatalog(edition)
+            check(embeddedSpells.none { spell -> !spell.custom && spell.source.isBlank() }) {
+                "D&D $edition contém magias auditadas sem identificação de fonte; corrija a auditoria antes de exportar."
+            }
+            val sourceGroups = embeddedSpells
                 .filter { spell -> !spell.custom && spell.source.isNotBlank() }
                 .groupBy { spell -> canonicalAuditedSpellSource(spell.source) }
                 .filterKeys { source -> source.isNotBlank() }
-                .toSortedMap(String.CASE_INSENSITIVE_ORDER)
+                .toSortedMap(compareBy<String> { source -> source.lowercase() }.thenBy { source -> source })
 
             val usedFileNames = mutableSetOf<String>()
             val indexEntries = sourceGroups.entries.map { (source, entries) ->
