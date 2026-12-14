@@ -4,6 +4,7 @@ PROJECT_DIR="$1"
 OVERLAY_DIR="$GITHUB_WORKSPACE/overlay"
 MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
 SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
+PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
 GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
@@ -15,6 +16,8 @@ rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+# O leitor/instalador de pacotes oficiais é compilado como parte do mesmo módulo Android.
+cp "$OVERLAY_DIR/OfficialSpellPackage.kt" "$PACKAGE_STORE"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
@@ -437,6 +440,9 @@ if not all(token in source for token in required):
     raise SystemExit("Correção de reconhecimento/sugestões v2.26 incompleta.")
 PYSPELLSUGGEST226
 
+# Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
+python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS"
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -454,7 +460,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25 2.26 2.27 2.28; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25 2.26 2.27 2.28 2.29; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -465,9 +471,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 129' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 129/' "$GRADLE"
+if ! grep -Fq 'versionCode = 130' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 130/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.28"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.28"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.29"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.29"/' "$GRADLE"
 fi

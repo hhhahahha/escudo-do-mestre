@@ -7,6 +7,16 @@
 - A matriz distingue comparação secundária de validação final contra o texto licenciado.
 - A auditoria das 69 magias continua aberta; a divergência de progressão de Eye Beam permanece sem alteração por falta de fonte primária.
 
+## EDM2.0 v2.29 — fundação para pacotes oficiais de biblioteca (14 de dezembro de 2026)
+
+- Adiciona `OfficialSpellPackageStore`, com leitura offline de catálogos oficiais em GZIP/JSON.
+- Define manifesto com edição, versão, versão de esquema, quantidade de registros, tamanho compactado, SHA-256 e URL HTTPS.
+- Valida tamanho, hash, esquema, contagem, IDs únicos, origem oficial e separação entre registros 2014 e 2024 antes de ativar um pacote.
+- Faz o download em segundo plano e ativa a nova versão somente depois da validação, gravando o ponteiro com `AtomicFile`.
+- Permite remover somente o pacote oficial da edição, mantendo as magias personalizadas nos armazenamentos existentes.
+- Mantém o catálogo embutido como fallback. Ainda não há pacotes publicados, manifesto hospedado nem controles de download/remoção na interface.
+- Candidata Android: versionCode 130 / versionName 2.29. CI e testes funcionais em dispositivo/emulador pendentes.
+
 ## EDM2.0 v2.28 — completar Auxílio na biblioteca 2014 (14 de dezembro de 2026)
 
 - Adiciona **Auxílio (Aid)** à lista de magias D&D 5e 2014, com até três alvos, aumento de 5 nos PV atuais e máximos e progressão de +5 por nível de espaço acima do 2º.

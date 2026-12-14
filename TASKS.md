@@ -2,10 +2,11 @@
 
 **Revisado em:** 14 de dezembro de 2026  
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
-**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
-**Frente arquitetural:** PR #45 (v2.29), draft; CI #1639 aprovada no commit validado, #1643 em execução no head atual.  
+**Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
+**PR:** #48 — pacotes oficiais de magia, em revisão.  
+**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
+**CI:** v2.28 aprovada no workflow #1640; implementação equivalente da v2.29 aprovada no #1639. CI #1652 da PR #48 aprovada; a CI do head documental atual está em execução.  
 **Teste físico/emulador:** pendente.
-
 ## WoW — Fase 13
 
 - [x] Comparar Nova Gélida (Frost Nova) com transcrição secundária e registrar os campos examinados.
@@ -16,15 +17,19 @@
 - [ ] Conferir as duas fichas com o texto licenciado da publicação.
 - [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
 
-## Pacotes oficiais — PR #45
+## Pacotes oficiais — PR #48 (EDM2.0 v2.29)
 
-- [x] Implementar leitor/instalador GZIP/JSON, manifesto por edição, validação HTTPS/SHA-256 e ativação atômica.
-- [x] Integrar a leitura em segundo plano à Biblioteca e preservar o carregador assíncrono do seletor.
-- [x] CI #1639 passou no commit validado; CI #1643 está em execução no head mais recente.
-- [ ] Confirmar CI completa no head atual da PR #45.
-- [ ] Gerar e publicar o primeiro pacote 5.5e e seu manifesto.
-- [ ] Acrescentar controles visíveis para baixar, atualizar e remover pacote.
-- [ ] Testar falha de rede, pacote corrompido, fallback offline e preservação de magias personalizadas em dispositivo.
+- [x] Definir manifesto versionado e formato GZIP/JSON por edição.
+- [x] Implementar leitor com validação de esquema, edição, contagem, IDs únicos e SHA-256.
+- [x] Implementar download HTTPS em segundo plano e armazenamento privado.
+- [x] Ativar nova versão somente após validação, usando `AtomicFile` para preservar o ponteiro anterior em falha.
+- [x] Integrar a Biblioteca e o seletor de coleção ao pacote, mantendo o catálogo embutido como fallback.
+- [x] Manter magias personalizadas separadas dos pacotes oficiais.
+- [x] CI #1652 passou no head de código; CI do head documental atual ainda está em execução.
+- [ ] Gerar e publicar o primeiro pacote 5.5e e o manifesto HTTPS.
+- [ ] Adicionar controles na interface para baixar, atualizar e remover pacotes.
+- [ ] Testar falha de rede, pacote corrompido, rollback, modo offline e preservação de magias personalizadas em dispositivo.
+- [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
 
@@ -56,18 +61,6 @@
 - [ ] Comparar Magecraft com *Exploring Eberron* e decidir se é reimpressão ou variante mecânica.
 - [ ] Obter e revisar as fichas de Gray Gaze e Orien Step antes de cadastrar.
 - [ ] Manter *Obojima: Tales from Yatamon* (20, 5.5e com conversão) separado de *Tales from the Tall Grass* (50, 2014).
-
-## Separação da biblioteca oficial — próxima frente técnica
-
-- [ ] Definir esquema versionado do pacote e manifesto por edição.
-- [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
-- [ ] Implementar leitor e validação do manifesto, esquema, quantidade de registros, IDs únicos e SHA-256.
-- [ ] Implementar download sob demanda em segundo plano e armazenamento privado.
-- [ ] Substituir a versão ativa somente após download e validação completos, preservando a versão anterior em falha.
-- [ ] Permitir atualização e remoção do pacote oficial sem apagar magias personalizadas.
-- [ ] Manter consulta offline após download e fallback seguro enquanto o pacote não existir.
-- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção.
-- [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
 
 ## Testes pendentes de produto
 

@@ -3,12 +3,12 @@
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
-**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
-**Frente arquitetural:** [PR #45 — pacotes oficiais de magia v2.29](https://github.com/hhhahahha/escudo-do-mestre/pull/45), draft; CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. O leitor/instalador está em revisão; ainda não há pacotes publicados ou UI de download.  
-**Pull requests:** PR #43 (v2.27) e PR #44 (v2.28) integradas. PR #33 encerrada como substituída; PR #29, #37, #40 e #41 encerradas como integradas/substituídas. PR #32 permanece draft para auditoria mecânica de WoW.  
-**CI:** v2.27 aprovada no workflow #1603; v2.28 aprovada no workflow #1620.  
+**Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
+**PR ativa:** #48 — fundação de pacotes oficiais, em revisão.  
+**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
+**Pull requests:** PR #43 e #44 integradas; PR #45 encerrada como duplicata da #48; PR #32 permanece draft para revisão mecânica de WoW.  
+**CI:** v2.27 (#1603), v2.28 (#1620 e #1640) e implementação equivalente da v2.29 (#1639) aprovadas. CI #1652 aprovou o head de código da PR #48; CI do head documental atual em execução.  
 **Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
-
 ## Cobertura WoW — Fase 13
 
 Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike) foram comparadas individualmente com transcrições secundárias. Os campos examinados já coincidem com o catálogo; não houve mudança de regra. A revisão e a conferência final contra o texto licenciado das 69 magias continuam abertas. A divergência de progressão de Eye Beam permanece sem decisão por falta de fonte primária.
@@ -29,7 +29,7 @@ A documentação da rodada está em [WOW_SPELL_AUDIT.md](WOW_SPELL_AUDIT.md).
 - O registro inclui nível 2, Abjuração, alcance de 9 m, duração de 8 horas, até três alvos, +5 PV atuais e máximos e +5 adicionais por nível de espaço acima do 2º.
 - A ficha usa o ID 2014 próprio e o alias em inglês `Aid`; a entrada 2024 permanece independente.
 - A classe Paladino para **Luz do Dia** já está no mapeamento efetivo da ficha 2014; não foi criada uma segunda ficha para essa magia nem para as destruições que já usam IDs canônicos.
-- A CI v2.28 verificará a declaração, classes, alias, efeito e progressão de Auxílio. Ainda não foi executada para este head.
+- A CI #1620 aprovou a declaração, classes, alias, efeito e progressão de Auxílio.
 
 A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALADIN_2014_AUDIT.md).
 
@@ -48,11 +48,17 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
 - Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
 
-## Separação da biblioteca oficial
+## Separação da biblioteca oficial — EDM2.0 v2.29 / PR #48
 
-**Estado:** leitor/instalador de pacotes em revisão na PR #45 (v2.29); CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. Ainda não há pacotes 5.5e/2014 publicados, manifesto hospedado ou controles de download/remoção na interface. O catálogo embutido continua como fallback e as magias personalizadas permanecem separadas.
+**Estado: fundação técnica implementada; a biblioteca ainda não foi retirada do APK.**
 
-A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
+- Manifesto GZIP/JSON versionado por edição e verificação SHA-256.
+- Download HTTPS em segundo plano, validação de esquema, contagem, IDs únicos, origem oficial e limites de tamanho.
+- Ativação com `AtomicFile`; a versão anterior continua válida se a instalação falhar.
+- A Biblioteca e o seletor de coleção carregam o pacote oficial fora da thread principal e mantêm o catálogo embutido como fallback.
+- Os dados oficiais e as magias personalizadas permanecem separados.
+- Ainda faltam publicar o primeiro pacote 5.5e, hospedar manifesto/URL, adicionar controles de download/atualização/remoção e testar rede/offline/rollback em dispositivo.
+- A edição 2014 permanece embutida até estabilizar o primeiro pacote.
 
 ## Observação sobre o histórico
 

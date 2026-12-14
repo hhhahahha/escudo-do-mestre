@@ -6,7 +6,7 @@ on:
   pull_request:
     branches: [main, fix/spell-library-content-audit-2026-12-09, validation/supplement-audit-current-2026-12-09]
   push:
-    branches: [main, 'integration/**', 'validation/**', 'audit/**']
+    branches: [main, 'integration/**', 'validation/**', 'audit/**', 'feat/**']
 
 jobs:
   build:
@@ -37,6 +37,7 @@ jobs:
 
           # Aplica a atualização modular das bibliotecas de magia.
           bash "$GITHUB_WORKSPACE/overlay/apply-update.sh" "$PROJECT_DIR"
+          echo "Checkpoint: overlay update script completed."
 
           required_files=(
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
@@ -82,11 +83,27 @@ jobs:
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
+          PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
 
+          test -s "$PACKAGE_STORE" || { echo "::error::Leitor de pacote oficial não foi aplicado"; exit 1; }
+          grep -Fq 'object OfficialSpellPackageStore' "$PACKAGE_STORE" || { echo "::error::Gerenciador de pacotes oficiais ausente"; exit 1; }
+          grep -Fq 'suspend fun downloadAndInstall' "$PACKAGE_STORE" || { echo "::error::Download assíncrono de pacote oficial ausente"; exit 1; }
+          grep -Fq 'AtomicFile' "$PACKAGE_STORE" || { echo "::error::Troca atômica de pacote oficial ausente"; exit 1; }
+          grep -Fq 'MessageDigest.getInstance("SHA-256")' "$PACKAGE_STORE" || { echo "::error::Validação SHA-256 do pacote ausente"; exit 1; }
+          grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Catálogo não prefere o pacote oficial instalado"; exit 1; }
+          grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
+          grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
+          grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
+          grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
+          grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
+          echo "Checkpoint: package-store assertions passed."
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
-          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS"
+          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Fallback do catálogo embutido ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/integrate-official-spell-packages-v229.py" || { echo "::error::Script de integração de pacotes oficiais ausente"; exit 1; }
+          grep -Fq 'integrate-official-spell-packages-v229.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Script de integração de pacotes oficiais não está ligado ao build"; exit 1; }
           # Custom spells with the same name as official spells remain separate and selectable.
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
@@ -2012,11 +2029,11 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 129' "$GRADLE" || {
+          grep -Fq 'versionCode = 130' "$GRADLE" || {
             echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.28"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.29"' "$GRADLE" || {
             echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
@@ -2171,7 +2188,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.28 concluida."
+          echo "Auditoria EDM2.0 v2.29 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2226,18 +2243,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.28.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.29.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.28
+          name: EDM2.0-APK-v2.29
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.28
-          path: EDM2.0-PROJETO-FONTE-v2.28.zip
+          name: EDM2.0-PROJETO-FONTE-v2.29
+          path: EDM2.0-PROJETO-FONTE-v2.29.zip
           if-no-files-found: error
