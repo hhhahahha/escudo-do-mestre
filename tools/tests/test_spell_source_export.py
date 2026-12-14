@@ -21,7 +21,8 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
     def test_exports_both_editions_from_embedded_audited_catalog(self) -> None:
         self.assertIn('listOf("5.5e", "5e").forEach { edition ->', self.library)
         self.assertIn("baseSpellCatalog(edition)", self.library)
-        self.assertIn("!spell.custom && spell.source.isNotBlank()", self.library)
+        self.assertIn('baseSpellCatalog(edition).filter { spell -> !spell.custom }', self.library)
+        self.assertIn("spell.source.isBlank()", self.library)
 
     def test_groups_by_canonical_source_and_preserves_source_aliases(self) -> None:
         self.assertIn(
