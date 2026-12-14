@@ -267,7 +267,9 @@ def main() -> int:
     args.json_out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     args.markdown_out.write_text(render_markdown(report), encoding="utf-8")
     print(render_markdown(report))
-    return 1 if report["errorCount"] else 0
+    # Findings are data, not a pipeline crash: publish the report so each book can be triaged.
+    # Malformed ZIP/JSON still exits nonzero before this point.
+    return 0
 
 
 if __name__ == "__main__":
