@@ -103,7 +103,7 @@ def audit_archive(path):
     return report
 
 def render_markdown(r):
-    lines=["# Auditoria de exportação real dos catálogos","",f"**Status:** {r['status']} | **Magias:** {r['recordCount']} | **Fontes:** {r['sourceCount']} | **Erros:** {r['errorCount']} | **Alertas:** {r['warningCount']}","",f"**Nomes nas duas edições:** {r['crossEditionNameMatches']} (mantidos separados).","","> A auditoria estrutural não certifica cobertura integral nem concede direitos de redistribuição.",""]
+    lines=["# Auditoria de exportação real dos catálogos","",f"**Status:** {r['status']} | **Magias:** {r['recordCount']} | **Fontes:** {r['sourceCount']} | **Erros:** {r['errorCount']} | **Alertas:** {r['warningCount']}","",f"**Nomes nas duas edições:** {r['crossEditionNameMatches']} (mantidos separados).","","> A auditoria estrutural não certifica cobertura integral nem concede direitos de redistribuição. A licença de cada fonte precisa ser revisada separadamente.",""]
     for e in r["editions"]:
         lines += [f"## D&D {e['edition']}","",f"{e['recordCount']} magias em {e['sourceCount']} fontes; {e['uniqueIdCount']} IDs únicos.","","| Fonte/livro | Magias | IDs | Estado | Alertas |","|---|---:|---:|---|---:|"]
         lines += [f"| {s['source']} | {s['recordCount']} | {s['uniqueIdCount']} | {s['status']} | {s['warningCount']} |" for s in e["sources"]]
