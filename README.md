@@ -22,4 +22,4 @@ A fonte de continuidade das bibliotecas de magias está em overlay/SpellLibrary.
 
 ## Versão documentada
 
-EDM2.0 v2.27 — versionCode 128 (candidata na PR #43; reconhecimento, aliases e correção do catálogo em validação).
+EDM2.0 v2.28 — versionCode 129 (candidata na auditoria da lista de Paladino 2014; inclui Auxílio/Aid).
