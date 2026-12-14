@@ -85,6 +85,14 @@ class AuditedSpellSourceExportTest {
                 assertTrue("Magias 2024 ausentes do SRD 5.2.1", srdIds.containsAll(
                     setOf("55-animar-objetos", "55-animar-mortos", "55-encontrar-montaria", "55-srd-limpar-a-mente")
                 ))
+                val srdSource = sources.first { it.asJsonObject.get("source").asString == "SRD 5.2.1 (2024)" }.asJsonObject
+                val srdRecords = jsonArray(files, "$folder/${srdSource.get("file").asString}")
+                val dissonant = srdRecords.first { it.asJsonObject.get("id").asString == "55-sussurros" }.asJsonObject
+                assertEquals("3d6 de dano psíquico; metade em sucesso", dissonant.get("damageOrHealing").asString)
+                assertTrue(dissonant.get("savingThrow").asString.contains("Reação"))
+                assertTrue(dissonant.get("mechanics").asString.contains("que você possa ver"))
+                assertTrue(dissonant.get("mechanics").asString.contains("metade do dano"))
+                assertEquals("+1d6 de dano por nível do espaço acima do 1º.", dissonant.get("higherLevels").asString)
                 assertTrue("Mente em Branco do PHB 2024 perdeu seu ID",
                     idsBySource["Player's Handbook (2024), p. 259"].orEmpty().contains("55-mente-em-branco"))
                 assertFalse("ID 2014 misturado no catálogo 5.5e", allIds.any { it.startsWith("5e-") })
