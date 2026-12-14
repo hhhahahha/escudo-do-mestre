@@ -42,45 +42,15 @@ if old_library_list in source:
 elif new_library_list not in source:
     raise SystemExit("Library screen package state was not connected to allSpells.")
 
-# The note-box picker also loads its selected edition asynchronously. Its sync
-# catalog loader is called only inside Dispatchers.IO.
-old_picker = '    val spells = remember(context, edition) { loadSpellCollectionCatalog(context, edition) }'
-new_picker = '''    var spells by remember(context, edition) { mutableStateOf<List<LibrarySpell>>(emptyList()) }
-    var catalogLoading by remember(context, edition) { mutableStateOf(true) }
-    LaunchedEffect(context, edition) {
-        catalogLoading = true
-        try {
-            spells = withContext(Dispatchers.IO) {
-                loadSpellCollectionCatalog(context, edition)
-            }
-        } finally {
-            catalogLoading = false
-        }
-    }'''
-if old_picker in source:
-    source = source.replace(old_picker, new_picker, 1)
-elif new_picker not in source:
-    raise SystemExit("Unique picker catalog state anchor not found.")
-
-picker_start = source.find("fun SpellCollectionPickerDialog(")
-empty_index = source.find("if (filteredSpells.isEmpty()) {", picker_start)
-loading_block = '''if (catalogLoading) {
-                    Box(Modifier.fillMaxWidth().weight(1f), contentAlignment = Alignment.Center) {
-                        Text("Carregando biblioteca...", color = SpellMuted, fontSize = 12.sp)
-                    }
-                } else if (filteredSpells.isEmpty()) {'''
-if picker_start < 0 or empty_index < 0:
-    raise SystemExit("Picker empty-state block not found.")
-if source[empty_index:empty_index + len(loading_block)] != loading_block:
-    source = source[:empty_index] + loading_block + source[empty_index + len("if (filteredSpells.isEmpty()) {"):]
-
-# The picker loader runs on Dispatchers.IO and may synchronously read the local package.
+# The v2.24 editor optimization already calls loadSpellCollectionCatalog on
+# Dispatchers.Default. Keep that background loader and make its catalog source
+# package-aware instead of replacing the optimized picker state.
 old_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
 new_catalog_line = "deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: baseSpellCatalog(edition)) + customSpells)"
 if new_catalog_line not in source:
     if source.count(old_catalog_line) != 1:
         raise SystemExit(
-            "Expected one remaining synchronous picker catalog expression; "
+            "Expected one remaining picker catalog expression after the library screen update; "
             f"found {source.count(old_catalog_line)}."
         )
     source = source.replace(old_catalog_line, new_catalog_line, 1)
@@ -89,9 +59,9 @@ if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
 if "packagedCatalog ?: baseSpellCatalog(edition)" not in source:
     raise SystemExit("Embedded-catalog fallback missing from main library screen.")
-if "withContext(Dispatchers.IO) {\n                loadSpellCollectionCatalog(context, edition)" not in source:
-    raise SystemExit("Picker still loads the official catalog synchronously.")
-if "if (catalogLoading)" not in source:
-    raise SystemExit("Picker loading state is missing.")
+if new_catalog_line not in source:
+    raise SystemExit("The collection picker does not read the verified official package.")
+if "loadSpellCollectionCatalog(context, edition)" not in source:
+    raise SystemExit("The collection picker no longer uses the background catalog loader.")
 path.write_text(source, encoding="utf-8")
 print("Pacotes oficiais integrados às duas telas com carregamento fora da thread principal e fallback embutido.")
