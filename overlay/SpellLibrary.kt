@@ -6038,14 +6038,49 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
 data class AuditedSpellSourceExportSummary(
     val edition: String,
     val sourceCount: Int,
-    val recordCount: Int
+    val recordCount: Int,
+    val errorCount: Int,
+    val warningCount: Int
+)
+
+private data class AuditedSpellSourceAuditIssue(
+    val severity: String,
+    val code: String,
+    val spellId: String,
+    val spellName: String,
+    val message: String
+)
+
+private data class AuditedSpellSourceAuditReport(
+    val edition: String,
+    val source: String,
+    val checkedRecords: Int,
+    val errorCount: Int,
+    val warningCount: Int,
+    val status: String,
+    val issues: List<AuditedSpellSourceAuditIssue>
+)
+
+private data class AuditedSpellEditionAuditReport(
+    val edition: String,
+    val schemaVersion: Int,
+    val checkedRecords: Int,
+    val sourceCount: Int,
+    val errorCount: Int,
+    val warningCount: Int,
+    val status: String,
+    val sources: List<AuditedSpellSourceAuditReport>
 )
 
 private data class AuditedSpellSourceIndexEntry(
     val source: String,
     val sourceAliases: List<String>,
     val file: String,
-    val recordCount: Int
+    val recordCount: Int,
+    val auditFile: String,
+    val auditStatus: String,
+    val errorCount: Int,
+    val warningCount: Int
 )
 
 private data class AuditedSpellSourceIndex(
@@ -6053,6 +6088,9 @@ private data class AuditedSpellSourceIndex(
     val schemaVersion: Int,
     val recordCount: Int,
     val sourceCount: Int,
+    val auditStatus: String,
+    val errorCount: Int,
+    val warningCount: Int,
     val publicationNote: String,
     val sources: List<AuditedSpellSourceIndexEntry>
 )
@@ -6075,10 +6113,88 @@ private fun auditedSpellSourceSlug(source: String): String =
         .trim('-')
         .ifBlank { "fonte" }
 
+private fun auditAuditedSpellSource(
+    edition: String,
+    source: String,
+    spells: List<LibrarySpell>,
+    duplicateIds: Set<String>
+): AuditedSpellSourceAuditReport {
+    val issues = mutableListOf<AuditedSpellSourceAuditIssue>()
+    fun issue(
+        severity: String,
+        code: String,
+        spell: LibrarySpell,
+        message: String
+    ) {
+        issues += AuditedSpellSourceAuditIssue(
+            severity = severity,
+            code = code,
+            spellId = spell.id,
+            spellName = spell.name,
+            message = message
+        )
+    }
+
+    spells.forEach { spell ->
+        val required = listOf(
+            "id" to spell.id,
+            "name" to spell.name,
+            "school" to spell.school,
+            "castingTime" to spell.castingTime,
+            "range" to spell.range,
+            "components" to spell.components,
+            "duration" to spell.duration,
+            "classes" to spell.classes,
+            "description" to spell.description,
+            "source" to spell.source
+        )
+        required.filter { (_, value) -> value.isBlank() }.forEach { (field, _) ->
+            issue("ERROR", "missing-$field", spell, "Campo obrigatório '$field' está vazio.")
+        }
+        if (spell.level !in 0..9) {
+            issue("ERROR", "invalid-level", spell, "Círculo fora do intervalo permitido de 0 a 9.")
+        }
+        if (spell.id in duplicateIds) {
+            issue("ERROR", "duplicate-id", spell, "ID repetido dentro do catálogo desta edição.")
+        }
+        val foreignPrefix = if (edition == "5.5e") {
+            spell.id.startsWith("5e-")
+        } else {
+            spell.id.startsWith("55-")
+        }
+        if (foreignPrefix) {
+            issue("ERROR", "edition-id-mismatch", spell, "Prefixo do ID indica outra edição.")
+        }
+    }
+
+    spells.groupBy { normalizedSpellName(it.name) }
+        .filter { (normalized, entries) -> normalized.isNotBlank() && entries.size > 1 }
+        .values.flatten()
+        .forEach { spell ->
+            issue(
+                "WARNING",
+                "duplicate-name-in-source",
+                spell,
+                "Há mais de uma entrada com o mesmo nome normalizado nesta fonte; confira reimpressões e variantes."
+            )
+        }
+
+    val errors = issues.count { it.severity == "ERROR" }
+    val warnings = issues.count { it.severity == "WARNING" }
+    return AuditedSpellSourceAuditReport(
+        edition = edition,
+        source = source,
+        checkedRecords = spells.size,
+        errorCount = errors,
+        warningCount = warnings,
+        status = if (errors > 0) "REPROVADO" else if (warnings > 0) "REVISAR" else "APROVADO",
+        issues = issues
+    )
+}
+
 /**
- * Writes one JSON array per audited book/source for both rulesets into a ZIP.
- * It exports only the embedded audited catalog: custom and downloaded spells are excluded.
- * The ZIP is user-generated locally; licensing must be reviewed before redistributing sources.
+ * Exports one JSON array per audited source for both rulesets and includes
+ * machine-readable audit reports. Audit findings are never silently discarded.
  */
 fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSpellSourceExportSummary> {
     val gson = Gson()
@@ -6086,17 +6202,19 @@ fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSp
     java.util.zip.ZipOutputStream(output).use { archive ->
         listOf("5.5e", "5e").forEach { edition ->
             val editionKey = if (edition == "5.5e") "55e" else "5e"
-            val embeddedSpells = baseSpellCatalog(edition)
-            check(embeddedSpells.none { spell -> !spell.custom && spell.source.isBlank() }) {
+            val embeddedSpells = baseSpellCatalog(edition).filter { spell -> !spell.custom }
+            check(embeddedSpells.none { spell -> spell.source.isBlank() }) {
                 "D&D $edition contém magias auditadas sem identificação de fonte; corrija a auditoria antes de exportar."
             }
             val sourceGroups = embeddedSpells
-                .filter { spell -> !spell.custom && spell.source.isNotBlank() }
                 .groupBy { spell -> canonicalAuditedSpellSource(spell.source) }
                 .filterKeys { source -> source.isNotBlank() }
                 .toSortedMap(compareBy<String> { source -> source.lowercase() }.thenBy { source -> source })
-
+            val duplicateIds = embeddedSpells.groupBy { it.id }
+                .filterValues { it.size > 1 }
+                .keys
             val usedFileNames = mutableSetOf<String>()
+            val auditReports = mutableListOf<AuditedSpellSourceAuditReport>()
             val indexEntries = sourceGroups.entries.map { (source, entries) ->
                 val baseSlug = auditedSpellSourceSlug(source)
                 var slug = baseSlug
@@ -6109,6 +6227,9 @@ fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSp
                 val orderedSpells = entries
                     .map { spell -> spell.copy(source = source) }
                     .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+                val report = auditAuditedSpellSource(edition, source, orderedSpells, duplicateIds)
+                auditReports += report
+
                 val json = gson.toJson(orderedSpells).toByteArray(Charsets.UTF_8)
                 archive.putNextEntry(
                     java.util.zip.ZipEntry("$editionKey/$relativeFile").apply { time = 0L }
@@ -6116,21 +6237,53 @@ fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSp
                 archive.write(json)
                 archive.closeEntry()
 
+                val auditFile = "$slug.audit.json"
+                archive.putNextEntry(
+                    java.util.zip.ZipEntry("$editionKey/$auditFile").apply { time = 0L }
+                )
+                archive.write(gson.toJson(report).toByteArray(Charsets.UTF_8))
+                archive.closeEntry()
+
                 AuditedSpellSourceIndexEntry(
                     source = source,
                     sourceAliases = entries.map { it.source.trim() }.distinct().sorted(),
                     file = relativeFile,
-                    recordCount = orderedSpells.size
+                    recordCount = orderedSpells.size,
+                    auditFile = auditFile,
+                    auditStatus = report.status,
+                    errorCount = report.errorCount,
+                    warningCount = report.warningCount
                 )
             }
 
             val recordCount = indexEntries.fold(0) { total, entry -> total + entry.recordCount }
+            val errorCount = auditReports.sumOf { it.errorCount }
+            val warningCount = auditReports.sumOf { it.warningCount }
+            val editionReport = AuditedSpellEditionAuditReport(
+                edition = edition,
+                schemaVersion = 1,
+                checkedRecords = recordCount,
+                sourceCount = auditReports.size,
+                errorCount = errorCount,
+                warningCount = warningCount,
+                status = if (errorCount > 0) "REPROVADO" else if (warningCount > 0) "REVISAR" else "APROVADO",
+                sources = auditReports
+            )
+            archive.putNextEntry(
+                java.util.zip.ZipEntry("$editionKey/audit.json").apply { time = 0L }
+            )
+            archive.write(gson.toJson(editionReport).toByteArray(Charsets.UTF_8))
+            archive.closeEntry()
+
             val index = AuditedSpellSourceIndex(
                 edition = edition,
                 schemaVersion = 1,
                 recordCount = recordCount,
                 sourceCount = indexEntries.size,
-                publicationNote = "Exportação local. Revise a licença e os direitos de distribuição de cada fonte antes de publicar.",
+                auditStatus = editionReport.status,
+                errorCount = errorCount,
+                warningCount = warningCount,
+                publicationNote = "Relatório mecânico incluído. A aprovação técnica não substitui revisão das regras, conferência bibliográfica nem análise de licença.",
                 sources = indexEntries
             )
             archive.putNextEntry(
@@ -6142,7 +6295,9 @@ fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSp
             summaries += AuditedSpellSourceExportSummary(
                 edition = edition,
                 sourceCount = indexEntries.size,
-                recordCount = recordCount
+                recordCount = recordCount,
+                errorCount = errorCount,
+                warningCount = warningCount
             )
         }
         archive.finish()
