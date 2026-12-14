@@ -1987,11 +1987,11 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
           grep -Fq 'versionCode = 128' "$GRADLE" || {
-            echo "::error::versionCode 127 nao encontrado."
+            echo "::error::versionCode 128 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.27"' "$GRADLE" || {
-            echo "::error::versionName 2.26 nao encontrado."
+            echo "::error::versionName 2.27 nao encontrado."
             exit 1
           }
 
