@@ -2,12 +2,18 @@
 
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**Pull requests:** PR #43 integrada; PRs #29, #37, #40 e #41 encerradas como substituídas. PR #33 ainda aberta em rascunho enquanto a correção de Auxílio 2014 é reconciliada; PR #32 permanece em rascunho para a auditoria mecânica de WoW.  
-**CI:** v2.27 validada no workflow #1603, com auditoria, build Android assinado, verificação e empacotamento. A CI da candidata v2.28 ainda está pendente.  
-**Teste em dispositivo:** pendente; não há aparelho/emulador Android ligado a esta sessão.
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
+**Frente arquitetural:** [PR #45 — pacotes oficiais de magia v2.29](https://github.com/hhhahahha/escudo-do-mestre/pull/45), draft; CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. O leitor/instalador está em revisão; ainda não há pacotes publicados ou UI de download.  
+**Pull requests:** PR #43 (v2.27) e PR #44 (v2.28) integradas. PR #33 encerrada como substituída; PR #29, #37, #40 e #41 encerradas como integradas/substituídas. PR #32 permanece draft para auditoria mecânica de WoW.  
+**CI:** v2.27 aprovada no workflow #1603; v2.28 aprovada no workflow #1620.  
+**Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
+
+## Cobertura WoW — Fase 13
+
+Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike) foram comparadas individualmente com transcrições secundárias. Os campos examinados já coincidem com o catálogo; não houve mudança de regra. A revisão e a conferência final contra o texto licenciado das 69 magias continuam abertas. A divergência de progressão de Eye Beam permanece sem decisão por falta de fonte primária.
+
+A documentação da rodada está em [WOW_SPELL_AUDIT.md](WOW_SPELL_AUDIT.md).
 
 ## Estado integrado — EDM2.0 v2.27
 
@@ -44,7 +50,7 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 
 ## Separação da biblioteca oficial
 
-**Estado: arquitetura planejada; recurso de download ainda não implementado.**
+**Estado:** leitor/instalador de pacotes em revisão na PR #45 (v2.29); CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. Ainda não há pacotes 5.5e/2014 publicados, manifesto hospedado ou controles de download/remoção na interface. O catálogo embutido continua como fallback e as magias personalizadas permanecem separadas.
 
 A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
 
