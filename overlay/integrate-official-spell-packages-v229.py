@@ -3,8 +3,13 @@
 from pathlib import Path
 import sys
 
+if len(sys.argv) != 3:
+    raise SystemExit("Usage: integrate-official-spell-packages-v229.py SpellLibrary.kt MainActivity.kt")
+
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
+main_path = Path(sys.argv[2])
+main_source = main_path.read_text(encoding="utf-8")
 
 # Catalog files may be sizable. The installed GZIP/JSON package must be read on IO,
 # never decompressed synchronously during Compose recomposition.
@@ -65,5 +70,53 @@ if "private data class SpellCollectionCatalogCacheEntry" not in source:
     raise SystemExit("The v2.24 spell catalog cache was not applied before package integration.")
 if "spells = withContext(Dispatchers.Default)" not in source:
     raise SystemExit("The picker is not using the v2.24 background catalog loader.")
+
+# Expose package management from the app's existing Settings dialog, not the spell catalog.
+settings_state = '    var showSettingsDialog by remember { mutableStateOf(false) }'
+settings_state_new = settings_state + '\n    var showOfficialSpellPackagesDialog by remember { mutableStateOf(false) }'
+if "var showOfficialSpellPackagesDialog by remember" not in main_source:
+    if main_source.count(settings_state) != 1:
+        raise SystemExit("Unique Settings dialog state anchor not found in MainActivity.kt.")
+    main_source = main_source.replace(settings_state, settings_state_new, 1)
+
+account_section = '                    Text("Conta e sincronização", color = Accent, fontWeight = FontWeight.SemiBold)'
+settings_entry = """                    OutlinedButton(
+                        onClick = {
+                            showSettingsDialog = false
+                            showOfficialSpellPackagesDialog = true
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Gerenciar pacotes de magias")
+                    }
+                    HorizontalDivider(color = Accent.copy(alpha = 0.20f))
+""" + account_section
+if "Text(\"Gerenciar pacotes de magias\")" not in main_source:
+    if main_source.count(account_section) != 1:
+        raise SystemExit("Unique Settings account section anchor not found in MainActivity.kt.")
+    main_source = main_source.replace(account_section, settings_entry, 1)
+
+settings_screen_call = """    if (showOfficialSpellPackagesDialog) {
+        OfficialSpellPackageSettingsDialog(
+            onDismiss = { showOfficialSpellPackagesDialog = false }
+        )
+    }
+"""
+if "OfficialSpellPackageSettingsDialog(" not in main_source:
+    main_function_end = "\\n}\\n\\n\\n@OptIn(ExperimentalFoundationApi::class)"
+    marker = main_function_end.replace("\\\\n", "\\n")
+    position = main_source.rfind(marker)
+    if position < 0:
+        raise SystemExit("MainActivity composable end anchor not found for package settings dialog.")
+    main_source = main_source[:position] + "\\n" + settings_screen_call + main_source[position:]
+
+if "var showOfficialSpellPackagesDialog by remember" not in main_source:
+    raise SystemExit("Package settings dialog state was not added.")
+if 'Text("Gerenciar pacotes de magias")' not in main_source:
+    raise SystemExit("Settings entry for official spell packages is missing.")
+if "OfficialSpellPackageSettingsDialog(" not in main_source:
+    raise SystemExit("Package manager dialog is not opened from Settings.")
+main_path.write_text(main_source, encoding="utf-8")
+
 path.write_text(source, encoding="utf-8")
-print("Pacotes oficiais integrados às duas telas com carregamento fora da thread principal e fallback embutido.")
+print("Pacotes oficiais conectados à Biblioteca e o gerenciador foi movido para Configurações.")
