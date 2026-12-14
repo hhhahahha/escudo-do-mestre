@@ -1,52 +1,44 @@
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
-**Branch principal:** `main` — EDM2.0 v2.27 / versionCode 128.  
-**Branch de trabalho:** `audit/library-followups-2026-12-14`.  
-**Versão candidata:** EDM2.0 v2.28 / versionCode 129.  
-**CI:** workflow #1603 aprovou a v2.27; a CI da v2.28 ainda precisa rodar.  
-**Teste físico/emulador:** pendente.
+**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
+**Branch de trabalho:** `feat/official-spell-packages-2026-12-14`.  
+**Versão candidata:** EDM2.0 v2.29 / versionCode 130.  
+**CI:** v2.27 (#1603) e v2.28 (#1620) aprovadas; CI v2.29 pendente.  
+**Teste em dispositivo/emulador:** pendente.
 
-## V2.28 — reconciliar a lista de Paladino 2014
+## Conteúdo e auditorias já integrados
 
-- [x] Adicionar Auxílio (Aid) 2014, que faltava no catálogo atual.
-- [x] Preservar a ficha 2024 em ID independente.
-- [x] Adicionar o título original `Aid` como alias pesquisável de `Auxílio`.
-- [x] Registrar o efeito nos PV atuais e máximos, três alvos, duração e progressão de círculos.
-- [x] Proteger a ficha com assertions de CI.
-- [x] Documentar a auditoria de cobertura 53/53 no arquivo `PALADIN_2014_AUDIT.md`.
-- [ ] Executar CI completa: auditoria estática, compilação, assinatura, verificação e empacotamento.
-- [ ] Testar busca por `Aid`/Auxílio e filtro Paladino 2014 em dispositivo/emulador.
-- [ ] Encerrar PR #33 como substituída após validar e integrar esta correção.
+- [x] Corrigir a duplicação de Controlar Chamas EEPC/XGE e preservar as duas fontes (PR #43, CI #1603).
+- [x] Corrigir a ficha 2014 de Auxílio (Aid), registrar alias inglês, classes e progressão (PR #44, CI #1620).
+- [x] Reconciliar a lista de Paladino 2014 em 53 magias no escopo PHB/XGE/TCE.
+- [x] Encerrar PRs #29, #37 e #40 como substituídas por conteúdo mais recente já presente na main.
+- [x] Encerrar PR #41 como incluída pela PR #43.
+- [ ] Continuar revisão mecânica das 69 magias de WoW. A presença dos 69 IDs não prova que todas as fichas tenham regras completas verificadas.
+- [ ] Continuar cotejo de suplementos e variantes 2014/2024 que ainda não têm comparação individual.
 
-## PRs e auditorias reconciliadas
+## Pacotes oficiais — EDM2.0 v2.29
 
-- [x] Integrar PR #43 (v2.27); ela também inclui o trabalho da PR #41.
-- [x] Encerrar PR #41 como já integrada.
-- [x] Encerrar PR #40: regra de Localizar Animais ou Plantas 2014 e teste já estão na main.
-- [x] Encerrar PR #37: regras revisadas de 9º círculo 2014 já estão na main; não reintroduzir texto antigo do EEPC que foi corrigido por errata.
-- [x] Encerrar PR #29 como substituída; os dados presentes no catálogo atual já cobrem seu escopo e o ID alternativo de Rajada Prismática não deve virar segunda ficha.
-- [ ] Continuar a revisão mecânica das 69 magias de WoW. Os IDs já estão no catálogo, mas a PR #32 não é prova de revisão mecânica completa; continuar a comparação por fonte e manter separadas as regras que divergirem.
+- [x] Definir manifesto por edição e versão de esquema.
+- [x] Implementar leitor de GZIP/JSON, validação de edição, esquema, contagem e IDs únicos.
+- [x] Implementar validação SHA-256, HTTPS e limites de tamanho.
+- [x] Implementar instalador em segundo plano e ativação atômica por `AtomicFile`.
+- [x] Integrar o leitor ao catálogo com fallback embutido.
+- [x] Garantir que instalar/remover pacotes oficiais não altere os armazenamentos de magias personalizadas.
+- [x] Documentar manifesto e ciclo de vida em `SPELL_PACKAGE_FORMAT.md`.
+- [ ] Gerar o primeiro catálogo 5.5e GZIP/JSON a partir da fonte auditada.
+- [ ] Publicar pacote e manifesto HTTPS, com hash e contagem medidos.
+- [ ] Implementar na interface as ações baixar, verificar atualização e remover.
+- [ ] Testar offline, falha de rede, download parcial, hash errado, esquema incompatível, atualização e remoção.
+- [ ] Depois de estabilizar 5.5e, exportar/publicar o pacote 2014 separado.
 
-## Separação da biblioteca oficial — próxima frente técnica
+## Testes funcionais pendentes
 
-- [x] Definir esquema versionado do pacote e manifesto por edição.
-- [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
-- [x] Implementar o leitor do pacote GZIP/JSON e validação de edição, esquema, quantidade de registros e IDs únicos.
-- [x] Implementar validação SHA-256 e limites de tamanho.
-- [x] Implementar instalador HTTPS em segundo plano e armazenamento privado.
-- [x] Ativar versão somente depois de validar pacote completo e gravar ponteiro por troca atômica.
-- [x] Manter fallback para o catálogo embutido e deixar o armazenamento personalizado independente.
-- [ ] Implementar exportador/release de pacotes, manifesto hospedado e ações de baixar/atualizar/remover na interface.
-- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção em dispositivo/emulador.
-- [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
-
-## Testes pendentes de produto
-
-- [ ] Testar Biblioteca de Magias e “Colecionar magia”, incluindo a duplicata Controlar Chamas.
-- [ ] Testar pesquisa em português/inglês, filtros por círculo e classe, detalhes e rolagem.
-- [ ] Testar persistência das magias personalizadas nas duas edições.
-- [ ] Instalar e testar o APK em aparelho físico ou emulador.
+- [ ] Testar Biblioteca de Magias e “Colecionar magia”, incluindo Controlar Chamas em uma única entrada.
+- [ ] Testar busca por Aid/Auxílio, filtro de Paladino 2014 e separação 2014/2024.
+- [ ] Testar pesquisa inglês/português, filtros por círculo/classe, detalhes, rolagem e fichas extensas.
+- [ ] Testar persistência de magias personalizadas nas duas edições.
+- [ ] Instalar o APK v2.29 em dispositivo físico/emulador e testar os fluxos de pacote.
 
 ## Regra de manutenção
 
