@@ -31,7 +31,7 @@ class AuditedSpellSourceExportTest {
             assertEquals(edition, index.get("edition").asString)
             assertEquals(1, index.get("schemaVersion").asInt)
             val sources = index.getAsJsonArray("sources")
-            assertEquals(sources.size(), index.get("sourceCount").asInt())
+            assertEquals(sources.size(), index.get("sourceCount").asInt)
             val ids = mutableSetOf<String>()
             var total = 0
             sources.forEach { element ->
@@ -41,7 +41,7 @@ class AuditedSpellSourceExportTest {
                 assertTrue(filename.endsWith(".json"))
                 assertTrue("Arquivo mapeado mais de uma vez", expected.add("$folder/$filename"))
                 val records = JsonParser.parseString(String(files["$folder/$filename"]!!, Charsets.UTF_8)).asJsonArray
-                assertEquals(records.size(), sourceInfo.get("recordCount").asInt())
+                assertEquals(records.size(), sourceInfo.get("recordCount").asInt)
                 records.forEach { item ->
                     val spell = item.asJsonObject
                     val id = spell.get("id").asString
@@ -51,13 +51,13 @@ class AuditedSpellSourceExportTest {
                     assertFalse(id.startsWith("55-") && edition == "5e")
                     assertFalse(spell.get("custom")?.asBoolean == true)
                     assertEquals(source, spell.get("source").asString)
-                    assertTrue(spell.get("level").asInt() in 0..9)
+                    assertTrue(spell.get("level").asInt in 0..9)
                     listOf("name","school","castingTime","range","components","duration","classes","description","source")
                         .forEach { field -> assertTrue("$field vazio em $id", spell.get(field)?.asString?.isNotBlank() == true) }
                 }
                 total += records.size()
             }
-            assertEquals(total, index.get("recordCount").asInt())
+            assertEquals(total, index.get("recordCount").asInt)
             val summary = summaries.single { it.edition == edition }
             assertEquals(sources.size(), summary.sourceCount)
             assertEquals(total, summary.recordCount)
