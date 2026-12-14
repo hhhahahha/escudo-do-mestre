@@ -1674,6 +1674,13 @@ jobs:
           grep -Fq 'supp-xge-melfsminutemeteors' "$SPELLS" || { echo "::error::Melf's Minute Meteors: registro suplementar ausente"; exit 1; }
           grep -Fq 'supp-eepc-' "$SPELLS" || { echo "::error::Reimpressões EEPC/XGE: separação de origem ausente"; exit 1; }
           grep -Fq 'Você cria dois meteoros adicionais por espaço acima do 3º.' "$SPELLS" || { echo "::error::Melf's Minute Meteors: progressão ausente"; exit 1; }
+          # World of Warcraft audit phase 13 — preserve the verified 1st-circle spell mechanics.
+          grep -Fq 's("supp-wow-frostnova", "Nova Gélida", "Frost Nova", 1, "Evocação"' "$SPELLS" || { echo "::error::Nova Gélida WoW ausente"; exit 1; }
+          grep -Fq 'Cada criatura à sua escolha na emanação faz um teste de resistência de Constituição' "$SPELLS" || { echo "::error::Alvos escolhidos de Nova Gélida WoW ausentes"; exit 1; }
+          grep -Fq '2d6 de frio' "$SPELLS" || { echo "::error::Dano de Nova Gélida WoW ausente"; exit 1; }
+          grep -Fq 's("supp-wow-scourgestrike", "Golpe do Flagelo", "Scourge Strike", 1, "Necromancia"' "$SPELLS" || { echo "::error::Golpe do Flagelo WoW ausente"; exit 1; }
+          grep -Fq '2d6 necrótico adicional' "$SPELLS" || { echo "::error::Dano de Golpe do Flagelo WoW ausente"; exit 1; }
+          grep -Fq 'O alvo repete o teste ao final de cada um dos turnos dele, encerrando o efeito em um sucesso.' "$SPELLS" || { echo "::error::Repetição da salvaguarda de Golpe do Flagelo ausente"; exit 1; }
           grep -Fq 's("5e-consertar","Consertar"' "$SPELLS" || { echo "::error::Mending 2014 ausente"; exit 1; }
           grep -Fq 's("55-consertar","Reparar"' "$SPELLS" || { echo "::error::Mending 2024 ausente"; exit 1; }
           grep -Fq 's("5e-mensagem","Mensagem"' "$SPELLS" || { echo "::error::Message 2014 ausente"; exit 1; }
