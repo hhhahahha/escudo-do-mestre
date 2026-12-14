@@ -1,5 +1,13 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.28 — completar Auxílio na biblioteca 2014 (14 de dezembro de 2026)
+
+- Adiciona **Auxílio (Aid)** à lista de magias D&D 5e 2014, com até três alvos, aumento de 5 nos PV atuais e máximos e progressão de +5 por nível de espaço acima do 2º.
+- Mantém a ficha separada da versão 2024 e registra o nome original em inglês como alias pesquisável.
+- A auditoria da lista geral de Paladino 2014 passa a cobrir a entrada que faltava; Aid permanece no 2º círculo, Abjuração, disponível para Clérigo e Paladino.
+- Mantém a correção de Controlar Chamas e o conjunto de reconhecimento de nomes da v2.27.
+- Candidata Android: versionCode 129 / versionName 2.28. Aguardar CI completa e teste em dispositivo.
+
 ## EDM2.0 v2.27 — aliases de nomes alternativos de magia (13 de dezembro de 2026)
 
 - Correção do alias “Prisão”: agora aponta para a identidade canônica normalizada “aprisionamento”, compatível com os registros 5e e 5.5e. O slug inglês “imprisonment” não correspondia à chave calculada a partir do título localizado.
