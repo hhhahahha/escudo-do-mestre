@@ -2060,11 +2060,11 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
           grep -Fq 'versionCode = 136' "$GRADLE" || {
-            echo "::error::versionCode 128 nao encontrado."
+            echo "::error::versionCode 136 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.35"' "$GRADLE" || {
-            echo "::error::versionName 2.27 nao encontrado."
+            echo "::error::versionName 2.35 nao encontrado."
             exit 1
           }
 
