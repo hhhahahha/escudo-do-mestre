@@ -442,6 +442,9 @@ PYSPELLSUGGEST226
 
 # Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
 python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAIN"
+
+# Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
+python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -470,9 +473,9 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 131' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 136' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 131/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.30"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "2.35"' "$GRADLE"; then
   sed -i -E 's/versionName = "[^"]+"/versionName = "2.30"/' "$GRADLE"
 fi
