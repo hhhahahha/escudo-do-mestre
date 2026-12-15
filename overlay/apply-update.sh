@@ -478,8 +478,8 @@ if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
 fi
 
 if ! grep -Fq 'versionCode = 136' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 131/' "$GRADLE"
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 136/' "$GRADLE"
 fi
 if ! grep -Fq 'versionName = "2.35"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.30"/' "$GRADLE"
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.35"/' "$GRADLE"
 fi
