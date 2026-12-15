@@ -268,6 +268,11 @@ replace_once(
     "Cover image decode cap",
 )
 replace_once(
+    '    // A 1440px\n    // ceiling is ample for the full-screen viewer while reducing peak RAM.',
+    '    // A 1024px\n    // ceiling is ample for the full-screen viewer while reducing peak RAM.',
+    "Cover image decode comment",
+)
+replace_once(
     'private val imageAspectRatioCache: LruCache<String, Float> by lazy {\n    object : LruCache<String, Float>(256) {}',
     'private val imageAspectRatioCache: LruCache<String, Float> by lazy {\n    object : LruCache<String, Float>(128) {}',
     "Image ratio cache bound",
