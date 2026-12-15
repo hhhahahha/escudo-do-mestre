@@ -1,3 +1,16 @@
+## Regressão de inicialização e restauração do APK — EDM2.0 v2.35
+
+- [x] Identificar que a redução extrema do APK coincidiu com a minificação global R8 na candidata v2.34.
+- [x] Desativar a minificação global e remover a referência ProGuard do bloco release.
+- [x] Manter regras ProGuard armazenadas apenas como preparação para um futuro shrinker limitado aos catálogos.
+- [x] Alterar auditoria do DEX para exigir MainActivity e uma magia real no APK.
+- [x] Elevar a candidata para versionCode 136 / versionName 2.35.
+- [ ] Confirmar todos os testes Python, auditoria, compilação e assinatura.
+- [ ] Comparar o tamanho do APK com a v2.30 e confirmar que o catálogo permanece no DEX.
+- [ ] Instalar e testar abertura no aparelho; depois testar notas, imagens, biblioteca D&D e sincronização.
+
+---
+
 ## Continuidade — correção da capa e estabilidade (v2.34)
 
 **Branch:** `fix/note-cover-delete-stability-v234`.  
