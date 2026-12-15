@@ -113,12 +113,19 @@ jobs:
           grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
           grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
-          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.33.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
+          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.34.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
           grep -Fq 'Gerenciar pacotes de magias' "$MAIN" || { echo "::error::Acesso ao gerenciador não está nas Configurações"; exit 1; }
           grep -Fq 'showOfficialSpellPackagesDialog' "$MAIN" || { echo "::error::Estado do gerenciador nas Configurações ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-cover-delete-stability-v234.py" || { echo "::error::Patch de estabilidade v2.34 ausente"; exit 1; }
+          grep -Fq 'fix-note-cover-delete-stability-v234.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de estabilidade não está ligado ao overlay"; exit 1; }
+          grep -Fq 'coverGalleryCleared' "$MAIN" || { echo "::error::Persistência da exclusão da capa ausente"; exit 1; }
+          grep -Fq 'Excluir imagem da capa' "$MAIN" || { echo "::error::Ação para excluir capa ausente"; exit 1; }
+          grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Liberação de cache sob pressão de memória ausente"; exit 1; }
+          grep -Fq 'cloudSnapshotBuildJob' "$MAIN" || { echo "::error::Cancelamento de serializações antigas da nuvem ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.34.txt" || { echo "::error::Notas v2.34 ausentes"; exit 1; }
           grep -Fq 'OfficialSpellPackageSettingsDialog' "$MAIN" || { echo "::error::Configurações não abrem o gerenciador de pacotes"; exit 1; }
           if grep -Fq 'PACOTE OFICIAL' "$SPELLS"; then echo "::error::Controles de pacote ainda aparecem na Biblioteca"; exit 1; fi
           grep -Fq 'Suas magias personalizadas não serão alteradas.' "$SPELLS" || { echo "::error::Confirmação não protege magias personalizadas"; exit 1; }
@@ -2062,12 +2069,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 134' "$GRADLE" || {
-            echo "::error::versionCode 134 nao encontrado."
+          grep -Fq 'versionCode = 135' "$GRADLE" || {
+            echo "::error::versionCode 135 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.33"' "$GRADLE" || {
-            echo "::error::versionName 2.33 nao encontrado."
+          grep -Fq 'versionName = "2.34"' "$GRADLE" || {
+            echo "::error::versionName 2.34 nao encontrado."
             exit 1
           }
 
@@ -2276,7 +2283,7 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.33.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.34.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Confirmar remoção do catálogo embutido do APK
         env:
@@ -2284,8 +2291,8 @@ jobs:
         run: |
           set -euo pipefail
           test -s "$APK"
-          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'supp-xge-investitureofice'; then
-            echo "::error::Dados de magia ainda foram encontrados no DEX; R8 não removeu o catálogo embutido."
+          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'Você se reveste de gelo, ganha proteção contra frio e capacidades ligadas à neve e ao congelamento.'; then
+            echo "::error::Dados completos do catálogo estático ainda foram encontrados no DEX; R8 não removeu o registro."
             exit 1
           fi
           echo "Catálogo embutido ausente do DEX do APK de release."
@@ -2294,7 +2301,7 @@ jobs:
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.33
+          name: EDM2.0-APK-v2.34
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
@@ -2315,6 +2322,6 @@ jobs:
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.33
-          path: EDM2.0-PROJETO-FONTE-v2.33.zip
+          name: EDM2.0-PROJETO-FONTE-v2.34
+          path: EDM2.0-PROJETO-FONTE-v2.34.zip
           if-no-files-found: error
