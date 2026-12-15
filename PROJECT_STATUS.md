@@ -1,3 +1,17 @@
+# Estado da versão candidata — EDM2.0 v2.34
+
+**Data:** 15 de dezembro de 2026  
+**Branch:** `fix/note-cover-delete-stability-v234`, baseada na candidata v2.33.  
+**Versão candidata:** `versionName 2.34` / `versionCode 135`.
+
+- **Capa:** o menu de imagem reconhece a imagem real da primeira página mesmo quando a galeria está dessincronizada. A exclusão pede confirmação, limpa a primeira página e registra que a galeria foi intencionalmente esvaziada.
+- **Sincronização:** a mesclagem local/nuvem respeita a exclusão explícita e não usa uma cópia antiga para recriar a capa.
+- **Estabilidade:** decodificação de imagens e caches foram limitados; caches são liberados sob pressão de memória. A sincronização cancela serializações antigas antes de montar um snapshot mais recente e isola falhas de mídia por nota.
+- **Auditoria do APK:** o marcador anterior verificava um ID ainda necessário ao normalizador de pacotes externos, portanto gerava falso positivo. A nova checagem procura uma descrição exclusiva do registro estático do catálogo.
+- **Validação:** correções e script do overlay aplicados em uma cópia local limpa; a CI Android da candidata e o teste prolongado em aparelho/emulador ainda precisam confirmar o resultado. A causa exata dos fechamentos ainda depende de Logcat/crash trace do aparelho.
+
+---
+
 ## Atualização prioritária — bibliotecas D&D opcionais e compactadas
 
 **Candidata:** EDM2.0 v2.33 / versionCode 134, branch `feat/optional-dnd-library-zip-v233`.  
