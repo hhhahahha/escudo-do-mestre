@@ -6,6 +6,21 @@ import sys
 path = Path(sys.argv[1])
 source = path.read_text(encoding="utf-8")
 
+# Some base APK source snapshots already contain the v2.34 safeguards. In that case,
+# do not duplicate model fields, dialogs or lifecycle hooks during the overlay build.
+already_applied = (
+    'val coverGalleryCleared: Boolean = false' in source
+    and 'val isCurrentCoverImage = activePageIndex == 0 && pages.firstOrNull()?.image == uriToView' in source
+    and 'pendingCoverImageRemoval?.let { imageUri ->' in source
+    and 'if (cloud.coverGalleryCleared) emptyList() else mergedGallery.ifEmpty { localGallery }' in source
+    and 'TRIM_MEMORY_RUNNING_LOW' in source
+    and 'cloudSnapshotBuildJob' in source
+    and 'decodeSampledProfileImage' in source
+)
+if already_applied:
+    print("v2.34 cover deletion and stability safeguards already present; no duplicate patch needed.")
+    raise SystemExit(0)
+
 
 def replace_once(old: str, new: str, label: str) -> None:
     global source
