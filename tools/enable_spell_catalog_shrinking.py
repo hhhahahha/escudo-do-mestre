@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Enable R8 shrinking so unused embedded D&D catalog code/data leaves the APK."""
+"""Keep release bytecode unminified until catalog extraction is independently verified."""
 from __future__ import annotations
 
 import re
@@ -7,142 +7,46 @@ import sys
 from pathlib import Path
 
 
-PROGUARD_RULES = """# Keep Gson-backed spell/package models and persisted JSON field names.
--keepattributes Signature,*Annotation*
--keep class br.com.escudodomestre.LibrarySpell { *; }
--keep class br.com.escudodomestre.ActiveOfficialSpellPackage { *; }
--keep class br.com.escudodomestre.OfficialSpellPackage* { *; }
-"""
-
-
-def _scan_brace_block(source: str, opening: int, name: str) -> tuple[int, int]:
-    depth = 0
-    quote: str | None = None
-    triple = False
-    escaped = False
-    line_comment = False
-    block_comment = False
-    index = opening
-    while index < len(source):
-        char = source[index]
-        nxt = source[index:index + 2]
-        if line_comment:
-            if char == "\n":
-                line_comment = False
-        elif block_comment:
-            if nxt == "*/":
-                block_comment = False
-                index += 1
-        elif quote:
-            if triple:
-                if source[index:index + 3] == quote * 3:
-                    quote = None
-                    triple = False
-                    index += 2
-            elif escaped:
-                escaped = False
-            elif char == "\\":
-                escaped = True
-            elif char == quote:
-                quote = None
-        elif nxt == "//":
-            line_comment = True
-            index += 1
-        elif nxt == "/*":
-            block_comment = True
-            index += 1
-        elif char in ('"', "'"):
-            quote = char
-            triple = char == '"' and source[index:index + 3] == '"""'
-            if triple:
-                index += 2
-        elif char == "{":
-            depth += 1
-        elif char == "}":
-            depth -= 1
-            if depth == 0:
-                return opening, index + 1
-        index += 1
-
-    raise ValueError(f"Bloco Gradle '{name}' não foi fechado.")
-
-
-def _find_block(source: str, name: str) -> tuple[int, int]:
-    if name == "release":
-        patterns = (
-            r"\brelease\s*\{",
-            r"\bgetByName\s*\(\s*['\"]release['\"]\s*\)\s*\{",
-            r"\bcreate\s*\(\s*['\"]release['\"]\s*\)\s*\{",
-            r"\bmaybeCreate\s*\(\s*['\"]release['\"]\s*\)\s*\{",
-        )
-    else:
-        patterns = (r"\b" + re.escape(name) + r"\s*\{",)
-
-    for pattern in patterns:
-        match = re.search(pattern, source)
-        if match:
-            opening = source.find("{", match.start(), match.end())
-            return _scan_brace_block(source, opening, name)
-
-    raise ValueError(
-        f"Bloco Gradle '{name}' não encontrado. Formatos aceitos: bloco direto, "
-        "getByName(\"release\") ou create(\"release\")."
-    )
-
-
-def enable_catalog_shrinking(gradle_path: Path) -> None:
+def disable_release_minification(gradle_path: Path) -> None:
     source = gradle_path.read_text(encoding="utf-8")
-    opening, end = _find_block(source, "release")
-    block = source[opening:end]
-
-    line_start = source.rfind("\n", 0, opening) + 1
-    block_line = source[line_start:opening]
-    indent_match = re.match(r"[ \t]*", block_line)
-    block_indent = indent_match.group(0) if indent_match else ""
-    child_indent = block_indent + "    "
-
-    minify_pattern = re.compile(
-        r"\b(?:isMinifyEnabled|minifyEnabled)\s*=\s*(?:true|false)\b"
+    patterns = (
+        r"(getByName\s*\(\s*['\"]release['\"]\s*\)\s*\{)",
+        r"(create\s*\(\s*['\"]release['\"]\s*\)\s*\{)",
+        r"(release\s*\{)",
     )
-    if minify_pattern.search(block):
-        block = minify_pattern.sub(
-            lambda match: re.sub(r"(?:true|false)$", "true", match.group(0)),
-            block,
-            count=1,
-        )
+    match = next((re.search(pattern, source) for pattern in patterns if re.search(pattern, source)), None)
+    if not match:
+        raise SystemExit("Bloco Gradle release não encontrado.")
+    start = match.end()
+    depth = 1
+    end = start
+    while end < len(source) and depth:
+        if source[end] == "{":
+            depth += 1
+        elif source[end] == "}":
+            depth -= 1
+        end += 1
+    if depth:
+        raise SystemExit("Bloco Gradle release não foi fechado.")
+    block = source[start:end - 1]
+    minify = re.compile(r"(?m)^[ \t]*(?:isMinifyEnabled|minifyEnabled)\s*=\s*(?:true|false)\s*$")
+    if minify.search(block):
+        block = minify.sub("            isMinifyEnabled = false", block, count=1)
     else:
-        closing = block.rfind("}")
-        block = (
-            block[:closing]
-            + f"\n{child_indent}isMinifyEnabled = true\n"
-            + block[closing:]
-        )
-
-    if "proguard-rules.pro" not in block:
-        closing = block.rfind("}")
-        block = (
-            block[:closing]
-            + f'\n{child_indent}proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")\n'
-            + block[closing:]
-        )
-
-    gradle_path.write_text(source[:opening] + block + source[end:], encoding="utf-8")
-
-    rules_path = gradle_path.parent / "proguard-rules.pro"
-    existing = rules_path.read_text(encoding="utf-8") if rules_path.exists() else ""
-    missing = [line for line in PROGUARD_RULES.splitlines() if line and line not in existing]
-    if missing:
-        rules_path.write_text(
-            existing.rstrip() + ("\n\n" if existing.strip() else "") + "\n".join(missing) + "\n",
-            encoding="utf-8",
-        )
+        block = "\n            isMinifyEnabled = false\n" + block
+    block = re.sub(
+        r"(?m)^[ \t]*proguardFiles\([^\n]*\)\s*\n?",
+        "",
+        block,
+    )
+    gradle_path.write_text(source[:start] + block + source[end - 1:], encoding="utf-8")
 
 
 def main() -> int:
     if len(sys.argv) != 2:
-        raise SystemExit("Uso: enable-spell-catalog-shrinking.py app/build.gradle.kts")
-    enable_catalog_shrinking(Path(sys.argv[1]))
-    print("R8 habilitado; catálogos não referenciados podem ser removidos do APK.")
+        raise SystemExit("Uso: keep_release_unminified.py app/build.gradle.kts")
+    disable_release_minification(Path(sys.argv[1]))
+    print("R8 desativado temporariamente para preservar a inicialização do aplicativo.")
     return 0
 
 
