@@ -1971,8 +1971,8 @@ jobs:
           grep -Fq 'private var cachedTitlePaint: TextPaint? = null' "$MAIN" || { echo "::error::TextPaint das caixinhas não é reutilizado"; exit 1; }
           grep -Fq 'private val reusableCardRect = RectF()' "$MAIN" || { echo "::error::Geometria das caixinhas ainda aloca retângulos por desenho"; exit 1; }
           grep -Fq 'private val reusableThumbnailRect = RectF()' "$MAIN" || { echo "::error::Geometria das miniaturas ainda aloca retângulos por desenho"; exit 1; }
-          grep -Fq 'coerceIn(320, 1440)' "$MAIN" || { echo "::error::Decodificação de imagem ainda permite bitmap maior que 1440px"; exit 1; }
-          grep -Fq 'val maxKb = minOf(16 * 1024' "$MAIN" || { echo "::error::Cache de imagens não foi reduzido para aparelhos com pouca memória"; exit 1; }
+          grep -Fq 'coerceIn(256, 1024)' "$MAIN" || { echo "::error::Limite de decodificação de capa de 1024px ausente"; exit 1; }
+          grep -Fq 'val maxKb = minOf(8 * 1024' "$MAIN" || { echo "::error::Cache de imagens não foi reduzido para aparelhos com pouca memória"; exit 1; }
           if grep -Fq 'LruCache<String, Bitmap>(8 * 1024)' "$MAIN"; then
             echo "::error::Cache de miniaturas ainda está com capacidade de 8MB."
             exit 1
