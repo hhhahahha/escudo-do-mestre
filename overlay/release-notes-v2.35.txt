@@ -1,0 +1,10 @@
+# EDM2.0 v2.35 — estabilidade do editor e proteção contra pressão de memória
+
+- Reduz a concorrência de decodificação de imagens e limita a resolução máxima de capas, imagens de página e fotos de perfil.
+- Reduz os caches de bitmaps e proporções; o Android pode liberar esses caches automaticamente quando sinalizar pressão de memória.
+- A sincronização cancela a preparação de snapshots antigos antes de iniciar uma nova, usa debounce maior e isola falhas de mídia por ficha.
+- Troca de conta e alterações de autenticação também cancelam a preparação de snapshots da conta anterior.
+- A exclusão intencional da última imagem de capa fica registrada e não é desfeita por uma sincronização com dados antigos.
+- Mantém a minificação global desativada. O tamanho do APK não será reduzido à custa de remover classes ou dados necessários.
+
+**Validação pendente:** CI da branch de recuperação, auditoria e compilação Android. A causa exata do encerramento ainda depende de um Logcat do aparelho; estas mudanças reduzem os caminhos de pico de memória identificados no código, mas o teste prolongado em dispositivo continua necessário.
