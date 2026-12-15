@@ -1,3 +1,17 @@
+# Estado da versão candidata — EDM2.0 v2.35
+
+**Data:** 15 de dezembro de 2026  
+**Branch:** `fix/note-cover-delete-stability-v234`.  
+**Versão candidata:** `versionName 2.35` / `versionCode 136`.
+
+- **Regressão investigada:** a redução extrema do APK coincidiu com minificação global R8 na candidata v2.34. O artefato compactado passou de 15,48 MB (v2.30) para 3,36 MB (v2.34), e o usuário reportou falha de inicialização.
+- **Correção aplicada:** desativar minificação global, remover ProGuard do bloco release e manter o catálogo de magias no DEX enquanto a extração externa não estiver validada no aplicativo real.
+- **Verificação CI alterada:** exigir MainActivity e uma magia conhecida no DEX; não exigir mais a remoção do catálogo inteiro.
+- **Capa/estabilidade:** mantidas as correções v2.34.
+- **Validação restante:** executar CI completa, comparar o tamanho do APK com v2.30 e testar instalação/abertura no Android físico, carregamento de notas, biblioteca e sincronização.
+
+---
+
 # Estado da versão candidata — EDM2.0 v2.34
 
 **Data:** 15 de dezembro de 2026  
