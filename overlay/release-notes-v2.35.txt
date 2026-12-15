@@ -1,0 +1,10 @@
+# EDM2.0 v2.35 — restauração da inicialização e preservação do APK
+
+- Reverte a minificação global R8 do aplicativo. A candidata v2.34 caiu de aproximadamente 15,48 MB (artefato da v2.30) para 3,36 MB (artefato compactado da v2.34), e o usuário reportou que o app deixou de abrir.
+- Mantém o catálogo oficial de magias embutido no APK enquanto a extração/carregamento de todos os pacotes ZIP não tiver sido validada de ponta a ponta.
+- A CI passa a verificar que MainActivity e um registro real do catálogo permanecem no DEX, em vez de exigir que os dados do catálogo desapareçam.
+- Preserva as correções de exclusão da capa e estabilidade do editor introduzidas na v2.34.
+- A minificação seletiva dos dados de catálogo fica suspensa; só deve ser reintroduzida após testes automatizados de inicialização e carregamento e validação em aparelho.
+- Compilação e assinatura não substituem o teste de abertura em aparelho físico.
+
+**Candidata:** versionName 2.35 / versionCode 136.
