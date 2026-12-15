@@ -473,6 +473,10 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
+if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.35.txt" >> "$NOTES"
+fi
+
 if ! grep -Fq 'versionCode = 136' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 131/' "$GRADLE"
 fi
