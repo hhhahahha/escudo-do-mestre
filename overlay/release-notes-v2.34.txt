@@ -1,0 +1,11 @@
+# EDM2.0 v2.34 — correções da capa e estabilidade do editor
+
+- O menu do visualizador reconhece a imagem da primeira página mesmo quando o registro legado da galeria está ausente ou dessincronizado.
+- A remoção da capa pede confirmação, atualiza imediatamente a primeira página e mantém um marcador persistente para distinguir uma galeria intencionalmente vazia de notas antigas ainda não migradas.
+- A mesclagem local/nuvem respeita a remoção e não restaura a capa a partir de uma cópia antiga.
+- O carregamento de imagens usa menos decodificações simultâneas, resoluções máximas menores e caches menores; os caches são liberados quando o Android sinaliza pressão de memória.
+- A sincronização cancela a serialização anterior do caderno quando chega uma edição mais recente, aguarda uma pausa maior antes de enviar e isola falhas de mídia por nota.
+- A auditoria do DEX procura texto descritivo exclusivo do catálogo estático, não apenas um ID que também é necessário no código de identificação de pacotes externos.
+- A compilação, assinatura, auditoria final e testes no dispositivo continuam sujeitos à CI e à verificação em aparelho/emulador.
+
+**Candidata:** versionName 2.34 / versionCode 135.
