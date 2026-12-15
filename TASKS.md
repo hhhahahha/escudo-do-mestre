@@ -1,3 +1,21 @@
+## Continuidade — correção da capa e estabilidade (v2.34)
+
+**Branch:** `fix/note-cover-delete-stability-v234`.  
+**Versão candidata:** EDM2.0 v2.34 / versionCode 135.
+
+- [x] Reconhecer a imagem da primeira página no menu, mesmo se ela não estiver listada em `coverGallery`.
+- [x] Incluir “Excluir imagem da capa” com confirmação.
+- [x] Persistir a galeria intencionalmente vazia e limpar a referência da primeira página.
+- [x] Impedir que a sincronização local/nuvem recupere uma capa antiga após a exclusão.
+- [x] Reduzir os limites de decodificação e os caches de bitmap; liberar caches quando o Android sinalizar pressão de memória.
+- [x] Cancelar snapshots antigos de sincronização e proteger a serialização de cada nota contra falhas de mídia.
+- [x] Substituir a verificação DEX que usava um ID também retido pelo código de pacotes por um texto exclusivo de dado estático.
+- [ ] Confirmar CI completa da v2.34: testes Python, auditoria, compilação, assinatura e verificação DEX.
+- [ ] Instalar a versão candidata e testar excluir/trocar capa, sincronizar em nuvem e usar o editor por período prolongado em aparelho/emulador.
+- [ ] Capturar e analisar Logcat se o fechamento ainda ocorrer; sem o stack trace, mitigação de memória não equivale a provar a causa original.
+
+---
+
 ## Continuidade — bibliotecas D&D opcionais em ZIP (v2.33)
 
 **Branch:** `feat/optional-dnd-library-zip-v233`.  
