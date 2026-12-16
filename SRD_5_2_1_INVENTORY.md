@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **46** |
-| Fichas restantes para revisão integral | **293** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **151** |
-| Títulos ainda sem ID local ligado na matriz | **188** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **105** |
+| Fichas revisadas individualmente | **54** |
+| Fichas restantes para revisão integral | **285** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **155** |
+| Títulos ainda sem ID local ligado na matriz | **184** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **101** |
 
 ### Distribuição por círculo
 
@@ -98,14 +98,14 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Confusion | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Mago | `55-confusao` | Revisada |
 | Conjure Animals | 3º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-animais` | Revisada |
 | Conjure Celestial | 7º círculo | Conjuração | Clérigo | `55-conjurar-celestial` | Revisada |
-| Conjure Elemental | 5º círculo | Conjuração | Druida, Mago | `55-conjurar-elemental` | ID candidato mapeado; cotejo pendente |
-| Conjure Fey | 6º círculo | Conjuração | Druida | `55-conjurar-fada`, `55-conjurar-feerico` | ID candidato mapeado; cotejo pendente |
-| Conjure Minor Elementals | 4º círculo | Conjuração | Druida, Mago | `55-conjurar-elementais-menores` | ID candidato mapeado; cotejo pendente |
-| Conjure Woodland Beings | 4º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-seres-floresta` | ID candidato mapeado; cotejo pendente |
-| Contact Other Plane | 5º círculo | Adivinhação | Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Contagion | 5º círculo | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Contingency | 6º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Continual Flame | 2º círculo | Evocação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Conjure Elemental | 5º círculo | Conjuração | Druida, Mago | `55-conjurar-elemental` | Revisada |
+| Conjure Fey | 6º círculo | Conjuração | Druida | `55-conjurar-fada`, `55-conjurar-feerico` | Revisada |
+| Conjure Minor Elementals | 4º círculo | Conjuração | Druida, Mago | `55-conjurar-elementais-menores` | Revisada |
+| Conjure Woodland Beings | 4º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-seres-floresta` | Revisada |
+| Contact Other Plane | 5º círculo | Adivinhação | Bruxo, Mago | `55-contato-extraplanar` | Revisada |
+| Contagion | 5º círculo | Necromancia | Clérigo, Druida | `55-contagio` | Revisada |
+| Contingency | 6º círculo | Abjuração | Mago | `55-contingencia` | Revisada |
+| Continual Flame | 2º círculo | Evocação | Clérigo, Druida, Mago | `55-chama-continua` | Revisada |
 | Control Water | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Control Weather | 8º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Counterspell | 3º círculo | Abjuração | Feiticeiro, Bruxo, Mago | `55-contramagica` | ID candidato mapeado; cotejo pendente |
@@ -383,7 +383,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 
 ## Revisões concluídas
 
-As 46 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
+As 54 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
 ### Segunda rodada
 - **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
@@ -423,6 +423,16 @@ As 46 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 - **Confusion** (`55-confusao`): completada a tabela d10 de comportamento, restrição de Ações Bônus/Reações, repetição do teste no fim de turno e aumento do raio em espaços superiores.
 - **Conjure Animals** (`55-conjurar-animais`): conferida sem divergências nos gatilhos, movimento da matilha, dano e frequência por turno.
 - **Conjure Celestial** (`55-conjurar-celestial`): conferida sem divergências na coluna de luz, duas opções e movimento.
+
+### Sexta rodada
+- **Conjure Elemental** (`55-conjurar-elemental`): corrigida a progressão de dano para +1d8 por nível do espaço acima do 5º.
+- **Conjure Fey** (`55-conjurar-feerico`): corrigida a progressão de dano para +1d12 por nível do espaço acima do 6º.
+- **Conjure Minor Elementals** (`55-conjurar-elementais-menores`): corrigida a progressão de dano para +1d8 por nível do espaço acima do 4º.
+- **Conjure Woodland Beings** (`55-conjurar-seres-floresta`): conferida sem divergências em classe, emanação, salvaguarda, dano, frequência e Desengajar como Ação Bônus.
+- **Contact Other Plane** (`55-contato-extraplanar`): completados CD 15, cinco perguntas apenas em sucesso, dano psíquico 6d6 em falha, condição Incapacitado até Descanso Longo e encerramento por Restauração Maior.
+- **Contagion** (`55-contagio`): conferida sem divergências na progressão de três sucessos/falhas e manutenção da condição Envenenado.
+- **Contingency** (`55-contingencia`): completado o gatilho na primeira ocorrência, imediatamente e independentemente da vontade do conjurador, encerrando a magia contingente.
+- **Continual Flame** (`55-chama-continua`): conferida sem divergências no custo do rubi, consumo do componente, alcance de iluminação e propriedades da chama.
 
 ## Fontes e limitações
 
