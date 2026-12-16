@@ -2,7 +2,7 @@
 """Regression tests for build_spell_package.py."""
 from __future__ import annotations
 
-import gzip
+import zipfile
 import json
 import sys
 import tempfile
@@ -63,16 +63,18 @@ class BuildSpellPackageTests(unittest.TestCase):
 
     def test_builds_versioned_package_and_manifest(self) -> None:
         result = self.build()
-        with gzip.open(Path(result["catalog"]), "rt", encoding="utf-8") as stream:
-            decoded = json.load(stream)
+        with zipfile.ZipFile(Path(result["catalog"]), "r") as archive:
+            self.assertEqual(archive.namelist(), ["catalog.json"])
+            decoded = json.loads(archive.read("catalog.json").decode("utf-8"))
         self.assertEqual(decoded[0]["id"], "55-sample")
 
         manifest = json.loads(Path(result["manifest"]).read_text(encoding="utf-8"))
         self.assertEqual(manifest["packageId"], "phb-2024")
         self.assertEqual(manifest["recordCount"], 1)
+        self.assertEqual(manifest["schemaVersion"], 2)
         self.assertEqual(manifest["sha256"], result["sha256"])
         self.assertTrue(
-            manifest["packageUrl"].endswith("/phb-2024/1.0.0/catalog.json.gz")
+            manifest["packageUrl"].endswith("/phb-2024/1.0.0/catalog.zip")
         )
 
     def test_rebuild_is_deterministic(self) -> None:
