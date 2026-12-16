@@ -115,5 +115,18 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Um raio adicional salta do alvo inicial", spell)
 
 
+    def test_clairvoyance_2024_matches_srd_range_focus_and_sensor_rules(self):
+        start = self.source.index('sp("55-clarividencia"')
+        end = self.source.index('sp("55-nuvem-mortifera"', start)
+        spell = self.source[start:end]
+        self.assertIn('"10 minutos", "1,6 km"', spell)
+        self.assertIn("chifre adornado para ouvir ou olho de vidro para ver", spell)
+        self.assertIn("local familiar que já tenha visitado ou visto", spell)
+        self.assertIn("local óbvio que ainda não conheça", spell)
+        self.assertIn("Sensor intangível e invulnerável", spell)
+        self.assertIn("Como ação bônus, você pode alternar entre visão e audição", spell)
+        self.assertIn("orbe luminoso do tamanho aproximado de seu punho", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
