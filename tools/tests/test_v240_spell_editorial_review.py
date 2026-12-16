@@ -343,5 +343,96 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn('Cilindro de 18 m de altura e 18 m de raio', spell)
 
 
+
+    def test_charm_person_2024_damage_ends_charm_and_target_is_friendly(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-enfeiticar-pessoa" -> copy(')
+        end = helper.index('"55-toque-arrepiante" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Um Humanoide que você possa ver', spell)
+        self.assertIn('Vantagem se você ou seus aliados estiverem lutando', spell)
+        self.assertIn('até que você ou seus aliados causem dano a ele', spell)
+        self.assertIn('A criatura Enfeitiçada é Amigável a você', spell)
+        self.assertIn('sabe que foi Enfeitiçado por você', spell)
+
+    def test_chill_touch_2024_does_not_include_grasping_spectral_hand(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-toque-arrepiante" -> copy(')
+        end = helper.index('"55-orbe-cromatico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Ataque mágico corpo a corpo', spell)
+        self.assertIn('1d10 de dano necrótico', spell)
+        self.assertIn('não pode recuperar Pontos de Vida até o final do seu próximo turno', spell)
+        self.assertNotIn('mão espectral se agarra', spell)
+
+    def test_chromatic_orb_2024_has_duplicate_d8_leap_and_slot_limits(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-orbe-cromatico" -> copy(')
+        end = helper.index('"55-clone" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('diamante avaliado em pelo menos 50 PO', spell)
+        self.assertIn('3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante', spell)
+        self.assertIn('dois ou mais dados d8 mostrem o mesmo número', spell)
+        self.assertIn('a até 9 m do alvo atingido', spell)
+        self.assertIn('espaço de 2º círculo ou superior', spell)
+        self.assertIn('no máximo um número de vezes igual ao nível do espaço gasto', spell)
+        self.assertIn('Uma criatura só pode ser alvo uma vez por conjuração', spell)
+
+    def test_clone_2024_flesh_is_target_not_material_component(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-clone" -> copy(')
+        end = helper.index('"55-nuvem-mortifera", "55-nevoa-mortal" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('diamante avaliado em pelo menos 1.000 PO, consumido pela magia', spell)
+        self.assertIn('recipiente selável avaliado em pelo menos 2.000 PO', spell)
+        self.assertNotIn('carne da criatura, consumida', spell)
+        self.assertIn('pelo menos 1 polegada cúbica de sua carne', spell)
+        self.assertIn('alma está em outro lugar', spell)
+
+    def test_cloudkill_aliases_share_srd_trigger_and_movement_rules(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-nuvem-mortifera", "55-nevoa-mortal" -> copy(')
+        end = helper.index('"55-leque-colorido", "55-leque-cromatico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Esfera de 6 m de raio', spell)
+        self.assertIn('Pesadamente Obscurecida', spell)
+        self.assertIn('5d8 de dano de veneno', spell)
+        self.assertIn('quando a esfera se move para o espaço dela', spell)
+        self.assertIn('quando entra na esfera ou quando termina seu turno nela', spell)
+        self.assertIn('Uma criatura faz esse teste apenas uma vez por turno', spell)
+        self.assertIn('se move 3 m para longe de você', spell)
+        self.assertNotIn('mais pesada que o ar', spell)
+
+    def test_color_spray_aliases_use_constitution_save_not_hit_point_pool(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-leque-colorido", "55-leque-cromatico" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('Cone de 4,5 m originado em você', spell)
+        self.assertIn('teste de resistência de Constituição', spell)
+        self.assertIn('fica Cega até o final do seu próximo turno', spell)
+        self.assertNotIn('6d10', spell)
+        self.assertNotIn('pontos de vida atuais', spell)
+
+    def test_circle_of_death_2024_matches_srd_range_component_and_scaling(self):
+        start = self.source.index('sp("55-circulo-da-morte"')
+        spell = self.source[start:start + 1000]
+        self.assertIn('"45 m"', spell)
+        self.assertIn('pérola negra triturada de pelo menos 500 PO', spell)
+        self.assertIn('Esfera de 18 m de raio', spell)
+        self.assertIn('8d8 de dano necrótico', spell)
+        self.assertIn('+2d8 de dano por nível do espaço acima do 6º', spell)
+
+    def test_command_2024_all_five_options_and_upcast_match_srd(self):
+        start = self.source.index('s("55-comando"')
+        spell = self.source[start:start + 1600]
+        for option in ('Aproximar', 'Largar', 'Fugir', 'Deitar', 'Parar'):
+            self.assertIn(option, spell)
+        self.assertIn('mais curta e direta', spell)
+        self.assertIn('1,5 m', spell)
+        self.assertIn('não realiza ação nem ação bônus', spell)
+        self.assertIn('criatura adicional por nível do espaço acima do 1º', spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
