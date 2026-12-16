@@ -1,20 +1,29 @@
-# Estado da candidata — EDM2.0 v2.39
+# Estado do projeto — EDM2.0 v2.39
 
-**Branch:** `feat/individual-spell-library-toggles`, baseada no commit de restauração da v2.38.  
-**Base funcional restaurada:** commit `966e9446b6f3d70c6103645090183edb65fff5e8`.  
-**Versão candidata:** versionName 2.39 / versionCode 142.  
-**Minificação R8:** desativada; a base restaurada v2.38 voltou a produzir APK assinado com aproximadamente 15,5 MB.
+**Versão principal:** EDM2.0 v2.39 / versionCode 142.  
+**Branch principal:** `main`, commit `141d2f480a028677dd49a13dacb432d6c0f4dd`.  
+**PR #58:** integrada em 16 de dezembro de 2026.  
+**CI pós-merge:** execução #2001 aprovada; testes, auditoria, compilação Android, assinatura e verificação passaram.  
+**R8/minificação:** desativado; manter esta configuração até que exista plano separado, testes e evidência de que o catálogo não será removido.  
+**Base de estabilidade:** a linha 2.38 foi preservada; a 2.39 altera apenas a seleção/filtragem das bibliotecas de magia e remove a abordagem de pacotes compactados.
 
-## Escopo atual
+## Próxima atualização — EDM2.0 v2.40
 
-Substituir qualquer distribuição compactada da biblioteca de magias por controles simples de ativar/desativar cada livro e suplemento nas duas edições. O catálogo completo continua dentro do APK; as opções apenas filtram as listas exibidas.
+**Objetivo:** auditoria editorial exclusiva das magias já presentes no catálogo.  
+**Branch:** `audit/editorial-audit-v240`, criada sobre a `main` da 2.39.  
+**Alvo de versão:** versionName 2.40 / versionCode 143, ainda não aplicado ao build.  
+**Escopo:** conferir cada ficha contra a fonte correta, edição, publicação e errata; manter as regras de 2014 e 2024 independentes.
 
-A seleção deve ser salva localmente por edição e aplicada tanto à tela Biblioteca quanto ao seletor de magia nas notas. Reimpressões com fontes múltiplas permanecem visíveis enquanto qualquer fonte associada estiver ativa. Magias personalizadas nunca são filtradas.
+A 2.40 não deve alterar interface, downloads, compactação, sincronização, armazenamento ou arquitetura do APK. Não adicionar novos livros nesta entrega. Correções de catálogo só entram com evidência documentada e teste de regressão.
 
-**CI da base restaurada:** aprovada; a v2.38 (versionCode 141) foi preservada como base de atualização.  
-**CI da v2.39:** aprovada na execução #1993, commit ac879a14e2f9d06a369ee84facb4155355470a4f; testes de regressão, auditoria do overlay, build Android, assinatura e verificação do APK concluídos. Artefatos EDM2.0-APK-v2.39 e EDM2.0-PROJETO-FONTE-v2.39 gerados.  
-**Teste físico:** confirmado pelo responsável do projeto; abertura, controles nas duas telas e persistência foram validados.  
-**Resultado:** v2.39 integrada à main; versionName 2.39 / versionCode 142. R8/minificação permanece desativado para preservar a estabilidade e o tamanho aproximado de 16 MB.
+### Linha de base editorial verificada
+
+A leitura direta de `overlay/SpellLibrary.kt` na versão principal encontrou **1.037 declarações e 1.037 IDs únicos**: 362 IDs `5e-`, 375 IDs `55-` e 300 IDs `supp-`. Os totais históricos de 1.230 registros são de um head anterior e não são a contagem reproduzível do arquivo canônico atual.
+
+Foram encontrados 214 campos-base genéricos de classe e 92 marcadores-base de progressão em espaços superiores. A resolução em runtime possui mapeamento para todas as 214 IDs de classe e para todas as 92 IDs de progressão; a 2.40 deve confirmar os valores contra as respectivas fontes, não apenas confiar na existência do helper.
+
+**Estado inicial da revisão:** a matriz editorial estava desatualizada em relação aos lotes documentados em `SPELL_AUDIT.md`. A primeira tarefa é reconciliar ficha por ficha o que foi revisado integralmente, o que recebeu somente correção pontual, o que foi comparado com fonte secundária e o que permanece bloqueado.
+
 
 
 ---
