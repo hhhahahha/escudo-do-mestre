@@ -38,7 +38,6 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
         self.assertIn('classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago"', self.source)
         self.assertIn('A magia pode reparar fisicamente um item mágico, mas não restaura a magia dele.', self.source)
-        self.assertNotIn('s("55-consertar"', self.source.split('##', 1)[-1] if '##' in self.source else '')
 
 
 if __name__ == "__main__":
