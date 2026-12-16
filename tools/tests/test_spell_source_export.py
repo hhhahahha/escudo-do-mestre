@@ -8,6 +8,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 SPELL_LIBRARY = ROOT / "overlay" / "SpellLibrary.kt"
 PACKAGE_UI = ROOT / "overlay" / "OfficialSpellPackageSettings.kt"
+PACKAGE_STORE = ROOT / "overlay" / "OfficialSpellPackage.kt"
 INTEGRATION = ROOT / "overlay" / "integrate-official-spell-packages-v229.py"
 
 
@@ -16,6 +17,7 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
     def setUpClass(cls) -> None:
         cls.library = SPELL_LIBRARY.read_text(encoding="utf-8")
         cls.ui = PACKAGE_UI.read_text(encoding="utf-8")
+        cls.store = PACKAGE_STORE.read_text(encoding="utf-8")
         cls.integration = INTEGRATION.read_text(encoding="utf-8")
 
     def test_exports_both_editions_from_embedded_audited_catalog(self) -> None:
@@ -74,6 +76,16 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
         self.assertNotIn(
             "import androidx.activity.result.contract.ActivityResultContracts",
             self.integration,
+        )
+
+    def test_package_changes_invalidate_the_combined_picker_cache(self) -> None:
+        self.assertIn(
+            "internal fun invalidateSpellCollectionCatalogCache(edition: String)",
+            self.integration,
+        )
+        self.assertIn(
+            "invalidateSpellCollectionCatalogCache(edition)",
+            self.store,
         )
 
     def test_runtime_library_uses_only_installed_packages_and_custom_spells(self) -> None:

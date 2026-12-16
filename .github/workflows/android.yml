@@ -99,6 +99,7 @@ jobs:
           grep -Fq 'CURRENT_SCHEMA_VERSION = 2' "$PACKAGE_STORE" || { echo "::error::Schema ZIP 2 ausente"; exit 1; }
           grep -Fq 'ZipInputStream' "$PACKAGE_STORE" || { echo "::error::Leitor ZIP ausente"; exit 1; }
           grep -Fq 'GZIPInputStream' "$PACKAGE_STORE" || { echo "::error::Compatibilidade GZIP legado ausente"; exit 1; }
+          grep -Fq 'invalidateSpellCollectionCatalogCache(edition)' "$PACKAGE_STORE" || { echo "::error::Instalação/remoção não invalida o cache do seletor"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
           grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
@@ -152,6 +153,7 @@ jobs:
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
           grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
+          grep -Fq 'internal fun invalidateSpellCollectionCatalogCache(edition: String)' "$SPELLS" || { echo "::error::Cache combinado não pode ser invalidado por edição"; exit 1; }
           grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
           echo "Checkpoint: package-store assertions passed."
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"

@@ -325,6 +325,8 @@ object OfficialSpellPackageStore {
         synchronized(loadedCatalogs) {
             loadedCatalogs.remove(edition)
         }
+        // Also invalidate the combined selector cache created by the v2.24 overlay.
+        invalidateSpellCollectionCatalogCache(edition)
     }
 
     private fun editionDirectory(context: Context, edition: String): File =
