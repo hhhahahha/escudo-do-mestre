@@ -1,3 +1,23 @@
+# EDM2.0 v2.37 — correção de perda de notas e caixinhas
+
+**Branch:** `fix/durable-note-sync-v237`, baseada na candidata v2.36.
+
+- [x] Mesclar notas locais e remotas na carga do Firestore.
+- [x] Preservar notas exclusivamente locais durante a mesclagem.
+- [x] Resolver conflitos por timestamp de edição por ficha.
+- [x] Preservar conteúdo local divergente de fichas legadas da v2.36 sem timestamp.
+- [x] Confirmar a cópia local mesclada antes de sincronizar novamente.
+- [x] Marcar edições de ficha e operações de organização com timestamp.
+- [x] Salvar caixinhas após 450 ms e também ao fechar ou concluir a edição.
+- [x] Aguardar confirmação limitada do checkpoint em segundo plano.
+- [x] Acrescentar assertions de regressão à CI.
+- [ ] Confirmar compilação e artefatos assinados na CI.
+- [ ] Testar no Android físico: editar nota, criar/editar caixinha, fechar/reabrir, testar offline/online e reinstalar apenas depois de confirmar a sincronização.
+
+**Limite:** esta atualização protege dados locais que ainda existem no aparelho. Ela não recria dados apagados anteriormente que nunca chegaram à nuvem.
+
+---
+
 # EDM2.0 v2.36 — desempenho e salvamento automático reforçado
 
 **Branch:** `feat/performance-autosave-v236`, baseada em `recovery/v2.30-stable-base` (v2.35 funcional).  
