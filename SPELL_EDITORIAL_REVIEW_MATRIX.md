@@ -68,6 +68,9 @@ Aprovação estrutural, conferência de título/círculo em índice público e c
 | Edição | Fonte | Ficha | Evidência / estado |
 |---|---|---|---|
 | 5.5e (2024) | SRD 5.2.1 | `55-sussurros` — Sussurros Dissonantes (*Dissonant Whispers*) | **Revisada.** Campos aplicáveis conferidos com D&D Beyond Basic Rules 2024 e SRD 5.2.1 oficial; regra de Reação protegida por assertion de CI. |
+| 5.5e (2024) | SRD 5.2.1 | `55-fundir-pedra` — Fundir-se à Pedra (*Meld into Stone*) | **Revisada.** Conjuração, alcance, componentes, duração, classes, custos de movimento, dano de força, expulsão e condição Caído conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-mensagem` — Mensagem (*Message*) | **Revisada.** Ação, alcance, componente S/M, duração, listas de classe, comunicação e bloqueios de barreira conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-consertar` — Reparar (*Mending*) | **Revisada.** Tempo, alcance, componentes, duração, listas de classe, limite do reparo e tratamento de itens mágicos conferidos contra a fonte oficial. |
 
 A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
@@ -87,6 +90,30 @@ Conferência campo a campo da entrada canônica contra as descrições oficiais 
 **Proteção de regressão:** `.github/workflows/android.yml` inclui assertion que exige o trecho da movimentação pela Reação disponível. A aprovação de CI da versão principal não substitui esta conferência editorial, mas a assertion protege a regra contra remoção acidental.
 
 **Fontes primárias:** [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers); [SRD 5.2.1 oficial, página 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+## Rodada inicial — quatro fichas verificadas no SRD 5.2.1 (2024)
+
+### Fundir-se à Pedra — `55-fundir-pedra`
+
+**Estado:** Revisada. Identidade, nível 3, Transmutação, classes Clérigo/Druida/Patrulheiro, ação ou ritual, Toque, V/S, 8 horas, entrada e saída com 1,5 m de deslocamento, dano de 6d6 ou 50 de força e expulsão no espaço livre mais próximo com Caído foram conferidos. A regra de deslocamento em 1,5 m corresponde aos 5 pés da fonte.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Meld into Stone](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#MeldIntoStone); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Mensagem — `55-mensagem`
+
+**Estado:** Revisada. Truque de Transmutação, Bardo/Druida/Feiticeiro/Mago, ação, 36 m (120 pés), componente S/M (fio de cobre), duração de 1 rodada e regras de comunicação/barreiras conferidos. A sobrescrita corrigiu os dados-base antigos: remove V, inclui Druida e mantém apenas os bloqueios de barreira da regra 2024.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Message](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Message); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Reparar — `55-consertar`
+
+**Estado:** Revisada. Truque de Transmutação, Bardo/Clérigo/Druida/Feiticeiro/Mago, 1 minuto, Toque, V/S/M (duas pedras magnéticas), duração instantânea, reparo de uma ruptura ou rasgo até 30 cm e reparo físico de item mágico sem restaurar sua magia foram conferidos. A regra 2024 não concede a exceção de reparar Constructos que aparecia em descrições 2014 antigas.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Mending](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Mending); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Proteção de regressão
+
+O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revistas de Sussurros Dissonantes, Fundir-se à Pedra, Mensagem e Reparar. O teste é descoberto pelo workflow existente de `unittest discover` em `tools/tests`; não altera o APK nem a lógica do aplicativo.
 
 ## Reimpressões EEPC/XGE
 
