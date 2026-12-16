@@ -11,9 +11,10 @@ Substituir qualquer distribuição compactada da biblioteca de magias por contro
 
 A seleção deve ser salva localmente por edição e aplicada tanto à tela Biblioteca quanto ao seletor de magia nas notas. Reimpressões com fontes múltiplas permanecem visíveis enquanto qualquer fonte associada estiver ativa. Magias personalizadas nunca são filtradas.
 
-**CI da base restaurada:** aprovada; APK 2.38 restaurado, assinado e verificado.  
-**CI da candidata 2.39:** pendente para validar os controles individuais, tamanho do APK, assinatura e testes de regressão.  
-**Teste físico:** pendente. Não desinstalar o app para instalar a candidata; o versionCode 142 deve permitir atualização sobre a build 2.38 code 141.
+**CI da base restaurada:** aprovada; a v2.38 (versionCode 141) foi preservada como base de atualização.  
+**CI da v2.39:** aprovada na execução #1993, commit ac879a14e2f9d06a369ee84facb4155355470a4f; testes de regressão, auditoria do overlay, build Android, assinatura e verificação do APK concluídos. Artefatos EDM2.0-APK-v2.39 e EDM2.0-PROJETO-FONTE-v2.39 gerados.  
+**Teste físico:** confirmado pelo responsável do projeto; abertura, controles nas duas telas e persistência foram validados.  
+**Resultado:** v2.39 integrada à main; versionName 2.39 / versionCode 142. R8/minificação permanece desativado para preservar a estabilidade e o tamanho aproximado de 16 MB.
 
 
 ---
