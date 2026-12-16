@@ -38,6 +38,13 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
         self.assertIn('classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago"', self.source)
         self.assertIn('A magia pode reparar fisicamente um item mágico, mas não restaura a magia dele.', self.source)
+        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
+        helper = self.source[helper_start:helper_end]
+        case_start = helper.index('"55-consertar" -> copy(')
+        case_end = helper.index('"5e-mensagem" -> copy(', case_start)
+        mending_override = helper[case_start:case_end]
+        self.assertNotIn("Constructo", mending_override)
 
 
 if __name__ == "__main__":
