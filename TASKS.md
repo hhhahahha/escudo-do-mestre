@@ -1,3 +1,23 @@
+# EDM2.0 v2.38 — consolidação e estabilidade
+
+**Branch:** `fix/v238-consolidation-stability`, baseada no head da v2.37.
+
+- [x] Confirmar que `main` é ancestral da linha de recuperação (91 commits à frente, sem commits pendentes de main).
+- [x] Confirmar que a v2.37 acrescenta 25 commits sobre essa base.
+- [x] Confirmar que a correção da capa da PR #52 já está incluída na base da v2.37 e que o script é idêntico.
+- [x] Confirmar que o overlay executa o patch de capa antes de compilar o app.
+- [x] Preservar as correções de sincronização e salvamento de caixinhas da v2.37.
+- [x] Atualizar versionName para 2.38 e versionCode para 139.
+- [x] Acrescentar assertions de CI para os marcadores da correção de capa e estabilidade.
+- [ ] Executar testes Python, auditoria, compilação Gradle, assinatura e verificação do APK.
+- [ ] Confirmar artefatos APK e projeto-fonte da v2.38.
+- [ ] Testar no Android físico: abrir notas longas, trocar e excluir capa, editar páginas/caixinhas, fechar/reabrir e usar o editor por período prolongado.
+- [ ] Verificar sincronização após exclusão da capa, uso offline/online e pressão de memória.
+
+**Nota:** a CI pode validar o código e empacotar o APK, mas não substitui o teste em aparelho físico.
+
+---
+
 # EDM2.0 v2.37 — correção de perda de notas e caixinhas
 
 **Branch:** `fix/durable-note-sync-v237`, baseada na candidata v2.36.
