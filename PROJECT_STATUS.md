@@ -20,10 +20,11 @@ A 2.40 não deve alterar interface, downloads, compactação, sincronização, a
 ### Ponto de controle atual — inventário SRD 5.2.1 (16 de dezembro de 2026)
 
 - Inventário-mestre criado em `SRD_5_2_1_INVENTORY.md`, com as **339 magias** do SRD 5.2.1 e distribuição por círculo.
-- **30 fichas revisadas individualmente**: 14 da primeira rodada, 8 da segunda e 8 da terceira. O inventário liga 143 títulos oficiais a IDs candidatos; 113 desses ainda aguardam cotejo. Outros 196 títulos permanecem sem ID local ligado. No total, **309 fichas ainda aguardam revisão integral**; o grupo SRD 5.2.1 não está concluído.
+- **38 fichas revisadas individualmente**: 14 da primeira rodada, 8 da segunda, 8 da terceira e 8 da quarta. O inventário liga 147 títulos oficiais a IDs candidatos; 109 desses ainda aguardam cotejo. Outros 192 títulos permanecem sem ID local ligado. No total, **301 fichas ainda aguardam revisão integral**; o grupo SRD 5.2.1 não está concluído.
 - Correções da segunda rodada: Augúrio, Banimento, Barreira de Lâminas, Bênção, Bom Fruto e Bordão Místico. Aura da Vida e Pele de Árvore foram conferidas sem ajustes.
 - Terceira rodada: Befuddlement, Black Tentacles, Blight, Blindness/Deafness, Blink, Blur, Burning Hands e Call Lightning; correções aplicadas a Befuddlement, Blight, Blindness/Deafness, Blink, Blur e Call Lightning. Black Tentacles e Burning Hands foram confirmadas sem ajustes.
-- Sete testes de regressão acrescentados em `tools/tests/test_v240_spell_editorial_review.py`.
+- Quarta rodada: Charm Person, Chill Touch, Chromatic Orb, Circle of Death, Clone, Cloudkill, Color Spray e Command. Corrigidos Charm Person, Chill Touch, Chromatic Orb, Clone, Cloudkill e Color Spray; Circle of Death e Command foram confirmadas sem ajustes.
+- Oito testes de regressão acrescentados nesta quarta rodada em `tools/tests/test_v240_spell_editorial_review.py`.
 - Arquivos de catálogo, matriz e testes alterados exclusivamente na branch `audit/editorial-audit-v240`. Nenhuma alteração na `main`, interface, arquitetura, armazenamento ou funções do APK.
 - **Validação pendente:** CI do novo head após as alterações e teste manual do APK em dispositivo. A aprovação de CI do commit anterior não valida este novo commit.
 - PR #59 continua em draft. Não integrar nem publicar v2.40 até concluir as 339 revisões, as etapas 2014/PHB/suplementos e o teste do dispositivo.
