@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Trinta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 147 títulos com ID candidato localizado (109 ainda sem cotejo editorial) e 192 sem ID local ligado; assim, 301 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Quarenta e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 151 títulos com ID candidato localizado (105 ainda sem cotejo editorial) e 188 sem ID local ligado; assim, 293 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -314,3 +314,23 @@ Conferência individual da ficha canônica com a descrição oficial de *Animal 
 **Resultado:** os valores e cláusulas registrados na ficha correspondem à descrição oficial. As conversões de 25/50 milhas para aproximadamente 40/80 km são arredondamentos métricos coerentes, não divergências mecânicas. Nenhuma alteração no código foi necessária.
 
 **Fonte primária:** [D&D Beyond — Basic Rules 2024, Spell Descriptions, Animal Messenger](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#AnimalMessenger); [SRD 5.2.1 oficial, Spell Descriptions](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109).
+
+
+
+## Quinta rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas seguintes foram conferidas com as páginas impressas 117–118 do SRD 5.2.1. O total chega a **46 fichas distintas revisadas individualmente**.
+
+| ID(s) | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-comunhao` | Comunhão (*Commune*) | 117 | **Revisada e corrigida.** Material ajustado para incenso; incluídos o limite de três perguntas, as respostas incertas em assuntos desconhecidos e a chance cumulativa de 25% de não receber resposta após conjurações repetidas antes de um Descanso Longo. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-comunhao-com-natureza` / `55-comunhao-natureza` | Comunhão com a Natureza (*Commune with Nature*) | 117 | **Revisada.** Dois aliases conferidos quanto ao alcance de 3 milhas ao ar livre/300 pés em cavernas, limite em locais construídos e cinco categorias de fatos; sem ajuste necessário. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-compreender-idiomas` | Compreender Idiomas (*Comprehend Languages*) | 117 | **Revisada.** Compreensão literal de idiomas ouvidos/sinalizados, toque na superfície escrita, leitura de uma página por minuto e exclusão de símbolos/mensagens secretas conferidos. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-compulsao` | Compulsão (*Compulsion*) | 117 | **Revisada.** Direção horizontal designada por Ação Bônus, movimento pelo caminho mais seguro e repetição do teste ao final do movimento correspondem à fonte nos campos auditados. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-cone-frio` | Cone de Frio (*Cone of Cold*) | 117 | **Revisada e corrigida.** Druida foi acrescentado à lista de classes de 2024. Cone de 18 m, 8d8 de frio, teste de Constituição, estátua congelada e progressão foram conferidos. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-confusao` | Confusão (*Confusion*) | 117 | **Revisada e corrigida.** Reposta a tabela completa de comportamento d10, proibição de Ações Bônus/Reações, repetição do teste ao fim do turno e aumento de 1,5 m no raio por nível de espaço acima do 4º. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-conjurar-animais` | Conjurar Animais (*Conjure Animals*) | 118 | **Revisada.** Área de matilha Grande, movimento, gatilhos de aproximação/entrada/fim de turno, dano e limite de uma salvaguarda por criatura por turno conferidos sem ajuste. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-celestial` | Conjurar Celestial (*Conjure Celestial*) | 118 | **Revisada.** Cilindro de 3 m de raio por 12 m de altura, escolha entre luz curativa/radiante, movimento de 9 m, recorrência por turno e escalonamento conferidos sem ajuste. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+
+**Regressão:** oito testes novos cobrem as fichas desta rodada, incluindo ambos os aliases de Comunhão com a Natureza.
+
