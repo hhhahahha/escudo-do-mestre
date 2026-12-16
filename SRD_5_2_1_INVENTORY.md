@@ -14,7 +14,7 @@
 | Fichas restantes para revisão integral | **300** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **147** |
 | Títulos ainda sem ID local ligado na matriz | **192** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **109** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **108** |
 
 ### Distribuição por círculo
 
