@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Quatorze fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Vinte e duas fichas estão revisadas individualmente por ID: (inventário oficial de 339 entradas em `SRD_5_2_1_INVENTORY.md`; 317 permanecem pendentes de mapeamento e cotejo). Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -194,6 +194,23 @@ O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revi
 O relatório `SPELL_AUDIT.md` registra o cotejo individual de 43 pares EEPC/XGE (43/43), com 86 registros separados. Diferenças corrigidas por errata e divergências nas listas de classe, incluindo Onda de Maré e Redemoinho, foram preservadas.
 
 Este resultado cobre somente esses 43 pares. Não significa que toda a coleção de Xanathar, EEPC ou os demais suplementos esteja integralmente revisada.
+
+## Segunda rodada — oito fichas do SRD 5.2.1 (2024)
+
+**Inventário completo:** [`SRD_5_2_1_INVENTORY.md`](SRD_5_2_1_INVENTORY.md), com as 339 entradas oficiais, a distribuição por círculo e o estado individual de cobertura. Nesta rodada, oito fichas adicionais foram comparadas com as páginas oficiais pertinentes; o total individualmente revisado chega a 22.
+
+| ID | Magia | Página do SRD | Estado e resultado |
+|---|---|---:|---|
+| `55-augurio` | Augúrio (*Augury*) | 110 | **Revisada e corrigida.** O quarto presságio foi identificado como Indifference (nem bom nem mau), e a regra agora inclui circunstâncias que podem mudar o resultado e a chance cumulativa de 25% por conjuração após a primeira de não receber resposta. [Fonte oficial, p. 110](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110). |
+| `55-aura-da-vida` | Aura da Vida (*Aura of Life*) | 110 | **Revisada.** Emanação, Resistência a dano necrótico, proteção contra redução do máximo de PV e recuperação de 1 PV por aliado com 0 PV no início do turno correspondem à fonte; nenhum ajuste foi necessário. [Fonte oficial, p. 110](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=110). |
+| `55-banimento` | Banimento (*Banishment*) | 111 | **Revisada e corrigida.** Substituída a regra de retorno ao plano natal da versão 2014 pela regra 2024: pentáculo como componente, semiplano inofensivo, condição Incapacitado, destino especial para Aberrações/Celestiais/Elementais/Feéricos/Corruptores se a duração completa for mantida e escalonamento de alvos. [Fonte oficial, p. 111](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111). |
+| `55-barreira-laminas` | Barreira de Lâminas (*Blade Barrier*) | 112 | **Revisada e corrigida.** Dano alterado para força; cobertura ajustada para três quartos; Terreno Difícil, espessura da parede e gatilhos de entrada/fim do turno foram incluídos, com limite de uma salvaguarda por turno. [Fonte oficial, p. 112](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112). |
+| `55-bencao` | Bênção (*Bless*) | 112 | **Revisada e corrigida.** Componente material corrigido para símbolo sagrado avaliado em pelo menos 5 PO, e a regra agora afirma que o alvo soma 1d4 às jogadas de ataque e testes de resistência. [Fonte oficial, p. 112](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112). |
+| `55-bom-fruto` | Bom Fruto (*Goodberry*) | 136 | **Revisada e corrigida.** Escola Conjuração, alcance Pessoal, duração de 24 horas e consumo como Ação Bônus corrigidos; incluídos nutrição diária e desaparecimento de bagas não consumidas. [Fonte oficial, p. 136](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=136). |
+| `55-bordao-magico` | Bordão Místico (*Shillelagh*) | 161 | **Revisada e corrigida.** Removida a concessão indevida da propriedade mágica à arma; mantidos o dado de dano, a escolha entre força e tipo normal e os aprimoramentos por nível de personagem. [Fonte oficial, p. 161](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=161). |
+| `55-casca-arvore` | Pele de Árvore (*Barkskin*) | 111 | **Revisada.** Ação bônus, Toque, duração de 1 hora, ausência de Concentração e CA 17 quando a CA atual for inferior correspondem à fonte; nenhum ajuste foi necessário. [Fonte oficial, p. 111](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111). |
+
+**Proteção de regressão:** sete testes adicionais foram incluídos em `tools/tests/test_v240_spell_editorial_review.py`, cobrindo as seis correções e a confirmação sem ajustes de Aura da Vida e Pele de Árvore. A execução da CI será vinculada ao novo head da PR; a aprovação anterior não é reaproveitada como aprovação deste commit.
 
 ## Registro obrigatório de divergências
 
