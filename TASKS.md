@@ -9,8 +9,8 @@
 - [x] Preservar as correções de sincronização e salvamento de caixinhas da v2.37.
 - [x] Atualizar versionName para 2.38 e versionCode para 139.
 - [x] Acrescentar assertions de CI para os marcadores da correção de capa e estabilidade.
-- [ ] Executar testes Python, auditoria, compilação Gradle, assinatura e verificação do APK.
-- [ ] Confirmar artefatos APK e projeto-fonte da v2.38.
+- [x] Executar testes Python, auditoria do overlay, exportação Kotlin real, compilação Gradle, assinatura e verificação do APK na CI.
+- [x] Confirmar artefatos APK e projeto-fonte da v2.38 (APK: 15.496.650 bytes; fonte: 1.278.866 bytes).
 - [ ] Testar no Android físico: abrir notas longas, trocar e excluir capa, editar páginas/caixinhas, fechar/reabrir e usar o editor por período prolongado.
 - [ ] Verificar sincronização após exclusão da capa, uso offline/online e pressão de memória.
 
