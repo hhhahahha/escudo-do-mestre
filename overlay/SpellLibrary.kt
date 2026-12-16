@@ -1894,6 +1894,43 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         higherLevels = "O dano aumenta em 1d10 por nível do espaço acima do 3º.",
         mechanics = "Uma nuvem de tempestade surge em um ponto visível dentro do alcance, acima de você. Ao conjurar a magia, escolha um ponto que possa ver sob a nuvem; um relâmpago atinge esse ponto, e cada criatura a até 1,5 m dele faz um teste de resistência de Destreza, sofrendo 3d10 de dano elétrico em falha ou metade em sucesso. Até a magia terminar, você pode usar uma Ação Mágica para chamar outro relâmpago da mesma maneira, no mesmo ponto ou em outro. Se estiver ao ar livre durante uma tempestade quando conjurar a magia, ela lhe dá controle sobre essa tempestade em vez de criar outra, e o dano aumenta em 1d10."
     )
+    // SRD 5.2.1 (2024): Charm Person ends if the caster or allies damage the target; the Charmed creature is Friendly.
+    "55-enfeiticar-pessoa" -> copy(
+        mechanics = "Um Humanoide que você possa ver no alcance faz um teste de resistência de Sabedoria. Ele faz esse teste com Vantagem se você ou seus aliados estiverem lutando contra ele. Em uma falha, o alvo fica Enfeitiçado até a magia terminar ou até que você ou seus aliados causem dano a ele. A criatura Enfeitiçada é Amigável a você. Quando a magia termina, o alvo sabe que foi Enfeitiçado por você."
+    )
+    // SRD 5.2.1 (2024): Chill Touch no longer creates a grasping spectral hand.
+    "55-toque-arrepiante" -> copy(
+        mechanics = "Faça um ataque mágico corpo a corpo contra um alvo ao seu alcance. Em um acerto, o alvo sofre 1d10 de dano necrótico e não pode recuperar Pontos de Vida até o final do seu próximo turno."
+    )
+    // SRD 5.2.1 (2024): Chromatic Orb's leap trigger and slot-dependent maximum leaps.
+    "55-orbe-cromatico" -> copy(
+        components = "V, S, M (um diamante avaliado em pelo menos 50 PO)",
+        damageOrHealing = "3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante (tipo escolhido)",
+        attack = "Ataque mágico à distância.",
+        mechanics = "Lance um orbe de energia contra um alvo dentro do alcance. Escolha ácido, frio, fogo, elétrico, veneno ou trovejante como tipo de dano e faça um ataque mágico à distância. Em um acerto, o alvo sofre 3d8 de dano do tipo escolhido. Se dois ou mais dados d8 mostrarem o mesmo número, o orbe salta para outro alvo diferente à sua escolha, a até 9 m do alvo atingido. Faça uma nova jogada de ataque contra esse novo alvo e uma nova rolagem de dano. O orbe não pode saltar novamente, a menos que você conjure a magia usando um espaço de 2º círculo ou superior. Uma criatura só pode ser alvo uma vez por conjuração.",
+        higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 1º. O orbe pode saltar no máximo um número de vezes igual ao nível do espaço gasto."
+    )
+    // SRD 5.2.1 (2024): the flesh is the target, not a consumed Material component.
+    "55-clone" -> copy(
+        components = "V, S, M (um diamante avaliado em pelo menos 1.000 PO, consumido pela magia, e um recipiente selável avaliado em pelo menos 2.000 PO, grande o bastante para acomodar a criatura clonada)",
+        areaOfEffect = "Alvo: uma criatura tocada ou pelo menos 1 polegada cúbica de sua carne; a duplicata se forma dentro do recipiente usado na conjuração.",
+        mechanics = "Toque uma criatura ou pelo menos 1 polegada cúbica de sua carne. Uma duplicata inerte se forma dentro do recipiente usado na conjuração e termina de crescer após 120 dias; você escolhe se o clone terá a mesma idade da criatura ou será mais jovem. O clone permanece inerte e dura indefinidamente enquanto seu recipiente não for perturbado. Se a criatura original morrer depois que o clone terminar de se formar, a alma dela é transferida para o clone se estiver livre e disposta a retornar. O clone é fisicamente idêntico ao original e possui a mesma personalidade, memórias e capacidades, mas não recebe nenhum equipamento do original. Os restos mortais da criatura original, se houver, tornam-se inertes e não podem ser revividos, pois a alma está em outro lugar."
+    )
+    // SRD 5.2.1 (2024): both local IDs for Cloudkill share the complete trigger and movement rules.
+    "55-nuvem-mortifera", "55-nevoa-mortal" -> copy(
+        areaOfEffect = "Esfera de 6 m de raio, centrada em um ponto dentro do alcance; a área fica Pesadamente Obscurecida.",
+        damageOrHealing = "5d8 de dano de veneno; metade em sucesso.",
+        savingThrow = "Constituição; falha: 5d8 de dano de veneno; sucesso: metade.",
+        higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 5º.",
+        mechanics = "Você cria uma esfera de névoa amarelo-esverdeada com raio de 6 m, centrada em um ponto dentro do alcance. A névoa dura pela duração ou até ser dispersada por vento forte, como o criado por Lufada de Vento, encerrando a magia. A área fica Pesadamente Obscurecida. Cada criatura na esfera faz um teste de resistência de Constituição, sofrendo 5d8 de dano de veneno em falha ou metade em sucesso. A criatura também faz esse teste quando a esfera se move para o espaço dela, quando entra na esfera ou quando termina seu turno nela. Uma criatura faz esse teste apenas uma vez por turno. A esfera se move 3 m para longe de você no início de cada um dos seus turnos."
+    )
+    // SRD 5.2.1 (2024): Color Spray is a Constitution save against Blinded, not a hit-point pool.
+    "55-leque-colorido", "55-leque-cromatico" -> copy(
+        components = "V, S, M (uma pitada de areia colorida)",
+        areaOfEffect = "Cone de 4,5 m originado em você.",
+        savingThrow = "Constituição; falha: o alvo fica Cego até o final do seu próximo turno.",
+        mechanics = "Você lança uma deslumbrante variedade de luzes piscantes e coloridas. Cada criatura em um Cone de 4,5 m originado em você deve ser bem-sucedida em um teste de resistência de Constituição ou fica Cega até o final do seu próximo turno."
+    )
     else -> this
 }
 
