@@ -163,5 +163,97 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('A magia termina se você ou um aliado causar dano ao alvo.', self.source)
         self.assertIn('Você pode escolher uma Besta adicional por nível do espaço acima do 1º.', self.source)
 
+
+    def _completed_core_overrides(self):
+        start = self.source.index("private fun LibrarySpell.withCompletedSpellRules()")
+        end = self.source.index("private fun LibrarySpell.withCompletedSupplementMechanics()", start)
+        return self.source[start:end]
+
+    def test_augury_2024_uses_indifference_and_no_answer_chance(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-augurio" -> copy(')
+        end = helper.index('"55-banimento" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Indifference (nem bom nem mau)', spell)
+        self.assertIn('não considera circunstâncias', spell)
+        self.assertIn('chance cumulativa de 25% por conjuração após a primeira de não receber resposta', spell)
+        self.assertNotIn('leituras aleatórias', spell)
+
+    def test_banishment_2024_replaces_2014_native_plane_rule(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-banimento" -> copy(')
+        end = helper.index('"55-barreira-laminas" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('M (um pentáculo)', spell)
+        self.assertIn('semiplano inofensivo', spell)
+        self.assertIn('fica Incapacitada', spell)
+        self.assertIn('Aberração, Celestial, Elemental, criatura Feérica ou Corruptor', spell)
+        self.assertIn('local aleatório em um plano associado ao seu tipo de criatura', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 4º', spell)
+        self.assertNotIn('nativa de outro plano', spell)
+
+    def test_blade_barrier_2024_uses_force_damage_three_quarters_cover_and_difficult_terrain(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-barreira-laminas" -> copy(')
+        end = helper.index('"55-bencao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('6d10 de dano de força', spell)
+        self.assertIn('Cobertura de Três Quartos', spell)
+        self.assertIn('Terreno Difícil', spell)
+        self.assertIn('1,5 m de espessura', spell)
+        self.assertIn('entra no espaço da parede ou termina seu turno nele', spell)
+        self.assertIn('apenas uma vez por turno', spell)
+        self.assertNotIn('6d10 cortante', spell)
+        self.assertNotIn('cobertura total', spell)
+
+    def test_bless_2024_uses_holy_symbol_component_and_adds_d4(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bencao" -> copy(')
+        end = helper.index('"55-bom-fruto" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('símbolo sagrado avaliado em pelo menos 5 PO', spell)
+        self.assertIn('soma 1d4 ao resultado', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 1º', spell)
+        self.assertNotIn('gota de água benta', spell)
+
+    def test_goodberry_2024_matches_school_range_duration_and_bonus_action(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bom-fruto" -> copy(')
+        end = helper.index('"55-bordao-magico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('school = "Conjuração"', spell)
+        self.assertIn('range = "Pessoal"', spell)
+        self.assertIn('duration = "24 horas"', spell)
+        self.assertIn('Dez bagas aparecem em sua mão', spell)
+        self.assertIn('Ação Bônus', spell)
+        self.assertIn('nutrição suficiente para sustentá-la por um dia', spell)
+        self.assertIn('bagas não consumidas desaparecem', spell)
+
+    def test_shillelagh_2024_does_not_grant_magic_property(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bordao-magico" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('dado de dano passa a ser d8', spell)
+        self.assertIn('escolhe entre dano de força ou o tipo normal da arma', spell)
+        self.assertIn('atributo de conjuração no lugar de Força', spell)
+        self.assertNotIn('A arma se torna mágica', spell)
+
+    def test_aura_of_life_and_barkskin_2024_already_match_srd(self):
+        aura_start = self.source.index('"55-aura-da-vida"')
+        aura = self.source[aura_start:aura_start + 1500]
+        self.assertIn('"Concentração, até 10 minutos"', aura)
+        self.assertIn('Resistência a dano necrótico', aura)
+        self.assertIn('PV máximos não podem ser reduzidos', aura)
+        self.assertIn('0 PV no início do turno recupera 1 PV', aura)
+
+        bark_start = self.source.index('s("55-casca-arvore"')
+        bark = self.source[bark_start:bark_start + 700]
+        self.assertIn('"1 ação bônus","Toque"', bark)
+        self.assertIn('"1 hora"', bark)
+        self.assertIn('"Druida, Patrulheiro"', bark)
+        self.assertIn('CA do alvo passa a ser 17', bark)
+        self.assertNotIn('Concentração', bark)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
