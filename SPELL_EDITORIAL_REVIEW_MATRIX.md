@@ -11,12 +11,12 @@ Leitura direta do arquivo canônico na `main` da v2.39:
 
 | Grupo | Prefixo | Declarações | IDs únicos |
 |---|---|---:|---:|
-| D&D 5e (2014) | `5e-` | 362 | 362 |
-| D&D 5.5e (2024) | `55-` | 375 | 375 |
+| D&D 5e (2014) | `5e-` | 369 | 368 |
+| D&D 5.5e (2024) | `55-` | 385 | 384 |
 | Suplementos | `supp-` | 300 | 300 |
-| **Total** |  | **1.037** | **1.037** |
+| **Total** |  | **1.054** | **1.052** |
 
-A contagem confirma unicidade dos IDs no arquivo atual; não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Totais históricos de 1.230 registros não devem ser usados como contagem corrente sem extração reproduzível do head atual. A comparação com as branches `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` encontrou o mesmo conjunto de 1.037 IDs; a diferença para 1.230 é documental/contábil e não indica, por si só, perda de fichas.
+A contagem não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Duas IDs têm duas declarações estáticas: `5e-flecha-acida` (Player’s Handbook 2014/SRD 5.1) e `55-inverter-gravidade` (dois lotes SRD 5.2.1); o carregador as consolida por identidade e elas serão revistas nas fases correspondentes. A comparação com `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` encontrou o mesmo conjunto de 1.052 IDs únicos. O total histórico de 1.230 é uma divergência documental/contábil, não evidência de perda.
 
 ## Critérios por ficha
 
@@ -37,6 +37,18 @@ A contagem confirma unicidade dos IDs no arquivo atual; não comprova cobertura 
 - **Bloqueada:** fonte primária/licenciada indisponível ou evidência insuficiente.
 
 Aprovação estrutural, conferência de título/círculo em índice público e comparação com transcrição secundária são evidências úteis, mas não equivalem automaticamente à revisão integral.
+
+## Fontes compartilhadas entre SRD 5.2.1 e Player’s Handbook (2024)
+
+A conferência do índice oficial de magias do SRD e das descrições nas páginas pertinentes confirmou que estes registros devem permanecer disponíveis quando qualquer uma das duas bibliotecas for ativada:
+
+| ID | Magia | Estado editorial da fonte |
+|---|---|---|
+| `55-chuva-meteoros` / `55-chuva-de-meteoros` | Chuva de Meteoros (*Meteor Swarm*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa desta ficha permanece pendente. |
+| `55-ilusao-menor` | Ilusão Menor (*Minor Illusion*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa permanece pendente. |
+| `55-mente-em-branco` | Mente em Branco (*Mind Blank*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa permanece pendente. |
+
+A fonte de cada ficha agora inclui ambas as publicações, para que os controles individuais de biblioteca não ocultem uma magia que também pertence ao SRD. Farpas Mentais (*Mind Sliver*), Telepatia (*Telepathy*), Palavra de Poder: Fortificar (*Power Word Fortify*) e Tempestade Radiante de Jallarzi (*Jallarzi’s Storm of Radiance*) não foram identificadas no texto de magias do SRD 5.2.1 consultado e continuam atribuídas ao Player’s Handbook 2024. Não confundir a entrada de regra geral “Telepatia” do glossário com a magia Telepathy.
 
 ## Estado por edição e grupo de fonte
 
