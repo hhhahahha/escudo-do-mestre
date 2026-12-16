@@ -71,6 +71,8 @@ Aprovação estrutural, conferência de título/círculo em índice público e c
 | 5.5e (2024) | SRD 5.2.1 | `55-fundir-pedra` — Fundir-se à Pedra (*Meld into Stone*) | **Revisada.** Conjuração, alcance, componentes, duração, classes, custos de movimento, dano de força, expulsão e condição Caído conferidos contra a fonte oficial. |
 | 5.5e (2024) | SRD 5.2.1 | `55-mensagem` — Mensagem (*Message*) | **Revisada.** Ação, alcance, componente S/M, duração, listas de classe, comunicação e bloqueios de barreira conferidos contra a fonte oficial. |
 | 5.5e (2024) | SRD 5.2.1 | `55-consertar` — Reparar (*Mending*) | **Revisada.** Tempo, alcance, componentes, duração, listas de classe, limite do reparo e tratamento de itens mágicos conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-espinho-mental` — Espinho Mental (*Mind Spike*) | **Revisada.** Corrigida divergência grave: nível 0/Evocação e componentes/alcance incorretos foram substituídos por nível 2/Adivinhação, S, 36 m e Concentração até 1 hora; rastreamento e progressão cotejados. |
+| 5.5e (2024) | SRD 5.2.1 | `55-enfeiticar-monstro` — Enfeitiçar Monstro (*Charm Monster*) | **Revisada.** Corrigido alcance de 27 m para 9 m e completado o encerramento do encanto quando o conjurador ou aliados causam dano ao alvo. Classes, salvaguarda, amizade e progressão conferidas. |
 
 A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
@@ -114,6 +116,28 @@ Fonte primária: [D&D Beyond — Basic Rules 2024, Mending](https://www.dndbeyon
 ### Proteção de regressão
 
 O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revistas de Sussurros Dissonantes, Fundir-se à Pedra, Mensagem e Reparar. O teste é descoberto pelo workflow existente de `unittest discover` em `tools/tests`; não altera o APK nem a lógica do aplicativo.
+
+## Correções confirmadas — rodada adicional SRD 5.2.1 (2024)
+
+### Espinho Mental — `55-espinho-mental` (*Mind Spike*)
+
+**Estado:** Revisada e corrigida. A ficha anterior continha uma sobrescrita editorial gravemente incorreta que convertia a magia em truque de Evocação. A fonte oficial confirma 2º círculo, Adivinhação, Feiticeiro/Bruxo/Mago, 1 ação, 36 m (120 pés), S, Concentração até 1 hora, salvaguarda de Sabedoria, 3d8 psíquico (metade em sucesso), rastreamento do alvo após falha enquanto ambos estão no mesmo plano, impedimento de esconder-se/invisibilidade contra o conjurador e +1d8 por espaço acima do 2º.
+
+**Correção aplicada:** removida a sobrescrita que declarava 0º círculo/Evocação e duração incorreta; base corrigida para 2º círculo/Adivinhação, alcance 36 m, componente S, concentração, regra de rastreamento e progressão. O ID de Mind Spike de XGE permanece como outra ficha, separada.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Mind Spike](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#MindSpike); [SRD 5.2.1 oficial, página 149](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149).
+
+### Enfeitiçar Monstro — `55-enfeiticar-monstro` (*Charm Monster*)
+
+**Estado:** Revisada e corrigida. A fonte oficial confirma 4º círculo, Encantamento, Bardo/Druida/Feiticeiro/Bruxo/Mago, 1 ação, alcance 9 m (30 pés), V/S, duração de 1 hora e salvaguarda de Sabedoria com Vantagem se o conjurador ou aliados estiverem lutando contra a criatura. Em falha, o alvo fica Enfeitiçado e Amigável ao conjurador; o efeito termina quando a magia acaba ou quando o conjurador/aliados causam dano ao alvo. Ao fim, a criatura sabe que foi enfeitiçada. Espaços superiores afetam um alvo adicional por nível acima do 4º.
+
+**Correções aplicadas:** alcance de 27 m para 9 m e inclusão expressa da condição de encerramento por dano, preservando a duração e progressão da fonte.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Charm Monster](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CharmMonster); [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+
+### Proteção de regressão
+
+`tools/tests/test_v240_spell_editorial_review.py` agora verifica nível, escola, alcance, componentes, duração, classes, efeito de rastreamento e progressão de Espinho Mental, além do alcance e término de Enfeitiçar Monstro. Essas duas correções foram feitas apenas na branch da 2.40; a `main` 2.39 permanece intacta.
 
 ## Reimpressões EEPC/XGE
 
