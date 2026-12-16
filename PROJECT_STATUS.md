@@ -8,7 +8,7 @@
 
 **Escopo da 2.38:** consolidar toda a linha de desenvolvimento sobre a `main`, manter os patches de capa/editor, autosave e persistência, e validar a integração com CI.
 
-**Validação pendente nesta candidata:** testes Python, auditoria do overlay, Gradle, APK assinado, verificação de assinatura e geração dos artefatos. A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
+**CI final:** aprovada no commit `6a96ac801eb9de33a27ff056661673c2a534fc8d`. Os testes Python, auditoria do overlay, build Android, assinatura, verificação do APK e exportação/auditoria do catálogo Kotlin passaram. Artefatos gerados: `EDM2.0-APK-v2.38` (15.496.650 bytes) e `EDM2.0-PROJETO-FONTE-v2.38` (1.278.866 bytes). A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
 
 ---
 
