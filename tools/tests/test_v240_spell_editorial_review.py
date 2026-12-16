@@ -84,7 +84,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn(shared_source, self.source[minor_start:minor_end])
 
         mind_blank_start = self.source.index('id = "55-mente-em-branco"')
-        mind_blank_end = self.source.index('englishName = "Mind Blank"', mind_blank_start)
+        mind_blank_end = self.source.index("        ),", mind_blank_start)
         self.assertIn(shared_source, self.source[mind_blank_start:mind_blank_end])
 
     def test_calm_emotions_2024_matches_srd_humanoid_targets_and_effects(self):
