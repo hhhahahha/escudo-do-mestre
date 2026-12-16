@@ -75,15 +75,20 @@ if old_cache_write in source:
 elif new_cache_write not in source:
     raise SystemExit("Source-aware cache write not found.")
 
+picker_start = source.find("fun SpellCollectionPickerDialog(")
+if picker_start < 0:
+    raise SystemExit("SpellCollectionPickerDialog not found.")
 picker_edition = '    var edition by remember { mutableStateOf(if (initialEdition == "5e") "5e" else "5.5e") }'
-if picker_edition not in source:
+edition_position = source.find(picker_edition, picker_start)
+if edition_position < 0:
     raise SystemExit("Picker edition state not found.")
-if "val disabledSources = rememberDisabledSpellSources(context, edition)" not in source:
-    source = source.replace(
-        picker_edition,
-        picker_edition + '\n    val disabledSources = rememberDisabledSpellSources(context, edition)',
-        1
-    )
+picker_search_anchor = '    var search by remember(edition) { mutableStateOf("") }'
+search_position = source.find(picker_search_anchor, edition_position)
+if search_position < 0:
+    raise SystemExit("Picker search state not found.")
+picker_state = source[edition_position:search_position]
+if "val disabledSources = rememberDisabledSpellSources(context, edition)" not in picker_state:
+    source = source[:edition_position] + picker_edition + '\n    val disabledSources = rememberDisabledSpellSources(context, edition)' + source[edition_position + len(picker_edition):]
 
 old_picker_effects = (
     """    LaunchedEffect(context, edition, disabledSources) {
