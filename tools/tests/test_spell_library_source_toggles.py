@@ -40,6 +40,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn("disabledSourcesKey", self.integrator)
         self.assertIn("rememberDisabledSpellSources(context, edition)", self.integrator)
         self.assertIn("loadSpellCollectionCatalog(appContext, edition, disabledSources)", self.integrator)
+        self.assertIn("picker_state = source[edition_position:search_position]", self.integrator)
 
     def test_old_package_manager_is_removed_from_build(self):
         for marker in ("OfficialSpellPackageStore", "writeAuditedSpellSourceJsonZip", "ZipOutputStream", "application/zip"):
