@@ -255,5 +255,93 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('CA do alvo passa a ser 17', bark)
         self.assertNotIn('Concentração,', bark.split('rules=')[0])
 
+
+    def test_befuddlement_2024_repeat_save_and_end_conditions_match_srd(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-embotamento", "55-enfraquecer-intelecto" -> copy(')
+        end = helper.index('"55-malogro", "55-murchar" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('10d12 de dano psíquico', spell)
+        self.assertIn('não pode conjurar magias nem realizar a ação Mágica', spell)
+        self.assertIn('Ao final de cada período de 30 dias', spell)
+        self.assertIn('Restauração Maior, Curar ou Desejo', spell)
+
+    def test_black_tentacles_2024_matches_srd_area_and_escape_action(self):
+        start = self.source.index('sp("55-tentaculos-negros"')
+        spell = self.source[start:start + 1800]
+        self.assertIn('"27 m"', spell)
+        self.assertIn('"Mago"', spell)
+        self.assertIn('Quadrado de 6 m de lado', spell)
+        self.assertIn('Terreno Difícil', spell)
+        self.assertIn('3d6 de dano contundente', spell)
+        self.assertIn('Força (Atletismo)', spell)
+        self.assertIn('apenas uma vez por turno', spell)
+
+    def test_blight_2024_plant_creatures_automatically_fail(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-malogro", "55-murchar" -> copy(')
+        end = helper.index('"55-cegueira-surdez" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('criatura do tipo Planta falha automaticamente', spell)
+        self.assertIn('planta não mágica que não seja uma criatura', spell)
+        self.assertIn('apenas murcha e morre', spell)
+        self.assertIn('1d8 por nível do espaço acima do 4º', spell)
+        self.assertNotIn('Desvantagem', spell)
+        self.assertNotIn('não afeta mortos-vivos nem constructos', spell)
+
+    def test_blindness_deafness_2024_uses_120_foot_range(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-cegueira-surdez" -> copy(')
+        end = helper.index('"55-piscar" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('range = "36 m"', spell)
+        self.assertIn('Cega ou Surda', spell)
+        self.assertIn('Ao final de cada um dos turnos dela', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 2º', spell)
+
+    def test_blink_2024_uses_d6_and_ethereal_return_rules(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-piscar" -> copy(')
+        end = helper.index('"55-nublar", "55-desfoque" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('role 1d6', spell)
+        self.assertIn('resultado de 4 a 6', spell)
+        self.assertIn('Plano Etéreo', spell)
+        self.assertIn('no início do seu próximo turno', spell)
+        self.assertIn('não houver espaço desocupado nesse alcance', spell)
+        self.assertNotIn('role 1d20', spell)
+
+    def test_blur_2024_only_blindsight_or_truesight_bypass(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-nublar", "55-desfoque" -> copy(')
+        end = helper.index('"55-convocar-relampagos", "55-invocar-relampago" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Visão às Cegas ou Visão Verdadeira', spell)
+        self.assertNotIn('não dependa da visão', spell)
+        self.assertNotIn('consiga perceber ilusões', spell)
+
+    def test_burning_hands_2024_matches_srd(self):
+        start = self.source.index('"55-maos-flamejantes"')
+        spell = self.source[start:start + 1500]
+        self.assertIn('"Cone de 4,5 m"', spell)
+        self.assertIn('"3d6 de dano de fogo"', spell)
+        self.assertIn('Destreza; metade do dano em sucesso.', spell)
+        self.assertIn('Objetos inflamáveis', spell)
+        self.assertIn('+1d6 de dano por nível do espaço acima do 1º.', spell)
+
+    def test_call_lightning_2024_has_correct_cloud_height_and_magic_action(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-convocar-relampagos", "55-invocar-relampago" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('18 m de raio e 3 m de altura', spell)
+        self.assertIn('a até 1,5 m do ponto escolhido', spell)
+        self.assertIn('3d10 de dano elétrico por raio', spell)
+        self.assertIn('Ação Mágica', spell)
+        self.assertIn('ao ar livre durante uma tempestade', spell)
+        self.assertIn('1d10 por nível do espaço acima do 3º', spell)
+        self.assertNotIn('Cilindro de 18 m de altura e 18 m de raio', spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
