@@ -1,7 +1,0 @@
-EDM2.0 v2.39 — bibliotecas oficiais opcionais em ZIP
-
-- Preserva as correções de estabilidade, capa/editor, autosave e persistência local/nuvem da v2.38.
-- A Biblioteca e o seletor carregam apenas os pacotes oficiais instalados para a edição escolhida e as magias personalizadas.
-- Novos pacotes usam ZIP schema 2 com catalog.json; pacotes GZIP schema 1 existentes continuam legíveis.
-- Download, validação SHA-256, instalação atômica, atualização e remoção continuam separados por livro/suplemento.
-- A publicação do catálogo ZIP SRD e a validação em aparelho dependem da aprovação da CI.

@@ -1,23 +1,3 @@
-# Estado da candidata — EDM2.0 v2.39
-
-**Base:** `main`, commit `9216c0ed36c701e4c0d5770c1bf0c3089b979d88`, que contém a consolidação v2.38 (PR #55).  
-**Branch de integração:** `feat/v239-optional-dnd-zip-integration`.  
-**Candidata:** versionName 2.39 / versionCode 140.
-
-## Integração da PR #51
-
-- Reaproveita o formato ZIP schema 2 e conserva a leitura de pacotes GZIP schema 1.
-- Retira o catálogo embutido do caminho de runtime; Biblioteca e seletor passam a depender dos pacotes da edição instalados e das magias personalizadas.
-- Mantém download por HTTPS, SHA-256, instalação atômica, atualização e remoção individuais.
-- Preserva os patches de capa/editor v2.34, desempenho/autosave v2.36, persistência v2.37 e consolidação v2.38.
-- Não importa o `apply-update.sh` antigo da PR #51, que voltava o `versionName` para 2.33 e eliminava a sequência de patches posteriores.
-- Não importa a publicação automática para `main` da migração ZIP. Os arquivos de pacote só devem ser publicados após validação e revisão de conteúdo/licença.
-- Adiciona R8 e uma verificação DEX. A remoção efetiva do catálogo do APK ainda precisa ser confirmada pela execução da CI desta branch.
-
-**Estado de validação:** integração de código preparada; CI e testes em dispositivo pendentes. Não considerar a versão publicada nem mesclada até a conclusão dessas verificações.
-
----
-
 # Estado da candidata — EDM2.0 v2.38
 
 **Branch:** `fix/v238-consolidation-stability`, derivada da cabeça validada da v2.37.  

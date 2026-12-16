@@ -15,6 +15,8 @@ imports_anchor = "import com.google.gson.reflect.TypeToken\n"
 for import_line in (
     "import kotlinx.coroutines.Dispatchers\n",
     "import kotlinx.coroutines.withContext\n",
+    "import androidx.activity.compose.rememberLauncherForActivityResult\n",
+    "import androidx.activity.result.contract.ActivityResultContracts\n",
 ):
     if import_line not in source:
         if source.count(imports_anchor) != 1:
@@ -24,12 +26,10 @@ for import_line in (
 custom_state = '    val customSpells = remember(edition) { mutableStateListOf<LibrarySpell>() }'
 package_state = custom_state + '''
     var packagedCatalog by remember(edition) { mutableStateOf<List<LibrarySpell>?>(null) }
-    var catalogLoaded by remember(edition) { mutableStateOf(false) }
     LaunchedEffect(context, edition) {
         packagedCatalog = withContext(Dispatchers.IO) {
             OfficialSpellPackageStore.load(context, edition)
         }
-        catalogLoaded = true
     }'''
 if "var packagedCatalog by remember(edition)" not in source:
     if source.count(custom_state) != 1:
@@ -39,14 +39,14 @@ if "var packagedCatalog by remember(edition)" not in source:
 old_library_list = '''val allSpells = remember(edition, customSpells.toList()) {
         deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)'''
 new_library_list = '''val allSpells = remember(edition, customSpells.toList(), packagedCatalog) {
-        deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)'''
+        deduplicateSpellEntries(baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells)'''
 if old_library_list in source:
     source = source.replace(old_library_list, new_library_list, 1)
 elif new_library_list not in source:
     raise SystemExit("Library screen package state was not connected to allSpells.")
 
 old_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
-new_catalog_line = "deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)"
+new_catalog_line = "deduplicateSpellEntries(baseSpellCatalog(edition) + (OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)"
 if new_catalog_line not in source:
     if source.count(old_catalog_line) != 1:
         raise SystemExit(
@@ -57,46 +57,14 @@ if new_catalog_line not in source:
 
 if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
-
-# Package install/remove must also invalidate the v2.24 combined-picker cache.
-cache_lock_anchor = "private val spellCollectionCatalogCacheLock = Any()\n"
-cache_invalidator = '''internal fun invalidateSpellCollectionCatalogCache(edition: String) {
-    synchronized(spellCollectionCatalogCacheLock) {
-        spellCollectionCatalogCache.remove(edition)
-    }
-}
-'''
-if "internal fun invalidateSpellCollectionCatalogCache(edition: String)" not in source:
-    if source.count(cache_lock_anchor) != 1:
-        raise SystemExit("The v2.24 catalog cache lock was not found for package invalidation.")
-    source = source.replace(
-        cache_lock_anchor,
-        cache_lock_anchor + "\n" + cache_invalidator,
-        1
-    )
-if "deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)" not in source:
-    raise SystemExit("The library screen is still referencing an embedded fallback catalog.")
+if "baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells" not in source:
+    raise SystemExit("The embedded catalog and independently installed source packages are not merged.")
 if new_catalog_line not in source:
     raise SystemExit("The collection picker does not read installed source packages.")
 if "private data class SpellCollectionCatalogCacheEntry" not in source:
     raise SystemExit("The v2.24 spell catalog cache was not applied before package integration.")
 if "spells = withContext(Dispatchers.Default)" not in source:
     raise SystemExit("The picker is not using the v2.24 background catalog loader.")
-
-# Explain that the official catalog is optional and absent until a source package is installed.
-empty_old = "Text(\"Nenhuma magia encontrada\", color = SpellInk, fontWeight = FontWeight.SemiBold)\n                    Text(\"Ajuste a busca ou cadastre uma magia.\", color = SpellMuted, fontSize = 11.sp)"
-empty_new = "Text(\n                        if (!catalogLoaded) \"Carregando bibliotecas...\" else if (allSpells.isEmpty()) \"Biblioteca não instalada\" else \"Nenhuma magia encontrada\",\n                        color = SpellInk,\n                        fontWeight = FontWeight.SemiBold\n                    )\n                    Text(\n                        if (!catalogLoaded) \"Verificando os pacotes instalados...\"\n                        else if (allSpells.isEmpty()) \"Instale um livro ou suplemento em Configurações → Gerenciar pacotes de magias para consultar o catálogo offline.\"\n                        else \"Ajuste a busca ou cadastre uma magia.\",\n                        color = SpellMuted,\n                        fontSize = 11.sp\n                    )"
-if empty_old in source:
-    source = source.replace(empty_old, empty_new, 1)
-elif empty_new not in source:
-    raise SystemExit("The optional-library empty state could not be applied.")
-
-footer_old = '"Catálogo inicial de referência. Use + para cadastrar magias adicionais; os registros personalizados ficam separados por edição e disponíveis offline."'
-footer_new = '"Os pacotes instalados ficam disponíveis offline. Use + para cadastrar magias próprias, que permanecem separadas por edição."'
-if footer_old in source:
-    source = source.replace(footer_old, footer_new, 1)
-elif footer_new not in source:
-    raise SystemExit("The spell-library footer still describes an embedded catalog.")
 
 # Replace the edition-wide manager with the source-by-source manager.
 ui_start_marker = "@Composable\nfun OfficialSpellPackageSettingsDialog("

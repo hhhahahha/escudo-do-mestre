@@ -7,17 +7,17 @@ from the selected source. This tool does not scrape books or invent spell record
 from __future__ import annotations
 
 import argparse
+import gzip
 import hashlib
 import io
 import json
 import os
 import re
 import tempfile
-import zipfile
 from pathlib import Path
 from typing import Any
 
-SCHEMA_VERSION = 2
+SCHEMA_VERSION = 1
 EDITION_KEYS = {"5e": "5e", "5.5e": "55e"}
 PACKAGE_ID_RE = re.compile(r"[a-z0-9][a-z0-9-]{0,63}\Z")
 VERSION_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9._-]{0,39}\Z")
@@ -37,19 +37,12 @@ def compact_json(value: Any) -> bytes:
     ).encode("utf-8")
 
 
-def deterministic_zip(payload: bytes) -> bytes:
-    """Create a reproducible ZIP containing exactly one root catalog.json."""
+def deterministic_gzip(payload: bytes) -> bytes:
     output = io.BytesIO()
-    entry = zipfile.ZipInfo("catalog.json", date_time=(1980, 1, 1, 0, 0, 0))
-    entry.compress_type = zipfile.ZIP_DEFLATED
-    entry.create_system = 3
-    entry.external_attr = 0o600 << 16
-    with zipfile.ZipFile(
-        output, mode="w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
-    ) as archive:
-        archive.writestr(
-            entry, payload, compress_type=zipfile.ZIP_DEFLATED, compresslevel=9
-        )
+    with gzip.GzipFile(
+        fileobj=output, mode="wb", filename="", compresslevel=9, mtime=0
+    ) as stream:
+        stream.write(payload)
     return output.getvalue()
 
 
@@ -160,10 +153,8 @@ def read_or_create_index(index_path: Path, edition: str) -> dict[str, Any]:
         raise PackageBuildError("O índice precisa ser um objeto JSON.")
     if index.get("edition") != edition:
         raise PackageBuildError("O índice existente pertence a outra edição.")
-    if index.get("schemaVersion") not in (1, SCHEMA_VERSION):
+    if index.get("schemaVersion") != SCHEMA_VERSION:
         raise PackageBuildError("Versão de esquema do índice incompatível.")
-    # Upgrade a legacy GZIP index when publishing the first ZIP package.
-    index["schemaVersion"] = SCHEMA_VERSION
 
     packages = index.get("packages")
     if not isinstance(packages, list):
@@ -206,14 +197,14 @@ def build_package(
     if len(catalog_json) > 128 * 1024 * 1024:
         raise PackageBuildError("O catálogo descompactado excede 128 MiB.")
 
-    compressed = deterministic_zip(catalog_json)
+    compressed = deterministic_gzip(catalog_json)
     if not 1 <= len(compressed) <= 64 * 1024 * 1024:
-        raise PackageBuildError("O catálogo ZIP precisa ter até 64 MiB.")
+        raise PackageBuildError("O catálogo GZIP precisa ter até 64 MiB.")
 
     edition_key = EDITION_KEYS[edition]
     package_root = output_root / edition_key / package_id
     version_root = package_root / version
-    catalog_path = version_root / "catalog.zip"
+    catalog_path = version_root / "catalog.json.gz"
     version_manifest_path = version_root / "manifest.json"
     root_manifest_path = package_root / "manifest.json"
     index_path = output_root / edition_key / "index.json"
@@ -226,7 +217,7 @@ def build_package(
 
     package_url = (
         "https://raw.githubusercontent.com/" + repository + "/main/packages/spells/"
-        + edition_key + "/" + package_id + "/" + version + "/catalog.zip"
+        + edition_key + "/" + package_id + "/" + version + "/catalog.json.gz"
     )
     manifest_url = (
         "https://raw.githubusercontent.com/" + repository + "/main/packages/spells/"

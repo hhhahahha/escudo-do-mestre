@@ -443,9 +443,6 @@ PYSPELLSUGGEST226
 # Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
 python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAIN"
 
-# R8 remove do APK os catálogos de referência que não são mais usados em runtime.
-python3 "$OVERLAY_DIR/../tools/enable_spell_catalog_shrinking.py" "$GRADLE"
-
 # Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 
@@ -515,13 +512,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.38" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.38.txt" >> "$NOTES"
 fi
-if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
-  cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
-fi
 
-if ! grep -Fq 'versionCode = 140' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 140/' "$GRADLE"
+if ! grep -Fq 'versionCode = 139' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 139/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.39"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.38"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.38"/' "$GRADLE"
 fi
