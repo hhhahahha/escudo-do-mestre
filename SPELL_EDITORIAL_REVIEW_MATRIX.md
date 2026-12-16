@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Nove fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia e Clarividência; outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Quatorze fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -209,3 +209,36 @@ Cada achado deve conter: ID, edição, livro, referência/página ou URL oficial
 6. Acrescentar assertions de CI para cada correção e para a resolução de classes/progressão.
 
 **Regra de aceite:** nenhum grupo de fonte será marcado como revisado enquanto houver IDs sem status individual ou divergências sem resolução. A v2.40 não declara cobertura total antes de existir evidência por ficha.
+
+
+## Rodada adicional — cinco primeiras fichas alfabéticas do SRD 5.2.1 (2024)
+
+**Fonte primária do lote:** SRD 5.2.1 oficial, página impressa 107. As cinco entradas foram conferidas separadamente pelo ID 2024; a ficha 2014 homônima de Flecha Ácida permanece independente.
+
+### Flecha Ácida — `55-flecha-acida` (*Acid Arrow*)
+
+**Estado:** Revisada; identidade bibliográfica corrigida. Nível 2, Evocação, Mago, 1 ação, 90 pés (27 m), V/S/M (pó de folha de ruibarbo), duração instantânea e ataque mágico à distância. Em acerto, causa 4d4 de dano ácido e mais 2d4 ao final do próximo turno; em erro, causa metade do dano inicial e nenhum dano posterior. Cada nível de espaço acima do 2º acrescenta 1d4 aos dois danos.
+
+**Correção de identidade:** o alias inglês da ficha 2024 estava incorretamente rotulado como *Melf's Acid Arrow*, nome da publicação 2014. O ID `55-flecha-acida` agora usa *Acid Arrow*; o ID `5e-flecha-acida` continua usando *Melf's Acid Arrow*. Nenhuma regra 2014 foi alterada.
+
+### Auxílio — `55-auxilio` (*Aid*)
+
+**Estado:** Revisada. Nível 2, Abjuração, Bardo/Clérigo/Druida/Paladino/Patrulheiro, 1 ação, 30 pés (9 m), V/S/M (uma tira de tecido branco) e duração de 8 horas. Até três criaturas no alcance têm seus pontos de vida atuais e máximos aumentados em 5 durante a duração. O aumento cresce em 5 por nível do espaço acima do 2º.
+
+### Alarme — `55-alarme` (*Alarm*)
+
+**Estado:** Revisada e corrigida. Nível 1, Abjuração, Patrulheiro/Mago, 1 minuto ou ritual, 30 pés (9 m), V/S/M (um sino pequeno e fio de prata) e duração de 8 horas. A área escolhida é uma porta, janela ou cubo de até 20 pés (6 m). A magia alerta quando uma criatura toca ou entra na área protegida, exceto as criaturas que o conjurador designar como não acionadoras. O alarme pode ser audível (som de sino por 10 segundos, audível a até 60 pés/18 m) ou mental (aviso se o conjurador estiver a até 1 milha/1,6 km, acordando-o se estiver dormindo).
+
+**Divergência corrigida:** a ficha dizia que o alarme avisava quando alguém atravessava a área, mas omitia o gatilho de tocar a área protegida e não explicitava o evento de entrada como condição mecânica. A descrição e as regras agora incluem ambos os gatilhos e as criaturas isentas.
+
+### Alterar-se — `55-alterar-se` (*Alter Self*)
+
+**Estado:** Revisada e corrigida. Nível 2, Transmutação, Feiticeiro/Mago, 1 ação, Pessoal, V/S e Concentração até 1 hora. A magia oferece Adaptação Aquática (brânquias e membranas entre os dedos, respiração aquática e deslocamento de natação igual ao deslocamento), Mudar Aparência e Armas Naturais. A aparência não pode mudar estatísticas, tamanho nem forma básica do corpo; uma nova aparência pode ser escolhida por Ação Mágica. Armas Naturais permitem escolher garras (Cortante), presas (Perfurante), chifres (Perfurante) ou cascos (Contundente). Ao usar Ataque Desarmado para causar dano com essa estrutura, o dano passa a 1d6 do tipo escolhido e usa o modificador do atributo de conjuração para ataque e dano, em vez de Força; a opção também pode ser alterada por Ação Mágica.
+
+**Divergência corrigida:** a ficha não limitava a mudança de aparência em relação ao tamanho e à forma básica, nem explicava que o dano especial das armas naturais só substitui o dano de um Ataque Desarmado. Também foram detalhados os tipos de dano associados às opções.
+
+### Amizade Animal — `55-amizade-animal` (*Animal Friendship*)
+
+**Estado:** Revisada. Nível 1, Encantamento, Bardo/Druida/Patrulheiro, 1 ação, 30 pés (9 m), V/S/M (um bocado de comida) e duração de 24 horas. Uma Besta visível no alcance faz um teste de resistência de Sabedoria; em falha, recebe a condição Enfeitiçado durante a duração. A magia termina se o conjurador ou um aliado causar dano ao alvo. Cada nível de espaço acima do 1º permite escolher uma Besta adicional.
+
+**Fontes primárias:** [SRD 5.2.1 oficial, página 107](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107); [D&D Beyond — SRD 5.2.1](https://www.dndbeyond.com/srd).
