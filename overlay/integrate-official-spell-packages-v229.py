@@ -56,21 +56,25 @@ if new_catalog_line not in source:
     source = source.replace(old_catalog_line, new_catalog_line, 1)
 
 # Note recognition and the note-box picker must not keep the embedded catalog alive.
-import re
 loader_start = source.find("fun loadSpellCollectionCatalog(")
 loader_end = source.find("/** Search-and-select dialog", loader_start)
 if loader_start < 0 or loader_end < 0:
     raise SystemExit("The spell collection catalog loader could not be located.")
-loader = source[loader_start:loader_end]
-loader, replacements = re.subn(
-    r"baseSpellCatalog\s*\(\s*edition\s*\)",
-    "OfficialSpellPackageStore.load(context, edition).orEmpty()",
-    loader,
-    count=0,
-)
-if replacements < 1 or "baseSpellCatalog" in loader:
-    raise SystemExit("The note recognition path still references the embedded spell catalog.")
-source = source[:loader_start] + loader + source[loader_end:]
+package_only_loader = """fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibrarySpell> {
+    val prefs = context.getSharedPreferences("escudo_spell_libraries", Context.MODE_PRIVATE)
+    val customKey = if (edition == "5.5e") "custom_spells_55e" else "custom_spells_5e"
+    val listType = object : TypeToken<List<LibrarySpell>>() {}.type
+    val customSpells = runCatching {
+        Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
+    }.getOrNull().orEmpty().filter { it.custom }
+
+    val installedOfficialSpells = OfficialSpellPackageStore.load(context, edition).orEmpty()
+    return deduplicateSpellEntries(installedOfficialSpells + customSpells)
+        .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+}
+
+"""
+source = source[:loader_start] + package_only_loader + source[loader_end:]
 
 if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
