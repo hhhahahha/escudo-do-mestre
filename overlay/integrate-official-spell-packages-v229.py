@@ -56,19 +56,19 @@ if new_catalog_line not in source:
     source = source.replace(old_catalog_line, new_catalog_line, 1)
 
 # Note recognition and the note-box picker must not keep the embedded catalog alive.
+import re
 loader_start = source.find("fun loadSpellCollectionCatalog(")
 loader_end = source.find("/** Search-and-select dialog", loader_start)
 if loader_start < 0 or loader_end < 0:
     raise SystemExit("The spell collection catalog loader could not be located.")
 loader = source[loader_start:loader_end]
-old_loader_catalog = "return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)"
-new_loader_catalog = (
-    "val installedOfficialSpells = OfficialSpellPackageStore.load(context, edition).orEmpty()\\n"
-    "    return deduplicateSpellEntries(installedOfficialSpells + customSpells)"
+loader, replacements = re.subn(
+    r"baseSpellCatalog\\s*\\(\\s*edition\\s*\\)",
+    "OfficialSpellPackageStore.load(context, edition).orEmpty()",
+    loader,
+    count=1,
 )
-if old_loader_catalog in loader:
-    loader = loader.replace(old_loader_catalog, new_loader_catalog, 1)
-elif new_loader_catalog not in loader:
+if replacements != 1 or "baseSpellCatalog" in loader:
     raise SystemExit("The note recognition path still references the embedded spell catalog.")
 source = source[:loader_start] + loader + source[loader_end:]
 
