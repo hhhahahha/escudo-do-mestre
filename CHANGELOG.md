@@ -1,5 +1,3 @@
-## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
-
 ## EDM2.0 v2.39 — bibliotecas por fonte (concluída em 16 de dezembro de 2026)
 
 - Abandona a distribuição da biblioteca em pacotes compactados; os catálogos 5e (2014) e 5.5e (2024) permanecem incorporados ao aplicativo.
@@ -12,8 +10,9 @@
 - CI #1993 aprovada no commit ac879a14e2f9d06a369ee84facb4155355470a4f: testes, auditoria do overlay, compilação Android, assinatura, verificação do APK e upload dos artefatos.
 - Teste em Android físico confirmado pelo responsável do projeto; atualização aprovada para a main.
 
+## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
 
-- Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
+- Reúne numa única linha destinada à main a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
 - Preserva as proteções de sincronização local/nuvem e o salvamento explícito das caixinhas da v2.37.
 - Confirma por CI que o patch de exclusão da capa e estabilidade do editor está presente e conectado ao processo de build.
 - Acrescenta assertions para os marcadores de exclusão intencional da capa, cancelamento de snapshots e limites/liberação de memória.
