@@ -1,5 +1,16 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.37 — recuperação local/nuvem e salvamento das caixinhas (15 de dezembro de 2026)
+
+- A importação da nuvem agora mescla os registros locais e remotos em vez de substituir a lista local inteira.
+- Cada ficha possui timestamp de edição; conflitos preservam a versão mais recente. Para dados legados da v2.36 sem timestamp, conteúdo local divergente é preservado.
+- A cópia mesclada é confirmada localmente antes da sincronização de retorno.
+- Caixinhas de magia salvam após 450 ms sem edição e também ao fechar a janela ou tocar em “Concluir”.
+- O checkpoint de segundo plano aguarda até 1,5 segundo a confirmação da gravação executada fora da thread principal.
+- CI adiciona verificações das rotas de mesclagem, timestamps e salvamento explícito das caixinhas.
+
+**Validação pendente:** CI/compilação assinada e teste em aparelho físico. Dados que já não existem no aparelho e nunca foram sincronizados à conta não podem ser recuperados por esta correção.
+
 ## EDM2.0 v2.36 — desempenho e salvamento automático reforçado (15 de dezembro de 2026)
 
 - Mantém o debounce do editor para evitar gravações por tecla e continua executando serialização, gravação local e preparação de mídia fora da thread principal.
