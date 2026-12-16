@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Quarenta e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 151 títulos com ID candidato localizado (105 ainda sem cotejo editorial) e 188 sem ID local ligado; assim, 293 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cinquenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 155 títulos com ID candidato localizado (101 ainda sem cotejo editorial) e 184 sem ID local ligado; assim, 285 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -333,4 +333,24 @@ As oito fichas seguintes foram conferidas com as páginas impressas 117–118 do
 | `55-conjurar-celestial` | Conjurar Celestial (*Conjure Celestial*) | 118 | **Revisada.** Cilindro de 3 m de raio por 12 m de altura, escolha entre luz curativa/radiante, movimento de 9 m, recorrência por turno e escalonamento conferidos sem ajuste. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
 
 **Regressão:** oito testes novos cobrem as fichas desta rodada, incluindo ambos os aliases de Comunhão com a Natureza.
+
+
+
+
+## Sexta rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas foram cotejadas com o texto oficial nas páginas impressas 118–119 do SRD 5.2.1. O total chega a **54 fichas distintas revisadas individualmente**.
+
+| ID | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-conjurar-elemental` | Conjurar Elemental (*Conjure Elemental*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d8 de dano por nível de espaço acima do 5º, conforme o SRD. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-feerico` | Conjurar Feérico (*Conjure Fey*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d12 por nível de espaço acima do 6º; a ficha já correspondia nos demais campos auditados. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-elementais-menores` | Conjurar Elementais Menores (*Conjure Minor Elementals*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d8 por nível de espaço acima do 4º; o dano base adicional de +2d8 por ataque e a emanação foram conferidos. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-seres-floresta` | Conjurar Seres da Floresta (*Conjure Woodland Beings*) | 118–119 | **Revisada.** Classes Druida/Patrulheiro, emanação de 3 m, gatilhos, salvaguarda de Sabedoria, 5d8 de força, uma salvaguarda por turno e Desengajar como Ação Bônus correspondem à fonte nos campos auditados. [Fonte oficial, pp. 118–119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-contato-extraplanar` | Contato Extraplanar (*Contact Other Plane*) | 119 | **Revisada e corrigida.** Incluídos teste de Inteligência CD 15, perguntas em caso de sucesso, 6d6 de dano psíquico e condição Incapacitado até Descanso Longo em falha, além do encerramento por Restauração Maior. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-contagio` | Contágio (*Contagion*) | 119 | **Revisada.** Dano 11d8, condição Envenenado, testes repetidos até três sucessos/falhas e salvaguarda para impedir a remoção do envenenamento foram conferidos sem divergências. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-contingencia` | Contingência (*Contingency*) | 119 | **Revisada e corrigida.** Explicitado que o efeito contingente é ativado imediatamente na primeira ocorrência do gatilho, queira o conjurador ou não, e que Contingência termina após a ativação. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-chama-continua` | Chama Contínua (*Continual Flame*) | 119 | **Revisada.** Custo e consumo do pó de rubi, duração, raios de Luz Plena/Penumbra e propriedades da chama correspondem à fonte nos campos auditados. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+
+**Regressão:** oito testes novos cobrem as três progressões de dano, o efeito de Contato Extraplanar, Contingência e as quatro fichas sem alterações necessárias.
 
