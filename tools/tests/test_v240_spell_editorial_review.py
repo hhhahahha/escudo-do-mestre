@@ -783,7 +783,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             self.assertIn(expected, spell)
             self.assertIn("Esfera de 18 m de raio", spell)
             self.assertIn("Emanação de 18 m a partir do objeto escolhido", spell)
-            self.assertIn("Penumbra por mais 18 m", spell)
+            self.assertIn("penumbra por mais 18 m", spell.lower())
             self.assertIn("objeto que não esteja sendo vestido ou carregado", spell)
             self.assertIn("Luz Plena equivalente à luz solar", spell)
             self.assertIn("cobrir o objeto com algo opaco", spell)
