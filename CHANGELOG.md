@@ -1,4 +1,4 @@
-## EDM2.40 — auditoria editorial de magias (em preparação)
+## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
 - Próxima atualização dedicada exclusivamente à revisão editorial e mecânica das fichas já existentes.
 - Mantém separados D&D 5e (2014), D&D 5.5e (2024) e cada fonte de suplemento.
