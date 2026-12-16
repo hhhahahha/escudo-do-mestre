@@ -8,6 +8,7 @@
 - [x] Criar branch exclusiva sobre a main estável.
 - [x] Confirmar linha de base do catálogo em `overlay/SpellLibrary.kt`: 1.037 declarações, 1.037 IDs únicos.
 - [x] Confirmar a contagem por prefixo: 362 (2014), 375 (2024), 300 (suplementos).
+- [x] Comparar os IDs com as branches históricas de auditoria e recuperação; os 1.037 IDs coincidem, sem perda de IDs em relação a essas bases.
 - [x] Confirmar que os 214 campos-base genéricos de classe possuem resolução dinâmica e os 92 marcadores de progressão possuem entradas de mapeamento.
 - [x] Criar o plano de auditoria e atualizar a matriz editorial.
 - [ ] Reconciliar todos os lotes de `SPELL_AUDIT.md` com a matriz, por ID e publicação.
