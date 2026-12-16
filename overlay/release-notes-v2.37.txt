@@ -1,0 +1,11 @@
+# EDM2.0 v2.37 — recuperação local/nuvem e salvamento das caixinhas
+
+- Corrige a importação da nuvem que substituía a lista local inteira. Agora o app mescla as duas listas, preserva fichas que ainda não chegaram à nuvem e compara o horário da última edição por ficha.
+- Para fichas antigas da v2.36, que ainda não tinham carimbo de edição, preserva a cópia local quando o conteúdo diverge do registro remoto, evitando descartar caixas, páginas ou texto que ainda não tinham sido sincronizados.
+- Depois da mesclagem, confirma uma cópia local antes de liberar a sincronização de retorno à nuvem.
+- Cada salvamento do editor e cada alteração de organização da ficha recebe um timestamp próprio, usado para resolver conflitos em futuras sincronizações.
+- As caixinhas salvam após 450 ms sem digitação e também ao fechar a janela ou tocar em “Concluir”. A estrutura completa das páginas e das magias colecionadas continua no registro da ficha.
+- Ao entrar em segundo plano, o app aguarda por até 1,5 segundo a confirmação do checkpoint local, mantendo serialização e gravação no executor em segundo plano.
+- A CI passa a verificar as rotas principais da mesclagem, os timestamps e o salvamento explícito das caixinhas.
+
+**Limite importante:** dados já apagados do armazenamento do aparelho e que nunca chegaram à nuvem não podem ser recuperados por uma atualização. A mudança evita que a próxima sincronização descarte uma cópia local ainda existente. A CI confirma compilação e verificações automatizadas; o teste em aparelho físico ainda é necessário.

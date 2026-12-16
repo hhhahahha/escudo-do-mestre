@@ -1,0 +1,8 @@
+# Auditoria de exportação real por fonte — Fase 1
+
+- Adiciona teste JVM que executa `writeAuditedSpellSourceJsonZip` sobre o catálogo Kotlin incorporado nas edições 5e (2014) e 5.5e (2024).
+- Lê o ZIP produzido e valida índices, relatórios agregados, relatórios individuais por livro/fonte, contagens, IDs únicos, campos obrigatórios, círculos, origem homogênea e separação das edições.
+- Executa auditor Python independente sobre o ZIP real e gera relatório JSON/Markdown por edição e fonte.
+- A CI bloqueia erros estruturais; alertas editoriais permanecem visíveis para revisão e não são tratados como certificação de cobertura bibliográfica.
+- Nenhum pacote comercial é publicado automaticamente; a licença de cada origem deve ser verificada separadamente.
+- A extração do ZIP completo é temporária na CI; somente o relatório de auditoria é publicado como artefato.

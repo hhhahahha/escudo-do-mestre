@@ -1,0 +1,12 @@
+{
+  "edition": "5.5e",
+  "schemaVersion": 1,
+  "packages": [
+    {
+      "packageId": "srd-5-2-1",
+      "title": "Regras básicas — SRD 5.2.1",
+      "source": "SRD 5.2.1",
+      "manifestUrl": "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/srd-5-2-1/manifest.json"
+    }
+  ]
+}

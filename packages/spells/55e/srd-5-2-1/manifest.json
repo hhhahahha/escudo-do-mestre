@@ -1,0 +1,12 @@
+{
+  "edition": "5.5e",
+  "packageId": "srd-5-2-1",
+  "title": "Regras básicas — SRD 5.2.1",
+  "source": "SRD 5.2.1",
+  "version": "1.0.0",
+  "schemaVersion": 1,
+  "recordCount": 338,
+  "compressedBytes": 346181,
+  "sha256": "0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472",
+  "packageUrl": "https://raw.githubusercontent.com/hhhahahha/escudo-do-mestre/main/packages/spells/55e/srd-5-2-1/1.0.0/catalog.json.gz"
+}

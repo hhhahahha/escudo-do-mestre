@@ -4,6 +4,7 @@ PROJECT_DIR="$1"
 OVERLAY_DIR="$GITHUB_WORKSPACE/overlay"
 MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
 SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
+PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
 GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
@@ -15,6 +16,8 @@ rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
+# O leitor/instalador de pacotes oficiais é compilado como parte do mesmo módulo Android.
+cp "$OVERLAY_DIR/OfficialSpellPackage.kt" "$PACKAGE_STORE"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
@@ -437,6 +440,38 @@ if not all(token in source for token in required):
     raise SystemExit("Correção de reconhecimento/sugestões v2.26 incompleta.")
 PYSPELLSUGGEST226
 
+# Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
+python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAIN"
+
+# Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
+python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
+
+# Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
+python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "performance-autosave-v236.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYAUTOSAVE236
+
+# Reconcile local and cloud notes without discarding newer drafts; force-save magic boxes.
+python3 - "$OVERLAY_DIR/fix-durable-note-sync-v237.py.zlib.b64" "$PROJECT_DIR" <<'PYDURABLE237'
+from pathlib import Path
+import base64
+import sys
+import zlib
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-durable-note-sync-v237.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYDURABLE237
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -454,7 +489,7 @@ for version in 68 {71..99}; do
   fi
 done
 
-for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25 2.26 2.27 2.28; do
+for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 2.13 2.14 2.15 2.16 2.17 2.18 2.19 2.20 2.21 2.22 2.23 2.24 2.25 2.26 2.27 2.28 2.29 2.30; do
   note="$OVERLAY_DIR/release-notes-v${release}.txt"
   if [ ! -s "$note" ]; then
     echo "::error::Nota de versão obrigatória ausente: $note"
@@ -465,9 +500,22 @@ for release in 2.00 2.01 2.02 2.03 2.04 2.05 2.06 2.07 2.08 2.09 2.10 2.11 2.12 
   fi
 done
 
-if ! grep -Fq 'versionCode = 129' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 129/' "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.35.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionName = "2.28"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.28"/' "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.36" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.36.txt" >> "$NOTES"
+fi
+if ! grep -Fq "EDM2.0 v2.37" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.37.txt" >> "$NOTES"
+fi
+if ! grep -Fq "EDM2.0 v2.38" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.38.txt" >> "$NOTES"
+fi
+
+if ! grep -Fq 'versionCode = 139' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 139/' "$GRADLE"
+fi
+if ! grep -Fq 'versionName = "2.38"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.38"/' "$GRADLE"
 fi

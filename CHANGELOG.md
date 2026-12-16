@@ -1,4 +1,39 @@
+## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
+
+- Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
+- Preserva as proteções de sincronização local/nuvem e o salvamento explícito das caixinhas da v2.37.
+- Confirma por CI que o patch de exclusão da capa e estabilidade do editor está presente e conectado ao processo de build.
+- Acrescenta assertions para os marcadores de exclusão intencional da capa, cancelamento de snapshots e limites/liberação de memória.
+- Atualiza o APK candidato para versionName 2.38 / versionCode 139.
+- A compilação e assinatura automatizadas não substituem o teste prolongado em aparelho Android físico.
+
+---
+
 # Histórico de versões documentado
+
+## EDM2.0 v2.37 — recuperação local/nuvem e salvamento das caixinhas (15 de dezembro de 2026)
+
+- A importação da nuvem agora mescla os registros locais e remotos em vez de substituir a lista local inteira.
+- Cada ficha possui timestamp de edição; conflitos preservam a versão mais recente. Para dados legados da v2.36 sem timestamp, conteúdo local divergente é preservado.
+- A cópia mesclada é confirmada localmente antes da sincronização de retorno.
+- Caixinhas de magia salvam após 450 ms sem edição e também ao fechar a janela ou tocar em “Concluir”.
+- O checkpoint de segundo plano aguarda até 1,5 segundo a confirmação da gravação executada fora da thread principal.
+- CI adiciona verificações das rotas de mesclagem, timestamps e salvamento explícito das caixinhas.
+
+**Validação pendente:** CI/compilação assinada e teste em aparelho físico. Dados que já não existem no aparelho e nunca foram sincronizados à conta não podem ser recuperados por esta correção.
+
+## EDM2.0 v2.36 — desempenho e salvamento automático reforçado (15 de dezembro de 2026)
+
+- Mantém o debounce do editor para evitar gravações por tecla e continua executando serialização, gravação local e preparação de mídia fora da thread principal.
+- A gravação local das notas e marcadores usa confirmação síncrona no executor de fundo dedicado, reduzindo a janela entre aceitar uma alteração e efetivamente persistir o checkpoint.
+- Ao receber `onStop`, o app recolhe o rascunho ativo do editor, força um checkpoint local e solicita uma sincronização imediata das notas já preparadas para a nuvem.
+- A sincronização de notas passa a aguardar 700 ms após a pausa de edição, em vez de 1,1 s; operações continuam coalescidas e fora da thread principal.
+- O perfil passa a salvar nome e foto automaticamente após 650 ms de pausa, primeiro no aparelho e depois na conta autenticada.
+- Perfil local mais recente tem prioridade sobre uma cópia antiga da nuvem; alterações feitas enquanto a leitura inicial da conta está em andamento não são sobrescritas.
+- A rotina de saída também tenta gravar o rascunho do perfil e iniciar a sincronização; o botão “Salvar perfil” continua disponível como ação manual.
+- **Limite:** o Android pode encerrar um processo sem chamar `onStop` em situações como encerramento forçado ou falta súbita de energia. O checkpoint contínuo é a proteção principal; o salvamento ao sair é uma última tentativa. A recuperação após reinstalação depende de a sincronização na conta ter concluído antes da desinstalação. Perfil sem login continua protegido apenas no aparelho.
+- **Validação:** CI e teste prolongado em dispositivo ainda pendentes.
+
 
 ## Auditoria WoW — Fase 13 (14 de dezembro de 2026)
 
@@ -6,6 +41,34 @@
 - As fichas já coincidiam nos campos mecânicos comparados; nenhuma alteração foi feita no catálogo.
 - A matriz distingue comparação secundária de validação final contra o texto licenciado.
 - A auditoria das 69 magias continua aberta; a divergência de progressão de Eye Beam permanece sem alteração por falta de fonte primária.
+
+## Pacote de dados — D&D 5.5e v1.0.0 (14 de dezembro de 2026)
+
+- Publica o primeiro catálogo externo independente para D&D 5.5e em `packages/spells/55e/`.
+- Inclui 338 registros do catálogo atual com origem SRD 5.2.1, consolidados por identidade para evitar aliases duplicados; não inclui magias personalizadas nem conteúdo identificado como exclusivo de outros livros.
+- Gera manifesto de esquema 1 com tamanho compactado de 346.181 bytes e SHA-256 `0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472`.
+- Inclui a atribuição exigida pela licença Creative Commons BY 4.0 do SRD 5.2.1.
+- A instalação, o uso offline, atualização e remoção ainda precisam ser testados no aplicativo; a auditoria da cobertura integral do SRD também permanece aberta.
+
+## EDM2.0 v2.30 — controles de pacotes oficiais de magia (14 de dezembro de 2026)
+
+- Adiciona em Configurações a opção “Gerenciar pacotes de magias”, com ações para baixar/instalar, verificar atualizações e remover pacotes 5e/5.5e.
+- Remove o painel de gerenciamento da Biblioteca, deixando a tela dedicada à pesquisa, filtros e consulta das magias.
+- A verificação consulta apenas o manifesto; o download valida o catálogo completo antes de ativá-lo.
+- As operações de rede e armazenamento acontecem em segundo plano, e a lista é atualizada após instalar ou remover.
+- A remoção exige confirmação e preserva as magias personalizadas; o catálogo embutido continua como fallback.
+- Os manifestos e pacotes ainda precisam ser gerados e publicados. A interface informa quando o manifesto da edição não está disponível.
+- Candidata Android: versionCode 131 / versionName 2.30. CI e testes funcionais em dispositivo/emulador pendentes.
+
+## EDM2.0 v2.29 — fundação para pacotes oficiais de biblioteca (14 de dezembro de 2026)
+
+- Adiciona `OfficialSpellPackageStore`, com leitura offline de catálogos oficiais em GZIP/JSON.
+- Define manifesto com edição, versão, versão de esquema, quantidade de registros, tamanho compactado, SHA-256 e URL HTTPS.
+- Valida tamanho, hash, esquema, contagem, IDs únicos, origem oficial e separação entre registros 2014 e 2024 antes de ativar um pacote.
+- Faz o download em segundo plano e ativa a nova versão somente depois da validação, gravando o ponteiro com `AtomicFile`.
+- Permite remover somente o pacote oficial da edição, mantendo as magias personalizadas nos armazenamentos existentes.
+- Mantém o catálogo embutido como fallback. Ainda não há pacotes publicados, manifesto hospedado nem controles de download/remoção na interface.
+- Candidata Android: versionCode 130 / versionName 2.29. CI e testes funcionais em dispositivo/emulador pendentes.
 
 ## EDM2.0 v2.28 — completar Auxílio na biblioteca 2014 (14 de dezembro de 2026)
 

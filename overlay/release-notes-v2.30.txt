@@ -1,0 +1,11 @@
+# EDM2.0 v2.30 — gerenciador de pacotes oficiais por livro/suplemento
+
+- Separa os pacotes primeiro por edição (D&D 5.5e e D&D 5e 2014) e depois por livro ou suplemento.
+- Cada fonte tem índice, manifesto, versão e catálogo GZIP próprios; instalar, atualizar ou remover um pacote não altera os demais.
+- A Biblioteca combina os pacotes válidos instalados da edição selecionada e mantém o catálogo incorporado como fallback quando nenhum pacote externo está instalado.
+- O gerenciador continua em Configurações, fora da Biblioteca, com ações de baixar, verificar atualização e remover em cada livro/suplemento.
+- As operações validam HTTPS, edição, ID da fonte, esquema, contagem, tamanho, IDs únicos e SHA-256 antes de ativar a versão.
+- A remoção é limitada ao livro/suplemento selecionado; outros pacotes e magias personalizadas permanecem intactos.
+- O primeiro pacote publicado é Regras básicas — SRD 5.2.1 para D&D 5.5e, com 338 registros que já estavam no catálogo atual. Isso não declara cobertura integral do Livro do Jogador.
+- O índice 5e (2014) está preparado, mas ainda sem pacotes publicados. Suplementos adicionais serão adicionados individualmente após auditoria/exportação da fonte.
+- Testes completos em aparelho/emulador continuam pendentes.

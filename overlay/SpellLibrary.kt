@@ -51,6 +51,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -940,6 +944,8 @@ private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
+    "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
+    "5e-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
 
     // Explorer's Guide to Wildemount — manter o título original pesquisável.
     "supp-egw-darkstar" to ("Dark Star" to "Estrela Negra"),
@@ -6030,6 +6036,283 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
         }
     }
 
+
+data class AuditedSpellSourceExportSummary(
+    val edition: String,
+    val sourceCount: Int,
+    val recordCount: Int,
+    val errorCount: Int,
+    val warningCount: Int
+)
+
+private data class AuditedSpellSourceAuditIssue(
+    val severity: String,
+    val code: String,
+    val spellId: String,
+    val spellName: String,
+    val message: String
+)
+
+private data class AuditedSpellSourceAuditReport(
+    val edition: String,
+    val source: String,
+    val checkedRecords: Int,
+    val errorCount: Int,
+    val warningCount: Int,
+    val status: String,
+    val issues: List<AuditedSpellSourceAuditIssue>
+)
+
+private data class AuditedSpellEditionAuditReport(
+    val edition: String,
+    val schemaVersion: Int,
+    val checkedRecords: Int,
+    val sourceCount: Int,
+    val errorCount: Int,
+    val warningCount: Int,
+    val status: String,
+    val sources: List<AuditedSpellSourceAuditReport>
+)
+
+private data class AuditedSpellSourceIndexEntry(
+    val source: String,
+    val sourceAliases: List<String>,
+    val file: String,
+    val recordCount: Int,
+    val auditFile: String,
+    val auditStatus: String,
+    val errorCount: Int,
+    val warningCount: Int
+)
+
+private data class AuditedSpellSourceIndex(
+    val edition: String,
+    val schemaVersion: Int,
+    val recordCount: Int,
+    val sourceCount: Int,
+    val auditStatus: String,
+    val errorCount: Int,
+    val warningCount: Int,
+    val publicationNote: String,
+    val sources: List<AuditedSpellSourceIndexEntry>
+)
+
+private fun canonicalAuditedSpellSource(source: String): String {
+    val canonical = source.trim()
+        .replace(
+            Regex(",\\s*resumo(?: mecânico)? em português$", RegexOption.IGNORE_CASE),
+            ""
+        )
+        .trim()
+    return when (canonical) {
+        "SRD 5.1" -> "SRD 5.1 (2014)"
+        "SRD 5.2.1" -> "SRD 5.2.1 (2024)"
+        else -> canonical
+    }
+}
+
+private fun auditedSpellSourceSlug(source: String): String =
+    Normalizer.normalize(source, Normalizer.Form.NFD)
+        .replace(Regex("\\p{Mn}+"), "")
+        .lowercase()
+        .replace(Regex("[^a-z0-9]+"), "-")
+        .trim('-')
+        .take(64)
+        .trim('-')
+        .ifBlank { "fonte" }
+
+private fun auditAuditedSpellSource(
+    edition: String,
+    source: String,
+    spells: List<LibrarySpell>,
+    duplicateIds: Set<String>
+): AuditedSpellSourceAuditReport {
+    val issues = mutableListOf<AuditedSpellSourceAuditIssue>()
+    fun issue(
+        severity: String,
+        code: String,
+        spell: LibrarySpell,
+        message: String
+    ) {
+        issues += AuditedSpellSourceAuditIssue(
+            severity = severity,
+            code = code,
+            spellId = spell.id,
+            spellName = spell.name,
+            message = message
+        )
+    }
+
+    spells.forEach { spell ->
+        val required = listOf(
+            "id" to spell.id,
+            "name" to spell.name,
+            "school" to spell.school,
+            "castingTime" to spell.castingTime,
+            "range" to spell.range,
+            "components" to spell.components,
+            "duration" to spell.duration,
+            "classes" to spell.classes,
+            "description" to spell.description,
+            "source" to spell.source
+        )
+        required.filter { (_, value) -> value.isBlank() }.forEach { (field, _) ->
+            issue("ERROR", "missing-$field", spell, "Campo obrigatório '$field' está vazio.")
+        }
+        if (spell.level !in 0..9) {
+            issue("ERROR", "invalid-level", spell, "Círculo fora do intervalo permitido de 0 a 9.")
+        }
+        if (spell.id in duplicateIds) {
+            issue("ERROR", "duplicate-id", spell, "ID repetido dentro do catálogo desta edição.")
+        }
+        val foreignPrefix = if (edition == "5.5e") {
+            spell.id.startsWith("5e-")
+        } else {
+            spell.id.startsWith("55-")
+        }
+        if (foreignPrefix) {
+            issue("ERROR", "edition-id-mismatch", spell, "Prefixo do ID indica outra edição.")
+        }
+    }
+
+    spells.groupBy { normalizedSpellName(it.name) }
+        .filter { (normalized, entries) -> normalized.isNotBlank() && entries.size > 1 }
+        .values.flatten()
+        .forEach { spell ->
+            issue(
+                "WARNING",
+                "duplicate-name-in-source",
+                spell,
+                "Há mais de uma entrada com o mesmo nome normalizado nesta fonte; confira reimpressões e variantes."
+            )
+        }
+
+    val errors = issues.count { it.severity == "ERROR" }
+    val warnings = issues.count { it.severity == "WARNING" }
+    return AuditedSpellSourceAuditReport(
+        edition = edition,
+        source = source,
+        checkedRecords = spells.size,
+        errorCount = errors,
+        warningCount = warnings,
+        status = if (errors > 0) "REPROVADO" else if (warnings > 0) "REVISAR" else "APROVADO",
+        issues = issues
+    )
+}
+
+/**
+ * Exports one JSON array per audited source for both rulesets and includes
+ * machine-readable audit reports. Audit findings are never silently discarded.
+ */
+fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSpellSourceExportSummary> {
+    val gson = Gson()
+    val summaries = mutableListOf<AuditedSpellSourceExportSummary>()
+    java.util.zip.ZipOutputStream(output).use { archive ->
+        listOf("5.5e", "5e").forEach { edition ->
+            val editionKey = if (edition == "5.5e") "55e" else "5e"
+            val embeddedSpells = baseSpellCatalog(edition).filter { spell -> !spell.custom }
+            check(embeddedSpells.none { spell -> spell.source.isBlank() }) {
+                "D&D $edition contém magias auditadas sem identificação de fonte; corrija a auditoria antes de exportar."
+            }
+            val sourceGroups = embeddedSpells
+                .groupBy { spell -> canonicalAuditedSpellSource(spell.source) }
+                .filterKeys { source -> source.isNotBlank() }
+                .toSortedMap(compareBy<String> { source -> source.lowercase() }.thenBy { source -> source })
+            val duplicateIds = embeddedSpells.groupBy { it.id }
+                .filterValues { it.size > 1 }
+                .keys
+            val usedFileNames = mutableSetOf<String>()
+            val auditReports = mutableListOf<AuditedSpellSourceAuditReport>()
+            val indexEntries = sourceGroups.entries.map { (source, entries) ->
+                val baseSlug = auditedSpellSourceSlug(source)
+                var slug = baseSlug
+                var suffix = 2
+                while (!usedFileNames.add("$slug.json")) {
+                    slug = "$baseSlug-$suffix"
+                    suffix += 1
+                }
+                val relativeFile = "$slug.json"
+                val orderedSpells = entries
+                    .map { spell -> spell.copy(source = source) }
+                    .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
+                val report = auditAuditedSpellSource(edition, source, orderedSpells, duplicateIds)
+                auditReports += report
+
+                val json = gson.toJson(orderedSpells).toByteArray(Charsets.UTF_8)
+                archive.putNextEntry(
+                    java.util.zip.ZipEntry("$editionKey/$relativeFile").apply { time = 0L }
+                )
+                archive.write(json)
+                archive.closeEntry()
+
+                val auditFile = "$slug.audit.json"
+                archive.putNextEntry(
+                    java.util.zip.ZipEntry("$editionKey/$auditFile").apply { time = 0L }
+                )
+                archive.write(gson.toJson(report).toByteArray(Charsets.UTF_8))
+                archive.closeEntry()
+
+                AuditedSpellSourceIndexEntry(
+                    source = source,
+                    sourceAliases = entries.map { it.source.trim() }.distinct().sorted(),
+                    file = relativeFile,
+                    recordCount = orderedSpells.size,
+                    auditFile = auditFile,
+                    auditStatus = report.status,
+                    errorCount = report.errorCount,
+                    warningCount = report.warningCount
+                )
+            }
+
+            val recordCount = indexEntries.fold(0) { total, entry -> total + entry.recordCount }
+            val errorCount = auditReports.sumOf { it.errorCount }
+            val warningCount = auditReports.sumOf { it.warningCount }
+            val editionReport = AuditedSpellEditionAuditReport(
+                edition = edition,
+                schemaVersion = 1,
+                checkedRecords = recordCount,
+                sourceCount = auditReports.size,
+                errorCount = errorCount,
+                warningCount = warningCount,
+                status = if (errorCount > 0) "REPROVADO" else if (warningCount > 0) "REVISAR" else "APROVADO",
+                sources = auditReports
+            )
+            archive.putNextEntry(
+                java.util.zip.ZipEntry("$editionKey/audit.json").apply { time = 0L }
+            )
+            archive.write(gson.toJson(editionReport).toByteArray(Charsets.UTF_8))
+            archive.closeEntry()
+
+            val index = AuditedSpellSourceIndex(
+                edition = edition,
+                schemaVersion = 1,
+                recordCount = recordCount,
+                sourceCount = indexEntries.size,
+                auditStatus = editionReport.status,
+                errorCount = errorCount,
+                warningCount = warningCount,
+                publicationNote = "Relatório mecânico incluído. A aprovação técnica não substitui revisão das regras, conferência bibliográfica nem análise de licença.",
+                sources = indexEntries
+            )
+            archive.putNextEntry(
+                java.util.zip.ZipEntry("$editionKey/index.json").apply { time = 0L }
+            )
+            archive.write(gson.toJson(index).toByteArray(Charsets.UTF_8))
+            archive.closeEntry()
+
+            summaries += AuditedSpellSourceExportSummary(
+                edition = edition,
+                sourceCount = indexEntries.size,
+                recordCount = recordCount,
+                errorCount = errorCount,
+                warningCount = warningCount
+            )
+        }
+        archive.finish()
+    }
+    return summaries
+}
+
 private fun starterSpells(edition: String): List<LibrarySpell> {
     val source = if (edition == "5.5e") "SRD 5.2.1, resumo em português" else "SRD 5.1, resumo em português"
     return if (edition == "5.5e") listOf(
@@ -6099,6 +6382,7 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
     "55-sussurros" -> copy(
         damageOrHealing = "3d6 de dano psíquico; metade em sucesso",
         savingThrow = "Sabedoria; falha: sofre 3d6 de dano psíquico e deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível de você pelo caminho mais seguro. Sucesso: sofre apenas metade do dano.",
+        mechanics = "Escolha uma criatura que você possa ver dentro do alcance. Ela ouve uma melodia dissonante em sua mente e faz um teste de resistência de Sabedoria. Em falha, sofre 3d6 de dano psíquico e deve usar imediatamente a Reação, se disponível, para se afastar o máximo possível de você pelo caminho mais seguro. Em sucesso, sofre apenas metade do dano; não se afasta. A magia não exige concentração.",
         higherLevels = "+1d6 de dano por nível do espaço acima do 1º."
     )
     "55-sopro" -> copy(
@@ -6985,7 +7269,10 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
         sp("55-pressentir-futuro", "Pressentir o Futuro", 9, "Adivinhação", "1 minuto", "Toque",
             "V, S, M (uma pena de beija-flor)", "8 horas", "Bardo, Druida, Bruxo, Mago",
             "Você toca uma criatura voluntária e concede a ela uma visão sobrenatural do futuro próximo.",
-            mechanics = "O alvo voluntário tem Vantagem em todos os Testes de D20, e outras criaturas têm Desvantagem nas jogadas de ataque contra ele. A magia termina antecipadamente se você a conjurar novamente.")
+            mechanics = "O alvo voluntário tem Vantagem em todos os Testes de D20, e outras criaturas têm Desvantagem nas jogadas de ataque contra ele. A magia termina antecipadamente se você a conjurar novamente."),
+                sp("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você anima objetos não mágicos e os transforma em Constructos aliados que agem sob seu comando.",area="Quantidade máxima igual ao seu modificador de conjuração: Médio ou menor conta como 1; Grande, 2; Enorme, 3. O objeto não pode ser usado, carregado, fixado a uma superfície ou Colossal.",damage="Esmagar: Pequeno/Médio ou menor 1d4 + 3; Grande 2d6 + 3 + modificador de conjuração; Enorme 2d12 + 3 + modificador de conjuração, dano de Força.",attack="Ataque corpo a corpo; bônus igual ao seu modificador de ataque mágico, alcance 1,5 m.",mechanics="Cada objeto cria pernas e usa o bloco de estatísticas Objeto Animado; CA 15, deslocamento 9 m, PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme), Imunidades a dano de veneno e psíquico e às condições Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção às Cegas 9 m e Percepção passiva 6; compreende os idiomas que você conhece. Atributos: For 16 (+3), Des 10 (+0), Con 10 (+0), Int 3 (-4), Sab 3 (-4), Car 1 (-5); Bônus de Proficiência igual ao seu. São aliados seus e de seus aliados, compartilham sua iniciativa e agem imediatamente depois de você. Com uma ação bônus, comande mentalmente qualquer quantidade deles a até 150 m, emitindo a mesma ordem para todos ou ordens específicas. Sem comando, usam Esquivar e só se movem para evitar dano. Ao chegar a 0 PV, cada um retorna à forma de objeto e o dano excedente é transferido ao objeto.",higher="O dano de Pancada aumenta por nível acima do 5º: +1d4 para objeto Médio ou menor, +1d6 para Grande ou +1d12 para Enorme."),
+                sp("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)","Instantânea","Clérigo, Mago","Você anima uma pilha de ossos ou cadáver de um Humanoide Médio ou Pequeno como morto-vivo.",mechanics="Ossos se tornam um Esqueleto; um cadáver se torna um Zumbi. Em cada um de seus turnos, você pode usar uma ação bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 18 m; pode comandar várias ao mesmo tempo, dando a mesma ordem. Você define a ação e o movimento do próximo turno ou dá uma ordem geral. Sem ordens, a criatura usa Esquivar e só se move para evitar dano; uma ordem continua sendo seguida até a tarefa terminar. A criatura obedece por 24 horas; depois disso, deixa de seguir comandos. Para manter o controle por mais 24 horas, conjure a magia nela novamente antes do fim do prazo; isso reafirma o controle de até quatro criaturas animadas por esta magia, em vez de criar uma nova.",higher="Você anima ou reafirma o controle sobre duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente."),
+                sp("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",mechanics="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.",higher="O nível do espaço usado define as estatísticas: CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível. Com espaço de 4º círculo ou superior, a montaria também recebe deslocamento de voo de 18 m.")
     ) else listOf(
         sp("5e-banimento", "Banimento", 4, "Abjuração", "1 ação", "18 m",
             "V, S, M (um item desagradável ao alvo)", "Concentração, até 1 minuto",
@@ -7087,9 +7374,6 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
             "Você manipula a água dentro do alcance, fazendo surgir água limpa em recipientes ou na forma de chuva, ou removendo a umidade de uma quantidade determinada. A magia é útil para abastecer uma expedição, apagar pequenas reservas de água ou alterar rapidamente as condições de um ambiente.",
             area = "Até 38 litros em recipiente aberto ou chuva/neblina em cubo de 9 m.",
             mechanics = "Ao criar, a água aparece no recipiente ou cai como chuva. Ao destruir, remove o mesmo volume ou dissipa neblina."),
-                sp("55-animar-objetos","Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago","Você anima objetos não mágicos e os transforma em Constructos aliados que agem sob seu comando.",area="Quantidade máxima igual ao seu modificador de conjuração: Médio ou menor conta como 1; Grande, 2; Enorme, 3. O objeto não pode ser usado, carregado, fixado a uma superfície ou Colossal.",damage="Esmagar: Pequeno/Médio ou menor 1d4 + 3; Grande 2d6 + 3 + modificador de conjuração; Enorme 2d12 + 3 + modificador de conjuração, dano de Força.",attack="Ataque corpo a corpo; bônus igual ao seu modificador de ataque mágico, alcance 1,5 m.",mechanics="Cada objeto cria pernas e usa o bloco de estatísticas Objeto Animado; CA 15, deslocamento 9 m, PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme), Imunidades a dano de veneno e psíquico e às condições Enfeitiçado, Exaustão, Amedrontado, Paralisado e Envenenado. Sentidos: Percepção às Cegas 9 m e Percepção passiva 6; compreende os idiomas que você conhece. Atributos: For 16 (+3), Des 10 (+0), Con 10 (+0), Int 3 (-4), Sab 3 (-4), Car 1 (-5); Bônus de Proficiência igual ao seu. São aliados seus e de seus aliados, compartilham sua iniciativa e agem imediatamente depois de você. Com uma ação bônus, comande mentalmente qualquer quantidade deles a até 150 m, emitindo a mesma ordem para todos ou ordens específicas. Sem comando, usam Esquivar e só se movem para evitar dano. Ao chegar a 0 PV, cada um retorna à forma de objeto e o dano excedente é transferido ao objeto.",higher="O dano de Pancada aumenta por nível acima do 5º: +1d4 para objeto Médio ou menor, +1d6 para Grande ou +1d12 para Enorme."),
-                sp("55-animar-mortos","Animar Mortos",3,"Necromancia","1 minuto","3 m","V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)","Instantânea","Clérigo, Mago","Você anima uma pilha de ossos ou cadáver de um Humanoide Médio ou Pequeno como morto-vivo.",mechanics="Ossos se tornam um Esqueleto; um cadáver se torna um Zumbi. Em cada um de seus turnos, você pode usar uma ação bônus para comandar mentalmente qualquer criatura criada por esta magia que esteja a até 18 m; pode comandar várias ao mesmo tempo, dando a mesma ordem. Você define a ação e o movimento do próximo turno ou dá uma ordem geral. Sem ordens, a criatura usa Esquivar e só se move para evitar dano; uma ordem continua sendo seguida até a tarefa terminar. A criatura obedece por 24 horas; depois disso, deixa de seguir comandos. Para manter o controle por mais 24 horas, conjure a magia nela novamente antes do fim do prazo; isso reafirma o controle de até quatro criaturas animadas por esta magia, em vez de criar uma nova.",higher="Você anima ou reafirma o controle sobre duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente."),
-                sp("55-encontrar-montaria","Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino","Você invoca um ser sobrenatural que aparece como uma montaria leal em um espaço desocupado dentro do alcance.",mechanics="A montaria usa o bloco Montaria Sobrenatural e parece um animal Grande e montável à sua escolha. Escolha o tipo Celestial, Feérico ou Corruptor. Ela é aliada sua e de seus aliados, compartilha sua iniciativa e, enquanto você a monta, funciona como montaria controlada. Se você ficar Incapacitado, ela age imediatamente após seu turno e passa a agir por conta própria para protegê-lo. Desaparece ao chegar a 0 PV ou quando você morre, deixando no espaço tudo o que vestia ou carregava. Ao conjurar novamente, você escolhe recuperar a montaria desaparecida ou invocar outra. CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m com espaço de 4º círculo ou superior. For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); Percepção passiva 11; telepatia a 1,6 km somente com você. Vínculo Vital: quando você recupera PV por uma magia de 1º círculo ou superior, a montaria recupera a mesma quantidade se estiver a até 1,5 m. Pancada Sobrenatural: ataque corpo a corpo com bônus igual ao seu ataque mágico, alcance 1,5 m; causa 1d8 + nível do espaço de dano Radiante (Celestial), Psíquico (Feérico) ou Necrótico (Corruptor). Ação bônus especial, recuperada após Descanso Longo: Celestial cura uma criatura a até 1,5 m em 2d8 + nível do espaço PV; Feérico teleporta você e a montaria até 18 m; Corruptor força uma criatura que veja a até 18 m a fazer teste de Sabedoria contra sua CD de magia ou ficar Amedrontada até o fim do seu próximo turno.",higher="O nível do espaço usado define as estatísticas: CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível. Com espaço de 4º círculo ou superior, a montaria também recebe deslocamento de voo de 18 m.")
     )
 }
 
@@ -7923,7 +8207,7 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
             save = "Destreza; metade do dano em sucesso.",
             rules = "A área fica Pesadamente Obscurecida. A nuvem dura até o fim da magia ou até ser dispersada por vento forte. Quando surge, cada criatura na esfera faz o teste de resistência; também faz o teste quando a esfera se move para o espaço dela, quando entra na esfera ou quando termina o turno nela. Cada criatura só faz esse teste uma vez por turno. No início de cada um dos seus turnos, a nuvem se move 3 m para longe de você em uma direção à sua escolha."),
         s("55-mansao-magnifica","Mansão Magnífica de Mordenkainen",7,"Conjuração","1 minuto","90 m","V, S, M (uma porta em miniatura no valor mínimo de 15 PO)","24 horas","Bardo, Mago","Você conjura uma porta cintilante que leva a uma residência extradimensional luxuosa.",area="Planta de até 50 cubos contíguos de 3 m de lado; porta de 1,5 m de largura e 3 m de altura.",rules="A porta aparece no alcance e permanece pela duração. Você e as criaturas designadas na conjuração podem entrar enquanto ela estiver aberta. Você pode abrir ou fechar a porta sem usar ação se estiver a até 9 m dela; quando fechada, torna-se imperceptível. Do outro lado há um vestíbulo e diversos cômodos, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos contíguos de 3 m de lado, e a mobília e decoração. A mansão contém comida suficiente para um banquete de nove pratos para até 100 pessoas. Mobília e objetos criados pela magia se dissipam em fumaça se forem retirados. Cem servos quase transparentes atendem os visitantes; são invulneráveis, obedecem aos seus comandos, podem realizar tarefas comuns, mas não podem atacar nem executar ações que causem dano direto a outra criatura, e não podem sair da mansão. Quando a magia termina, criaturas e objetos que ainda estejam dentro são expelidos para os espaços desocupados mais próximos da entrada."),
-        s("55-mente-em-branco","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege uma criatura voluntária contra dano psíquico, controle mental e observação mágica.",rules="A criatura voluntária tocada recebe Imunidade a dano psíquico e à condição Enfeitiçado. Ela não é afetada por efeitos que detectem suas emoções ou tendência, leiam seus pensamentos ou detectem magicamente sua localização. Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo, observá-lo remotamente ou controlar sua mente."),
+        s("55-srd-limpar-a-mente","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege uma criatura voluntária contra dano psíquico, controle mental e observação mágica.",rules="A criatura voluntária tocada recebe Imunidade a dano psíquico e à condição Enfeitiçado. Ela não é afetada por efeitos que detectem suas emoções ou tendência, leiam seus pensamentos ou detectem magicamente sua localização. Nenhuma magia, nem mesmo Desejo, pode obter informações sobre o alvo, observá-lo remotamente ou controlar sua mente."),
         s("55-mover-terra","Mover Terra",6,"Transmutação","2 horas","36 m","V, S, M (lâmina de ferro e mistura de solos)","Concentração, até 2 horas","Druida, Feiticeiro, Mago","Você remodela terra, areia ou argila dentro da área escolhida, deslocando o material e alterando a forma do terreno. A magia pode abrir depressões, erguer elevações ou preparar uma região para construção, mas não manipula pedra sólida nem transforma o solo em outro material.",area="Área quadrada de até 12 m de lado e 12 m de profundidade.",rules="Eleve, abaixe ou desloque o terreno, criando fossos, colinas e valas. A alteração é lenta e não causa dano direto, mas pode prender criaturas ou alterar seu caminho.")
     ) else listOf(
         s("5e-cao-fiel","Cão Fiel de Mordenkainen",4,"Conjuração","1 ação","9 m","V, S, M (apito de prata, osso e linha)","8 horas","Mago","Você conjura um cão de guarda fantasmagórico em um espaço desocupado.",rules="O cão é invisível para todos exceto você, não pode ser atacado, late quando uma criatura Pequena ou maior se aproxima sem dizer a senha e enxerga criaturas invisíveis e etéreas. Intrusos a até 1,5 m são atacados; o ataque causa 4d8 perfurante. Não sai do local e desaparece se você se afastar mais de 30 m."),
@@ -7936,7 +8220,7 @@ private fun nextSpellBatch13(edition: String): List<LibrarySpell> {
         s("5e-curar-total","Cura Completa",6,"Evocação","1 ação","18 m","V, S","Instantânea","Clérigo, Druida","Energia positiva atravessa uma criatura e restaura sua vitalidade.",damage="Restaura 70 PV.",rules="Também encerra Cegueira, Surdez e doenças. Não afeta Mortos-Vivos nem Constructos."),
         s("5e-aprisionamento","Aprisionamento",9,"Abjuração","1 minuto","9 m","V, S, M (representação do alvo e componentes específicos)","Até ser dissipada","Mago","Você cria uma prisão mágica para conter uma criatura visível.",save="Sabedoria; sucesso: a criatura resiste.",rules="Escolha Enterro, Correntes, Prisão Cercada, Contenção Mínima (aprisiona em uma gema) ou Sono (sono profundo). O alvo só escapa nas condições específicas do método ou por meios mágicos poderosos. Cada método exige componentes caros próprios."),
         s("5e-mansao-magnifica","Mansão Magnífica",7,"Conjuração","1 minuto","90 m","V, S, M (portal em miniatura esculpido em marfim, pequeno pedaço de mármore polido e colher minúscula de prata, cada item valendo no mínimo 5 PO)","24 horas","Bardo, Mago","Você conjura uma morada extradimensional luxuosa em um ponto escolhido dentro do alcance.",area="Planta de até 50 cubos de 3 m de lado; entrada de 1,5 m de largura e 3 m de altura; banquete para até 100 pessoas.",rules="Você escolhe o local da única entrada. Ela cintila fracamente; você e as criaturas designadas ao conjurar podem entrar enquanto o portal estiver aberto. Se estiver a até 9 m, você pode abri-lo ou fechá-lo sem gastar ação; fechado, fica invisível. Além da entrada há um vestíbulo magnífico e várias câmaras, com atmosfera limpa, fresca e aquecida. Você escolhe a planta, limitada a 50 cubos de 3 m de lado, e a mobília e decoração. A mansão contém comida para um banquete de nove pratos para até 100 pessoas. Cem criados quase transparentes atendem os visitantes; você escolhe sua aparência e vestimentas. Eles obedecem aos seus comandos e podem executar tarefas de um criado humano, como buscar objetos, limpar, consertar, dobrar roupas, acender fogos e servir comida. Não podem atacar nem realizar ações que causem dano direto a outra criatura. Podem circular por toda a mansão, mas não sair dela. Móveis e objetos criados pela magia se dissipam em fumaça se forem retirados da mansão. Quando a magia termina, criaturas e objetos que ainda estejam dentro são expelidos para espaços desocupados próximos à entrada."),
-        s("5e-mente-em-branco","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege a mente de uma criatura contra invasões e leituras.",rules="O alvo fica imune a dano psíquico, efeitos que leiam pensamentos ou emoções, magias de Adivinhação e à condição Enfeitiçado. Sua localização não pode ser revelada por meios mágicos."),
+        s("5e-srd-limpar-a-mente","Limpar a Mente",8,"Abjuração","1 ação","Toque","V, S","24 horas","Bardo, Mago","Você protege a mente de uma criatura contra invasões e leituras.",rules="O alvo fica imune a dano psíquico, efeitos que leiam pensamentos ou emoções, magias de Adivinhação e à condição Enfeitiçado. Sua localização não pode ser revelada por meios mágicos."),
         s("5e-mover-terra","Mover Terra",6,"Transmutação","2 horas","36 m","V, S, M (lâmina de ferro e mistura de solos)","Concentração, até 2 horas","Druida, Feiticeiro, Mago","Você remodela terra, areia ou argila dentro da área escolhida, deslocando o material e alterando a forma do terreno. A magia pode abrir depressões, erguer elevações ou preparar uma região para construção, mas não manipula pedra sólida nem transforma o solo em outro material.",area="Área quadrada de até 12 m de lado e 12 m de profundidade.",rules="Eleve, abaixe ou desloque o terreno, criando fossos, colinas e valas. A alteração é lenta e não causa dano direto, mas pode prender criaturas ou alterar seu caminho."),
         s("5e-assassino-fantasmagorico","Assassino Fantasmagórico",4,"Ilusão","1 ação","36 m","V, S","Concentração, até 1 minuto","Mago","Você cria uma ilusão aterrorizante nos sonhos de uma criatura visível.",damage="4d10 psíquico por turno.",save="Sabedoria; falha: Amedrontado e sofre dano; sucesso: encerra a magia.",rules="O alvo vê seus piores pesadelos. No início de cada turno, repete o teste; em falha, sofre dano psíquico. Em sucesso, a magia termina."),
         s("5e-ilusao-programada","Ilusão Programada",6,"Ilusão","1 ação","36 m","V, S, M (lã e pó de jade de 25 PO)","Até ser dissipada","Bardo, Mago","Você cria uma ilusão que será ativada por uma condição específica.",area="Cubo de até 9 m.",rules="A ilusão inclui sons, cheiros e temperatura, pode durar até 5 minutos e segue um roteiro predeterminado. Defina um gatilho visual ou audível. Interações físicas revelam a ilusão."),
@@ -9278,6 +9562,238 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
                 }) { Text("Excluir", color = SpellRed) }
             },
             dismissButton = { TextButton(onClick = { deleteTarget = null }) { Text("Cancelar", color = SpellMuted) } },
+            containerColor = SpellPanel
+        )
+    }
+}
+
+
+@Composable
+fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text("Pacotes oficiais de magias", color = SpellInk) },
+        text = {
+            Column(
+                Modifier
+                    .fillMaxWidth()
+                    .heightIn(max = 560.dp)
+                    .verticalScroll(rememberScrollState()),
+                verticalArrangement = Arrangement.spacedBy(12.dp)
+            ) {
+                Text(
+                    "Gerencie cada edição separadamente. Depois do download, a biblioteca continua disponível offline.",
+                    color = SpellMuted,
+                    fontSize = 12.sp
+                )
+                OfficialSpellPackageEditionSettings(edition = "5.5e")
+                OfficialSpellPackageEditionSettings(edition = "5e")
+                Text(
+                    "As magias personalizadas ficam separadas e não são apagadas ao remover um pacote oficial.",
+                    color = SpellMuted,
+                    fontSize = 10.sp,
+                    lineHeight = 14.sp
+                )
+            }
+        },
+        confirmButton = {
+            TextButton(onClick = onDismiss) { Text("Fechar", color = SpellGold) }
+        },
+        containerColor = SpellPanel,
+        titleContentColor = SpellInk,
+        textContentColor = SpellInk
+    )
+}
+
+@Composable
+private fun OfficialSpellPackageEditionSettings(edition: String) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    var installedVersion by remember(edition) { mutableStateOf<String?>(null) }
+    var busy by remember(edition) { mutableStateOf(false) }
+    var message by remember(edition) {
+        mutableStateOf("Catálogo incorporado ativo. Nenhum pacote externo instalado.")
+    }
+    var showRemoveConfirmation by remember(edition) { mutableStateOf(false) }
+
+    LaunchedEffect(context, edition) {
+        installedVersion = withContext(Dispatchers.IO) {
+            OfficialSpellPackageStore.installedVersion(context, edition)
+        }
+        if (installedVersion != null) {
+            message = "Pacote $installedVersion instalado e disponível offline."
+        }
+    }
+
+    fun failureMessage(failure: Exception): String {
+        val detail = failure.message.orEmpty()
+        return when {
+            detail.contains("HTTP 404", ignoreCase = true) ||
+                detail.contains("Not Found", ignoreCase = true) ->
+                "Ainda não há pacote publicado para D&D $edition. O catálogo incorporado continua disponível."
+            detail.contains("SHA-256", ignoreCase = true) ->
+                "O pacote foi rejeitado pela verificação de integridade. A versão instalada foi preservada."
+            else -> "Não foi possível concluir a operação: ${detail.ifBlank { "erro inesperado" }}"
+        }
+    }
+
+    fun checkUpdates() {
+        scope.launch {
+            busy = true
+            message = "Consultando a versão publicada..."
+            try {
+                val result = OfficialSpellPackageStore.checkForUpdates(
+                    context = context,
+                    edition = edition,
+                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
+                )
+                installedVersion = result.installedVersion
+                message = when {
+                    !result.updateAvailable -> "O pacote ${result.availableVersion} já está atualizado."
+                    result.installedVersion == null ->
+                        "Pacote ${result.availableVersion} disponível (${result.recordCount} magias)."
+                    else ->
+                        "Atualização ${result.availableVersion} disponível. Instalado: ${result.installedVersion}."
+                }
+            } catch (failure: Exception) {
+                message = failureMessage(failure)
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    fun downloadPackage() {
+        scope.launch {
+            busy = true
+            message = "Baixando e validando o pacote..."
+            try {
+                val result = OfficialSpellPackageStore.downloadAndInstall(
+                    context = context,
+                    expectedEdition = edition,
+                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
+                )
+                val verified = withContext(Dispatchers.IO) {
+                    OfficialSpellPackageStore.load(context, edition)
+                }
+                check(verified != null) {
+                    "O pacote foi instalado, mas falhou ao reabrir para validação."
+                }
+                installedVersion = result.version
+                message = "Pacote ${result.version} instalado: ${result.recordCount} magias disponíveis offline."
+            } catch (failure: Exception) {
+                message = failureMessage(failure)
+            } finally {
+                busy = false
+            }
+        }
+    }
+
+    fun removePackage() {
+        scope.launch {
+            busy = true
+            message = "Removendo somente os dados oficiais..."
+            try {
+                withContext(Dispatchers.IO) {
+                    OfficialSpellPackageStore.remove(context, edition)
+                }
+                installedVersion = null
+                message = "Pacote removido. Catálogo incorporado restaurado; magias personalizadas preservadas."
+            } catch (failure: Exception) {
+                message = failureMessage(failure)
+            } finally {
+                busy = false
+                showRemoveConfirmation = false
+            }
+        }
+    }
+
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = RoundedCornerShape(14.dp),
+        colors = CardDefaults.cardColors(containerColor = SpellCardColor)
+    ) {
+        Column(
+            Modifier.fillMaxWidth().padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    "D&D $edition",
+                    color = SpellInk,
+                    fontWeight = FontWeight.SemiBold,
+                    fontSize = 14.sp
+                )
+                Spacer(Modifier.weight(1f))
+                Text(
+                    installedVersion?.let { "v$it instalado" } ?: "não instalado",
+                    color = if (installedVersion != null) SpellGold else SpellMuted,
+                    fontSize = 10.sp
+                )
+            }
+            Text(message, color = SpellMuted, fontSize = 11.sp, lineHeight = 15.sp)
+            if (busy) {
+                Text("Operação em andamento...", color = SpellGold, fontSize = 10.sp)
+            }
+            Row(
+                Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.spacedBy(6.dp)
+            ) {
+                Button(
+                    onClick = { downloadPackage() },
+                    enabled = !busy,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SpellGold,
+                        contentColor = SpellBg
+                    )
+                ) { Text("Baixar", fontSize = 11.sp, maxLines = 1) }
+                Button(
+                    onClick = { checkUpdates() },
+                    enabled = !busy,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SpellRaised,
+                        contentColor = SpellInk
+                    )
+                ) { Text("Verificar", fontSize = 11.sp, maxLines = 1) }
+                Button(
+                    onClick = { showRemoveConfirmation = true },
+                    enabled = !busy && installedVersion != null,
+                    modifier = Modifier.weight(1f),
+                    colors = ButtonDefaults.buttonColors(
+                        containerColor = SpellRaised,
+                        contentColor = SpellRed,
+                        disabledContainerColor = SpellRaised,
+                        disabledContentColor = SpellMuted
+                    )
+                ) { Text("Remover", fontSize = 11.sp, maxLines = 1) }
+            }
+        }
+    }
+
+    if (showRemoveConfirmation) {
+        AlertDialog(
+            onDismissRequest = { if (!busy) showRemoveConfirmation = false },
+            title = { Text("Remover pacote oficial?", color = SpellInk) },
+            text = {
+                Text(
+                    "O pacote oficial de D&D $edition será removido. Suas magias personalizadas não serão alteradas.",
+                    color = SpellMuted
+                )
+            },
+            confirmButton = {
+                TextButton(
+                    onClick = { removePackage() },
+                    enabled = !busy
+                ) { Text("Remover", color = SpellRed) }
+            },
+            dismissButton = {
+                TextButton(
+                    onClick = { showRemoveConfirmation = false },
+                    enabled = !busy
+                ) { Text("Cancelar", color = SpellMuted) }
+            },
             containerColor = SpellPanel
         )
     }

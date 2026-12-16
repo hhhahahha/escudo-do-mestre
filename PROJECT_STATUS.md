@@ -1,14 +1,91 @@
+# Estado da candidata — EDM2.0 v2.38
+
+**Branch:** `fix/v238-consolidation-stability`, derivada da cabeça validada da v2.37.  
+**Base consolidada:** `main` é ancestral da linha de recuperação; a base está 91 commits à frente da `main` e a v2.37 acrescenta mais 25 commits.  
+**Versão candidata:** versionName 2.38 / versionCode 139.  
+**Correção da capa:** o script `fix-note-cover-delete-stability-v234.py` já existe na base da v2.37, tem o mesmo conteúdo da PR #52 e é executado por `overlay/apply-update.sh`. Não reaplicamos o patch.  
+**PR #52:** a CI anterior compilou e assinou o APK; falhou somente numa verificação DEX que exigia uma frase inteira de magia. Essa asserção não foi reutilizada, porque não mede de forma confiável a integridade do catálogo.  
+
+**Escopo da 2.38:** consolidar toda a linha de desenvolvimento sobre a `main`, manter os patches de capa/editor, autosave e persistência, e validar a integração com CI.
+
+**CI final:** aprovada no commit `6a96ac801eb9de33a27ff056661673c2a534fc8d`. Os testes Python, auditoria do overlay, build Android, assinatura, verificação do APK e exportação/auditoria do catálogo Kotlin passaram. Artefatos gerados: `EDM2.0-APK-v2.38` (15.496.650 bytes) e `EDM2.0-PROJETO-FONTE-v2.38` (1.278.866 bytes). A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
+
+---
+
+# Candidata de recuperação de dados — EDM2.0 v2.37
+
+**Base:** candidata v2.36, branch `feat/performance-autosave-v236`.  
+**Trabalho atual:** `fix/durable-note-sync-v237`, versionName 2.37 / versionCode 138.
+
+A v2.36 ainda permitia que a carga do Firestore substituísse toda a lista local, apagando da memória alterações que não tinham sido sincronizadas. A v2.37 troca a substituição por mesclagem, preserva fichas locais ausentes na nuvem e resolve conflitos com timestamps por ficha. Registros antigos sem timestamp mantêm prioridade local quando o conteúdo diverge.
+
+As caixinhas têm autosave mais curto e salvamento explícito ao fechar/concluir. O checkpoint de saída aguarda até 1,5 segundo por uma gravação local confirmada no executor em segundo plano.
+
+**Estado:** patch integrado ao overlay e assertions adicionadas à CI. Compilação/assinatura e teste físico ainda pendentes. Dados que já foram apagados do aparelho e nunca chegaram à nuvem não podem ser reconstruídos pela aplicação.
+
+---
+
+# Candidata de estabilidade e persistência — EDM2.0 v2.36
+
+**Base funcional:** branch `recovery/v2.30-stable-base`, EDM2.0 v2.35 / versionCode 136.  
+**Trabalho atual:** branch `feat/performance-autosave-v236`; candidata versionName 2.36 / versionCode 137.
+
+A próxima versão concentra-se em desempenho sem reduzir a fluidez do editor e em minimizar perda de dados:
+
+- O salvamento de notas e marcadores continua fora da thread principal e agora confirma o checkpoint local no executor dedicado.
+- O rascunho de editor ativo é recolhido pelo registro de ciclo de vida em `onStop()`; o app solicita também sincronização de nuvem imediata.
+- A espera da sincronização de notas após a pausa de edição foi reduzida para 700 ms, mantendo o cancelamento/coalescência dos snapshots.
+- Nome e foto do perfil são salvos automaticamente após 650 ms sem edição e sincronizados ao Firestore quando a conta está pronta.
+- O carregamento inicial do perfil compara timestamps local/remoto e preserva alterações locais ainda não enviadas.
+- Gravações de perfil usam o executor de fundo existente; a restauração não faz `commit()` bloqueante na thread principal.
+
+**Estado de validação:** implementação registrada na branch; CI v2.36 ainda precisa concluir. Não há teste físico executado nesta etapa.  
+**Limite de recuperação:** salvar ao sair é best-effort; após desinstalar, somente dados já sincronizados à conta podem ser recuperados. Para perfil sem login, a cópia é local.
+
+---
+
+# Atualização prioritária — revisão editorial por edição e fonte
+
+**PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.
+
+**Sussurros Dissonantes (SRD 5.2.1 / 2024):** mecânica detalhada adicionada e protegida por teste de exportação. A ficha agora explicita alvo visível, teste de Sabedoria, dano, deslocamento com Reação, resultado em sucesso e progressão. A validação automática desta alteração ainda depende da CI do novo head.
+
+**Revisão editorial:** iniciada com matriz independente por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`. A revisão é por ficha, não por nome isolado; versões com regras diferentes permanecem separadas. Nenhum livro será marcado como revisado apenas por passar na auditoria estrutural.
+
+**Próxima fila:** concluir o SRD 5.2.1 (2024) e SRD 5.1 (2014), depois revisar cada grupo do Player’s Handbook e suplementos, sem consolidar reimpressões ou variantes antes de comparar as mecânicas.
+
+---
+
+**PR #50:** aberta, candidata EDM2.0 v2.31; alterações ainda não integradas à main.  
+**Auditoria real:** CI #31 aprovada; exportação Kotlin executada e relatório independente publicado.  
+**Catálogo 5.5e (2024):** 685 registros, 685 IDs únicos, 36 grupos de fonte.  
+**Catálogo 5e (2014):** 545 registros, 545 IDs únicos, 22 grupos de fonte.  
+**Total:** 1.230 registros e 58 grupos de fonte; zero IDs duplicados e zero mistura dos prefixos 2014/2024 na auditoria independente.
+
+Correções concluídas:
+- IDs independentes para Limpar a Mente no SRD 5.1 e SRD 5.2.1, preservando Mente em Branco dos respectivos PHBs.
+- Animar Objetos, Animar Mortos e Convocar Montaria de 2024 movidas ao ramo 5.5e; as fichas 2014 permanecem no catálogo 5e.
+- Exportador e auditor normalizam aliases de SRD 5.1 (2014) e SRD 5.2.1 (2024).
+- Teste JVM verifica que cada ID permanece na edição e fonte corretas.
+
+**Única revisão editorial identificada:** Sussurros Dissonantes, no SRD 5.2.1, ainda está sem mecânica detalhada. Por isso 5e está estruturalmente APROVADA e 5.5e está em REVISAR, não reprovada. A revisão mecânica das 69 magias de World of Warcraft também continua aberta, embora seus registros tenham passado pela verificação estrutural.
+
+**Build Android:** validação estática já passou; compilação/assinatura da execução mais recente ainda em andamento no momento desta atualização.  
+**Relatório:** [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
+
+---
+
 # Estado atual do projeto — Escudo do Mestre
 
 **Última revisão:** 14 de dezembro de 2026  
 **Repositório:** [hhhahahha/escudo-do-mestre](https://github.com/hhhahahha/escudo-do-mestre)  
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
-**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
-**Frente arquitetural:** [PR #45 — pacotes oficiais de magia v2.29](https://github.com/hhhahahha/escudo-do-mestre/pull/45), draft; CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. O leitor/instalador está em revisão; ainda não há pacotes publicados ou UI de download.  
-**Pull requests:** PR #43 (v2.27) e PR #44 (v2.28) integradas. PR #33 encerrada como substituída; PR #29, #37, #40 e #41 encerradas como integradas/substituídas. PR #32 permanece draft para auditoria mecânica de WoW.  
-**CI:** v2.27 aprovada no workflow #1603; v2.28 aprovada no workflow #1620.  
+**Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
+**PR ativa:** #48 — fundação de pacotes oficiais, em revisão.  
+**Versão candidata:** EDM2.0 v2.30 / versionCode 131.  
+**Pull requests:** PR #43 e #44 integradas; PR #45 encerrada como duplicata da #48; PR #32 permanece draft para revisão mecânica de WoW.  
+**CI:** v2.27 (#1603), v2.28 (#1620 e #1640) e implementação anterior v2.29 (#1639) aprovadas. A CI da candidata v2.30 ainda precisa validar a interface e o APK.  
 **Teste físico/emulador:** pendente; não há aparelho Android conectado nesta sessão.
-
 ## Cobertura WoW — Fase 13
 
 Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike) foram comparadas individualmente com transcrições secundárias. Os campos examinados já coincidem com o catálogo; não houve mudança de regra. A revisão e a conferência final contra o texto licenciado das 69 magias continuam abertas. A divergência de progressão de Eye Beam permanece sem decisão por falta de fonte primária.
@@ -29,7 +106,7 @@ A documentação da rodada está em [WOW_SPELL_AUDIT.md](WOW_SPELL_AUDIT.md).
 - O registro inclui nível 2, Abjuração, alcance de 9 m, duração de 8 horas, até três alvos, +5 PV atuais e máximos e +5 adicionais por nível de espaço acima do 2º.
 - A ficha usa o ID 2014 próprio e o alias em inglês `Aid`; a entrada 2024 permanece independente.
 - A classe Paladino para **Luz do Dia** já está no mapeamento efetivo da ficha 2014; não foi criada uma segunda ficha para essa magia nem para as destruições que já usam IDs canônicos.
-- A CI v2.28 verificará a declaração, classes, alias, efeito e progressão de Auxílio. Ainda não foi executada para este head.
+- A CI #1620 aprovou a declaração, classes, alias, efeito e progressão de Auxílio.
 
 A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALADIN_2014_AUDIT.md).
 
@@ -48,11 +125,19 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
 - Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
 
-## Separação da biblioteca oficial
+## Separação da biblioteca oficial — EDM2.0 v2.30 / PR #48
 
-**Estado:** leitor/instalador de pacotes em revisão na PR #45 (v2.29); CI #1639 aprovada no commit validado e CI #1643 em execução no head mais recente. Ainda não há pacotes 5.5e/2014 publicados, manifesto hospedado ou controles de download/remoção na interface. O catálogo embutido continua como fallback e as magias personalizadas permanecem separadas.
+**Estado: gerenciador em Configurações; primeiro pacote independente D&D 5.5e v1.0.0 publicado na `main`. Instalação funcional no app ainda precisa ser testada em dispositivo/emulador.**
 
-A distribuição deve começar pela 5.5e, com pacote comprimido independente do APK, manifesto versionado, SHA-256, ativação atômica e leitura offline. As magias personalizadas continuam em armazenamento separado. A próxima etapa técnica precisa incluir exportação dos dados atuais, leitor/validador, download, atualização, remoção e testes de falha; ainda não há pacote oficial publicado nem botão funcional de download.
+- Configurações contém a entrada “Gerenciar pacotes de magias”, que abre controles independentes para D&D 5.5e e D&D 5e: baixar/instalar, verificar atualizações e remover.
+- A verificação consulta o manifesto por edição sem baixar o catálogo; a instalação só ativa o pacote depois de validar HTTPS, esquema, contagem, tamanho, IDs e SHA-256.
+- Download, leitura e remoção executam em segundo plano; a lista é atualizada após instalar ou remover.
+- A remoção exige confirmação, limpa o cache e apaga somente os dados oficiais. As magias personalizadas continuam no armazenamento separado.
+- A tela da Biblioteca não exibe mais botões ou painel de download/remoção.
+- O primeiro pacote 5.5e está publicado em `packages/spells/55e/manifest.json` (v1.0.0, 338 registros SRD 5.2.1, GZIP de 346.181 bytes). O SHA-256 é validado pelo instalador antes da ativação. O pacote 2014 ainda não foi publicado.
+- O catálogo embutido continua como fallback; o pacote externo não substitui a biblioteca até o download e a validação terminarem.
+- Próximos passos: testar o download real do pacote 5.5e no app v2.30, verificar atualização/rollback/remoção e uso offline em dispositivo/emulador; auditar a cobertura integral do SRD; depois gerar o pacote 2014 separado.
+- A edição 2014 continua independente e não será misturada ao pacote 5.5e.
 
 ## Observação sobre o histórico
 

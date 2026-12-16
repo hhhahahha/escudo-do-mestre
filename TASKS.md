@@ -1,11 +1,97 @@
+# EDM2.0 v2.38 — consolidação e estabilidade
+
+**Branch:** `fix/v238-consolidation-stability`, baseada no head da v2.37.
+
+- [x] Confirmar que `main` é ancestral da linha de recuperação (91 commits à frente, sem commits pendentes de main).
+- [x] Confirmar que a v2.37 acrescenta 25 commits sobre essa base.
+- [x] Confirmar que a correção da capa da PR #52 já está incluída na base da v2.37 e que o script é idêntico.
+- [x] Confirmar que o overlay executa o patch de capa antes de compilar o app.
+- [x] Preservar as correções de sincronização e salvamento de caixinhas da v2.37.
+- [x] Atualizar versionName para 2.38 e versionCode para 139.
+- [x] Acrescentar assertions de CI para os marcadores da correção de capa e estabilidade.
+- [x] Executar testes Python, auditoria do overlay, exportação Kotlin real, compilação Gradle, assinatura e verificação do APK na CI.
+- [x] Confirmar artefatos APK e projeto-fonte da v2.38 (APK: 15.496.650 bytes; fonte: 1.278.866 bytes).
+- [ ] Testar no Android físico: abrir notas longas, trocar e excluir capa, editar páginas/caixinhas, fechar/reabrir e usar o editor por período prolongado.
+- [ ] Verificar sincronização após exclusão da capa, uso offline/online e pressão de memória.
+
+**Nota:** a CI pode validar o código e empacotar o APK, mas não substitui o teste em aparelho físico.
+
+---
+
+# EDM2.0 v2.37 — correção de perda de notas e caixinhas
+
+**Branch:** `fix/durable-note-sync-v237`, baseada na candidata v2.36.
+
+- [x] Mesclar notas locais e remotas na carga do Firestore.
+- [x] Preservar notas exclusivamente locais durante a mesclagem.
+- [x] Resolver conflitos por timestamp de edição por ficha.
+- [x] Preservar conteúdo local divergente de fichas legadas da v2.36 sem timestamp.
+- [x] Confirmar a cópia local mesclada antes de sincronizar novamente.
+- [x] Marcar edições de ficha e operações de organização com timestamp.
+- [x] Salvar caixinhas após 450 ms e também ao fechar ou concluir a edição.
+- [x] Aguardar confirmação limitada do checkpoint em segundo plano.
+- [x] Acrescentar assertions de regressão à CI.
+- [ ] Confirmar compilação e artefatos assinados na CI.
+- [ ] Testar no Android físico: editar nota, criar/editar caixinha, fechar/reabrir, testar offline/online e reinstalar apenas depois de confirmar a sincronização.
+
+**Limite:** esta atualização protege dados locais que ainda existem no aparelho. Ela não recria dados apagados anteriormente que nunca chegaram à nuvem.
+
+---
+
+# EDM2.0 v2.36 — desempenho e salvamento automático reforçado
+
+**Branch:** `feat/performance-autosave-v236`, baseada em `recovery/v2.30-stable-base` (v2.35 funcional).  
+**Objetivo:** reduzir a janela de perda de alterações locais/nuvem e salvar o perfil automaticamente sem trabalho pesado na thread principal.
+
+- [x] Manter debounce de edição para não gravar a cada tecla.
+- [x] Confirmar gravações locais de notas/marcadores no executor de fundo dedicado.
+- [x] Registrar o rascunho ativo do editor no ciclo de vida e recolhê-lo em `Activity.onStop()`.
+- [x] Forçar checkpoint local e solicitar sincronização imediata das notas ao entrar em segundo plano.
+- [x] Reduzir o debounce de sincronização da nuvem para 700 ms, mantendo coalescência e execução fora da thread principal.
+- [x] Salvar automaticamente alterações do perfil após 650 ms de pausa, primeiro no aparelho e depois no Firestore quando autenticado.
+- [x] Comparar `updated_at` local com `updatedAt` remoto para não substituir um perfil local mais recente por uma cópia antiga.
+- [x] Manter rascunhos feitos enquanto a leitura inicial da conta está pendente.
+- [ ] Concluir CI v2.36: auditoria estrutural, compilação Gradle, APK assinado, verificação da assinatura e artefatos.
+- [ ] Testar em Android físico: editar uma nota e fechar imediatamente, reabrir, testar offline/online, editar nome/foto do perfil e reinstalar após confirmar sincronização.
+- [ ] Verificar por Logcat o uso de memória e fluidez em sessões longas.
+
+**Limites:** `onStop()` é uma última tentativa, não uma garantia contra encerramento forçado, falta súbita de energia ou desinstalação imediata. A cópia recuperável após reinstalação depende da sincronização na conta ter concluído; perfil sem login permanece somente no aparelho. A CI não substitui o teste em dispositivo real.
+
+---
+
+# Continuidade — revisão editorial por edição e fonte
+
+**PR:** #50 — branch `feat/audit-export-catalogs-v231`.  
+**Data:** 14 de dezembro de 2026.
+
+## Sussurros Dissonantes — SRD 5.2.1 (2024)
+- [x] Completar mecânica detalhada: alvo visível, resistência de Sabedoria, dano, movimento pela Reação disponível, sucesso e progressão.
+- [x] Adicionar teste de regressão no JSON exportado da fonte 2024.
+- [ ] Confirmar teste e auditoria na CI do novo head.
+
+## Revisão editorial detalhada
+- [x] Criar matriz separada por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`.
+- [ ] Revisar todas as fichas do SRD 5.2.1 (2024), uma por uma.
+- [ ] Revisar todas as fichas do SRD 5.1 (2014), uma por uma.
+- [ ] Revisar o Player’s Handbook 2024 separadamente do SRD 5.2.1.
+- [ ] Revisar o Player’s Handbook 2014 separadamente do SRD 5.1.
+- [ ] Revisar suplementos individualmente, preservando reimpressões e variantes mecânicas.
+- [ ] Registrar fonte consultada, campos comparados, divergências, correções e testes para cada ficha.
+- [ ] Não marcar fonte/livro como revisado enquanto houver fichas pendentes ou bloqueadas.
+
+**Regra de aceite:** passar na auditoria estrutural não significa estar editorialmente revisado. Não inferir mecânicas ausentes; bloquear a ficha até obter fonte primária/licenciada.
+
+---
+
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
 **Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
-**Branch de auditoria:** `audit/wow-spells-phase13-2026-12-14`.  
-**Frente arquitetural:** PR #45 (v2.29), draft; CI #1639 aprovada no commit validado, #1643 em execução no head atual.  
+**Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
+**PR:** #48 — pacotes oficiais de magia, em revisão.  
+**Versão candidata:** EDM2.0 v2.30 / versionCode 131.  
+**CI:** a implementação v2.29 passou anteriormente; a CI da candidata v2.30 precisa validar os novos controles e o build assinado.  
 **Teste físico/emulador:** pendente.
-
 ## WoW — Fase 13
 
 - [x] Comparar Nova Gélida (Frost Nova) com transcrição secundária e registrar os campos examinados.
@@ -16,15 +102,26 @@
 - [ ] Conferir as duas fichas com o texto licenciado da publicação.
 - [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
 
-## Pacotes oficiais — PR #45
+## Pacotes oficiais — PR #48 (EDM2.0 v2.30)
 
-- [x] Implementar leitor/instalador GZIP/JSON, manifesto por edição, validação HTTPS/SHA-256 e ativação atômica.
-- [x] Integrar a leitura em segundo plano à Biblioteca e preservar o carregador assíncrono do seletor.
-- [x] CI #1639 passou no commit validado; CI #1643 está em execução no head mais recente.
-- [ ] Confirmar CI completa no head atual da PR #45.
-- [ ] Gerar e publicar o primeiro pacote 5.5e e seu manifesto.
-- [ ] Acrescentar controles visíveis para baixar, atualizar e remover pacote.
-- [ ] Testar falha de rede, pacote corrompido, fallback offline e preservação de magias personalizadas em dispositivo.
+- [x] Definir manifesto versionado e formato GZIP/JSON por edição.
+- [x] Implementar leitor com validação de esquema, edição, contagem, IDs únicos e SHA-256.
+- [x] Implementar download HTTPS em segundo plano e armazenamento privado.
+- [x] Ativar nova versão somente após validação, usando `AtomicFile` para preservar o ponteiro anterior em falha.
+- [x] Integrar a Biblioteca e o seletor de coleção ao pacote, mantendo o catálogo embutido como fallback.
+- [x] Manter magias personalizadas separadas dos pacotes oficiais.
+- [x] Adicionar em Configurações um gerenciador de pacotes para as edições 5e e 5.5e, removendo o painel da tela da Biblioteca.
+- [x] Adicionar ação para baixar/instalar o pacote com validação integral antes da ativação.
+- [x] Adicionar verificação de manifesto e indicação de atualização disponível.
+- [x] Adicionar remoção com confirmação dentro de Configurações, limpeza do cache e preservação dos dados personalizados.
+- [x] Executar operações de rede e leitura em segundo plano.
+- [x] Gerar e publicar o primeiro pacote independente D&D 5.5e, versão 1.0.0, com 338 registros do catálogo atual filtrados por SRD 5.2.1 e deduplicados.
+- [x] Publicar manifesto HTTPS, catálogo GZIP, SHA-256 e atribuição CC-BY-4.0 em `packages/spells/55e/` na `main`.
+- [ ] Testar instalação do pacote 5.5e pelo aplicativo v2.30, incluindo verificação do manifesto, integridade, uso offline e preservação das magias personalizadas.
+- [ ] Auditar a cobertura do pacote contra a lista integral do SRD 5.2.1; os 338 registros representam o conteúdo SRD presente no catálogo atual, não uma declaração de cobertura integral.
+- [ ] Concluir a CI do head final da PR #48 após a publicação do pacote e o merge da `main`.
+- [ ] Testar falha de rede, pacote corrompido, rollback, atualização, remoção, modo offline e preservação de magias personalizadas em dispositivo.
+- [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
 
@@ -56,18 +153,6 @@
 - [ ] Comparar Magecraft com *Exploring Eberron* e decidir se é reimpressão ou variante mecânica.
 - [ ] Obter e revisar as fichas de Gray Gaze e Orien Step antes de cadastrar.
 - [ ] Manter *Obojima: Tales from Yatamon* (20, 5.5e com conversão) separado de *Tales from the Tall Grass* (50, 2014).
-
-## Separação da biblioteca oficial — próxima frente técnica
-
-- [ ] Definir esquema versionado do pacote e manifesto por edição.
-- [ ] Exportar o catálogo oficial atual da 5.5e para pacote comprimido independente do APK.
-- [ ] Implementar leitor e validação do manifesto, esquema, quantidade de registros, IDs únicos e SHA-256.
-- [ ] Implementar download sob demanda em segundo plano e armazenamento privado.
-- [ ] Substituir a versão ativa somente após download e validação completos, preservando a versão anterior em falha.
-- [ ] Permitir atualização e remoção do pacote oficial sem apagar magias personalizadas.
-- [ ] Manter consulta offline após download e fallback seguro enquanto o pacote não existir.
-- [ ] Testar rede indisponível, download parcial, hash incorreto, pacote incompatível, atualização e remoção.
-- [ ] Repetir o processo separadamente para D&D 5e 2014 após estabilizar a primeira edição.
 
 ## Testes pendentes de produto
 
@@ -1980,3 +2065,19 @@ A entrada dinâmica de Inverter a Gravidade reutiliza o ID/identidade `55-invert
 - [x] Acrescentar assertions para a função de identidade e registros canônicos 5e/5.5e.
 - [ ] Confirmar CI v2.27 após o novo commit e os artefatos correspondentes.
 - [ ] Instalar/testar no aparelho que “Prisão” recebe a marcação azul.
+
+## Exportação e auditoria real por livro/fonte — 14 de dezembro de 2026
+
+- [x] Executar o exportador Kotlin sobre os catálogos incorporados reais de D&D 5e 2014 e D&D 5.5e 2024.
+- [x] Gerar ZIP com JSON independente por fonte, índices por edição e relatórios de auditoria por fonte/edição.
+- [x] Executar verificador Python independente e publicar relatório JSON/Markdown como artefato da CI.
+- [x] Corrigir a identidade do registro SRD de Limpar a Mente sem reutilizar o ID de Mente em Branco do PHB, nas duas edições.
+- [x] Mover Animar Objetos, Animar Mortos e Convocar Montaria do ramo de catálogo 2014 para o ramo 2024, mantendo as fichas 2014 existentes e independentes.
+- [x] Normalizar aliases das origens SRD 5.1 (2014) e SRD 5.2.1 (2024) no exportador e no auditor.
+- [x] Adicionar testes que exigem IDs do SRD na edição correta e proíbem prefixos 2014 no catálogo 2024 e vice-versa.
+- [x] Reexecutar a exportação real e auditoria independente na CI #31: 1.230 registros; 685 registros/685 IDs únicos em 5.5e; 545 registros/545 IDs únicos em 5e; zero erros estruturais e zero mistura de prefixos de edição.
+- [ ] Completar e conferir a mecânica de Sussurros Dissonantes no SRD 5.2.1; única revisão editorial independente pendente.
+- [ ] Manter a revisão mecânica individual das 69 magias de World of Warcraft em aberto; aprovação estrutural não equivale a aprovação editorial.
+- [ ] Conferir licença e direitos de distribuição de cada fonte antes de publicar pacotes externos.
+- [ ] Reexecutar auditoria depois da correção editorial de Sussurros Dissonantes.
+- Relatório atualizado: [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).

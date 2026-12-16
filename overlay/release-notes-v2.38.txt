@@ -1,0 +1,11 @@
+# EDM2.0 v2.38 — consolidação e estabilidade
+
+- Consolida a linha validada da v2.37 sobre uma única sequência de desenvolvimento destinada à `main`, preservando as melhorias de bibliotecas, auditoria, autosave e sincronização.
+- Mantém a mesclagem local/nuvem de fichas e o salvamento reforçado das caixinhas introduzidos na v2.37.
+- Mantém a correção de exclusão da capa: a remoção intencional continua registrada e não deve ser revertida por uma cópia antiga da nuvem.
+- Mantém os limites de decodificação e cache de imagens, a liberação sob pressão de memória e o cancelamento de snapshots antigos do editor.
+- Reforça a CI para confirmar que o patch de capa/editor existe, contém os marcadores de proteção esperados e é realmente executado pelo overlay antes da compilação.
+- Atualiza a validação de versão e os nomes dos artefatos para versionName 2.38 / versionCode 139.
+- A CI automatizada confirma auditorias, testes disponíveis, compilação e assinatura do APK. O uso prolongado em aparelho físico e a verificação do comportamento visual da capa continuam sendo testes de dispositivo.
+
+**Candidata:** versionName 2.38 / versionCode 139.
