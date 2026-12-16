@@ -34,6 +34,26 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('classes = "Bardo, Druida, Feiticeiro, Mago"', self.source)
         self.assertIn('Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia.', self.source)
 
+    def test_mind_spike_2024_matches_srd_level_school_and_casting(self):
+        start = self.source.index('"55-espinho-mental" -> copy(')
+        end = self.source.index('"supp-xge-mindspike" -> copy(', start)
+        spell = self.source[start:end]
+        self.assertIn('source = "SRD 5.2.1 (2024), resumo mecânico em português"', spell)
+        self.assertIn('level = 2', spell)
+        self.assertIn('school = "Adivinhação"', spell)
+        self.assertIn('range = "36 m"', spell)
+        self.assertIn('components = "S"', spell)
+        self.assertIn('duration = "Concentração, até 1 hora"', spell)
+        self.assertIn('+1d8 de dano por nível do espaço acima do 2º.', spell)
+        self.assertNotIn('level = 0', spell)
+        self.assertNotIn('school = "Evocação"', spell)
+
+    def test_charm_monster_2024_range_is_30_feet(self):
+        self.assertIn(
+            '"55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "9 m",',
+            self.source,
+        )
+
     def test_mending_2024_does_not_claim_construct_repair(self):
         self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
         self.assertIn('classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago"', self.source)
