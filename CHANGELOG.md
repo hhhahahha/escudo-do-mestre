@@ -8,7 +8,7 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 46 fichas revisadas individualmente, 151 títulos com IDs candidatos (105 ainda sem cotejo) e 188 títulos sem ID local vinculado; 293 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 54 fichas revisadas individualmente, 155 títulos com IDs candidatos (101 ainda sem cotejo) e 184 títulos sem ID local vinculado; 285 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
@@ -577,3 +577,7 @@ Validação: a CI #1529 passou na auditoria estática, compilação, assinatura,
 
 - Quinta rodada do SRD 5.2.1: corrigidos componente e presságios de Comunhão, lista de classes de Cone de Frio e tabela d10/progressão de Confusão. Comunhão com a Natureza, Compreender Idiomas, Compulsão, Conjurar Animais e Conjurar Celestial foram conferidas sem alterações.
 - Oito testes de regressão novos cobrem esta rodada; a CI do novo head segue pendente até concluir os testes, auditoria e build. O teste manual do APK no dispositivo ainda não foi feito.
+
+
+- Sexta rodada do SRD 5.2.1: corrigidas as progressões de dano de Conjure Elemental (+1d8), Conjure Fey (+1d12) e Conjure Minor Elementals (+1d8), conforme o espaço acima do nível-base. Contact Other Plane recebeu a CD 15 e os efeitos completos de sucesso/falha; Contingency agora registra a ativação inevitável no primeiro gatilho. Conjure Woodland Beings, Contagion e Continual Flame passaram sem divergências nos campos auditados.
+- Foram adicionados oito testes de regressão para a sexta rodada. CI do novo head está em execução; o APK ainda precisa de teste manual no dispositivo.
