@@ -792,5 +792,16 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-luz-do-dia" to ("Daylight" to "Luz do Dia")', self.source)
         self.assertIn('"55-luz-dia" to ("Daylight" to "Luz do Dia")', self.source)
 
+    def test_death_ward_2024_uses_unrestricted_zero_hp_clause(self):
+        start = self.source.index('s("55-protecao-morte"')
+        end = self.source.index("),", start) + 2
+        spell = self.source[start:end]
+        self.assertIn('"Proteção contra a Morte",4,"Abjuração","1 ação","Toque","V, S","8 horas","Clérigo, Paladino"', spell)
+        self.assertIn("Na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia", spell)
+        self.assertIn("em vez disso fica com 1 PV, e a magia termina", spell)
+        self.assertIn("Se a magia ainda estiver ativa quando o alvo for sujeito a um efeito que o mataria instantaneamente sem causar dano", spell)
+        self.assertIn("esse efeito é negado contra o alvo, e a magia termina", spell)
+        self.assertNotIn("sem ser morto instantaneamente", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

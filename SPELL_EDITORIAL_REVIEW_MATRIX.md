@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (96 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 272 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro e Luz do Dia. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 164 títulos com ID candidato localizado (96 ainda sem cotejo editorial) e 175 sem ID local ligado; assim, 271 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro, Luz do Dia e Proteção contra a Morte. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -437,5 +437,16 @@ Os dois registros 2024 foram cotejados separadamente com a descrição oficial e
 Os dois IDs foram revisados individualmente e mapeiam para Daylight. Ambos correspondem à regra oficial: 3º círculo, Evocação; Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro; 1 ação; alcance de 60 pés (18 m); componentes V/S; duração de 1 hora. A área é uma Esfera de raio de 60 pés (18 m), com Luz Plena e Penumbra por mais 60 pés (18 m). A alternativa em objeto gera Emanação de 60 pés (18 m), desde que o objeto não esteja sendo vestido ou carregado; uma cobertura opaca bloqueia a luz. A sobreposição com Escuridão de magia de 3º círculo ou inferior dissipa essa outra magia. Os dois registros expressam esses dados em campos equivalentes (fx/area e rules/area), sem divergência de regra. Nenhum ID foi removido ou fundido.
 
 **Resultado:** nenhuma correção necessária em SpellLibrary.kt; teste de regressão adicionado para os dois IDs.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Proteção contra a Morte (*Death Ward*)
+
+**ID:** `55-protecao-morte` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada e corrigida.
+
+A conferência confirmou 4º círculo, Abjuração; Clérigo e Paladino; 1 ação; toque; componentes V/S; duração de 8 horas. A primeira proteção atua na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia: ele fica com 1 PV e a magia termina. Separadamente, se a magia ainda estiver ativa quando o alvo for sujeito a efeito que o mataria instantaneamente sem causar dano, esse efeito é negado e a magia termina.
+
+**Divergência:** o resumo anterior restringia a primeira cláusula aos casos em que o alvo não fosse morto instantaneamente. A redação do SRD 5.2.1 não contém essa restrição; a primeira cláusula refere-se à redução a 0 PV, sem limitar a causa. A morte instantânea sem dano está tratada na cláusula seguinte. A ficha 2024 foi corrigida, com teste de regressão dedicado. A ficha 2014 permanece inalterada para auditoria própria.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

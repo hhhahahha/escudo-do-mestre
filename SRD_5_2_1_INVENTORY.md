@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **67** |
-| Fichas restantes para revisão integral | **272** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **163** |
-| Títulos ainda sem ID local ligado na matriz | **176** |
+| Fichas revisadas individualmente | **68** |
+| Fichas restantes para revisão integral | **271** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **164** |
+| Títulos ainda sem ID local ligado na matriz | **175** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **96** |
 
 ### Distribuição por círculo
@@ -118,7 +118,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | Revisada |
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | Revisada |
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | Revisada |
-| Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | `55-protecao-morte` | Revisada |
 | Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | ID candidato mapeado; cotejo pendente |
 | Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
@@ -497,5 +497,18 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Conferência:** os dois registros foram cotejados separadamente e representam a mesma magia, sem variante mecânica. A ficha corresponde ao 3º círculo, Evocação; Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro; 1 ação; alcance de 60 pés (18 m); V, S; duração de 1 hora. A luz solar preenche uma Esfera de raio de 60 pés (18 m), produz Luz Plena e ilumina com Penumbra por mais 60 pés (18 m). Como alternativa, a magia pode ser conjurada em objeto que não esteja sendo vestido ou carregado, criando uma Emanação de 60 pés (18 m) a partir dele; cobrir o objeto com algo opaco bloqueia a luz. A sobreposição com Escuridão criada por magia de 3º círculo ou inferior dissipa essa outra magia.
 
 **Resultado:** os dois IDs contêm os campos e efeitos exigidos pelo SRD. Nenhuma divergência mecânica confirmada; SpellLibrary.kt não foi alterado.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+### Proteção contra a Morte — *Death Ward*
+
+**ID:** `55-protecao-morte` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 4º círculo, Abjuração; Clérigo e Paladino; 1 ação; toque; V, S; duração de 8 horas. O primeiro efeito ocorre na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia: em vez disso, fica com 1 PV e a magia termina. Separadamente, se a magia ainda estiver ativa quando o alvo for sujeito a um efeito que o mataria instantaneamente sem causar dano, esse efeito é negado contra o alvo e a magia termina.
+
+**Divergência corrigida:** a ficha anterior condicionava a primeira proteção a não ser morte instantânea. Essa limitação não existe na redação 2024 do SRD. O texto foi alterado para retirar a condição indevida e manter como cláusula separada a negação de efeitos de morte instantânea sem dano. O registro 2014 não foi alterado.
+
+**Proteção de regressão:** teste específico cobre os campos de conjuração e as duas cláusulas independentes, além de impedir o retorno da restrição indevida.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
