@@ -2327,7 +2327,7 @@ jobs:
           set -euo pipefail
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'supp-xge-investitureofice'; then
+          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'capacidades ligadas'; then
             echo "::error::O catálogo oficial ainda está no DEX; a redução do APK não foi concluída."
             exit 1
           fi
