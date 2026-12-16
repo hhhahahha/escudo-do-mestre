@@ -6440,7 +6440,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
             "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
             "Você tenta envolver uma criatura que não seja humanoide em um encanto que altera sua disposição em relação a você. Caso não resista, ela passa a considerar você uma presença amistosa, abrindo espaço para diálogo ou para evitar um confronto.",
             save = "Sabedoria; a criatura tem vantagem no teste se você ou seus aliados estiverem lutando contra ela.",
-            rules = "Em uma falha, o alvo fica Enfeitiçado por você durante a duração. Quando a magia termina, o alvo sabe que foi enfeitiçado.",
+            rules = "Em uma falha, o alvo fica Enfeitiçado por você até a magia terminar ou até você ou seus aliados causarem dano a ele. Enquanto estiver Enfeitiçado, o alvo é Amigável a você. Quando a magia termina, o alvo sabe que foi enfeitiçado por você.",
             upcast = "Você pode escolher uma criatura adicional por nível do espaço acima do 4º."
         ),
         spell(
