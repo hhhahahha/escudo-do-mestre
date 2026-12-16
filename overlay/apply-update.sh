@@ -4,7 +4,6 @@ PROJECT_DIR="$1"
 OVERLAY_DIR="$GITHUB_WORKSPACE/overlay"
 MAIN="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/MainActivity.kt"
 SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
-PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
 GRADLE="$PROJECT_DIR/app/build.gradle.kts"
 NOTES="$PROJECT_DIR/EDM2.0_RELEASE_NOTES.txt"
 
@@ -16,8 +15,6 @@ rm -f "$MAIN.orig"
 mkdir -p "$(dirname "$SPELLS")"
 # Sempre substituir pela versão atual para incorporar os campos mecânicos.
 cp "$OVERLAY_DIR/SpellLibrary.kt" "$SPELLS"
-# O leitor/instalador de pacotes oficiais é compilado como parte do mesmo módulo Android.
-cp "$OVERLAY_DIR/OfficialSpellPackage.kt" "$PACKAGE_STORE"
 
 # Enquanto uma biblioteca estiver aberta, gestos laterais não navegam para outras abas.
 python3 - "$MAIN" <<'PYFIX'
@@ -440,8 +437,8 @@ if not all(token in source for token in required):
     raise SystemExit("Correção de reconhecimento/sugestões v2.26 incompleta.")
 PYSPELLSUGGEST226
 
-# Aplicar a seleção do pacote oficial somente após os helpers incrementais de biblioteca.
-python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAIN"
+# Aplicar controles locais para ativar/desativar cada livro e suplemento.
+python3 "$OVERLAY_DIR/integrate-spell-library-source-toggles.py" "$SPELLS" "$MAIN"
 
 # Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
@@ -512,10 +509,13 @@ fi
 if ! grep -Fq "EDM2.0 v2.38" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.38.txt" >> "$NOTES"
 fi
-
-if ! grep -Fq 'versionCode = 141' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 141/' "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionName = "2.38"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.38"/' "$GRADLE"
+
+if ! grep -Fq 'versionCode = 142' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 142/' "$GRADLE"
+fi
+if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.39"/' "$GRADLE"
 fi

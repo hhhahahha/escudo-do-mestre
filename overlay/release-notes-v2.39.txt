@@ -1,0 +1,9 @@
+# EDM2.0 v2.39 — bibliotecas ativáveis por livro e suplemento
+
+- Remove o gerenciador de pacotes GZIP e a exportação ZIP da biblioteca de magias.
+- Mantém os catálogos 5e (2014) e 5.5e (2024) incorporados ao aplicativo.
+- Adiciona em Configurações controles individuais para ativar ou desativar cada livro e suplemento.
+- A seleção é salva localmente e aplicada à Biblioteca e ao seletor de magias nas notas.
+- Reimpressões com múltiplas fontes permanecem visíveis enquanto ao menos uma fonte estiver ativa.
+- Magias personalizadas não são afetadas pelos controles.
+- Mantém R8/minificação desativado e preserva a base funcional restaurada da v2.38.

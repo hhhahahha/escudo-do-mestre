@@ -25,7 +25,7 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - Preservar a entrada com os dados mecânicos mais completos. Não descartar alcance, componentes, duração, classes, descrição, área, dano/cura, teste, ataque, mecânicas ou efeitos em níveis superiores.
 - Preservar as magias adicionais e entradas personalizadas; não substituir o catálogo inteiro por uma lista menor.
 - Manter o armazenamento personalizado de cada edição independente.
-- A futura migração para pacotes oficiais não pode alterar nem limpar os armazenamentos `custom_spells_5e` e `custom_spells_55e`; a precedência da biblioteca oficial e a união com magias personalizadas devem ser explícitas.
+- Os controles de fonte não podem alterar nem limpar os armazenamentos `custom_spells_5e` e `custom_spells_55e`; magias personalizadas permanecem visíveis mesmo quando uma biblioteca oficial é desativada.
 - Antes de adicionar uma magia, pesquisar primeiro no catálogo da edição, nos aliases e nas entradas personalizadas para evitar duplicação.
 
 ## Fontes, direitos e atribuição
@@ -50,10 +50,12 @@ Estas decisões preservam a continuidade entre conversas e sessões de desenvolv
 - Não apagar ou reformatar arquivos grandes como `SpellLibrary.kt` sem necessidade concreta.
 - Atualizar documentação e notas na mesma entrega quando houver mudança de versão, comportamento ou estrutura.
 
-## Distribuição futura da biblioteca oficial
+## Controles de bibliotecas por fonte
 
-- A biblioteca oficial deverá ser um pacote de dados independente do APK, compactado e baixável sob demanda, começando pela edição 5.5e.
-- O usuário deve poder baixar, atualizar e remover o pacote; depois do download, a consulta deve funcionar offline.
-- A remoção do pacote oficial não pode apagar magias personalizadas, que permanecem em armazenamento separado.
-- O pacote deve ter versão e hash SHA-256 verificável, e uma atualização só pode substituir a versão ativa depois de validada.
-- Até a implementação e os testes dessa migração, o catálogo continua embutido no Kotlin; a proposta não deve ser descrita como funcionalidade já disponível.
+- Manter os catálogos completos de 5e (2014) e 5.5e (2024) embutidos no APK.
+- Oferecer controles locais independentes para ativar/desativar cada livro e suplemento.
+- Aplicar a seleção à Biblioteca e ao seletor das caixinhas de notas.
+- Desativar uma fonte só filtra a visualização; não remove fichas, assets, nem dados.
+- Magias personalizadas nunca são filtradas pelos controles.
+- Se uma magia tiver mais de uma fonte/reimpressão, mantê-la visível quando qualquer fonte associada estiver ativa.
+- Não criar fluxos de download, instalação, compactação ou exportação da biblioteca de magias.

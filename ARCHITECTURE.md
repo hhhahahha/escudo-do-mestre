@@ -15,7 +15,6 @@ A implementação observada utiliza Kotlin, Jetpack Compose e componentes Androi
 
 ### `overlay/`
 - `SpellLibrary.kt`: biblioteca de magias aplicada ao projeto extraído.
-- `OfficialSpellPackage.kt`: leitor e instalador atômico de pacotes oficiais, aplicado ao projeto extraído.
 - `spell-libraries.patch`: patch de integração da interface de bibliotecas em `MainActivity.kt`.
 - `apply-update.sh`: script responsável por aplicar as alterações do overlay e sincronizar alguns dados de versão.
 - `release-notes-vX.YY.txt`: notas incrementais de versões.
@@ -56,23 +55,20 @@ O arquivo também contém:
 
 A interface oferece bibliotecas distintas para D&D 5e e D&D 5.5e. Manter essa separação: nomes semelhantes não significam necessariamente que uma magia tenha regras idênticas nas duas edições.
 
-## Biblioteca oficial em pacotes — primeira camada em desenvolvimento
+## Controles individuais da biblioteca de magias
 
-**Estado:** leitor/instalador de pacotes implementado na candidata v2.29; ainda não há pacote publicado nem URL pública de manifesto. A especificação operacional está em [SPELL_PACKAGE_FORMAT.md](SPELL_PACKAGE_FORMAT.md).
+Os catálogos completos de D&D 5e (2014) e D&D 5.5e (2024) permanecem incorporados ao aplicativo. Não há download, instalação, compactação ou remoção de bibliotecas.
 
-O arquivo `overlay/OfficialSpellPackage.kt` define o formato e o armazenamento de pacotes oficiais:
+Em **Configurações → Bibliotecas de magia**, o usuário pode ativar ou desativar cada livro/suplemento separadamente. As preferências são locais, persistem entre reinicializações e são independentes por edição.
 
-- Manifesto com edição, versão do pacote, versão do esquema, quantidade de registros, tamanho comprimido, SHA-256 e URL HTTPS do catálogo GZIP/JSON.
-- Download em `Dispatchers.IO`, limites de tamanho, validação de HTTPS e verificação SHA-256 antes de descompactar.
-- Validação do número de registros, IDs não vazios e únicos, ausência de entradas personalizadas e separação dos IDs exclusivos 2014/2024.
-- Armazenamento privado em `filesDir/official_spell_packages/`, por edição e versão.
-- Ativação por ponteiro `active.json` gravado com `AtomicFile`; uma versão só passa a ser ativa após download e validação integral.
-- Leitura offline do pacote instalado por `baseSpellCatalog`, com fallback para o catálogo embutido quando o pacote está ausente ou inválido.
-- Remoção limitada ao diretório do pacote oficial e invalidação do cache. As preferências `custom_spells_5e` e `custom_spells_55e` não são lidas nem alteradas pelo gerenciador.
+- O campo `LibrarySpell.source` identifica a fonte de cada ficha.
+- As fontes são normalizadas por livro, ignorando rótulos editoriais de página e de resumo.
+- Reimpressões com mais de uma atribuição permanecem visíveis enquanto ao menos uma fonte associada estiver ativa.
+- Os filtros são aplicados tanto à tela da Biblioteca quanto ao seletor de magias nas notas.
+- As magias personalizadas são sempre preservadas e não são afetadas pelos controles.
+- Desativar uma fonte apenas oculta suas fichas; não apaga dados do catálogo ou do usuário.
 
-**Limite desta primeira camada:** o catálogo continua embutido no APK como fallback e ainda não existe exportador/release de pacotes, manifesto hospedado, ação de download na interface ou fluxo de remoção visível. Não anunciar a biblioteca como baixável até publicar os arquivos, ligar o endereço do manifesto à interface e validar todo o ciclo em dispositivo.
-
-O próximo passo é gerar os pacotes a partir do catálogo resolvido, publicar um manifesto por edição e acrescentar ações de baixar, verificar atualização e remover. Começar pela edição 5.5e; manter 2014 independente.
+O estado usa preferências separadas por edição em `escudo_spell_libraries`. O catálogo incorporado continua sendo a fonte de dados, sem dependência de rede.
 
 ## Fluxo de atualização e compilação
 

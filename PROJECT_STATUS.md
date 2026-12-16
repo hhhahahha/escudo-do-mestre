@@ -1,14 +1,21 @@
-# Estado da candidata — EDM2.0 v2.38
+# Estado da candidata — EDM2.0 v2.39
 
-**Branch:** `fix/v238-consolidation-stability`, derivada da cabeça validada da v2.37.  
-**Base consolidada:** `main` é ancestral da linha de recuperação; a base está 91 commits à frente da `main` e a v2.37 acrescenta mais 25 commits.  
-**Versão candidata:** versionName 2.38 / versionCode 139.  
-**Correção da capa:** o script `fix-note-cover-delete-stability-v234.py` já existe na base da v2.37, tem o mesmo conteúdo da PR #52 e é executado por `overlay/apply-update.sh`. Não reaplicamos o patch.  
-**PR #52:** a CI anterior compilou e assinou o APK; falhou somente numa verificação DEX que exigia uma frase inteira de magia. Essa asserção não foi reutilizada, porque não mede de forma confiável a integridade do catálogo.  
+**Branch:** `feat/individual-spell-library-toggles`, baseada no commit de restauração da v2.38.  
+**Base funcional restaurada:** commit `966e9446b6f3d70c6103645090183edb65fff5e8`.  
+**Versão candidata:** versionName 2.39 / versionCode 142.  
+**Minificação R8:** desativada; a base restaurada v2.38 voltou a produzir APK assinado com aproximadamente 15,5 MB.
 
-**Escopo da 2.38:** consolidar toda a linha de desenvolvimento sobre a `main`, manter os patches de capa/editor, autosave e persistência, e validar a integração com CI.
+## Escopo atual
 
-**CI final:** aprovada no commit `6a96ac801eb9de33a27ff056661673c2a534fc8d`. Os testes Python, auditoria do overlay, build Android, assinatura, verificação do APK e exportação/auditoria do catálogo Kotlin passaram. Artefatos gerados: `EDM2.0-APK-v2.38` (15.496.650 bytes) e `EDM2.0-PROJETO-FONTE-v2.38` (1.278.866 bytes). A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
+Substituir qualquer distribuição compactada da biblioteca de magias por controles simples de ativar/desativar cada livro e suplemento nas duas edições. O catálogo completo continua dentro do APK; as opções apenas filtram as listas exibidas.
+
+A seleção deve ser salva localmente por edição e aplicada tanto à tela Biblioteca quanto ao seletor de magia nas notas. Reimpressões com fontes múltiplas permanecem visíveis enquanto qualquer fonte associada estiver ativa. Magias personalizadas nunca são filtradas.
+
+**CI da base restaurada:** aprovada; a v2.38 (versionCode 141) foi preservada como base de atualização.  
+**CI da v2.39:** aprovada na execução #1993, commit ac879a14e2f9d06a369ee84facb4155355470a4f; testes de regressão, auditoria do overlay, build Android, assinatura e verificação do APK concluídos. Artefatos EDM2.0-APK-v2.39 e EDM2.0-PROJETO-FONTE-v2.39 gerados.  
+**Teste físico:** confirmado pelo responsável do projeto; abertura, controles nas duas telas e persistência foram validados.  
+**Resultado:** v2.39 integrada à main; versionName 2.39 / versionCode 142. R8/minificação permanece desativado para preservar a estabilidade e o tamanho aproximado de 16 MB.
+
 
 ---
 
@@ -125,19 +132,19 @@ A auditoria completa da lista de 53 magias está em [PALADIN_2014_AUDIT.md](PALA
 - *Frontiers of Eberron: Quickstone*: sete títulos identificados no índice oficial; quatro candidatos a reimpressão/revisão, Magecraft exige comparação com *Exploring Eberron*, Gray Gaze e Orien Step aguardam cotejo mecânico.
 - Esta rodada atualiza o inventário, sem adicionar fichas não verificadas. Detalhes em [SPELL_COVERAGE_AUDIT_2026-12-11.md](SPELL_COVERAGE_AUDIT_2026-12-11.md).
 
-## Separação da biblioteca oficial — EDM2.0 v2.30 / PR #48
+## Bibliotecas de magia — ativação individual por fonte
 
-**Estado: gerenciador em Configurações; primeiro pacote independente D&D 5.5e v1.0.0 publicado na `main`. Instalação funcional no app ainda precisa ser testada em dispositivo/emulador.**
+**Estado:** candidata v2.39 em desenvolvimento. O plano de pacotes GZIP/ZIP foi abandonado.
 
-- Configurações contém a entrada “Gerenciar pacotes de magias”, que abre controles independentes para D&D 5.5e e D&D 5e: baixar/instalar, verificar atualizações e remover.
-- A verificação consulta o manifesto por edição sem baixar o catálogo; a instalação só ativa o pacote depois de validar HTTPS, esquema, contagem, tamanho, IDs e SHA-256.
-- Download, leitura e remoção executam em segundo plano; a lista é atualizada após instalar ou remover.
-- A remoção exige confirmação, limpa o cache e apaga somente os dados oficiais. As magias personalizadas continuam no armazenamento separado.
-- A tela da Biblioteca não exibe mais botões ou painel de download/remoção.
-- O primeiro pacote 5.5e está publicado em `packages/spells/55e/manifest.json` (v1.0.0, 338 registros SRD 5.2.1, GZIP de 346.181 bytes). O SHA-256 é validado pelo instalador antes da ativação. O pacote 2014 ainda não foi publicado.
-- O catálogo embutido continua como fallback; o pacote externo não substitui a biblioteca até o download e a validação terminarem.
-- Próximos passos: testar o download real do pacote 5.5e no app v2.30, verificar atualização/rollback/remoção e uso offline em dispositivo/emulador; auditar a cobertura integral do SRD; depois gerar o pacote 2014 separado.
-- A edição 2014 continua independente e não será misturada ao pacote 5.5e.
+- Os catálogos completos de 5e (2014) e 5.5e (2024) permanecem embutidos no aplicativo.
+- Configurações apresenta uma lista separada de livros e suplementos, cada um com um controle de ativar/desativar.
+- A escolha é salva no aparelho e não remove dados.
+- A seleção afeta a Biblioteca e o seletor de magias das notas.
+- Reimpressões com múltiplas atribuições são mantidas quando pelo menos uma fonte relacionada está ativa.
+- Magias personalizadas continuam sempre disponíveis.
+- Não há download, instalação, remoção de pacotes ou exportação ZIP/GZIP da biblioteca.
+
+A CI e a instalação no Android físico ainda precisam validar essa implementação.
 
 ## Observação sobre o histórico
 

@@ -15,7 +15,7 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
-      - name: Testar gerador de pacotes por fonte
+      - name: Testar bibliotecas ativáveis por fonte
         run: |
           set -euo pipefail
           PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_*.py'
@@ -88,32 +88,17 @@ jobs:
           SERVICE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetRemoteViewsService.kt"
           CONFIG="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt"
           SPELLS="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/SpellLibrary.kt"
-          PACKAGE_STORE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/OfficialSpellPackage.kt"
+          grep -Fq "loadSpellLibrarySourceOptions" "$SPELLS" || { echo "::error::Lista de bibliotecas por fonte ausente"; exit 1; }
+          grep -Fq "setSpellLibrarySourceEnabled" "$SPELLS" || { echo "::error::Salvamento do estado de cada fonte ausente"; exit 1; }
+          grep -Fq "isSpellSourceEnabled" "$SPELLS" || { echo "::error::Filtro de fontes desativadas ausente"; exit 1; }
+          grep -Fq "disabled_spell_sources_" "$SPELLS" || { echo "::error::Preferências individuais por edição ausentes"; exit 1; }
+          grep -Fq "if (spell.custom) return true" "$SPELLS" || { echo "::error::Magias personalizadas não estão protegidas dos filtros"; exit 1; }
+          grep -Fq "Text(\"Bibliotecas de magia\")" "$MAIN" || { echo "::error::Acesso aos controles não está em Configurações"; exit 1; }
+          grep -Fq "showSpellLibrarySourcesDialog" "$MAIN" || { echo "::error::Estado do diálogo de bibliotecas ausente"; exit 1; }
+          grep -Fq "SpellLibrarySourceSettingsDialog" "$MAIN" || { echo "::error::Diálogo de bibliotecas não está conectado"; exit 1; }
+          echo "Checkpoint: individual spell source toggles assertions passed."
 
-          test -s "$PACKAGE_STORE" || { echo "::error::Leitor de pacote oficial não foi aplicado"; exit 1; }
-          grep -Fq 'object OfficialSpellPackageStore' "$PACKAGE_STORE" || { echo "::error::Gerenciador de pacotes oficiais ausente"; exit 1; }
-          grep -Fq 'suspend fun downloadAndInstall' "$PACKAGE_STORE" || { echo "::error::Download assíncrono de pacote oficial ausente"; exit 1; }
-          grep -Fq 'AtomicFile' "$PACKAGE_STORE" || { echo "::error::Troca atômica de pacote oficial ausente"; exit 1; }
-          grep -Fq 'MessageDigest.getInstance("SHA-256")' "$PACKAGE_STORE" || { echo "::error::Validação SHA-256 do pacote ausente"; exit 1; }
-          grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Catálogo não combina pacotes oficiais com a base"; exit 1; }
-          grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
-          grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
-          grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
-          grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
-          grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
-          grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
-          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.38.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
-          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.38' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
-          grep -Fq 'Gerenciar pacotes de magias' "$MAIN" || { echo "::error::Acesso ao gerenciador não está nas Configurações"; exit 1; }
-          grep -Fq 'showOfficialSpellPackagesDialog' "$MAIN" || { echo "::error::Estado do gerenciador nas Configurações ausente"; exit 1; }
-          grep -Fq 'OfficialSpellPackageSettingsDialog' "$MAIN" || { echo "::error::Configurações não abrem o gerenciador de pacotes"; exit 1; }
-          if grep -Fq 'PACOTE OFICIAL' "$SPELLS"; then echo "::error::Controles de pacote ainda aparecem na Biblioteca"; exit 1; fi
-          grep -Fq 'Suas magias personalizadas não serão alteradas.' "$SPELLS" || { echo "::error::Confirmação não protege magias personalizadas"; exit 1; }
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.30.txt" || { echo "::error::Nota v2.30 ausente"; exit 1; }
+                    test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.30.txt" || { echo "::error::Nota v2.30 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.35.txt" || { echo "::error::Nota v2.35 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-cover-delete-stability-v234.py" || { echo "::error::Patch de estabilidade ausente"; exit 1; }
           grep -Fq 'python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de capa não é executado no build"; exit 1; }
@@ -147,20 +132,16 @@ jobs:
           grep -Fq 'delay(450)' "$MAIN" || { echo "::error::Debounce de autosave das caixinhas não foi reduzido"; exit 1; }
           grep -Fq 'onDismissRequest = { onAutoSave(currentNote()); boxDialogTarget = null }' "$MAIN" || { echo "::error::Fechamento da caixinha não força autosave"; exit 1; }
           grep -Fq 'TextButton(onClick = { onAutoSave(currentNote()); boxDialogTarget = null })' "$MAIN" || { echo "::error::Botão Concluir da caixinha não força autosave"; exit 1; }
-          grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
-          grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
-          grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
-          grep -Fq 'spells = withContext(Dispatchers.Default)' "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
-          echo "Checkpoint: package-store assertions passed."
-          grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
-          grep -Fq 'LazyColumn(' "$SPELLS"
-          grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
-          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Fallback do catálogo embutido ausente"; exit 1; }
-          grep -Fq 'baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells' "$SPELLS" || { echo "::error::Biblioteca precisa preservar catálogo base e somar pacotes por fonte"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Seletor não combina pacotes por fonte com catálogo base"; exit 1; }
-          test -s "$GITHUB_WORKSPACE/overlay/integrate-official-spell-packages-v229.py" || { echo "::error::Script de integração de pacotes oficiais ausente"; exit 1; }
-          grep -Fq 'integrate-official-spell-packages-v229.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Script de integração de pacotes oficiais não está ligado ao build"; exit 1; }
-          # Custom spells with the same name as official spells remain separate and selectable.
+          grep -Fq "disabledSourcesKey" "$SPELLS" || { echo "::error::Cache do seletor não considera fontes desativadas"; exit 1; }
+          grep -Fq "rememberDisabledSpellSources(context, edition)" "$SPELLS" || { echo "::error::Seletor não observa alterações nos controles de fonte"; exit 1; }
+          grep -Fq "loadSpellCollectionCatalog(appContext, edition, disabledSources)" "$SPELLS" || { echo "::error::Seletor não recarrega o catálogo filtrado"; exit 1; }
+          grep -Fq "private data class SpellCollectionCatalogCacheEntry" "$SPELLS" || { echo "::error::Cache do seletor ausente"; exit 1; }
+          grep -Fq "spells = withContext(Dispatchers.Default)" "$SPELLS" || { echo "::error::Seletor ainda não carrega catálogo em segundo plano"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/integrate-spell-library-source-toggles.py" || { echo "::error::Integrador dos controles individuais ausente"; exit 1; }
+          grep -Fq "integrate-spell-library-source-toggles.py" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Integrador de fontes não está ligado ao build"; exit 1; }
+          echo "Checkpoint: source-aware catalog cache assertions passed."
+
+                    # Custom spells with the same name as official spells remain separate and selectable.
           grep -Fq 'private fun spellDeduplicationKey(spell: LibrarySpell): String' "$SPELLS"
           grep -Fq 'val origin = if (spell.custom) "custom:" else "official:"' "$SPELLS"
           grep -Fq 'val identity = spellIdentityKey(spell)' "$SPELLS"
@@ -1907,7 +1888,9 @@ jobs:
           grep -Fq 'enhance-note-roll-controls-v220.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Correções v2.20 não estão integradas ao overlay"; exit 1; }
           grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
           grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
-          grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
+          grep -Fq 'fun loadSpellCollectionCatalog(' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
+          grep -Fq 'disabledSources: Set<String> = readDisabledSpellSources(context, edition)' "$SPELLS" || { echo "::error::Seletor não recebe a seleção individual das fontes"; exit 1; }
+          grep -Fq 'val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }' "$SPELLS" || { echo "::error::Catálogo de coleção não filtra as fontes desativadas"; exit 1; }
           grep -Fq 'fun SpellCollectionPickerDialog(' "$SPELLS" || { echo "::error::Seletor de magias ausente"; exit 1; }
           grep -Fq 'D&D 5e • 2014' "$SPELLS" || { echo "::error::Edição 2014 não está disponível no seletor"; exit 1; }
           grep -Fq 'D&D 5.5e • 2024' "$SPELLS" || { echo "::error::Edição 2024 não está disponível no seletor"; exit 1; }
@@ -2091,12 +2074,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 141' "$GRADLE" || {
-            echo "::error::versionCode 141 nao encontrado."
+          grep -Fq 'versionCode = 142' "$GRADLE" || {
+            echo "::error::versionCode 142 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.38"' "$GRADLE" || {
-            echo "::error::versionName 2.37 nao encontrado."
+          grep -Fq 'versionName = "2.39"' "$GRADLE" || {
+            echo "::error::versionName 2.39 nao encontrado."
             exit 1
           }
 
@@ -2305,18 +2288,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.38.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.39.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.38
+          name: EDM2.0-APK-v2.39
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.38
-          path: EDM2.0-PROJETO-FONTE-v2.38.zip
+          name: EDM2.0-PROJETO-FONTE-v2.39
+          path: EDM2.0-PROJETO-FONTE-v2.39.zip
           if-no-files-found: error
