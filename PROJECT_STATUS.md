@@ -22,7 +22,7 @@ A leitura direta de `overlay/SpellLibrary.kt` na versão principal encontrou **1
 
 Foram encontrados 214 campos-base genéricos de classe e 92 marcadores-base de progressão em espaços superiores. A resolução em runtime possui mapeamento para todas as 214 IDs de classe e para todas as 92 IDs de progressão; a 2.40 deve confirmar os valores contra as respectivas fontes, não apenas confiar na existência do helper.
 
-**Estado inicial da revisão:** a matriz editorial estava desatualizada em relação aos lotes documentados em `SPELL_AUDIT.md`. A primeira tarefa é reconciliar ficha por ficha o que foi revisado integralmente, o que recebeu somente correção pontual, o que foi comparado com fonte secundária e o que permanece bloqueado.
+**Estado inicial da revisão:** a matriz editorial estava desatualizada em relação aos lotes documentados em `SPELL_AUDIT.md`; a reconciliação por ficha está em andamento. Primeira rodada do SRD 5.2.1 (2024): quatro fichas foram cotejadas com fontes primárias e marcadas como revisadas — Sussurros Dissonantes, Fundir-se à Pedra, Mensagem e Reparar. Foram adicionados testes de regressão estáticos no novo arquivo `tools/tests/test_v240_spell_editorial_review.py`; a CI da branch deverá confirmá-los. O restante do SRD, os dois PHBs e os suplementos continuam em revisão/pendentes.
 
 
 
