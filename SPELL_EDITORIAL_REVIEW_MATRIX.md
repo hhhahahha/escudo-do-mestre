@@ -16,7 +16,7 @@ Leitura direta do arquivo canônico na `main` da v2.39:
 | Suplementos | `supp-` | 300 | 300 |
 | **Total** |  | **1.037** | **1.037** |
 
-A contagem confirma unicidade dos IDs no arquivo atual; não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Totais históricos de 1.230 registros não devem ser usados como contagem corrente sem extração reproduzível do head atual.
+A contagem confirma unicidade dos IDs no arquivo atual; não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Totais históricos de 1.230 registros não devem ser usados como contagem corrente sem extração reproduzível do head atual. A comparação com as branches `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` encontrou o mesmo conjunto de 1.037 IDs; a diferença para 1.230 é documental/contábil e não indica, por si só, perda de fichas.
 
 ## Critérios por ficha
 
