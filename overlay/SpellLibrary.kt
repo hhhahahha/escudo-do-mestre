@@ -1860,6 +1860,40 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
     "55-bordao-magico" -> copy(
         mechanics = "Você pode usar seu atributo de conjuração no lugar de Força nas jogadas de ataque e dano corpo a corpo com a arma, cujo dado de dano passa a ser d8. Se o ataque causar dano, você escolhe entre dano de força ou o tipo normal da arma. A magia termina se você a conjurar novamente ou soltar a arma."
     )
+    // SRD 5.2.1 (2024): Befuddlement has a 30-day repeat save and three specified ways to end it.
+    "55-embotamento", "55-enfraquecer-intelecto" -> copy(
+        mechanics = "Em uma falha no teste de resistência de Inteligência, o alvo sofre 10d12 de dano psíquico e não pode conjurar magias nem realizar a ação Mágica. Ao final de cada período de 30 dias, o alvo repete o teste de resistência, encerrando o efeito em um sucesso. Restauração Maior, Curar ou Desejo também encerram o efeito. Em um sucesso no teste inicial, o alvo sofre apenas metade do dano."
+    )
+    // SRD 5.2.1 (2024): Blight makes Plant creatures automatically fail, rather than granting them Disadvantage.
+    "55-malogro", "55-murchar" -> copy(
+        damageOrHealing = "8d8 de dano necrótico; uma criatura do tipo Planta falha automaticamente no teste.",
+        savingThrow = "Constituição; falha: 8d8 de dano necrótico; sucesso: metade. Criaturas do tipo Planta falham automaticamente.",
+        higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Constituição. Em falha, sofre 8d8 de dano necrótico; em sucesso, metade. Uma criatura do tipo Planta falha automaticamente. Como alternativa, escolha uma planta não mágica que não seja uma criatura, como uma árvore ou arbusto; ela não faz teste, apenas murcha e morre."
+    )
+    // SRD 5.2.1 (2024): Blindness/Deafness has a 120-foot range.
+    "55-cegueira-surdez" -> copy(
+        range = "36 m",
+        savingThrow = "Constituição; falha: o alvo fica Cego ou Surdo, à sua escolha, pela duração. Sucesso: não é afetado.",
+        mechanics = "Escolha uma criatura que você possa ver no alcance. Ela faz um teste de resistência de Constituição; em falha, fica Cega ou Surda, à sua escolha, pela duração. Ao final de cada um dos turnos dela, repete o teste, encerrando a magia em um sucesso.",
+        higherLevels = "Você pode escolher uma criatura adicional por nível do espaço acima do 2º."
+    )
+    // SRD 5.2.1 (2024): Blink uses a d6, 4–6, and returns at the start of the next turn.
+    "55-piscar" -> copy(
+        mechanics = "Ao final de cada um dos seus turnos, role 1d6. Com um resultado de 4 a 6, você desaparece do plano atual e surge no Plano Etéreo; se já estiver no Plano Etéreo quando conjurar a magia, ela termina imediatamente. Enquanto estiver no Plano Etéreo, você percebe o plano que deixou em tons de cinza, mas não enxerga além de 18 m. Você só pode afetar e ser afetado por criaturas no Plano Etéreo; criaturas no outro plano não podem percebê-lo, a menos que tenham uma capacidade especial para perceber o Plano Etéreo. Você retorna ao outro plano no início do seu próximo turno e quando a magia termina enquanto estiver no Plano Etéreo, surgindo em um espaço desocupado que possa ver a até 3 m do espaço que deixou. Se não houver espaço desocupado nesse alcance, aparece no espaço desocupado mais próximo."
+    )
+    // SRD 5.2.1 (2024): Blur is bypassed specifically by Blindsight or Truesight.
+    "55-nublar", "55-desfoque" -> copy(
+        mechanics = "Seu corpo fica borrado. Pela duração, qualquer criatura tem Desvantagem nas jogadas de ataque contra você. Um atacante é imune a esse efeito se perceber você com Visão às Cegas ou Visão Verdadeira."
+    )
+    // SRD 5.2.1 (2024): Call Lightning's storm cylinder is 10 feet tall, not 60 feet tall.
+    "55-convocar-relampagos", "55-invocar-relampago" -> copy(
+        areaOfEffect = "Nuvem em forma de Cilindro com 18 m de raio e 3 m de altura; cada raio atinge criaturas a até 1,5 m do ponto escolhido abaixo da nuvem.",
+        damageOrHealing = "3d10 de dano elétrico por raio; +1d10 se você estiver ao ar livre durante uma tempestade.",
+        savingThrow = "Destreza; falha: 3d10 de dano elétrico; sucesso: metade do dano.",
+        higherLevels = "O dano aumenta em 1d10 por nível do espaço acima do 3º.",
+        mechanics = "Uma nuvem de tempestade surge em um ponto visível dentro do alcance, acima de você. Ao conjurar a magia, escolha um ponto que possa ver sob a nuvem; um relâmpago atinge esse ponto, e cada criatura a até 1,5 m dele faz um teste de resistência de Destreza, sofrendo 3d10 de dano elétrico em falha ou metade em sucesso. Até a magia terminar, você pode usar uma Ação Mágica para chamar outro relâmpago da mesma maneira, no mesmo ponto ou em outro. Se estiver ao ar livre durante uma tempestade quando conjurar a magia, ela lhe dá controle sobre essa tempestade em vez de criar outra, e o dano aumenta em 1d10."
+    )
     else -> this
 }
 
