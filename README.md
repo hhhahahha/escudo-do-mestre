@@ -10,7 +10,7 @@ Leia estes documentos antes de iniciar qualquer alteração:
 - [Auditoria e contagem de magias](SPELL_AUDIT.md)
 - [Auditoria da lista de Paladino 2014](PALADIN_2014_AUDIT.md)
 - [Auditoria das magias de World of Warcraft](WOW_SPELL_AUDIT.md)
-- [Formato e ciclo de vida dos pacotes de biblioteca](SPELL_PACKAGE_FORMAT.md)
+- [Controles individuais das bibliotecas de magia](SPELL_LIBRARY_TOGGLES.md)
 - [Arquitetura e fluxo de atualização](ARCHITECTURE.md)
 - [Decisões técnicas e regras permanentes](DECISIONS.md)
 - [Instruções para assistentes de IA](AI_INSTRUCTIONS.md)
@@ -25,4 +25,4 @@ A fonte de continuidade das bibliotecas de magias está em overlay/SpellLibrary.
 
 ## Versão documentada
 
-EDM2.0 v2.37 — versionCode 138 (candidata de recuperação local/nuvem e salvamento reforçado das caixinhas; CI e teste em dispositivo pendentes).
+EDM2.0 v2.39 — versionCode 142 (candidata com ativação individual de livros e suplementos; CI e teste em dispositivo pendentes).

@@ -1,6 +1,7 @@
 package br.com.escudodomestre
 
 import android.content.Context
+import android.content.SharedPreferences
 import java.text.Normalizer
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -46,6 +47,8 @@ import androidx.compose.material3.TextButton
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.DisposableEffect
+import androidx.compose.runtime.onDispose
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -6037,66 +6040,6 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     }
 
 
-data class AuditedSpellSourceExportSummary(
-    val edition: String,
-    val sourceCount: Int,
-    val recordCount: Int,
-    val errorCount: Int,
-    val warningCount: Int
-)
-
-private data class AuditedSpellSourceAuditIssue(
-    val severity: String,
-    val code: String,
-    val spellId: String,
-    val spellName: String,
-    val message: String
-)
-
-private data class AuditedSpellSourceAuditReport(
-    val edition: String,
-    val source: String,
-    val checkedRecords: Int,
-    val errorCount: Int,
-    val warningCount: Int,
-    val status: String,
-    val issues: List<AuditedSpellSourceAuditIssue>
-)
-
-private data class AuditedSpellEditionAuditReport(
-    val edition: String,
-    val schemaVersion: Int,
-    val checkedRecords: Int,
-    val sourceCount: Int,
-    val errorCount: Int,
-    val warningCount: Int,
-    val status: String,
-    val sources: List<AuditedSpellSourceAuditReport>
-)
-
-private data class AuditedSpellSourceIndexEntry(
-    val source: String,
-    val sourceAliases: List<String>,
-    val file: String,
-    val recordCount: Int,
-    val auditFile: String,
-    val auditStatus: String,
-    val errorCount: Int,
-    val warningCount: Int
-)
-
-private data class AuditedSpellSourceIndex(
-    val edition: String,
-    val schemaVersion: Int,
-    val recordCount: Int,
-    val sourceCount: Int,
-    val auditStatus: String,
-    val errorCount: Int,
-    val warningCount: Int,
-    val publicationNote: String,
-    val sources: List<AuditedSpellSourceIndexEntry>
-)
-
 private fun canonicalAuditedSpellSource(source: String): String {
     val canonical = source.trim()
         .replace(
@@ -6111,206 +6054,91 @@ private fun canonicalAuditedSpellSource(source: String): String {
     }
 }
 
-private fun auditedSpellSourceSlug(source: String): String =
-    Normalizer.normalize(source, Normalizer.Form.NFD)
-        .replace(Regex("\\p{Mn}+"), "")
-        .lowercase()
-        .replace(Regex("[^a-z0-9]+"), "-")
-        .trim('-')
-        .take(64)
-        .trim('-')
-        .ifBlank { "fonte" }
+data class SpellLibrarySourceOption(
+    val source: String,
+    val spellCount: Int,
+    val enabled: Boolean
+)
 
-private fun auditAuditedSpellSource(
-    edition: String,
-    source: String,
-    spells: List<LibrarySpell>,
-    duplicateIds: Set<String>
-): AuditedSpellSourceAuditReport {
-    val issues = mutableListOf<AuditedSpellSourceAuditIssue>()
-    fun issue(
-        severity: String,
-        code: String,
-        spell: LibrarySpell,
-        message: String
-    ) {
-        issues += AuditedSpellSourceAuditIssue(
-            severity = severity,
-            code = code,
-            spellId = spell.id,
-            spellName = spell.name,
-            message = message
-        )
-    }
+private fun spellLibraryDisabledSourcesKey(edition: String): String =
+    "disabled_spell_sources_" + if (edition == "5.5e") "55e" else "5e"
 
-    spells.forEach { spell ->
-        val required = listOf(
-            "id" to spell.id,
-            "name" to spell.name,
-            "school" to spell.school,
-            "castingTime" to spell.castingTime,
-            "range" to spell.range,
-            "components" to spell.components,
-            "duration" to spell.duration,
-            "classes" to spell.classes,
-            "description" to spell.description,
-            "source" to spell.source
-        )
-        required.filter { (_, value) -> value.isBlank() }.forEach { (field, _) ->
-            issue("ERROR", "missing-$field", spell, "Campo obrigatório '$field' está vazio.")
-        }
-        if (spell.level !in 0..9) {
-            issue("ERROR", "invalid-level", spell, "Círculo fora do intervalo permitido de 0 a 9.")
-        }
-        if (spell.id in duplicateIds) {
-            issue("ERROR", "duplicate-id", spell, "ID repetido dentro do catálogo desta edição.")
-        }
-        val foreignPrefix = if (edition == "5.5e") {
-            spell.id.startsWith("5e-")
-        } else {
-            spell.id.startsWith("55-")
-        }
-        if (foreignPrefix) {
-            issue("ERROR", "edition-id-mismatch", spell, "Prefixo do ID indica outra edição.")
-        }
-    }
-
-    spells.groupBy { normalizedSpellName(it.name) }
-        .filter { (normalized, entries) -> normalized.isNotBlank() && entries.size > 1 }
-        .values.flatten()
-        .forEach { spell ->
-            issue(
-                "WARNING",
-                "duplicate-name-in-source",
-                spell,
-                "Há mais de uma entrada com o mesmo nome normalizado nesta fonte; confira reimpressões e variantes."
-            )
-        }
-
-    val errors = issues.count { it.severity == "ERROR" }
-    val warnings = issues.count { it.severity == "WARNING" }
-    return AuditedSpellSourceAuditReport(
-        edition = edition,
-        source = source,
-        checkedRecords = spells.size,
-        errorCount = errors,
-        warningCount = warnings,
-        status = if (errors > 0) "REPROVADO" else if (warnings > 0) "REVISAR" else "APROVADO",
-        issues = issues
-    )
+private fun readDisabledSpellSources(context: Context, edition: String): Set<String> {
+    val prefs = context.getSharedPreferences("escudo_spell_libraries", Context.MODE_PRIVATE)
+    return prefs.getStringSet(spellLibraryDisabledSourcesKey(edition), emptySet<String>())
+        ?.toSet()
+        .orEmpty()
 }
 
-/**
- * Exports one JSON array per audited source for both rulesets and includes
- * machine-readable audit reports. Audit findings are never silently discarded.
- */
-fun writeAuditedSpellSourceJsonZip(output: java.io.OutputStream): List<AuditedSpellSourceExportSummary> {
-    val gson = Gson()
-    val summaries = mutableListOf<AuditedSpellSourceExportSummary>()
-    java.util.zip.ZipOutputStream(output).use { archive ->
-        listOf("5.5e", "5e").forEach { edition ->
-            val editionKey = if (edition == "5.5e") "55e" else "5e"
-            val embeddedSpells = baseSpellCatalog(edition).filter { spell -> !spell.custom }
-            check(embeddedSpells.none { spell -> spell.source.isBlank() }) {
-                "D&D $edition contém magias auditadas sem identificação de fonte; corrija a auditoria antes de exportar."
-            }
-            val sourceGroups = embeddedSpells
-                .groupBy { spell -> canonicalAuditedSpellSource(spell.source) }
-                .filterKeys { source -> source.isNotBlank() }
-                .toSortedMap(compareBy<String> { source -> source.lowercase() }.thenBy { source -> source })
-            val duplicateIds = embeddedSpells.groupBy { it.id }
-                .filterValues { it.size > 1 }
-                .keys
-            val usedFileNames = mutableSetOf<String>()
-            val auditReports = mutableListOf<AuditedSpellSourceAuditReport>()
-            val indexEntries = sourceGroups.entries.map { (source, entries) ->
-                val baseSlug = auditedSpellSourceSlug(source)
-                var slug = baseSlug
-                var suffix = 2
-                while (!usedFileNames.add("$slug.json")) {
-                    slug = "$baseSlug-$suffix"
-                    suffix += 1
-                }
-                val relativeFile = "$slug.json"
-                val orderedSpells = entries
-                    .map { spell -> spell.copy(source = source) }
-                    .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
-                val report = auditAuditedSpellSource(edition, source, orderedSpells, duplicateIds)
-                auditReports += report
-
-                val json = gson.toJson(orderedSpells).toByteArray(Charsets.UTF_8)
-                archive.putNextEntry(
-                    java.util.zip.ZipEntry("$editionKey/$relativeFile").apply { time = 0L }
-                )
-                archive.write(json)
-                archive.closeEntry()
-
-                val auditFile = "$slug.audit.json"
-                archive.putNextEntry(
-                    java.util.zip.ZipEntry("$editionKey/$auditFile").apply { time = 0L }
-                )
-                archive.write(gson.toJson(report).toByteArray(Charsets.UTF_8))
-                archive.closeEntry()
-
-                AuditedSpellSourceIndexEntry(
-                    source = source,
-                    sourceAliases = entries.map { it.source.trim() }.distinct().sorted(),
-                    file = relativeFile,
-                    recordCount = orderedSpells.size,
-                    auditFile = auditFile,
-                    auditStatus = report.status,
-                    errorCount = report.errorCount,
-                    warningCount = report.warningCount
-                )
-            }
-
-            val recordCount = indexEntries.fold(0) { total, entry -> total + entry.recordCount }
-            val errorCount = auditReports.sumOf { it.errorCount }
-            val warningCount = auditReports.sumOf { it.warningCount }
-            val editionReport = AuditedSpellEditionAuditReport(
-                edition = edition,
-                schemaVersion = 1,
-                checkedRecords = recordCount,
-                sourceCount = auditReports.size,
-                errorCount = errorCount,
-                warningCount = warningCount,
-                status = if (errorCount > 0) "REPROVADO" else if (warningCount > 0) "REVISAR" else "APROVADO",
-                sources = auditReports
-            )
-            archive.putNextEntry(
-                java.util.zip.ZipEntry("$editionKey/audit.json").apply { time = 0L }
-            )
-            archive.write(gson.toJson(editionReport).toByteArray(Charsets.UTF_8))
-            archive.closeEntry()
-
-            val index = AuditedSpellSourceIndex(
-                edition = edition,
-                schemaVersion = 1,
-                recordCount = recordCount,
-                sourceCount = indexEntries.size,
-                auditStatus = editionReport.status,
-                errorCount = errorCount,
-                warningCount = warningCount,
-                publicationNote = "Relatório mecânico incluído. A aprovação técnica não substitui revisão das regras, conferência bibliográfica nem análise de licença.",
-                sources = indexEntries
-            )
-            archive.putNextEntry(
-                java.util.zip.ZipEntry("$editionKey/index.json").apply { time = 0L }
-            )
-            archive.write(gson.toJson(index).toByteArray(Charsets.UTF_8))
-            archive.closeEntry()
-
-            summaries += AuditedSpellSourceExportSummary(
-                edition = edition,
-                sourceCount = indexEntries.size,
-                recordCount = recordCount,
-                errorCount = errorCount,
-                warningCount = warningCount
-            )
+/** A reprint remains visible while at least one of its source books is enabled. */
+private fun spellSourceLabels(source: String): List<String> {
+    val reprintPrefix = Regex(
+        "^(?:(?:também|tambem)\\s+)?reimpresso\\s+em\\s+|^also\\s+reprinted\\s+in\\s+",
+        RegexOption.IGNORE_CASE
+    )
+    val pageSuffix = Regex(
+        ",\\s*p{1,2}\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?$",
+        RegexOption.IGNORE_CASE
+    )
+    return source.split(";")
+        .map { raw ->
+            canonicalAuditedSpellSource(raw)
+                .replace(reprintPrefix, "")
+                .replace(pageSuffix, "")
+                .trim()
         }
-        archive.finish()
+        .filter { it.isNotBlank() }
+        .distinct()
+}
+
+private fun isSpellSourceEnabled(spell: LibrarySpell, disabledSources: Set<String>): Boolean {
+    if (spell.custom) return true
+    val sources = spellSourceLabels(spell.source)
+    return sources.isEmpty() || sources.any { source -> source !in disabledSources }
+}
+
+fun loadSpellLibrarySourceOptions(context: Context, edition: String): List<SpellLibrarySourceOption> {
+    val spellIdsBySource = linkedMapOf<String, MutableSet<String>>()
+    baseSpellCatalog(edition).filterNot { it.custom }.forEach { spell ->
+        spellSourceLabels(spell.source).forEach { source ->
+            spellIdsBySource.getOrPut(source) { linkedSetOf() }.add(spell.id)
+        }
     }
-    return summaries
+    val disabled = readDisabledSpellSources(context, edition)
+    return spellIdsBySource.entries
+        .sortedWith(compareBy<Map.Entry<String, MutableSet<String>>> { it.key.lowercase() }.thenBy { it.key })
+        .map { (source, spellIds) ->
+            SpellLibrarySourceOption(source, spellIds.size, source !in disabled)
+        }
+}
+
+fun setSpellLibrarySourceEnabled(context: Context, edition: String, source: String, enabled: Boolean) {
+    val prefs = context.getSharedPreferences("escudo_spell_libraries", Context.MODE_PRIVATE)
+    val key = spellLibraryDisabledSourcesKey(edition)
+    val disabled = readDisabledSpellSources(context, edition).toMutableSet()
+    if (enabled) disabled.remove(source) else disabled.add(source)
+    prefs.edit().putStringSet(key, disabled.toSet()).apply()
+}
+
+@Composable
+private fun rememberDisabledSpellSources(context: Context, edition: String): Set<String> {
+    val prefs = remember(context) {
+        context.getSharedPreferences("escudo_spell_libraries", Context.MODE_PRIVATE)
+    }
+    val key = spellLibraryDisabledSourcesKey(edition)
+    var disabledSources by remember(prefs, key) {
+        mutableStateOf(readDisabledSpellSources(context, edition))
+    }
+    DisposableEffect(prefs, key) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, changedKey ->
+            if (changedKey == key) {
+                disabledSources = sharedPrefs.getStringSet(key, emptySet<String>())?.toSet().orEmpty()
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    return disabledSources
 }
 
 private fun starterSpells(edition: String): List<LibrarySpell> {
@@ -9417,8 +9245,10 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
         prefs.edit().putString(customKey, gson.toJson(uniqueCustom)).apply()
     }
 
-    val allSpells = remember(edition, customSpells.toList()) {
-        deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+    val disabledSources = rememberDisabledSpellSources(context, edition)
+    val allSpells = remember(edition, customSpells.toList(), disabledSources) {
+        val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }
+        deduplicateSpellEntries(enabledBaseSpells + customSpells)
             .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
     }
     val filteredSpells = remember(allSpells, selectedLevel, search) {
@@ -9569,36 +9399,28 @@ fun SpellLibraryScreen(edition: String, onBack: () -> Unit) {
 
 
 @Composable
-fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
+fun SpellLibrarySourceSettingsDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text("Pacotes oficiais de magias", color = SpellInk) },
+        title = { Text("Bibliotecas de magia", color = SpellInk) },
         text = {
             Column(
-                Modifier
-                    .fillMaxWidth()
-                    .heightIn(max = 560.dp)
-                    .verticalScroll(rememberScrollState()),
+                Modifier.fillMaxWidth().heightIn(max = 590.dp).verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(12.dp)
             ) {
                 Text(
-                    "Gerencie cada edição separadamente. Depois do download, a biblioteca continua disponível offline.",
-                    color = SpellMuted,
-                    fontSize = 12.sp
+                    "Ative ou desative cada livro e suplemento separadamente. Isso filtra as magias sem apagar nenhum dado.",
+                    color = SpellMuted, fontSize = 12.sp, lineHeight = 17.sp
                 )
-                OfficialSpellPackageEditionSettings(edition = "5.5e")
-                OfficialSpellPackageEditionSettings(edition = "5e")
+                SpellLibrarySourceEditionSettings("5e")
+                SpellLibrarySourceEditionSettings("5.5e")
                 Text(
-                    "As magias personalizadas ficam separadas e não são apagadas ao remover um pacote oficial.",
-                    color = SpellMuted,
-                    fontSize = 10.sp,
-                    lineHeight = 14.sp
+                    "Magias personalizadas continuam disponíveis e não são afetadas por estes controles.",
+                    color = SpellMuted, fontSize = 10.sp, lineHeight = 14.sp
                 )
             }
         },
-        confirmButton = {
-            TextButton(onClick = onDismiss) { Text("Fechar", color = SpellGold) }
-        },
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Fechar", color = SpellGold) } },
         containerColor = SpellPanel,
         titleContentColor = SpellInk,
         textContentColor = SpellInk
@@ -9606,106 +9428,17 @@ fun OfficialSpellPackageSettingsDialog(onDismiss: () -> Unit) {
 }
 
 @Composable
-private fun OfficialSpellPackageEditionSettings(edition: String) {
+private fun SpellLibrarySourceEditionSettings(edition: String) {
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    var installedVersion by remember(edition) { mutableStateOf<String?>(null) }
-    var busy by remember(edition) { mutableStateOf(false) }
-    var message by remember(edition) {
-        mutableStateOf("Catálogo incorporado ativo. Nenhum pacote externo instalado.")
-    }
-    var showRemoveConfirmation by remember(edition) { mutableStateOf(false) }
+    var options by remember(context, edition) { mutableStateOf<List<SpellLibrarySourceOption>>(emptyList()) }
+    var loading by remember(context, edition) { mutableStateOf(true) }
 
     LaunchedEffect(context, edition) {
-        installedVersion = withContext(Dispatchers.IO) {
-            OfficialSpellPackageStore.installedVersion(context, edition)
+        loading = true
+        options = withContext(Dispatchers.Default) {
+            loadSpellLibrarySourceOptions(context.applicationContext, edition)
         }
-        if (installedVersion != null) {
-            message = "Pacote $installedVersion instalado e disponível offline."
-        }
-    }
-
-    fun failureMessage(failure: Exception): String {
-        val detail = failure.message.orEmpty()
-        return when {
-            detail.contains("HTTP 404", ignoreCase = true) ||
-                detail.contains("Not Found", ignoreCase = true) ->
-                "Ainda não há pacote publicado para D&D $edition. O catálogo incorporado continua disponível."
-            detail.contains("SHA-256", ignoreCase = true) ->
-                "O pacote foi rejeitado pela verificação de integridade. A versão instalada foi preservada."
-            else -> "Não foi possível concluir a operação: ${detail.ifBlank { "erro inesperado" }}"
-        }
-    }
-
-    fun checkUpdates() {
-        scope.launch {
-            busy = true
-            message = "Consultando a versão publicada..."
-            try {
-                val result = OfficialSpellPackageStore.checkForUpdates(
-                    context = context,
-                    edition = edition,
-                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
-                )
-                installedVersion = result.installedVersion
-                message = when {
-                    !result.updateAvailable -> "O pacote ${result.availableVersion} já está atualizado."
-                    result.installedVersion == null ->
-                        "Pacote ${result.availableVersion} disponível (${result.recordCount} magias)."
-                    else ->
-                        "Atualização ${result.availableVersion} disponível. Instalado: ${result.installedVersion}."
-                }
-            } catch (failure: Exception) {
-                message = failureMessage(failure)
-            } finally {
-                busy = false
-            }
-        }
-    }
-
-    fun downloadPackage() {
-        scope.launch {
-            busy = true
-            message = "Baixando e validando o pacote..."
-            try {
-                val result = OfficialSpellPackageStore.downloadAndInstall(
-                    context = context,
-                    expectedEdition = edition,
-                    manifestUrl = OfficialSpellPackageStore.manifestUrl(edition)
-                )
-                val verified = withContext(Dispatchers.IO) {
-                    OfficialSpellPackageStore.load(context, edition)
-                }
-                check(verified != null) {
-                    "O pacote foi instalado, mas falhou ao reabrir para validação."
-                }
-                installedVersion = result.version
-                message = "Pacote ${result.version} instalado: ${result.recordCount} magias disponíveis offline."
-            } catch (failure: Exception) {
-                message = failureMessage(failure)
-            } finally {
-                busy = false
-            }
-        }
-    }
-
-    fun removePackage() {
-        scope.launch {
-            busy = true
-            message = "Removendo somente os dados oficiais..."
-            try {
-                withContext(Dispatchers.IO) {
-                    OfficialSpellPackageStore.remove(context, edition)
-                }
-                installedVersion = null
-                message = "Pacote removido. Catálogo incorporado restaurado; magias personalizadas preservadas."
-            } catch (failure: Exception) {
-                message = failureMessage(failure)
-            } finally {
-                busy = false
-                showRemoveConfirmation = false
-            }
-        }
+        loading = false
     }
 
     Card(
@@ -9715,87 +9448,46 @@ private fun OfficialSpellPackageEditionSettings(edition: String) {
     ) {
         Column(
             Modifier.fillMaxWidth().padding(12.dp),
-            verticalArrangement = Arrangement.spacedBy(8.dp)
+            verticalArrangement = Arrangement.spacedBy(6.dp)
         ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
+            Text(
+                if (edition == "5e") "D&D 5e • 2014" else "D&D 5.5e • 2024",
+                color = SpellInk, fontWeight = FontWeight.SemiBold, fontSize = 14.sp
+            )
+            if (loading) {
+                Text("Carregando livros e suplementos...", color = SpellMuted, fontSize = 11.sp)
+            } else if (options.isEmpty()) {
+                Text("Nenhuma fonte encontrada nesta edição.", color = SpellMuted, fontSize = 11.sp)
+            } else {
                 Text(
-                    "D&D $edition",
-                    color = SpellInk,
-                    fontWeight = FontWeight.SemiBold,
-                    fontSize = 14.sp
+                    options.count { it.enabled }.toString() + " de " + options.size + " bibliotecas ativadas",
+                    color = SpellMuted, fontSize = 10.sp
                 )
-                Spacer(Modifier.weight(1f))
-                Text(
-                    installedVersion?.let { "v$it instalado" } ?: "não instalado",
-                    color = if (installedVersion != null) SpellGold else SpellMuted,
-                    fontSize = 10.sp
-                )
-            }
-            Text(message, color = SpellMuted, fontSize = 11.sp, lineHeight = 15.sp)
-            if (busy) {
-                Text("Operação em andamento...", color = SpellGold, fontSize = 10.sp)
-            }
-            Row(
-                Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(6.dp)
-            ) {
-                Button(
-                    onClick = { downloadPackage() },
-                    enabled = !busy,
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = SpellGold,
-                        contentColor = SpellBg
-                    )
-                ) { Text("Baixar", fontSize = 11.sp, maxLines = 1) }
-                Button(
-                    onClick = { checkUpdates() },
-                    enabled = !busy,
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = SpellRaised,
-                        contentColor = SpellInk
-                    )
-                ) { Text("Verificar", fontSize = 11.sp, maxLines = 1) }
-                Button(
-                    onClick = { showRemoveConfirmation = true },
-                    enabled = !busy && installedVersion != null,
-                    modifier = Modifier.weight(1f),
-                    colors = ButtonDefaults.buttonColors(
-                        containerColor = SpellRaised,
-                        contentColor = SpellRed,
-                        disabledContainerColor = SpellRaised,
-                        disabledContentColor = SpellMuted
-                    )
-                ) { Text("Remover", fontSize = 11.sp, maxLines = 1) }
+                options.forEach { option ->
+                    Row(
+                        Modifier.fillMaxWidth().padding(vertical = 3.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Column(Modifier.weight(1f)) {
+                            Text(
+                                option.source, color = SpellInk, fontSize = 12.sp,
+                                maxLines = 2, overflow = TextOverflow.Ellipsis
+                            )
+                            Text(option.spellCount.toString() + " magia(s)", color = SpellMuted, fontSize = 10.sp)
+                        }
+                        Checkbox(
+                            checked = option.enabled,
+                            onCheckedChange = { enabled ->
+                                setSpellLibrarySourceEnabled(context, edition, option.source, enabled)
+                                options = options.map { current ->
+                                    if (current.source == option.source) current.copy(enabled = enabled) else current
+                                }
+                            }
+                        )
+                    }
+                }
             }
         }
-    }
-
-    if (showRemoveConfirmation) {
-        AlertDialog(
-            onDismissRequest = { if (!busy) showRemoveConfirmation = false },
-            title = { Text("Remover pacote oficial?", color = SpellInk) },
-            text = {
-                Text(
-                    "O pacote oficial de D&D $edition será removido. Suas magias personalizadas não serão alteradas.",
-                    color = SpellMuted
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = { removePackage() },
-                    enabled = !busy
-                ) { Text("Remover", color = SpellRed) }
-            },
-            dismissButton = {
-                TextButton(
-                    onClick = { showRemoveConfirmation = false },
-                    enabled = !busy
-                ) { Text("Cancelar", color = SpellMuted) }
-            },
-            containerColor = SpellPanel
-        )
     }
 }
 
@@ -10133,7 +9825,9 @@ fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibraryS
         Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
     }.getOrNull().orEmpty().filter { it.custom }
 
-    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+    val disabledSources = readDisabledSpellSources(context, edition)
+    val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }
+    return deduplicateSpellEntries(enabledBaseSpells + customSpells)
         .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
 }
 
@@ -10146,9 +9840,14 @@ fun SpellCollectionPickerDialog(
 ) {
     val context = LocalContext.current
     var edition by remember { mutableStateOf(if (initialEdition == "5e") "5e" else "5.5e") }
+    val disabledSources = rememberDisabledSpellSources(context, edition)
     var search by remember(edition) { mutableStateOf("") }
     var selectedLevel by remember(edition) { mutableStateOf<Int?>(null) }
-    val spells = remember(context, edition) { loadSpellCollectionCatalog(context, edition) }
+    var spells by remember(context, edition) { mutableStateOf<List<LibrarySpell>>(emptyList()) }
+    LaunchedEffect(context, edition, disabledSources) {
+        val appContext = context.applicationContext
+        spells = withContext(Dispatchers.Default) { loadSpellCollectionCatalog(appContext, edition) }
+    }
     val filteredSpells = remember(spells, search, selectedLevel) {
         spells.filter { spell ->
             (selectedLevel == null || spell.level == selectedLevel) &&

@@ -1,20 +1,19 @@
-# EDM2.0 v2.38 — consolidação e estabilidade
+# EDM2.0 v2.39 — bibliotecas ativáveis por livro/suplemento
 
-**Branch:** `fix/v238-consolidation-stability`, baseada no head da v2.37.
+**Branch:** `feat/individual-spell-library-toggles`, baseada na restauração 2.38.
 
-- [x] Confirmar que `main` é ancestral da linha de recuperação (91 commits à frente, sem commits pendentes de main).
-- [x] Confirmar que a v2.37 acrescenta 25 commits sobre essa base.
-- [x] Confirmar que a correção da capa da PR #52 já está incluída na base da v2.37 e que o script é idêntico.
-- [x] Confirmar que o overlay executa o patch de capa antes de compilar o app.
-- [x] Preservar as correções de sincronização e salvamento de caixinhas da v2.37.
-- [x] Atualizar versionName para 2.38 e versionCode para 139.
-- [x] Acrescentar assertions de CI para os marcadores da correção de capa e estabilidade.
-- [x] Executar testes Python, auditoria do overlay, exportação Kotlin real, compilação Gradle, assinatura e verificação do APK na CI.
-- [x] Confirmar artefatos APK e projeto-fonte da v2.38 (APK: 15.496.650 bytes; fonte: 1.278.866 bytes).
-- [ ] Testar no Android físico: abrir notas longas, trocar e excluir capa, editar páginas/caixinhas, fechar/reabrir e usar o editor por período prolongado.
-- [ ] Verificar sincronização após exclusão da capa, uso offline/online e pressão de memória.
+- [x] Restaurar a base funcional v2.38 na `main` após o problema de inicialização da 2.39 anterior.
+- [x] Desativar R8/minificação e recuperar APK assinado na faixa de 16 MB.
+- [x] Manter versionName 2.38 e elevar versionCode para 141 para permitir atualização sem downgrade.
+- [ ] Implementar controles locais por livro/suplemento nas edições 5e e 5.5e.
+- [ ] Aplicar filtros à Biblioteca e ao seletor das caixinhas.
+- [ ] Preservar magias personalizadas e reimpressões com atribuições múltiplas.
+- [ ] Remover o gerenciador de download GZIP, o exportador ZIP e a infraestrutura de publicação por pacotes.
+- [ ] Validar CI, APK assinado, tamanho do APK e testes de regressão.
+- [ ] Testar no Android físico: abrir o app, alternar fontes, fechar/reabrir e confirmar que fichas e magias personalizadas permanecem intactas.
 
-**Nota:** a CI pode validar o código e empacotar o APK, mas não substitui o teste em aparelho físico.
+**Regra de segurança:** desativar uma fonte apenas oculta suas magias. Nenhuma ficha é apagada. A restauração 2.38 está compilada e assinada; a candidata 2.39 ainda depende da CI e de teste no aparelho.
+
 
 ---
 
@@ -86,11 +85,11 @@
 # Quadro de continuidade
 
 **Revisado em:** 14 de dezembro de 2026  
-**Branch principal:** `main` — EDM2.0 v2.28 / versionCode 129.  
-**Branch de trabalho:** `feat/official-spell-packages-v229-final`.  
-**PR:** #48 — pacotes oficiais de magia, em revisão.  
-**Versão candidata:** EDM2.0 v2.30 / versionCode 131.  
-**CI:** a implementação v2.29 passou anteriormente; a CI da candidata v2.30 precisa validar os novos controles e o build assinado.  
+**Branch principal:** `main` — base restaurada EDM2.0 v2.38 / versionCode 141.  
+**Branch de trabalho:** `feat/individual-spell-library-toggles`.  
+**PR:** candidata de controles individuais por fonte; revisão pendente.  
+**Versão candidata:** EDM2.0 v2.39 / versionCode 142.  
+**CI:** a restauração 2.38 foi aprovada; a CI da candidata com interruptores por fonte ainda precisa validar o build assinado.  
 **Teste físico/emulador:** pendente.
 ## WoW — Fase 13
 
@@ -102,26 +101,15 @@
 - [ ] Conferir as duas fichas com o texto licenciado da publicação.
 - [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
 
-## Pacotes oficiais — PR #48 (EDM2.0 v2.30)
+## Biblioteca de magias — seleção individual por fonte
 
-- [x] Definir manifesto versionado e formato GZIP/JSON por edição.
-- [x] Implementar leitor com validação de esquema, edição, contagem, IDs únicos e SHA-256.
-- [x] Implementar download HTTPS em segundo plano e armazenamento privado.
-- [x] Ativar nova versão somente após validação, usando `AtomicFile` para preservar o ponteiro anterior em falha.
-- [x] Integrar a Biblioteca e o seletor de coleção ao pacote, mantendo o catálogo embutido como fallback.
-- [x] Manter magias personalizadas separadas dos pacotes oficiais.
-- [x] Adicionar em Configurações um gerenciador de pacotes para as edições 5e e 5.5e, removendo o painel da tela da Biblioteca.
-- [x] Adicionar ação para baixar/instalar o pacote com validação integral antes da ativação.
-- [x] Adicionar verificação de manifesto e indicação de atualização disponível.
-- [x] Adicionar remoção com confirmação dentro de Configurações, limpeza do cache e preservação dos dados personalizados.
-- [x] Executar operações de rede e leitura em segundo plano.
-- [x] Gerar e publicar o primeiro pacote independente D&D 5.5e, versão 1.0.0, com 338 registros do catálogo atual filtrados por SRD 5.2.1 e deduplicados.
-- [x] Publicar manifesto HTTPS, catálogo GZIP, SHA-256 e atribuição CC-BY-4.0 em `packages/spells/55e/` na `main`.
-- [ ] Testar instalação do pacote 5.5e pelo aplicativo v2.30, incluindo verificação do manifesto, integridade, uso offline e preservação das magias personalizadas.
-- [ ] Auditar a cobertura do pacote contra a lista integral do SRD 5.2.1; os 338 registros representam o conteúdo SRD presente no catálogo atual, não uma declaração de cobertura integral.
-- [ ] Concluir a CI do head final da PR #48 após a publicação do pacote e o merge da `main`.
-- [ ] Testar falha de rede, pacote corrompido, rollback, atualização, remoção, modo offline e preservação de magias personalizadas em dispositivo.
-- [ ] Publicar pacote 2014 independente depois de estabilizar a edição 5.5e.
+- [ ] Mostrar cada livro/suplemento como opção independente em Configurações para D&D 5e e 5.5e.
+- [ ] Guardar as preferências separadamente por edição.
+- [ ] Aplicar as opções à Biblioteca e ao seletor de magia das notas.
+- [ ] Ao desativar um livro, manter magias reimpressas que ainda tenham outra fonte ativa.
+- [ ] Manter magias personalizadas sempre visíveis.
+- [ ] Remover os fluxos antigos de download GZIP, exportação ZIP e publicação de pacotes.
+- [ ] Confirmar que desativar/reativar fontes não apaga dados e persiste após reiniciar o aplicativo.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
 

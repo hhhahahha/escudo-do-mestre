@@ -1,5 +1,14 @@
 ## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
 
+## EDM2.0 v2.39 — bibliotecas por fonte (em desenvolvimento)
+
+- Abandona a transformação da biblioteca em pacotes compactados.
+- Mantém os catálogos 5e e 5.5e incorporados ao aplicativo.
+- Introduz controles independentes para ativar/desativar cada livro e suplemento.
+- Preserva magias personalizadas e reimpressões com mais de uma fonte.
+- Baseada na restauração funcional v2.38; CI final e teste em dispositivo pendentes.
+
+
 - Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
 - Preserva as proteções de sincronização local/nuvem e o salvamento explícito das caixinhas da v2.37.
 - Confirma por CI que o patch de exclusão da capa e estabilidade do editor está presente e conectado ao processo de build.
