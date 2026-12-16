@@ -80,8 +80,8 @@ if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
 if "deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)" not in source:
     raise SystemExit("The library screen is still referencing an embedded fallback catalog.")
-if new_catalog_line not in source:
-    raise SystemExit("The collection picker does not read installed source packages.")
+if "OfficialSpellPackageStore.load(context, edition).orEmpty()" not in package_only_loader:
+    raise SystemExit("The note-box picker does not read installed source packages.")
 if "private data class SpellCollectionCatalogCacheEntry" not in source:
     raise SystemExit("The v2.24 spell catalog cache was not applied before package integration.")
 if "spells = withContext(Dispatchers.Default)" not in source:
