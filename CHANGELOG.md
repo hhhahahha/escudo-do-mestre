@@ -6,6 +6,14 @@
 - A linha de base atual na `main` é de 1.037 declarações e 1.037 IDs únicos no catálogo canônico.
 - Versão alvo: versionName 2.40 / versionCode 143; não aplicada até concluir auditoria, regressões, CI e teste físico.
 
+## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
+
+- Primeira rodada do SRD 5.2.1 (2024): seis fichas revisadas com fontes oficiais: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental e Enfeitiçar Monstro.
+- Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
+- Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
+- Acrescentadas assertions de regressão para impedir o retorno dessas divergências.
+- Trabalho restrito ao conteúdo editorial; nenhuma funcionalidade do app ou configuração R8/minificação foi alterada. A PR #59 permanece em rascunho e não há release 2.40 publicada.
+
 ## EDM2.0 v2.39 — bibliotecas por fonte (concluída em 16 de dezembro de 2026)
 
 - Abandona a distribuição da biblioteca em pacotes compactados; os catálogos 5e (2014) e 5.5e (2024) permanecem incorporados ao aplicativo.
