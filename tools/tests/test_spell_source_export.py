@@ -17,6 +17,8 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
         cls.library = SPELL_LIBRARY.read_text(encoding="utf-8")
         cls.ui = PACKAGE_UI.read_text(encoding="utf-8")
         cls.integration = INTEGRATION.read_text(encoding="utf-8")
+        cls.export_test = (ROOT / "overlay" / "AuditedSpellSourceExportTest.kt").read_text(encoding="utf-8")
+        cls.audit_workflow = (ROOT / ".github" / "workflows" / "spell-export-audit.yml").read_text(encoding="utf-8")
 
     def test_exports_both_editions_from_embedded_audited_catalog(self) -> None:
         self.assertIn('listOf("5.5e", "5e").forEach { edition ->', self.library)
@@ -54,21 +56,20 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
         self.assertIn("auditStatus = editionReport.status", self.library)
         self.assertIn("errorCount = errorCount", self.library)
         self.assertIn("warningCount = warningCount", self.library)
-        self.assertIn("${summary.errorCount}", self.ui)
-        self.assertIn("${summary.warningCount}", self.ui)
+        self.assertIn("errorCount = errorCount", self.library)
+        self.assertIn("warningCount = warningCount", self.library)
+        self.assertIn("summary.errorCount", self.export_test)
+        self.assertIn("summary.warningCount", self.export_test)
 
-    def test_settings_exposes_user_selected_zip_export(self) -> None:
-        self.assertIn('CreateDocument("application/zip")', self.ui)
-        self.assertIn("writeAuditedSpellSourceJsonZip(it)", self.ui)
-        self.assertIn("Exportar JSONs por livro", self.ui)
-        self.assertIn(
-            "import androidx.activity.compose.rememberLauncherForActivityResult",
-            self.integration,
-        )
-        self.assertIn(
-            "import androidx.activity.result.contract.ActivityResultContracts",
-            self.integration,
-        )
+    def test_production_settings_do_not_keep_embedded_catalog_exporter_reachable(self) -> None:
+        self.assertNotIn('CreateDocument("application/zip")', self.ui)
+        self.assertNotIn("writeAuditedSpellSourceJsonZip", self.ui)
+        self.assertNotIn("Exportar JSONs por livro", self.ui)
+
+    def test_real_catalog_export_remains_covered_by_jvm_audit_workflow(self) -> None:
+        self.assertIn("writeAuditedSpellSourceJsonZip(output)", self.export_test)
+        self.assertIn("AuditedSpellSourceExportTest.kt", self.audit_workflow)
+        self.assertIn(":app:testDebugUnitTest --tests br.com.escudodomestre.AuditedSpellSourceExportTest", self.audit_workflow)
 
 
 if __name__ == "__main__":
