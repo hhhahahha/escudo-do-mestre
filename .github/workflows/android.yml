@@ -158,8 +158,7 @@ jobs:
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
           grep -Fq 'deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Biblioteca ainda mantém catálogo embutido em runtime"; exit 1; }
-          grep -Fq 'val installedOfficialSpells = OfficialSpellPackageStore.load(context, edition).orEmpty()' "$SPELLS" || { echo "::error::Seletor não usa somente pacotes instalados"; exit 1; }
-          grep -Fq 'return deduplicateSpellEntries(installedOfficialSpells + customSpells)' "$SPELLS" || { echo "::error::Seletor não combina pacotes instalados e magias próprias"; exit 1; }
+          grep -Fq 'deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Seletor não usa somente pacotes instalados e magias próprias"; exit 1; }
           if grep -Fq 'deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)' "$SPELLS"; then echo "::error::Fallback embutido ainda está conectado ao seletor"; exit 1; fi
           test -s "$GITHUB_WORKSPACE/overlay/integrate-official-spell-packages-v229.py" || { echo "::error::Script de integração de pacotes oficiais ausente"; exit 1; }
           grep -Fq 'integrate-official-spell-packages-v229.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Script de integração de pacotes oficiais não está ligado ao build"; exit 1; }
@@ -2096,11 +2095,11 @@ jobs:
           test -s "$PROJECT_DIR/app/proguard-rules.pro" || { echo "::error::Regras ProGuard para modelos Gson ausentes"; exit 1; }
 
           grep -Fq 'versionCode = 140' "$GRADLE" || {
-            echo "::error::versionCode 138 nao encontrado."
+            echo "::error::versionCode 140 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.39"' "$GRADLE" || {
-            echo "::error::versionName 2.37 nao encontrado."
+            echo "::error::versionName 2.39 nao encontrado."
             exit 1
           }
 
@@ -2254,7 +2253,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.37 concluida."
+          echo "Auditoria EDM2.0 v2.39 concluida."
 
       - name: Preparar assinatura permanente
         env:
