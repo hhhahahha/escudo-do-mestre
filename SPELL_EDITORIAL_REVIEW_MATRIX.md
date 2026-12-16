@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cinquenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 155 títulos com ID candidato localizado (101 ainda sem cotejo editorial) e 184 sem ID local ligado; assim, 285 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 162 títulos com ID candidato localizado (100 ainda sem cotejo editorial) e 177 sem ID local ligado; assim, 277 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -353,4 +353,24 @@ As oito fichas foram cotejadas com o texto oficial nas páginas impressas 118–
 | `55-chama-continua` | Chama Contínua (*Continual Flame*) | 119 | **Revisada.** Custo e consumo do pó de rubi, duração, raios de Luz Plena/Penumbra e propriedades da chama correspondem à fonte nos campos auditados. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
 
 **Regressão:** oito testes novos cobrem as três progressões de dano, o efeito de Contato Extraplanar, Contingência e as quatro fichas sem alterações necessárias.
+
+
+
+
+## Sétima rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas seguintes foram conferidas nas páginas impressas 120–121 do SRD 5.2.1. O total chega a **62 magias distintas revisadas individualmente**.
+
+| ID | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-controlar-agua` | Controlar Água (*Control Water*) | 120 | **Revisada e corrigida.** Classes corrigidas para Clérigo/Druida/Mago; componente ajustado para mistura de água e poeira; completados Inundação, Separar Água, Redirecionar Fluxo e Redemoinho, com todas as medidas, testes e efeitos de veículos. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-controlar-clima` | Controlar o Clima (*Control Weather*) | 120 | **Revisada.** Alcance de 5 milhas (aproximadamente 8 km), exigência de estar ao ar livre, tabela de estágios e intervalo de 1d4 × 10 minutos correspondem à fonte nos campos auditados. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-contramagica` | Contramágica (*Counterspell*) | 120 | **Revisada.** Gatilho de Reação, componentes da magia interrompida, teste de Constituição e não gasto do espaço em falha do alvo correspondem à fonte. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-criar-comida-agua` | Criar Comida e Água (*Create Food and Water*) | 120 | **Revisada.** 45 libras (aproximadamente 20 kg) de comida, 30 galões (aproximadamente 114 litros) de água fresca e deterioração da comida após 24 horas foram conferidos. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-criar-destruir-agua` | Criar ou Destruir Água (*Create or Destroy Water*) | 121 | **Revisada e corrigida.** Componente ajustado para mistura de água e areia; adicionada progressão de 10 galões (aproximadamente 38 litros) ou 5 pés (aproximadamente 1,5 m) de Cubo por nível de espaço acima do 1º. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-criar-mortos-vivos` | Criar Mortos-Vivos (*Create Undead*) | 121 | **Revisada e corrigida.** Especificados cadáveres de Humanoides Médios/Pequenos; adicionadas as regras de comando, comportamento sem ordem e manutenção do controle; corrigidos os tipos de criaturas disponíveis nos espaços de 8º/9º círculos. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-criacao` | Criação (*Creation*) | 121 | **Revisada e corrigida.** Componente alterado para pincel; incluídos limite de Cubo de 5 pés, forma/material já vistos, tabela de duração por material e aumento do Cubo por nível de espaço. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-curar-ferimentos` | Curar Ferimentos (*Cure Wounds*) | 121 | **Revisada e corrigida.** Removida a exclusão de Mortos-Vivos e Constructos; o SRD 2024 determina apenas recuperação de 2d8 + modificador de atributo de conjuração. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+
+**Regressão:** oito testes novos cobrem esta rodada, incluindo a distinção das regras 2024 em Criar Mortos-Vivos, Criação e Curar Ferimentos.
 
