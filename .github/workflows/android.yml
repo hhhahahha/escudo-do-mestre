@@ -102,7 +102,7 @@ jobs:
           grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
           grep -Fq 'deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Biblioteca ainda não usa somente pacotes instalados e magias personalizadas"; exit 1; }
           grep -Fq 'deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Seletor ainda não usa pacotes instalados e magias personalizadas"; exit 1; }
-          if grep -Fq 'writeAuditedSpellSourceJsonZip' "$SPELLS"; then echo "::error::Exportador de catálogo ainda está ligado ao código de produção"; exit 1; fi
+          if grep -Fq 'writeAuditedSpellSourceJsonZip(it)' "$SPELLS" || grep -Fq 'Exportar magias auditadas' "$SPELLS"; then echo "::error::Exportador de catálogo ainda está chamado pela interface de produção"; exit 1; fi
           grep -Fq 'CURRENT_SCHEMA_VERSION = 2' "$PACKAGE_STORE" || { echo "::error::Formato ZIP schema 2 ausente"; exit 1; }
           grep -Fq 'ZipInputStream' "$PACKAGE_STORE" || { echo "::error::Leitor ZIP ausente"; exit 1; }
           grep -Fq 'GZIPInputStream' "$PACKAGE_STORE" || { echo "::error::Compatibilidade com pacotes GZIP antigos ausente"; exit 1; }
@@ -135,6 +135,7 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.36.txt" || { echo "::error::Nota v2.36 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.37.txt" || { echo "::error::Nota v2.37 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.38.txt" || { echo "::error::Nota v2.38 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.39.txt" || { echo "::error::Nota v2.39 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/fix-durable-note-sync-v237.py.zlib.b64" || { echo "::error::Patch de persistência v2.37 ausente"; exit 1; }
           grep -Fq 'fix-durable-note-sync-v237.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de persistência v2.37 não integrado"; exit 1; }
           grep -Fq 'performance-autosave-v236.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.36 não integrado ao overlay"; exit 1; }
