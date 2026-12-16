@@ -1,60 +1,93 @@
 # Matriz de revisão editorial de magias
 
-**Início:** 14 de dezembro de 2026  
-**Escopo:** catálogo oficial de D&D 5e (2014) e D&D 5.5e (2024).  
-**Regra:** uma ficha só recebe status editorial concluído depois de comparação campo a campo com a fonte daquela edição e daquele livro. Aprovação estrutural do JSON não equivale a aprovação editorial.
+**Atualizada:** 16 de dezembro de 2026.  
+**Versão principal:** EDM2.0 v2.39 / versionCode 142.  
+**Trabalho editorial:** EDM2.0 v2.40, branch `audit/editorial-audit-v240`.  
+**Fonte canônica do catálogo:** `overlay/SpellLibrary.kt`.
+
+## Linha de base do catálogo
+
+Leitura direta do arquivo canônico na `main` da v2.39:
+
+| Grupo | Prefixo | Declarações | IDs únicos |
+|---|---|---:|---:|
+| D&D 5e (2014) | `5e-` | 362 | 362 |
+| D&D 5.5e (2024) | `55-` | 375 | 375 |
+| Suplementos | `supp-` | 300 | 300 |
+| **Total** |  | **1.037** | **1.037** |
+
+A contagem confirma unicidade dos IDs no arquivo atual; não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Totais históricos de 1.230 registros não devem ser usados como contagem corrente sem extração reproduzível do head atual.
 
 ## Critérios por ficha
 
-- Identidade: nome PT-BR, nome original, ID estável, edição e fonte bibliográfica.
-- Classificação: círculo, escola e listas de classe.
-- Conjuração: tempo, alcance, componentes e custos/consumo de materiais.
-- Efeito: alvo, área, teste de resistência, jogada de ataque, dano/cura, condições, movimento, duração e concentração.
-- Progressão: efeitos de truques e espaços de círculo superior.
-- Exceções: imunidades, restrições, limites de uso, escolhas e encerramento do efeito.
-- Fidelidade editorial: ausência de resumo que altere regra, omissão de cláusula ou mistura entre reimpressões.
+- **Identidade:** nome PT-BR, nome original, ID estável, edição e fonte bibliográfica.
+- **Classificação:** círculo, escola e listas de classe, antecedente ou restrições especiais.
+- **Conjuração:** tempo, alcance, componentes, custos e consumo de materiais.
+- **Efeito:** alvo, área, jogada de ataque, teste de resistência, dano/cura, condições, movimento, duração e concentração.
+- **Progressão:** escalonamento de truques por nível de personagem e efeitos em espaços superiores.
+- **Exceções:** imunidades, limites de criaturas/objetos, repetição de gatilhos, escolhas e encerramento do efeito.
+- **Fidelidade editorial:** nenhuma cláusula mecânica, errata ou diferença entre publicações pode ser omitida ou inventada.
 
 ## Status
 
-- **Não iniciada:** nenhuma comparação editorial feita.
-- **Em revisão:** fonte consultada; comparação ficha a ficha em andamento.
-- **Ajuste necessário:** divergência encontrada e ainda não corrigida.
-- **Revisada:** todos os campos aplicáveis comparados e aprovados.
-- **Bloqueada:** fonte primária/licenciada indisponível ou texto insuficiente.
+- **Não iniciada:** nenhuma comparação editorial da ficha foi feita.
+- **Em revisão:** fonte identificada; comparação ficha a ficha em andamento.
+- **Ajuste necessário:** divergência confirmada e ainda não corrigida.
+- **Revisada:** todos os campos aplicáveis comparados e aprovados contra a fonte identificada.
+- **Bloqueada:** fonte primária/licenciada indisponível ou evidência insuficiente.
 
-## Rodada 1 — correção confirmada
+Aprovação estrutural, conferência de título/círculo em índice público e comparação com transcrição secundária são evidências úteis, mas não equivalem automaticamente à revisão integral.
 
-| Edição | Grupo de fonte | Ficha | Resultado |
-|---|---|---|---|
-| 5.5e (2024) | SRD 5.2.1 (2024) | Sussurros Dissonantes — `55-sussurros` | Mecânica detalhada adicionada; teste de regressão incluído; aguardando CI |
-
-A referência consultada para esta ficha é a descrição oficial de magias do D&D Beyond Basic Rules 2024. A ficha exige que o conjurador veja o alvo, usa teste de Sabedoria, causa 3d6 de dano psíquico em falha e força movimento com a Reação disponível; em sucesso causa metade do dano e não força movimento. A progressão é +1d6 por nível do espaço acima do 1º.
-
-## Fila de revisão por edição e fonte
+## Estado por edição e grupo de fonte
 
 ### D&D 5.5e (2024)
 
-| Grupo de fonte | Estado | Próximo trabalho |
-|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Revisar todas as fichas, começando pelas que têm campos mecânicos resumidos ou incompletos |
-| Player’s Handbook (2024) | Não iniciada | Comparar as fichas próprias do livro e conferir diferenças em relação ao SRD |
-| Suplementos 2024 e reimpressões | Não iniciada | Revisar individualmente por livro; não deduplicar apenas por nome |
+| Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
+|---|---|---|---|
+| SRD 5.2.1 (2024) | Em revisão | Sussurros Dissonantes recebeu complementação mecânica e teste de regressão; lotes pontuais de círculos altos e outras fichas estão registrados em `SPELL_AUDIT.md`. | Conciliar a lista de IDs revisados e cotejar todas as fichas restantes com o SRD oficial. |
+| Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
+| Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
 ### D&D 5e (2014)
 
-| Grupo de fonte | Estado | Próximo trabalho |
+| Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
+|---|---|---|---|
+| SRD 5.1 (2014) | Revisão parcial | Há correções e verificações pontuais no histórico, mas a matriz não possui uma lista completa de fichas aprovadas. | Inventariar cada ID do SRD e realizar cotejo integral por ficha. |
+| Player’s Handbook (2014) | Revisão parcial | Existem lotes documentados de 7º, 8º e 9º círculos, além de fichas corrigidas e listas de classe. | Consolidar os lotes por ID e revisar todos os círculos restantes. |
+| Suplementos 2014 e reimpressões | Revisão parcial | Auditorias de Tasha, Xanathar, EEPC e outros livros foram iniciadas; o cotejo EEPC/XGE registra 43/43 pares examinados. | Confirmar cada publicação, errata, componente e lista de classe; manter separadas as variantes. |
+
+### Conteúdo parceiro não pertencente às regras centrais de D&D
+
+| Grupo | Estado | Tratamento |
 |---|---|---|
-| SRD 5.1 (2014) | Não iniciada | Revisar todas as fichas e preservar regras 2014 |
-| Player’s Handbook (2014) | Não iniciada | Comparar fichas e listas de classe contra a edição 2014 |
-| Suplementos 2014 e reimpressões | Não iniciada | Revisar individualmente por livro e registrar variantes |
+| D&D: World of Warcraft Gameplay Expansion | Trilha separada; revisão mecânica integral pendente | Manter 69 IDs reconciliados por título/círculo, mas não tratar metadados nem transcrições secundárias como validação integral do livro. |
+| Outros conteúdos parceiros | Revisão parcial | Identificar explicitamente a publicação e o grau de evidência; não misturar regras de parceiros com fontes oficiais de D&D. |
 
-## Registro de divergências
+## Rodada já registrada — Sussurros Dissonantes (2024)
 
-Cada divergência deve registrar: ID da ficha, edição, fonte exata, campo afetado, valor atual, valor confirmado na fonte, correção aplicada, teste de regressão e link/referência consultada. Se duas publicações divergirem, manter registros separados ou atribuições de fonte explícitas; não escolher uma versão silenciosamente.
+| Edição | Fonte | Ficha | Evidência / estado |
+|---|---|---|---|
+| 5.5e (2024) | SRD 5.2.1 | `55-sussurros` | Complementação mecânica e teste de regressão presentes; permanece em revisão até o cotejo integral documentado de todos os campos aplicáveis. |
 
-## Limites desta rodada
+A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
-- A auditoria automática anterior confirmou 1.230 registros e IDs únicos, mas não certifica a fidelidade de cada descrição.
-- Os 69 registros de World of Warcraft seguem em trilha separada e não contam como revisão editorial de D&D.
-- A revisão de suplementos depende de fonte primária ou texto licenciado acessível. Não completar lacunas por inferência.
-- A aprovação para distribuição continua dependendo de análise de licenciamento independente da revisão editorial.
+## Reimpressões EEPC/XGE
+
+O relatório `SPELL_AUDIT.md` registra o cotejo individual de 43 pares EEPC/XGE (43/43), com 86 registros separados. Diferenças corrigidas por errata e divergências nas listas de classe, incluindo Onda de Maré e Redemoinho, foram preservadas.
+
+Este resultado cobre somente esses 43 pares. Não significa que toda a coleção de Xanathar, EEPC ou os demais suplementos esteja integralmente revisada.
+
+## Registro obrigatório de divergências
+
+Cada achado deve conter: ID, edição, livro, referência/página ou URL oficial, campo afetado, valor atual, valor confirmado, errata aplicada, correção proposta, teste de regressão e status. Quando a fonte não estiver disponível, registrar **Bloqueada** e não completar a regra por inferência.
+
+## Próxima rodada — EDM2.0 v2.40
+
+1. Reconciliar esta matriz com todos os lotes existentes em `SPELL_AUDIT.md`, separando revisão integral, correção pontual, metadados públicos e evidência secundária.
+2. Fechar o SRD 5.2.1 (2024), ficha por ficha.
+3. Revisar o SRD 5.1 (2014), ficha por ficha.
+4. Completar a revisão dos PHBs 2024 e 2014, cada um em sua própria lista.
+5. Conferir suplementos já presentes no catálogo por livro, sem acrescentar novos títulos nesta atualização.
+6. Acrescentar assertions de CI para cada correção e para a resolução de classes/progressão.
+
+**Regra de aceite:** nenhum grupo de fonte será marcado como revisado enquanto houver IDs sem status individual ou divergências sem resolução. A v2.40 não declara cobertura total antes de existir evidência por ficha.
