@@ -67,9 +67,26 @@ Aprovação estrutural, conferência de título/círculo em índice público e c
 
 | Edição | Fonte | Ficha | Evidência / estado |
 |---|---|---|---|
-| 5.5e (2024) | SRD 5.2.1 | `55-sussurros` | Complementação mecânica e teste de regressão presentes; permanece em revisão até o cotejo integral documentado de todos os campos aplicáveis. |
+| 5.5e (2024) | SRD 5.2.1 | `55-sussurros` — Sussurros Dissonantes (*Dissonant Whispers*) | **Revisada.** Campos aplicáveis conferidos com D&D Beyond Basic Rules 2024 e SRD 5.2.1 oficial; regra de Reação protegida por assertion de CI. |
 
 A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Sussurros Dissonantes
+
+**ID:** `55-sussurros` · **Estado:** Revisada.
+
+Conferência campo a campo da entrada canônica contra as descrições oficiais do D&D Beyond Basic Rules 2024 e do PDF do SRD 5.2.1:
+
+- Identidade: Dissonant Whispers; nível 1; Encantamento; Bardo.
+- Conjuração: 1 ação; alcance 18 m (60 pés); componente V; duração instantânea.
+- Efeito: uma criatura que o conjurador possa ver faz salvaguarda de Sabedoria; em falha sofre 3d6 psíquico e usa a Reação, se disponível, para se afastar pelo caminho mais seguro; em sucesso sofre metade do dano e não se move.
+- Progressão: +1d6 por nível do espaço acima do 1º.
+- A entrada contém o requisito de visão do alvo e não inclui concentração, área ou ataque, em conformidade com a fonte.
+
+**Proteção de regressão:** `.github/workflows/android.yml` inclui assertion que exige o trecho da movimentação pela Reação disponível. A aprovação de CI da versão principal não substitui esta conferência editorial, mas a assertion protege a regra contra remoção acidental.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers); [SRD 5.2.1 oficial, página 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
 
 ## Reimpressões EEPC/XGE
 
