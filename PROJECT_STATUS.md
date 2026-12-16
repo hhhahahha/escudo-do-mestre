@@ -1,3 +1,22 @@
+# Candidata de estabilidade e persistência — EDM2.0 v2.36
+
+**Base funcional:** branch `recovery/v2.30-stable-base`, EDM2.0 v2.35 / versionCode 136.  
+**Trabalho atual:** branch `feat/performance-autosave-v236`; candidata versionName 2.36 / versionCode 137.
+
+A próxima versão concentra-se em desempenho sem reduzir a fluidez do editor e em minimizar perda de dados:
+
+- O salvamento de notas e marcadores continua fora da thread principal e agora confirma o checkpoint local no executor dedicado.
+- O rascunho de editor ativo é recolhido pelo registro de ciclo de vida em `onStop()`; o app solicita também sincronização de nuvem imediata.
+- A espera da sincronização de notas após a pausa de edição foi reduzida para 700 ms, mantendo o cancelamento/coalescência dos snapshots.
+- Nome e foto do perfil são salvos automaticamente após 650 ms sem edição e sincronizados ao Firestore quando a conta está pronta.
+- O carregamento inicial do perfil compara timestamps local/remoto e preserva alterações locais ainda não enviadas.
+- Gravações de perfil usam o executor de fundo existente; a restauração não faz `commit()` bloqueante na thread principal.
+
+**Estado de validação:** implementação registrada na branch; CI v2.36 ainda precisa concluir. Não há teste físico executado nesta etapa.  
+**Limite de recuperação:** salvar ao sair é best-effort; após desinstalar, somente dados já sincronizados à conta podem ser recuperados. Para perfil sem login, a cópia é local.
+
+---
+
 # Atualização prioritária — revisão editorial por edição e fonte
 
 **PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.
