@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Trinta fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 143 títulos com ID candidato localizado (113 ainda sem cotejo editorial) e 196 sem ID local ligado; assim, 317 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Trinta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 147 títulos com ID candidato localizado (109 ainda sem cotejo editorial) e 192 sem ID local ligado; assim, 301 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -276,3 +276,23 @@ Cada achado deve conter: ID, edição, livro, referência/página ou URL oficial
 **Estado:** Revisada. Nível 1, Encantamento, Bardo/Druida/Patrulheiro, 1 ação, 30 pés (9 m), V/S/M (um bocado de comida) e duração de 24 horas. Uma Besta visível no alcance faz um teste de resistência de Sabedoria; em falha, recebe a condição Enfeitiçado durante a duração. A magia termina se o conjurador ou um aliado causar dano ao alvo. Cada nível de espaço acima do 1º permite escolher uma Besta adicional.
 
 **Fontes primárias:** [SRD 5.2.1 oficial, página 107](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107); [D&D Beyond — SRD 5.2.1](https://www.dndbeyond.com/srd).
+
+
+
+## Quarta rodada — oito magias do SRD 5.2.1 (2024)
+
+As entradas desta rodada foram comparadas com o texto oficial nas páginas impressas 115–116 do SRD 5.2.1. O total chega a **38 fichas distintas revisadas individualmente**. Os aliases da biblioteca são citados juntos, para impedir divergência de regra entre IDs que representam a mesma magia.
+
+| ID(s) | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-enfeiticar-pessoa` | Enfeitiçar Pessoa (*Charm Person*) | 115 | **Revisada e corrigida.** Incluídos o término do efeito quando o conjurador ou aliados causarem dano ao alvo e a atitude Amigável da criatura Enfeitiçada. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-toque-arrepiante` | Toque Necrótico (*Chill Touch*) | 115 | **Revisada e corrigida.** Removido o acréscimo indevido de que a mão espectral permanece agarrada ao alvo. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-orbe-cromatico` | Orbe Cromático (*Chromatic Orb*) | 115 | **Revisada e corrigida.** Detalhados os seis tipos de dano, o salto quando dois ou mais d8 mostram o mesmo resultado, a distância de salto e o número máximo de saltos conforme o espaço usado. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-circulo-da-morte` / `55-circulo-morte` | Círculo da Morte (*Circle of Death*) | 115 | **Revisada.** Alcance de 45 m, componente de pérola negra de pelo menos 500 PO, esfera de 18 m de raio, 8d8 necrótico e progressão de +2d8 foram conferidos sem divergências nos campos auditados. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-clone` | Clone (*Clone*) | 115–116 | **Revisada e corrigida.** A carne tocada ou a polegada cúbica de carne é parte do alvo, não componente material consumido. O diamante é consumido; o recipiente selável é o outro componente material. [Fonte oficial, pp. 115–116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-nuvem-mortifera` / `55-nevoa-mortal` | Névoa Mortal (*Cloudkill*) | 116 | **Revisada e corrigida.** Unificadas as variantes: salvaguarda na criação, quando a esfera se move para o espaço da criatura, quando entra ou termina turno nela; uma salvaguarda por turno; deslocamento de 3 m para longe do conjurador e dispersão por vento forte. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+| `55-leque-colorido` / `55-leque-cromatico` | Leque Cromático (*Color Spray*) | 116 | **Revisada e corrigida.** Removida a reserva de pontos de vida da versão antiga; a regra 2024 usa um teste de Constituição para evitar a condição Cego até o final do próximo turno. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+| `55-comando` | Comando (*Command*) | 116 | **Revisada.** Os cinco comandos, o teste de Sabedoria, o alcance de 18 m e o escalonamento por espaços superiores foram conferidos sem divergências nos campos auditados. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+
+**Regressão:** oito novos testes foram adicionados para as oito magias desta rodada, incluindo a validação das variantes duplicadas de Névoa Mortal e Leque Cromático.
+
