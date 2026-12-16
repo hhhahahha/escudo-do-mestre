@@ -1,12 +1,16 @@
 ## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
 
-## EDM2.0 v2.39 — bibliotecas por fonte (em desenvolvimento)
+## EDM2.0 v2.39 — bibliotecas por fonte (concluída em 16 de dezembro de 2026)
 
-- Abandona a transformação da biblioteca em pacotes compactados.
-- Mantém os catálogos 5e e 5.5e incorporados ao aplicativo.
-- Introduz controles independentes para ativar/desativar cada livro e suplemento.
-- Preserva magias personalizadas e reimpressões com mais de uma fonte.
-- Baseada na restauração funcional v2.38; CI final e teste em dispositivo pendentes.
+- Abandona a distribuição da biblioteca em pacotes compactados; os catálogos 5e (2014) e 5.5e (2024) permanecem incorporados ao aplicativo.
+- Adiciona controles independentes para ativar/desativar cada livro e suplemento em Configurações.
+- Salva preferências localmente e separadamente por edição; aplica a seleção à Biblioteca e ao seletor de magias das notas.
+- Preserva magias personalizadas e reimpressões enquanto pelo menos uma de suas fontes permanece ativa.
+- Remove o gerenciador GZIP, o exportador ZIP e a infraestrutura de publicação/geração de pacotes.
+- Preserva a base funcional 2.38: persistência local/nuvem, autosave das caixinhas, correções de capa/editor e R8/minificação desativado.
+- Versão principal: versionName 2.39 / versionCode 142.
+- CI #1993 aprovada no commit ac879a14e2f9d06a369ee84facb4155355470a4f: testes, auditoria do overlay, compilação Android, assinatura, verificação do APK e upload dos artefatos.
+- Teste em Android físico confirmado pelo responsável do projeto; atualização aprovada para a main.
 
 
 - Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
