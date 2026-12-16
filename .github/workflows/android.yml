@@ -103,8 +103,8 @@ jobs:
           grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
           grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
-          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.35.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
-          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.35' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
+          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.36.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
+          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.36' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
@@ -117,6 +117,19 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.35.txt" || { echo "::error::Nota v2.35 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-cover-delete-stability-v234.py" || { echo "::error::Patch de estabilidade ausente"; exit 1; }
           grep -Fq 'fix-note-cover-delete-stability-v234.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de estabilidade não integrado ao overlay"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/performance-autosave-v236.py.zlib.b64" || { echo "::error::Patch de desempenho/autosave v2.36 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.36.txt" || { echo "::error::Nota v2.36 ausente"; exit 1; }
+          grep -Fq 'performance-autosave-v236.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.36 não integrado ao overlay"; exit 1; }
+          grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
+          grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
+          grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
+          grep -Fq 'fun flushBeforeBackground()' "$MAIN" || { echo "::error::Checkpoint local antes de segundo plano ausente"; exit 1; }
+          grep -Fq 'scheduleCloudSnapshot(uid, immediate = true)' "$MAIN" || { echo "::error::Sincronização imediata ao sair ausente"; exit 1; }
+          grep -Fq 'delay(700)' "$MAIN" || { echo "::error::Debounce de nuvem v2.36 ausente"; exit 1; }
+          grep -Fq 'fun saveProfileLocally(' "$MAIN" || { echo "::error::Salvamento local de perfil ausente"; exit 1; }
+          grep -Fq 'fun syncProfileToCloud(' "$MAIN" || { echo "::error::Sincronização do perfil ausente"; exit 1; }
+          grep -Fq 'Perfil salvo automaticamente na nuvem.' "$MAIN" || { echo "::error::Retorno da sincronização automática do perfil ausente"; exit 1; }
+          grep -Fq 'profilePrefs.getLong("updated_at", 0L)' "$MAIN" || { echo "::error::Conflito entre cópia local e cópia da nuvem não é verificado"; exit 1; }
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
           grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
@@ -2219,7 +2232,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.35 concluida."
+          echo "Auditoria EDM2.0 v2.36 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2274,18 +2287,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.35.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.36.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.35
+          name: EDM2.0-APK-v2.36
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.35
-          path: EDM2.0-PROJETO-FONTE-v2.35.zip
+          name: EDM2.0-PROJETO-FONTE-v2.36
+          path: EDM2.0-PROJETO-FONTE-v2.36.zip
           if-no-files-found: error
