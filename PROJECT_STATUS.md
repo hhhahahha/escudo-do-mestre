@@ -17,6 +17,16 @@
 
 A 2.40 não deve alterar interface, downloads, compactação, sincronização, armazenamento ou arquitetura do APK. Não adicionar novos livros nesta entrega. Correções de catálogo só entram com evidência documentada e teste de regressão.
 
+### Ponto de controle atual — inventário SRD 5.2.1 (16 de dezembro de 2026)
+
+- Inventário-mestre criado em `SRD_5_2_1_INVENTORY.md`, com as **339 magias** do SRD 5.2.1 e distribuição por círculo.
+- **22 fichas revisadas individualmente**: 14 do lote anterior e 8 da segunda rodada. **317 fichas continuam pendentes** de mapeamento de ID e cotejo integral; o grupo SRD 5.2.1 ainda não está concluído.
+- Correções adicionais nesta rodada: Augúrio, Banimento, Barreira de Lâminas, Bênção, Bom Fruto e Bordão Místico. Aura da Vida e Pele de Árvore conferidas sem ajustes.
+- Sete testes de regressão acrescentados em `tools/tests/test_v240_spell_editorial_review.py`.
+- Arquivos de catálogo, matriz e testes alterados exclusivamente na branch `audit/editorial-audit-v240`. Nenhuma alteração na `main`, interface, arquitetura, armazenamento ou funções do APK.
+- **Validação pendente:** CI do novo head após as alterações e teste manual do APK em dispositivo. A aprovação de CI do commit anterior não valida este novo commit.
+- PR #59 continua em draft. Não integrar nem publicar v2.40 até concluir as 339 revisões, as etapas 2014/PHB/suplementos e o teste do dispositivo.
+
 ### Linha de base editorial verificada
 
 A leitura direta de `overlay/SpellLibrary.kt` na versão principal encontrou **1.054 declarações e 1.052 IDs únicos**: 369 declarações/368 IDs únicos `5e-`, 385/384 `55-` e 300/300 `supp-`. A extração inicial deixou de contar 17 declarações feitas com argumentos nomeados/`wish(...)`; a comparação robusta com as branches históricas encontrou os mesmos 1.052 IDs únicos. Duas IDs repetem declaração: `5e-flecha-acida` e `55-inverter-gravidade`, sob consolidação por identidade no carregador. O total histórico de 1.230 não é reproduzível e é tratado como divergência de contagem/documentação, não como prova de perda.
