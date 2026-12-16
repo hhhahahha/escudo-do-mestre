@@ -1,3 +1,24 @@
+# EDM2.0 v2.36 — desempenho e salvamento automático reforçado
+
+**Branch:** `feat/performance-autosave-v236`, baseada em `recovery/v2.30-stable-base` (v2.35 funcional).  
+**Objetivo:** reduzir a janela de perda de alterações locais/nuvem e salvar o perfil automaticamente sem trabalho pesado na thread principal.
+
+- [x] Manter debounce de edição para não gravar a cada tecla.
+- [x] Confirmar gravações locais de notas/marcadores no executor de fundo dedicado.
+- [x] Registrar o rascunho ativo do editor no ciclo de vida e recolhê-lo em `Activity.onStop()`.
+- [x] Forçar checkpoint local e solicitar sincronização imediata das notas ao entrar em segundo plano.
+- [x] Reduzir o debounce de sincronização da nuvem para 700 ms, mantendo coalescência e execução fora da thread principal.
+- [x] Salvar automaticamente alterações do perfil após 650 ms de pausa, primeiro no aparelho e depois no Firestore quando autenticado.
+- [x] Comparar `updated_at` local com `updatedAt` remoto para não substituir um perfil local mais recente por uma cópia antiga.
+- [x] Manter rascunhos feitos enquanto a leitura inicial da conta está pendente.
+- [ ] Concluir CI v2.36: auditoria estrutural, compilação Gradle, APK assinado, verificação da assinatura e artefatos.
+- [ ] Testar em Android físico: editar uma nota e fechar imediatamente, reabrir, testar offline/online, editar nome/foto do perfil e reinstalar após confirmar sincronização.
+- [ ] Verificar por Logcat o uso de memória e fluidez em sessões longas.
+
+**Limites:** `onStop()` é uma última tentativa, não uma garantia contra encerramento forçado, falta súbita de energia ou desinstalação imediata. A cópia recuperável após reinstalação depende da sincronização na conta ter concluído; perfil sem login permanece somente no aparelho. A CI não substitui o teste em dispositivo real.
+
+---
+
 # Continuidade — revisão editorial por edição e fonte
 
 **PR:** #50 — branch `feat/audit-export-catalogs-v231`.  
