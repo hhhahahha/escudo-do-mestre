@@ -10133,7 +10133,10 @@ fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibraryS
         Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
     }.getOrNull().orEmpty().filter { it.custom }
 
-    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
+    // Recognition and collection must use only installed source packages.
+    // Keeping baseSpellCatalog reachable here would retain every book in the APK.
+    val installedOfficialSpells = OfficialSpellPackageStore.load(context, edition).orEmpty()
+    return deduplicateSpellEntries(installedOfficialSpells + customSpells)
         .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
 }
 

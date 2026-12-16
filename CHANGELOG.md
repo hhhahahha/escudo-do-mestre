@@ -1,3 +1,14 @@
+## EDM2.0 v2.39 — bibliotecas opcionais em ZIP (16 de dezembro de 2026)
+
+- Preserva a base consolidada da v2.38, incluindo estabilidade de capa/editor, autosave e reconciliação local/nuvem.
+- Remove o catálogo embutido do caminho de runtime: a biblioteca e o seletor passam a usar somente pacotes oficiais instalados e magias personalizadas locais.
+- Adota pacotes ZIP schema 2, com um único `catalog.json`; mantém a leitura de pacotes GZIP schema 1 para compatibilidade com instalações existentes.
+- Mantém pacotes independentes por edição e fonte, validação HTTPS/SHA-256, instalação atômica, cache e remoção individual sem apagar magias personalizadas.
+- Habilita R8 e adiciona uma verificação do APK para impedir que o catálogo estático continue no DEX.
+- Acrescenta ferramentas de migração do SRD 5.2.1 e testes automatizados. A publicação dos arquivos ZIP e a validação em aparelho ainda dependem da CI e da revisão final.
+
+---
+
 ## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
 
 - Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
