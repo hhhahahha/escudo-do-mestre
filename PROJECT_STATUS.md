@@ -1,3 +1,16 @@
+# Candidata de recuperação de dados — EDM2.0 v2.37
+
+**Base:** candidata v2.36, branch `feat/performance-autosave-v236`.  
+**Trabalho atual:** `fix/durable-note-sync-v237`, versionName 2.37 / versionCode 138.
+
+A v2.36 ainda permitia que a carga do Firestore substituísse toda a lista local, apagando da memória alterações que não tinham sido sincronizadas. A v2.37 troca a substituição por mesclagem, preserva fichas locais ausentes na nuvem e resolve conflitos com timestamps por ficha. Registros antigos sem timestamp mantêm prioridade local quando o conteúdo diverge.
+
+As caixinhas têm autosave mais curto e salvamento explícito ao fechar/concluir. O checkpoint de saída aguarda até 1,5 segundo por uma gravação local confirmada no executor em segundo plano.
+
+**Estado:** patch integrado ao overlay e assertions adicionadas à CI. Compilação/assinatura e teste físico ainda pendentes. Dados que já foram apagados do aparelho e nunca chegaram à nuvem não podem ser reconstruídos pela aplicação.
+
+---
+
 # Candidata de estabilidade e persistência — EDM2.0 v2.36
 
 **Base funcional:** branch `recovery/v2.30-stable-base`, EDM2.0 v2.35 / versionCode 136.  
