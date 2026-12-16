@@ -296,3 +296,21 @@ As entradas desta rodada foram comparadas com o texto oficial nas páginas impre
 
 **Regressão:** oito novos testes foram adicionados para as oito magias desta rodada, incluindo a validação das variantes duplicadas de Névoa Mortal e Leque Cromático.
 
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Mensageiro Animal
+
+**ID:** `55-mensageiro-animal` · **Nome original:** *Animal Messenger* · **Estado:** Revisada.
+
+Conferência individual da ficha canônica com a descrição oficial de *Animal Messenger* nas Basic Rules 2024 e no SRD 5.2.1:
+
+- Identidade e classificação: 2º círculo, Encantamento; Bardo, Druida e Patrulheiro.
+- Conjuração: 1 ação ou Ritual; alcance 9 m (30 pés); V, S, M (uma porção de alimento); duração de 24 horas.
+- Alvo e salvaguarda: Besta Miúda que o conjurador possa ver; teste de Carisma. Se o ND da Besta não for 0, ela obtém sucesso automaticamente.
+- Mensagem: local que o conjurador já tenha visitado, destinatário descrito genericamente e mensagem de até 25 palavras.
+- Viagem e entrega: cerca de 40 km por 24 horas, ou 80 km se a Besta puder voar; ao chegar, entrega a mensagem imitando a comunicação do conjurador. Se não alcançar o destino antes do fim da magia, a mensagem se perde e a Besta retorna ao local da conjuração.
+- Progressão: duração aumenta em 48 horas por nível do espaço acima do 2º.
+
+**Resultado:** os valores e cláusulas registrados na ficha correspondem à descrição oficial. As conversões de 25/50 milhas para aproximadamente 40/80 km são arredondamentos métricos coerentes, não divergências mecânicas. Nenhuma alteração no código foi necessária.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Spell Descriptions, Animal Messenger](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#AnimalMessenger); [SRD 5.2.1 oficial, Spell Descriptions](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109).
