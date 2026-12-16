@@ -1,3 +1,14 @@
+## EDM2.0 v2.38 — consolidação e estabilidade (15 de dezembro de 2026)
+
+- Reúne numa única linha destinada à `main` a base de recuperação já validada pela v2.37 e os trabalhos acumulados de catálogo/pacotes, auditoria, desempenho, capa e persistência.
+- Preserva as proteções de sincronização local/nuvem e o salvamento explícito das caixinhas da v2.37.
+- Confirma por CI que o patch de exclusão da capa e estabilidade do editor está presente e conectado ao processo de build.
+- Acrescenta assertions para os marcadores de exclusão intencional da capa, cancelamento de snapshots e limites/liberação de memória.
+- Atualiza o APK candidato para versionName 2.38 / versionCode 139.
+- A compilação e assinatura automatizadas não substituem o teste prolongado em aparelho Android físico.
+
+---
+
 # Histórico de versões documentado
 
 ## EDM2.0 v2.37 — recuperação local/nuvem e salvamento das caixinhas (15 de dezembro de 2026)
