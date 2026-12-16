@@ -2073,12 +2073,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 136' "$GRADLE" || {
-            echo "::error::versionCode 136 nao encontrado."
+          grep -Fq 'versionCode = 137' "$GRADLE" || {
+            echo "::error::versionCode 137 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.35"' "$GRADLE" || {
-            echo "::error::versionName 2.35 nao encontrado."
+          grep -Fq 'versionName = "2.36"' "$GRADLE" || {
+            echo "::error::versionName 2.36 nao encontrado."
             exit 1
           }
 
