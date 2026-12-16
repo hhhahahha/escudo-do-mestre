@@ -3,16 +3,18 @@
 **Fonte normativa:** [System Reference Document 5.2.1 (CC-BY-4.0), seção Spell Descriptions, pp. 107–175](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107).  
 **Data do inventário:** 16 de dezembro de 2026.  
 **Branch de trabalho:** `audit/editorial-audit-v240` · **PR:** [#59](https://github.com/hhhahahha/escudo-do-mestre/pull/59).  
-**Escopo:** inventariar as 339 magias do SRD 5.2.1 e cotejar a ficha correspondente do aplicativo. Esta lista é o índice de cobertura, não uma declaração de que as 339 fichas já foram auditadas.
+**Escopo:** índice completo das 339 magias do SRD 5.2.1 e controle da revisão ficha por ficha. A inclusão na lista não declara auditoria concluída.
 
 ## Resumo
 
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas já revisadas individualmente | **22** |
-| Fichas restantes | **317** |
-| Círculos cobertos | Truques ao 9º |
+| Fichas revisadas individualmente | **22** |
+| Fichas restantes para revisão integral | **317** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **139** |
+| Títulos ainda sem ID local ligado na matriz | **200** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **117** |
 
 ### Distribuição por círculo
 
@@ -31,369 +33,369 @@
 
 ## Regra de mapeamento
 
-O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova que a magia pertença ao SRD**. Há registros 2024 que pertencem somente ao *Player’s Handbook* e a outras fontes. O ID abaixo só é preenchido quando o vínculo com a entrada do SRD foi conferido; aliases e IDs duplicados precisam ser normalizados por título original e publicação antes de qualquer contagem de cobertura.
+O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozinho, que a magia pertença ao SRD**. Há registros 2024 exclusivos do *Player’s Handbook* e de outras fontes. Os IDs candidatos foram extraídos das declarações de identidade do catálogo e comparados pelo título original em inglês. Quando há mais de um ID para o mesmo título, todos aparecem para reconciliação de alias; não escolhi arbitrariamente um ID canônico.
 
-“Pendente de mapeamento” significa que a identidade inglesa da entrada oficial está listada, mas o ID canônico no Kotlin ainda não foi vinculado nesta matriz. “Revisada” significa cotejo individual dos campos aplicáveis com a fonte oficial, incluindo correções e testes quando necessários.
+“Revisada” significa cotejo individual dos campos aplicáveis com a fonte oficial, incluindo correções e testes quando necessários. “ID candidato mapeado; cotejo pendente” significa que o título original aponta para um ou mais IDs, mas a ficha ainda não foi revista campo a campo. “Pendente de mapeamento” significa que a matriz ainda não vinculou um ID do app àquela entrada oficial.
 
 ## Lista completa das 339 magias
 
-| Nome original no SRD | Círculo | Escola | Classes no SRD | ID no aplicativo | Estado |
+| Nome original no SRD | Círculo | Escola | Classes no SRD | ID(s) candidato(s) no app | Estado |
 |---|---:|---|---|---|---|
 | Acid Arrow | 2º círculo | Evocação | Mago | `55-flecha-acida` | Revisada |
-| Acid Splash | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Acid Splash | Truque | Evocação | Feiticeiro, Mago | `55-bolha-acida`, `55-respingos-acidos` | ID candidato mapeado; cotejo pendente |
 | Aid | 2º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-auxilio` | Revisada |
 | Alarm | 1º círculo | Abjuração | Patrulheiro, Mago | `55-alarme` | Revisada |
 | Alter Self | 2º círculo | Transmutação | Feiticeiro, Mago | `55-alterar-se` | Revisada |
 | Animal Friendship | 1º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-amizade-animal` | Revisada |
-| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Antimagic Field | 8º círculo | Abjuração | Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Antipathy/Sympathy | 8º círculo | Encantamento | Bardo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Antilife Shell | 5º círculo | Abjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Arcane Eye | 4º círculo | Adivinhação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Arcane Hand | 5º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Arcane Lock | 2º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Arcane Sword | 7º círculo | Evocação | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Arcanist’s Magic Aura | 2º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Astral Projection | 9º círculo | Necromancia | Clérigo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | ID candidato mapeado; cotejo pendente |
+| Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | ID candidato mapeado; cotejo pendente |
+| Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-animar-objetos` | ID candidato mapeado; cotejo pendente |
+| Antimagic Field | 8º círculo | Abjuração | Clérigo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Antipathy/Sympathy | 8º círculo | Encantamento | Bardo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Antilife Shell | 5º círculo | Abjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Arcane Eye | 4º círculo | Adivinhação | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Arcane Hand | 5º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Arcane Lock | 2º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Arcane Sword | 7º círculo | Evocação | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Arcanist’s Magic Aura | 2º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Astral Projection | 9º círculo | Necromancia | Clérigo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Augury | 2º círculo | Adivinhação | Clérigo, Druida, Mago | `55-augurio` | Revisada |
 | Aura of Life | 4º círculo | Abjuração | Clérigo, Paladino | `55-aura-da-vida` | Revisada |
-| Awaken | 5º círculo | Transmutação | Bardo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Bane | 1º círculo | Encantamento | Bardo, Clérigo, Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Awaken | 5º círculo | Transmutação | Bardo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Bane | 1º círculo | Encantamento | Bardo, Clérigo, Bruxo | `55-desventura`, `55-perdicao` | ID candidato mapeado; cotejo pendente |
 | Banishment | 4º círculo | Abjuração | Clérigo, Paladino, Feiticeiro, Bruxo, Mago | `55-banimento` | Revisada |
 | Barkskin | 2º círculo | Transmutação | Druida, Patrulheiro | `55-casca-arvore` | Revisada |
-| Beacon of Hope | 3º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Black Tentacles | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | ID candidato mapeado; cotejo pendente |
+| Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | `55-embotamento`, `55-enfraquecer-intelecto` | ID candidato mapeado; cotejo pendente |
+| Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-maldicao` | ID candidato mapeado; cotejo pendente |
+| Black Tentacles | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Blade Barrier | 6º círculo | Evocação | Clérigo | `55-barreira-laminas` | Revisada |
 | Bless | 1º círculo | Encantamento | Clérigo, Paladino | `55-bencao` | Revisada |
-| Blight | 4º círculo | Necromancia | Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Blindness/Deafness | 2º círculo | Transmutação | Bardo, Clérigo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Blink | 3º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Blur | 2º círculo | Ilusão | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Burning Hands | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Call Lightning | 3º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Blight | 4º círculo | Necromancia | Druida, Feiticeiro, Bruxo, Mago | `55-malogro`, `55-murchar` | ID candidato mapeado; cotejo pendente |
+| Blindness/Deafness | 2º círculo | Transmutação | Bardo, Clérigo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Blink | 3º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Blur | 2º círculo | Ilusão | Feiticeiro, Mago | `55-desfoque`, `55-nublar` | ID candidato mapeado; cotejo pendente |
+| Burning Hands | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Call Lightning | 3º círculo | Conjuração | Druida | `55-convocar-relampagos`, `55-invocar-relampago` | ID candidato mapeado; cotejo pendente |
 | Calm Emotions | 2º círculo | Encantamento | Bardo, Clérigo | `55-acalmar-emocoes` | Revisada |
 | Chain Lightning | 6º círculo | Evocação | Feiticeiro, Mago | `55-relampago-encadeado` | Revisada |
 | Charm Monster | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | `55-enfeiticar-monstro` | Revisada |
-| Charm Person | 1º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Chill Touch | Truque | Necromancia | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Chromatic Orb | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Circle of Death | 6º círculo | Necromancia | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Charm Person | 1º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Chill Touch | Truque | Necromancia | Feiticeiro, Bruxo, Mago | `55-toque-arrepiante` | ID candidato mapeado; cotejo pendente |
+| Chromatic Orb | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Circle of Death | 6º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-circulo-da-morte`, `55-circulo-morte` | ID candidato mapeado; cotejo pendente |
 | Clairvoyance | 3º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Mago | `55-clarividencia` | Revisada |
-| Clone | 8º círculo | Necromancia | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Cloudkill | 5º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Color Spray | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Command | 1º círculo | Encantamento | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Commune | 5º círculo | Adivinhação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Commune with Nature | 5º círculo | Adivinhação | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Comprehend Languages | 1º círculo | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Compulsion | 4º círculo | Encantamento | Bardo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Cone of Cold | 5º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Confusion | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Animals | 3º círculo | Conjuração | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Celestial | 7º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Elemental | 5º círculo | Conjuração | Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Fey | 6º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Minor Elementals | 4º círculo | Conjuração | Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Conjure Woodland Beings | 4º círculo | Conjuração | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Contact Other Plane | 5º círculo | Adivinhação | Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Contagion | 5º círculo | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Contingency | 6º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Continual Flame | 2º círculo | Evocação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Control Water | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Control Weather | 8º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Counterspell | 3º círculo | Abjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Create Food and Water | 3º círculo | Conjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Create or Destroy Water | 1º círculo | Transmutação | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Create Undead | 6º círculo | Necromancia | Clérigo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Creation | 5º círculo | Ilusão | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Clone | 8º círculo | Necromancia | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Cloudkill | 5º círculo | Conjuração | Feiticeiro, Mago | `55-nevoa-mortal`, `55-nuvem-mortifera` | ID candidato mapeado; cotejo pendente |
+| Color Spray | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-leque-colorido`, `55-leque-cromatico` | ID candidato mapeado; cotejo pendente |
+| Command | 1º círculo | Encantamento | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Commune | 5º círculo | Adivinhação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Commune with Nature | 5º círculo | Adivinhação | Druida, Patrulheiro | `55-comunhao-com-natureza`, `55-comunhao-natureza` | ID candidato mapeado; cotejo pendente |
+| Comprehend Languages | 1º círculo | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Compulsion | 4º círculo | Encantamento | Bardo | Pendente de mapeamento | Pendente de mapeamento |
+| Cone of Cold | 5º círculo | Evocação | Druida, Feiticeiro, Mago | `55-cone-frio` | ID candidato mapeado; cotejo pendente |
+| Confusion | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Conjure Animals | 3º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-animais` | ID candidato mapeado; cotejo pendente |
+| Conjure Celestial | 7º círculo | Conjuração | Clérigo | `55-conjurar-celestial` | ID candidato mapeado; cotejo pendente |
+| Conjure Elemental | 5º círculo | Conjuração | Druida, Mago | `55-conjurar-elemental` | ID candidato mapeado; cotejo pendente |
+| Conjure Fey | 6º círculo | Conjuração | Druida | `55-conjurar-fada`, `55-conjurar-feerico` | ID candidato mapeado; cotejo pendente |
+| Conjure Minor Elementals | 4º círculo | Conjuração | Druida, Mago | `55-conjurar-elementais-menores` | ID candidato mapeado; cotejo pendente |
+| Conjure Woodland Beings | 4º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-seres-floresta` | ID candidato mapeado; cotejo pendente |
+| Contact Other Plane | 5º círculo | Adivinhação | Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Contagion | 5º círculo | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Contingency | 6º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Continual Flame | 2º círculo | Evocação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Control Water | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Control Weather | 8º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Counterspell | 3º círculo | Abjuração | Feiticeiro, Bruxo, Mago | `55-contramagica` | ID candidato mapeado; cotejo pendente |
+| Create Food and Water | 3º círculo | Conjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Create or Destroy Water | 1º círculo | Transmutação | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Create Undead | 6º círculo | Necromancia | Clérigo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Creation | 5º círculo | Ilusão | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | ID candidato mapeado; cotejo pendente |
+| Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | ID candidato mapeado; cotejo pendente |
+| Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | ID candidato mapeado; cotejo pendente |
+| Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | ID candidato mapeado; cotejo pendente |
+| Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | ID candidato mapeado; cotejo pendente |
+| Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | ID candidato mapeado; cotejo pendente |
+| Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dissonant Whispers | 1º círculo | Encantamento | Bardo | `55-sussurros` | Revisada |
-| Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Divine Favor | 1º círculo | Transmutação | Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Divine Smite | 1º círculo | Evocação | Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Divine Word | 7º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dominate Beast | 4º círculo | Encantamento | Druida, Patrulheiro, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dominate Monster | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dominate Person | 5º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Druidcraft | Truque | Transmutação | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Eldritch Blast | Truque | Evocação | Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Faerie Fire | 1º círculo | Evocação | Bardo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| False Life | 1º círculo | Necromancia | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Feather Fall | 1º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Find Familiar | 1º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Find Steed | 2º círculo | Conjuração | Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Find Traps | 2º círculo | Adivinhação | Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Finger of Death | 7º círculo | Necromancia | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fireball | 3º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Find the Path | 6º círculo | Adivinhação | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fire Bolt | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fire Shield | 4º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fire Storm | 7º círculo | Evocação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Flame Blade | 2º círculo | Evocação | Druida, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Flame Strike | 5º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Flaming Sphere | 2º círculo | Conjuração | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Flesh to Stone | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Floating Disk | 1º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fly | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Forbiddance | 6º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Forcecage | 7º círculo | Evocação | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Freedom of Movement | 4º círculo | Abjuração | Bardo, Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Freezing Sphere | 6º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Gate | 9º círculo | Conjuração | Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Geas | 5º círculo | Encantamento | Bardo, Clérigo, Druida, Paladino, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Gentle Repose | 2º círculo | Necromancia | Clérigo, Paladino, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Giant Insect | 4º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Glibness | 8º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Globe of Invulnerability | 6º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Glyph of Warding | 3º círculo | Abjuração | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Divine Favor | 1º círculo | Transmutação | Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Divine Smite | 1º círculo | Evocação | Paladino | `55-golpe-divino` | ID candidato mapeado; cotejo pendente |
+| Divine Word | 7º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Dominate Beast | 4º círculo | Encantamento | Druida, Patrulheiro, Feiticeiro | `55-dominar-besta` | ID candidato mapeado; cotejo pendente |
+| Dominate Monster | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dominate Person | 5º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | `55-sopro` | ID candidato mapeado; cotejo pendente |
+| Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | ID candidato mapeado; cotejo pendente |
+| Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Eldritch Blast | Truque | Evocação | Bruxo | Pendente de mapeamento | Pendente de mapeamento |
+| Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | ID candidato mapeado; cotejo pendente |
+| Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | ID candidato mapeado; cotejo pendente |
+| Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | ID candidato mapeado; cotejo pendente |
+| Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
+| Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | ID candidato mapeado; cotejo pendente |
+| Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | ID candidato mapeado; cotejo pendente |
+| Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | ID candidato mapeado; cotejo pendente |
+| Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | ID candidato mapeado; cotejo pendente |
+| Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| False Life | 1º círculo | Necromancia | Feiticeiro, Mago | `55-vida-falsa` | ID candidato mapeado; cotejo pendente |
+| Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-medo` | ID candidato mapeado; cotejo pendente |
+| Feather Fall | 1º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-queda-suave` | ID candidato mapeado; cotejo pendente |
+| Find Familiar | 1º círculo | Conjuração | Mago | `55-encontrar-familiar` | ID candidato mapeado; cotejo pendente |
+| Find Steed | 2º círculo | Conjuração | Paladino | `55-encontrar-montaria` | ID candidato mapeado; cotejo pendente |
+| Find Traps | 2º círculo | Adivinhação | Clérigo, Druida, Patrulheiro | `55-detectar-armadilhas` | ID candidato mapeado; cotejo pendente |
+| Finger of Death | 7º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-dedo-da-morte`, `55-dedo-morte` | ID candidato mapeado; cotejo pendente |
+| Fireball | 3º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Find the Path | 6º círculo | Adivinhação | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Fire Bolt | Truque | Evocação | Feiticeiro, Mago | `55-raio-de-fogo` | ID candidato mapeado; cotejo pendente |
+| Fire Shield | 4º círculo | Evocação | Druida, Feiticeiro, Mago | `55-escudo-de-fogo`, `55-escudo-fogo` | ID candidato mapeado; cotejo pendente |
+| Fire Storm | 7º círculo | Evocação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Flame Blade | 2º círculo | Evocação | Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Flame Strike | 5º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Flaming Sphere | 2º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-esfera-flamejante` | ID candidato mapeado; cotejo pendente |
+| Flesh to Stone | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | `55-transformar-em-pedra` | ID candidato mapeado; cotejo pendente |
+| Floating Disk | 1º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Fly | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | `55-nevoa` | ID candidato mapeado; cotejo pendente |
+| Forbiddance | 6º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Forcecage | 7º círculo | Evocação | Bardo, Bruxo, Mago | `55-gaiola-de-forca`, `55-jaula-forca` | ID candidato mapeado; cotejo pendente |
+| Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | `55-previsao`, `55-sexto-sentido` | ID candidato mapeado; cotejo pendente |
+| Freedom of Movement | 4º círculo | Abjuração | Bardo, Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Freezing Sphere | 6º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-forma-gasosa` | ID candidato mapeado; cotejo pendente |
+| Gate | 9º círculo | Conjuração | Clérigo, Feiticeiro, Bruxo, Mago | `55-portal`, `55-portao` | ID candidato mapeado; cotejo pendente |
+| Geas | 5º círculo | Encantamento | Bardo, Clérigo, Druida, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Gentle Repose | 2º círculo | Necromancia | Clérigo, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Giant Insect | 4º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Glibness | 8º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
+| Globe of Invulnerability | 6º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Glyph of Warding | 3º círculo | Abjuração | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Goodberry | 1º círculo | Conjuração | Druida, Patrulheiro | `55-bom-fruto` | Revisada |
-| Grease | 1º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Greater Invisibility | 4º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Greater Restoration | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Guardian of Faith | 4º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Guards and Wards | 6º círculo | Abjuração | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Guidance | Truque | Adivinhação | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Guiding Bolt | 1º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Gust of Wind | 2º círculo | Evocação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hallow | 5º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hallucinatory Terrain | 4º círculo | Ilusão | Bardo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Harm | 6º círculo | Necromancia | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Haste | 3º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Heal | 6º círculo | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Healing Word | 1º círculo | Abjuração | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Heat Metal | 2º círculo | Transmutação | Bardo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hellish Rebuke | 1º círculo | Evocação | Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Heroes’ Feast | 6º círculo | Conjuração | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Heroism | 1º círculo | Encantamento | Bardo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hex | 1º círculo | Encantamento | Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hideous Laughter | 1º círculo | Encantamento | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hold Monster | 5º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hold Person | 2º círculo | Encantamento | Bardo, Clérigo, Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Holy Aura | 8º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hunter’s Mark | 1º círculo | Adivinhação | Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Hypnotic Pattern | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ice Knife | 1º círculo | Conjuração | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ice Storm | 4º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Identify | 1º círculo | Adivinhação | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Illusory Script | 1º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Imprisonment | 9º círculo | Abjuração | Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Incendiary Cloud | 8º círculo | Conjuração | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Inflict Wounds | 1º círculo | Necromancia | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Insect Plague | 5º círculo | Conjuração | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Instant Summons | 6º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Irresistible Dance | 6º círculo | Encantamento | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Invisibility | 2º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Jump | 1º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Knock | 2º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Legend Lore | 5º círculo | Adivinhação | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Lesser Restoration | 2º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Levitate | 2º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Light | Truque | Evocação | Bardo, Clérigo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Lightning Bolt | 3º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Locate Animals or Plants | 2º círculo | Adivinhação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Locate Creature | 4º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Locate Object | 2º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Longstrider | 1º círculo | Transmutação | Bardo, Druida, Patrulheiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mage Armor | 1º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mage Hand | Truque | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magic Circle | 3º círculo | Abjuração | Clérigo, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magic Jar | 6º círculo | Necromancia | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magic Missile | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magic Mouth | 2º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magic Weapon | 2º círculo | Transmutação | Paladino, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Magnificent Mansion | 7º círculo | Conjuração | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Major Image | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mass Cure Wounds | 5º círculo | Abjuração | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mass Heal | 9º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mass Healing Word | 3º círculo | Abjuração | Bardo, Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mass Suggestion | 6º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Maze | 8º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Grease | 1º círculo | Conjuração | Feiticeiro, Mago | `55-gordura` | ID candidato mapeado; cotejo pendente |
+| Greater Invisibility | 4º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Greater Restoration | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Guardian of Faith | 4º círculo | Conjuração | Clérigo | `55-guardiao-fe` | ID candidato mapeado; cotejo pendente |
+| Guards and Wards | 6º círculo | Abjuração | Bardo, Mago | `55-guardioes-protecao` | ID candidato mapeado; cotejo pendente |
+| Guidance | Truque | Adivinhação | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Guiding Bolt | 1º círculo | Evocação | Clérigo | `55-raio-guia`, `55-raio-guiador` | ID candidato mapeado; cotejo pendente |
+| Gust of Wind | 2º círculo | Evocação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Hallow | 5º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Hallucinatory Terrain | 4º círculo | Ilusão | Bardo, Druida, Bruxo, Mago | `55-terreno-alucinogeno` | ID candidato mapeado; cotejo pendente |
+| Harm | 6º círculo | Necromancia | Clérigo | `55-ferir` | ID candidato mapeado; cotejo pendente |
+| Haste | 3º círculo | Transmutação | Feiticeiro, Mago | `55-aceleracao` | ID candidato mapeado; cotejo pendente |
+| Heal | 6º círculo | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Healing Word | 1º círculo | Abjuração | Bardo, Clérigo, Druida | `55-palavra-curativa` | ID candidato mapeado; cotejo pendente |
+| Heat Metal | 2º círculo | Transmutação | Bardo, Druida | `55-aquecer-metal` | ID candidato mapeado; cotejo pendente |
+| Hellish Rebuke | 1º círculo | Evocação | Bruxo | `55-retaliacao-infernal` | ID candidato mapeado; cotejo pendente |
+| Heroes’ Feast | 6º círculo | Conjuração | Bardo, Clérigo, Druida | `55-banquete-herois` | ID candidato mapeado; cotejo pendente |
+| Heroism | 1º círculo | Encantamento | Bardo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Hex | 1º círculo | Encantamento | Bruxo | `55-hex` | ID candidato mapeado; cotejo pendente |
+| Hideous Laughter | 1º círculo | Encantamento | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Hold Monster | 5º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | `55-imobilizar-monstro` | ID candidato mapeado; cotejo pendente |
+| Hold Person | 2º círculo | Encantamento | Bardo, Clérigo, Druida, Feiticeiro, Bruxo, Mago | `55-imobilizar-pessoa` | ID candidato mapeado; cotejo pendente |
+| Holy Aura | 8º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Hunter’s Mark | 1º círculo | Adivinhação | Patrulheiro | `55-marca-do-cacador` | ID candidato mapeado; cotejo pendente |
+| Hypnotic Pattern | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-padrao-hipnotico` | ID candidato mapeado; cotejo pendente |
+| Ice Knife | 1º círculo | Conjuração | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Ice Storm | 4º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Identify | 1º círculo | Adivinhação | Bardo, Mago | `55-identificar` | ID candidato mapeado; cotejo pendente |
+| Illusory Script | 1º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Imprisonment | 9º círculo | Abjuração | Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Incendiary Cloud | 8º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-nuvem-incendiaria` | ID candidato mapeado; cotejo pendente |
+| Inflict Wounds | 1º círculo | Necromancia | Clérigo | `55-infligir-ferimentos` | ID candidato mapeado; cotejo pendente |
+| Insect Plague | 5º círculo | Conjuração | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Instant Summons | 6º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Irresistible Dance | 6º círculo | Encantamento | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Invisibility | 2º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Jump | 1º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Knock | 2º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Legend Lore | 5º círculo | Adivinhação | Bardo, Clérigo, Mago | `55-conhecimento-lendario` | ID candidato mapeado; cotejo pendente |
+| Lesser Restoration | 2º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Levitate | 2º círculo | Transmutação | Feiticeiro, Mago | `55-levitacao` | ID candidato mapeado; cotejo pendente |
+| Light | Truque | Evocação | Bardo, Clérigo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Lightning Bolt | 3º círculo | Evocação | Feiticeiro, Mago | `55-relampago`, `55-relampago-linha` | ID candidato mapeado; cotejo pendente |
+| Locate Animals or Plants | 2º círculo | Adivinhação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Locate Creature | 4º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Locate Object | 2º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Longstrider | 1º círculo | Transmutação | Bardo, Druida, Patrulheiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Mage Armor | 1º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Mage Hand | Truque | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magic Circle | 3º círculo | Abjuração | Clérigo, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magic Jar | 6º círculo | Necromancia | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magic Missile | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magic Mouth | 2º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magic Weapon | 2º círculo | Transmutação | Paladino, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Magnificent Mansion | 7º círculo | Conjuração | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Major Image | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Mass Cure Wounds | 5º círculo | Abjuração | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Mass Heal | 9º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Mass Healing Word | 3º círculo | Abjuração | Bardo, Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Mass Suggestion | 6º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Maze | 8º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Meld into Stone | 3º círculo | Transmutação | Clérigo, Druida, Patrulheiro | `55-fundir-pedra` | Revisada |
 | Mending | Truque | Transmutação | Bardo, Clérigo, Druida, Feiticeiro, Mago | `55-consertar` | Revisada |
 | Message | Truque | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-mensagem` | Revisada |
-| Meteor Swarm | 9º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mind Blank | 8º círculo | Abjuração | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Meteor Swarm | 9º círculo | Evocação | Feiticeiro, Mago | `55-chuva-de-meteoros`, `55-chuva-meteoros` | ID candidato mapeado; cotejo pendente |
+| Mind Blank | 8º círculo | Abjuração | Bardo, Mago | `55-srd-limpar-a-mente` | ID candidato mapeado; cotejo pendente |
 | Mind Spike | 2º círculo | Adivinhação | Feiticeiro, Bruxo, Mago | `55-espinho-mental` | Revisada |
-| Minor Illusion | Truque | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mirage Arcane | 7º círculo | Ilusão | Bardo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mirror Image | 2º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Mislead | 5º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Misty Step | 2º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Modify Memory | 5º círculo | Encantamento | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Moonbeam | 2º círculo | Evocação | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Move Earth | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Nondetection | 3º círculo | Abjuração | Bardo, Patrulheiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Passwall | 5º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Pass without Trace | 2º círculo | Abjuração | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Phantasmal Force | 2º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Phantasmal Killer | 4º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Phantom Steed | 3º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Planar Ally | 6º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Planar Binding | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Plane Shift | 7º círculo | Conjuração | Clérigo, Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Plant Growth | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Poison Spray | Truque | Necromancia | Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Polymorph | 4º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Power Word Heal | 9º círculo | Encantamento | Bardo, Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Power Word Kill | 9º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Power Word Stun | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Prayer of Healing | 2º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Prestidigitation | Truque | Transmutação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Prismatic Spray | 7º círculo | Evocação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Prismatic Wall | 9º círculo | Abjuração | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Private Sanctum | 4º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Produce Flame | Truque | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Programmed Illusion | 6º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Project Image | 7º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Protection from Energy | 3º círculo | Abjuração | Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Protection from Evil and Good | 1º círculo | Abjuração | Clérigo, Druida, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Protection from Poison | 2º círculo | Abjuração | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Purify Food and Drink | 1º círculo | Transmutação | Clérigo, Druida, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Raise Dead | 5º círculo | Necromancia | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ray of Enfeeblement | 2º círculo | Necromancia | Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ray of Frost | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Regenerate | 7º círculo | Transmutação | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Ray of Sickness | 1º círculo | Necromancia | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Reincarnate | 5º círculo | Necromancia | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Remove Curse | 3º círculo | Abjuração | Clérigo, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Resilient Sphere | 4º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Resistance | Truque | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Resurrection | 7º círculo | Necromancia | Bardo, Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Reverse Gravity | 7º círculo | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Revivify | 3º círculo | Necromancia | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Rope Trick | 2º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sacred Flame | Truque | Evocação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sanctuary | 1º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Scorching Ray | 2º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Scrying | 5º círculo | Adivinhação | Bardo, Clérigo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Searing Smite | 1º círculo | Evocação | Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Secret Chest | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| See Invisibility | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Seeming | 5º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sending | 3º círculo | Adivinhação | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sequester | 7º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Shapechange | 9º círculo | Transmutação | Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Shatter | 2º círculo | Evocação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Shield | 1º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Shield of Faith | 1º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Minor Illusion | Truque | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Mirage Arcane | 7º círculo | Ilusão | Bardo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Mirror Image | 2º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-imagem-espelhada` | ID candidato mapeado; cotejo pendente |
+| Mislead | 5º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Misty Step | 2º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Modify Memory | 5º círculo | Encantamento | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Moonbeam | 2º círculo | Evocação | Druida | `55-raio-lunar` | ID candidato mapeado; cotejo pendente |
+| Move Earth | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Nondetection | 3º círculo | Abjuração | Bardo, Patrulheiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Passwall | 5º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Pass without Trace | 2º círculo | Abjuração | Druida, Patrulheiro | `55-sem-rastros` | ID candidato mapeado; cotejo pendente |
+| Phantasmal Force | 2º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-forca-fantasmagorica` | ID candidato mapeado; cotejo pendente |
+| Phantasmal Killer | 4º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Phantom Steed | 3º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Planar Ally | 6º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Planar Binding | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Bruxo, Mago | `55-vinculo-planar` | ID candidato mapeado; cotejo pendente |
+| Plane Shift | 7º círculo | Conjuração | Clérigo, Druida, Feiticeiro, Bruxo, Mago | `55-mudanca-plano` | ID candidato mapeado; cotejo pendente |
+| Plant Growth | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Poison Spray | Truque | Necromancia | Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Polymorph | 4º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Power Word Heal | 9º círculo | Encantamento | Bardo, Clérigo | `55-palavra-de-poder-curar` | ID candidato mapeado; cotejo pendente |
+| Power Word Kill | 9º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | `55-palavra-de-poder-matar`, `55-palavra-poder-matar` | ID candidato mapeado; cotejo pendente |
+| Power Word Stun | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | `55-palavra-de-poder-atordoar`, `55-palavra-poder-atordoar` | ID candidato mapeado; cotejo pendente |
+| Prayer of Healing | 2º círculo | Abjuração | Clérigo, Paladino | `55-prece-cura` | ID candidato mapeado; cotejo pendente |
+| Prestidigitation | Truque | Transmutação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Prismatic Spray | 7º círculo | Evocação | Bardo, Feiticeiro, Mago | `55-esguicho-prismatico` | ID candidato mapeado; cotejo pendente |
+| Prismatic Wall | 9º círculo | Abjuração | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Private Sanctum | 4º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Produce Flame | Truque | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Programmed Illusion | 6º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Project Image | 7º círculo | Ilusão | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Protection from Energy | 3º círculo | Abjuração | Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Protection from Evil and Good | 1º círculo | Abjuração | Clérigo, Druida, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Protection from Poison | 2º círculo | Abjuração | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Purify Food and Drink | 1º círculo | Transmutação | Clérigo, Druida, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Raise Dead | 5º círculo | Necromancia | Bardo, Clérigo, Paladino | `55-erguer-mortos`, `55-reviver-mortos` | ID candidato mapeado; cotejo pendente |
+| Ray of Enfeeblement | 2º círculo | Necromancia | Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Ray of Frost | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Regenerate | 7º círculo | Transmutação | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Ray of Sickness | 1º círculo | Necromancia | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Reincarnate | 5º círculo | Necromancia | Druida | `55-reencarnacao` | ID candidato mapeado; cotejo pendente |
+| Remove Curse | 3º círculo | Abjuração | Clérigo, Paladino, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Resilient Sphere | 4º círculo | Abjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Resistance | Truque | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Resurrection | 7º círculo | Necromancia | Bardo, Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Reverse Gravity | 7º círculo | Transmutação | Druida, Feiticeiro, Mago | `55-inverter-gravidade` | ID candidato mapeado; cotejo pendente |
+| Revivify | 3º círculo | Necromancia | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Rope Trick | 2º círculo | Transmutação | Mago | `55-truque-corda` | ID candidato mapeado; cotejo pendente |
+| Sacred Flame | Truque | Evocação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Sanctuary | 1º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Scorching Ray | 2º círculo | Evocação | Feiticeiro, Mago | `55-raio-escaldante` | ID candidato mapeado; cotejo pendente |
+| Scrying | 5º círculo | Adivinhação | Bardo, Clérigo, Druida, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Searing Smite | 1º círculo | Evocação | Paladino | `55-marca-incandescente` | ID candidato mapeado; cotejo pendente |
+| Secret Chest | 4º círculo | Conjuração | Mago | `55-bau-secreto` | ID candidato mapeado; cotejo pendente |
+| See Invisibility | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Seeming | 5º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sending | 3º círculo | Adivinhação | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sequester | 7º círculo | Transmutação | Mago | `55-sequestro` | ID candidato mapeado; cotejo pendente |
+| Shapechange | 9º círculo | Transmutação | Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Shatter | 2º círculo | Evocação | Bardo, Feiticeiro, Mago | `55-estilhacar` | ID candidato mapeado; cotejo pendente |
+| Shield | 1º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Shield of Faith | 1º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Shillelagh | Truque | Transmutação | Druida | `55-bordao-magico` | Revisada |
-| Shining Smite | 2º círculo | Transmutação | Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Shocking Grasp | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Silence | 2º círculo | Ilusão | Bardo, Clérigo, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Silent Image | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Simulacrum | 7º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sleep | 1º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sleet Storm | 3º círculo | Conjuração | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Slow | 3º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sorcerous Burst | Truque | Evocação | Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Spare the Dying | Truque | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Speak with Animals | 1º círculo | Adivinhação | Bardo, Druida, Patrulheiro, Bruxo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Speak with Plants | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Spider Climb | 2º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Spike Growth | 2º círculo | Transmutação | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Spirit Guardians | 3º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Spiritual Weapon | 2º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Starry Wisp | Truque | Evocação | Bardo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Stinking Cloud | 3º círculo | Conjuração | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Stone Shape | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Stoneskin | 4º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Storm of Vengeance | 9º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Suggestion | 2º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Summon Dragon | 5º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sunbeam | 6º círculo | Evocação | Clérigo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Sunburst | 8º círculo | Evocação | Clérigo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Symbol | 7º círculo | Abjuração | Bardo, Clérigo, Druida, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Telekinesis | 5º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Telepathic Bond | 5º círculo | Adivinhação | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Teleport | 7º círculo | Conjuração | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Teleportation Circle | 5º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Thaumaturgy | Truque | Transmutação | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Thunderwave | 1º círculo | Evocação | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Time Stop | 9º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Tiny Hut | 3º círculo | Evocação | Bardo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Tongues | 3º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Transport via Plants | 6º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Tree Stride | 5º círculo | Conjuração | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| True Polymorph | 9º círculo | Transmutação | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| True Resurrection | 9º círculo | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| True Seeing | 6º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| True Strike | Truque | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Tsunami | 8º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Unseen Servant | 1º círculo | Conjuração | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Vampiric Touch | 3º círculo | Necromancia | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Vicious Mockery | Truque | Encantamento | Bardo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Vitriolic Sphere | 4º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wall of Fire | 4º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wall of Force | 5º círculo | Evocação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wall of Ice | 6º círculo | Evocação | Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wall of Stone | 5º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wall of Thorns | 6º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Warding Bond | 2º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Water Breathing | 3º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Water Walk | 3º círculo | Transmutação | Clérigo, Druida, Patrulheiro, Feiticeiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Web | 2º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Weird | 9º círculo | Ilusão | Bruxo, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wind Walk | 6º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wind Wall | 3º círculo | Evocação | Druida, Patrulheiro | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Wish | 9º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Word of Recall | 6º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente: mapear ID e cotejar |
-| Zone of Truth | 2º círculo | Encantamento | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente: mapear ID e cotejar |
+| Shining Smite | 2º círculo | Transmutação | Paladino | `55-golpe-brilhante` | ID candidato mapeado; cotejo pendente |
+| Shocking Grasp | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Silence | 2º círculo | Ilusão | Bardo, Clérigo, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Silent Image | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Simulacrum | 7º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sleep | 1º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sleet Storm | 3º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-tempestade-granizo` | ID candidato mapeado; cotejo pendente |
+| Slow | 3º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sorcerous Burst | Truque | Evocação | Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Spare the Dying | Truque | Necromancia | Clérigo, Druida | `55-poupar-moribundos` | ID candidato mapeado; cotejo pendente |
+| Speak with Animals | 1º círculo | Adivinhação | Bardo, Druida, Patrulheiro, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
+| Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-falar-mortos` | ID candidato mapeado; cotejo pendente |
+| Speak with Plants | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Spider Climb | 2º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Spike Growth | 2º círculo | Transmutação | Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Spirit Guardians | 3º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Spiritual Weapon | 2º círculo | Evocação | Clérigo | `55-arma-espiritual` | ID candidato mapeado; cotejo pendente |
+| Starry Wisp | Truque | Evocação | Bardo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Stinking Cloud | 3º círculo | Conjuração | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Stone Shape | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Stoneskin | 4º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Storm of Vengeance | 9º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Suggestion | 2º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Summon Dragon | 5º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sunbeam | 6º círculo | Evocação | Clérigo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Sunburst | 8º círculo | Evocação | Clérigo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Symbol | 7º círculo | Abjuração | Bardo, Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Telekinesis | 5º círculo | Transmutação | Feiticeiro, Mago | `55-telecinese` | ID candidato mapeado; cotejo pendente |
+| Telepathic Bond | 5º círculo | Adivinhação | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Teleport | 7º círculo | Conjuração | Bardo, Feiticeiro, Mago | `55-teletransporte` | ID candidato mapeado; cotejo pendente |
+| Teleportation Circle | 5º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-circulo-teletransporte` | ID candidato mapeado; cotejo pendente |
+| Thaumaturgy | Truque | Transmutação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
+| Thunderwave | 1º círculo | Evocação | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Time Stop | 9º círculo | Transmutação | Feiticeiro, Mago | `55-parar-o-tempo`, `55-parar-tempo` | ID candidato mapeado; cotejo pendente |
+| Tiny Hut | 3º círculo | Evocação | Bardo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Tongues | 3º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Transport via Plants | 6º círculo | Conjuração | Druida | `55-transporte-plantas` | ID candidato mapeado; cotejo pendente |
+| Tree Stride | 5º círculo | Conjuração | Druida, Patrulheiro | `55-passo-arvores` | ID candidato mapeado; cotejo pendente |
+| True Polymorph | 9º círculo | Transmutação | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| True Resurrection | 9º círculo | Necromancia | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
+| True Seeing | 6º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| True Strike | Truque | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | `55-ataque-certeiro` | ID candidato mapeado; cotejo pendente |
+| Tsunami | 8º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Unseen Servant | 1º círculo | Conjuração | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Vampiric Touch | 3º círculo | Necromancia | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Vicious Mockery | Truque | Encantamento | Bardo | Pendente de mapeamento | Pendente de mapeamento |
+| Vitriolic Sphere | 4º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Wall of Fire | 4º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Wall of Force | 5º círculo | Evocação | Mago | `55-muralha-forca` | ID candidato mapeado; cotejo pendente |
+| Wall of Ice | 6º círculo | Evocação | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Wall of Stone | 5º círculo | Evocação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Wall of Thorns | 6º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Warding Bond | 2º círculo | Abjuração | Clérigo, Paladino | `55-vinculo-protetor` | ID candidato mapeado; cotejo pendente |
+| Water Breathing | 3º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Water Walk | 3º círculo | Transmutação | Clérigo, Druida, Patrulheiro, Feiticeiro | `55-caminhar-aguas` | ID candidato mapeado; cotejo pendente |
+| Web | 2º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Weird | 9º círculo | Ilusão | Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Wind Walk | 6º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
+| Wind Wall | 3º círculo | Evocação | Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Wish | 9º círculo | Conjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Word of Recall | 6º círculo | Conjuração | Clérigo | `55-palavra-recordacao` | ID candidato mapeado; cotejo pendente |
+| Zone of Truth | 2º círculo | Encantamento | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 
 ## Revisões concluídas
 
 As 22 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
-A segunda rodada desta branch acrescentou:
-- **Augury** (`55-augurio`): tabela de presságios, indiferença, circunstâncias que podem alterar o resultado e chance cumulativa de não receber resposta.
-- **Banishment** (`55-banimento`): componente, semiplano, condição Incapacitado, destino de tipos extraplanares após a duração completa e escalonamento de alvos.
-- **Blade Barrier** (`55-barreira-laminas`): dano de força, Cobertura de Três Quartos, Terreno Difícil, espessura e limite de uma salvaguarda por turno.
-- **Bless** (`55-bencao`): símbolo sagrado de 5 PO ou mais e aplicação de 1d4.
-- **Goodberry** (`55-bom-fruto`): escola, alcance, duração, Ação Bônus, nutrição e desaparecimento das bagas restantes.
-- **Shillelagh** (`55-bordao-magico`): removida a concessão indevida da propriedade mágica à arma.
+### Segunda rodada
+- **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
+- **Banishment** (`55-banimento`): substituída a regra 2014 pela regra 2024 de semiplano, Incapacitado e destino de tipos específicos após a duração completa.
+- **Blade Barrier** (`55-barreira-laminas`): corrigidos dano de força, Cobertura de Três Quartos, Terreno Difícil, espessura e limite de uma salvaguarda por turno.
+- **Bless** (`55-bencao`): corrigido o componente material para símbolo sagrado de 5 PO ou mais.
+- **Goodberry** (`55-bom-fruto`): corrigidos escola, alcance, duração e consumo por Ação Bônus; incluídos nutrição diária e desaparecimento das bagas restantes.
+- **Shillelagh** (`55-bordao-magico`): removida a propriedade mágica indevida da arma.
 - **Aura of Life** (`55-aura-da-vida`) e **Barkskin** (`55-casca-arvore`): conferidas sem divergências nos campos auditados.
 
 ## Fontes e limitações
 
 A fonte primária para aprovação é o PDF oficial do SRD 5.2.1 da Wizards of the Coast/D&D Beyond. A lista nominal, círculos, escolas e classes foi conferida com a seção de magias desse documento. A matriz não reproduz o texto integral das magias; os resumos mecânicos ficam na biblioteca do app.
 
-A lista foi estruturada com auxílio de um índice derivado do PDF para evitar omissões na enumeração. Em caso de qualquer divergência, prevalece o PDF oficial, e não o índice derivado.
+O mapeamento de IDs é um instrumento de navegação, não uma aprovação editorial. Para cada uma das 317 fichas restantes ainda será necessário confirmar publicação, ID canônico, campos, regras específicas, progressão e erratas no PDF oficial.
