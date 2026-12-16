@@ -2944,3 +2944,15 @@ A ficha mantém 6º círculo, Evocação, Feiticeiro/Mago, 1 ação, alcance de 
 
 **Fonte primária:** [D&D Beyond — Basic Rules 2024, Chain Lightning](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChainLightning); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114).
 
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Clarividência
+
+**ID:** `55-clarividencia` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 115.
+
+A ficha mantém 3º círculo, Adivinhação, Bardo/Clérigo/Feiticeiro/Mago, conjuração de 10 minutos, componentes V/S/M e Concentração de até 10 minutos. O alcance foi corrigido de 1,5 km para 1 milha (aproximadamente 1,6 km). O foco vale pelo menos 100 PO: chifre adornado para ouvir ou olho de vidro para ver. O sensor invisível pode ser criado em local familiar já visitado/visto ou em local óbvio ainda desconhecido. Ao conjurar, escolhe-se ver ou ouvir através dele; uma ação bônus permite alternar os sentidos. O sensor é intangível e invulnerável, e uma criatura capaz de vê-lo por meios como Ver o Invisível ou Visão Verdadeira percebe um orbe luminoso do tamanho aproximado de um punho.
+
+**Divergências corrigidas:** alcance métrico incorreto; foco material sem distinção entre as opções de audição/visão; omissão da localização óbvia não familiar, da troca entre sentidos por ação bônus e da aparência do sensor para percepção especial. A ficha corrigida permanece no ID 2024 `55-clarividencia`; nenhum registro 2014 foi alterado.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para alcance, foco material, escolha do local, sensor intangível/invulnerável, alternância de sentidos e aparência.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Clairvoyance](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Clairvoyance); [SRD 5.2.1 oficial, página 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115).
+
