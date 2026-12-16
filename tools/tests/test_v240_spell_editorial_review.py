@@ -360,7 +360,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         start = helper.index('"55-toque-arrepiante" -> copy(')
         end = helper.index('"55-orbe-cromatico" -> copy(', start)
         spell = helper[start:end]
-        self.assertIn('Ataque mágico corpo a corpo', spell)
+        self.assertIn('ataque mágico corpo a corpo', spell)
         self.assertIn('1d10 de dano necrótico', spell)
         self.assertIn('não pode recuperar Pontos de Vida até o final do seu próximo turno', spell)
         self.assertNotIn('mão espectral se agarra', spell)
@@ -372,7 +372,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = helper[start:end]
         self.assertIn('diamante avaliado em pelo menos 50 PO', spell)
         self.assertIn('3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante', spell)
-        self.assertIn('dois ou mais dados d8 mostrem o mesmo número', spell)
+        self.assertIn('Se dois ou mais dados d8 mostrem o mesmo número', spell)
         self.assertIn('a até 9 m do alvo atingido', spell)
         self.assertIn('espaço de 2º círculo ou superior', spell)
         self.assertIn('no máximo um número de vezes igual ao nível do espaço gasto', spell)
