@@ -3,7 +3,7 @@
 - Baseia-se na consolidação v2.38, preservando persistência, capas, editor e salvamento das caixinhas.
 - Migra as bibliotecas para pacotes ZIP schema 2 independentes por livro/suplemento e edição, mantendo compatibilidade de leitura com GZIP schema 1.
 - Remove o exportador do catálogo embutido da interface de produção e conserva a auditoria do catálogo no pipeline de testes JVM.
-- Habilita R8 no build release e verifica no DEX a remoção de identificadores do catálogo legado.
+- Habilita R8 no build release e verifica no DEX a remoção de texto exclusivo do catálogo legado.
 - Prepara a migração do SRD 5.2.1 (2024), 338 registros existentes, para ZIP 1.0.1, preservando GZIP 1.0.0. A contagem atual não afirma cobertura integral.
 - Mantém 2014 separado e bloqueia publicação de fontes comerciais sem revisão de licença.
 - CI e testes de aparelho para download, atualização, remoção e uso offline ainda são critérios de aprovação desta candidata.
