@@ -530,5 +530,101 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('+1d12 para a cura e para o dano por nível do espaço acima do 7º', spell)
 
 
+
+
+    def test_conjure_elemental_2024_uses_one_d8_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-elemental" -> copy(')
+        end = helper.index('"55-conjurar-feerico" -> copy(', start)
+        self.assertIn('1d8 por nível do espaço acima do 5º', helper[start:end])
+        self.assertNotIn('2d8 por nível do espaço acima do 5º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-elemental"')
+        spell = self.source[declaration:declaration + 1700]
+        self.assertIn('"Druida, Mago"', spell)
+        self.assertIn('8d8', spell)
+        self.assertIn('4d8 adicionais', spell)
+        self.assertIn('condição Contido', spell)
+
+    def test_conjure_fey_2024_uses_one_d12_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-feerico" -> copy(')
+        end = helper.index('"55-conjurar-elementais-menores" -> copy(', start)
+        self.assertIn('1d12 por nível do espaço acima do 6º', helper[start:end])
+        self.assertNotIn('2d12 por nível do espaço acima do 6º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-feerico"')
+        spell = self.source[declaration:declaration + 1500]
+        self.assertIn('"Druida"', spell)
+        self.assertIn('"18 m"', spell)
+        self.assertIn('3d12', spell)
+        self.assertIn('Amedrontado', spell)
+        self.assertIn('ação bônus', spell)
+
+    def test_conjure_minor_elementals_2024_uses_one_d8_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-elementais-menores" -> copy(')
+        end = helper.index('"55-contato-extraplanar" -> copy(', start)
+        self.assertIn('1d8 por nível do espaço acima do 4º', helper[start:end])
+        self.assertNotIn('2d8 por nível do espaço acima do 4º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-elementais-menores"')
+        spell = self.source[declaration:declaration + 1200]
+        self.assertIn('Emanação de 4,5 m', spell)
+        self.assertIn('+2d8 de dano ácido, frio, fogo ou elétrico', spell)
+        self.assertIn('Terreno Difícil', spell)
+
+    def test_conjure_woodland_beings_2024_uses_druid_ranger_and_once_per_turn(self):
+        declaration = self.source.index('s("55-conjurar-seres-floresta"')
+        spell = self.source[declaration:declaration + 1500]
+        self.assertIn('"Druida, Patrulheiro"', spell)
+        self.assertIn('Emanação de 3 m', spell)
+        self.assertIn('5d8 de dano de força', spell)
+        self.assertIn('teste de Sabedoria', spell)
+        self.assertIn('uma vez por turno', spell)
+        self.assertIn('Desengajar como ação bônus', spell)
+        self.assertIn('+1d8 de dano por nível do espaço acima do 4º', spell)
+
+    def test_contact_other_plane_2024_has_dc15_and_exact_failure_effect(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-contato-extraplanar" -> copy(')
+        end = helper.index('"55-contingencia" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Inteligência CD 15', spell)
+        self.assertIn('até cinco perguntas', spell)
+        self.assertIn('Em sucesso', spell)
+        self.assertIn('6d6 de dano psíquico', spell)
+        self.assertIn('fica Incapacitado até concluir um Descanso Longo', spell)
+        self.assertIn('Restauração Maior conjurada em você encerra esse efeito', spell)
+
+    def test_contagion_2024_matches_three_successes_or_failures_and_poisoned_gate(self):
+        declaration = self.source.index('s("55-contagio"')
+        spell = self.source[declaration:declaration + 1900]
+        self.assertIn('"7 dias"', spell)
+        self.assertIn('11d8 de dano necrótico', spell)
+        self.assertIn('três sucessos ou três falhas', spell)
+        self.assertIn('Três sucessos encerram a magia', spell)
+        self.assertIn('três falhas fazem a condição durar 7 dias', spell)
+        self.assertIn('novo teste de Constituição', spell)
+
+    def test_contingency_2024_triggers_on_first_occurrence_whether_wanted_or_not(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-contingencia" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('magia de 5º círculo ou inferior', spell)
+        self.assertIn('tempo de conjuração de uma ação', spell)
+        self.assertIn('gasta os espaços de magia de ambas', spell)
+        self.assertIn('imediatamente após o gatilho acontecer pela primeira vez, queira você ou não', spell)
+        self.assertIn('afeta somente você', spell)
+        self.assertIn('encerra a anterior', spell)
+        self.assertIn('componente material deixar de estar com você', spell)
+
+    def test_continual_flame_2024_material_cost_and_light_radii_match_srd(self):
+        declaration = self.source.index('s("55-chama-continua"')
+        spell = self.source[declaration:declaration + 1000]
+        self.assertIn('pó de rubi no valor de 50 PO ou mais, consumido', spell)
+        self.assertIn('"Até ser dissipada"', spell)
+        self.assertIn('Luz plena em raio de 6 m e penumbra por mais 6 m', spell)
+        self.assertIn('não produz calor nem consome combustível', spell)
+        self.assertIn('Pode ser coberta ou escondida, mas não apagada', spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
