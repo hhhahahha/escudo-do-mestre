@@ -35,18 +35,17 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia.', self.source)
 
     def test_mind_spike_2024_matches_srd_level_school_and_casting(self):
-        start = self.source.index('"55-espinho-mental" -> copy(')
-        end = self.source.index('"supp-xge-mindspike" -> copy(', start)
+        start = self.source.index('"55-espinho-mental", "Espinho Mental", 2, "Adivinhação"')
+        end = self.source.index('"55-forca-fantasmagorica"', start)
         spell = self.source[start:end]
-        self.assertIn('source = "SRD 5.2.1 (2024), resumo mecânico em português"', spell)
-        self.assertIn('level = 2', spell)
-        self.assertIn('school = "Adivinhação"', spell)
-        self.assertIn('range = "36 m"', spell)
-        self.assertIn('components = "S"', spell)
-        self.assertIn('duration = "Concentração, até 1 hora"', spell)
+        self.assertIn('"36 m"', spell)
+        self.assertIn('"S", "Concentração, até 1 hora"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn('3d8 de dano psíquico; metade em sucesso', spell)
         self.assertIn('+1d8 de dano por nível do espaço acima do 2º.', spell)
-        self.assertNotIn('level = 0', spell)
-        self.assertNotIn('school = "Evocação"', spell)
+        self.assertIn('o alvo não pode se esconder de você', spell)
+        self.assertNotIn('cobertura total', spell)
+        self.assertNotIn('"55-espinho-mental" -> copy(', self.source)
 
     def test_charm_monster_2024_range_is_30_feet(self):
         self.assertIn(
