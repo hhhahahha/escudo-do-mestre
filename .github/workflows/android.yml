@@ -812,7 +812,8 @@ jobs:
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
           done
           grep -Fq 'Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina' "$SPELLS" || { echo "::error::Retorno do alvo de Banimento ausente"; exit 1; }
-          grep -Fq 'O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo' "$SPELLS" || { echo "::error::Visibilidade do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'orbe luminoso do tamanho aproximado de seu punho' "$SPELLS" || { echo "::error::Aparência visível do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'Como ação bônus, você pode alternar entre visão e audição' "$SPELLS" || { echo "::error::Alternância sensorial de Clarividência ausente"; exit 1; }
           grep -Fq 'dentro do conhecimento da entidade contatada' "$SPELLS" || { echo "::error::Limite de conhecimento de Comunhão ausente"; exit 1; }
           # Quarta leva: consolidar os cinco últimos pares de declarações duplicadas 5.5e.
           for spell_id in 55-explosao-solar 55-ressurreicao-verdadeira 55-animar-objetos 55-animar-mortos 55-encontrar-montaria; do
