@@ -6,9 +6,9 @@
 **Alvo de release:** versionName 2.40 / versionCode 143, não aplicado até o aceite editorial.
 
 - [x] Criar branch exclusiva sobre a main estável.
-- [x] Confirmar linha de base do catálogo em `overlay/SpellLibrary.kt`: 1.037 declarações, 1.037 IDs únicos.
-- [x] Confirmar a contagem por prefixo: 362 (2014), 375 (2024), 300 (suplementos).
-- [x] Comparar os IDs com as branches históricas de auditoria e recuperação; os 1.037 IDs coincidem, sem perda de IDs em relação a essas bases.
+- [x] Confirmar linha de base do catálogo em `overlay/SpellLibrary.kt`: 1.054 declarações, 1.052 IDs únicos.
+- [x] Confirmar a contagem por prefixo: 369 declarações/368 IDs únicos (2014), 385/384 (2024), 300/300 (suplementos).
+- [x] Comparar os IDs com as branches históricas de auditoria e recuperação; os 1.052 IDs únicos coincidem, sem perda de IDs em relação a essas bases.
 - [x] Confirmar que os 214 campos-base genéricos de classe possuem resolução dinâmica e os 92 marcadores de progressão possuem entradas de mapeamento.
 - [x] Criar o plano de auditoria e atualizar a matriz editorial.
 - [ ] Reconciliar todos os lotes de `SPELL_AUDIT.md` com a matriz, por ID e publicação.
@@ -19,8 +19,11 @@
 - [x] Cotejar Reparar (`55-consertar`) com Basic Rules 2024 e SRD 5.2.1 oficial.
 - [x] Corrigir Espinho Mental (`55-espinho-mental`): remover sobrescrita incorreta de truque/Evocação e alinhar nível 2, Adivinhação, componentes, alcance, concentração, rastreamento e progressão ao SRD 2024.
 - [x] Corrigir Enfeitiçar Monstro (`55-enfeiticar-monstro`): corrigir alcance para 9 m e registrar o encerramento quando o conjurador/aliados causam dano ao alvo.
-- [x] Criar testes de regressão para os seis registros revisados.
+- [x] Cotejar Acalmar Emoções (`55-acalmar-emocoes`) com SRD 5.2.1 e corrigir restrição a Humanoides, área, escolha de efeitos e encerramento.
+- [x] Criar testes de regressão para os sete registros revisados.
 - [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
+- [x] Corrigir atribuição de fonte para Chuva de Meteoros (`55-chuva-meteoros`), Ilusão Menor (`55-ilusao-menor`) e Mente em Branco (`55-mente-em-branco`): SRD 5.2.1 e reimpressão no Player’s Handbook 2024.
+- [ ] Auditar mecanicamente estas três fichas, além das demais fichas SRD ainda sem revisão integral.
 - [ ] Cotejar todas as fichas do SRD 5.1 (2014).
 - [ ] Cotejar todas as fichas do Player’s Handbook 2024.
 - [ ] Cotejar todas as fichas do Player’s Handbook 2014.
