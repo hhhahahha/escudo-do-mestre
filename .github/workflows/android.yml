@@ -1748,7 +1748,9 @@ jobs:
           done
           grep -Fq '"55-espinho-mental", "Espinho Mental", 2, "Adivinhação", "1 ação", "36 m",' "$SPELLS" || { echo "::error::Mind Spike 2024: nível, escola ou alcance incorreto"; exit 1; }
           grep -Fq '"S", "Concentração, até 1 hora", "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Mind Spike 2024: componentes, duração ou classes incorretos"; exit 1; }
-          grep -Fq 'Você sempre sabe a localização do alvo' "$SPELLS" || { echo "::error::Mind Spike 2024: rastreamento do alvo ausente"; exit 1; }
+          grep -Fiq 'você sempre sabe a localização do alvo' "$SPELLS" || { echo "::error::Mind Spike 2024: rastreamento do alvo ausente"; exit 1; }
+          grep -Fq 'o alvo não pode se esconder de você' "$SPELLS" || { echo "::error::Mind Spike 2024: regra contra esconder-se ausente"; exit 1; }
+          grep -Fq 'não recebe os benefícios dessa condição contra você' "$SPELLS" || { echo "::error::Mind Spike 2024: regra contra Invisível ausente"; exit 1; }
           grep -Fq '+1d8 de dano por nível do espaço acima do 2º.' "$SPELLS" || { echo "::error::Mind Spike 2024: progressão ausente"; exit 1; }
           if grep -Fq '"55-espinho-mental" -> copy(' "$SPELLS"; then echo "::error::Mind Spike 2024: sobrescrita antiga voltou"; exit 1; fi
           grep -Fq '"supp-xge-mindspike" -> copy(' "$SPELLS" || { echo "::error::Mind Spike XGE 2014: revisão ausente"; exit 1; }
