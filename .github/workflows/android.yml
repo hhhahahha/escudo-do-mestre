@@ -2307,11 +2307,20 @@ jobs:
           set -euo pipefail
           APK="$PROJECT_DIR/app/build/outputs/apk/release/app-release.apk"
           test -s "$APK"
-          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'supp-xge-investitureofice'; then
-            echo "::error::Catálogo estático ainda foi encontrado no DEX; a redução do APK não foi comprovada."
-            exit 1
-          fi
-          echo "Marcador do catálogo estático ausente do DEX do APK de release."
+          DEX_STRINGS="$(unzip -p "$APK" 'classes*.dex' | strings)"
+          # Do not use spell IDs here: some remain legitimately in compact
+          # runtime metadata (aliases and source-variant corrections).
+          # These complete descriptions are unique to the embedded catalog data.
+          for catalog_marker in \
+            'Uma mão esquelética espectral agarra uma criatura à distância.' \
+            'Você dobra o espaço e transporta a si mesmo, junto com criaturas voluntárias próximas, para outro ponto que consiga visualizar ou descrever.' \
+            'Uma crosta de frio atinge uma criatura, causa dano e prejudica seu próximo ataque com arma.'; do
+            if grep -Fq "$catalog_marker" <<< "$DEX_STRINGS"; then
+              echo "::error::Descrição do catálogo oficial ainda foi encontrada no DEX; a remoção dos dados embutidos não foi comprovada."
+              exit 1
+            fi
+          done
+          echo "Descrições sentinela do catálogo embutido ausentes do DEX do APK de release."
 
       - name: Verificar APK e assinatura
         env:
