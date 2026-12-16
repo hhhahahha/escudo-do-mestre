@@ -10,8 +10,8 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **38** |
-| Fichas restantes para revisão integral | **301** |
+| Fichas revisadas individualmente | **39** |
+| Fichas restantes para revisão integral | **300** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **147** |
 | Títulos ainda sem ID local ligado na matriz | **192** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **109** |
@@ -47,7 +47,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Alarm | 1º círculo | Abjuração | Patrulheiro, Mago | `55-alarme` | Revisada |
 | Alter Self | 2º círculo | Transmutação | Feiticeiro, Mago | `55-alterar-se` | Revisada |
 | Animal Friendship | 1º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-amizade-animal` | Revisada |
-| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | ID candidato mapeado; cotejo pendente |
+| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | Revisada |
 | Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | ID candidato mapeado; cotejo pendente |
 | Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-animar-objetos` | ID candidato mapeado; cotejo pendente |
