@@ -25,4 +25,4 @@ A fonte de continuidade das bibliotecas de magias está em overlay/SpellLibrary.
 
 ## Versão documentada
 
-EDM2.0 v2.39 — versionCode 142 (candidata com ativação individual de livros e suplementos; CI e teste em dispositivo pendentes).
+EDM2.0 v2.39 — versionCode 142 (versão principal; bibliotecas ativáveis individualmente por livro e suplemento; CI e teste em Android físico aprovados).
