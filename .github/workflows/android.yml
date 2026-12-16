@@ -2089,6 +2089,7 @@ jobs:
           grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
+          grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
           grep -Fq 'versionCode = 139' "$GRADLE" || {
             echo "::error::versionCode 138 nao encontrado."
