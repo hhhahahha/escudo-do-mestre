@@ -13,7 +13,11 @@
 - [x] Criar o plano de auditoria e atualizar a matriz editorial.
 - [ ] Reconciliar todos os lotes de `SPELL_AUDIT.md` com a matriz, por ID e publicação.
 - [ ] Marcar separadamente revisão integral, correção pontual, evidência secundária e ficha bloqueada.
-- [x] Cotejar Sussurros Dissonantes (ID `55-sussurros`) com Basic Rules 2024 e SRD 5.2.1 oficial; conferir nível, escola, classe, conjuração, alcance, componentes, duração, salvaguarda, dano, Reação e progressão.
+- [x] Cotejar Sussurros Dissonantes (`55-sussurros`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Fundir-se à Pedra (`55-fundir-pedra`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Mensagem (`55-mensagem`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Reparar (`55-consertar`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Criar testes de regressão para os quatro registros revisados.
 - [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
 - [ ] Cotejar todas as fichas do SRD 5.1 (2014).
 - [ ] Cotejar todas as fichas do Player’s Handbook 2024.
