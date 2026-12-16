@@ -1888,7 +1888,9 @@ jobs:
           grep -Fq 'enhance-note-roll-controls-v220.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Correções v2.20 não estão integradas ao overlay"; exit 1; }
           grep -Fq 'PYNOTESPELL' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das caixinhas não está integrado ao script"; exit 1; }
           grep -Fq 'data class LibrarySpell(' "$SPELLS" || { echo "::error::Modelo de magia precisa estar acessível ao editor de notas"; exit 1; }
-          grep -Fq 'fun loadSpellCollectionCatalog(context: Context, edition: String)' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
+          grep -Fq 'fun loadSpellCollectionCatalog(' "$SPELLS" || { echo "::error::Acesso ao catálogo para coleção ausente"; exit 1; }
+          grep -Fq 'disabledSources: Set<String> = readDisabledSpellSources(context, edition)' "$SPELLS" || { echo "::error::Seletor não recebe a seleção individual das fontes"; exit 1; }
+          grep -Fq 'val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }' "$SPELLS" || { echo "::error::Catálogo de coleção não filtra as fontes desativadas"; exit 1; }
           grep -Fq 'fun SpellCollectionPickerDialog(' "$SPELLS" || { echo "::error::Seletor de magias ausente"; exit 1; }
           grep -Fq 'D&D 5e • 2014' "$SPELLS" || { echo "::error::Edição 2014 não está disponível no seletor"; exit 1; }
           grep -Fq 'D&D 5.5e • 2024' "$SPELLS" || { echo "::error::Edição 2024 não está disponível no seletor"; exit 1; }
