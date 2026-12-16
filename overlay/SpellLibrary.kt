@@ -1822,6 +1822,44 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         areaOfEffect = "Condições climáticas em um raio de 8 km ao redor de você.",
         mechanics = "Você precisa estar ao ar livre para conjurar a magia. Se entrar em um local sem caminho desimpedido até o céu, a magia termina imediatamente. O Mestre determina as condições climáticas atuais conforme o clima e a estação. Você pode alterar precipitação, temperatura e vento, mas cada alteração desloca o estágio atual em apenas um passo para cima ou para baixo; ao alterar o vento, também pode escolher sua direção. Cada mudança leva 1d4 × 10 minutos para se completar; depois disso, você pode escolher outra. Precipitação: céu limpo; poucas nuvens; céu encoberto ou neblina ao nível do solo; chuva, granizo ou neve; chuva torrencial, granizo intenso ou nevasca. Temperatura: calor insuportável; quente; ameno; fresco; frio; frio ártico. Vento: calmaria; vento moderado; vento forte; vendaval; tempestade. Quando a magia termina, o clima retorna gradualmente ao normal.",
     )
+    // SRD 5.2.1 (2024): Augury uses the fourth omen "Indifference" and repeated casts can yield no answer.
+    "55-augurio" -> copy(
+        mechanics = "Você recebe um presságio de uma entidade sobrenatural sobre os resultados de um curso de ação que pretende realizar nos próximos 30 minutos. A tabela de Presságios oferece: Weal (bom), Woe (mau), Weal and Woe (bom e mau) ou Indifference (nem bom nem mau). A magia não considera circunstâncias, como outras magias, que possam alterar o resultado. Se você conjurar a magia mais de uma vez antes de concluir um Descanso Longo, há uma chance cumulativa de 25% por conjuração após a primeira de não receber resposta."
+    )
+    // SRD 5.2.1 (2024): Banishment no longer uses the 2014 native-plane return rule.
+    "55-banimento" -> copy(
+        components = "V, S, M (um pentáculo)",
+        savingThrow = "Carisma; falha: o alvo é transportado para um semiplano inofensivo e fica Incapacitado durante a duração.",
+        higherLevels = "Você pode escolher uma criatura adicional por nível do espaço acima do 4º.",
+        mechanics = "Uma criatura que você possa ver no alcance faz um teste de resistência de Carisma. Em falha, é transportada para um semiplano inofensivo e fica Incapacitada enquanto estiver lá. Quando a magia termina, o alvo reaparece no espaço que deixou ou no espaço desocupado mais próximo, se o espaço original estiver ocupado. Se o alvo for uma Aberração, Celestial, Elemental, criatura Feérica ou Corruptor e a magia durar 1 minuto inteiro, ele não retorna: é transportado para um local aleatório em um plano associado ao seu tipo de criatura, à escolha do Mestre."
+    )
+    // SRD 5.2.1 (2024): exact damage type, cover, terrain, thickness and once-per-turn trigger.
+    "55-barreira-laminas" -> copy(
+        areaOfEffect = "Parede reta de até 30 m de comprimento, 6 m de altura e 1,5 m de espessura; ou parede em anel de até 18 m de diâmetro, 6 m de altura e 1,5 m de espessura.",
+        damageOrHealing = "6d10 de dano de força.",
+        savingThrow = "Destreza; falha: 6d10 de dano de força; sucesso: metade.",
+        mechanics = "A parede fornece Cobertura de Três Quartos, e seu espaço é Terreno Difícil. Cada criatura no espaço da parede faz um teste de resistência de Destreza, sofrendo 6d10 de dano de força em falha ou metade em sucesso. A criatura também faz esse teste quando entra no espaço da parede ou termina seu turno nele. Uma criatura faz esse teste apenas uma vez por turno."
+    )
+    // SRD 5.2.1 (2024): the material component is a qualifying Holy Symbol, not holy water.
+    "55-bencao" -> copy(
+        components = "V, S, M (um símbolo sagrado avaliado em pelo menos 5 PO)",
+        mechanics = "Você abençoa até três criaturas no alcance. Até a magia terminar, sempre que um alvo fizer uma jogada de ataque ou um teste de resistência, soma 1d4 ao resultado.",
+        higherLevels = "Você pode escolher uma criatura adicional por nível do espaço acima do 1º."
+    )
+    // SRD 5.2.1 (2024): corrected school, range, duration and Bonus Action consumption.
+    "55-bom-fruto" -> copy(
+        description = "Dez bagas aparecem em sua mão e ficam imbuídas de magia por 24 horas.",
+        school = "Conjuração",
+        range = "Pessoal",
+        components = "V, S, M (um ramo de visco)",
+        duration = "24 horas",
+        damageOrHealing = "Cada baga restaura 1 PV.",
+        mechanics = "Dez bagas aparecem em sua mão e permanecem mágicas por 24 horas. Uma criatura pode usar uma Ação Bônus para comer uma baga, recuperando 1 PV e recebendo nutrição suficiente para sustentá-la por um dia. As bagas não consumidas desaparecem quando a magia termina."
+    )
+    // SRD 5.2.1 (2024): Shillelagh does not grant the weapon the Magic property.
+    "55-bordao-magico" -> copy(
+        mechanics = "Você pode usar seu atributo de conjuração no lugar de Força nas jogadas de ataque e dano corpo a corpo com a arma, cujo dado de dano passa a ser d8. Se o ataque causar dano, você escolhe entre dano de força ou o tipo normal da arma. A magia termina se você a conjurar novamente ou soltar a arma."
+    )
     else -> this
 }
 
