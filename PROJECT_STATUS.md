@@ -1,14 +1,22 @@
-# Estado da candidata — EDM2.0 v2.38
+# Estado da candidata — EDM2.0 v2.39
 
-**Branch:** `fix/v238-consolidation-stability`, derivada da cabeça validada da v2.37.  
-**Base consolidada:** `main` é ancestral da linha de recuperação; a base está 91 commits à frente da `main` e a v2.37 acrescenta mais 25 commits.  
-**Versão candidata:** versionName 2.38 / versionCode 139.  
-**Correção da capa:** o script `fix-note-cover-delete-stability-v234.py` já existe na base da v2.37, tem o mesmo conteúdo da PR #52 e é executado por `overlay/apply-update.sh`. Não reaplicamos o patch.  
-**PR #52:** a CI anterior compilou e assinou o APK; falhou somente numa verificação DEX que exigia uma frase inteira de magia. Essa asserção não foi reutilizada, porque não mede de forma confiável a integridade do catálogo.  
+**Branch:** `feat/optional-dnd-library-zip-v239`, baseada na v2.38 já integrada à `main` pela PR #55 (commit `9216c0ed36c701e4c0d5770c1bf0c3089b979d88`).
+**Versão candidata:** versionName 2.39 / versionCode 140.
+**Objetivo:** remover catálogos oficiais do APK e oferecer livros/suplementos como pacotes ZIP opcionais, separados por edição e fonte.
 
-**Escopo da 2.38:** consolidar toda a linha de desenvolvimento sobre a `main`, manter os patches de capa/editor, autosave e persistência, e validar a integração com CI.
+**Implementado nesta branch:**
+- Leitor ZIP schema 2 e compatibilidade com GZIP schema 1.
+- Gerador reproduzível e ferramenta de migração do SRD 5.2.1 existente para ZIP 1.0.1, mantendo GZIP 1.0.0.
+- Interface de Configurações sem exportador de catálogo em produção; auditoria/exportação Kotlin permanece coberta por teste JVM.
+- R8 habilitado no build release com regras dos modelos persistidos e teste DEX para detectar catálogo legado.
+- Ações individuais para baixar, verificar atualização e remover pacotes, preservando dados personalizados.
+- Mascaramento dos valores de assinatura derivados antes de exportá-los ao ambiente do runner.
 
-**CI final:** aprovada no commit `6a96ac801eb9de33a27ff056661673c2a534fc8d`. Os testes Python, auditoria do overlay, build Android, assinatura, verificação do APK e exportação/auditoria do catálogo Kotlin passaram. Artefatos gerados: `EDM2.0-APK-v2.38` (15.496.650 bytes) e `EDM2.0-PROJETO-FONTE-v2.38` (1.278.866 bytes). A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
+**Validação atual:** a primeira CI da branch falhou nos testes Python porque dois testes ainda exigiam o exportador na interface. Esses testes foram atualizados para exigir sua ausência em produção e a presença da auditoria no workflow JVM. A nova execução precisa passar antes do merge.
+
+**Pacote inicial:** SRD 5.2.1 (D&D 5.5e/2024), com 338 registros existentes; isso não declara cobertura integral. O índice 5e/2014 continua independente e sem pacote nesta migração.
+
+**Pendências obrigatórias:** aprovação da CI de 2.39, inspeção do DEX final, publicação do ZIP/manifesto após integração, e testes em aparelho de download, instalação, atualização, remoção, preservação de magias personalizadas e consulta offline. Nenhum teste físico foi executado nesta sessão.
 
 ---
 
