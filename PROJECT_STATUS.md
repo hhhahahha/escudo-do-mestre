@@ -1,7 +1,7 @@
 # Estado do projeto — EDM2.0 v2.39
 
 **Versão principal:** EDM2.0 v2.39 / versionCode 142.  
-**Branch principal:** `main`, commit `141d2f480a028677dd49a13dacb432d6c0f4dd`.  
+**Branch principal:** `main`, commit `141d2f480a028677dd49a13dac69b432d6c0f4dd`.  
 **PR #58:** integrada em 16 de dezembro de 2026.  
 **CI pós-merge:** execução #2001 aprovada; testes, auditoria, compilação Android, assinatura e verificação passaram.  
 **R8/minificação:** desativado; manter esta configuração até que exista plano separado, testes e evidência de que o catálogo não será removido.  
