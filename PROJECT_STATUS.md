@@ -20,7 +20,7 @@ A 2.40 não deve alterar interface, downloads, compactação, sincronização, a
 ### Ponto de controle atual — inventário SRD 5.2.1 (16 de dezembro de 2026)
 
 - Inventário-mestre criado em `SRD_5_2_1_INVENTORY.md`, com as **339 magias** do SRD 5.2.1 e distribuição por círculo.
-- **22 fichas revisadas individualmente**: 14 do lote anterior e 8 da segunda rodada. **317 fichas continuam pendentes** de mapeamento de ID e cotejo integral; o grupo SRD 5.2.1 ainda não está concluído.
+- **22 fichas revisadas individualmente**: 14 do lote anterior e 8 da segunda rodada. O inventário já liga 139 títulos oficiais a um ou mais IDs candidatos; desses, 117 ainda aguardam cotejo. Outros 200 títulos permanecem sem ID local ligado. No total, **317 fichas ainda aguardam revisão integral**; o grupo SRD 5.2.1 não está concluído.
 - Correções adicionais nesta rodada: Augúrio, Banimento, Barreira de Lâminas, Bênção, Bom Fruto e Bordão Místico. Aura da Vida e Pele de Árvore conferidas sem ajustes.
 - Sete testes de regressão acrescentados em `tools/tests/test_v240_spell_editorial_review.py`.
 - Arquivos de catálogo, matriz e testes alterados exclusivamente na branch `audit/editorial-audit-v240`. Nenhuma alteração na `main`, interface, arquitetura, armazenamento ou funções do APK.
