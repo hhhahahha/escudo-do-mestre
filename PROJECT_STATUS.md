@@ -11,7 +11,8 @@
 
 **Objetivo:** auditoria editorial exclusiva das magias já presentes no catálogo.  
 **Branch:** `audit/editorial-audit-v240`, criada sobre a `main` da 2.39.  
-**Alvo de versão:** versionName 2.40 / versionCode 143, ainda não aplicado ao build.  
+**Alvo de versão:** versionName 2.40 / versionCode 143, ainda não aplicado ao build.
+**Última CI:** head `5d9f72073c52cfc1d95351b82e8e703d6cf38453` aprovado nas execuções #49863892808 (push) e #49863904127 (pull_request). Testes de bibliotecas ativáveis, auditoria, compilação Android, geração do APK assinado, verificação da assinatura e empacotamento do projeto-fonte passaram. APK ainda precisa de instalação e teste manual em dispositivo.  
 **Escopo:** conferir cada ficha contra a fonte correta, edição, publicação e errata; manter as regras de 2014 e 2024 independentes.
 
 A 2.40 não deve alterar interface, downloads, compactação, sincronização, armazenamento ou arquitetura do APK. Não adicionar novos livros nesta entrega. Correções de catálogo só entram com evidência documentada e teste de regressão.
