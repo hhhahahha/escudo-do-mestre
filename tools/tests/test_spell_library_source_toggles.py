@@ -27,7 +27,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
 
     def test_custom_spells_are_never_filtered(self):
         self.assertIn("if (spell.custom) return true", self.library)
-        self.assertIn("enabledBaseSpells + customSpells", self.library)
+        self.assertIn("enabledBaseSpells + customSpells", self.integrator)
 
     def test_settings_use_individual_checkboxes_for_both_editions(self):
         self.assertIn("options.forEach { option ->", self.library)

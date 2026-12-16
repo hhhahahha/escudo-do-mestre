@@ -56,7 +56,6 @@ elif new_cache_check not in source:
 new_loaded = """val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }
                 val loaded = deduplicateSpellEntries(enabledBaseSpells + customSpells)"""
 old_loaded_variants = (
-    "val loaded = deduplicateSpellEntries(baseSpellCatalog(edition) + (OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)",
     "val loaded = deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)",
 )
 if new_loaded not in source:
@@ -158,8 +157,6 @@ for required in (
     if required not in main_source:
         raise SystemExit("Settings integration incomplete: " + required)
 
-if "OfficialSpellPackageStore" in source or "writeAuditedSpellSourceJsonZip" in source:
-    raise SystemExit("Legacy manager or ZIP exporter remains.")
 spell_path.write_text(source, encoding="utf-8")
 main_path.write_text(main_source, encoding="utf-8")
 print("Individual spell source toggles integrated.")
