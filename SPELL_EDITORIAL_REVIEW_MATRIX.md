@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sete fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro e Acalmar Emoções; outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Oito fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções e Relâmpago em Cadeia; outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -86,6 +86,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 | 5.5e (2024) | SRD 5.2.1 | `55-espinho-mental` — Espinho Mental (*Mind Spike*) | **Revisada.** Corrigida divergência grave: nível 0/Evocação e componentes/alcance incorretos foram substituídos por nível 2/Adivinhação, S, 36 m e Concentração até 1 hora; rastreamento e progressão cotejados. |
 | 5.5e (2024) | SRD 5.2.1 | `55-enfeiticar-monstro` — Enfeitiçar Monstro (*Charm Monster*) | **Revisada.** Corrigido alcance de 27 m para 9 m e completado o encerramento do encanto quando o conjurador ou aliados causam dano ao alvo. Classes, salvaguarda, amizade e progressão conferidas. |
 | 5.5e (2024) | SRD 5.2.1 | `55-acalmar-emocoes` — Acalmar Emoções (*Calm Emotions*) | **Revisada e corrigida.** Restaurada a restrição a Humanoides, a esfera centrada em ponto escolhido, a escolha individual entre os dois efeitos e o retorno da atitude ao normal; teste de regressão adicionado. |
+| 5.5e (2024) | SRD 5.2.1 | `55-relampago-encadeado` — Relâmpago em Cadeia (*Chain Lightning*) | **Revisada e corrigida.** Explicitados o alvo inicial visível, os alvos adicionais a partir dele, o alcance relativo de 9 m, a possibilidade de atingir objetos e a regra de apenas um raio por alvo. |
 
 A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
@@ -159,9 +160,19 @@ O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revi
 
 **Falha voluntária:** mantida. Embora a descrição individual da magia não repita essa opção, a regra geral de testes de resistência de 2024 permite escolher falhar sem rolar; isso não é uma divergência da ficha.
 
-**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora verifica a restrição a Humanoides, a esfera centrada no ponto escolhido, os dois efeitos, a supressão de condições, o gatilho de término e o retorno da atitude ao normal.
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora verifica a restrição a Humanoides, a esfera centrada no ponto escolhido, os dois efeitos, a supressão de condições, o gatilho de término e o retorno da atitude ao normal; também protege os alvos, os raios e a progressão de Relâmpago em Cadeia.
 
 **Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
+
+### Relâmpago em Cadeia — `55-relampago-encadeado` (*Chain Lightning*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página 114. A ficha mantém 6º círculo, Evocação, Feiticeiro/Mago, 1 ação, alcance de 45 m (150 pés), componentes V/S/M (três alfinetes de prata) e duração instantânea. O conjurador escolhe um alvo visível dentro do alcance; três raios saltam dele para até três outros alvos escolhidos, cada um a até 9 m do alvo inicial. O alvo inicial e cada alvo adicional podem ser criaturas ou objetos, e cada alvo só pode ser atingido uma vez. Todos fazem teste de resistência de Destreza, sofrendo 10d8 de dano elétrico em falha ou metade em sucesso. Cada nível de espaço acima do 6º acrescenta um raio que salta do alvo inicial para outro alvo.
+
+**Divergência corrigida:** o resumo anterior dizia apenas que o raio inicial saltava para alvos próximos; não registrava que o alvo inicial precisava estar visível, que os alvos adicionais podiam ser objetos, nem que o raio adicional dos espaços superiores parte do alvo inicial.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` verifica visibilidade do alvo inicial, limite dos alvos, distância em relação ao primeiro alvo, criaturas/objetos, alvo único por raio, salvaguarda/dano e progressão.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Chain Lightning](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChainLightning); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114).
 
 ### Proteção de regressão
 
