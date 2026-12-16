@@ -1961,6 +1961,10 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         damageOrHealing = "6d6 de dano psíquico em falha no teste de Inteligência CD 15.",
         mechanics = "Você contata mentalmente um semideus, o espírito de um sábio há muito morto ou outra entidade conhecedora de outro plano. Ao conjurar a magia, faça um teste de resistência de Inteligência CD 15. Em sucesso, pode fazer até cinco perguntas antes do fim da magia. O Mestre responde cada pergunta com uma palavra, como 'sim', 'não', 'talvez', 'nunca', 'irrelevante' ou 'incerto' quando a entidade não souber a resposta. Se uma resposta de uma palavra for enganosa, o Mestre pode oferecer uma frase curta. Em falha, você sofre 6d6 de dano psíquico e fica Incapacitado até concluir um Descanso Longo. Uma magia Restauração Maior conjurada em você encerra esse efeito."
     )
+    // SRD 5.2.1 (2024): the contingent spell triggers immediately on the first occurrence, whether desired or not, then ends.
+    "55-contingencia" -> copy(
+        mechanics = "Escolha uma magia de 5º círculo ou inferior que você possa conjurar, com tempo de conjuração de uma ação e que possa ter você como alvo. Você conjura essa magia como parte de Contingência e gasta os espaços de magia de ambas, mas a magia contingente não tem efeito imediatamente. Em vez disso, ela entra em efeito quando o gatilho descrito por você ocorrer. A magia contingente entra em efeito imediatamente após o gatilho acontecer pela primeira vez, queira você ou não, e então Contingência termina. A magia contingente afeta somente você, mesmo que normalmente possa afetar outras criaturas. Você só pode manter uma Contingência ativa; conjurar esta magia novamente encerra a anterior. Contingência também termina se o componente material deixar de estar com você."
+    )
     else -> this
 }
 
