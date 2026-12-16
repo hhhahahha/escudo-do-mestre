@@ -128,5 +128,40 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("orbe luminoso do tamanho aproximado de seu punho", spell)
 
 
+    def test_acid_arrow_2024_identity_is_not_the_2014_melf_spell(self):
+        self.assertIn('"5e-flecha-acida" to ("Melf\'s Acid Arrow" to "Flecha Ácida de Melf")', self.source)
+        self.assertIn('"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")', self.source)
+        self.assertIn('s("55-flecha-acida","Flecha Ácida",2,"Evocação","1 ação","27 m"', self.source)
+        self.assertIn('4d4 de ácido imediato e 2d4 no final do próximo turno', self.source)
+        self.assertIn('+1d4 no dano inicial e posterior por nível acima do 2º.', self.source)
+
+    def test_aid_2024_matches_srd_targets_hit_points_and_scaling(self):
+        self.assertIn('s("55-auxilio","Auxílio",2,"Abjuração","1 ação","9 m"', self.source)
+        self.assertIn('"Bardo, Clérigo, Druida, Paladino, Patrulheiro"', self.source)
+        self.assertIn('Cada alvo aumenta seus PV atuais e seu máximo de PV em 5.', self.source)
+        self.assertIn('O aumento de PV de cada alvo cresce em 5 por nível do espaço acima do 2º.', self.source)
+
+    def test_alarm_2024_includes_touch_or_entry_trigger_and_exempt_creatures(self):
+        self.assertIn('Escolha uma porta, uma janela ou uma área de até um Cubo de 6 m dentro do alcance.', self.source)
+        self.assertIn('sempre que uma criatura tocar ou entrar na área protegida', self.source)
+        self.assertIn('escolha quais criaturas não acionam o alarme', self.source)
+        self.assertIn('alarme audível', self.source)
+        self.assertIn('alarme mental', self.source)
+        self.assertIn('desperta você se estiver dormindo', self.source)
+
+    def test_alter_self_2024_preserves_change_appearance_and_natural_weapon_limits(self):
+        self.assertIn('não muda estatísticas, tamanho nem forma básica do corpo', self.source)
+        self.assertIn('garras (Cortante), presas (Perfurante), chifres (Perfurante) ou cascos (Contundente)', self.source)
+        self.assertIn('Quando usar um Ataque Desarmado para causar dano com a nova estrutura', self.source)
+        self.assertIn('usa o modificador do atributo de conjuração nas jogadas de ataque e dano, não Força', self.source)
+        self.assertIn('pode usar uma Ação Mágica para alterar a aparência novamente', self.source)
+
+    def test_animal_friendship_2024_charm_ends_when_caster_or_ally_deals_damage(self):
+        self.assertIn('s("55-amizade-animal","Amizade Animal",1,"Encantamento","1 ação","9 m"', self.source)
+        self.assertIn('"Bardo, Druida, Patrulheiro"', self.source)
+        self.assertIn('Sabedoria; falha: a Besta recebe a condição Enfeitiçado.', self.source)
+        self.assertIn('A magia termina se você ou um aliado causar dano ao alvo.', self.source)
+        self.assertIn('Você pode escolher uma Besta adicional por nível do espaço acima do 1º.', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
