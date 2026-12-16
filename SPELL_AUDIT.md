@@ -2914,3 +2914,21 @@ Nenhuma diferença mecânica, de classe, componente, tempo, alcance, duração o
 **Progresso do cotejo individual:** **43/43 pares examinados; auditoria de reimpressões EEPC/XGE concluída.** Foram preservados 86 registros (43 EEPC e 43 XGE), separados por fonte. Duas diferenças de lista de classe foram preservadas corretamente nos clones EEPC: Onda de Maré e Redemoinho. Esta conclusão cobre apenas o cotejo dessas 43 reimpressões e não declara concluída toda a auditoria de suplementos, variantes ou de D&D 5e/5.5e.
 
 **Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Vento Protetor — D&D Beyond](https://www.dndbeyond.com/spells/2407-warding-wind); [Esfera Aquática — D&D Beyond](https://www.dndbeyond.com/spells/2408-watery-sphere); [Redemoinho — D&D Beyond](https://www.dndbeyond.com/spells/2409-whirlwind); [Redemoinho — lista opcional XGE](https://5e.tools/spells/whirlwind-xge.html).
+
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Acalmar Emoções
+
+**ID:** `55-acalmar-emocoes` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 114.
+
+O cotejo com a descrição oficial confirmou: 2º círculo, Encantamento, Bardo/Clérigo, 1 ação, alcance 60 pés (18 m), componentes V/S, Concentração de até 1 minuto e Esfera de raio de 20 pés (6 m) centrada em um ponto escolhido dentro do alcance. Cada Humanoide na área faz um teste de resistência de Carisma. Em falha, recebe um de dois efeitos, escolhido individualmente para cada criatura:
+
+- Imunidade às condições Enfeitiçado e Amedrontado até o fim da magia; condições preexistentes ficam suprimidas durante a duração.
+- Indiferença às criaturas escolhidas pelo conjurador às quais o alvo é Hostil. O efeito termina se o alvo sofrer dano ou testemunhar seus aliados sofrerem dano; quando a magia termina, sua atitude retorna ao normal.
+
+**Divergência corrigida:** a ficha anterior generalizava os alvos como criaturas, não explicitava a restrição a Humanoides, não distinguia os dois efeitos por criatura e omitia o retorno da atitude ao normal. A correção está restrita ao registro `55-acalmar-emocoes`; nenhum registro 2014 ou suplementar foi alterado.
+
+A opção de falhar voluntariamente no teste foi preservada por ser uma regra geral de testes de resistência da edição 2024, embora a própria descrição da magia não a repita.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para a restrição a Humanoides, a área, a escolha individual, imunidade/supressão, indiferença, encerramento e retorno da atitude.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
+
