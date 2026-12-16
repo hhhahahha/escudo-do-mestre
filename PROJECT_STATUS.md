@@ -60,34 +60,15 @@ A próxima versão concentra-se em desempenho sem reduzir a fluidez do editor e 
 
 ---
 
-# Atualização prioritária — revisão editorial por edição e fonte
+# Registro histórico — auditoria editorial e exportação de catálogo (14 de dezembro de 2026)
 
-**PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.
+A PR #50 e os relatórios relacionados documentaram uma auditoria por fonte em uma linha anterior de desenvolvimento. O resumo histórico mencionou 1.230 registros (685 de 5.5e e 545 de 5e), mas essa soma não é reproduzível a partir do arquivo canônico `overlay/SpellLibrary.kt` no head atual.
 
-**Sussurros Dissonantes (SRD 5.2.1 / 2024):** mecânica detalhada adicionada e protegida por teste de exportação. A ficha agora explicita alvo visível, teste de Sabedoria, dano, deslocamento com Reação, resultado em sucesso e progressão. A validação automática desta alteração ainda depende da CI do novo head.
+Na preparação da v2.40, a extração direta da `main` encontrou 1.037 declarações/IDs únicos (362 5e, 375 5.5e e 300 suplementos). A comparação da lista de IDs da main com `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` confirmou o mesmo conjunto de 1.037 IDs. Portanto, a diferença entre 1.230 e 1.037 é tratada como divergência histórica de relatório/contagem, não como evidência de que 193 IDs tenham sido removidos.
 
-**Revisão editorial:** iniciada com matriz independente por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`. A revisão é por ficha, não por nome isolado; versões com regras diferentes permanecem separadas. Nenhum livro será marcado como revisado apenas por passar na auditoria estrutural.
+As correções documentadas nos lotes anteriores continuam como evidência histórica, mas devem ser reconciliadas com a matriz atual por ID. Uma correção pontual ou comparação secundária não será automaticamente promovida a revisão editorial integral.
 
-**Próxima fila:** concluir o SRD 5.2.1 (2024) e SRD 5.1 (2014), depois revisar cada grupo do Player’s Handbook e suplementos, sem consolidar reimpressões ou variantes antes de comparar as mecânicas.
-
----
-
-**PR #50:** aberta, candidata EDM2.0 v2.31; alterações ainda não integradas à main.  
-**Auditoria real:** CI #31 aprovada; exportação Kotlin executada e relatório independente publicado.  
-**Catálogo 5.5e (2024):** 685 registros, 685 IDs únicos, 36 grupos de fonte.  
-**Catálogo 5e (2014):** 545 registros, 545 IDs únicos, 22 grupos de fonte.  
-**Total:** 1.230 registros e 58 grupos de fonte; zero IDs duplicados e zero mistura dos prefixos 2014/2024 na auditoria independente.
-
-Correções concluídas:
-- IDs independentes para Limpar a Mente no SRD 5.1 e SRD 5.2.1, preservando Mente em Branco dos respectivos PHBs.
-- Animar Objetos, Animar Mortos e Convocar Montaria de 2024 movidas ao ramo 5.5e; as fichas 2014 permanecem no catálogo 5e.
-- Exportador e auditor normalizam aliases de SRD 5.1 (2014) e SRD 5.2.1 (2024).
-- Teste JVM verifica que cada ID permanece na edição e fonte corretas.
-
-**Única revisão editorial identificada:** Sussurros Dissonantes, no SRD 5.2.1, ainda está sem mecânica detalhada. Por isso 5e está estruturalmente APROVADA e 5.5e está em REVISAR, não reprovada. A revisão mecânica das 69 magias de World of Warcraft também continua aberta, embora seus registros tenham passado pela verificação estrutural.
-
-**Build Android:** validação estática já passou; compilação/assinatura da execução mais recente ainda em andamento no momento desta atualização.  
-**Relatório:** [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
+**Referências históricas mantidas:** as auditorias de SRD 5.1/5.2.1, os lotes de círculo, Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn, EEPC/XGE e WoW permanecem registradas em `SPELL_AUDIT.md`, `WOW_SPELL_AUDIT.md` e nos relatórios de cobertura. A 2.40 deverá consolidar seus estados sem repetir silenciosamente trabalho nem declarar conclusão sem evidência por ficha.
 
 ---
 
