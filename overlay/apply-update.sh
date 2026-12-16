@@ -501,8 +501,11 @@ done
 if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.35.txt" >> "$NOTES"
 fi
-if ! grep -Fq "EDM2.0 v2.37" "$NOTES"; then
+if ! grep -Fq "EDM2.0 v2.36" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.36.txt" >> "$NOTES"
+fi
+if ! grep -Fq "EDM2.0 v2.37" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.37.txt" >> "$NOTES"
 fi
 
 if ! grep -Fq 'versionCode = 138' "$GRADLE"; then
