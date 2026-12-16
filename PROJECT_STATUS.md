@@ -1,3 +1,20 @@
+## Atualização prioritária — bibliotecas D&D opcionais e compactadas
+
+**Candidata:** EDM2.0 v2.33 / versionCode 134, branch `feat/optional-dnd-library-zip-v233`.  
+**Objetivo:** retirar os catálogos oficiais do APK e oferecer as magias como pacotes opcionais por edição e por livro/suplemento.
+
+- A Biblioteca e o seletor de magias deixam de combinar os pacotes instalados com `baseSpellCatalog`; usam somente pacotes oficiais instalados e magias personalizadas.
+- Sem pacotes D&D instalados, o aplicativo continua disponível e a Biblioteca orienta o usuário a instalar material em Configurações.
+- Novas publicações usam ZIP schema 2 com somente `catalog.json`; o leitor mantém compatibilidade com pacotes GZIP schema 1 já instalados.
+- R8 é habilitado no build de release para remover do APK o catálogo estático que não possui mais referências de runtime. A CI verifica o DEX para detectar a presença de um identificador exclusivo do catálogo.
+- A migração do SRD 5.2.1 preserva a versão GZIP 1.0.0 e prepara a versão ZIP 1.0.1. A publicação automática depende do workflow na branch principal.
+- O SRD 5.2.1 público continua com 338 registros conhecidos; isso não declara cobertura integral. O catálogo 2014 e os demais livros/suplementos ainda precisam ser publicados individualmente.
+- A auditoria editorial e a verificação de licenças continuam independentes da compactação. Fontes comerciais não serão redistribuídas sem licença confirmada.
+
+**Validação pendente nesta candidata:** CI Android/R8, confirmação do conteúdo DEX e teste em aparelho/emulador da instalação, leitura offline, atualização, remoção e preservação das magias personalizadas.
+
+---
+
 # Atualização prioritária — revisão editorial por edição e fonte
 
 **PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.

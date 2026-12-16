@@ -8,6 +8,9 @@ on:
   push:
     branches: [main, 'integration/**', 'validation/**', 'audit/**', 'feat/**']
 
+permissions:
+  contents: write
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -15,10 +18,11 @@ jobs:
       - name: Baixar projeto
         uses: actions/checkout@v5
 
-      - name: Testar gerador de pacotes por fonte
+      - name: Testar ferramentas e preparar pacote ZIP do SRD
         run: |
           set -euo pipefail
           PYTHONPATH=tools python3 -m unittest discover -s tools/tests -p 'test_*.py'
+          python3 tools/repackage_srd_legacy_to_zip.py
 
       - name: Configurar Java
         uses: actions/setup-java@v5
@@ -96,14 +100,20 @@ jobs:
           grep -Fq 'AtomicFile' "$PACKAGE_STORE" || { echo "::error::Troca atômica de pacote oficial ausente"; exit 1; }
           grep -Fq 'MessageDigest.getInstance("SHA-256")' "$PACKAGE_STORE" || { echo "::error::Validação SHA-256 do pacote ausente"; exit 1; }
           grep -Fq 'check(!spell.custom)' "$PACKAGE_STORE" || { echo "::error::Pacote oficial não protege o armazenamento personalizado"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Catálogo não combina pacotes oficiais com a base"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Catálogo instalado ausente"; exit 1; }
+          grep -Fq 'CURRENT_SCHEMA_VERSION = 2' "$PACKAGE_STORE" || { echo "::error::Formato ZIP schema 2 ausente"; exit 1; }
+          grep -Fq 'ZipInputStream' "$PACKAGE_STORE" || { echo "::error::Leitor ZIP ausente"; exit 1; }
+          grep -Fq 'GZIPInputStream' "$PACKAGE_STORE" || { echo "::error::Compatibilidade de pacotes GZIP legados ausente"; exit 1; }
+          grep -Fq 'catalog.zip' "$PACKAGE_STORE" || { echo "::error::Armazenamento ZIP ausente"; exit 1; }
+          grep -Fq 'isMinifyEnabled = true' "$GRADLE" || { echo "::error::R8 não está habilitado no build de release"; exit 1; }
+          test -s "$PROJECT_DIR/app/proguard-rules.pro" || { echo "::error::Regras R8 para Gson/modelos ausentes"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
           grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
           grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
           grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
-          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.30.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
+          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.33.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
@@ -121,9 +131,16 @@ jobs:
           grep -Fq 'fun SpellLibraryScreen(edition: String' "$SPELLS"
           grep -Fq 'LazyColumn(' "$SPELLS"
           grep -Fq 'items(filteredSpells, key = { it.id })' "$SPELLS"
-          grep -Fq 'baseSpellCatalog(edition)' "$SPELLS" || { echo "::error::Fallback do catálogo embutido ausente"; exit 1; }
-          grep -Fq 'baseSpellCatalog(edition) + (packagedCatalog ?: emptyList()) + customSpells' "$SPELLS" || { echo "::error::Biblioteca precisa preservar catálogo base e somar pacotes por fonte"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Seletor não combina pacotes por fonte com catálogo base"; exit 1; }
+          grep -Fq 'deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Biblioteca ainda usa catálogo embutido em tempo de execução"; exit 1; }
+          grep -Fq 'deduplicateSpellEntries((OfficialSpellPackageStore.load(context, edition) ?: emptyList()) + customSpells)' "$SPELLS" || { echo "::error::Seletor não usa somente pacotes instalados e magias próprias"; exit 1; }
+          if grep -Fq 'deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)' "$SPELLS"; then echo "::error::Fallback embutido ainda está conectado ao seletor"; exit 1; fi
+          PICKER_START=$(grep -n '^fun loadSpellCollectionCatalog(' "$SPELLS" | cut -d: -f1)
+          PICKER_END=$(grep -n '^/\*\* Search-and-select dialog' "$SPELLS" | cut -d: -f1)
+          test -n "$PICKER_START" && test -n "$PICKER_END" || { echo "::error::Carregador de reconhecimento de magias ausente"; exit 1; }
+          PICKER_BLOCK=$(sed -n "${PICKER_START},${PICKER_END}p" "$SPELLS")
+          printf '%s' "$PICKER_BLOCK" | grep -Fq 'OfficialSpellPackageStore.load(context, edition).orEmpty()' || { echo "::error::Reconhecimento ainda não usa pacotes instalados"; exit 1; }
+          if printf '%s' "$PICKER_BLOCK" | grep -Fq 'baseSpellCatalog(edition)'; then echo "::error::Reconhecimento ainda mantém catálogo embutido"; exit 1; fi
+          if grep -Fq 'Exportar magias auditadas' "$SPELLS"; then echo "::error::Exportador do catálogo ainda está conectado à UI do APK"; exit 1; fi
           test -s "$GITHUB_WORKSPACE/overlay/integrate-official-spell-packages-v229.py" || { echo "::error::Script de integração de pacotes oficiais ausente"; exit 1; }
           grep -Fq 'integrate-official-spell-packages-v229.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Script de integração de pacotes oficiais não está ligado ao build"; exit 1; }
           # Custom spells with the same name as official spells remain separate and selectable.
@@ -2051,12 +2068,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 131' "$GRADLE" || {
-            echo "::error::versionCode 128 nao encontrado."
+          grep -Fq 'versionCode = 134' "$GRADLE" || {
+            echo "::error::versionCode 134 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.30"' "$GRADLE" || {
-            echo "::error::versionName 2.27 nao encontrado."
+          grep -Fq 'versionName = "2.33"' "$GRADLE" || {
+            echo "::error::versionName 2.33 nao encontrado."
             exit 1
           }
 
@@ -2227,10 +2244,20 @@ jobs:
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
           test -s "$RUNNER_TEMP/edm-release.jks"
 
-          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
-          echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          STORE_PASSWORD="$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")"
+          KEY_ALIAS="$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")"
+          KEY_PASSWORD="$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")"
+          # Mask derived credentials before exposing them to later workflow steps.
+          echo "::add-mask::$STORE_PASSWORD"
+          echo "::add-mask::$KEY_ALIAS"
+          echo "::add-mask::$KEY_PASSWORD"
+          {
+            printf 'ANDROID_KEYSTORE_FILE=%s\\n' "$RUNNER_TEMP/edm-release.jks"
+            printf 'ANDROID_KEYSTORE_PASSWORD=%s\\n' "$STORE_PASSWORD"
+            printf 'ANDROID_KEY_ALIAS=%s\\n' "$KEY_ALIAS"
+            printf 'ANDROID_KEY_PASSWORD=%s\\n' "$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+          unset STORE_PASSWORD KEY_ALIAS KEY_PASSWORD
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
@@ -2265,18 +2292,45 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.30.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.33.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
+      - name: Confirmar remoção do catálogo embutido do APK
+        env:
+          APK: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
+        run: |
+          set -euo pipefail
+          test -s "$APK"
+          if unzip -p "$APK" 'classes*.dex' | strings | grep -Fq 'supp-xge-investitureofice'; then
+            echo "::error::Dados de magia ainda foram encontrados no DEX; R8 não removeu o catálogo embutido."
+            exit 1
+          fi
+          echo "Catálogo embutido ausente do DEX do APK de release."
+          stat -c "Tamanho final do APK: %s bytes" "$APK"
+
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.30
+          name: EDM2.0-APK-v2.33
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
+
+      - name: Publicar migração ZIP do SRD no repositório
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/spells/55e
+          if git diff --cached --quiet; then
+            echo "Pacote ZIP do SRD já está publicado."
+            exit 0
+          fi
+          git commit -m "Publish SRD 5.2.1 spell package as ZIP"
+          git push origin HEAD:main
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.30
-          path: EDM2.0-PROJETO-FONTE-v2.30.zip
+          name: EDM2.0-PROJETO-FONTE-v2.33
+          path: EDM2.0-PROJETO-FONTE-v2.33.zip
           if-no-files-found: error
