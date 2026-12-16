@@ -59,7 +59,7 @@ if source.count("var packagedCatalog by remember(edition)") != 1:
     raise SystemExit("Asynchronous package load in the main library screen is incomplete.")
 
 # Package install/remove must also invalidate the v2.24 combined-picker cache.
-cache_lock_anchor = "private val spellCollectionCatalogCacheLock = Any()\\n"
+cache_lock_anchor = "private val spellCollectionCatalogCacheLock = Any()\n"
 cache_invalidator = '''internal fun invalidateSpellCollectionCatalogCache(edition: String) {
     synchronized(spellCollectionCatalogCacheLock) {
         spellCollectionCatalogCache.remove(edition)
@@ -71,7 +71,7 @@ if "internal fun invalidateSpellCollectionCatalogCache(edition: String)" not in 
         raise SystemExit("The v2.24 catalog cache lock was not found for package invalidation.")
     source = source.replace(
         cache_lock_anchor,
-        cache_lock_anchor + "\\n" + cache_invalidator,
+        cache_lock_anchor + "\n" + cache_invalidator,
         1
     )
 if "deduplicateSpellEntries((packagedCatalog ?: emptyList()) + customSpells)" not in source:
