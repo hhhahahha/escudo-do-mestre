@@ -3284,21 +3284,21 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         mechanics = "Escolha quatro pontos diferentes que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em cada ponto faz um teste de resistência de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. Objetos não mágicos na área que não estejam sendo vestidos ou carregados também sofrem o dano; objetos inflamáveis começam a queimar."
     )
     "55-espinho-mental" -> copy(
-        source = "Player's Handbook (2024)",
+        source = "SRD 5.2.1 (2024), resumo mecânico em português",
         name = "Espinho Mental",
         englishName = "Mind Spike",
-        level = 0,
-        school = "Evocação",
+        level = 2,
+        school = "Adivinhação",
         castingTime = "1 ação",
         range = "36 m",
         components = "S",
-        duration = "1 hora",
+        duration = "Concentração, até 1 hora",
         classes = "Feiticeiro, Bruxo, Mago",
         areaOfEffect = "Uma criatura que você possa ver a até 36 m",
         damageOrHealing = "3d8 de dano psíquico; metade em sucesso",
         savingThrow = "Sabedoria; falha: dano total e localização do alvo conhecida enquanto ambos estiverem no mesmo plano; sucesso: metade do dano",
         mechanics = "Você lança uma ponta de energia psiônica na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; sofre 3d8 de dano psíquico em falha ou metade em sucesso. Em falha, você também sempre conhece a localização do alvo até a magia terminar, mas somente enquanto ambos estiverem no mesmo plano de existência. Enquanto tiver esse conhecimento, o alvo não pode se esconder de você e, se estiver Invisível, não recebe os benefícios dessa condição contra você.",
-        higherLevels = "Se conjurar esta magia usando um espaço de magia de 3º círculo ou superior, o dano aumenta em 1d8 por nível do espaço acima do 2º."
+        higherLevels = "+1d8 de dano por nível do espaço acima do 2º."
     )
     "supp-xge-mindspike" -> copy(
         source = "Xanathar's Guide to Everything (XGE)",
@@ -6453,7 +6453,7 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
             rules = "Os benefícios se aplicam enquanto a criatura estiver dentro da aura."
         ),
         spell(
-            "55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "27 m",
+            "55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "9 m",
             "V, S", "1 hora", "Bardo, Druida, Feiticeiro, Bruxo, Mago",
             "Você tenta envolver uma criatura que não seja humanoide em um encanto que altera sua disposição em relação a você. Caso não resista, ela passa a considerar você uma presença amistosa, abrindo espaço para diálogo ou para evitar um confronto.",
             save = "Sabedoria; a criatura tem vantagem no teste se você ou seus aliados estiverem lutando contra ela.",
