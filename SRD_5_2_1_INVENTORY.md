@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **22** |
-| Fichas restantes para revisão integral | **317** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **139** |
-| Títulos ainda sem ID local ligado na matriz | **200** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **117** |
+| Fichas revisadas individualmente | **30** |
+| Fichas restantes para revisão integral | **309** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **143** |
+| Títulos ainda sem ID local ligado na matriz | **196** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **113** |
 
 ### Distribuição por círculo
 
@@ -67,17 +67,17 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Banishment | 4º círculo | Abjuração | Clérigo, Paladino, Feiticeiro, Bruxo, Mago | `55-banimento` | Revisada |
 | Barkskin | 2º círculo | Transmutação | Druida, Patrulheiro | `55-casca-arvore` | Revisada |
 | Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | ID candidato mapeado; cotejo pendente |
-| Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | `55-embotamento`, `55-enfraquecer-intelecto` | ID candidato mapeado; cotejo pendente |
+| Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | `55-embotamento`, `55-enfraquecer-intelecto` | Revisada |
 | Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-maldicao` | ID candidato mapeado; cotejo pendente |
-| Black Tentacles | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Black Tentacles | 4º círculo | Conjuração | Mago | `55-tentaculos-negros` | Revisada |
 | Blade Barrier | 6º círculo | Evocação | Clérigo | `55-barreira-laminas` | Revisada |
 | Bless | 1º círculo | Encantamento | Clérigo, Paladino | `55-bencao` | Revisada |
-| Blight | 4º círculo | Necromancia | Druida, Feiticeiro, Bruxo, Mago | `55-malogro`, `55-murchar` | ID candidato mapeado; cotejo pendente |
-| Blindness/Deafness | 2º círculo | Transmutação | Bardo, Clérigo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Blink | 3º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Blur | 2º círculo | Ilusão | Feiticeiro, Mago | `55-desfoque`, `55-nublar` | ID candidato mapeado; cotejo pendente |
-| Burning Hands | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Call Lightning | 3º círculo | Conjuração | Druida | `55-convocar-relampagos`, `55-invocar-relampago` | ID candidato mapeado; cotejo pendente |
+| Blight | 4º círculo | Necromancia | Druida, Feiticeiro, Bruxo, Mago | `55-malogro`, `55-murchar` | Revisada |
+| Blindness/Deafness | 2º círculo | Transmutação | Bardo, Clérigo, Feiticeiro, Mago | `55-cegueira-surdez` | Revisada |
+| Blink | 3º círculo | Transmutação | Feiticeiro, Mago | `55-piscar` | Revisada |
+| Blur | 2º círculo | Ilusão | Feiticeiro, Mago | `55-desfoque`, `55-nublar` | Revisada |
+| Burning Hands | 1º círculo | Evocação | Feiticeiro, Mago | `55-maos-flamejantes` | Revisada |
+| Call Lightning | 3º círculo | Conjuração | Druida | `55-convocar-relampagos`, `55-invocar-relampago` | Revisada |
 | Calm Emotions | 2º círculo | Encantamento | Bardo, Clérigo | `55-acalmar-emocoes` | Revisada |
 | Chain Lightning | 6º círculo | Evocação | Feiticeiro, Mago | `55-relampago-encadeado` | Revisada |
 | Charm Monster | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | `55-enfeiticar-monstro` | Revisada |
@@ -383,7 +383,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 
 ## Revisões concluídas
 
-As 22 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
+As 30 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
 ### Segunda rodada
 - **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
@@ -393,6 +393,16 @@ As 22 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 - **Goodberry** (`55-bom-fruto`): corrigidos escola, alcance, duração e consumo por Ação Bônus; incluídos nutrição diária e desaparecimento das bagas restantes.
 - **Shillelagh** (`55-bordao-magico`): removida a propriedade mágica indevida da arma.
 - **Aura of Life** (`55-aura-da-vida`) e **Barkskin** (`55-casca-arvore`): conferidas sem divergências nos campos auditados.
+
+### Terceira rodada
+- **Befuddlement** (`55-embotamento` e `55-enfraquecer-intelecto`): alinhado o teste repetido a cada 30 dias e os meios de encerrar o efeito.
+- **Black Tentacles** (`55-tentaculos-negros`): conferida sem divergências nos campos auditados.
+- **Blight** (`55-malogro` e `55-murchar`): corrigido para que criaturas do tipo Planta falhem automaticamente; plantas não mágicas que não sejam criaturas murcham e morrem sem teste.
+- **Blindness/Deafness** (`55-cegueira-surdez`): corrigido o alcance para 36 m.
+- **Blink** (`55-piscar`): corrigida a rolagem de 1d20 para 1d6 (4–6) e completado o retorno do Plano Etéreo.
+- **Blur** (`55-nublar` e `55-desfoque`): a exceção ficou restrita a Visão às Cegas ou Visão Verdadeira.
+- **Burning Hands** (`55-maos-flamejantes`): conferida sem divergências nos campos auditados.
+- **Call Lightning** (`55-convocar-relampagos` e `55-invocar-relampago`): padronizada a altura da nuvem para 3 m e completados alvo, raio, ação Mágica e bônus por tempestade.
 
 ## Fontes e limitações
 
