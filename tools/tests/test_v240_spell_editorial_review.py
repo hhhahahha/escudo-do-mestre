@@ -52,6 +52,10 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             '"55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "9 m",',
             self.source,
         )
+        self.assertIn(
+            'até a magia terminar ou até você ou seus aliados causarem dano a ele',
+            self.source,
+        )
 
     def test_mending_2024_does_not_claim_construct_repair(self):
         self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
