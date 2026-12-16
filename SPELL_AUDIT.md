@@ -2932,3 +2932,15 @@ A opção de falhar voluntariamente no teste foi preservada por ser uma regra ge
 
 **Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
 
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Relâmpago em Cadeia
+
+**ID:** `55-relampago-encadeado` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 114.
+
+A ficha mantém 6º círculo, Evocação, Feiticeiro/Mago, 1 ação, alcance de 150 pés (45 m), componentes V/S/M (três alfinetes de prata) e duração instantânea. O cotejo confirmou que o conjurador escolhe um alvo visível dentro do alcance; três raios saltam desse alvo para até três outros alvos escolhidos, cada um a até 30 pés (9 m) do alvo inicial. O alvo inicial e os adicionais podem ser criaturas ou objetos, e cada alvo só pode ser atingido por um dos raios. Cada alvo faz teste de resistência de Destreza, sofrendo 10d8 de dano elétrico em falha ou metade em sucesso. Cada nível de espaço acima do 6º acrescenta um raio que salta do alvo inicial para outro alvo.
+
+**Divergência corrigida:** a ficha anterior não explicitava que o alvo inicial precisava estar visível, que alvos adicionais podiam ser objetos, nem que os raios adicionais da progressão partem do alvo inicial. Nenhum registro 2014 foi alterado.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para visibilidade, quantidade e alcance dos alvos, alvos criatura/objeto, alvo único por raio, teste/dano e progressão.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Chain Lightning](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChainLightning); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114).
+
