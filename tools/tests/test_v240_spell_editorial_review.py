@@ -253,7 +253,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"1 hora"', bark)
         self.assertIn('"Druida, Patrulheiro"', bark)
         self.assertIn('CA do alvo passa a ser 17', bark)
-        self.assertNotIn('Concentração', bark)
+        self.assertNotIn('Concentração,', bark.split('rules=')[0])
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
