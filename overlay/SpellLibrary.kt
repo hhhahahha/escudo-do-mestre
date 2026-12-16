@@ -3268,7 +3268,7 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         mechanics = "Escolha até quatro pontos que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em um desses pontos faz um teste de resistência de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. A esfera se espalha ao redor de esquinas. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. A magia danifica objetos na área e incendeia objetos inflamáveis que não estejam sendo vestidos ou carregados."
     )
     "55-chuva-meteoros", "55-chuva-de-meteoros" -> copy(
-        source = "Player's Handbook (2024)",
+        source = "SRD 5.2.1 (2024), resumo mecânico em português; reimpresso em Player's Handbook (2024)",
         name = "Chuva de Meteoros",
         englishName = "Meteor Swarm",
         level = 9,
@@ -3332,7 +3332,7 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         mechanics = "Crie um som ou a imagem de um objeto dentro do alcance. O som pode variar de um sussurro a um grito e pode ser sua voz, a voz de outra pessoa, o rugido de um leão, uma batida de tambores ou qualquer outro som; ele continua durante a duração ou pode ocorrer em momentos distintos. A imagem não pode ser maior que um cubo de 1,5 m e não produz som, luz, cheiro ou outro efeito sensorial. Interagir fisicamente com a imagem revela a ilusão, pois objetos passam através dela. Uma criatura pode usar uma ação para examinar o som ou a imagem e fazer um teste de Inteligência (Investigação) contra sua CD de magia; em sucesso, reconhece a ilusão, que fica tênue para ela. Você pode dispensar a ilusão com uma ação ou conjurar a magia novamente."
     )
     "55-ilusao-menor" -> copy(
-        source = "Player's Handbook (2024)",
+        source = "SRD 5.2.1 (2024), resumo mecânico em português; reimpresso em Player's Handbook (2024)",
         name = "Ilusão Menor",
         englishName = "Minor Illusion",
         level = 0,
@@ -9753,7 +9753,7 @@ private fun alphabeticAuditBatch4(edition: String): List<LibrarySpell> {
             duration = "24 horas",
             classes = "Bardo, Mago",
             description = "Você protege uma criatura voluntária contra invasões psíquicas, leitura mental e tentativas mágicas de localizar, observar ou controlar sua mente.",
-            source = "Player's Handbook (2024), p. 259",
+            source = "SRD 5.2.1 (2024), resumo mecânico em português; reimpresso em Player's Handbook (2024), p. 259",
             areaOfEffect = "Uma criatura voluntária tocada",
             damageOrHealing = "Imunidade a dano psíquico e à condição Enfeitiçado",
             mechanics = "Até o fim da magia, uma criatura voluntária que você tocar fica Imune a dano psíquico e à condição Enfeitiçado. O alvo também não é afetado por efeitos que detectem suas emoções ou tendência, leiam seus pensamentos ou detectem magicamente sua localização. Nenhuma magia pode obter informações sobre o alvo, observá-lo remotamente ou controlar sua mente."
