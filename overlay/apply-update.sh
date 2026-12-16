@@ -512,10 +512,16 @@ fi
 if ! grep -Fq "EDM2.0 v2.38" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.38.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
+fi
 
-if ! grep -Fq 'versionCode = 139' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 139/' "$GRADLE"
+if ! grep -Fq 'versionCode = 140' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 140/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.38"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.38"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.39"/' "$GRADLE"
 fi
+
+# Release APK must not retain the embedded catalog; installed ZIP packages are loaded at runtime.
+python3 "$OVERLAY_DIR/../tools/enable_spell_catalog_shrinking.py" "$GRADLE"
