@@ -8,7 +8,7 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 30 fichas revisadas individualmente, 143 títulos com IDs candidatos (113 ainda sem cotejo) e 196 títulos sem ID local vinculado; 309 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 38 fichas revisadas individualmente, 147 títulos com IDs candidatos (109 ainda sem cotejo) e 192 títulos sem ID local vinculado; 301 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
@@ -568,3 +568,8 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - Versão Android candidata: versionCode 121 / versionName 2.20.
 
 Validação: a CI #1529 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os artefatos dessa execução receberam incorretamente rótulos v2.19; a correção dos nomes está nesta branch e aguarda nova execução da CI. Teste em dispositivo/emulador permanece pendente.
+
+
+- Quarta rodada do SRD 5.2.1: corrigidos Enfeitiçar Pessoa, Toque Necrótico, Orbe Cromático, Clone, Névoa Mortal e Leque Cromático; Círculo da Morte e Comando conferidos sem alterações. Os aliases de Névoa Mortal e Leque Cromático agora compartilham regras uniformes.
+- A correção de Clone separa corretamente o material consumido (diamante) do alvo alternativo (uma polegada cúbica de carne). Toque Necrótico não acrescenta mais a mão espectral persistente da redação antiga; Leque Cromático deixa de usar a reserva de PV de 2014.
+- Acrescentados oito testes de regressão para a quarta rodada. CI do novo head ainda precisa concluir; teste manual do APK continua pendente.
