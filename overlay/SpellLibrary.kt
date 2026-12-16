@@ -9825,9 +9825,7 @@ fun loadSpellCollectionCatalog(context: Context, edition: String): List<LibraryS
         Gson().fromJson<List<LibrarySpell>>(prefs.getString(customKey, "[]") ?: "[]", listType)
     }.getOrNull().orEmpty().filter { it.custom }
 
-    val disabledSources = readDisabledSpellSources(context, edition)
-    val enabledBaseSpells = baseSpellCatalog(edition).filter { isSpellSourceEnabled(it, disabledSources) }
-    return deduplicateSpellEntries(enabledBaseSpells + customSpells)
+    return deduplicateSpellEntries(baseSpellCatalog(edition) + customSpells)
         .sortedWith(compareBy<LibrarySpell> { it.level }.thenBy { it.name.lowercase() })
 }
 
@@ -9840,14 +9838,9 @@ fun SpellCollectionPickerDialog(
 ) {
     val context = LocalContext.current
     var edition by remember { mutableStateOf(if (initialEdition == "5e") "5e" else "5.5e") }
-    val disabledSources = rememberDisabledSpellSources(context, edition)
     var search by remember(edition) { mutableStateOf("") }
     var selectedLevel by remember(edition) { mutableStateOf<Int?>(null) }
-    var spells by remember(context, edition) { mutableStateOf<List<LibrarySpell>>(emptyList()) }
-    LaunchedEffect(context, edition, disabledSources) {
-        val appContext = context.applicationContext
-        spells = withContext(Dispatchers.Default) { loadSpellCollectionCatalog(appContext, edition) }
-    }
+    val spells = remember(context, edition) { loadSpellCollectionCatalog(context, edition) }
     val filteredSpells = remember(spells, search, selectedLevel) {
         spells.filter { spell ->
             (selectedLevel == null || spell.level == selectedLevel) &&
