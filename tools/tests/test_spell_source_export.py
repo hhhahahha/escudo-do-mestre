@@ -98,7 +98,7 @@ class AuditedSpellSourceExportTests(unittest.TestCase):
         self.assertIn("Biblioteca não instalada", self.integration)
         self.assertIn("Verificando os pacotes instalados...", self.integration)
         self.assertIn("OfficialSpellPackageStore.load(context, edition).orEmpty()", self.integration)
-        self.assertIn('r"baseSpellCatalog\\s*\\(\\s*edition\\s*\\)"', self.integration)
+        self.assertIn('r"baseSpellCatalog\s*\(\s*edition\s*\)"', self.integration)
 
 
 if __name__ == "__main__":
