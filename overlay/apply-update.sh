@@ -447,7 +447,18 @@ python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAI
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 
 # Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
-python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
+python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236
+python3 - "$OVERLAY_DIR/fix-durable-note-sync-v237.py.zlib.b64" "$PROJECT_DIR" <<'PYDURABLE237'
+from pathlib import Path
+import base64
+import sys
+import zlib
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-durable-note-sync-v237.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYDURABLE237'
 from pathlib import Path
 import base64
 import sys
@@ -490,13 +501,13 @@ done
 if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.35.txt" >> "$NOTES"
 fi
-if ! grep -Fq "EDM2.0 v2.36" "$NOTES"; then
+if ! grep -Fq "EDM2.0 v2.37" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.36.txt" >> "$NOTES"
 fi
 
-if ! grep -Fq 'versionCode = 137' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 137/' "$GRADLE"
+if ! grep -Fq 'versionCode = 138' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 138/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.36"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.36"/' "$GRADLE"
+if ! grep -Fq 'versionName = "2.37"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.37"/' "$GRADLE"
 fi
