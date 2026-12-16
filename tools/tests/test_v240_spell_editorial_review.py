@@ -497,7 +497,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = helper[start:end]
         self.assertIn('Esfera de 3 m de raio', spell)
         self.assertIn('não pode realizar Ações Bônus nem Reações', spell)
-        self.assertIn('role 1d10 no início', spell)
+        self.assertIn('rola 1d10 no início', spell)
         self.assertIn('1 norte, 2 leste, 3 sul, 4 oeste', spell)
         self.assertIn('2–6: não se move nem realiza ações', spell)
         self.assertIn('7–8: não se move e realiza a ação Atacar', spell)
@@ -525,7 +525,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Cilindro de 3 m de raio e 12 m de altura', spell)
         self.assertIn('Luz Curativa', spell)
         self.assertIn('Luz Solarizante', spell)
-        self.assertIn('move o cilindro até 9 m', spell)
+        self.assertIn('pode mover o cilindro até 9 m', spell)
         self.assertIn('Uma criatura só pode ser afetada uma vez por turno', spell)
         self.assertIn('+1d12 para a cura e para o dano por nível do espaço acima do 7º', spell)
 
