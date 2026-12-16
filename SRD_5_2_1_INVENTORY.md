@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **68** |
-| Fichas restantes para revisão integral | **271** |
+| Fichas revisadas individualmente | **69** |
+| Fichas restantes para revisão integral | **270** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **164** |
 | Títulos ainda sem ID local ligado na matriz | **175** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **96** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **95** |
 
 ### Distribuição por círculo
 
@@ -119,7 +119,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | Revisada |
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | Revisada |
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | `55-protecao-morte` | Revisada |
-| Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | ID candidato mapeado; cotejo pendente |
+| Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | Revisada |
 | Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -510,5 +510,18 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Divergência corrigida:** a ficha anterior condicionava a primeira proteção a não ser morte instantânea. Essa limitação não existe na redação 2024 do SRD. O texto foi alterado para retirar a condição indevida e manter como cláusula separada a negação de efeitos de morte instantânea sem dano. O registro 2014 não foi alterado.
 
 **Proteção de regressão:** teste específico cobre os campos de conjuração e as duas cláusulas independentes, além de impedir o retorno da restrição indevida.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+### Bola de Fogo Retardada — *Delayed Blast Fireball*
+
+**IDs:** `55-bola-fogo-retardada` e `55-bola-fogo-adiavel` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada e ajustada editorialmente.
+
+**Conferência:** os dois registros correspondem ao 7º círculo, Evocação; Feiticeiro e Mago; 1 ação; alcance de 150 pés (45 m); V, S, M (uma bola de guano de morcego e enxofre); Concentração até 1 minuto. A conta explode quando a magia termina, em uma Esfera de raio de 20 pés (6 m). O dano-base é 12d6 de fogo e aumenta em 1d6 sempre que seu turno termina enquanto a magia não terminou; cada criatura na área faz teste de Destreza, sofrendo o dano acumulado em falha ou metade em sucesso. Uma criatura que toca a conta faz o mesmo teste: em falha, a magia termina e explode; em sucesso, pode arremessá-la até 40 pés (12 m). Se a conta arremessada entrar no espaço de uma criatura ou colidir com objeto sólido, explode. Objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar. O dano-base aumenta em 1d6 por nível do espaço acima do 7º.
+
+**Ajuste editorial:** removida a palavra “pequena” do componente de um dos IDs, pois a fonte especifica uma bola de guano de morcego e enxofre, sem qualificar seu tamanho. Os IDs continuam separados, mas ambos recebem o mesmo ajuste mecânico compartilhado; nenhum foi apagado ou fundido.
+
+**Proteção de regressão:** teste dedicado verifica os dois registros e a regra consolidada, incluindo acumulação de dano, contato/arremesso, explosão, objetos inflamáveis e espaços superiores.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

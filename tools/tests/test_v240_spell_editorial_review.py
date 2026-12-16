@@ -803,5 +803,35 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("esse efeito é negado contra o alvo, e a magia termina", spell)
         self.assertNotIn("sem ser morto instantaneamente", spell)
 
+    def test_delayed_blast_fireball_2024_both_ids_match_srd_accumulation_and_explosion(self):
+        declarations = (
+            ('sp("55-bola-fogo-retardada"', '55-bola-fogo-retardada'),
+            ('s("55-bola-fogo-adiavel"', '55-bola-fogo-adiavel'),
+        )
+        for declaration, spell_id in declarations:
+            start = self.source.index(declaration)
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn('"Bola de Fogo', spell)
+            self.assertIn('7,"Evocação","1 ação","45 m"', spell)
+            self.assertIn('"Concentração, até 1 minuto"', spell)
+            self.assertIn('"Feiticeiro, Mago"', spell)
+            self.assertIn('"V, S, M (', spell)
+            self.assertNotIn("pequena bola", spell.lower())
+        start = self.source.index('"55-bola-fogo-retardada", "55-bola-fogo-adiavel" -> copy(')
+        end = self.source.index('"55-espada-arcana" -> copy(', start)
+        override = self.source[start:end]
+        self.assertIn('areaOfEffect = "Esfera de 6 m de raio"', override)
+        self.assertIn('12d6 de dano de fogo inicial; +1d6 no final de cada turno seu enquanto a magia não terminar', override)
+        self.assertIn('Destreza; falha: dano de fogo acumulado total. Sucesso: metade do dano.', override)
+        self.assertIn('Quando a magia termina, a conta explode', override)
+        self.assertIn('Se uma criatura tocar a conta antes do fim da magia', override)
+        self.assertIn('arremessar a conta até 12 m', override)
+        self.assertIn('entrar no espaço de uma criatura ou colidir com um objeto sólido', override)
+        self.assertIn('objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar', override)
+        self.assertIn('O dano-base aumenta em 1d6 por nível do espaço acima do 7º.', override)
+        self.assertIn('"55-bola-fogo-retardada" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
+        self.assertIn('"55-bola-fogo-adiavel" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

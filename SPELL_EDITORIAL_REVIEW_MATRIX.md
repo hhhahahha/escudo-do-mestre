@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 164 títulos com ID candidato localizado (96 ainda sem cotejo editorial) e 175 sem ID local ligado; assim, 271 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro, Luz do Dia e Proteção contra a Morte. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 164 títulos com ID candidato localizado (95 ainda sem cotejo editorial) e 175 sem ID local ligado; assim, 270 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro, Luz do Dia, Proteção contra a Morte e Bola de Fogo Retardada. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -448,5 +448,16 @@ Os dois IDs foram revisados individualmente e mapeiam para Daylight. Ambos corre
 A conferência confirmou 4º círculo, Abjuração; Clérigo e Paladino; 1 ação; toque; componentes V/S; duração de 8 horas. A primeira proteção atua na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia: ele fica com 1 PV e a magia termina. Separadamente, se a magia ainda estiver ativa quando o alvo for sujeito a efeito que o mataria instantaneamente sem causar dano, esse efeito é negado e a magia termina.
 
 **Divergência:** o resumo anterior restringia a primeira cláusula aos casos em que o alvo não fosse morto instantaneamente. A redação do SRD 5.2.1 não contém essa restrição; a primeira cláusula refere-se à redução a 0 PV, sem limitar a causa. A morte instantânea sem dano está tratada na cláusula seguinte. A ficha 2024 foi corrigida, com teste de regressão dedicado. A ficha 2014 permanece inalterada para auditoria própria.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Bola de Fogo Retardada (*Delayed Blast Fireball*)
+
+**IDs:** `55-bola-fogo-retardada` e `55-bola-fogo-adiavel` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+Os dois registros são provenientes de lotes do SRD 5.2.1 e compartilham o ajuste mecânico aplicado aos dois IDs. A ficha corresponde ao 7º círculo, Evocação; Feiticeiro e Mago; 1 ação; alcance de 150 pés (45 m); V/S/M (uma bola de guano de morcego e enxofre); Concentração até 1 minuto; Esfera de raio de 20 pés (6 m); dano-base de 12d6, acumulando +1d6 ao fim de cada turno do conjurador enquanto a magia não terminar; teste de Destreza para o dano acumulado; interação de toque com teste, explosão em falha e arremesso de até 40 pés em sucesso; detonação se a conta arremessada entrar no espaço de criatura ou colidir com objeto sólido; ignição de objetos inflamáveis não vestidos/carregados; +1d6 ao dano-base por círculo acima do 7º.
+
+**Ajuste editorial:** retirado “pequena” de um dos componentes materiais, detalhe ausente na fonte primária. A mecânica compartilhada foi verificada para ambos os IDs; nenhuma identidade foi fundida ou removida.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

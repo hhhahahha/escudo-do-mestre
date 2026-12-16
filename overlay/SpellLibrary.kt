@@ -8999,7 +8999,7 @@ private fun nextSpellBatch23(edition: String): List<LibrarySpell> {
         s("55-aliado-extraplanar", "Aliado Extraplanar", 6, "Conjuração", "10 minutos", "18 m", "V, S", "Instantânea", "Clérigo",
             "Você solicita ajuda a uma entidade extraplanar, que pode enviar um celestial, elemental ou outro aliado para negociar uma tarefa.",
             rules = "A entidade não é obrigada a servir gratuitamente. O serviço e a recompensa são negociados conforme a natureza da criatura."),
-        s("55-bola-fogo-adiavel", "Bola de Fogo Adiável", 7, "Evocação", "1 ação", "45 m", "V, S, M (uma pequena bola de guano de morcego e enxofre)", "Concentração, até 1 minuto", "Feiticeiro, Mago",
+        s("55-bola-fogo-adiavel", "Bola de Fogo Adiável", 7, "Evocação", "1 ação", "45 m", "V, S, M (uma bola de guano de morcego e enxofre)", "Concentração, até 1 minuto", "Feiticeiro, Mago",
             "Uma esfera flamejante permanece suspensa no ponto escolhido e acumula energia até explodir.",
             area = "Esfera de 6 m de raio", damage = "12d6 de dano de fogo", save = "Destreza; sucesso reduz o dano à metade.",
             rules = "A explosão pode ser adiada enquanto você mantiver a Concentração. O dano aumenta em 1d6 para cada rodada de espera, até o limite da magia."),
