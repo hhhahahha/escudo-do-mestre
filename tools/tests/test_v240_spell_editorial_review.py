@@ -70,5 +70,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("Constructo", mending_override)
 
 
+    def test_calm_emotions_2024_matches_srd_humanoid_targets_and_effects(self):
+        start = self.source.index('s("55-acalmar-emocoes"')
+        end = self.source.index('s("55-cone-frio"', start)
+        spell = self.source[start:end]
+        self.assertIn("Humanoides em uma Esfera de raio de 6 m", spell)
+        self.assertIn("centrada em um ponto que escolha dentro do alcance", spell)
+        self.assertIn("Escolha um dos efeitos para cada Humanoide que falhar", spell)
+        self.assertIn("Imune às condições Enfeitiçado e Amedrontado", spell)
+        self.assertIn("suprimida durante a duração, sem ser encerrada", spell)
+        self.assertIn("Indiferente às criaturas de sua escolha às quais é Hostil", spell)
+        self.assertIn("testemunhar seus aliados sofrerem dano", spell)
+        self.assertIn("a atitude do alvo retorna ao normal", spell)
+        self.assertIn("o alvo pode escolher falhar", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
