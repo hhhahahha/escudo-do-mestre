@@ -1,19 +1,22 @@
 # EDM2.0 v2.39 — bibliotecas ativáveis por livro/suplemento
 
-**Branch:** `feat/individual-spell-library-toggles`, baseada na restauração 2.38.
+**Estado:** concluída e aprovada para a main em 16 de dezembro de 2026.  
+**Versão:** versionName 2.39 / versionCode 142.  
+**Base:** v2.38 restaurada, versionCode 141.  
+**CI:** execução #1993 aprovada no commit ac879a14e2f9d06a369ee84facb4155355470a4f; APK assinado/verificado e artefatos gerados.  
+**Teste físico:** confirmado pelo responsável do projeto.
 
-- [x] Restaurar a base funcional v2.38 na `main` após o problema de inicialização da 2.39 anterior.
-- [x] Desativar R8/minificação e recuperar APK assinado na faixa de 16 MB.
-- [x] Manter versionName 2.38 e elevar versionCode para 141 para permitir atualização sem downgrade.
-- [ ] Implementar controles locais por livro/suplemento nas edições 5e e 5.5e.
-- [ ] Aplicar filtros à Biblioteca e ao seletor das caixinhas.
-- [ ] Preservar magias personalizadas e reimpressões com atribuições múltiplas.
-- [ ] Remover o gerenciador de download GZIP, o exportador ZIP e a infraestrutura de publicação por pacotes.
-- [ ] Validar CI, APK assinado, tamanho do APK e testes de regressão.
-- [ ] Testar no Android físico: abrir o app, alternar fontes, fechar/reabrir e confirmar que fichas e magias personalizadas permanecem intactas.
+- [x] Restaurar e preservar a base funcional v2.38.
+- [x] Manter R8/minificação desativado e APK na faixa aproximada de 16 MB.
+- [x] Implementar controles locais por livro/suplemento nas edições 5e e 5.5e.
+- [x] Aplicar filtros à Biblioteca e ao seletor das caixinhas.
+- [x] Preservar magias personalizadas e reimpressões com atribuições múltiplas.
+- [x] Remover o gerenciador de download GZIP, o exportador ZIP e a infraestrutura de publicação por pacotes.
+- [x] Aprovar testes, auditoria, compilação, assinatura e verificação na CI.
+- [x] Confirmar o funcionamento no Android físico.
+- [x] Consolidar a versão 2.39 como principal e atualizar a documentação.
 
-**Regra de segurança:** desativar uma fonte apenas oculta suas magias. Nenhuma ficha é apagada. A restauração 2.38 está compilada e assinada; a candidata 2.39 ainda depende da CI e de teste no aparelho.
-
+**Regra de segurança:** desativar uma fonte apenas oculta suas magias. Nenhuma ficha, magia personalizada ou catálogo incorporado é apagado.
 
 ---
 
@@ -84,13 +87,12 @@
 
 # Quadro de continuidade
 
-**Revisado em:** 14 de dezembro de 2026  
-**Branch principal:** `main` — base restaurada EDM2.0 v2.38 / versionCode 141.  
-**Branch de trabalho:** `feat/individual-spell-library-toggles`.  
-**PR:** candidata de controles individuais por fonte; revisão pendente.  
-**Versão candidata:** EDM2.0 v2.39 / versionCode 142.  
-**CI:** a restauração 2.38 foi aprovada; a CI da candidata com interruptores por fonte ainda precisa validar o build assinado.  
-**Teste físico/emulador:** pendente.
+**Revisado em:** 16 de dezembro de 2026  
+**Branch principal:** `main` — EDM2.0 v2.39 / versionCode 142, baseada na restauração funcional v2.38 / code 141.  
+**Branch integrada:** `feat/individual-spell-library-toggles`.  
+**PR:** #58 — integrada após CI e teste em Android físico aprovados.  
+**CI:** execução #1993 aprovada; APK assinado e verificado, artefatos gerados.  
+**Teste físico:** confirmado pelo responsável do projeto.
 ## WoW — Fase 13
 
 - [x] Comparar Nova Gélida (Frost Nova) com transcrição secundária e registrar os campos examinados.
