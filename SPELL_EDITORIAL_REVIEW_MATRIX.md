@@ -44,7 +44,7 @@ Aprovação estrutural, conferência de título/círculo em índice público e c
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sussurros Dissonantes recebeu complementação mecânica e teste de regressão; lotes pontuais de círculos altos e outras fichas estão registrados em `SPELL_AUDIT.md`. | Conciliar a lista de IDs revisados e cotejar todas as fichas restantes com o SRD oficial. |
+| SRD 5.2.1 (2024) | Em revisão | Sete fichas estão revisadas individualmente por ID: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro e Acalmar Emoções; outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -73,6 +73,7 @@ Aprovação estrutural, conferência de título/círculo em índice público e c
 | 5.5e (2024) | SRD 5.2.1 | `55-consertar` — Reparar (*Mending*) | **Revisada.** Tempo, alcance, componentes, duração, listas de classe, limite do reparo e tratamento de itens mágicos conferidos contra a fonte oficial. |
 | 5.5e (2024) | SRD 5.2.1 | `55-espinho-mental` — Espinho Mental (*Mind Spike*) | **Revisada.** Corrigida divergência grave: nível 0/Evocação e componentes/alcance incorretos foram substituídos por nível 2/Adivinhação, S, 36 m e Concentração até 1 hora; rastreamento e progressão cotejados. |
 | 5.5e (2024) | SRD 5.2.1 | `55-enfeiticar-monstro` — Enfeitiçar Monstro (*Charm Monster*) | **Revisada.** Corrigido alcance de 27 m para 9 m e completado o encerramento do encanto quando o conjurador ou aliados causam dano ao alvo. Classes, salvaguarda, amizade e progressão conferidas. |
+| 5.5e (2024) | SRD 5.2.1 | `55-acalmar-emocoes` — Acalmar Emoções (*Calm Emotions*) | **Revisada e corrigida.** Restaurada a restrição a Humanoides, a esfera centrada em ponto escolhido, a escolha individual entre os dois efeitos e o retorno da atitude ao normal; teste de regressão adicionado. |
 
 A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
@@ -135,9 +136,24 @@ O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revi
 
 **Fonte primária:** [D&D Beyond — Basic Rules 2024, Charm Monster](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CharmMonster); [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
 
+### Acalmar Emoções — `55-acalmar-emocoes` (*Calm Emotions*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página 114. A ficha mantém 2º círculo, Encantamento, Bardo/Clérigo, 1 ação, alcance de 18 m (60 pés), componentes V/S e Concentração de até 1 minuto. A área é uma Esfera de 6 m de raio centrada em um ponto escolhido dentro do alcance. Cada **Humanoide** na área faz teste de resistência de Carisma; em falha, recebe um dos dois efeitos, escolhido individualmente por criatura:
+
+1. Imunidade às condições Enfeitiçado e Amedrontado até o fim da magia; condições preexistentes ficam suprimidas durante a duração, não encerradas.
+2. Indiferença às criaturas escolhidas pelo conjurador às quais o alvo é Hostil; o efeito termina se o alvo sofrer dano ou testemunhar seus aliados sofrerem dano. Quando a magia termina, a atitude retorna ao normal.
+
+**Divergência encontrada:** a descrição anterior dizia genericamente “criaturas na área”, não limitava o alvo a Humanoides e não explicava a escolha separada de um efeito para cada alvo. A regra também omitia o retorno explícito da atitude ao normal. A correção foi aplicada somente ao ID `55-acalmar-emocoes`.
+
+**Falha voluntária:** mantida. Embora a descrição individual da magia não repita essa opção, a regra geral de testes de resistência de 2024 permite escolher falhar sem rolar; isso não é uma divergência da ficha.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora verifica a restrição a Humanoides, a esfera centrada no ponto escolhido, os dois efeitos, a supressão de condições, o gatilho de término e o retorno da atitude ao normal.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
+
 ### Proteção de regressão
 
-`tools/tests/test_v240_spell_editorial_review.py` agora verifica nível, escola, alcance, componentes, duração, classes, efeito de rastreamento e progressão de Espinho Mental, além do alcance e término de Enfeitiçar Monstro. Essas duas correções foram feitas apenas na branch da 2.40; a `main` 2.39 permanece intacta.
+`tools/tests/test_v240_spell_editorial_review.py` agora verifica nível, escola, alcance, componentes, duração, classes, efeito de rastreamento e progressão de Espinho Mental, além do alcance e término de Enfeitiçar Monstro e dos alvos/efeitos de Acalmar Emoções. Essas duas correções foram feitas apenas na branch da 2.40; a `main` 2.39 permanece intacta.
 
 ## Reimpressões EEPC/XGE
 
