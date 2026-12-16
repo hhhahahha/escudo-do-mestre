@@ -1943,6 +1943,24 @@ private fun LibrarySpell.withCompletedSpellRules(): LibrarySpell = when (id) {
         higherLevels = "O raio da esfera aumenta em 1,5 m por nível do espaço acima do 4º.",
         mechanics = "Cada criatura na esfera deve ser bem-sucedida em um teste de resistência de Sabedoria ou fica Confusa. Enquanto estiver afetada, não pode realizar Ações Bônus nem Reações e rola 1d10 no início de cada um de seus turnos: 1: não realiza uma ação e usa todo o deslocamento para se mover; role 1d4 para determinar a direção (1 norte, 2 leste, 3 sul, 4 oeste). 2–6: não se move nem realiza ações. 7–8: não se move e realiza a ação Atacar para fazer um ataque corpo a corpo contra uma criatura aleatória ao alcance; se não houver uma, não realiza ação. 9–10: escolhe seu comportamento. Ao final de cada um dos seus turnos, a criatura afetada repete o teste de Sabedoria, encerrando a magia sobre si em um sucesso."
     )
+    // SRD 5.2.1 (2024): Conjure Elemental adds 1d8 per slot level above 5.
+    "55-conjurar-elemental" -> copy(
+        higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 5º."
+    )
+    // SRD 5.2.1 (2024): Conjure Fey adds 1d12 per slot level above 6.
+    "55-conjurar-feerico" -> copy(
+        higherLevels = "O dano aumenta em 1d12 por nível do espaço acima do 6º."
+    )
+    // SRD 5.2.1 (2024): Conjure Minor Elementals adds 1d8 per slot level above 4.
+    "55-conjurar-elementais-menores" -> copy(
+        higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º."
+    )
+    // SRD 5.2.1 (2024): Contact Other Plane has a fixed DC 15 save and explicit success/failure outcomes.
+    "55-contato-extraplanar" -> copy(
+        savingThrow = "Inteligência CD 15; sucesso: pode fazer até cinco perguntas; falha: 6d6 de dano psíquico e condição Incapacitado até concluir um Descanso Longo.",
+        damageOrHealing = "6d6 de dano psíquico em falha no teste de Inteligência CD 15.",
+        mechanics = "Você contata mentalmente um semideus, o espírito de um sábio há muito morto ou outra entidade conhecedora de outro plano. Ao conjurar a magia, faça um teste de resistência de Inteligência CD 15. Em sucesso, pode fazer até cinco perguntas antes do fim da magia. O Mestre responde cada pergunta com uma palavra, como 'sim', 'não', 'talvez', 'nunca', 'irrelevante' ou 'incerto' quando a entidade não souber a resposta. Se uma resposta de uma palavra for enganosa, o Mestre pode oferecer uma frase curta. Em falha, você sofre 6d6 de dano psíquico e fica Incapacitado até concluir um Descanso Longo. Uma magia Restauração Maior conjurada em você encerra esse efeito."
+    )
     else -> this
 }
 
