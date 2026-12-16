@@ -626,5 +626,99 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('não produz calor nem consome combustível', spell)
         self.assertIn('Pode ser coberta ou escondida, mas não apagada', spell)
 
+
+
+    def test_control_water_2024_has_official_classes_and_four_effects(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-controlar-agua" -> copy(')
+        end = helper.index('"55-criar-destruir-agua" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Clérigo, Druida, Mago', self.source[self.source.index('s("55-controlar-agua"'):self.source.index('s("55-controlar-agua"') + 400])
+        self.assertIn('uma mistura de água e poeira', spell)
+        for effect in ('Inundação:', 'Separar Água:', 'Redirecionar Fluxo:', 'Redemoinho:'):
+            self.assertIn(effect, spell)
+        self.assertIn('25% de chance de virar', spell)
+        self.assertIn('2d8 de dano contundente', spell)
+        self.assertIn('Força (Atletismo)', spell)
+
+    def test_control_weather_2024_matches_five_mile_radius_and_outdoor_limit(self):
+        start = self.source.index('s("55-controlar-clima"')
+        spell = self.source[start:start + 1800]
+        self.assertIn('"Clérigo, Druida, Mago"', spell)
+        self.assertIn('Raio de 8 km centrado em você', spell)
+        self.assertIn('termina antecipadamente se entrar em um recinto fechado', spell)
+        self.assertIn('1d4 × 10 minutos', spell)
+        self.assertIn('Precipitação:', spell)
+        self.assertIn('Temperatura:', spell)
+        self.assertIn('Vento:', spell)
+
+    def test_counterspell_2024_uses_constitution_save_and_does_not_expend_slot(self):
+        start = self.source.index('sp("55-contramagica"')
+        spell = self.source[start:start + 1300]
+        self.assertIn('Constituição; falha: a magia se dissipa sem efeito', spell)
+        self.assertIn('ação, ação bônus ou Reação usada para conjurá-la é desperdiçada', spell)
+        self.assertIn('o espaço não é gasto', spell)
+        self.assertIn('Feiticeiro, Bruxo, Mago', spell)
+
+    def test_create_food_and_water_2024_matches_quantities_and_spoilage(self):
+        start = self.source.index('s("55-criar-comida-agua"')
+        spell = self.source[start:start + 1100]
+        self.assertIn('45 pounds', spell) if '45 pounds' in spell else self.assertIn('20 kg de comida e 114 litros', spell)
+        self.assertIn('114 litros de água fresca', spell)
+        self.assertIn('estraga após 24 horas', spell)
+        self.assertIn('"Clérigo, Paladino"', spell)
+
+    def test_create_or_destroy_water_2024_uses_sand_and_upcasts_quantity_or_cube(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criar-destruir-agua" -> copy(')
+        end = helper.index('"55-criar-mortos-vivos" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('uma mistura de água e areia', spell)
+        self.assertIn('38 litros', spell)
+        self.assertIn('Cubo de 9 m', spell)
+        self.assertIn('38 litros adicionais', spell)
+        self.assertIn('aumenta em 1,5 m', spell)
+        self.assertNotIn('apenas 38 litros', spell)
+
+    def test_create_undead_2024_has_corpse_size_control_and_updated_upcast_types(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criar-mortos-vivos" -> copy(')
+        end = helper.index('"55-criacao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('150 PO para cada cadáver', spell)
+        self.assertIn('Humanoides Médios ou Pequenos', spell)
+        self.assertIn('só pode conjurar esta magia à noite', spell)
+        self.assertIn('Esquivar e só se move para evitar dano', spell)
+        self.assertIn('continua a segui-la até completar a tarefa', spell)
+        self.assertIn('Carniçais Vorazes ou Aparições', spell)
+        self.assertIn('duas Múmias', spell)
+        self.assertNotIn('Carniçais Grandes', spell)
+
+    def test_creation_2024_uses_paintbrush_materials_table_and_cube_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criacao" -> copy(')
+        end = helper.index('"55-curar-ferimentos" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('M (um pincel)', spell)
+        self.assertIn('Cubo de 1,5 m', spell)
+        self.assertIn('Pendor das Sombras', spell)
+        self.assertIn('Matéria vegetal: 24 horas', spell)
+        self.assertIn('Pedra ou cristal: 12 horas', spell)
+        self.assertIn('Metais preciosos: 1 hora', spell)
+        self.assertIn('Gemas: 10 minutos', spell)
+        self.assertIn('Adamantina ou mitral: 1 minuto', spell)
+        self.assertIn('aumenta em 1,5 m', spell)
+
+    def test_cure_wounds_2024_does_not_exclude_undead_or_constructs(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-curar-ferimentos" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('2d8 + seu modificador de atributo de conjuração', spell)
+        self.assertNotIn('não tem efeito sobre Mortos-Vivos', spell)
+        self.assertNotIn('nem Constructos', spell)
+        declaration = self.source.index('s("55-curar-ferimentos"')
+        self.assertIn('2d8 para cada nível do espaço acima do 1º', self.source[declaration:declaration + 1000])
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
