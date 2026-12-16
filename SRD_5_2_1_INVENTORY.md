@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **30** |
-| Fichas restantes para revisão integral | **309** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **143** |
-| Títulos ainda sem ID local ligado na matriz | **196** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **113** |
+| Fichas revisadas individualmente | **38** |
+| Fichas restantes para revisão integral | **301** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **147** |
+| Títulos ainda sem ID local ligado na matriz | **192** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **109** |
 
 ### Distribuição por círculo
 
@@ -81,15 +81,15 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Calm Emotions | 2º círculo | Encantamento | Bardo, Clérigo | `55-acalmar-emocoes` | Revisada |
 | Chain Lightning | 6º círculo | Evocação | Feiticeiro, Mago | `55-relampago-encadeado` | Revisada |
 | Charm Monster | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | `55-enfeiticar-monstro` | Revisada |
-| Charm Person | 1º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Chill Touch | Truque | Necromancia | Feiticeiro, Bruxo, Mago | `55-toque-arrepiante` | ID candidato mapeado; cotejo pendente |
-| Chromatic Orb | 1º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Circle of Death | 6º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-circulo-da-morte`, `55-circulo-morte` | ID candidato mapeado; cotejo pendente |
+| Charm Person | 1º círculo | Encantamento | Bardo, Druida, Feiticeiro, Bruxo, Mago | `55-enfeiticar-pessoa` | Revisada |
+| Chill Touch | Truque | Necromancia | Feiticeiro, Bruxo, Mago | `55-toque-arrepiante` | Revisada |
+| Chromatic Orb | 1º círculo | Evocação | Feiticeiro, Mago | `55-orbe-cromatico` | Revisada |
+| Circle of Death | 6º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-circulo-da-morte`, `55-circulo-morte` | Revisada |
 | Clairvoyance | 3º círculo | Adivinhação | Bardo, Clérigo, Feiticeiro, Mago | `55-clarividencia` | Revisada |
-| Clone | 8º círculo | Necromancia | Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Cloudkill | 5º círculo | Conjuração | Feiticeiro, Mago | `55-nevoa-mortal`, `55-nuvem-mortifera` | ID candidato mapeado; cotejo pendente |
-| Color Spray | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-leque-colorido`, `55-leque-cromatico` | ID candidato mapeado; cotejo pendente |
-| Command | 1º círculo | Encantamento | Bardo, Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Clone | 8º círculo | Necromancia | Mago | `55-clone` | Revisada |
+| Cloudkill | 5º círculo | Conjuração | Feiticeiro, Mago | `55-nevoa-mortal`, `55-nuvem-mortifera` | Revisada |
+| Color Spray | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-leque-colorido`, `55-leque-cromatico` | Revisada |
+| Command | 1º círculo | Encantamento | Bardo, Clérigo, Paladino | `55-comando` | Revisada |
 | Commune | 5º círculo | Adivinhação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
 | Commune with Nature | 5º círculo | Adivinhação | Druida, Patrulheiro | `55-comunhao-com-natureza`, `55-comunhao-natureza` | ID candidato mapeado; cotejo pendente |
 | Comprehend Languages | 1º círculo | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -383,7 +383,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 
 ## Revisões concluídas
 
-As 30 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
+As 38 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
 ### Segunda rodada
 - **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
@@ -403,6 +403,16 @@ As 30 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 - **Blur** (`55-nublar` e `55-desfoque`): a exceção ficou restrita a Visão às Cegas ou Visão Verdadeira.
 - **Burning Hands** (`55-maos-flamejantes`): conferida sem divergências nos campos auditados.
 - **Call Lightning** (`55-convocar-relampagos` e `55-invocar-relampago`): padronizada a altura da nuvem para 3 m e completados alvo, raio, ação Mágica e bônus por tempestade.
+
+### Quarta rodada
+- **Charm Person** (`55-enfeiticar-pessoa`): completados o término por dano causado pelo conjurador ou aliados e o estado Amigável da criatura Enfeitiçada.
+- **Chill Touch** (`55-toque-arrepiante`): removido o efeito adicional de uma mão espectral agarrar o alvo, que não existe no SRD 2024.
+- **Chromatic Orb** (`55-orbe-cromatico`): detalhados os seis tipos de dano, o gatilho de salto por resultados duplicados nos d8 e o limite de saltos pelo círculo do espaço.
+- **Circle of Death** (`55-circulo-da-morte` e `55-circulo-morte`): conferida sem divergências nos campos auditados.
+- **Clone** (`55-clone`): corrigido o componente material; a polegada cúbica de carne é parte do alvo, não componente material consumido.
+- **Cloudkill** (`55-nuvem-mortifera` e `55-nevoa-mortal`): unificadas as variantes; incluídos os gatilhos de salvaguarda, o limite por turno, o movimento da esfera e o efeito do vento forte.
+- **Color Spray** (`55-leque-colorido` e `55-leque-cromatico`): removida a mecânica antiga de reserva de PV; agora usa teste de Constituição contra a condição Cego.
+- **Command** (`55-comando`): conferida sem divergências nos cinco comandos e no escalonamento.
 
 ## Fontes e limitações
 
