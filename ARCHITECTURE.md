@@ -56,23 +56,19 @@ O arquivo também contém:
 
 A interface oferece bibliotecas distintas para D&D 5e e D&D 5.5e. Manter essa separação: nomes semelhantes não significam necessariamente que uma magia tenha regras idênticas nas duas edições.
 
-## Biblioteca oficial em pacotes — primeira camada em desenvolvimento
+## Bibliotecas oficiais opcionais — pacotes ZIP
 
-**Estado:** leitor/instalador de pacotes implementado na candidata v2.29; ainda não há pacote publicado nem URL pública de manifesto. A especificação operacional está em [SPELL_PACKAGE_FORMAT.md](SPELL_PACKAGE_FORMAT.md).
+**Candidata:** EDM2.0 v2.39. A base é a `main` com as correções da v2.38; esta integração não substitui nem retrocede os patches de estabilidade.
 
-O arquivo `overlay/OfficialSpellPackage.kt` define o formato e o armazenamento de pacotes oficiais:
+- A Biblioteca e o seletor de magias usam apenas os pacotes oficiais instalados para a edição escolhida e as magias personalizadas locais. O catálogo embutido deixa de ser fallback de runtime.
+- Novas publicações usam schema 2 em ZIP, contendo somente `catalog.json`. O leitor mantém compatibilidade com schema 1/GZIP para instalações antigas.
+- Cada livro/suplemento continua independente dentro da edição. Índices, manifestos, IDs, edição, quantidade de registros, tamanho e SHA-256 são validados.
+- A instalação ativa uma versão somente depois da validação e da gravação atômica. Atualização e remoção afetam somente o pacote selecionado; magias personalizadas ficam em armazenamento separado.
+- R8 é habilitado após a retirada das referências de runtime ao catálogo estático. A CI verifica se um identificador exclusivo do catálogo ainda aparece no DEX do APK.
+- O gerador ZIP é determinístico. A migração do SRD 5.2.1 mantém o GZIP legado e prepara a versão ZIP 1.0.1.
+- Não publicar livros ou suplementos comerciais sem confirmar os direitos de redistribuição. A auditoria estrutural não substitui revisão editorial nem autorização de licença.
 
-- Manifesto com edição, versão do pacote, versão do esquema, quantidade de registros, tamanho comprimido, SHA-256 e URL HTTPS do catálogo GZIP/JSON.
-- Download em `Dispatchers.IO`, limites de tamanho, validação de HTTPS e verificação SHA-256 antes de descompactar.
-- Validação do número de registros, IDs não vazios e únicos, ausência de entradas personalizadas e separação dos IDs exclusivos 2014/2024.
-- Armazenamento privado em `filesDir/official_spell_packages/`, por edição e versão.
-- Ativação por ponteiro `active.json` gravado com `AtomicFile`; uma versão só passa a ser ativa após download e validação integral.
-- Leitura offline do pacote instalado por `baseSpellCatalog`, com fallback para o catálogo embutido quando o pacote está ausente ou inválido.
-- Remoção limitada ao diretório do pacote oficial e invalidação do cache. As preferências `custom_spells_5e` e `custom_spells_55e` não são lidas nem alteradas pelo gerenciador.
-
-**Limite desta primeira camada:** o catálogo continua embutido no APK como fallback e ainda não existe exportador/release de pacotes, manifesto hospedado, ação de download na interface ou fluxo de remoção visível. Não anunciar a biblioteca como baixável até publicar os arquivos, ligar o endereço do manifesto à interface e validar todo o ciclo em dispositivo.
-
-O próximo passo é gerar os pacotes a partir do catálogo resolvido, publicar um manifesto por edição e acrescentar ações de baixar, verificar atualização e remover. Começar pela edição 5.5e; manter 2014 independente.
+A aprovação da candidata depende dos testes Python, da CI Android, da verificação do DEX e de testes em aparelho cobrindo instalação, leitura offline, atualização, remoção e preservação de dados personalizados.
 
 ## Fluxo de atualização e compilação
 

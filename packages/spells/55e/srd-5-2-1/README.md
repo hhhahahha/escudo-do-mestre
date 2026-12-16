@@ -2,12 +2,12 @@
 
 - Identificador: `srd-5-2-1`
 - Edição: D&D 5.5e (2024)
-- Versão: 1.0.0
-- Esquema: 1
+- Versão: 1.0.1
+- Esquema: 2
 - Registros: 338
-- Catálogo: `1.0.0/catalog.json.gz`
-- Tamanho compactado: 346181 bytes
-- SHA-256: `0586fbae6961be8b45a84040559ddab9267887fc86c333f3272cb2b889c6c472`
+- Catálogo: 1.0.1/catalog.zip
+- Tamanho compactado: 77100 bytes
+- SHA-256: 8f40ec7b929a774cec999005c78159d2b81b4b8fc1a721a0a53538bfd7521ef4
 
 Este pacote reúne somente os registros SRD 5.2.1 presentes no catálogo atual. Ele não representa, por si só, todas as magias do Livro do Jogador 2024.
 
