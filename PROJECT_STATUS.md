@@ -1,3 +1,17 @@
+# Estado da candidata — EDM2.0 v2.38
+
+**Branch:** `fix/v238-consolidation-stability`, derivada da cabeça validada da v2.37.  
+**Base consolidada:** `main` é ancestral da linha de recuperação; a base está 91 commits à frente da `main` e a v2.37 acrescenta mais 25 commits.  
+**Versão candidata:** versionName 2.38 / versionCode 139.  
+**Correção da capa:** o script `fix-note-cover-delete-stability-v234.py` já existe na base da v2.37, tem o mesmo conteúdo da PR #52 e é executado por `overlay/apply-update.sh`. Não reaplicamos o patch.  
+**PR #52:** a CI anterior compilou e assinou o APK; falhou somente numa verificação DEX que exigia uma frase inteira de magia. Essa asserção não foi reutilizada, porque não mede de forma confiável a integridade do catálogo.  
+
+**Escopo da 2.38:** consolidar toda a linha de desenvolvimento sobre a `main`, manter os patches de capa/editor, autosave e persistência, e validar a integração com CI.
+
+**Validação pendente nesta candidata:** testes Python, auditoria do overlay, Gradle, APK assinado, verificação de assinatura e geração dos artefatos. A verificação prolongada em aparelho físico continua necessária para confirmar fluidez e estabilidade do editor após uso real.
+
+---
+
 # Candidata de recuperação de dados — EDM2.0 v2.37
 
 **Base:** candidata v2.36, branch `feat/performance-autosave-v236`.  
