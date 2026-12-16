@@ -3283,23 +3283,6 @@ private fun LibrarySpell.withReviewed2025And2026SupplementMechanics(): LibrarySp
         savingThrow = "Destreza; sucesso: metade do dano total",
         mechanics = "Escolha quatro pontos diferentes que possa ver dentro do alcance. Cada criatura em uma esfera de 12 m de raio centrada em cada ponto faz um teste de resistência de Destreza; sofre 20d6 de dano de fogo e 20d6 de dano contundente em falha, ou metade do dano total em sucesso. Uma criatura na área de mais de uma esfera é afetada apenas uma vez. Objetos não mágicos na área que não estejam sendo vestidos ou carregados também sofrem o dano; objetos inflamáveis começam a queimar."
     )
-    "55-espinho-mental" -> copy(
-        source = "SRD 5.2.1 (2024), resumo mecânico em português",
-        name = "Espinho Mental",
-        englishName = "Mind Spike",
-        level = 2,
-        school = "Adivinhação",
-        castingTime = "1 ação",
-        range = "36 m",
-        components = "S",
-        duration = "Concentração, até 1 hora",
-        classes = "Feiticeiro, Bruxo, Mago",
-        areaOfEffect = "Uma criatura que você possa ver a até 36 m",
-        damageOrHealing = "3d8 de dano psíquico; metade em sucesso",
-        savingThrow = "Sabedoria; falha: dano total e localização do alvo conhecida enquanto ambos estiverem no mesmo plano; sucesso: metade do dano",
-        mechanics = "Você lança uma ponta de energia psiônica na mente de uma criatura que possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; sofre 3d8 de dano psíquico em falha ou metade em sucesso. Em falha, você também sempre conhece a localização do alvo até a magia terminar, mas somente enquanto ambos estiverem no mesmo plano de existência. Enquanto tiver esse conhecimento, o alvo não pode se esconder de você e, se estiver Invisível, não recebe os benefícios dessa condição contra você.",
-        higherLevels = "+1d8 de dano por nível do espaço acima do 2º."
-    )
     "supp-xge-mindspike" -> copy(
         source = "Xanathar's Guide to Everything (XGE)",
         name = "Espinho Mental",
@@ -6482,12 +6465,12 @@ private fun nextBatchStarterSpells(edition: String): List<LibrarySpell> {
             upcast = "+1d6 de dano de frio por nível do espaço acima do 1º."
         ),
         spell(
-            "55-espinho-mental", "Espinho Mental", 2, "Adivinhação", "1 ação", "27 m",
-            "V, S", "Concentração, até 1 hora", "Feiticeiro, Bruxo, Mago",
-            "Você lança uma ponta de energia psíquica contra a mente de uma criatura. O impacto causa dano mental e estabelece uma ligação que permite acompanhar a localização do alvo, dificultando que ele desapareça de sua percepção enquanto o vínculo permanecer ativo.",
+            "55-espinho-mental", "Espinho Mental", 2, "Adivinhação", "1 ação", "36 m",
+            "S", "Concentração, até 1 hora", "Feiticeiro, Bruxo, Mago",
+            "Você lança uma ponta de energia psiônica na mente de uma criatura que possa ver no alcance.",
             damage = "3d8 de dano psíquico; metade em sucesso",
-            save = "Sabedoria; falha: dano total e você conhece a localização do alvo enquanto ambos estiverem no mesmo plano.",
-            rules = "O vínculo de localização permanece mesmo se o alvo ficar invisível, mas é bloqueado por cobertura total.",
+            save = "Sabedoria; falha: dano total e localização do alvo conhecida enquanto ambos estiverem no mesmo plano; sucesso: metade do dano",
+            rules = "Em falha, você sempre sabe a localização do alvo até a magia terminar, mas apenas enquanto estiverem no mesmo plano. Enquanto tiver esse conhecimento, o alvo não pode se esconder de você e, se estiver Invisível, não recebe os benefícios dessa condição contra você.",
             upcast = "+1d8 de dano por nível do espaço acima do 2º."
         ),
         spell(
