@@ -771,5 +771,26 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"visaonoescuro" to "darkvision"', self.source)
         self.assertIn('"visaonoturna" to "darkvision"', self.source)
 
+    def test_daylight_2024_both_catalog_ids_match_srd_sunlight_and_dispelling(self):
+        expected = (
+            '"Luz do Dia",3,"Evocação","1 ação","18 m","V, S","1 hora",'
+            '"Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro"'
+        )
+        for spell_id in ("55-luz-do-dia", "55-luz-dia"):
+            start = self.source.index(f's("{spell_id}"')
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn(expected, spell)
+            self.assertIn("Esfera de 18 m de raio", spell)
+            self.assertIn("Emanação de 18 m a partir do objeto escolhido", spell)
+            self.assertIn("Penumbra por mais 18 m", spell)
+            self.assertIn("objeto que não esteja sendo vestido ou carregado", spell)
+            self.assertIn("Luz Plena equivalente à luz solar", spell)
+            self.assertIn("cobrir o objeto com algo opaco", spell)
+            self.assertIn("Escuridão criada por magia de 3º círculo ou inferior", spell)
+            self.assertIn("essa outra magia é dissipada", spell)
+        self.assertIn('"55-luz-do-dia" to ("Daylight" to "Luz do Dia")', self.source)
+        self.assertIn('"55-luz-dia" to ("Daylight" to "Luz do Dia")', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

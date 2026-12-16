@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (97 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 273 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão e Visão no Escuro. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (96 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 272 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro e Luz do Dia. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -426,5 +426,16 @@ Comparação da ficha 2024 com o texto oficial:
 Os dois registros 2024 foram cotejados separadamente com a descrição oficial e correspondem à mesma magia, sem diferença de regra: 2º círculo, Transmutação; Druida, Patrulheiro, Feiticeiro e Mago; 1 ação; toque; componentes V, S, M (uma cenoura seca); duração de 8 horas; uma criatura voluntária tocada recebe Visão no Escuro com alcance de 150 pés (45 m). O primeiro registro expressa o efeito em `fx`; o segundo, em `rules`. Essa diferença de representação não cria uma variante de magia. Ambos os IDs permanecem intactos e cobertos pelo teste de regressão.
 
 **Resultado:** nenhum ajuste em `SpellLibrary.kt`; sem divergência editorial ou mecânica confirmada.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Luz do Dia (*Daylight*)
+
+**IDs:** `55-luz-do-dia` e `55-luz-dia` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+Os dois IDs foram revisados individualmente e mapeiam para Daylight. Ambos correspondem à regra oficial: 3º círculo, Evocação; Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro; 1 ação; alcance de 60 pés (18 m); componentes V/S; duração de 1 hora. A área é uma Esfera de raio de 60 pés (18 m), com Luz Plena e Penumbra por mais 60 pés (18 m). A alternativa em objeto gera Emanação de 60 pés (18 m), desde que o objeto não esteja sendo vestido ou carregado; uma cobertura opaca bloqueia a luz. A sobreposição com Escuridão de magia de 3º círculo ou inferior dissipa essa outra magia. Os dois registros expressam esses dados em campos equivalentes (fx/area e rules/area), sem divergência de regra. Nenhum ID foi removido ou fundido.
+
+**Resultado:** nenhuma correção necessária em SpellLibrary.kt; teste de regressão adicionado para os dois IDs.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

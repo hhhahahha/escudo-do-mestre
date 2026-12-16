@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **66** |
-| Fichas restantes para revisão integral | **273** |
+| Fichas revisadas individualmente | **67** |
+| Fichas restantes para revisão integral | **272** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **163** |
 | Títulos ainda sem ID local ligado na matriz | **176** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **97** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **96** |
 
 ### Distribuição por círculo
 
@@ -117,7 +117,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | `55-luzes-dancantes` | Revisada |
 | Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | Revisada |
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | Revisada |
-| Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | ID candidato mapeado; cotejo pendente |
+| Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | Revisada |
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | ID candidato mapeado; cotejo pendente |
 | Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -486,5 +486,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Conferência:** ambos os registros 2024 representam a mesma magia *Darkvision* e coincidem nos campos do SRD: 2º círculo, Transmutação; Druida, Patrulheiro, Feiticeiro e Mago; 1 ação; toque; V, S, M (uma cenoura seca); duração de 8 horas; criatura voluntária tocada recebe Visão no Escuro com alcance de 150 pés (45 m). A segunda declaração usa a estrutura de campos `rules`, mas não apresenta variante mecânica; portanto, os dois IDs foram auditados individualmente e mantidos, sem fundir identidades nem apagar registros.
 
 **Resultado:** nenhuma divergência mecânica confirmada; `SpellLibrary.kt` não foi alterado.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+### Luz do Dia — *Daylight*
+
+**IDs:** `55-luz-do-dia` e `55-luz-dia` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+**Conferência:** os dois registros foram cotejados separadamente e representam a mesma magia, sem variante mecânica. A ficha corresponde ao 3º círculo, Evocação; Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro; 1 ação; alcance de 60 pés (18 m); V, S; duração de 1 hora. A luz solar preenche uma Esfera de raio de 60 pés (18 m), produz Luz Plena e ilumina com Penumbra por mais 60 pés (18 m). Como alternativa, a magia pode ser conjurada em objeto que não esteja sendo vestido ou carregado, criando uma Emanação de 60 pés (18 m) a partir dele; cobrir o objeto com algo opaco bloqueia a luz. A sobreposição com Escuridão criada por magia de 3º círculo ou inferior dissipa essa outra magia.
+
+**Resultado:** os dois IDs contêm os campos e efeitos exigidos pelo SRD. Nenhuma divergência mecânica confirmada; SpellLibrary.kt não foi alterado.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
