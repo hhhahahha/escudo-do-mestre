@@ -1,0 +1,100 @@
+name: Publish SRD 5.2.1 ZIP package
+
+on:
+  push:
+    branches:
+      - feat/v239-optional-dnd-zip-integration
+    paths:
+      - '.github/workflows/publish-srd-zip.yml'
+      - 'tools/build_spell_package.py'
+      - 'tools/repackage_srd_legacy_to_zip.py'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-srd-5-2-1-zip
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout selected release branch
+        uses: actions/checkout@v5
+        with:
+          ref: ${{ github.ref_name }}
+
+      - name: Validate source and package builder
+        run: |
+          set -euo pipefail
+          test "${GITHUB_REF_NAME}" = "feat/v239-optional-dnd-zip-integration"
+          test -s packages/spells/55e/srd-5-2-1/1.0.0/catalog.json.gz
+          test -s packages/spells/55e/srd-5-2-1/manifest.json
+          test -s packages/spells/55e/srd-5-2-1/ATTRIBUTION.txt
+          python3 -m unittest tools.tests.test_build_spell_package tools.tests.test_repackage_srd_legacy_to_zip
+
+      - name: Convert audited GZIP catalog to deterministic ZIP
+        run: |
+          set -euo pipefail
+          python3 tools/repackage_srd_legacy_to_zip.py
+
+      - name: Verify published package files
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import zipfile
+          from pathlib import Path
+
+          package = Path("packages/spells/55e/srd-5-2-1")
+          manifest = json.loads((package / "manifest.json").read_text(encoding="utf-8"))
+          index = json.loads(Path("packages/spells/55e/index.json").read_text(encoding="utf-8"))
+          archive_path = package / "1.0.1" / "catalog.zip"
+          archive_bytes = archive_path.read_bytes()
+
+          assert manifest["edition"] == "5.5e"
+          assert manifest["packageId"] == "srd-5-2-1"
+          assert manifest["version"] == "1.0.1"
+          assert manifest["schemaVersion"] == 2
+          assert manifest["recordCount"] == 338
+          assert manifest["compressedBytes"] == len(archive_bytes)
+          assert manifest["sha256"] == hashlib.sha256(archive_bytes).hexdigest()
+          assert manifest["packageUrl"].endswith("/55e/srd-5-2-1/1.0.1/catalog.zip")
+          assert index["schemaVersion"] == 2
+          assert any(item["packageId"] == "srd-5-2-1" for item in index["packages"])
+
+          with zipfile.ZipFile(archive_path) as archive:
+              assert archive.testzip() is None
+              assert archive.namelist() == ["catalog.json"]
+              records = json.loads(archive.read("catalog.json").decode("utf-8"))
+
+          assert len(records) == 338
+          ids = [record["id"] for record in records]
+          assert len(ids) == len(set(ids))
+          assert all(record["source"] == "SRD 5.2.1" for record in records)
+          assert (package / "1.0.0" / "catalog.json.gz").is_file()
+          assert (package / "ATTRIBUTION.txt").is_file()
+          print(json.dumps({
+              "version": manifest["version"],
+              "records": len(records),
+              "bytes": len(archive_bytes),
+              "sha256": manifest["sha256"],
+              "catalog": str(archive_path),
+          }, ensure_ascii=False))
+          PY
+
+      - name: Commit package and updated manifests to this branch
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/spells/55e/index.json packages/spells/55e/srd-5-2-1
+          if git diff --cached --quiet; then
+            echo "Pacote ZIP já está publicado nesta branch."
+            exit 0
+          fi
+          git commit -m "Publish SRD 5.2.1 ZIP package v1.0.1"
+          git push origin "HEAD:refs/heads/${GITHUB_REF_NAME}"
