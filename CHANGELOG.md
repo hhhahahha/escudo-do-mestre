@@ -8,7 +8,7 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 22 fichas revisadas individualmente, 139 títulos com IDs candidatos (117 ainda sem cotejo) e 200 títulos sem ID local vinculado; 317 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 30 fichas revisadas individualmente, 143 títulos com IDs candidatos (113 ainda sem cotejo) e 196 títulos sem ID local vinculado; 309 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
@@ -17,6 +17,7 @@
 - Corrigida a identidade inglesa de Flecha Ácida: *Acid Arrow* em 2024, mantendo *Melf's Acid Arrow* exclusivamente na ficha 2014.
 - Acrescentadas assertions de regressão para impedir o retorno dessas divergências.
 - Corrigidos nesta segunda rodada: regra de presságio de Augúrio; identidade mecânica 2024 de Banimento; dano/cobertura/terreno de Barreira de Lâminas; componente de Bênção; escola, alcance, duração e Ação Bônus de Bom Fruto; removida a propriedade mágica indevida de Bordão Místico. Aura da Vida e Pele de Árvore foram confirmadas sem divergências nos campos auditados.
+- Terceira rodada: corrigidos os testes periódicos e formas de encerramento de Befuddlement; a falha automática das criaturas Planta em Blight; o alcance de Blindness/Deafness; a rolagem e o retorno planar de Blink; a exceção de Blindsight/Truesight em Blur; e a geometria, os alvos e o dano de Call Lightning. Black Tentacles e Burning Hands passaram sem divergências nos campos auditados.
 - A matriz e os testes de regressão foram atualizados; a PR #59 continua em draft, sem alterações na `main`. A CI do novo head ainda precisa ser executada e aprovada.
 - Trabalho restrito ao conteúdo editorial; nenhuma funcionalidade do app ou configuração R8/minificação foi alterada. A PR #59 permanece em rascunho e não há release 2.40 publicada.
 
