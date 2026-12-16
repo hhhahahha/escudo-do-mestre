@@ -103,8 +103,8 @@ jobs:
           grep -Fq 'Baixar' "$SPELLS" || { echo "::error::Ação de baixar pacote ausente"; exit 1; }
           grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
-          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.36.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
-          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.36' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
+          grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.37.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
+          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.37' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
@@ -119,6 +119,9 @@ jobs:
           grep -Fq 'fix-note-cover-delete-stability-v234.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de estabilidade não integrado ao overlay"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/performance-autosave-v236.py.zlib.b64" || { echo "::error::Patch de desempenho/autosave v2.36 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.36.txt" || { echo "::error::Nota v2.36 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.37.txt" || { echo "::error::Nota v2.37 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-durable-note-sync-v237.py.zlib.b64" || { echo "::error::Patch de persistência v2.37 ausente"; exit 1; }
+          grep -Fq 'fix-durable-note-sync-v237.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de persistência v2.37 não integrado"; exit 1; }
           grep -Fq 'performance-autosave-v236.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.36 não integrado ao overlay"; exit 1; }
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
@@ -130,6 +133,15 @@ jobs:
           grep -Fq 'fun syncProfileToCloud(' "$MAIN" || { echo "::error::Sincronização do perfil ausente"; exit 1; }
           grep -Fq 'Perfil salvo automaticamente na nuvem.' "$MAIN" || { echo "::error::Retorno da sincronização automática do perfil ausente"; exit 1; }
           grep -Fq 'profilePrefs.getLong("updated_at", 0L)' "$MAIN" || { echo "::error::Conflito entre cópia local e cópia da nuvem não é verificado"; exit 1; }
+          grep -Fq 'private fun mergeNoteSnapshots(localNotes: List<Note>, cloudNotes: List<Note>)' "$MAIN" || { echo "::error::Mesclagem local/nuvem de notas ausente"; exit 1; }
+          grep -Fq 'val updatedAt: Long = 0L' "$MAIN" || { echo "::error::Versão de edição por nota ausente"; exit 1; }
+          grep -Fq 'parsed.copy(updatedAt = maxOf(parsed.updatedAt, documentUpdatedAt))' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
+          grep -Fq 'val mergedNotes = mergeNoteSnapshots(notes.toList(), cloudNotes)' "$MAIN" || { echo "::error::Carregamento da nuvem ainda substitui notas locais"; exit 1; }
+          grep -Fq 'val saved = updated.copy(updatedAt = System.currentTimeMillis())' "$MAIN" || { echo "::error::Autosave do editor não marca a versão da nota"; exit 1; }
+          grep -Fq 'checkpointFinished.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)' "$MAIN" || { echo "::error::Checkpoint final do onStop não é confirmado"; exit 1; }
+          grep -Fq 'delay(450)' "$MAIN" || { echo "::error::Debounce de autosave das caixinhas não foi reduzido"; exit 1; }
+          grep -Fq 'onDismissRequest = { onAutoSave(currentNote()); boxDialogTarget = null }' "$MAIN" || { echo "::error::Fechamento da caixinha não força autosave"; exit 1; }
+          grep -Fq 'TextButton(onClick = { onAutoSave(currentNote()); boxDialogTarget = null })' "$MAIN" || { echo "::error::Botão Concluir da caixinha não força autosave"; exit 1; }
           grep -Fq 'var packagedCatalog by remember(edition)' "$SPELLS" || { echo "::error::Biblioteca não carrega pacote oficial em estado assíncrono"; exit 1; }
           grep -Fq 'withContext(Dispatchers.IO)' "$SPELLS" || { echo "::error::Pacote oficial ainda pode ser lido na thread principal"; exit 1; }
           grep -Fq 'private data class SpellCollectionCatalogCacheEntry' "$SPELLS" || { echo "::error::Cache de catálogo assíncrono v2.24 ausente"; exit 1; }
@@ -2073,12 +2085,12 @@ jobs:
           grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
 
-          grep -Fq 'versionCode = 137' "$GRADLE" || {
-            echo "::error::versionCode 137 nao encontrado."
+          grep -Fq 'versionCode = 138' "$GRADLE" || {
+            echo "::error::versionCode 138 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.36"' "$GRADLE" || {
-            echo "::error::versionName 2.36 nao encontrado."
+          grep -Fq 'versionName = "2.37"' "$GRADLE" || {
+            echo "::error::versionName 2.37 nao encontrado."
             exit 1
           }
 
@@ -2232,7 +2244,7 @@ jobs:
           print(f"{len(xml_files)} XMLs validos; layouts RemoteViews compativeis.")
           PY
 
-          echo "Auditoria EDM2.0 v2.36 concluida."
+          echo "Auditoria EDM2.0 v2.37 concluida."
 
       - name: Preparar assinatura permanente
         env:
@@ -2299,6 +2311,6 @@ jobs:
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.36
-          path: EDM2.0-PROJETO-FONTE-v2.36.zip
+          name: EDM2.0-PROJETO-FONTE-v2.37
+          path: EDM2.0-PROJETO-FONTE-v2.37.zip
           if-no-files-found: error
