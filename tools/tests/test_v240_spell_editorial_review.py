@@ -102,5 +102,18 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("o alvo pode escolher falhar", spell)
 
 
+    def test_chain_lightning_2024_includes_visible_initial_target_and_objects(self):
+        start = self.source.index('sp("55-relampago-encadeado"')
+        end = self.source.index('sp("55-circulo-da-morte"', start)
+        spell = self.source[start:end]
+        self.assertIn("alvo que possa ver dentro do alcance", spell)
+        self.assertIn("Três raios saltam do alvo inicial para até três outros alvos", spell)
+        self.assertIn("cada um a até 9 m do alvo inicial", spell)
+        self.assertIn("podem ser criaturas ou objetos", spell)
+        self.assertIn("cada alvo só pode ser atingido por um dos raios", spell)
+        self.assertIn("10d8 de dano elétrico em falha ou metade em sucesso", spell)
+        self.assertIn("Um raio adicional salta do alvo inicial", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
