@@ -1,3 +1,11 @@
+## EDM2.40 — auditoria editorial de magias (em preparação)
+
+- Próxima atualização dedicada exclusivamente à revisão editorial e mecânica das fichas já existentes.
+- Mantém separados D&D 5e (2014), D&D 5.5e (2024) e cada fonte de suplemento.
+- Não adiciona interface, compactação, download ou alterações de arquitetura.
+- A linha de base atual na `main` é de 1.037 declarações e 1.037 IDs únicos no catálogo canônico.
+- Versão alvo: versionName 2.40 / versionCode 143; não aplicada até concluir auditoria, regressões, CI e teste físico.
+
 ## EDM2.0 v2.39 — bibliotecas por fonte (concluída em 16 de dezembro de 2026)
 
 - Abandona a distribuição da biblioteca em pacotes compactados; os catálogos 5e (2014) e 5.5e (2024) permanecem incorporados ao aplicativo.
