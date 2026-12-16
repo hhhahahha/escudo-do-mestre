@@ -202,7 +202,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Terreno Difícil', spell)
         self.assertIn('1,5 m de espessura', spell)
         self.assertIn('entra no espaço da parede ou termina seu turno nele', spell)
-        self.assertIn('cada criatura só faz esse teste uma vez por turno', spell)
+        self.assertIn('Uma criatura faz esse teste apenas uma vez por turno', spell)
         self.assertNotIn('6d10 cortante', spell)
         self.assertNotIn('cobertura total', spell)
 
@@ -275,7 +275,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Terreno Difícil', spell)
         self.assertIn('3d6 de dano contundente', spell)
         self.assertIn('Força (Atletismo)', spell)
-        self.assertIn('apenas uma vez por turno', spell)
+        self.assertIn('cada criatura só faz esse teste uma vez por turno', spell)
 
     def test_blight_2024_plant_creatures_automatically_fail(self):
         helper = self._completed_core_overrides()
