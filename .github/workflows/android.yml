@@ -108,7 +108,7 @@ jobs:
           grep -Fq 'Verificar' "$SPELLS" || { echo "::error::Ação de verificar atualizações ausente"; exit 1; }
           grep -Fq 'Text("Remover"' "$SPELLS" || { echo "::error::Ação de remover pacote ausente"; exit 1; }
           grep -Fq 'path: EDM2.0-PROJETO-FONTE-v2.39.zip' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Upload do projeto-fonte aponta para versão diferente do ZIP gerado"; exit 1; }
-          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.38' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
+          grep -Fq 'name: EDM2.0-PROJETO-FONTE-v2.39' "$GITHUB_WORKSPACE/.github/workflows/android.yml" || { echo "::error::Nome do artefato de projeto-fonte não corresponde à versão"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.checkForUpdates' "$SPELLS" || { echo "::error::Botão de atualização não está conectado ao gerenciador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.downloadAndInstall' "$SPELLS" || { echo "::error::Botão de download não está conectado ao instalador"; exit 1; }
           grep -Fq 'OfficialSpellPackageStore.remove(context, edition, descriptor.packageId)' "$SPELLS" || { echo "::error::Remoção individual por livro/suplemento não está conectada ao gerenciador"; exit 1; }
@@ -129,6 +129,8 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.36.txt" || { echo "::error::Nota v2.36 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.37.txt" || { echo "::error::Nota v2.37 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.38.txt" || { echo "::error::Nota v2.38 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.39.txt" || { echo "::error::Nota v2.39 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/tools/repackage_srd_legacy_to_zip.py" || { echo "::error::Migração do pacote SRD legado para ZIP ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/fix-durable-note-sync-v237.py.zlib.b64" || { echo "::error::Patch de persistência v2.37 ausente"; exit 1; }
           grep -Fq 'fix-durable-note-sync-v237.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de persistência v2.37 não integrado"; exit 1; }
           grep -Fq 'performance-autosave-v236.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.36 não integrado ao overlay"; exit 1; }
@@ -2319,7 +2321,7 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.38.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.39.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Confirmar remoção do catálogo embutido do APK
         env:
@@ -2341,9 +2343,24 @@ jobs:
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
+      - name: Publicar migração ZIP do SRD no repositório
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: |
+          set -euo pipefail
+          python3 "$GITHUB_WORKSPACE/tools/repackage_srd_legacy_to_zip.py"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add packages/spells/55e
+          if git diff --cached --quiet; then
+            echo "Pacote SRD ZIP já está publicado."
+            exit 0
+          fi
+          git commit -m "Publish SRD 5.2.1 spell package as ZIP"
+          git push origin HEAD:main
+
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.38
-          path: EDM2.0-PROJETO-FONTE-v2.38.zip
+          name: EDM2.0-PROJETO-FONTE-v2.39
+          path: EDM2.0-PROJETO-FONTE-v2.39.zip
           if-no-files-found: error
