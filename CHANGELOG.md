@@ -1,5 +1,18 @@
 # Histórico de versões documentado
 
+## EDM2.0 v2.36 — desempenho e salvamento automático reforçado (15 de dezembro de 2026)
+
+- Mantém o debounce do editor para evitar gravações por tecla e continua executando serialização, gravação local e preparação de mídia fora da thread principal.
+- A gravação local das notas e marcadores usa confirmação síncrona no executor de fundo dedicado, reduzindo a janela entre aceitar uma alteração e efetivamente persistir o checkpoint.
+- Ao receber `onStop`, o app recolhe o rascunho ativo do editor, força um checkpoint local e solicita uma sincronização imediata das notas já preparadas para a nuvem.
+- A sincronização de notas passa a aguardar 700 ms após a pausa de edição, em vez de 1,1 s; operações continuam coalescidas e fora da thread principal.
+- O perfil passa a salvar nome e foto automaticamente após 650 ms de pausa, primeiro no aparelho e depois na conta autenticada.
+- Perfil local mais recente tem prioridade sobre uma cópia antiga da nuvem; alterações feitas enquanto a leitura inicial da conta está em andamento não são sobrescritas.
+- A rotina de saída também tenta gravar o rascunho do perfil e iniciar a sincronização; o botão “Salvar perfil” continua disponível como ação manual.
+- **Limite:** o Android pode encerrar um processo sem chamar `onStop` em situações como encerramento forçado ou falta súbita de energia. O checkpoint contínuo é a proteção principal; o salvamento ao sair é uma última tentativa. A recuperação após reinstalação depende de a sincronização na conta ter concluído antes da desinstalação. Perfil sem login continua protegido apenas no aparelho.
+- **Validação:** CI e teste prolongado em dispositivo ainda pendentes.
+
+
 ## Auditoria WoW — Fase 13 (14 de dezembro de 2026)
 
 - Conferidas individualmente Nova Gélida (Frost Nova) e Golpe do Flagelo (Scourge Strike), de 1º círculo, contra transcrições secundárias do Mace Compendium.
