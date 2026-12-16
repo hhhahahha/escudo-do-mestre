@@ -1,0 +1,8 @@
+EDM2.0 v2.39 — Bibliotecas de magia ZIP opcionais
+
+- Migradas as bibliotecas oficiais para pacotes ZIP independentes por edição e fonte.
+- Mantido o catálogo de magias fora do APK; somente os pacotes escolhidos são baixados e armazenados offline.
+- Adicionadas validações de integridade SHA-256, limites de tamanho e instalação atômica.
+- Mantida a compatibilidade de leitura dos pacotes GZIP legados durante a migração.
+- Gerenciamento de download, atualização e remoção permanece nas Configurações.
+- Magias personalizadas e dados das notas permanecem separados dos pacotes oficiais.
