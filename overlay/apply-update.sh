@@ -445,6 +445,20 @@ python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAI
 
 # Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
+
+# Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
+python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "performance-autosave-v236.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYAUTOSAVE236
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -476,10 +490,13 @@ done
 if ! grep -Fq "EDM2.0 v2.35" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.35.txt" >> "$NOTES"
 fi
-
-if ! grep -Fq 'versionCode = 136' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 136/' "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.36" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.36.txt" >> "$NOTES"
 fi
-if ! grep -Fq 'versionName = "2.35"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.35"/' "$GRADLE"
+
+if ! grep -Fq 'versionCode = 137' "$GRADLE"; then
+  sed -i -E 's/versionCode = [0-9]+/versionCode = 137/' "$GRADLE"
+fi
+if ! grep -Fq 'versionName = "2.36"' "$GRADLE"; then
+  sed -i -E 's/versionName = "[^"]+"/versionName = "2.36"/' "$GRADLE"
 fi
