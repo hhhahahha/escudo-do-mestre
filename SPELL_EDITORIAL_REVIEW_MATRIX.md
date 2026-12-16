@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (99 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 275 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal e Luzes Dançantes. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (98 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 274 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes e Escuridão. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -396,3 +396,24 @@ Conferência campo a campo com o texto oficial:
 **Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` valida os campos principais e impede o retorno do Cubo de 9 m e das cláusulas não sustentadas pelo SRD.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121).
+
+
+## Ficha individual — Escuridão (*Darkness*)
+
+**ID:** `55-escuridao` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada, sem correção necessária.
+
+Comparação da ficha 2024 com o texto oficial:
+
+- **Identidade e classificação:** *Darkness*, 2º círculo, Evocação; Feiticeiro, Bruxo e Mago.
+- **Conjuração:** 1 ação; alcance 60 pés (18 m); V/M (pele de morcego e um pedaço de carvão); Concentração até 10 minutos.
+- **Forma e área:** Esfera de raio de 15 pés (4,5 m) a partir de um ponto dentro do alcance; alternativamente, Emanação de 15 pés (4,5 m) originada em objeto que não esteja sendo vestido ou carregado.
+- **Visão e iluminação:** Visão no Escuro não atravessa a área; luz não mágica não ilumina a escuridão.
+- **Objeto:** cobrir o objeto escolhido com algo opaco, como tigela ou elmo, bloqueia a escuridão.
+- **Interação mágica:** se a área se sobrepõe a Luz Plena ou Penumbra criadas por magia de 2º círculo ou inferior, a outra magia é dissipada.
+- **Progressão:** não há efeito de espaços superiores descrito no SRD.
+
+**Resultado:** os campos e efeitos conferidos já correspondiam ao SRD 5.2.1. Não foi encontrada divergência comprovada e nenhuma linha de `SpellLibrary.kt` foi modificada.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` recebeu uma verificação específica que protege os dados de conjuração, geometrias, restrições do objeto, Visão no Escuro, iluminação e dissipação de luz mágica.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

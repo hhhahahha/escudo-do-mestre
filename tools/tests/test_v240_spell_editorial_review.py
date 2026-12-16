@@ -739,5 +739,22 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("distrair observadores", spell)
         self.assertNotIn("marcar um caminho", spell)
 
+    def test_darkness_2024_matches_srd_object_emission_and_light_dispelling(self):
+        start = self.source.index('s("55-escuridao"')
+        end = self.source.index('s("55-visao-no-escuro"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Escuridão",2,"Evocação","1 ação","18 m"', spell)
+        self.assertIn('"V, M (pele de morcego e um pedaço de carvão)"', spell)
+        self.assertIn('"Concentração, até 10 minutos"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn('Esfera de 4,5 m de raio', spell)
+        self.assertIn('Emanação de 4,5 m a partir do objeto escolhido', spell)
+        self.assertIn('objeto que não esteja sendo vestido ou carregado', spell)
+        self.assertIn('Visão no Escuro não atravessa a escuridão', spell)
+        self.assertIn('luz não mágica não a ilumina', spell)
+        self.assertIn('cobrir o objeto com algo opaco', spell)
+        self.assertIn('Luz Plena ou Penumbra criada por magia de 2º círculo ou inferior', spell)
+        self.assertIn('essa outra magia é dissipada', spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

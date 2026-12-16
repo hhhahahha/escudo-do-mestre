@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **64** |
-| Fichas restantes para revisão integral | **275** |
+| Fichas revisadas individualmente | **65** |
+| Fichas restantes para revisão integral | **274** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **163** |
 | Títulos ainda sem ID local ligado na matriz | **176** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **99** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **98** |
 
 ### Distribuição por círculo
 
@@ -115,7 +115,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Creation | 5º círculo | Ilusão | Feiticeiro, Mago | `55-criacao` | Revisada |
 | Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-curar-ferimentos` | Revisada |
 | Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | `55-luzes-dancantes` | Revisada |
-| Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | ID candidato mapeado; cotejo pendente |
+| Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | Revisada |
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | ID candidato mapeado; cotejo pendente |
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | ID candidato mapeado; cotejo pendente |
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
@@ -462,3 +462,18 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Regressão:** adicionado teste específico para classe, conjuração, duração, alcance, aparência, iluminação, movimento, espaçamento e desaparecimento; o teste também impede a regressão do Cubo de 9 m e dos detalhes não previstos no SRD.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121).
+
+
+## Continuidade da auditoria — Escuridão (*Darkness*)
+
+**ID:** `55-escuridao` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada, sem correção necessária.
+
+**Conferência campo a campo:** 2º círculo, Evocação; Feiticeiro/Bruxo/Mago; 1 ação; alcance de 60 pés (18 m); V/M (pele de morcego e pedaço de carvão); Concentração até 10 minutos. A escuridão mágica preenche uma Esfera de raio de 15 pés (4,5 m) centrada em ponto dentro do alcance ou, quando conjurada em objeto não vestido nem carregado, uma Emanação de 15 pés (4,5 m) originada nele.
+
+**Efeitos e exceções:** Visão no Escuro não atravessa a escuridão; luz não mágica não a ilumina. Cobrir o objeto com algo opaco bloqueia a escuridão. Se a área se sobrepõe a Luz Plena ou Penumbra criadas por magia de 2º círculo ou inferior, a outra magia é dissipada. Todos esses campos e cláusulas já estavam presentes na ficha.
+
+**Resultado:** nenhuma divergência editorial ou mecânica confirmada. Nenhuma alteração foi feita em `SpellLibrary.kt`.
+
+**Proteção de regressão:** acrescentado teste direcionado para identidade, círculo/escola, classes, conjuração, componentes, duração, ambas as geometrias de área, restrição do objeto, interação com Visão no Escuro, luz não mágica, cobertura opaca e dissipação de luz mágica.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
