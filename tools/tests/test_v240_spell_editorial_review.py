@@ -1,0 +1,45 @@
+#!/usr/bin/env python3
+"""Regression anchors for the v2.40 source-verified 2024 spell reviews."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SPELLS = ROOT / "overlay" / "SpellLibrary.kt"
+WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
+
+
+class V240ReviewedSpellRegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = SPELLS.read_text(encoding="utf-8")
+        cls.workflow = WORKFLOW.read_text(encoding="utf-8")
+
+    def test_dissonant_whispers_reaction_and_scaling_are_preserved(self):
+        self.assertIn('"55-sussurros"', self.source)
+        self.assertIn('deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível', self.source)
+        self.assertIn('+1d6 de dano por nível do espaço acima do 1º.', self.source)
+        self.assertIn('Movimento reativo completo de Sussurros Dissonantes ausente', self.workflow)
+
+    def test_meld_into_stone_2024_uses_force_damage_and_2024_movement(self):
+        self.assertIn('id = "55-fundir-pedra"', self.source)
+        self.assertIn('source = "Basic Rules 2024 / SRD 5.2.1"', self.source)
+        self.assertIn('Toque a pedra e use 1,5 m de deslocamento para entrar nela.', self.source)
+        self.assertIn('6d6 de dano de força.', self.source)
+        self.assertIn('causa 50 de dano de força.', self.source)
+        self.assertIn('fica Caído.', self.source)
+
+    def test_message_2024_uses_no_verbal_component_and_2024_barriers(self):
+        self.assertIn('s("55-mensagem","Mensagem",0,"Transmutação","1 ação","36 m","V, S, M (um pequeno fio de cobre)","1 rodada"', self.source)
+        self.assertIn('components = "S, M (um fio de cobre)"', self.source)
+        self.assertIn('classes = "Bardo, Druida, Feiticeiro, Mago"', self.source)
+        self.assertIn('Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia.', self.source)
+
+    def test_mending_2024_does_not_claim_construct_repair(self):
+        self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
+        self.assertIn('classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago"', self.source)
+        self.assertIn('A magia pode reparar fisicamente um item mágico, mas não restaura a magia dele.', self.source)
+        self.assertNotIn('s("55-consertar"', self.source.split('##', 1)[-1] if '##' in self.source else '')
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
