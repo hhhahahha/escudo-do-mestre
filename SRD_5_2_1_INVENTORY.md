@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **65** |
-| Fichas restantes para revisão integral | **274** |
+| Fichas revisadas individualmente | **66** |
+| Fichas restantes para revisão integral | **273** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **163** |
 | Títulos ainda sem ID local ligado na matriz | **176** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **98** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **97** |
 
 ### Distribuição por círculo
 
@@ -116,7 +116,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-curar-ferimentos` | Revisada |
 | Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | `55-luzes-dancantes` | Revisada |
 | Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | Revisada |
-| Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | ID candidato mapeado; cotejo pendente |
+| Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | Revisada |
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | ID candidato mapeado; cotejo pendente |
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | ID candidato mapeado; cotejo pendente |
@@ -475,5 +475,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** nenhuma divergência editorial ou mecânica confirmada. Nenhuma alteração foi feita em `SpellLibrary.kt`.
 
 **Proteção de regressão:** acrescentado teste direcionado para identidade, círculo/escola, classes, conjuração, componentes, duração, ambas as geometrias de área, restrição do objeto, interação com Visão no Escuro, luz não mágica, cobertura opaca e dissipação de luz mágica.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+### Visão no Escuro — *Darkvision*
+
+**IDs:** `55-visao-no-escuro` e `55-visao-noturna` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+**Conferência:** ambos os registros 2024 representam a mesma magia *Darkvision* e coincidem nos campos do SRD: 2º círculo, Transmutação; Druida, Patrulheiro, Feiticeiro e Mago; 1 ação; toque; V, S, M (uma cenoura seca); duração de 8 horas; criatura voluntária tocada recebe Visão no Escuro com alcance de 150 pés (45 m). A segunda declaração usa a estrutura de campos `rules`, mas não apresenta variante mecânica; portanto, os dois IDs foram auditados individualmente e mantidos, sem fundir identidades nem apagar registros.
+
+**Resultado:** nenhuma divergência mecânica confirmada; `SpellLibrary.kt` não foi alterado.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).

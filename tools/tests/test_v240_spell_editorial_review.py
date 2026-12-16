@@ -756,5 +756,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Luz Plena ou Penumbra criada por magia de 2º círculo ou inferior', spell)
         self.assertIn('essa outra magia é dissipada', spell)
 
+    def test_darkvision_2024_both_catalog_ids_match_srd_45m_rule(self):
+        expected = (
+            '"Visão no Escuro",2,"Transmutação","1 ação","Toque",'
+            '"V, S, M (uma cenoura seca)","8 horas",'
+            '"Druida, Patrulheiro, Feiticeiro, Mago"'
+        )
+        for spell_id in ("55-visao-no-escuro", "55-visao-noturna"):
+            start = self.source.index(f's("{spell_id}"')
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn(expected, spell)
+            self.assertIn("alcance de 45 m", spell)
+        self.assertIn('"visaonoescuro" to "darkvision"', self.source)
+        self.assertIn('"visaonoturna" to "darkvision"', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
