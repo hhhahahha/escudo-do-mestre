@@ -720,5 +720,24 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         declaration = self.source.index('s("55-curar-ferimentos"')
         self.assertIn('2d8 para cada nível do espaço acima do 1º', self.source[declaration:declaration + 1000])
 
+    def test_dancing_lights_2024_matches_srd_light_radius_spacing_and_movement(self):
+        start = self.source.index('s("55-luzes-dancantes"')
+        end = self.source.index('s("55-mensagem"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Ilusão","1 ação","36 m"', spell)
+        self.assertIn('"V, S, M (um pouco de fósforo)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("até quatro luzes do tamanho de tochas", spell)
+        self.assertIn("uma única forma brilhante de tamanho Médio e vagamente humanoide", spell)
+        self.assertIn("Penumbra em um raio de 3 m", spell)
+        self.assertIn("Ação Bônus", spell)
+        self.assertIn("até 18 m", spell)
+        self.assertIn("a até 6 m de outra luz criada por esta magia", spell)
+        self.assertIn("desaparece se sair do alcance da magia", spell)
+        self.assertNotIn("cubo de 9 m", spell)
+        self.assertNotIn("distrair observadores", spell)
+        self.assertNotIn("marcar um caminho", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 162 títulos com ID candidato localizado (100 ainda sem cotejo editorial) e 177 sem ID local ligado; assim, 277 fichas continuam pendentes de revisão integral. Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Sessenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 163 títulos com ID candidato localizado (99 ainda sem cotejo editorial) e 176 sem ID local ligado; assim, 275 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal e Luzes Dançantes. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -374,3 +374,25 @@ As oito fichas seguintes foram conferidas nas páginas impressas 120–121 do SR
 
 **Regressão:** oito testes novos cobrem esta rodada, incluindo a distinção das regras 2024 em Criar Mortos-Vivos, Criação e Curar Ferimentos.
 
+
+
+## Oitava ficha — Luzes Dançantes (*Dancing Lights*)
+
+**ID:** `55-luzes-dancantes` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 121 · **Estado:** Revisada e corrigida.
+
+Conferência campo a campo com o texto oficial:
+
+- Identidade e classificação: truque de Ilusão; Bardo, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 120 pés (36 m); V/S/M (um pouco de fósforo); Concentração até 1 minuto.
+- Efeito: cria até quatro luzes do tamanho de tochas, que podem parecer tochas, lanternas ou orbes brilhantes flutuantes; alternativamente, as quatro luzes podem ser combinadas em uma única forma luminosa Média e vagamente humanoide.
+- Iluminação: cada luz emite Penumbra em um raio de 10 pés (aproximadamente 3 m).
+- Movimento e restrições: como Ação Bônus, move as luzes até 60 pés (18 m) para espaços dentro do alcance. Cada luz deve ficar a até 20 pés (aproximadamente 6 m) de outra luz criada pela magia; uma luz desaparece se ultrapassar o alcance da magia.
+- Progressão: não há escalonamento por espaços superiores, pois é um truque.
+
+**Divergências encontradas:** a ficha anterior inventava um limite de Cubo de 9 m, omitia o raio de Penumbra, o espaçamento obrigatório entre as luzes e o desaparecimento quando uma luz sai do alcance. Também incluía aplicações narrativas de distrair observadores e marcar caminhos, que não fazem parte do texto mecânico do SRD.
+
+**Correção aplicada:** removido o campo de área incorreto; a descrição e as regras agora refletem os quatro pontos de luz, a forma combinada, a iluminação, o movimento e todas as restrições de posição.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` valida os campos principais e impede o retorno do Cubo de 9 m e das cláusulas não sustentadas pelo SRD.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121).

@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **62** |
-| Fichas restantes para revisão integral | **277** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **162** |
-| Títulos ainda sem ID local ligado na matriz | **177** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **100** |
+| Fichas revisadas individualmente | **64** |
+| Fichas restantes para revisão integral | **275** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **163** |
+| Títulos ainda sem ID local ligado na matriz | **176** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **99** |
 
 ### Distribuição por círculo
 
@@ -47,7 +47,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Alarm | 1º círculo | Abjuração | Patrulheiro, Mago | `55-alarme` | Revisada |
 | Alter Self | 2º círculo | Transmutação | Feiticeiro, Mago | `55-alterar-se` | Revisada |
 | Animal Friendship | 1º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-amizade-animal` | Revisada |
-| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | ID candidato mapeado; cotejo pendente |
+| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | Revisada |
 | Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | ID candidato mapeado; cotejo pendente |
 | Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-animar-objetos` | ID candidato mapeado; cotejo pendente |
@@ -114,7 +114,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Create Undead | 6º círculo | Necromancia | Clérigo, Bruxo, Mago | `55-criar-mortos-vivos` | Revisada |
 | Creation | 5º círculo | Ilusão | Feiticeiro, Mago | `55-criacao` | Revisada |
 | Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-curar-ferimentos` | Revisada |
-| Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | `55-luzes-dancantes` | Revisada |
 | Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | ID candidato mapeado; cotejo pendente |
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | ID candidato mapeado; cotejo pendente |
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | ID candidato mapeado; cotejo pendente |
@@ -449,3 +449,16 @@ As 62 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 A fonte primária para aprovação é o PDF oficial do SRD 5.2.1 da Wizards of the Coast/D&D Beyond. A lista nominal, círculos, escolas e classes foi conferida com a seção de magias desse documento. A matriz não reproduz o texto integral das magias; os resumos mecânicos ficam na biblioteca do app.
 
 O mapeamento de IDs é um instrumento de navegação, não uma aprovação editorial. Para cada uma das 317 fichas restantes ainda será necessário confirmar publicação, ID canônico, campos, regras específicas, progressão e erratas no PDF oficial.
+
+
+## Continuidade da auditoria — 16 de dezembro de 2026
+
+### Luzes Dançantes — `55-luzes-dancantes` (*Dancing Lights*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página impressa 121. Identidade, truque de Ilusão, classes Bardo/Feiticeiro/Mago, ação, alcance de 120 pés (36 m), componentes V/S/M (um pouco de fósforo) e Concentração até 1 minuto correspondem à fonte.
+
+**Divergências corrigidas:** removida a limitação inventada de um Cubo de 9 m e os usos narrativos de distrair observadores/marcar caminhos, que não aparecem como regras na fonte. A ficha agora registra até quatro luzes do tamanho de tochas (com aparência de tochas, lanternas ou orbes), a possibilidade de combiná-las em uma única forma luminosa Média e vagamente humanoide, Penumbra em raio de 3 m por luz, movimento de até 18 m por Ação Bônus, distância máxima de 6 m entre uma luz e outra e desaparecimento ao sair do alcance.
+
+**Regressão:** adicionado teste específico para classe, conjuração, duração, alcance, aparência, iluminação, movimento, espaçamento e desaparecimento; o teste também impede a regressão do Cubo de 9 m e dos detalhes não previstos no SRD.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121).
