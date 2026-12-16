@@ -8,11 +8,13 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Primeira rodada do SRD 5.2.1 (2024): nove fichas revisadas individualmente com fontes primárias: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia e Clarividência.
+- Primeira rodada e primeiro lote alfabético do SRD 5.2.1 (2024): 14 fichas revisadas individualmente com a fonte primária, incluindo Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
 - Corrigidas as atribuições compartilhadas de Chuva de Meteoros, Ilusão Menor e Mente em Branco, preservando a disponibilidade nas bibliotecas SRD e PHB 2024.
+- No lote seguinte, completados os gatilhos de toque/entrada e as exceções de Alarme; corrigidas as limitações de Mudar Aparência e a regra de Ataque Desarmado em Alterar-se.
+- Corrigida a identidade inglesa de Flecha Ácida: *Acid Arrow* em 2024, mantendo *Melf's Acid Arrow* exclusivamente na ficha 2014.
 - Acrescentadas assertions de regressão para impedir o retorno dessas divergências.
 - Trabalho restrito ao conteúdo editorial; nenhuma funcionalidade do app ou configuração R8/minificação foi alterada. A PR #59 permanece em rascunho e não há release 2.40 publicada.
 
