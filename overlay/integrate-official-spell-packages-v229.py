@@ -66,9 +66,9 @@ loader, replacements = re.subn(
     r"baseSpellCatalog\\s*\\(\\s*edition\\s*\\)",
     "OfficialSpellPackageStore.load(context, edition).orEmpty()",
     loader,
-    count=1,
+    count=0,
 )
-if replacements != 1 or "baseSpellCatalog" in loader:
+if replacements < 1 or "baseSpellCatalog" in loader:
     raise SystemExit("The note recognition path still references the embedded spell catalog.")
 source = source[:loader_start] + loader + source[loader_end:]
 
