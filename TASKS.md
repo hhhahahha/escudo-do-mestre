@@ -17,7 +17,9 @@
 - [x] Cotejar Fundir-se à Pedra (`55-fundir-pedra`) com Basic Rules 2024 e SRD 5.2.1 oficial.
 - [x] Cotejar Mensagem (`55-mensagem`) com Basic Rules 2024 e SRD 5.2.1 oficial.
 - [x] Cotejar Reparar (`55-consertar`) com Basic Rules 2024 e SRD 5.2.1 oficial.
-- [x] Criar testes de regressão para os quatro registros revisados.
+- [x] Corrigir Espinho Mental (`55-espinho-mental`): remover sobrescrita incorreta de truque/Evocação e alinhar nível 2, Adivinhação, componentes, alcance, concentração, rastreamento e progressão ao SRD 2024.
+- [x] Corrigir Enfeitiçar Monstro (`55-enfeiticar-monstro`): corrigir alcance para 9 m e registrar o encerramento quando o conjurador/aliados causam dano ao alvo.
+- [x] Criar testes de regressão para os seis registros revisados.
 - [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
 - [ ] Cotejar todas as fichas do SRD 5.1 (2014).
 - [ ] Cotejar todas as fichas do Player’s Handbook 2024.
