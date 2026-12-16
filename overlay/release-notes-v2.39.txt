@@ -4,7 +4,7 @@
 - Publica a candidata v2.39 / versionCode 140.
 - Adota pacotes independentes ZIP schema 2 por livro/suplemento e edição; mantém leitura de pacotes GZIP schema 1 já instalados.
 - Remove o exportador do catálogo embutido da interface de produção. A exportação e a auditoria reais permanecem no teste JVM e no workflow específico de auditoria.
-- Habilita R8 no build de release com regras para os modelos Gson e verifica no DEX que o identificador exclusivo do catálogo antigo foi removido.
+- Habilita R8 no build de release com regras para os modelos Gson e verifica no DEX que o texto exclusivo do catálogo antigo foi removido.
 - Migra o SRD 5.2.1 (2024) existente de GZIP 1.0.0 para ZIP 1.0.1, sem apagar a versão antiga. O pacote atual tem 338 registros e não representa cobertura integral do livro.
 - Mantém o índice D&D 5e (2014) independente; nenhum pacote comercial é publicado sem revisão e autorização de redistribuição.
 - Reforça o mascaramento dos campos de assinatura derivados antes de gravá-los no ambiente do runner.
