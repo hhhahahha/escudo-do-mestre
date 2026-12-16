@@ -8,7 +8,7 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 38 fichas revisadas individualmente, 147 títulos com IDs candidatos (109 ainda sem cotejo) e 192 títulos sem ID local vinculado; 301 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 46 fichas revisadas individualmente, 151 títulos com IDs candidatos (105 ainda sem cotejo) e 188 títulos sem ID local vinculado; 293 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
@@ -573,3 +573,7 @@ Validação: a CI #1529 passou na auditoria estática, compilação, assinatura,
 - Quarta rodada do SRD 5.2.1: corrigidos Enfeitiçar Pessoa, Toque Necrótico, Orbe Cromático, Clone, Névoa Mortal e Leque Cromático; Círculo da Morte e Comando conferidos sem alterações. Os aliases de Névoa Mortal e Leque Cromático agora compartilham regras uniformes.
 - A correção de Clone separa corretamente o material consumido (diamante) do alvo alternativo (uma polegada cúbica de carne). Toque Necrótico não acrescenta mais a mão espectral persistente da redação antiga; Leque Cromático deixa de usar a reserva de PV de 2014.
 - Acrescentados oito testes de regressão para a quarta rodada. CI do novo head ainda precisa concluir; teste manual do APK continua pendente.
+
+
+- Quinta rodada do SRD 5.2.1: corrigidos componente e presságios de Comunhão, lista de classes de Cone de Frio e tabela d10/progressão de Confusão. Comunhão com a Natureza, Compreender Idiomas, Compulsão, Conjurar Animais e Conjurar Celestial foram conferidas sem alterações.
+- Oito testes de regressão novos cobrem esta rodada; a CI do novo head segue pendente até concluir os testes, auditoria e build. O teste manual do APK no dispositivo ainda não foi feito.
