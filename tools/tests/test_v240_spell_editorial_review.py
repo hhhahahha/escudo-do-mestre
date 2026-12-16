@@ -657,7 +657,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = self.source[start:start + 1300]
         self.assertIn('Constituição; falha: a magia se dissipa sem efeito', spell)
         self.assertIn('ação, ação bônus ou Reação usada para conjurá-la é desperdiçada', spell)
-        self.assertIn('o espaço não é gasto', spell)
+        self.assertIn('esse espaço não é gasto', spell)
         self.assertIn('Feiticeiro, Bruxo, Mago', spell)
 
     def test_create_food_and_water_2024_matches_quantities_and_spoilage(self):
