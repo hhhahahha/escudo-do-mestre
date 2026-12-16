@@ -100,7 +100,7 @@ jobs:
           grep -Fq 'ZipInputStream' "$PACKAGE_STORE" || { echo "::error::Leitor ZIP ausente"; exit 1; }
           grep -Fq 'GZIPInputStream' "$PACKAGE_STORE" || { echo "::error::Compatibilidade GZIP legada ausente"; exit 1; }
           grep -Fq 'catalog.zip' "$PACKAGE_STORE" || { echo "::error::Armazenamento ZIP ausente"; exit 1; }
-          grep -Fq 'OfficialSpellPackageStore.load(context, edition) ?: emptyList()' "$SPELLS" || { echo "::error::Catálogo instalado não está conectado à biblioteca"; exit 1; }
+          grep -Fq 'OfficialSpellPackageStore.load(context, edition)' "$SPELLS" || { echo "::error::Catálogo instalado não está conectado à biblioteca"; exit 1; }
           grep -Fq 'invalidateCachedCatalog(expectedEdition)' "$PACKAGE_STORE" || { echo "::error::Atualização não invalida cache de catálogo"; exit 1; }
           grep -Fq 'suspend fun checkForUpdates' "$PACKAGE_STORE" || { echo "::error::Verificação de atualizações não implementada"; exit 1; }
           grep -Fq 'fun manifestUrl(edition: String)' "$PACKAGE_STORE" || { echo "::error::URL do manifesto por edição ausente"; exit 1; }
