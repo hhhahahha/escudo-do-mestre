@@ -8,7 +8,7 @@
 
 ## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
 
-- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 54 fichas revisadas individualmente, 155 títulos com IDs candidatos (101 ainda sem cotejo) e 184 títulos sem ID local vinculado; 285 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 62 fichas revisadas individualmente, 162 títulos com IDs candidatos (100 ainda sem cotejo) e 177 títulos sem ID local vinculado; 277 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
 - Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
 - Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
 - Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
@@ -581,3 +581,7 @@ Validação: a CI #1529 passou na auditoria estática, compilação, assinatura,
 
 - Sexta rodada do SRD 5.2.1: corrigidas as progressões de dano de Conjure Elemental (+1d8), Conjure Fey (+1d12) e Conjure Minor Elementals (+1d8), conforme o espaço acima do nível-base. Contact Other Plane recebeu a CD 15 e os efeitos completos de sucesso/falha; Contingency agora registra a ativação inevitável no primeiro gatilho. Conjure Woodland Beings, Contagion e Continual Flame passaram sem divergências nos campos auditados.
 - Foram adicionados oito testes de regressão para a sexta rodada. CI do novo head está em execução; o APK ainda precisa de teste manual no dispositivo.
+
+
+- Sétima rodada do SRD 5.2.1: Control Water recebeu as classes oficiais e os quatro efeitos completos; Create or Destroy Water ganhou o componente e escalonamento corretos; Create Undead foi alinhada às categorias de cadáver e às opções de Ghast/Wight/Mummy por círculo; Creation recebeu pincel, tabela de materiais e limites; Cure Wounds deixou de excluir Mortos-Vivos e Constructos. Control Weather, Counterspell e Create Food and Water foram confirmadas sem divergências nos campos auditados.
+- Oito testes de regressão da sétima rodada foram adicionados. As primeiras execuções identificaram assertions imprecisas, já corrigidas no head atual; a CI precisa concluir novamente.
