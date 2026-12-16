@@ -70,6 +70,23 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("Constructo", mending_override)
 
 
+    def test_2024_spells_shared_by_srd_and_phb_keep_both_source_attributions(self):
+        shared_source = (
+            "SRD 5.2.1 (2024), resumo mecânico em português; "
+            "reimpresso em Player's Handbook (2024)"
+        )
+        meteor_start = self.source.index('"55-chuva-meteoros", "55-chuva-de-meteoros" -> copy(')
+        meteor_end = self.source.index('"supp-xge-mindspike" -> copy(', meteor_start)
+        self.assertIn(shared_source, self.source[meteor_start:meteor_end])
+
+        minor_start = self.source.index('"55-ilusao-menor" -> copy(')
+        minor_end = self.source.index("else -> this", minor_start)
+        self.assertIn(shared_source, self.source[minor_start:minor_end])
+
+        mind_blank_start = self.source.index('id = "55-mente-em-branco"')
+        mind_blank_end = self.source.index('englishName = "Mind Blank"', mind_blank_start)
+        self.assertIn(shared_source, self.source[mind_blank_start:mind_blank_end])
+
     def test_calm_emotions_2024_matches_srd_humanoid_targets_and_effects(self):
         start = self.source.index('s("55-acalmar-emocoes"')
         end = self.source.index('s("55-cone-frio"', start)
