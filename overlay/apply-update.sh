@@ -512,10 +512,15 @@ fi
 if ! grep -Fq "EDM2.0 v2.38" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.38.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
+fi
 
-if ! grep -Fq 'versionCode = 139' "$GRADLE"; then
+if ! grep -Fq 'versionCode = 140' "$GRADLE"; then
   sed -i -E 's/versionCode = [0-9]+/versionCode = 139/' "$GRADLE"
 fi
-if ! grep -Fq 'versionName = "2.38"' "$GRADLE"; then
+if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
   sed -i -E 's/versionName = "[^"]+"/versionName = "2.38"/' "$GRADLE"
 fi
+# O catálogo oficial deixa de ser mantido no APK; os dados são carregados dos pacotes instalados.
+python3 "$OVERLAY_DIR/../tools/enable_spell_catalog_shrinking.py" "$GRADLE"
