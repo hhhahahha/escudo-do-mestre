@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **54** |
-| Fichas restantes para revisão integral | **285** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **155** |
-| Títulos ainda sem ID local ligado na matriz | **184** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **101** |
+| Fichas revisadas individualmente | **62** |
+| Fichas restantes para revisão integral | **277** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **162** |
+| Títulos ainda sem ID local ligado na matriz | **177** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **100** |
 
 ### Distribuição por círculo
 
@@ -106,14 +106,14 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Contagion | 5º círculo | Necromancia | Clérigo, Druida | `55-contagio` | Revisada |
 | Contingency | 6º círculo | Abjuração | Mago | `55-contingencia` | Revisada |
 | Continual Flame | 2º círculo | Evocação | Clérigo, Druida, Mago | `55-chama-continua` | Revisada |
-| Control Water | 4º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Control Weather | 8º círculo | Transmutação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Counterspell | 3º círculo | Abjuração | Feiticeiro, Bruxo, Mago | `55-contramagica` | ID candidato mapeado; cotejo pendente |
-| Create Food and Water | 3º círculo | Conjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
-| Create or Destroy Water | 1º círculo | Transmutação | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Create Undead | 6º círculo | Necromancia | Clérigo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Creation | 5º círculo | Ilusão | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Control Water | 4º círculo | Transmutação | Clérigo, Druida, Mago | `55-controlar-agua` | Revisada |
+| Control Weather | 8º círculo | Transmutação | Clérigo, Druida, Mago | `55-controlar-clima` | Revisada |
+| Counterspell | 3º círculo | Abjuração | Feiticeiro, Bruxo, Mago | `55-contramagica` | Revisada |
+| Create Food and Water | 3º círculo | Conjuração | Clérigo, Paladino | `55-criar-comida-agua` | Revisada |
+| Create or Destroy Water | 1º círculo | Transmutação | Clérigo, Druida | `55-criar-destruir-agua` | Revisada |
+| Create Undead | 6º círculo | Necromancia | Clérigo, Bruxo, Mago | `55-criar-mortos-vivos` | Revisada |
+| Creation | 5º círculo | Ilusão | Feiticeiro, Mago | `55-criacao` | Revisada |
+| Cure Wounds | 1º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-curar-ferimentos` | Revisada |
 | Dancing Lights | Truque | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Darkness | 2º círculo | Evocação | Feiticeiro, Bruxo, Mago | `55-escuridao` | ID candidato mapeado; cotejo pendente |
 | Darkvision | 2º círculo | Transmutação | Druida, Patrulheiro, Feiticeiro, Mago | `55-visao-no-escuro`, `55-visao-noturna` | ID candidato mapeado; cotejo pendente |
@@ -383,7 +383,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 
 ## Revisões concluídas
 
-As 54 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
+As 62 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
 ### Segunda rodada
 - **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
@@ -433,6 +433,16 @@ As 54 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 - **Contagion** (`55-contagio`): conferida sem divergências na progressão de três sucessos/falhas e manutenção da condição Envenenado.
 - **Contingency** (`55-contingencia`): completado o gatilho na primeira ocorrência, imediatamente e independentemente da vontade do conjurador, encerrando a magia contingente.
 - **Continual Flame** (`55-chama-continua`): conferida sem divergências no custo do rubi, consumo do componente, alcance de iluminação e propriedades da chama.
+
+### Sétima rodada
+- **Control Water** (`55-controlar-agua`): corrigidas as classes para Clérigo, Druida e Mago; material ajustado para mistura de água e poeira; descrição completa dos quatro efeitos, condições e medidas foi acrescentada.
+- **Control Weather** (`55-controlar-clima`): conferida sem divergências na área de 8 km, limite ao ar livre, estágios climáticos e tempo de transição.
+- **Counterspell** (`55-contramagica`): conferida sem divergências no gatilho, teste de Constituição e ausência de gasto do espaço em falha do alvo.
+- **Create Food and Water** (`55-criar-comida-agua`): conferida sem divergências na quantidade de alimento/água e deterioração após 24 horas.
+- **Create or Destroy Water** (`55-criar-destruir-agua`): corrigido o componente para mistura de água e areia; adicionada a progressão de volume ou tamanho do Cubo.
+- **Create Undead** (`55-criar-mortos-vivos`): especificados cadáveres Médios/Pequenos, comandos, manutenção do controle e variantes corretas de Carniçais Vorazes/Aparições/Múmias por círculo.
+- **Creation** (`55-criacao`): corrigido o componente para pincel; incluídos tamanho máximo, formas/material conhecidos, tabela de duração por material e expansão do Cubo.
+- **Cure Wounds** (`55-curar-ferimentos`): removida a exclusão de Mortos-Vivos e Constructos, inexistente no SRD 2024.
 
 ## Fontes e limitações
 
