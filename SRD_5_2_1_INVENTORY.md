@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **39** |
-| Fichas restantes para revisão integral | **300** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **147** |
-| Títulos ainda sem ID local ligado na matriz | **192** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **108** |
+| Fichas revisadas individualmente | **46** |
+| Fichas restantes para revisão integral | **293** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **151** |
+| Títulos ainda sem ID local ligado na matriz | **188** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **105** |
 
 ### Distribuição por círculo
 
@@ -47,7 +47,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Alarm | 1º círculo | Abjuração | Patrulheiro, Mago | `55-alarme` | Revisada |
 | Alter Self | 2º círculo | Transmutação | Feiticeiro, Mago | `55-alterar-se` | Revisada |
 | Animal Friendship | 1º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-amizade-animal` | Revisada |
-| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | Revisada |
+| Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | ID candidato mapeado; cotejo pendente |
 | Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | ID candidato mapeado; cotejo pendente |
 | Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-animar-objetos` | ID candidato mapeado; cotejo pendente |
@@ -90,14 +90,14 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Cloudkill | 5º círculo | Conjuração | Feiticeiro, Mago | `55-nevoa-mortal`, `55-nuvem-mortifera` | Revisada |
 | Color Spray | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-leque-colorido`, `55-leque-cromatico` | Revisada |
 | Command | 1º círculo | Encantamento | Bardo, Clérigo, Paladino | `55-comando` | Revisada |
-| Commune | 5º círculo | Adivinhação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
-| Commune with Nature | 5º círculo | Adivinhação | Druida, Patrulheiro | `55-comunhao-com-natureza`, `55-comunhao-natureza` | ID candidato mapeado; cotejo pendente |
-| Comprehend Languages | 1º círculo | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Compulsion | 4º círculo | Encantamento | Bardo | Pendente de mapeamento | Pendente de mapeamento |
-| Cone of Cold | 5º círculo | Evocação | Druida, Feiticeiro, Mago | `55-cone-frio` | ID candidato mapeado; cotejo pendente |
-| Confusion | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Conjure Animals | 3º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-animais` | ID candidato mapeado; cotejo pendente |
-| Conjure Celestial | 7º círculo | Conjuração | Clérigo | `55-conjurar-celestial` | ID candidato mapeado; cotejo pendente |
+| Commune | 5º círculo | Adivinhação | Clérigo | `55-comunhao` | Revisada |
+| Commune with Nature | 5º círculo | Adivinhação | Druida, Patrulheiro | `55-comunhao-com-natureza`, `55-comunhao-natureza` | Revisada |
+| Comprehend Languages | 1º círculo | Adivinhação | Bardo, Feiticeiro, Bruxo, Mago | `55-compreender-idiomas` | Revisada |
+| Compulsion | 4º círculo | Encantamento | Bardo | `55-compulsao` | Revisada |
+| Cone of Cold | 5º círculo | Evocação | Druida, Feiticeiro, Mago | `55-cone-frio` | Revisada |
+| Confusion | 4º círculo | Encantamento | Bardo, Druida, Feiticeiro, Mago | `55-confusao` | Revisada |
+| Conjure Animals | 3º círculo | Conjuração | Druida, Patrulheiro | `55-conjurar-animais` | Revisada |
+| Conjure Celestial | 7º círculo | Conjuração | Clérigo | `55-conjurar-celestial` | Revisada |
 | Conjure Elemental | 5º círculo | Conjuração | Druida, Mago | `55-conjurar-elemental` | ID candidato mapeado; cotejo pendente |
 | Conjure Fey | 6º círculo | Conjuração | Druida | `55-conjurar-fada`, `55-conjurar-feerico` | ID candidato mapeado; cotejo pendente |
 | Conjure Minor Elementals | 4º círculo | Conjuração | Druida, Mago | `55-conjurar-elementais-menores` | ID candidato mapeado; cotejo pendente |
@@ -383,7 +383,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 
 ## Revisões concluídas
 
-As 38 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
+As 46 entradas marcadas como **Revisada** foram cotejadas individualmente. As fichas com divergências confirmadas receberam correções na branch e testes de regressão; as demais foram mantidas sem alteração quando os campos auditados correspondiam à fonte.
 
 ### Segunda rodada
 - **Augury** (`55-augurio`): corrigidos Indifference, circunstâncias modificadoras e chance cumulativa de não receber resposta.
@@ -413,6 +413,16 @@ As 38 entradas marcadas como **Revisada** foram cotejadas individualmente. As fi
 - **Cloudkill** (`55-nuvem-mortifera` e `55-nevoa-mortal`): unificadas as variantes; incluídos os gatilhos de salvaguarda, o limite por turno, o movimento da esfera e o efeito do vento forte.
 - **Color Spray** (`55-leque-colorido` e `55-leque-cromatico`): removida a mecânica antiga de reserva de PV; agora usa teste de Constituição contra a condição Cego.
 - **Command** (`55-comando`): conferida sem divergências nos cinco comandos e no escalonamento.
+
+### Quinta rodada
+- **Commune** (`55-comunhao`): componente corrigido para incenso; incluídas as três perguntas, ressalva de conhecimento divino e chance cumulativa de 25% de não receber resposta após a primeira conjuração antes de um Descanso Longo.
+- **Commune with Nature** (`55-comunhao-com-natureza` e `55-comunhao-natureza`): conferida sem divergências nos cinco fatos selecionáveis e nos limites de alcance.
+- **Comprehend Languages** (`55-compreender-idiomas`): conferida sem divergências nos limites de compreensão escrita e no toque da superfície.
+- **Compulsion** (`55-compulsao`): conferida sem divergências na direção horizontal, Ação Bônus e repetição de salvaguarda.
+- **Cone of Cold** (`55-cone-frio`): lista de classes corrigida para incluir Druida, além de Feiticeiro e Mago.
+- **Confusion** (`55-confusao`): completada a tabela d10 de comportamento, restrição de Ações Bônus/Reações, repetição do teste no fim de turno e aumento do raio em espaços superiores.
+- **Conjure Animals** (`55-conjurar-animais`): conferida sem divergências nos gatilhos, movimento da matilha, dano e frequência por turno.
+- **Conjure Celestial** (`55-conjurar-celestial`): conferida sem divergências na coluna de luz, duas opções e movimento.
 
 ## Fontes e limitações
 
