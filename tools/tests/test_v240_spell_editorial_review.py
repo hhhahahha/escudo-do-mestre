@@ -434,5 +434,101 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('criatura adicional por nível do espaço acima do 1º', spell)
 
 
+
+
+    def test_commune_2024_uses_incense_and_cumulative_no_answer_chance(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-comunhao" -> copy(')
+        end = helper.index('"55-confusao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('components = "V, S, M (incenso)"', spell)
+        self.assertIn('até três perguntas', spell)
+        self.assertIn('resposta correta para cada uma', spell)
+        self.assertIn('chance cumulativa de 25% por conjuração após a primeira de não receber resposta', spell)
+        self.assertNotIn('água benta', spell)
+        self.assertNotIn('água profana', spell)
+
+    def test_commune_with_nature_2024_lists_all_five_facts_and_scope(self):
+        first = self.source.index('sp("55-comunhao-com-natureza"')
+        second = self.source.index('s("55-comunhao-natureza"')
+        for start in (first, second):
+            spell = self.source[start:start + 1500]
+            self.assertIn('4,8 km ao ar livre', spell)
+            self.assertIn('90 m em cavernas', spell)
+            self.assertIn('A magia não funciona onde a natureza foi substituída por construções', spell)
+            for phrase in ('povoados', 'portais planares', 'ND 10', 'planta, mineral ou Besta', "corpos d'água"):
+                self.assertIn(phrase, spell)
+
+    def test_comprehend_languages_2024_preserves_touch_and_reading_limits(self):
+        start = self.source.index('s("55-compreender-idiomas"')
+        spell = self.source[start:start + 900]
+        self.assertIn('"Pessoal"', spell)
+        self.assertIn('"1 hora"', spell)
+        self.assertIn('fuligem e sal', spell)
+        self.assertIn('Ao tocar a superfície', spell)
+        self.assertIn('uma página por minuto', spell)
+        self.assertIn('não decifra códigos', spell)
+        self.assertIn('mensagens secretas', spell)
+
+    def test_compulsion_2024_uses_bonus_action_horizontal_direction_and_repeat_save(self):
+        start = self.source.index('s("55-compulsao"')
+        spell = self.source[start:start + 1300]
+        self.assertIn('"9 m"', spell)
+        self.assertIn('ação bônus', spell)
+        self.assertIn('direção horizontal', spell)
+        self.assertIn('caminho mais seguro', spell)
+        self.assertIn('repete o teste de Sabedoria', spell)
+        self.assertIn('em sucesso, a magia termina para ele', spell)
+
+    def test_cone_of_cold_2024_includes_druid_and_full_damage_rule(self):
+        start = self.source.index('s("55-cone-frio"')
+        spell = self.source[start:start + 1100]
+        self.assertIn('"Druida, Feiticeiro, Mago"', spell)
+        self.assertIn('"Cone de 18 m."', spell)
+        self.assertIn('"8d8 de frio."', spell)
+        self.assertIn('Constituição; metade em sucesso.', spell)
+        self.assertIn('estátua congelada', spell)
+        self.assertIn('+1d8 por nível do espaço acima do 5º', spell)
+
+    def test_confusion_2024_has_full_d10_table_and_radius_upcast(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-confusao" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('Esfera de 3 m de raio', spell)
+        self.assertIn('não pode realizar Ações Bônus nem Reações', spell)
+        self.assertIn('role 1d10 no início', spell)
+        self.assertIn('1 norte, 2 leste, 3 sul, 4 oeste', spell)
+        self.assertIn('2–6: não se move nem realiza ações', spell)
+        self.assertIn('7–8: não se move e realiza a ação Atacar', spell)
+        self.assertIn('9–10: escolhe seu comportamento', spell)
+        self.assertIn('Ao final de cada um dos seus turnos', spell)
+        self.assertIn('raio da esfera aumenta em 1,5 m', spell)
+        self.assertNotIn('quando a magia surge ou quando começam seu turno', spell)
+
+    def test_conjure_animals_2024_matches_pack_movement_and_once_per_turn_trigger(self):
+        start = self.source.index('sp("55-conjurar-animais"')
+        spell = self.source[start:start + 1900]
+        self.assertIn('"18 m"', spell)
+        self.assertIn('Matilha Grande', spell)
+        self.assertIn('Concentração, até 10 minutos', spell)
+        self.assertIn('mover a matilha até 9 m', spell)
+        self.assertIn('a até 3 m de uma criatura', spell)
+        self.assertIn('Cada criatura só faz o teste uma vez por turno', spell)
+        self.assertIn('Vantagem em testes de resistência de Força', spell)
+        self.assertIn('+1d10 de dano por nível do espaço acima do 3º', spell)
+
+    def test_conjure_celestial_2024_matches_cylinder_lights_and_movement(self):
+        start = self.source.index('s("55-conjurar-celestial"')
+        spell = self.source[start:start + 1900]
+        self.assertIn('"27 m"', spell)
+        self.assertIn('Cilindro de 3 m de raio e 12 m de altura', spell)
+        self.assertIn('Luz Curativa', spell)
+        self.assertIn('Luz Solarizante', spell)
+        self.assertIn('move o cilindro até 9 m', spell)
+        self.assertIn('Uma criatura só pode ser afetada uma vez por turno', spell)
+        self.assertIn('+1d12 para a cura e para o dano por nível do espaço acima do 7º', spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
