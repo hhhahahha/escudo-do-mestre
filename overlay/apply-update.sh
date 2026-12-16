@@ -447,18 +447,7 @@ python3 "$OVERLAY_DIR/integrate-official-spell-packages-v229.py" "$SPELLS" "$MAI
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 
 # Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
-python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236
-python3 - "$OVERLAY_DIR/fix-durable-note-sync-v237.py.zlib.b64" "$PROJECT_DIR" <<'PYDURABLE237'
-from pathlib import Path
-import base64
-import sys
-import zlib
-payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
-script_name = "fix-durable-note-sync-v237.py"
-sys.argv = [script_name, sys.argv[2]]
-namespace = {"__name__": "__main__", "__file__": script_name}
-exec(compile(payload, script_name, "exec"), namespace)
-PYDURABLE237'
+python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
 from pathlib import Path
 import base64
 import sys
@@ -470,6 +459,19 @@ sys.argv = [script_name, sys.argv[2]]
 namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYAUTOSAVE236
+
+# Reconcile local and cloud notes without discarding newer drafts; force-save magic boxes.
+python3 - "$OVERLAY_DIR/fix-durable-note-sync-v237.py.zlib.b64" "$PROJECT_DIR" <<'PYDURABLE237'
+from pathlib import Path
+import base64
+import sys
+import zlib
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-durable-note-sync-v237.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYDURABLE237
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
