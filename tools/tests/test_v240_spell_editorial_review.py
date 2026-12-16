@@ -577,7 +577,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Druida, Patrulheiro"', spell)
         self.assertIn('Emanação de 3 m', spell)
         self.assertIn('5d8 de dano de força', spell)
-        self.assertIn('teste de Sabedoria', spell)
+        self.assertIn('save="Sabedoria;', spell)
         self.assertIn('uma vez por turno', spell)
         self.assertIn('Desengajar como ação bônus', spell)
         self.assertIn('+1d8 de dano por nível do espaço acima do 4º', spell)
