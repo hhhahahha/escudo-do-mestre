@@ -63,7 +63,7 @@ if loader_start < 0 or loader_end < 0:
     raise SystemExit("The spell collection catalog loader could not be located.")
 loader = source[loader_start:loader_end]
 loader, replacements = re.subn(
-    r"baseSpellCatalog\\s*\\(\\s*edition\\s*\\)",
+    r"baseSpellCatalog\s*\(\s*edition\s*\)",
     "OfficialSpellPackageStore.load(context, edition).orEmpty()",
     loader,
     count=0,
