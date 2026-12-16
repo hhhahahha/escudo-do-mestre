@@ -2072,12 +2072,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 141' "$GRADLE" || {
-            echo "::error::versionCode 141 nao encontrado."
+          grep -Fq 'versionCode = 142' "$GRADLE" || {
+            echo "::error::versionCode 142 nao encontrado."
             exit 1
           }
           grep -Fq 'versionName = "2.39"' "$GRADLE" || {
-            echo "::error::versionName 2.37 nao encontrado."
+            echo "::error::versionName 2.39 nao encontrado."
             exit 1
           }
 
