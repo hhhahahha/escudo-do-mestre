@@ -111,6 +111,43 @@ private fun normalizedSpellName(name: String): String =
         .replace(Regex("[^a-z0-9]"), "")
 
 private val spellIdentityAliases = mapOf(
+    "golpeflamejante" to "flamestrike",
+    "colunadechamas" to "flamestrike",
+    "auradevida" to "auraoflife",
+    "auradavida" to "auraoflife",
+    "palavraderecordacao" to "wordofrecall",
+    "palavraderegresso" to "wordofrecall",
+    "golpetrovejante" to "thunderoussmite",
+    "destruicaoestrondosa" to "thunderoussmite",
+    "dominarbesta" to "dominatebeast",
+    "dominarfera" to "dominatebeast",
+    "golpebanidor" to "banishingsmite",
+    "destruicaobanidora" to "banishingsmite",
+    "toquegelido" to "chilltouch",
+    "laminadechamas" to "greenflameblade",
+    "saltolongo" to "jump",
+    "salto" to "jump",
+    "misseismagicos" to "magicmissile",
+    "mentevazia" to "mindblank",
+    "limparamente" to "mindblank",
+    "visaoverdadeira" to "trueseeing",
+    "visaodaverdade" to "trueseeing",
+    "carneparapedra" to "fleshtostone",
+    "decarneparapedra" to "fleshtostone",
+    "teletransporte" to "teleport",
+    "teleporte" to "teleport",
+    "conhecimentolendario" to "legendlore",
+    "ligacaotelepticaderary" to "telepathicbond",
+    "vinculotelepticoderary" to "telepathicbond",
+    "tentaculosnegros" to "evardsblacktentacles",
+    "tentaculosnegrosdeevard" to "evardsblacktentacles",
+    "prestidigitacao" to "prestidigitacaoarcana",
+    "rajadadefogo" to "raiodefogo",
+    "passosempegadas" to "passosemrastro",
+    "verinvisibilidade" to "veroinvisivel",
+    "contramagica" to "contramagia",
+    // Na lista do usuário aparece como “Pisar em Dimensão”; o registro oficial equivalente de 3º círculo é Piscar.
+    "pisaremdimensao" to "piscar",
     "auxilio" to "aid",
     "boladefogoadiavel" to "delayedblastfireball",
     "boladefogoretardada" to "delayedblastfireball",
@@ -944,6 +981,11 @@ private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
+    "5e-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo"),
+    "55-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo"),
+    "5e-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
+    "55-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
+    "55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary"),
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
     "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
@@ -5989,6 +6031,43 @@ private fun LibrarySpell.withAlphabeticalSpellBatch15Rules2026(): LibrarySpell =
 }
 
 
+/** Core SRD spell omitted from the selectable catalog: Flame Strike (2014 and 2024). */
+private fun flameStrikeCoreSpell(edition: String): List<LibrarySpell> {
+    val is2024 = edition == "5.5e"
+    val source = if (is2024) "SRD 5.2.1 (2024)" else "SRD 5.1 (2014)"
+    val damage = if (is2024) {
+        "5d6 de dano de fogo + 5d6 de dano radiante"
+    } else {
+        "4d6 de dano de fogo + 4d6 de dano radiante"
+    }
+    val higherLevels = if (is2024) {
+        "+1d6 de dano de fogo e +1d6 de dano radiante por nível do espaço acima do 5º."
+    } else {
+        "Escolha dano de fogo ou radiante: esse tipo aumenta em +1d6 por nível do espaço acima do 5º."
+    }
+    return listOf(
+        LibrarySpell(
+            id = if (is2024) "55-coluna-chamas" else "5e-coluna-chamas",
+            name = "Coluna de Chamas",
+            englishName = "Flame Strike",
+            level = 5,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S, M (uma pitada de enxofre)",
+            duration = "Instantânea",
+            classes = "Clérigo",
+            description = "Uma coluna vertical de fogo divino desce sobre um ponto escolhido dentro do alcance.",
+            source = source,
+            areaOfEffect = "Cilindro de 3 m de raio e 12 m de altura",
+            damageOrHealing = damage,
+            savingThrow = "Destreza; metade do dano em sucesso.",
+            mechanics = "Cada criatura no cilindro faz um teste de resistência de Destreza. Em falha, sofre o dano total de fogo e radiante; em sucesso, sofre metade de cada tipo de dano.",
+            higherLevels = higherLevels
+        )
+    )
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
@@ -5999,6 +6078,7 @@ private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
                     nextBatchStarterSpells(edition) +
                     additionalBatchStarterSpells(edition) +
                     highCircleStarterSpells(edition) +
+                    flameStrikeCoreSpell(edition) +
                     nextSpellBatch(edition) +
                     nextSpellBatch2(edition) +
                     nextSpellBatch3(edition) +

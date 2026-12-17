@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for per-source spell library switches."""
 from __future__ import annotations
+import re
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +48,134 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             self.assertNotIn(marker, self.library)
         self.assertIn("integrate-spell-library-source-toggles.py", self.apply)
         self.assertNotIn("integrate-official-spell-packages-v229.py", self.apply)
+
+    def test_note_spell_aliases_resolve_alternate_names_from_character_sheets(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
+        expected = {
+            "prestidigitacao": "prestidigitacaoarcana",
+            "rajadadefogo": "raiodefogo",
+            "passosempegadas": "passosemrastro",
+            "verinvisibilidade": "veroinvisivel",
+            "contramagica": "contramagia",
+            "pisaremdimensao": "piscar",
+        }
+        for user_spelling, catalog_identity in expected.items():
+            with self.subTest(spelling=user_spelling):
+                self.assertEqual(aliases.get(user_spelling), catalog_identity)
+
+        self.assertIn("private fun spellMatchesNameAlias", self.library)
+        self.assertIn("spellIdentityAliases[normalizedQuery]", self.library)
+        self.assertGreaterEqual(self.library.count("spellMatchesNameAlias(spell, search)"), 2)
+
+    def test_latest_note_screenshot_spell_names_resolve_to_canonical_identities(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
+        expected_aliases = {
+            "muralhadefogo": "walloffire",
+            "tentaculosnegros": "evardsblacktentacles",
+            "chuvademeteoros": "meteorswarm",
+            "nevoamortal": "cloudkill",
+            "conhecimentolendario": "legendlore",
+            "ligacaotelepticaderary": "telepathicbond",
+            "mentevazia": "mindblank",
+            "limparamente": "mindblank",
+            "visaoverdadeira": "trueseeing",
+            "visaodaverdade": "trueseeing",
+            "carneparapedra": "fleshtostone",
+            "decarneparapedra": "fleshtostone",
+            "teletransporte": "teleport",
+            "teleporte": "teleport",
+            "golpeflamejante": "flamestrike",
+            "colunadechamas": "flamestrike",
+            "auradevida": "auraoflife",
+            "auradavida": "auraoflife",
+            "palavraderecordacao": "wordofrecall",
+            "palavraderegresso": "wordofrecall",
+            "golpetrovejante": "thunderoussmite",
+            "destruicaoestrondosa": "thunderoussmite",
+            "dominarbesta": "dominatebeast",
+            "dominarfera": "dominatebeast",
+            "golpebanidor": "banishingsmite",
+            "destruicaobanidora": "banishingsmite",
+            "toquegelido": "chilltouch",
+            "laminadechamas": "greenflameblade",
+            "saltolongo": "jump",
+            "salto": "jump",
+            "misseismagicos": "magicmissile",
+        }
+        for note_name, identity in expected_aliases.items():
+            with self.subTest(note_name=note_name):
+                self.assertEqual(aliases.get(note_name), identity)
+
+        canonical_entries = (
+            '"5e-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
+            '"55-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
+            "\"5e-tentaculos-negros\" to (\"Evard's Black Tentacles\" to \"Tentáculos Negros\")",
+            "\"55-tentaculos-negros\" to (\"Evard's Black Tentacles\" to \"Tentáculos Negros\")",
+            '"55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary")',
+            '"5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
+            '"55-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
+        )
+        for entry in canonical_entries:
+            with self.subTest(canonical_entry=entry):
+                self.assertIn(entry, self.library)
+
+        for spell_id in (
+            "5e-muralha-fogo", "55-muralha-fogo",
+            "5e-tentaculos-negros", "55-tentaculos-negros",
+            "5e-vinculo-telepatico", "55-vinculo-telepatico",
+            "5e-nevoa-mortal", "55-nevoa-mortal",
+            "5e-chuva-meteoros", "55-chuva-meteoros",
+            "5e-srd-limpar-a-mente", "55-srd-limpar-a-mente",
+            "5e-visao-verdadeira", "55-visao-verdadeira",
+            "5e-transformar-em-pedra", "55-transformar-em-pedra",
+            "5e-teletransporte", "55-teletransporte",
+        ):
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'"{spell_id}"', self.library)
+
+    def test_flame_strike_is_selectable_in_both_srd_editions(self):
+        self.assertIn("flameStrikeCoreSpell(edition)", self.library)
+        for spell_id in ("5e-coluna-chamas", "55-coluna-chamas"):
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'"{spell_id}"', self.library)
+        self.assertIn('englishName = "Flame Strike"', self.library)
+        self.assertIn('"4d6 de dano de fogo + 4d6 de dano radiante"', self.library)
+        self.assertIn('"5d6 de dano de fogo + 5d6 de dano radiante"', self.library)
+        self.assertIn('Escolha dano de fogo ou radiante', self.library)
+        self.assertIn('+1d6 de dano de fogo e +1d6 de dano radiante', self.library)
+
+    def test_every_spell_from_the_note_exists_in_both_edition_catalogs(self):
+        expected_ids = (
+            "5e-mao-magica", "55-mao-magica",
+            "5e-prestidigitacao", "55-prestidigitacao",
+            "5e-luzes-dancantes", "55-luzes-dancantes",
+            "5e-raio-de-fogo", "55-raio-de-fogo",
+            "5e-escudo", "55-escudo",
+            "5e-detectar", "55-detectar-magia",
+            "5e-identificacao", "55-identificar",
+            "5e-disfarcar-se", "55-disfarcar-se",
+            "5e-queda-suave", "55-queda-suave",
+            "5e-invisibilidade", "55-invisibilidade",
+            "5e-sem-rastros", "55-sem-rastros",
+            "5e-ver-invisibilidade", "55-ver-invisibilidade",
+            "5e-nuvem-adagas", "55-nuvem-adagas",
+            "5e-contramagica", "55-contramagica",
+            "5e-dissipar-magia", "55-dissipar-magia",
+            "5e-piscar", "55-piscar",
+        )
+        for spell_id in expected_ids:
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'"{spell_id}"', self.library)
+
+    def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
+        for patch in (
+            "enhance-note-spell-recognition-v223.py.zlib.b64",
+            "enhance-note-spell-search-v225.py.zlib.b64",
+            "note-spell-suggestions-v226.patch.zlib.b64",
+        ):
+            self.assertIn(patch, self.apply)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
