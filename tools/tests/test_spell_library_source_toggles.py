@@ -221,8 +221,8 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn('duration = "Concentração, até 1 minuto"', banishing)
 
     def test_note_aliases_cover_canonical_names_after_edition_specific_overrides(self):
-        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
-        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
         for alias, identity in {
             "lendasehistorias": "legendlore",
             "vinculotelepatica": "telepathicbond",
