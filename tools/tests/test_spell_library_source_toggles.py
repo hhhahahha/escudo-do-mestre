@@ -86,6 +86,13 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "decarneparapedra": "fleshtostone",
             "teletransporte": "teleport",
             "teleporte": "teleport",
+            "lendasehistorias": "legendlore",
+            "vinculotelepatica": "telepathicbond",
+            "ligacaotelepatica": "telepathicbond",
+            "esferaresiliente": "otilukesresilientsphere",
+            "esferaresilientedeotiluke": "otilukesresilientsphere",
+            "espadademordenkainen": "mordenkainenssword",
+            "espadaarcana": "mordenkainenssword",
             "golpeflamejante": "flamestrike",
             "colunadechamas": "flamestrike",
             "auradevida": "auraoflife",
@@ -168,6 +175,62 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         for spell_id in expected_ids:
             with self.subTest(spell_id=spell_id):
                 self.assertIn(f'"{spell_id}"', self.library)
+
+    def test_2024_phb_paladin_spell_records_missing_from_picker_are_present(self):
+        start = self.library.index("private fun playerHandbook2024SpellBatch(edition: String)")
+        end = self.library.index("/** Official 2024 Basic Rules", start)
+        batch = self.library[start:end]
+        expected = (
+            ("55-golpe-trovejante", "Thunderous Smite", "Evocação", "Paladino"),
+            ("55-manto-cruzado", "Crusader's Mantle", "Transmutação", "Paladino"),
+            ("55-aura-pureza", "Aura of Purity", "Abjuração", "Clérigo, Paladino"),
+            ("55-golpe-banidor", "Banishing Smite", "Conjuração", "Paladino"),
+            ("55-onda-destrutiva", "Destructive Wave", "Evocação", "Paladino"),
+            ("55-circulo-poder", "Circle of Power", "Abjuração", "Clérigo, Paladino, Mago"),
+        )
+        for spell_id, english_name, school, classes in expected:
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'id = "{spell_id}"', batch)
+                self.assertIn(f'englishName = "{english_name}"', batch)
+                self.assertIn(f'school = "{school}"', batch)
+                self.assertIn(f'classes = "{classes}"', batch)
+                self.assertIn('source = "Player\'s Handbook (2024)"', batch)
+
+        # The 2014 PHB entries remain separately available and are not overwritten.
+        self.assertIn('"5e-circulo-poder"', self.library)
+        self.assertIn('"5e-manto-cruzado"', self.library)
+        self.assertIn('"5e-aura-pureza"', self.library)
+        self.assertIn('"5e-golpe-banidor"', self.library)
+        self.assertIn('"5e-onda-destrutiva"', self.library)
+        self.assertIn('"5e-golpe-trovejante"', self.library)
+
+    def test_2024_phb_new_smiterules_are_not_the_2014_pre_hit_concentration_versions(self):
+        start = self.library.index('id = "55-golpe-trovejante"')
+        end = self.library.index('id = "55-manto-cruzado"', start)
+        thunderous = self.library[start:end]
+        self.assertIn("imediatamente após acertar", thunderous)
+        self.assertIn('duration = "Instantânea"', thunderous)
+        self.assertNotIn("Concentração", thunderous)
+
+        start = self.library.index('id = "55-golpe-banidor"')
+        end = self.library.index('id = "55-onda-destrutiva"', start)
+        banishing = self.library[start:end]
+        self.assertIn("5d10 de dano de força", banishing)
+        self.assertIn("50 Pontos de Vida ou menos", banishing)
+        self.assertIn("semiplano inofensivo", banishing)
+        self.assertIn('duration = "Concentração, até 1 minuto"', banishing)
+
+    def test_note_aliases_cover_canonical_names_after_edition_specific_overrides(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        for alias, identity in {
+            "lendasehistorias": "legendlore",
+            "vinculotelepatica": "telepathicbond",
+            "esferaresiliente": "otilukesresilientsphere",
+            "espadademordenkainen": "mordenkainenssword",
+        }.items():
+            with self.subTest(alias=alias):
+                self.assertEqual(aliases.get(alias), identity)
 
     def test_v240_build_increments_android_version_and_artifact_names(self):
         self.assertIn("versionCode = 143", self.apply)
