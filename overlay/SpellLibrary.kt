@@ -116,6 +116,8 @@ private val spellIdentityAliases = mapOf(
     "passosempegadas" to "passosemrastro",
     "verinvisibilidade" to "veroinvisivel",
     "contramagica" to "contramagia",
+    // Na lista do usuário aparece como “Pisar em Dimensão”; o registro oficial equivalente de 3º círculo é Piscar.
+    "pisaremdimensao" to "piscar",
     "auxilio" to "aid",
     "boladefogoadiavel" to "delayedblastfireball",
     "boladefogoretardada" to "delayedblastfireball",
