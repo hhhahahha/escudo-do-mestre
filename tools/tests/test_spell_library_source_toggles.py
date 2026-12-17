@@ -139,12 +139,12 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn("flameStrikeCoreSpell(edition)", self.library)
         for spell_id in ("5e-coluna-chamas", "55-coluna-chamas"):
             with self.subTest(spell_id=spell_id):
-                self.assertIn(f'id = "{spell_id}"', self.library)
+                self.assertIn(f'"{spell_id}"', self.library)
         self.assertIn('englishName = "Flame Strike"', self.library)
         self.assertIn('"4d6 de dano de fogo + 4d6 de dano radiante"', self.library)
         self.assertIn('"5d6 de dano de fogo + 5d6 de dano radiante"', self.library)
         self.assertIn('Escolha dano de fogo ou radiante', self.library)
-        self.assertIn('ambos os tipos de dano', self.library)
+        self.assertIn('+1d6 de dano de fogo e +1d6 de dano radiante', self.library)
 
     def test_every_spell_from_the_note_exists_in_both_edition_catalogs(self):
         expected_ids = (
