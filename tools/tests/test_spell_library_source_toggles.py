@@ -58,6 +58,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "passosempegadas": "passosemrastro",
             "verinvisibilidade": "veroinvisivel",
             "contramagica": "contramagia",
+            "pisaremdimensao": "piscar",
         }
         for user_spelling, catalog_identity in expected.items():
             with self.subTest(spelling=user_spelling):
@@ -66,6 +67,32 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn("private fun spellMatchesNameAlias", self.library)
         self.assertIn("spellIdentityAliases[normalizedQuery]", self.library)
         self.assertGreaterEqual(self.library.count("spellMatchesNameAlias(spell, search)"), 2)
+
+    def test_every_spell_from_the_note_exists_in_both_edition_catalogs(self):
+        expected_ids = (
+            "5e-mao-magica", "55-mao-magica",
+            "5e-prestidigitacao", "55-prestidigitacao",
+            "5e-luzes-dancantes", "55-luzes-dancantes",
+            "5e-raio-de-fogo", "55-raio-de-fogo",
+            "5e-escudo", "55-escudo",
+            "5e-detectar", "55-detectar-magia",
+            "5e-identificacao", "55-identificar",
+            "5e-disfarcar-se", "55-disfarcar-se",
+            "5e-queda-suave", "55-queda-suave",
+            "5e-invisibilidade", "55-invisibilidade",
+            "5e-sem-rastros", "55-sem-rastros",
+            "5e-ver-invisibilidade", "55-ver-invisibilidade",
+            "5e-nuvem-adagas", "55-nuvem-adagas",
+            "5e-contramagica", "55-contramagica",
+            "5e-dissipar-magia", "55-dissipar-magia",
+            "5e-piscar", "55-piscar",
+        )
+        for spell_id in expected_ids:
+            with self.subTest(spell_id=spell_id):
+                self.assertRegex(
+                    self.library,
+                    rf'(?:LibrarySpell|s|sp)\\(\\s*"{re.escape(spell_id)}"'
+                )
 
     def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
         for patch in (
