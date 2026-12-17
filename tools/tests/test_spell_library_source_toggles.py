@@ -68,6 +68,44 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn("spellIdentityAliases[normalizedQuery]", self.library)
         self.assertGreaterEqual(self.library.count("spellMatchesNameAlias(spell, search)"), 2)
 
+    def test_latest_note_screenshot_spell_names_resolve_to_canonical_identities(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        expected_aliases = {
+            "muralhadefogo": "walloffire",
+            "tentaculosnegros": "evardsblacktentacles",
+            "chuvademeteoros": "meteorswarm",
+            "nevoamortal": "cloudkill",
+            "conhecimentolendario": "legendlore",
+            "ligacaotelepticaderary": "telepathicbond",
+        }
+        for note_name, identity in expected_aliases.items():
+            with self.subTest(note_name=note_name):
+                self.assertEqual(aliases.get(note_name), identity)
+
+        canonical_entries = (
+            '"5e-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
+            '"55-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
+            '"5e-tentaculos-negros" to ("Evard\\'s Black Tentacles" to "Tentáculos Negros")',
+            '"55-tentaculos-negros" to ("Evard\\'s Black Tentacles" to "Tentáculos Negros")',
+            '"55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary")',
+            '"5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
+            '"55-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
+        )
+        for entry in canonical_entries:
+            with self.subTest(canonical_entry=entry):
+                self.assertIn(entry, self.library)
+
+        for spell_id in (
+            "5e-muralha-fogo", "55-muralha-fogo",
+            "5e-tentaculos-negros", "55-tentaculos-negros",
+            "5e-vinculo-telepatico", "55-vinculo-telepatico",
+            "5e-nevoa-mortal", "55-nevoa-mortal",
+            "5e-chuva-meteoros", "55-chuva-meteoros",
+        ):
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'"{spell_id}"', self.library)
+
     def test_every_spell_from_the_note_exists_in_both_edition_catalogs(self):
         expected_ids = (
             "5e-mao-magica", "55-mao-magica",
