@@ -512,10 +512,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.40" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.40.txt" >> "$NOTES"
+fi
 
-if ! grep -Fq 'versionCode = 142' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 142/' "$GRADLE"
-fi
-if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.39"/' "$GRADLE"
-fi
+# Always stamp a higher Android versionCode so this build upgrades the installed v2.39 app in place.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 143/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.40"/' "$GRADLE"
