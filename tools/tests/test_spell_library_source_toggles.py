@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Regression checks for per-source spell library switches."""
 from __future__ import annotations
+import re
 import unittest
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
@@ -47,6 +48,32 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             self.assertNotIn(marker, self.library)
         self.assertIn("integrate-spell-library-source-toggles.py", self.apply)
         self.assertNotIn("integrate-official-spell-packages-v229.py", self.apply)
+
+    def test_note_spell_aliases_resolve_alternate_names_from_character_sheets(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        expected = {
+            "prestidigitacao": "prestidigitacaoarcana",
+            "rajadadefogo": "raiodefogo",
+            "passosempegadas": "passosemrastro",
+            "verinvisibilidade": "veroinvisivel",
+            "contramagica": "contramagia",
+        }
+        for user_spelling, catalog_identity in expected.items():
+            with self.subTest(spelling=user_spelling):
+                self.assertEqual(aliases.get(user_spelling), catalog_identity)
+
+        self.assertIn("private fun spellMatchesNameAlias", self.library)
+        self.assertIn("spellIdentityAliases[normalizedQuery]", self.library)
+        self.assertGreaterEqual(self.library.count("spellMatchesNameAlias(spell, search)"), 2)
+
+    def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
+        for patch in (
+            "enhance-note-spell-recognition-v223.py.zlib.b64",
+            "enhance-note-spell-search-v225.py.zlib.b64",
+            "note-spell-suggestions-v226.patch.zlib.b64",
+        ):
+            self.assertIn(patch, self.apply)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
