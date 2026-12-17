@@ -78,6 +78,14 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "nevoamortal": "cloudkill",
             "conhecimentolendario": "legendlore",
             "ligacaotelepticaderary": "telepathicbond",
+            "mentevazia": "mindblank",
+            "limparamente": "mindblank",
+            "visaoverdadeira": "trueseeing",
+            "visaodaverdade": "trueseeing",
+            "carneparapedra": "fleshtostone",
+            "decarneparapedra": "fleshtostone",
+            "teletransporte": "teleport",
+            "teleporte": "teleport",
         }
         for note_name, identity in expected_aliases.items():
             with self.subTest(note_name=note_name):
@@ -102,6 +110,10 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "5e-vinculo-telepatico", "55-vinculo-telepatico",
             "5e-nevoa-mortal", "55-nevoa-mortal",
             "5e-chuva-meteoros", "55-chuva-meteoros",
+            "5e-srd-limpar-a-mente", "55-srd-limpar-a-mente",
+            "5e-visao-verdadeira", "55-visao-verdadeira",
+            "5e-transformar-em-pedra", "55-transformar-em-pedra",
+            "5e-teletransporte", "55-teletransporte",
         ):
             with self.subTest(spell_id=spell_id):
                 self.assertIn(f'"{spell_id}"', self.library)
