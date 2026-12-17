@@ -182,7 +182,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         batch = self.library[start:end]
         expected = (
             ("55-golpe-trovejante", "Thunderous Smite", "Evocação", "Paladino"),
-            ("55-manto-cruzado", "Crusader's Mantle", "Transmutação", "Paladino"),
+            ("55-manto-cruzado", "Crusader's Mantle", "Evocação", "Paladino"),
             ("55-aura-pureza", "Aura of Purity", "Abjuração", "Clérigo, Paladino"),
             ("55-golpe-banidor", "Banishing Smite", "Conjuração", "Paladino"),
             ("55-onda-destrutiva", "Destructive Wave", "Evocação", "Paladino"),
