@@ -2074,12 +2074,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 142' "$GRADLE" || {
-            echo "::error::versionCode 142 nao encontrado."
+          grep -Fq 'versionCode = 143' "$GRADLE" || {
+            echo "::error::versionCode 143 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.39"' "$GRADLE" || {
-            echo "::error::versionName 2.39 nao encontrado."
+          grep -Fq 'versionName = "2.40"' "$GRADLE" || {
+            echo "::error::versionName 2.40 nao encontrado."
             exit 1
           }
 
@@ -2288,18 +2288,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.39.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.40.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.39
+          name: EDM2.0-APK-v2.40
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.39
-          path: EDM2.0-PROJETO-FONTE-v2.39.zip
+          name: EDM2.0-PROJETO-FONTE-v2.40
+          path: EDM2.0-PROJETO-FONTE-v2.40.zip
           if-no-files-found: error
