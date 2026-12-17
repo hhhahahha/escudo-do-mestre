@@ -69,8 +69,8 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertGreaterEqual(self.library.count("spellMatchesNameAlias(spell, search)"), 2)
 
     def test_latest_note_screenshot_spell_names_resolve_to_canonical_identities(self):
-        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
-        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
         expected_aliases = {
             "muralhadefogo": "walloffire",
             "tentaculosnegros": "evardsblacktentacles",
