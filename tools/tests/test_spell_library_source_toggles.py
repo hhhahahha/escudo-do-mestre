@@ -86,8 +86,8 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         canonical_entries = (
             '"5e-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
             '"55-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo")',
-            '"5e-tentaculos-negros" to ("Evard\\'s Black Tentacles" to "Tentáculos Negros")',
-            '"55-tentaculos-negros" to ("Evard\\'s Black Tentacles" to "Tentáculos Negros")',
+            "\"5e-tentaculos-negros\" to (\"Evard's Black Tentacles\" to \"Tentáculos Negros\")",
+            "\"55-tentaculos-negros\" to (\"Evard's Black Tentacles\" to \"Tentáculos Negros\")",
             '"55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary")',
             '"5e-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
             '"55-conhecimento-lendario" to ("Legend Lore" to "Lendas e Histórias")',
