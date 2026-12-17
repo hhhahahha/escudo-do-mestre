@@ -169,6 +169,18 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             with self.subTest(spell_id=spell_id):
                 self.assertIn(f'"{spell_id}"', self.library)
 
+    def test_v240_build_increments_android_version_and_artifact_names(self):
+        self.assertIn("versionCode = 143", self.apply)
+        self.assertIn('versionName = "2.40"', self.apply)
+        self.assertIn('release-notes-v2.40.txt', self.apply)
+        self.assertIn("versionCode = 143", (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8"))
+        workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
+        self.assertIn('versionName = "2.40"', workflow)
+        self.assertIn("EDM2.0-APK-v2.40", workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.40", workflow)
+        self.assertNotIn("versionCode = 142", self.apply)
+        self.assertNotIn('versionName = "2.39"', self.apply)
+
     def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
         for patch in (
             "enhance-note-spell-recognition-v223.py.zlib.b64",
