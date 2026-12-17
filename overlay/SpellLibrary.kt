@@ -9776,6 +9776,7 @@ private fun playerHandbook2024SpellBatch(edition: String): List<LibrarySpell> {
             description = "Seu golpe ressoa com trovão e pode arremessar o alvo para longe.",
             source = "Player's Handbook (2024)",
             damageOrHealing = "2d6 de dano trovejante adicional; +1d6 por nível do espaço acima do 1º.",
+            higherLevels = "+1d6 de dano trovejante por nível do espaço acima do 1º.",
             savingThrow = "Força; falha: o alvo é empurrado 3 m para longe de você e fica Caído.",
             mechanics = "A magia é conjurada como Ação Bônus imediatamente após acertar o alvo com uma arma corpo a corpo ou um Ataque Desarmado. O alvo atingido sofre 2d6 de dano trovejante adicional. Se for uma criatura, faz uma salvaguarda de Força; em falha, é empurrada 3 m para longe de você e fica Caída. O estrondo pode ser ouvido a até 91 m."
         ),
