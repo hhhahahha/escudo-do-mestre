@@ -211,6 +211,9 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertIn("imediatamente após acertar", thunderous)
         self.assertIn('duration = "Instantânea"', thunderous)
         self.assertNotIn("Concentração", thunderous)
+        self.assertIn('+1d6 de dano trovejante por nível do espaço acima do 1º.', thunderous)
+        self.assertIn('salvaguarda de Força', thunderous)
+        self.assertIn('3 m para longe de você', thunderous)
 
         start = self.library.index('id = "55-golpe-banidor"')
         end = self.library.index('id = "55-onda-destrutiva"', start)
