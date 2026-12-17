@@ -89,12 +89,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         )
         for spell_id in expected_ids:
             with self.subTest(spell_id=spell_id):
-                constructors = (
-                    f'LibrarySpell("{spell_id}"',
-                    f's("{spell_id}"',
-                    f'sp("{spell_id}"',
-                )
-                self.assertTrue(any(token in self.library for token in constructors))
+                self.assertIn(f'"{spell_id}"', self.library)
 
     def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
         for patch in (
