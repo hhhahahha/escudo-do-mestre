@@ -9785,7 +9785,7 @@ private fun playerHandbook2024SpellBatch(edition: String): List<LibrarySpell> {
             name = "Manto do Cruzado",
             englishName = "Crusader's Mantle",
             level = 3,
-            school = "Transmutação",
+            school = "Evocação",
             castingTime = "1 ação",
             range = "Pessoal",
             components = "V",
