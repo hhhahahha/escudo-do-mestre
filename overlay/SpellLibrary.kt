@@ -176,6 +176,8 @@ private val spellIdentityAliases = mapOf(
     "carceredeenergia" to "forcecage",
     "invertergravidade" to "reversegravity",
     "inverteragravidade" to "reversegravity",
+    // Variante digitada na nota: “Inverter Grávida” deve localizar Inverter Gravidade.
+    "invertergravida" to "reversegravity",
     "lequedecores" to "colorspray",
     "lequecolorido" to "colorspray",
     "lequecromatico" to "colorspray",
