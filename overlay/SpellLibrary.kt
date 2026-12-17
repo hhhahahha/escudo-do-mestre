@@ -111,6 +111,11 @@ private fun normalizedSpellName(name: String): String =
         .replace(Regex("[^a-z0-9]"), "")
 
 private val spellIdentityAliases = mapOf(
+    "conhecimentolendario" to "legendlore",
+    "ligacaotelepticaderary" to "telepathicbond",
+    "vinculotelepticoderary" to "telepathicbond",
+    "tentaculosnegros" to "evardsblacktentacles",
+    "tentaculosnegrosdeevard" to "evardsblacktentacles",
     "prestidigitacao" to "prestidigitacaoarcana",
     "rajadadefogo" to "raiodefogo",
     "passosempegadas" to "passosemrastro",
@@ -951,6 +956,11 @@ private const val GENERIC_HIGHER_LEVELS_PLACEHOLDER =
     "O efeito pode ser ampliado com espaços de círculo superior; consulte a regra da fonte."
 
 private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
+    "5e-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo"),
+    "55-muralha-fogo" to ("Wall of Fire" to "Muralha de Fogo"),
+    "5e-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
+    "55-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
+    "55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary"),
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
     "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
