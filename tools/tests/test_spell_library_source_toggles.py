@@ -50,8 +50,8 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         self.assertNotIn("integrate-official-spell-packages-v229.py", self.apply)
 
     def test_note_spell_aliases_resolve_alternate_names_from_character_sheets(self):
-        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\\n)", 1)[0]
-        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
         expected = {
             "prestidigitacao": "prestidigitacaoarcana",
             "rajadadefogo": "raiodefogo",
