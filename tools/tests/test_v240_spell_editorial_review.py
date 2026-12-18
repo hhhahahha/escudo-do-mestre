@@ -162,6 +162,44 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa")', self.source)
         self.assertIn('"55-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa")', self.source)
 
+    def test_simulacrum_2024_matches_srd_and_keeps_2014_materials_separate(self):
+        start = self.source.index('s("55-simulacro"')
+        end = self.source.index('s("55-simbolo"', start)
+        modern = self.source[start:end]
+
+        self.assertIn('"Simulacro",7,"Ilusão","12 horas","Toque","V, S, M (rubi em pó no valor mínimo de 1.500 PO, consumido)","Até ser dissipada","Mago"', modern)
+        self.assertIn("Besta ou Humanoide", modern)
+        self.assertIn("permaneça a até 3 m de você durante toda a conjuração", modern)
+        self.assertIn("mesmo tamanho", modern)
+        self.assertIn("metade do máximo de PV", modern)
+        self.assertIn("não pode conjurar esta magia", modern)
+        self.assertIn("É Amigável a você e às criaturas que designar", modern)
+        self.assertIn("Não pode ganhar níveis nem realizar Descansos Curtos ou Longos", modern)
+        self.assertIn("repará-lo durante um Descanso Longo seu", modern)
+        self.assertIn("100 PO por PV recuperado", modern)
+        self.assertIn("permanecer a até 1,5 m de você durante o reparo", modern)
+        self.assertIn("retorna à forma de neve e derrete", modern)
+        self.assertIn("qualquer simulacro criado anteriormente por ela é destruído instantaneamente", modern)
+        self.assertNotIn("laboratório alquímico", modern)
+        self.assertNotIn("parte do corpo", modern)
+        self.assertNotIn("não recupera espaços de magia gastos", modern)
+
+        start = self.source.index('s("5e-simulacro"')
+        end = self.source.index('s("5e-simbolo"', start)
+        legacy = self.source[start:end]
+        self.assertIn("parte do corpo da criatura", legacy)
+        self.assertIn("rubi em pó no valor de 1.500 PO", legacy)
+
+        start = self.source.index('"5e-simulacro" -> copy(')
+        end = self.source.index('"5e-mudanca-plano"', start)
+        legacy_override = self.source[start:end]
+        self.assertIn("não ter equipamento", legacy_override)
+        self.assertIn("não recupera espaços de magia gastos", legacy_override)
+        self.assertIn("laboratório alquímico", legacy_override)
+
+        self.assertIn('"5e-simulacro" to ("Simulacrum" to "Simulacro")', self.source)
+        self.assertIn('"55-simulacro" to ("Simulacrum" to "Simulacro")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -171,14 +209,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 105)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 106)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             81,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 153)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **186** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **234** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 152)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **187** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **233** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
