@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 189 títulos com ID candidato localizado (80 ainda sem cotejo editorial) e 150 sem ID local ligado; assim, 230 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e dez fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 190 títulos com ID candidato localizado (80 ainda sem cotejo editorial) e 149 sem ID local ligado; assim, 229 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -855,3 +855,14 @@ O SRD 5.2.1 confirma 1º círculo, Encantamento; Bardo, Feiticeiro e Mago; açã
 **Teste:** `test_slow_2024_and_2014_keep_spell_failure_rules_separate`.
 
 **Fontes primárias:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163); [Basic Rules 2014, Slow](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#Slow).
+
+
+## Trigésima quarta rodada — Explosão Feiticeira (*Sorcerous Burst*)
+
+**ID:** `55-explosao-feiticeira` · **Página impressa:** 163 · **Estado:** Revisada; ID do catálogo vinculado ao inventário.
+
+Conferidos truque de Evocação para Feiticeiro; 1 ação; alcance de 36 m; componentes V/S; duração instantânea; ataque mágico à distância contra uma criatura ou objeto; 1d8 de dano de um tipo escolhido entre ácido, frio, fogo, elétrico, veneno, psíquico ou trovejante. Sempre que qualquer d8 mostrar 8, rola-se outro d8 e soma-se ao dano; a quantidade máxima de dados adicionais é limitada pelo modificador de atributo de conjuração. A progressão do truque eleva os dados básicos para 2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17. O registro já estava mecanicamente alinhado ao SRD; faltavam o vínculo do ID no inventário e o alias canônico para reconhecimento.
+
+**Teste:** `test_sorcerous_burst_2024_matches_srd_damage_types_dice_cascade_and_scaling`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
