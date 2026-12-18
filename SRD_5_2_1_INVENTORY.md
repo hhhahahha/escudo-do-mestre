@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **95** |
-| Fichas restantes para revisão integral | **244** |
+| Fichas revisadas individualmente | **96** |
+| Fichas restantes para revisão integral | **243** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **182** |
 | Títulos ainda sem ID local ligado na matriz | **157** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **87** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **86** |
 
 ### Distribuição por círculo
 
@@ -149,7 +149,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | `55-golpe-constritor` | Revisada |
 | Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | Revisada |
 | Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | `55-cativar` | Revisada |
-| Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | ID candidato mapeado; cotejo pendente |
+| Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | Revisada |
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | ID candidato mapeado; cotejo pendente |
 | Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | ID candidato mapeado; cotejo pendente |
 | Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -697,5 +697,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** a ficha existente corresponde ao SRD. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID e o teste existente foi reforçado para cobrir seleção de alvos e salvaguarda.
 
 **Teste de regressão:** `test_enthrall_2024_is_mapped_and_applies_perception_penalty_except_combatants`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+### Eterealidade — *Etherealness*
+
+**ID:** `55-eterealidade` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 128 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 7º círculo, Conjuração; Bardo, Clérigo, Feiticeiro, Bruxo e Mago; 1 ação; Pessoal; V, S; até 8 horas. O conjurador entra na Fronteira Etérea, pode se mover em qualquer direção (movimento vertical custa o dobro), percebe o plano de origem em tons de cinza até 60 pés (18 m) e só afeta/é afetado por criaturas, objetos e efeitos no Plano Etéreo. Ao terminar, retorna ao espaço correspondente; se ocupado, surge no espaço desocupado mais próximo e sofre dano de força igual ao dobro dos pés deslocados. A magia termina imediatamente se conjurada no Plano Etéreo ou em plano que não faça fronteira com ele. Com espaço superior, pode-se escolher até três criaturas voluntárias, incluindo o conjurador, para cada nível do espaço acima do 7º; todas a até 10 pés (3 m) ao conjurar.
+
+**Divergência corrigida:** a ficha anterior dizia “até três criaturas no total”, o que limitava incorretamente a quantidade ao usar espaços superiores. O SRD permite até três criaturas por nível de espaço acima do 7º. Todos os demais campos e efeitos conferem.
+
+**Teste de regressão:** `test_etherealness_2024_matches_border_plane_movement_and_shunting` agora verifica a progressão por nível de espaço e impede a limitação indevida a três criaturas no total.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
