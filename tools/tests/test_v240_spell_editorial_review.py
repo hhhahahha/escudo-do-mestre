@@ -6,6 +6,7 @@ import unittest
 ROOT = Path(__file__).resolve().parents[2]
 SPELLS = ROOT / "overlay" / "SpellLibrary.kt"
 WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
+INVENTORY = ROOT / "SRD_5_2_1_INVENTORY.md"
 
 
 class V240ReviewedSpellRegressionTests(unittest.TestCase):
@@ -13,6 +14,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
     def setUpClass(cls):
         cls.source = SPELLS.read_text(encoding="utf-8")
         cls.workflow = WORKFLOW.read_text(encoding="utf-8")
+        cls.inventory = INVENTORY.read_text(encoding="utf-8")
 
     def test_dissonant_whispers_reaction_and_scaling_are_preserved(self):
         self.assertIn('"55-sussurros"', self.source)
@@ -79,7 +81,31 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("salvaguarda de Sabedoria ou é forçado a usar a ação Esquivar", spell)
         self.assertIn("1d8 de dano necrótico adicional", spell)
         self.assertIn("sempre que você causar dano ao alvo com uma jogada de ataque ou uma magia", spell)
+        self.assertIn("Com espaço de 4º círculo", spell)
+        self.assertIn("Concentração por até 10 minutos", spell)
+        self.assertIn("espaço de 5º ou 6º círculo", spell)
+        self.assertIn("não exige Concentração e dura 8 horas", spell)
+        self.assertIn("espaço de 7º ou 8º círculo", spell)
+        self.assertIn("dura até ser dissipada", spell)
         self.assertNotIn("Desvantagem em testes de resistência para manter Concentração", spell)
+
+    def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
+        rows = [
+            line for line in self.inventory.splitlines()
+            if line.startswith("|")
+            and line.count("|") == 7
+            and "---" not in line
+            and "Nome original no SRD" not in line
+        ]
+        self.assertEqual(len(rows), 339)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 101)
+        self.assertEqual(
+            sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
+            82,
+        )
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 156)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **238** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
@@ -1425,7 +1451,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Montaria Sobrenatural", spell)
         self.assertIn("Celestial, Feérico ou Corruptor", spell)
         self.assertIn("compartilha sua iniciativa", spell)
-        self.assertIn("age por conta própria para protegê-lo", spell)
+        self.assertIn("passa a agir por conta própria para protegê-lo", spell)
         self.assertIn("Pancada Sobrenatural", spell)
         self.assertIn("Vínculo Vital", spell)
         self.assertIn("ação bônus especial", spell)
