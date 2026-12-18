@@ -1141,7 +1141,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         start = self.source.index('s("55-aprimorar-habilidade"')
         end = self.source.index('s("55-ampliar-reduzir"', start)
         spell = self.source[start:end]
-        self.assertIn('"Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de uma Besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago"', spell)
+        self.assertIn('"Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (um pelo ou uma pena)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago"', spell)
         for ability in ("Força", "Destreza", "Inteligência", "Sabedoria", "Carisma"):
             self.assertIn(ability, spell)
         self.assertIn("Vantagem em testes de atributo", spell)
