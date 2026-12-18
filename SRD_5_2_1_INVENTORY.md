@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **105** |
-| Fichas restantes para revisão integral | **234** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **186** |
-| Títulos ainda sem ID local ligado na matriz | **153** |
+| Fichas revisadas individualmente | **106** |
+| Fichas restantes para revisão integral | **233** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **187** |
+| Títulos ainda sem ID local ligado na matriz | **152** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **81** |
 
 ### Distribuição por círculo
@@ -322,7 +322,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Shocking Grasp | Truque | Evocação | Feiticeiro, Mago | `55-toque-chocante` | Revisada |
 | Silence | 2º círculo | Ilusão | Bardo, Clérigo, Patrulheiro | `55-silencio` | Revisada |
 | Silent Image | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-imagem-silenciosa` | Revisada |
-| Simulacrum | 7º círculo | Ilusão | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Simulacrum | 7º círculo | Ilusão | Mago | `55-simulacro` | Revisada |
 | Sleep | 1º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Sleet Storm | 3º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-tempestade-granizo` | ID candidato mapeado; cotejo pendente |
 | Slow | 3º círculo | Transmutação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
