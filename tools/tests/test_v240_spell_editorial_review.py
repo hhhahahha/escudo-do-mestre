@@ -833,5 +833,36 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-bola-fogo-retardada" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
         self.assertIn('"55-bola-fogo-adiavel" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
 
+    def test_detect_spells_2024_match_srd_page_123_and_regressions(self):
+        start = self.source.index('s("55-detectar-bem-mal"')
+        end = self.source.index('s("55-retirada-expedita"', start)
+        detect_evil = self.source[start:end]
+        self.assertIn('"Detectar o Bem e o Mal",1,"Adivinhação","1 ação","Pessoal","V, S","Concentração, até 10 minutos","Clérigo, Paladino"', detect_evil)
+        self.assertIn("Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos", detect_evil)
+        self.assertIn("magia Consagrar está ativa no local e onde", detect_evil)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_evil)
+
+        start = self.source.index('s("55-detectar-magia"')
+        end = self.source.index('s("55-visao-noturna"', start)
+        detect_magic = self.source[start:end]
+        self.assertIn('"1 ação ou ritual"', detect_magic)
+        self.assertIn('"Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago"', detect_magic)
+        self.assertIn('area="Raio de 9 m centrado em você."', detect_magic)
+        self.assertIn("usar a Ação Mágica", detect_magic)
+        self.assertIn("Se o efeito foi criado por uma magia, você aprende a escola dessa magia", detect_magic)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_magic)
+        self.assertNotIn("metal comum", detect_magic)
+
+        start = self.source.index('s("55-detectar-veneno-doenca"')
+        end = self.source.index('s("55-purificar-alimentos"', start)
+        detect_poison = self.source[start:end]
+        self.assertIn('"1 ação ou ritual"', detect_poison)
+        self.assertIn('"V, S, M (uma folha de teixo)"', detect_poison)
+        self.assertIn('"Clérigo, Druida, Paladino, Patrulheiro"', detect_poison)
+        self.assertIn("presença e a localização de venenos, criaturas venenosas ou peçonhentas e contágios mágicos a até 9 m", detect_poison)
+        self.assertIn("Identifica o tipo de veneno, criatura ou contágio em cada caso", detect_poison)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_poison)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
