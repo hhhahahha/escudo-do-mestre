@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e dezesseis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (76 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 223 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e dezessete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (75 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 222 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -958,3 +958,21 @@ Conferência da ficha com a descrição oficial do SRD 5.2.1, p. 108:
 - Espaços superiores: duas criaturas mortas-vivas adicionais por nível acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente.
 
 O registro existente corresponde aos campos e cláusulas mecânicas conferidos. Nenhuma alteração de regra foi necessária; foi acrescentado teste de regressão para proteger os limites de alvo, comando, duração, renovação e escalonamento.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Animar Objetos
+
+**ID:** `55-animar-objetos` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, pp. 108–109:
+
+- Identidade: Animar Objetos (*Animate Objects*); 5º círculo; Transmutação; Bardo, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 36 m; componentes V, S; Concentração, até 1 minuto.
+- Alvos: objetos não mágicos dentro do alcance que não estejam sendo vestidos ou carregados, não estejam fixados a uma superfície e não sejam Colossais. O máximo é igual ao modificador de conjuração: Médio ou menor conta como um objeto, Grande como dois e Enorme como três.
+- Criaturas criadas: cada objeto se torna um Constructo com o bloco de estatísticas Objeto Animado; é aliado do conjurador e dos aliados dele, compartilha a iniciativa e age imediatamente depois do conjurador.
+- Comando: ação bônus para comandar mentalmente criaturas criadas a até 150 m; múltiplas podem receber a mesma ordem. Sem comando, usam Esquivar e só se movem para evitar dano.
+- Ataque Pancada: bônus de ataque igual ao modificador de ataque mágico; alcance 1,5 m; dano de Força de 1d4 + 3 (Médio ou menor), 2d6 + 3 + modificador de conjuração (Grande) ou 2d12 + 3 + modificador de conjuração (Enorme).
+- Sobrevivência: ao chegar a 0 PV, a criatura retorna à forma de objeto e o dano excedente é transferido ao objeto.
+- Espaços superiores: o dano de Pancada aumenta por nível acima do 5º em 1d4 (Médio ou menor), 1d6 (Grande) ou 1d12 (Enorme).
+
+**Correções aplicadas:** a restrição indevida a objetos genericamente “em uso” foi substituída pela condição específica de estar sendo vestido ou carregado; o dano foi rotulado como Pancada e a categoria do dano básico foi normalizada para “Médio ou menor”. Um teste de regressão protege essas regras.
