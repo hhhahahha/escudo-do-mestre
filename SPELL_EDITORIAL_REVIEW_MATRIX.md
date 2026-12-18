@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 183 títulos com ID candidato localizado (82 ainda sem cotejo editorial) e 156 sem ID local ligado; assim, 238 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 183 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 156 sem ID local ligado; assim, 237 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -759,3 +759,14 @@ A ficha misturava opções da versão anterior da magia com a lista do SRD 5.2.1
 **Teste:** `test_bestow_curse_2024_uses_all_four_srd_options_and_upcasting`.
 
 **Fontes primárias:** [SRD 5.2.1, página impressa 129, Fogo das Fadas](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129) e [página impressa 112, Rogar Maldição](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112).
+
+
+## Vigésima sexta rodada — Golpe Brilhante (*Shining Smite*)
+
+**ID:** `55-golpe-brilhante` · **Página impressa:** 162 · **Estado:** Revisada e corrigida.
+
+Conferidos 2º círculo, Transmutação, Paladino; Ação Bônus imediatamente após acertar uma criatura com arma corpo a corpo ou Ataque Desarmado; alcance Pessoal; componente V; dano radiante adicional de 2d6 e progressão de +1d6 por nível do espaço acima do 2º. Até o fim da magia, o alvo emite Luz Plena em raio de 1,5 m, concede Vantagem nas jogadas de ataque contra ele e não pode se beneficiar da condição Invisível. **Divergência corrigida:** a duração local constava como “1 minuto”, mas o SRD exige **Concentração, até 1 minuto**. Os demais campos mecânicos estavam alinhados à fonte.
+
+**Teste:** `test_shining_smite_2024_matches_srd_duration_light_and_upcast`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 162](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162).
