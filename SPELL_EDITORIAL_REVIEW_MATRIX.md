@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (59 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 205 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (58 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 204 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1254,3 +1254,19 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 137:
 - Limite: o guardião desaparece depois de causar 60 de dano no total.
 
 **Correções aplicadas:** incluído o gatilho de início de turno, acrescentado o teste de resistência e o dano pela metade em sucesso. A descrição também foi ampliada para incluir o pairar e a invulnerabilidade. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Raio Guia
+
+**IDs:** `55-raio-guia`, `55-raio-guiador` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1:
+
+- Identidade: Raio Guia (*Guiding Bolt*); 1º círculo; Evocação; Clérigo.
+- Conjuração: 1 ação; alcance 36 m; componentes V, S; duração 1 rodada.
+- Alvo e ataque: uma criatura dentro do alcance; ataque mágico à distância.
+- Dano: 4d6 radiante em acerto.
+- Marca: a próxima jogada de ataque contra o alvo antes do fim do próximo turno do conjurador tem Vantagem.
+- Espaços superiores: +1d6 de dano por nível do espaço acima do 1º.
+
+**Resultado da auditoria:** o registro existente corresponde aos campos e efeitos conferidos. Os dois IDs de 2024 continuam vinculados ao mesmo título canônico, sem criar cópia da ficha ou mesclar com a versão de 2014. Teste de regressão adicionado para dano, ataque, janela da Vantagem, progressão e aliases.
