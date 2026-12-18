@@ -1,6 +1,6 @@
 # Matriz de revisão editorial de magias
 
-**Atualizada:** 16 de dezembro de 2026.  
+**Atualizada:** 18 de dezembro de 2026.  
 **Versão principal:** EDM2.0 v2.39 / versionCode 142.  
 **Trabalho editorial:** EDM2.0 v2.40, branch `audit/editorial-audit-v240`.  
 **Fonte canônica do catálogo:** `overlay/SpellLibrary.kt`.
@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Sessenta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 164 títulos com ID candidato localizado (95 ainda sem cotejo editorial) e 175 sem ID local ligado; assim, 270 fichas continuam pendentes de revisão integral. As fichas revisadas incluem Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se, Amizade Animal, Mensageiro Animal, Luzes Dançantes, Escuridão, Visão no Escuro, Luz do Dia, Proteção contra a Morte e Bola de Fogo Retardada. Outros lotes históricos ainda precisam ser reconciliados. | Inventariar todos os IDs do SRD e cotejar cada ficha restante com o texto oficial, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Setenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 167 títulos com ID candidato localizado (95 ainda sem cotejo editorial) e 172 sem ID local ligado; assim, 267 fichas continuam pendentes de revisão integral. As fichas recentes incluem Proteção contra a Morte, Bola de Fogo Retardada, Detectar o Bem e o Mal, Detectar Magia e Detectar Veneno e Doença, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -461,3 +461,28 @@ Os dois registros são provenientes de lotes do SRD 5.2.1 e compartilham o ajust
 **Ajuste editorial:** retirado “pequena” de um dos componentes materiais, detalhe ausente na fonte primária. A mecânica compartilhada foi verificada para ambos os IDs; nenhuma identidade foi fundida ou removida.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Oitava rodada — três magias de detecção do SRD 5.2.1 (2024)
+
+### Detectar o Bem e o Mal — *Detect Evil and Good*
+
+**ID:** `55-detectar-bem-mal` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+1º círculo, Adivinhação; Clérigo e Paladino; 1 ação; Pessoal; V/S; Concentração até 10 minutos. A ficha identifica a localização de Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos a até 9 m e detecta se Consagrar está ativa no local e onde. A barreira de detecção corresponde ao SRD: 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo. Não houve alteração no catálogo.
+
+### Detectar Magia — *Detect Magic*
+
+**ID:** `55-detectar-magia` · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+A ficha estava sem Bruxo na lista de classes; o tempo de conjuração estava representado como “1 ação (ritual)”; e o texto não distinguia a detecção geral de magia da identificação da escola de um efeito criado por uma magia. Também qualificava o metal bloqueador como “comum”, restrição ausente na fonte. Corrigidos para incluir Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; “1 ação ou ritual”; uso da Ação Mágica para observar a aura; identificação da escola somente quando o efeito foi criado por uma magia; e bloqueio por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou fina folha de chumbo.
+
+### Detectar Veneno e Doença — *Detect Poison and Disease*
+
+**ID:** `55-detectar-veneno-doenca` · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+O resumo anterior era genérico demais. A regra foi completada para explicitar a presença e a localização de venenos, criaturas venenosas ou peçonhentas e contágios mágicos dentro de 9 m; identificação do tipo de veneno, criatura ou contágio em cada caso; e bloqueio da detecção por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou fina folha de chumbo. Círculo, escola, classes, tempo, alcance, componentes e duração coincidem com a fonte.
+
+**Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py::test_detect_spells_2024_match_srd_page_123_and_regressions` protege os três registros e as duas correções.
+
+**Fonte primária das três fichas:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
