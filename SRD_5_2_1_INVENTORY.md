@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **94** |
-| Fichas restantes para revisão integral | **245** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **181** |
-| Títulos ainda sem ID local ligado na matriz | **158** |
+| Fichas revisadas individualmente | **95** |
+| Fichas restantes para revisão integral | **244** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **182** |
+| Títulos ainda sem ID local ligado na matriz | **157** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **87** |
 
 ### Distribuição por círculo
@@ -148,7 +148,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | Revisada |
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | `55-golpe-constritor` | Revisada |
 | Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | Revisada |
-| Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
+| Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | `55-cativar` | Revisada |
 | Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | ID candidato mapeado; cotejo pendente |
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | ID candidato mapeado; cotejo pendente |
 | Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | ID candidato mapeado; cotejo pendente |
@@ -685,5 +685,17 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** a ficha já correspondia ao SRD. Nenhuma alteração em `SpellLibrary.kt`; o ID foi marcado como revisado e o teste existente foi reforçado para proteger o desaparecimento das plantas ao fim da magia.
 
 **Teste de regressão:** `test_entangle_2024_uses_restrained_condition_and_athletics_escape`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+
+### Cativar — *Enthrall*
+
+**ID:** `55-cativar` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 128 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 2º círculo, Encantamento; Bardo e Bruxo; 1 ação; 60 pés (18 m); V, S; Concentração até 1 minuto. Criaturas escolhidas que o conjurador possa ver no alcance fazem salvaguarda de Sabedoria; qualquer criatura com a qual o conjurador ou seus aliados estejam lutando é automaticamente bem-sucedida. Em falha, o alvo sofre penalidade de −10 em testes de Sabedoria (Percepção) e em Percepção Passiva até a magia terminar.
+
+**Resultado:** a ficha existente corresponde ao SRD. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID e o teste existente foi reforçado para cobrir seleção de alvos e salvaguarda.
+
+**Teste de regressão:** `test_enthrall_2024_is_mapped_and_applies_perception_penalty_except_combatants`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
