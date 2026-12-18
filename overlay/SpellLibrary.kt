@@ -6077,11 +6077,37 @@ private fun flameStrikeCoreSpell(edition: String): List<LibrarySpell> {
     )
 }
 
+/**
+ * Unearthed Arcana: Starter Spells (2017) playtest entry.
+ * Keep it in the 2014 catalog only; it is not part of the 2024 rules catalog.
+ */
+private fun unearthedArcana2017SpellBatch(edition: String): List<LibrarySpell> {
+    if (edition != "5e") return emptyList()
+    return listOf(
+        LibrarySpell(
+            id = "supp-ua-starter-spells-sudden-awakening",
+            name = "Despertar Súbito",
+            level = 1,
+            school = "Encantamento",
+            castingTime = "1 ação bônus",
+            range = "3 m",
+            components = "V",
+            duration = "Instantânea",
+            classes = "Bardo, Patrulheiro, Feiticeiro, Mago",
+            description = "Você desperta as criaturas adormecidas que escolher dentro do alcance. Em seguida, criaturas Caídas dentro do alcance podem se levantar sem gastar deslocamento.",
+            source = "Unearthed Arcana: Starter Spells (2017)",
+            areaOfEffect = "Criaturas adormecidas escolhidas e criaturas Caídas a até 3 m.",
+            mechanics = "Cada criatura adormecida que você escolher dentro do alcance desperta. Depois, cada criatura Caída dentro do alcance pode se levantar sem gastar deslocamento."
+        )
+    )
+}
+
 private fun baseSpellCatalog(edition: String): List<LibrarySpell> =
     synchronized(spellCatalogCache) {
         spellCatalogCache.getOrPut(edition) {
             val allEntries =
                 starterSpells(edition).map { it.withCompleteRules() } +
+                    unearthedArcana2017SpellBatch(edition) +
                     paladin2014SpellBatch(edition) +
                     extraStarterSpells(edition) +
                     nextBatchStarterSpells(edition) +
