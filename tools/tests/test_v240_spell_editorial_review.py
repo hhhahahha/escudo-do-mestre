@@ -1837,7 +1837,9 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Escudo de Fogo",4,"Evocação","1 ação","Pessoal"', shield)
         self.assertIn('"Druida, Feiticeiro, Mago"', shield)
         self.assertIn("10 minutos", shield)
-        self.assertIn("Resistência ao tipo oposto", shield)
+        self.assertIn("escudo quente concede Resistência a dano de frio", shield)
+        self.assertIn("escudo frio concede Resistência a dano de fogo", shield)
+        self.assertIn("Luz Plena em um raio de 3 m e Penumbra por mais 3 m", shield)
         self.assertIn("2d8 de fogo ou frio", shield)
 
     def test_flame_blade_and_flame_strike_2024_match_damage_light_and_slot_progression(self):
