@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **114** |
-| Fichas restantes para revisão integral | **225** |
+| Fichas revisadas individualmente | **115** |
+| Fichas restantes para revisão integral | **224** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **78** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **77** |
 
 ### Distribuição por círculo
 
@@ -42,7 +42,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Nome original no SRD | Círculo | Escola | Classes no SRD | ID(s) candidato(s) no app | Estado |
 |---|---:|---|---|---|---|
 | Acid Arrow | 2º círculo | Evocação | Mago | `55-flecha-acida` | Revisada |
-| Acid Splash | Truque | Evocação | Feiticeiro, Mago | `55-bolha-acida`, `55-respingos-acidos` | ID candidato mapeado; cotejo pendente |
+| Acid Splash | Truque | Evocação | Feiticeiro, Mago | `55-bolha-acida`, `55-respingos-acidos` | Revisada |
 | Aid | 2º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | `55-auxilio` | Revisada |
 | Alarm | 1º círculo | Abjuração | Patrulheiro, Mago | `55-alarme` | Revisada |
 | Alter Self | 2º círculo | Transmutação | Feiticeiro, Mago | `55-alterar-se` | Revisada |
