@@ -2284,5 +2284,19 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("60 de dano no total", spell)
 
 
+    def test_guiding_bolt_2024_matches_ranged_attack_radiant_damage_advantage_and_upcast(self):
+        start = self.source.index('s("55-raio-guia"')
+        end = self.source.index('s("55-palavra-curativa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Raio Guia",1,"Evocação","1 ação","36 m","V, S","1 rodada","Clérigo"', spell)
+        self.assertIn("criatura dentro do alcance", spell)
+        self.assertIn("4d6 de dano radiante", spell)
+        self.assertIn("Ataque mágico à distância", spell)
+        self.assertIn("A próxima jogada de ataque contra o alvo antes do fim do seu próximo turno tem Vantagem", spell)
+        self.assertIn("+1d6 por nível acima do 1º", spell)
+        self.assertIn('"55-raio-guia" to ("Guiding Bolt" to "Raio Guia")', self.source)
+        self.assertIn('"55-raio-guiador" to ("Guiding Bolt" to "Raio Guia")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
