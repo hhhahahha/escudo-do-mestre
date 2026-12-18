@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (55 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 201 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (54 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 200 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1325,3 +1325,21 @@ Conferência com a descrição oficial do SRD 5.2.1, pp. 134–135:
 - Espaços superiores: uma criatura adicional por nível do espaço acima do 3º.
 
 **Correção aplicada:** a ficha agora distingue tudo o que a criatura veste do que carrega ou segura. A restrição de largar, usar ou interagir aplica-se aos objetos carregados/segurados, como no SRD; a descrição também foi ajustada para “nuvem de névoa”. Teste de regressão atualizado para impedir que a restrição seja estendida indevidamente aos itens vestidos.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Gaiola de Força
+
+**IDs:** `55-gaiola-de-forca`, `55-jaula-forca` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 134:
+
+- Identidade: Gaiola de Força (*Forcecage*); 7º círculo; Evocação; Bardo, Bruxo e Mago.
+- Conjuração: 1 ação; alcance 30 m; componentes V, S, M (pó de rubi no valor de pelo menos 1.500 PO, consumido); Concentração, até 1 hora.
+- Estrutura: prisão imóvel e Invisível de força mágica. O conjurador escolhe jaula (cubo de até 6 m de lado, barras de 1,3 cm de diâmetro espaçadas 1,3 cm) ou caixa sólida (cubo de até 3 m de lado).
+- Captura: criaturas completamente dentro ficam presas; criaturas apenas parcialmente dentro ou grandes demais são empurradas para fora até ficarem totalmente fora.
+- Caixa sólida: impede a passagem de matéria e bloqueia magias conjuradas para dentro ou para fora da área. A jaula tem barras e intervalos.
+- Fuga: não é possível sair por meios não mágicos. Teletransporte ou viagem planar exige teste de resistência de Carisma; sucesso permite sair, falha impede a saída e desperdiça o uso da magia ou efeito.
+- Plano Etéreo: a prisão também se estende ao Plano Etéreo e bloqueia viagem etérea.
+- Dissipação: Dissipar Magia não encerra a prisão.
+
+**Resultado da auditoria:** os dados e efeitos estavam corretos no registro. O teste existente foi ampliado para cobrir os dois formatos, dimensões, espaçamento das barras, criaturas parcialmente dentro, bloqueio de fuga planar e a imunidade a Dissipar Magia. Os dois aliases de 2024 foram preservados.
