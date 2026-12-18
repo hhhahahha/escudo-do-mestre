@@ -441,14 +441,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 142)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 143)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            51,
+            50,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 146)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **197** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **196** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
@@ -1928,6 +1928,33 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("senha que evita o dano", spell)
         self.assertIn("30 dias", spell)
 
+    def test_guards_and_wards_2024_matches_layout_password_four_effects_and_dispel_rules(self):
+        start = self.source.index('s("55-guardioes-protecao"')
+        end = self.source.index('s("55-aura-sagrada"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Proteger Fortaleza",6,"Abjuração","1 hora","Toque"', spell)
+        self.assertIn('"V, S, M (bastão de prata no valor mínimo de 10 PO)","24 horas","Bardo, Mago"', spell)
+        self.assertIn("Até 232 m² de piso e 6 m de altura", spell)
+        self.assertIn("100 quadrados contíguos de 1,5 m", spell)
+        self.assertIn("25 quadrados contíguos de 3 m", spell)
+        self.assertIn("senha em voz alta a até 1,5 m da área protegida", spell)
+        self.assertIn("Pesadamente Obscurecidos", spell)
+        self.assertIn("50% de chance", spell)
+        self.assertIn("Tranca Arcana", spell)
+        self.assertIn("até dez portas", spell)
+        self.assertIn("teias preenchem as escadas de cima a baixo", spell)
+        self.assertIn("voltam a crescer em 10 minutos", spell)
+        self.assertIn("Efeito mágico adicional (escolha um)", spell)
+        self.assertIn("Luzes Dançantes em quatro corredores", spell)
+        self.assertIn("Boca Mágica em dois locais", spell)
+        self.assertIn("Nuvem Fétida em dois locais", spell)
+        self.assertIn("vapores retornam em 10 minutos", spell)
+        self.assertIn("Lufada de Vento contínua", spell)
+        self.assertIn("Sugestão em um quadrado de 1,5 m", spell)
+        self.assertIn("Dissipar Magia não afeta Proteger Fortaleza", spell)
+        self.assertIn("se todos os quatro forem dissipados, a magia termina", spell)
+        self.assertIn("diariamente por 365 dias sobre a mesma área", spell)
+
     def test_forcecage_2024_matches_cage_box_escape_ethereal_and_no_dispel(self):
         start = self.source.index('sp("55-gaiola-de-forca"')
         end = self.source.index('sp("55-inverter-gravidade"', start)
@@ -1976,13 +2003,11 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-previsao" to ("Foresight" to "Sexto Sentido")', self.source)
         self.assertIn('"55-sexto-sentido" to ("Foresight" to "Sexto Sentido")', self.source)
 
-        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
-        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
-        helper = self.source[helper_start:helper_end]
-        legacy_start = helper.index('"5e-previsao" -> copy(')
-        modern_start = helper.index('"55-previsao", "55-sexto-sentido" -> copy(', legacy_start)
-        legacy = helper[legacy_start:modern_start]
-        modern = helper[modern_start:helper.index('"5e-santuario-privado"', modern_start)]
+        legacy_start = self.source.index('"5e-previsao" -> copy(')
+        modern_start = self.source.index('"55-previsao", "55-sexto-sentido" -> copy(', legacy_start)
+        legacy = self.source[legacy_start:modern_start]
+        modern_end = self.source.index('"5e-santuario-privado"', modern_start)
+        modern = self.source[modern_start:modern_end]
         self.assertIn("não pode ser Surpreendido", legacy)
         self.assertIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", legacy)
         self.assertNotIn("Vantagem em todos os Testes de D20", legacy)
