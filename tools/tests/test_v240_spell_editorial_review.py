@@ -441,14 +441,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 141)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 142)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            52,
+            51,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 146)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **198** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **197** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
@@ -1960,12 +1960,36 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-jaula-forca" to ("Forcecage" to "Cárcere de Energia")', self.source)
 
 
-    def test_foresight_and_freedom_of_movement_2024_match_class_and_core_benefits(self):
-        start = self.source.index('s("55-previsao"')
-        foresight = self.source[start:start+850]
-        self.assertIn('"Sexto Sentido", 9, "Adivinhação", "1 minuto", "Toque"', foresight)
-        self.assertIn('"Bardo, Druida, Bruxo, Mago"', foresight)
-        self.assertIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", foresight)
+    def test_foresight_2024_uses_d20_tests_and_keeps_2014_rules_separate(self):
+        for spell_id in ("55-previsao", "55-sexto-sentido"):
+            start = self.source.index(f's("{spell_id}"')
+            foresight = self.source[start:start + 850]
+            self.assertIn('"Sexto Sentido", 9, "Adivinhação", "1 minuto", "Toque"', foresight)
+            self.assertIn('"Bardo, Druida, Bruxo, Mago"', foresight)
+            self.assertIn("criatura voluntária", foresight)
+            self.assertIn("Vantagem em todos os Testes de D20", foresight)
+            self.assertIn("outras criaturas têm Desvantagem nas jogadas de ataque contra ele", foresight)
+            self.assertIn("A magia termina antes se você a conjurar novamente", foresight)
+            self.assertNotIn("não pode ser surpreendido", foresight)
+            self.assertNotIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", foresight)
+
+        self.assertIn('"55-previsao" to ("Foresight" to "Sexto Sentido")', self.source)
+        self.assertIn('"55-sexto-sentido" to ("Foresight" to "Sexto Sentido")', self.source)
+
+        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
+        helper = self.source[helper_start:helper_end]
+        legacy_start = helper.index('"5e-previsao" -> copy(')
+        modern_start = helper.index('"55-previsao", "55-sexto-sentido" -> copy(', legacy_start)
+        legacy = helper[legacy_start:modern_start]
+        modern = helper[modern_start:helper.index('"5e-santuario-privado"', modern_start)]
+        self.assertIn("não pode ser Surpreendido", legacy)
+        self.assertIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", legacy)
+        self.assertNotIn("Vantagem em todos os Testes de D20", legacy)
+        self.assertIn("Vantagem em todos os Testes de D20", modern)
+        self.assertIn("A magia termina antes se você a conjurar novamente", modern)
+
+    def test_freedom_of_movement_2024_matches_class_and_core_benefits(self):
         start = self.source.index('s("55-liberdade-movimento"')
         end = self.source.index('s("55-pele-de-pedra"', start)
         freedom = self.source[start:end]
