@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e dezenove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (73 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 220 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (72 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 219 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1006,3 +1006,19 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 112:
 - Cura: sempre que um alvo receber cura durante a duração, recupera o número máximo possível de pontos de vida.
 
 **Resultado da auditoria:** os campos e efeitos da entrada existente correspondem ao SRD. Nenhuma correção mecânica foi necessária; foi acrescentado teste de regressão para alvos, salvaguardas, duração e cura máxima.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Sopro Dracônico
+
+**ID:** `55-sopro` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 126:
+
+- Identidade: Sopro Dracônico (*Dragon's Breath*); 2º círculo; Transmutação; Feiticeiro e Mago.
+- Conjuração: 1 ação bônus; alcance Toque; componentes V, S, M (pimenta picante); Concentração, até 1 minuto.
+- Alvo: uma criatura voluntária tocada.
+- Efeito: a criatura pode usar a Ação Mágica para exalar um cone de 4,5 m. Cada criatura na área faz um teste de resistência de Destreza e sofre 3d6 de dano do tipo escolhido em falha ou metade em sucesso.
+- Tipos: ácido, frio, fogo, elétrico ou veneno.
+- Espaços superiores: +1d6 de dano por nível do espaço acima do 2º.
+
+**Correção aplicada:** a descrição-base não explicitava que o alvo precisava ser voluntário. A qualificação foi adicionada e o teste de regressão passou a conferir em conjunto a declaração-base e a sobreposição mecânica específica de 2024.
