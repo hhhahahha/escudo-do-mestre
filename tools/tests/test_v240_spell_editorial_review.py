@@ -2349,7 +2349,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Concentração, até 1 minuto"', spell)
         self.assertIn('"Druida, Feiticeiro, Mago"', spell)
         self.assertIn("uma criatura que possa ver", spell)
-        self.assertIn("teste de resistência de Constituição", spell)
+        self.assertIn("Teste de resistência de Constituição", spell)
         self.assertIn("Em uma falha inicial, o alvo fica Contido", spell)
         self.assertIn("repete o teste no fim de cada turno", spell)
         self.assertIn("Três sucessos encerram a magia", spell)
