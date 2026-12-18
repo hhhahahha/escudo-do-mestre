@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **90** |
-| Fichas restantes para revisão integral | **249** |
+| Fichas revisadas individualmente | **91** |
+| Fichas restantes para revisão integral | **248** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **180** |
 | Títulos ainda sem ID local ligado na matriz | **159** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **90** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **89** |
 
 ### Distribuição por círculo
 
@@ -144,7 +144,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | `55-terremoto` | Revisada |
 | Eldritch Blast | Truque | Evocação | Bruxo | `55-rajada-mistica` | Revisada |
 | Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | `55-elementalismo` | Revisada |
-| Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | ID candidato mapeado; cotejo pendente |
+| Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | Revisada |
 | Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | ID candidato mapeado; cotejo pendente |
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | ID candidato mapeado; cotejo pendente |
@@ -637,3 +637,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Proteção de regressão:** os testes `test_elementalism_2024_includes_all_five_effects_and_area_limits` e `test_eldritch_blast_2024_targets_creature_or_object_and_scales_beams` protegem as duas fichas.
 
 **Fontes primárias:** [SRD 5.2.1 oficial, página impressa 126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126) e [página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+### Aprimorar Atributo — *Enhance Ability*
+
+**ID:** `55-aprimorar-habilidade` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 127 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 2º círculo, Transmutação; Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro e Mago; 1 ação; Toque; V, S, M (um pelo ou uma pena); Concentração até 1 hora. O conjurador toca uma criatura e escolhe Força, Destreza, Inteligência, Sabedoria ou Carisma; o alvo tem Vantagem em testes de atributo que usem o atributo escolhido. Ao usar espaço de círculo superior, pode afetar uma criatura adicional por nível acima do 2º, escolhendo um atributo diferente para cada alvo.
+
+**Divergência corrigida:** o campo de componente material acrescentava que o pelo ou a pena precisava ser de uma Besta. O SRD exige apenas um pelo ou uma pena; a restrição adicional foi removida. Os demais campos e a progressão estavam corretos.
+
+**Proteção de regressão:** `test_enhance_ability_2024_matches_srd_components_targets_and_upcasting` verifica classes, componente material, atributos válidos, Vantagem e progressão.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
