@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e dez fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 190 títulos com ID candidato localizado (80 ainda sem cotejo editorial) e 149 sem ID local ligado; assim, 229 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e onze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 190 títulos com ID candidato localizado (79 ainda sem cotejo editorial) e 149 sem ID local ligado; assim, 228 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -866,3 +866,16 @@ Conferidos truque de Evocação para Feiticeiro; 1 ação; alcance de 36 m; comp
 **Teste:** `test_sorcerous_burst_2024_matches_srd_damage_types_dice_cascade_and_scaling`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
+
+
+## Trigésima quinta rodada — Acudir os Moribundos (*Spare the Dying*)
+
+**IDs:** `5e-poupar-moribundos` e `55-poupar-moribundos` · **Página impressa:** 163 · **Estado:** Revisadas; diferenças de alcance entre edições protegidas por teste.
+
+**2024:** truque de Necromancia para Clérigo e Druida; 1 ação; alcance de 4,5 m; componentes V/S; duração instantânea. Escolha uma criatura viva no alcance com 0 PV; ela fica Estável e não recupera PV. O alcance dobra nos níveis de personagem 5 (9 m), 11 (18 m) e 17 (36 m).
+
+**2014:** truque de Necromancia para Clérigo; 1 ação; Toque; componentes V/S; duração instantânea. Você toca uma criatura viva com 0 PV, que fica Estável e não recupera PV. Mortos-Vivos e Constructos não são afetados. A ficha antiga não recebe o alcance à distância nem a progressão do truque de 2024.
+
+**Teste:** `test_spare_the_dying_2024_range_and_2014_touch_exceptions_stay_separate`.
+
+**Fontes primárias:** [Basic Rules 2024, Spare the Dying](https://www.dndbeyond.com/sources/dnd/br-2024/spells#SparetheDying); [Basic Rules 2014, Spare the Dying](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SparetheDying).
