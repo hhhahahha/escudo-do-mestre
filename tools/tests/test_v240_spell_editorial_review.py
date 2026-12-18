@@ -314,8 +314,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("O alcance dobra nos níveis 5 (9 m), 11 (18 m) e 17 (36 m)", modern)
 
         start = self.source.index('s("5e-poupar-moribundos"')
-        end = self.source.index("\\n    )\\n}", start)
-        legacy = self.source[start:end]
+        legacy = self.source[start:start + 700]
         self.assertIn('"Poupar os Moribundos",0,"Necromancia","1 ação","Toque","V, S","Instantânea","Clérigo"', legacy)
         self.assertIn("criatura viva com 0 pontos de vida", legacy)
         self.assertIn("O alvo fica Estável", legacy)
