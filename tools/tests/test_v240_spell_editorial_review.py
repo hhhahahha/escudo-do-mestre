@@ -303,6 +303,29 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("antes dos dados extras por resultado 8", spell)
         self.assertIn('"55-explosao-feiticeira" to ("Sorcerous Burst" to "Explosão Feiticeira")', self.source)
 
+    def test_spare_the_dying_2024_range_and_2014_touch_exceptions_stay_separate(self):
+        start = self.source.index('s("55-poupar-moribundos"')
+        end = self.source.index('s("55-taumaturgia"', start)
+        modern = self.source[start:end]
+
+        self.assertIn('"Acudir os Moribundos",0,"Necromancia","1 ação","4,5 m","V, S","Instantânea","Clérigo, Druida"', modern)
+        self.assertIn("tenha 0 PV e ainda esteja viva", modern)
+        self.assertIn("Ela fica Estável, sem recuperar pontos de vida", modern)
+        self.assertIn("O alcance dobra nos níveis 5 (9 m), 11 (18 m) e 17 (36 m)", modern)
+
+        start = self.source.index('s("5e-poupar-moribundos"')
+        end = self.source.index("\\n    )\\n}", start)
+        legacy = self.source[start:end]
+        self.assertIn('"Poupar os Moribundos",0,"Necromancia","1 ação","Toque","V, S","Instantânea","Clérigo"', legacy)
+        self.assertIn("criatura viva com 0 pontos de vida", legacy)
+        self.assertIn("O alvo fica Estável", legacy)
+        self.assertIn("não recupera pontos de vida", legacy)
+        self.assertIn("não afeta Mortos-Vivos nem Constructos", legacy)
+        self.assertNotIn("O alcance dobra", legacy)
+
+        self.assertIn('"5e-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos")', self.source)
+        self.assertIn('"55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -312,14 +335,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 110)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 111)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            80,
+            79,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 149)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **229** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **228** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
