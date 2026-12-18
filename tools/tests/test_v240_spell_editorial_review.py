@@ -200,6 +200,36 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-simulacro" to ("Simulacrum" to "Simulacro")', self.source)
         self.assertIn('"55-simulacro" to ("Simulacrum" to "Simulacro")', self.source)
 
+    def test_sleep_2024_repeats_wisdom_save_after_next_turn_and_preserves_2014_pool(self):
+        start = self.source.index('s("55-sono"')
+        end = self.source.index('\n    )\n}', start)
+        modern = self.source[start:end]
+        self.assertIn('"Sono",1,"Encantamento","1 ação","18 m","V, S, M (uma pitada de areia ou pétalas de rosa)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago"', modern)
+        self.assertIn("Esfera de 1,5 m de raio", modern)
+
+        start = self.source.index('"55-sono" -> copy(')
+        end = self.source.index('"5e-simulacro" -> copy(', start)
+        modern_rules = self.source[start:end]
+        self.assertIn("Ao término desse turno, repete a salvaguarda", modern_rules)
+        self.assertIn("Incapacitada até o fim do próximo turno dela", modern_rules)
+        self.assertIn("se falhar novamente, fica Inconsciente pela duração", modern_rules)
+        self.assertIn("se sofrer dano", modern_rules)
+        self.assertIn("use uma ação para sacudi-lo", modern_rules)
+        self.assertIn("Criaturas que não dormem, como Elfos", modern_rules)
+        self.assertIn("imunes à condição Exaustão", modern_rules)
+        self.assertIn("Exige Concentração", modern_rules)
+
+        start = self.source.index('"5e-sono" -> copy(')
+        end = self.source.index('"55-sono" -> copy(', start)
+        legacy_rules = self.source[start:end]
+        self.assertIn("Role 5d8", legacy_rules)
+        self.assertIn("ordem crescente de PV atuais", legacy_rules)
+        self.assertIn("Mortos-Vivos e criaturas imunes a Enfeitiçado não são afetados", legacy_rules)
+        self.assertNotIn("salvaguarda de Sabedoria", legacy_rules)
+
+        self.assertIn('"5e-sono" to ("Sleep" to "Sono")', self.source)
+        self.assertIn('"55-sono" to ("Sleep" to "Sono")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -209,14 +239,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 106)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 107)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             81,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 152)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **187** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **233** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 151)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **188** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **232** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
