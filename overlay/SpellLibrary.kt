@@ -8573,7 +8573,7 @@ private fun nextSpellBatch16(edition: String): List<LibrarySpell> {
         s("55-vida-falsa","Vitalidade Vazia",1,"Necromancia","1 ação","Pessoal","V, S, M (uma gota de álcool)","Instantânea","Feiticeiro, Mago",
             "Você recebe uma reserva temporária de vitalidade alimentada por energia necrótica.",
             damage="Recebe 2d4 + 4 pontos de vida temporários.",
-            rules="Os pontos de vida temporários permanecem até serem perdidos ou a magia terminar; não se acumulam com outros PV temporários.",
+            rules="Os pontos de vida temporários duram até serem perdidos ou até você concluir um Descanso Longo. Eles não se acumulam: se receber PV temporários novamente, escolha entre manter os atuais ou receber os novos.",
             up="Recebe 5 PV temporários adicionais por nível do espaço acima do 1º."),
         s("55-armadura-arcana","Armadura Arcana",1,"Abjuração","1 ação","Toque","V, S, M (um pedaço de couro curtido)","8 horas","Feiticeiro, Mago",
             "Uma força mágica envolve uma criatura voluntária que não esteja usando armadura.",
