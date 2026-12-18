@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **117** |
-| Fichas restantes para revisão integral | **222** |
+| Fichas revisadas individualmente | **118** |
+| Fichas restantes para revisão integral | **221** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **75** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **74** |
 
 ### Distribuição por círculo
 
@@ -63,7 +63,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Augury | 2º círculo | Adivinhação | Clérigo, Druida, Mago | `55-augurio` | Revisada |
 | Aura of Life | 4º círculo | Abjuração | Clérigo, Paladino | `55-aura-da-vida` | Revisada |
 | Awaken | 5º círculo | Transmutação | Bardo, Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Bane | 1º círculo | Encantamento | Bardo, Clérigo, Bruxo | `55-desventura`, `55-perdicao` | ID candidato mapeado; cotejo pendente |
+| Bane | 1º círculo | Encantamento | Bardo, Clérigo, Bruxo | `55-desventura`, `55-perdicao` | Revisada |
 | Banishment | 4º círculo | Abjuração | Clérigo, Paladino, Feiticeiro, Bruxo, Mago | `55-banimento` | Revisada |
 | Barkskin | 2º círculo | Transmutação | Druida, Patrulheiro | `55-casca-arvore` | Revisada |
 | Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | ID candidato mapeado; cotejo pendente |
