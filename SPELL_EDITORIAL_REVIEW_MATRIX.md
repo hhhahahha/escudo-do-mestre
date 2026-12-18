@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (68 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 215 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (67 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 214 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1082,3 +1082,21 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 132:
 - Retaliação: quando uma criatura a até 1,5 m acerta o conjurador com um ataque corpo a corpo, sofre 2d8 de dano de fogo (escudo quente) ou frio (escudo frio).
 
 **Correções aplicadas:** removida a afirmação incorreta de que a magia dificulta a aproximação de criaturas; incluída a emissão de luz que estava ausente da explicação mecânica; esclarecida a correspondência entre escudo quente/frio, resistência e dano retaliatório. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Convocar Familiar
+
+**ID:** `55-encontrar-familiar` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 130:
+
+- Identidade: Convocar Familiar (*Find Familiar*); 1º círculo; Conjuração; Mago.
+- Conjuração: 1 hora ou Ritual; alcance 3 m; componentes V, S, M (incenso aceso no valor de pelo menos 10 PO, consumido); duração instantânea.
+- Forma: espírito assume uma forma animal escolhida entre as listadas ou outra Besta de ND 0; aparece em espaço desocupado no alcance; tipo Celestial, Feérico ou Ínfero, em vez de Besta.
+- Combate: aliado do conjurador e aliados; age independentemente, obedece comandos, rola sua própria iniciativa e age em seu próprio turno; não pode atacar, mas pode realizar outras ações.
+- Ligação telepática: comunicação telepática enquanto estiver a até 30 m; como ação bônus, conjurador vê e ouve pelos sentidos do familiar até o início do próximo turno, recebendo os benefícios de sentidos especiais.
+- Entrega de toque: quando conjura uma magia com alcance Toque, o familiar pode entregá-la se estiver a até 30 m e usar sua Reação no momento da conjuração.
+- Desaparecimento: ao chegar a 0 PV, desaparece e retorna quando a magia for conjurada novamente. Como Ação Mágica, pode ser dispensado temporariamente para um espaço extradimensional ou permanentemente. Enquanto temporariamente dispensado, pode ser trazido de volta como Ação Mágica para espaço desocupado a até 9 m. Ao chegar a 0 PV ou entrar no espaço extradimensional, deixa no espaço o que estiver vestindo ou carregando.
+- Limite: não pode haver mais de um familiar; conjurar novamente enquanto já possui um faz com que ele adote outra forma elegível.
+
+**Resultado da auditoria:** a ficha já contempla os detalhes e limites oficiais, inclusive os gatilhos e ações da ligação. Nenhuma correção mecânica foi necessária; foi adicionado teste de regressão para proteger as regras completas.
