@@ -5163,6 +5163,16 @@ private fun LibrarySpell.withAuditedCoreSpellRules2026(): LibrarySpell = when (i
         classes = "Bardo, Druida, Feiticeiro, Mago",
         mechanics = "Aponte para uma criatura dentro do alcance e sussurre uma mensagem. Somente o alvo a ouve e pode responder em um sussurro que apenas você ouve. Você pode conjurar a magia através de objetos sólidos se conhecer o alvo e souber que ele está além da barreira. Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia."
     )
+    "55-maldicao" -> copy(
+        savingThrow = "Sabedoria; falha: o alvo fica Amaldiçoado.",
+        damageOrHealing = "Uma das opções causa 1d8 de dano necrótico adicional sempre que você causa dano ao alvo com uma jogada de ataque ou uma magia.",
+        mechanics = "Ao tocar a criatura, ela faz uma salvaguarda de Sabedoria. Em falha, escolha um efeito: (1) escolha um atributo; o alvo tem Desvantagem em testes de atributo e salvaguardas feitos com ele; (2) o alvo tem Desvantagem em jogadas de ataque contra você; (3) no início de cada turno de combate, o alvo faz salvaguarda de Sabedoria ou é forçado a usar a ação Esquivar naquele turno; (4) sempre que você causar dano ao alvo com uma jogada de ataque ou uma magia, ele sofre 1d8 de dano necrótico adicional. A magia termina quando a duração acaba ou quando a Concentração é perdida."
+    )
+    "55-fogo-das-fadas", "55-fogo-fadas" -> copy(
+        areaOfEffect = "Cubo de 6 m dentro do alcance.",
+        savingThrow = "Destreza; cada criatura no Cubo faz o teste; falha: fica delineada por luz.",
+        mechanics = "Objetos no Cubo ficam delineados por luz azul, verde ou violeta, à sua escolha. Cada criatura no Cubo também fica delineada se falhar na salvaguarda de Destreza. Durante a duração, objetos e criaturas afetados emitem Penumbra em um raio de 3 m e não podem se beneficiar da condição Invisível. Jogadas de ataque contra uma criatura ou objeto afetado têm Vantagem se o atacante puder vê-lo."
+    )
     else -> this
 }
 
