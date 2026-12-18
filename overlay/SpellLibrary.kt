@@ -6087,6 +6087,7 @@ private fun unearthedArcana2017SpellBatch(edition: String): List<LibrarySpell> {
         LibrarySpell(
             id = "supp-ua-starter-spells-sudden-awakening",
             name = "Despertar Súbito",
+            englishName = "Sudden Awakening",
             level = 1,
             school = "Encantamento",
             castingTime = "1 ação bônus",
