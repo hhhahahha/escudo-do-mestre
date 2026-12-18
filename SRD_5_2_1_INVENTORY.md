@@ -68,7 +68,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Barkskin | 2º círculo | Transmutação | Druida, Patrulheiro | `55-casca-arvore` | Revisada |
 | Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | ID candidato mapeado; cotejo pendente |
 | Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | `55-embotamento`, `55-enfraquecer-intelecto` | Revisada |
-| Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-maldicao` | ID candidato mapeado; cotejo pendente |
+| Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-maldicao` | Revisada |
 | Black Tentacles | 4º círculo | Conjuração | Mago | `55-tentaculos-negros` | Revisada |
 | Blade Barrier | 6º círculo | Evocação | Clérigo | `55-barreira-laminas` | Revisada |
 | Bless | 1º círculo | Encantamento | Clérigo, Paladino | `55-bencao` | Revisada |
@@ -153,7 +153,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | Revisada |
 | Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | Revisada |
 | Fabricate | 4º círculo | Transmutação | Mago | `55-fabricar` | Revisada |
-| Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | ID candidato mapeado; cotejo pendente |
+| Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | Revisada |
 | Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | False Life | 1º círculo | Necromancia | Feiticeiro, Mago | `55-vida-falsa` | ID candidato mapeado; cotejo pendente |
 | Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-medo` | ID candidato mapeado; cotejo pendente |
