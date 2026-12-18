@@ -258,6 +258,36 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-tempestade-granizo" to ("Sleet Storm" to "Tempestade de Granizo")', self.source)
         self.assertIn('"55-tempestade-granizo" to ("Sleet Storm" to "Nevasca")', self.source)
 
+    def test_slow_2024_and_2014_keep_spell_failure_rules_separate(self):
+        start = self.source.index('s("55-lentidao"')
+        end = self.source.index('s("55-vinculo-protetor"', start)
+        modern = self.source[start:end]
+        self.assertIn('"Lentidão",3,"Transmutação","1 ação","36 m","V, S, M (uma gota de melaço)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago"', modern)
+        self.assertIn("até seis criaturas", modern)
+        self.assertIn("Cubo de 12 m", modern)
+        self.assertIn("Sabedoria; falha: o alvo sofre os efeitos da magia; repete a salvaguarda no fim de cada turno e encerra o efeito em sucesso", modern)
+        self.assertIn("-2 na CA e nos testes de resistência de Destreza", modern)
+        self.assertIn("não pode realizar Reações", modern)
+        self.assertIn("uma ação ou uma ação bônus, não ambas", modern)
+        self.assertIn("só pode fazer um ataque se usar a ação Atacar", modern)
+        self.assertIn("25% de chance", modern)
+        self.assertNotIn("role 1d20", modern)
+        self.assertNotIn("11 ou mais", modern)
+
+        start = self.source.index('s("5e-lentidao"')
+        end = self.source.index('\n    )\n}', start)
+        legacy = self.source[start:end]
+        self.assertIn("Sabedoria; falha: efeitos da magia; repete a salvaguarda no fim de cada turno e encerra o efeito em sucesso", legacy)
+        self.assertIn("não pode fazer mais de um ataque corpo a corpo ou à distância, independentemente de habilidades ou itens mágicos", legacy)
+        self.assertIn("Se tentar conjurar uma magia com tempo de conjuração de 1 ação, role 1d20", legacy)
+        self.assertIn("com 11 ou mais, a magia não surte efeito até o próximo turno", legacy)
+        self.assertIn("deve usar sua ação para completar a conjuração", legacy)
+        self.assertIn("a magia é desperdiçada", legacy)
+        self.assertNotIn("25% de chance", legacy)
+
+        self.assertIn('"5e-lentidao" to ("Slow" to "Lentidão")', self.source)
+        self.assertIn('"55-lentidao" to ("Slow" to "Lentidão")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -267,14 +297,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 108)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 109)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             80,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 151)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **188** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **231** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 150)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **189** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **230** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
