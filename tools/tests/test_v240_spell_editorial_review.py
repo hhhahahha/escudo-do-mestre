@@ -2191,5 +2191,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("natureza geral do perigo", spell)
 
 
+    def test_finger_of_death_2024_matches_damage_save_zombie_and_aliases(self):
+        start = self.source.index('sp("55-dedo-da-morte"')
+        end = self.source.index('sp("55-gaiola-de-forca"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dedo da Morte",7,"Necromancia","1 ação","18 m","V, S","Instantânea"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("criatura que possa ver", spell)
+        self.assertIn("7d8 + 30 de dano necrótico", spell)
+        self.assertIn("Constituição; metade do dano em sucesso", spell)
+        self.assertIn("Um humanoide morto por esta magia se ergue no início do seu próximo turno como Zumbi", spell)
+        self.assertIn("obedece suas ordens verbais", spell)
+        self.assertIn('"55-dedo-da-morte" to ("Finger of Death" to "Dedo da Morte")', self.source)
+        self.assertIn('"55-dedo-morte" to ("Finger of Death" to "Dedo da Morte")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
