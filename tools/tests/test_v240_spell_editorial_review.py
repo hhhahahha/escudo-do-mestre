@@ -1757,6 +1757,10 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Instantânea","Feiticeiro, Mago"', spell)
         self.assertIn("2d4 + 4 pontos de vida temporários", spell)
         self.assertIn("5 PV temporários adicionais por nível do espaço acima do 1º", spell)
+        self.assertIn("duram até serem perdidos ou até você concluir um Descanso Longo", spell)
+        self.assertIn("não se acumulam", spell)
+        self.assertIn("escolha entre manter os atuais ou receber os novos", spell)
+        self.assertNotIn("a magia terminar", spell)
 
     def test_fear_and_feather_fall_2024_match_save_escape_and_five_targets(self):
         start = self.source.index('s("55-medo"')
