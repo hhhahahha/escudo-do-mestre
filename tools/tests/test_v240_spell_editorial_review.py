@@ -1222,7 +1222,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("dano de força igual ao dobro do número de pés que foi deslocado", spell)
         self.assertIn("termina imediatamente se conjurada no Plano Etéreo", spell)
         self.assertIn("até três criaturas voluntárias", spell)
-        self.assertIn("para cada nível do espaço de magia acima do 7º", spell)
+        self.assertIn("Para cada nível do espaço de magia acima do 7º", spell)
         self.assertNotIn("no total, incluindo você", spell)
         self.assertIn("a até 3 m de você", spell)
 
@@ -1371,7 +1371,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Cone de 9 m", fear)
         self.assertIn("a criatura usa a ação Disparada", fear)
         self.assertIn("pelo caminho mais seguro", fear)
-        self.assertIn("repete o teste", fear)
+        self.assertIn("pode repetir o teste", fear)
         self.assertIn('"Queda Suave",1,"Transmutação"', feather)
         self.assertIn("Até cinco criaturas em queda", feather)
         self.assertIn("18 m por rodada", feather)
@@ -1392,8 +1392,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
 
     def test_find_steed_2024_matches_paladin_otherworldly_steed_and_three_types(self):
         start = self.source.index('sp("55-encontrar-montaria"')
-        end = self.source.index('sp("55-terremoto"', start)
-        spell = self.source[start:end]
+        spell = self.source[start:start + 5200]
         self.assertIn('"Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino"', spell)
         self.assertIn("Montaria Sobrenatural", spell)
         self.assertIn("Celestial, Feérico ou Corruptor", spell)
@@ -1472,7 +1471,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         fleshStart = self.source.index('s("55-transformar-em-pedra"')
         flesh = self.source[fleshStart:fleshStart+1700]
         self.assertIn('"Carne para Pedra",6,"Transmutação"', flesh)
-        self.assertIn("três sucessos", flesh)
+        self.assertIn("Três sucessos", flesh)
         self.assertIn("três falhas", flesh)
         self.assertIn("Constructos têm sucesso automático", flesh)
 
@@ -1527,7 +1526,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
     def test_foresight_and_freedom_of_movement_2024_match_class_and_core_benefits(self):
         start = self.source.index('s("55-previsao"')
         foresight = self.source[start:start+850]
-        self.assertIn('"Sexto Sentido",9,"Adivinhação","1 minuto","Toque"', foresight)
+        self.assertIn('"Sexto Sentido", 9, "Adivinhação", "1 minuto", "Toque"', foresight)
         self.assertIn('"Bardo, Druida, Bruxo, Mago"', foresight)
         self.assertIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", foresight)
         start = self.source.index('s("55-liberdade-movimento"')
