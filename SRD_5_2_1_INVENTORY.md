@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **119** |
-| Fichas restantes para revisão integral | **220** |
+| Fichas revisadas individualmente | **120** |
+| Fichas restantes para revisão integral | **219** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **73** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **72** |
 
 ### Distribuição por círculo
 
@@ -138,7 +138,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dominate Beast | 4º círculo | Encantamento | Druida, Patrulheiro, Feiticeiro | `55-dominar-besta` | Revisada |
 | Dominate Monster | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | `55-dominar-monstro` | Revisada |
 | Dominate Person | 5º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | `55-sopro` | ID candidato mapeado; cotejo pendente |
+| Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | `55-sopro` | Revisada |
 | Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | `55-sonho` | Revisada |
 | Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | Revisada |
 | Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | `55-terremoto` | Revisada |
