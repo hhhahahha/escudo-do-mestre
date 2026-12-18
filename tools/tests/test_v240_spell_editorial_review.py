@@ -1222,6 +1222,8 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("dano de força igual ao dobro do número de pés que foi deslocado", spell)
         self.assertIn("termina imediatamente se conjurada no Plano Etéreo", spell)
         self.assertIn("até três criaturas voluntárias", spell)
+        self.assertIn("para cada nível do espaço de magia acima do 7º", spell)
+        self.assertNotIn("no total, incluindo você", spell)
         self.assertIn("a até 3 m de você", spell)
 
     def test_expeditious_retreat_2024_takes_dash_when_cast_and_bonus_action_later(self):
