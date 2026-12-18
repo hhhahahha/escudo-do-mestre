@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (63 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 209 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (62 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 208 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1178,3 +1178,18 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 139:
 - Espaços superiores: a cura aumenta em 2d4 por nível do espaço acima do 1º.
 
 **Correção aplicada:** removida a restrição “não afeta mortos-vivos nem constructos”, que não consta no texto do SRD 5.2.1. A descrição agora explicita a escolha de uma criatura visível no alcance, sem impor restrições de tipo de criatura que não existem na versão de 2024. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Repreensão Diabólica
+
+**ID:** `55-retaliacao-infernal` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 140:
+
+- Identidade: Repreensão Diabólica (*Hellish Rebuke*); 1º círculo; Evocação; Bruxo.
+- Conjuração: Reação, em resposta a sofrer dano de uma criatura que você possa ver a até 18 m; alcance 18 m; componentes V, S; duração instantânea.
+- Alvo: a criatura que causou o dano.
+- Salvaguarda e dano: teste de resistência de Destreza; 2d10 de dano de fogo em falha ou metade em sucesso.
+- Espaços superiores: +1d10 de dano por nível do espaço acima do 1º.
+
+**Resultado da auditoria:** o gatilho da reação, o alcance, o alvo, a salvaguarda, o dano e a progressão já estavam corretos no registro. Nenhuma correção mecânica foi necessária; teste de regressão adicionado.
