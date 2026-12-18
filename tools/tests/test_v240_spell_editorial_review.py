@@ -214,7 +214,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Incapacitada até o fim do próximo turno dela", modern_rules)
         self.assertIn("se falhar novamente, fica Inconsciente pela duração", modern_rules)
         self.assertIn("se sofrer dano", modern_rules)
-        self.assertIn("use uma ação para sacudi-lo", modern_rules)
+        self.assertIn("usar uma ação para sacudi-lo", modern_rules)
         self.assertIn("Criaturas que não dormem, como Elfos", modern_rules)
         self.assertIn("imunes à condição Exaustão", modern_rules)
         self.assertIn("Exige Concentração", modern_rules)
