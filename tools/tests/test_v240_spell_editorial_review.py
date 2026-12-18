@@ -103,6 +103,25 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("ataques contra ele têm Vantagem", spell)
         self.assertIn("não pode se beneficiar da condição Invisível", spell)
 
+    def test_shocking_grasp_2024_matches_srd_and_keeps_2014_metal_armor_rule_separate(self):
+        start = self.source.index('s("55-toque-chocante"')
+        end = self.source.index('s("55-resistencia"', start)
+        modern = self.source[start:end]
+        self.assertIn('"Toque Chocante",0,"Evocação","1 ação","Toque","V, S","Instantânea","Feiticeiro, Mago"', modern)
+        self.assertIn("1d8 de dano elétrico", modern)
+        self.assertIn("Ataque mágico corpo a corpo", modern)
+        self.assertIn("não pode realizar Ataques de Oportunidade até o início do próximo turno dele", modern)
+        self.assertIn("2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17", modern)
+        self.assertNotIn("Vantagem no ataque se o alvo estiver usando armadura de metal", modern)
+
+        start = self.source.index('s("5e-toque-chocante"')
+        end = self.source.index('s("5e-ataque-certeiro"', start)
+        legacy = self.source[start:end]
+        self.assertIn("Vantagem se o alvo usar armadura de metal", legacy)
+
+        self.assertIn('"55-toque-chocante" to ("Shocking Grasp" to "Toque Chocante")', self.source)
+        self.assertIn('"5e-toque-chocante" to ("Shocking Grasp" to "Toque Chocante")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -112,14 +131,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 102)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 103)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             81,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 156)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **237** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 155)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **184** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **236** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
