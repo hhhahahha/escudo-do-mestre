@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **88** |
-| Fichas restantes para revisão integral | **251** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **178** |
-| Títulos ainda sem ID local ligado na matriz | **161** |
+| Fichas revisadas individualmente | **90** |
+| Fichas restantes para revisão integral | **249** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **180** |
+| Títulos ainda sem ID local ligado na matriz | **159** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **90** |
 
 ### Distribuição por círculo
@@ -142,8 +142,8 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | `55-sonho` | Revisada |
 | Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | Revisada |
 | Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | `55-terremoto` | Revisada |
-| Eldritch Blast | Truque | Evocação | Bruxo | Pendente de mapeamento | Pendente de mapeamento |
-| Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Eldritch Blast | Truque | Evocação | Bruxo | `55-rajada-mistica` | Revisada |
+| Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | `55-elementalismo` | Revisada |
 | Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | ID candidato mapeado; cotejo pendente |
 | Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | ID candidato mapeado; cotejo pendente |
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
@@ -614,3 +614,26 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** todos os campos e efeitos descritos coincidem com o SRD. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID existente e um teste de regressão protege área, salvaguardas, fissuras, dano estrutural e colapso.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+### Rajada Mística — *Eldritch Blast*
+
+**ID:** `55-rajada-mistica` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 126 · **Estado:** Adicionada e revisada.
+
+**Conferência:** Truque de Evocação; Bruxo; 1 ação; 120 pés (36 m); V, S; Instantânea. Faz um ataque mágico à distância contra uma criatura ou objeto dentro do alcance; em acerto, causa 1d10 de dano de força por feixe. O truque cria dois feixes no nível 5, três no 11 e quatro no 17; cada feixe exige jogada de ataque separada e pode atingir o mesmo alvo ou um alvo diferente.
+
+**Registro:** o inventário não possuía ID ligado para a magia, e ela não estava disponível como ficha independente no catálogo 5.5e. Foi incluída com título local “Rajada Mística” e nome original “Eldritch Blast”; “Raio Místico” também foi incluído como alias de busca.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126).
+
+### Elementalismo — *Elementalism*
+
+**ID:** `55-elementalismo` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 127 · **Estado:** Revisada e completada.
+
+**Conferência:** Truque de Transmutação; Druida, Feiticeiro e Mago; 1 ação; 30 pés (9 m); V, S; Instantânea. A ficha agora documenta as cinco opções: Chamar o Ar, Chamar a Terra, Chamar o Fogo, Chamar a Água e Esculpir Elemento. Inclui as áreas de Cubo de 1,5 m/quadrado de 1,5 m e o limite de Cubo de 30 cm para esculpir matéria; a exceção de portas ou venezianas mantidas abertas; a duração de 1 minuto do aroma da fumaça e da água criada; e a duração de 1 hora da forma esculpida.
+
+**Divergência corrigida:** a descrição anterior apresentava apenas um efeito elemental genérico e não expunha as cinco opções nem seus limites de área/duração. A regra foi completada sem alterar nível, escola, classe, tempo, alcance, componentes ou duração geral.
+
+**Proteção de regressão:** os testes `test_elementalism_2024_includes_all_five_effects_and_area_limits` e `test_eldritch_blast_2024_targets_creature_or_object_and_scales_beams` protegem as duas fichas.
+
+**Fontes primárias:** [SRD 5.2.1 oficial, página impressa 126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126) e [página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
