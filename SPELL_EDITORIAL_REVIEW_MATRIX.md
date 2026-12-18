@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 181 títulos com ID candidato localizado (87 ainda sem cotejo editorial) e 158 sem ID local ligado; assim, 245 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor e Emaranhar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 182 títulos com ID candidato localizado (87 ainda sem cotejo editorial) e 157 sem ID local ligado; assim, 244 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar e Cativar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -691,5 +691,15 @@ A ficha existente corresponde ao SRD 5.2.1: 1º círculo, Conjuração, Patrulhe
 A ficha já corresponde ao SRD: 1º círculo, Conjuração; Druida e Patrulheiro; ação; 90 pés (27 m); V/S; Concentração até 1 minuto. Plantas brotam em quadrado de 20 pés (6 m), tornam a área Terreno Difícil e desaparecem quando a magia termina. Criaturas que não sejam o conjurador e estejam na área ao conjurar fazem salvaguarda de Força; em falha ficam Contidas. A criatura Contida pode usar ação e teste de Força (Atletismo) contra a CD de magia para se libertar. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi atualizado e o teste reforçado para cobrir a duração visual das plantas.
 
 **Teste de regressão:** `test_entangle_2024_uses_restrained_condition_and_athletics_escape`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+
+## Vigésima rodada — Cativar (*Enthrall*)
+
+**ID:** `55-cativar` · **Página impressa:** 128 · **Estado:** Revisada, sem alteração de catálogo.
+
+Conferidos 2º círculo, Encantamento; Bardo e Bruxo; 1 ação; 60 pés (18 m); V/S; Concentração até 1 minuto. Criaturas escolhidas e visíveis no alcance fazem salvaguarda de Sabedoria; criaturas com as quais o conjurador ou seus aliados estejam lutando são automaticamente bem-sucedidas. Em falha, o alvo sofre penalidade de −10 em testes de Sabedoria (Percepção) e Percepção Passiva até a magia terminar. Nenhuma alteração em `SpellLibrary.kt`; o ID existente foi ligado ao inventário e o teste de regressão foi reforçado.
+
+**Teste:** `test_enthrall_2024_is_mapped_and_applies_perception_penalty_except_combatants`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
