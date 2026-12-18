@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (66 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 213 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (65 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 212 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1116,3 +1116,18 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 131:
 - Informação: revela que uma armadilha está presente, mas não sua localização; informa a natureza geral do perigo.
 
 **Resultado da auditoria:** a ficha existente já preserva a definição, a linha de visão, os exemplos e os limites de detecção da regra. Nenhuma mudança mecânica foi necessária; foi adicionado teste de regressão para impedir que a magia seja interpretada como localização automática de armadilhas.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Dedo da Morte
+
+**IDs:** `55-dedo-da-morte`, `55-dedo-morte` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 131:
+
+- Identidade: Dedo da Morte (*Finger of Death*); 7º círculo; Necromancia; Feiticeiro, Bruxo e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S; duração instantânea.
+- Alvo: uma criatura que o conjurador possa ver dentro do alcance.
+- Salvaguarda e dano: Constituição; 7d8 + 30 de dano necrótico em falha ou metade em sucesso.
+- Efeito adicional: um Humanoide morto pela magia ergue-se no início do próximo turno do conjurador como Zumbi e segue suas ordens verbais.
+
+**Resultado da auditoria:** campos, dano, salvaguarda, gatilho de morte e momento de criação do Zumbi correspondem ao SRD. Os dois IDs 2024 foram preservados e cobertos por teste, sem fundi-los nem alterar os IDs legados 2014.
