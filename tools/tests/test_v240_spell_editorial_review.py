@@ -2269,5 +2269,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("começar o turno", spell)
 
 
+    def test_guardian_of_faith_2024_triggers_on_entry_and_start_turn_with_save(self):
+        start = self.source.index('s("55-guardiao-fe"')
+        end = self.source.index('s("55-ferir"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Guardião da Fé",4,"Conjuração","1 ação","9 m","V","8 horas","Clérigo"', spell)
+        self.assertIn("guardião espectral Grande", spell)
+        self.assertIn("paira em um espaço desocupado", spell)
+        self.assertIn("Ele é invulnerável", spell)
+        self.assertIn("pela primeira vez em um turno", spell)
+        self.assertIn("ou começar seu turno nessa distância", spell)
+        self.assertIn("teste de resistência de Destreza", spell)
+        self.assertIn("20 de dano radiante em falha ou metade em sucesso", spell)
+        self.assertIn("60 de dano no total", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
