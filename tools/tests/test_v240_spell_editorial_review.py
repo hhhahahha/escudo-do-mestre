@@ -1193,6 +1193,8 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Força; falha: condição Contido", spell)
         self.assertIn("Todas as criaturas, exceto você, na área quando a magia é conjurada", spell)
         self.assertIn("teste de Força (Atletismo) contra sua CD de magia", spell)
+        self.assertIn("Uma criatura Contida pode usar uma ação", spell)
+        self.assertIn("As plantas desaparecem quando a magia termina", spell)
         self.assertNotIn("Enredado", spell)
 
     def test_enthrall_2024_is_mapped_and_applies_perception_penalty_except_combatants(self):
