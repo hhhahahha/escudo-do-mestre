@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **109** |
-| Fichas restantes para revisão integral | **230** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **189** |
-| Títulos ainda sem ID local ligado na matriz | **150** |
+| Fichas revisadas individualmente | **110** |
+| Fichas restantes para revisão integral | **229** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |
+| Títulos ainda sem ID local ligado na matriz | **149** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **80** |
 
 ### Distribuição por círculo
@@ -326,7 +326,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Sleep | 1º círculo | Encantamento | Bardo, Feiticeiro, Mago | `55-sono` | Revisada |
 | Sleet Storm | 3º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-tempestade-granizo` | Revisada |
 | Slow | 3º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-lentidao` | Revisada |
-| Sorcerous Burst | Truque | Evocação | Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Sorcerous Burst | Truque | Evocação | Feiticeiro | `55-explosao-feiticeira` | Revisada |
 | Spare the Dying | Truque | Necromancia | Clérigo, Druida | `55-poupar-moribundos` | ID candidato mapeado; cotejo pendente |
 | Speak with Animals | 1º círculo | Adivinhação | Bardo, Druida, Patrulheiro, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
 | Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-falar-mortos` | ID candidato mapeado; cotejo pendente |
