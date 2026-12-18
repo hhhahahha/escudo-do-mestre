@@ -6223,7 +6223,7 @@ private fun srd2024MissingOfficialSpellBatch(edition: String): List<LibrarySpell
             damageOrHealing = "1d6 de dano perfurante no início de cada turno do alvo enquanto estiver Contido.",
             mechanics = "A magia é conjurada como Ação Bônus imediatamente após você acertar uma criatura com um ataque usando arma. O alvo faz uma salvaguarda de Força; se for Grande ou maior, tem Vantagem. Em falha, fica Contido pela duração ou até se libertar. Enquanto estiver Contido, sofre 1d6 de dano perfurante no início de cada um de seus turnos. O alvo ou uma criatura ao alcance dele pode usar uma ação para fazer um teste de Força (Atletismo) contra sua CD de magia; em sucesso, o efeito termina.",
             higherLevels = "O dano aumenta em 1d6 por nível do espaço acima do 1º."
-        )
+        ),
 
         LibrarySpell(
             id = "55-fabricar",
