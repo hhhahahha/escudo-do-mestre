@@ -240,7 +240,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("chamas expostas se apagam", modern)
         self.assertIn("Terreno Difícil", modern)
         self.assertIn("entre na área pela primeira vez em um turno ou comece seu turno nela", modern)
-        self.assertIn("salvaguarda de Destreza", modern)
+        self.assertIn('save="Destreza; falha: Caído', modern)
         self.assertIn("em falha, fica Caída e perde a Concentração", modern)
         self.assertNotIn("dano de concussão", modern)
         self.assertNotIn("salvaguarda de Constituição", modern)
