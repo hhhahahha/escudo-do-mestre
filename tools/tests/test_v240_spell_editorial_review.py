@@ -2211,5 +2211,19 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-dedo-morte" to ("Finger of Death" to "Dedo da Morte")', self.source)
 
 
+    def test_healing_word_2024_allows_any_creature_and_uses_correct_healing_progression(self):
+        start = self.source.index('s("55-palavra-curativa"')
+        end = self.source.index('s("55-retaliacao-infernal"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Palavra Curativa",1,"Abjuração","1 ação bônus","18 m","V","Instantânea","Bardo, Clérigo, Druida"', spell)
+        self.assertIn("Uma criatura à sua escolha que você possa ver dentro do alcance", spell)
+        self.assertIn("Cura 2d4 + modificador de conjuração", spell)
+        self.assertIn("+2d4 por nível acima do 1º", spell)
+        self.assertNotIn("Não afeta mortos-vivos", spell)
+        self.assertNotIn("Não afeta constructos", spell)
+        self.assertNotIn("não afeta mortos-vivos", spell.lower())
+        self.assertNotIn("não afeta constructos", spell.lower())
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
