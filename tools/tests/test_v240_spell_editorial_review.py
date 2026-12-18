@@ -1694,6 +1694,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('damageOrHealing = "8d6 de dano de fogo."', spell)
         self.assertIn("Destreza; falha: dano total. Sucesso: metade do dano.", spell)
         self.assertIn("A explosão contorna esquinas", spell)
+        self.assertIn('"55-bola-fogo" to ("Fireball" to "Bola de Fogo")', self.source)
         self.assertIn("+1d6 de dano por nível do espaço acima do 3º", spell)
 
     def test_fire_storm_2024_matches_ten_contiguous_cubes_and_7d10(self):
