@@ -2298,5 +2298,27 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-raio-guiador" to ("Guiding Bolt" to "Raio Guia")', self.source)
 
 
+    def test_flaming_sphere_2024_matches_turn_end_movement_obstacles_fire_and_light(self):
+        start = self.source.index('s("55-esfera-flamejante"')
+        end = self.source.index('s("55-nevoa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Esfera Flamejante",2,"Conjuração","1 ação","18 m"', spell)
+        self.assertIn('"V, S, M (uma bola de cera)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Druida, Feiticeiro, Mago"', spell)
+        self.assertIn("Esfera de 1,5 m de diâmetro", spell)
+        self.assertIn("termine o turno a até 1,5 m da esfera", spell)
+        self.assertIn("teste de resistência de Destreza", spell)
+        self.assertIn("2d6 de dano de fogo em falha ou metade em sucesso", spell)
+        self.assertIn("Como Ação Bônus, mova a esfera até 9 m", spell)
+        self.assertIn("se ela entrar no espaço de uma criatura", spell)
+        self.assertIn("a esfera para de se mover nesse turno", spell)
+        self.assertIn("barreiras de até 1,5 m de altura", spell)
+        self.assertIn("saltar vãos de até 3 m de largura", spell)
+        self.assertIn("não estiverem sendo vestidos ou carregados", spell)
+        self.assertIn("Luz Plena em 6 m e Penumbra por mais 6 m", spell)
+        self.assertIn("+1d6 de dano por nível de espaço acima do 2º", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
