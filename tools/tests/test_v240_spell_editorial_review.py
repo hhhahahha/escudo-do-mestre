@@ -2320,5 +2320,26 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("+1d6 de dano por nível de espaço acima do 2º", spell)
 
 
+    def test_flesh_to_stone_2024_matches_initial_save_three_successes_failures_and_constructs(self):
+        start = self.source.index('s("55-transformar-em-pedra"')
+        end = self.source.index('s("55-labia"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Carne para Pedra",6,"Transmutação","1 ação","18 m"', spell)
+        self.assertIn('"V, S, M (uma pena de cocatriz)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Druida, Feiticeiro, Mago"', spell)
+        self.assertIn("uma criatura que possa ver", spell)
+        self.assertIn("teste de resistência de Constituição", spell)
+        self.assertIn("Em uma falha inicial, o alvo fica Contido", spell)
+        self.assertIn("repete o teste no fim de cada turno", spell)
+        self.assertIn("Três sucessos encerram a magia", spell)
+        self.assertIn("três falhas o deixam Petrificado pela duração", spell)
+        self.assertIn("Os resultados não precisam ser consecutivos", spell)
+        self.assertIn("Constructos têm sucesso automático", spell)
+        self.assertIn("Em um sucesso inicial, o deslocamento do alvo é 0 até o início do seu próximo turno", spell)
+        self.assertIn("Se você mantiver a Concentração por toda a duração", spell)
+        self.assertIn("Restauração Maior ou magia semelhante", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
