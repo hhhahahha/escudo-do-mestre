@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Oitenta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 177 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 162 sem ID local ligado; assim, 252 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho e Druidismo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Oitenta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 178 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 161 sem ID local ligado; assim, 251 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo e Terremoto, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -619,3 +619,14 @@ A ficha distingue os quatro efeitos: Sensor do Tempo (previsão para as próxima
 **Testes de regressão:** `tools/tests/test_v240_spell_editorial_review.py` cobre Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho e Druidismo, além do teste já existente de Dissipar o Bem e o Mal.
 
 **Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 124–126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+## Décima quarta rodada — Terremoto (*Earthquake*)
+
+**ID:** `55-terremoto` · **Página impressa:** 127 · **Estado:** Revisada, sem alteração de catálogo.
+
+A ficha existente corresponde ao SRD 5.2.1: 8º círculo, Transmutação; Clérigo, Druida e Feiticeiro; ação; 500 pés (150 m); V/S/M (pedra fraturada); Concentração até 1 minuto; círculo de 100 pés de raio (30 m); solo como Terreno Difícil; salvaguarda de Destreza quando conjurada e ao final de cada turno; falha causa Caído e encerra a Concentração. No turno da conjuração surgem 1d6 fissuras escolhidas pelo conjurador, sem ocorrer sob estruturas; cada fissura mede 1d10 × 10 pés de profundidade (1d10 × 3 m), 10 pés de largura (3 m) e atravessa de borda a borda; salvaguarda de Destreza evita a queda, e sucesso acompanha a borda. Estruturas em contato com o solo sofrem 50 de dano contundente na conjuração e no fim de cada turno do conjurador até a magia terminar; ao chegar a 0 PV, colapsam. Criaturas a até metade da altura da estrutura fazem salvaguarda de Destreza; falha causa 12d6, Caído e Soterrado, com fuga por ação e Força (Atletismo) CD 20; sucesso causa metade do dano.
+
+**Teste de regressão:** `test_earthquake_2024_matches_srd_fissures_structures_and_collapse` protege o conjunto de efeitos. Nenhum texto de regra foi alterado.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
