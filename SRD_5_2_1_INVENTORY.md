@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **127** |
-| Fichas restantes para revisão integral | **212** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
-| Títulos ainda sem ID local ligado na matriz | **147** |
+| Fichas revisadas individualmente | **128** |
+| Fichas restantes para revisão integral | **211** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
+| Títulos ainda sem ID local ligado na matriz | **146** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **65** |
 
 ### Distribuição por círculo
@@ -162,7 +162,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Find Steed | 2º círculo | Conjuração | Paladino | `55-encontrar-montaria` | ID candidato mapeado; cotejo pendente |
 | Find Traps | 2º círculo | Adivinhação | Clérigo, Druida, Patrulheiro | `55-detectar-armadilhas` | Revisada |
 | Finger of Death | 7º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-dedo-da-morte`, `55-dedo-morte` | Revisada |
-| Fireball | 3º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Fireball | 3º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo` | Revisada |
 | Find the Path | 6º círculo | Adivinhação | Bardo, Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Fire Bolt | Truque | Evocação | Feiticeiro, Mago | `55-raio-de-fogo` | Revisada |
 | Fire Shield | 4º círculo | Evocação | Druida, Feiticeiro, Mago | `55-escudo-de-fogo`, `55-escudo-fogo` | Revisada |
