@@ -230,6 +230,34 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-sono" to ("Sleep" to "Sono")', self.source)
         self.assertIn('"55-sono" to ("Sleep" to "Sono")', self.source)
 
+    def test_sleet_storm_2024_and_2014_keep_area_and_concentration_rules_separate(self):
+        start = self.source.index('s("55-tempestade-granizo"')
+        end = self.source.index('s("55-guardioes-espirituais"', start)
+        modern = self.source[start:end]
+        self.assertIn('"Nevasca",3,"Conjuração","1 ação","45 m","V, S, M (um guarda-chuva em miniatura)","Concentração, até 1 minuto","Druida, Feiticeiro, Mago"', modern)
+        self.assertIn("Cilindro de 6 m de raio e 12 m de altura", modern)
+        self.assertIn("Pesadamente Obscurecida", modern)
+        self.assertIn("chamas expostas se apagam", modern)
+        self.assertIn("Terreno Difícil", modern)
+        self.assertIn("entre na área pela primeira vez em um turno ou comece seu turno nela", modern)
+        self.assertIn("salvaguarda de Destreza", modern)
+        self.assertIn("em falha, fica Caída e perde a Concentração", modern)
+        self.assertNotIn("dano de concussão", modern)
+        self.assertNotIn("salvaguarda de Constituição", modern)
+
+        start = self.source.index('s("5e-tempestade-granizo"')
+        end = self.source.index('s("5e-espiritos-guardioes"', start)
+        legacy = self.source[start:end]
+        self.assertIn('"Tempestade de Granizo", 3, "Conjuração"', legacy)
+        self.assertIn("Cilindro de 12 m de raio e 6 m de altura", legacy)
+        self.assertIn("salvaguarda de Destreza", legacy)
+        self.assertIn("Se começar seu turno na área enquanto estiver Concentrando", legacy)
+        self.assertIn("salvaguarda de Constituição contra sua CD de magia", legacy)
+        self.assertIn("perde a Concentração", legacy)
+        self.assertNotIn("dano = ", legacy)
+        self.assertIn('"5e-tempestade-granizo" to ("Sleet Storm" to "Tempestade de Granizo")', self.source)
+        self.assertIn('"55-tempestade-granizo" to ("Sleet Storm" to "Nevasca")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -239,14 +267,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 107)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 108)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            81,
+            80,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 151)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **188** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **232** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **231** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
