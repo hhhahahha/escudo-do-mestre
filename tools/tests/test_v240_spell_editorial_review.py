@@ -351,6 +351,35 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-falar-com-animais" to ("Speak with Animals" to "Falar com Animais")', self.source)
         self.assertIn('"55-falar-animais" to ("Speak with Animals" to "Falar com Animais")', self.source)
 
+    def test_speak_with_dead_2024_and_2014_preserve_corpse_limits_and_hostility_wording(self):
+        start = self.source.index('s("55-falar-mortos"')
+        modern = self.source[start:start + 1300]
+        self.assertIn('"Falar com os Mortos",3,"Necromancia","1 ação","3 m","V, S, M (incenso aceso)","10 minutos","Bardo, Clérigo, Mago"', modern)
+        self.assertIn("precisa ter boca", modern)
+        self.assertIn("era Morto-Vivo quando morreu", modern)
+        self.assertIn("últimos 10 dias", modern)
+        self.assertIn("até cinco perguntas", modern)
+        self.assertIn("incluindo os idiomas que conhecia", modern)
+        self.assertIn("breves, enigmáticas ou repetitivas", modern)
+        self.assertIn("antagonista em relação a ele", modern)
+        self.assertIn("espírito animador", modern)
+        self.assertIn("não pode especular sobre eventos futuros", modern)
+
+        start = self.source.index('s("5e-falar-mortos"')
+        legacy = self.source[start:start + 1400]
+        self.assertIn('"Falar com os Mortos",3,"Necromancia","1 ação","3 m","V, S, M (incenso aceso)","10 minutos","Bardo, Clérigo, Mago"', legacy)
+        self.assertIn("precisa ainda ter boca", legacy)
+        self.assertIn("não pode ser Morto-Vivo", legacy)
+        self.assertIn("últimos 10 dias", legacy)
+        self.assertIn("até cinco perguntas", legacy)
+        self.assertIn("hostil a ele", legacy)
+        self.assertIn("espírito animador", legacy)
+        self.assertIn("não pode especular sobre eventos futuros", legacy)
+        self.assertNotIn("antagonista em relação", legacy)
+
+        self.assertIn('"5e-falar-mortos" to ("Speak with Dead" to "Falar com os Mortos")', self.source)
+        self.assertIn('"55-falar-mortos" to ("Speak with Dead" to "Falar com os Mortos")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -360,14 +389,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 112)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 113)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             78,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 148)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **227** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **226** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
