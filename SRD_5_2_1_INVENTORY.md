@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **72** |
-| Fichas restantes para revisão integral | **267** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **167** |
-| Títulos ainda sem ID local ligado na matriz | **172** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **95** |
+| Fichas revisadas individualmente | **74** |
+| Fichas restantes para revisão integral | **265** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **168** |
+| Títulos ainda sem ID local ligado na matriz | **171** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **94** |
 
 ### Distribuição por círculo
 
@@ -124,8 +124,8 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | `55-detectar-bem-mal` | Revisada |
 | Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | `55-detectar-magia` | Revisada |
 | Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | `55-detectar-veneno-doenca` | Revisada |
-| Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | ID candidato mapeado; cotejo pendente |
+| Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | `55-detectar-pensamentos` | Revisada |
+| Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | Revisada |
 | Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | ID candidato mapeado; cotejo pendente |
 | Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
@@ -556,5 +556,24 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Divergência corrigida:** a descrição anterior dizia apenas que a magia percebia presenças “próximas”, sem explicitar a localização, o raio, a identificação do tipo em cada caso ou as barreiras físicas oficiais. Esses detalhes foram incluídos.
 
 **Proteção de regressão:** teste específico verifica alcance, alvos, identificação por tipo e todas as barreiras.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+### Detectar Pensamentos — *Detect Thoughts*
+
+**ID:** `55-detectar-pensamentos` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+**Conferência:** 2º círculo, Adivinhação; Bardo, Feiticeiro e Mago; 1 ação; Pessoal; V, S, M (uma moeda de cobre); Concentração até 1 minuto. A ficha contempla os dois modos: Sentir Pensamentos identifica a presença de mentes de criaturas que conheçam idiomas ou sejam telepáticas, sem ler seu conteúdo; Ler Pensamentos permite escolher uma criatura visível ou detectada e conhecer o que ocupa sua mente. A sondagem profunda em turno posterior exige Ação Mágica e salvaguarda de Sabedoria; o alvo sabe da sondagem e pode tentar encerrar a magia com teste de Inteligência (Arcana). As barreiras de detecção também coincidem: 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo. O ID já existia no catálogo; a matriz não o havia ligado ao título original. Nenhuma mudança em `SpellLibrary.kt` foi necessária.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+### Porta Dimensional — *Dimension Door*
+
+**ID:** `55-porta-dimensional` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+**Conferência:** 4º círculo, Conjuração; Bardo, Feiticeiro, Bruxo e Mago; 1 ação; alcance de 500 pés (registrado como 150 m no catálogo); V; Instantânea. O conjurador chega exatamente ao local escolhido, que pode ver, visualizar ou descrever por distância e direção. Pode transportar uma criatura voluntária que esteja a até 1,5 m dele; ela aparece em um espaço a até 1,5 m do destino. Se qualquer viajante chegaria a um espaço ocupado por uma criatura ou completamente preenchido por objetos, cada viajante sofre 4d6 de dano de força e o teletransporte falha. Os campos e efeitos conferem com o SRD; nenhuma alteração no catálogo foi necessária.
+
+**Proteção de regressão:** teste dedicado preserva distância, classes, criatura voluntária, limites de posição e dano/falha por destino ocupado.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
