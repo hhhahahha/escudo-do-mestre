@@ -28,7 +28,18 @@
 - [x] Corrigir Disfarçar-se (`55-disfarcar-se`): variação de altura/peso, restrição de membros e inspeção pela Ação de Estudar.
 - [x] Revisar Desintegrar (`55-desintegrar`): alvo visível, dano, desintegração, tamanho de objetos e progressão de +3d6.
 - [x] Adicionar testes de regressão individuais para Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se e Desintegrar.
-- [x] Reconciliar o inventário SRD 5.2.1: 77 revisadas, 262 pendentes, 170 títulos mapeados e 169 ainda sem ID vinculado.
+- [x] Reconciliar o inventário SRD 5.2.1: 87 revisadas, 252 pendentes, 177 títulos mapeados e 162 ainda sem ID vinculado.
+- [x] Revisar Dissipar o Bem e o Mal (`55-dissipar-bem-mal`): funções de quebra de encantamento e expulsão, destinos de Mortos-Vivos e Fadas.
+- [x] Revisar Dissipar Magia (`55-dissipar-magia`): classes completas, testes contra CD e encerramento automático com espaço superior.
+- [x] Adicionar Adivinhação/Divinação (`55-divinacao`) ao catálogo 5.5e e testar pergunta de até sete dias e chance cumulativa de não resposta.
+- [x] Cotejar Favor Divino (`55-favor-divino`) e Destruição Divina (`55-golpe-divino`) com a fonte 2024.
+- [x] Corrigir Palavra Sagrada (`55-palavra-divina`): limites de PV e expulsão planar independente dos PV.
+- [x] Corrigir Dominar Besta (`55-dominar-besta`): Patrulheiro, comandos telepáticos, Reações e progressão de duração nos espaços 5º–7º.
+- [x] Cotejar Dominar Monstro (`55-dominar-monstro`) com a progressão de 9º círculo e comandos telepáticos.
+- [x] Corrigir Sonho (`55-sonho`): mensageiro Incapacitado, alvo acordado, moldagem do sonho e efeito aterrorizante.
+- [x] Corrigir Druidismo (`55-druidismo`): quatro efeitos, sinal do clima por 1 rodada e limite do Cubo de 1,5 m.
+- [x] Criar testes de regressão para as fichas revisadas na rodada 12.
+- [x] Atualizar o inventário SRD 5.2.1 para 87 revisadas e 252 pendentes.
 - [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
 - [x] Corrigir atribuição de fonte para Chuva de Meteoros (`55-chuva-meteoros`), Ilusão Menor (`55-ilusao-menor`) e Mente em Branco (`55-mente-em-branco`): SRD 5.2.1 e reimpressão no Player’s Handbook 2024.
 - [ ] Auditar mecanicamente estas três fichas, além das demais fichas SRD ainda sem revisão integral.
