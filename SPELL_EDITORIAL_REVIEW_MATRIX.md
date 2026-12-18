@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (72 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 219 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (70 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 217 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1022,3 +1022,32 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 126:
 - Espaços superiores: +1d6 de dano por nível do espaço acima do 2º.
 
 **Correção aplicada:** a descrição-base não explicitava que o alvo precisava ser voluntário. A qualificação foi adicionada e o teste de regressão passou a conferir em conjunto a declaração-base e a sobreposição mecânica específica de 2024.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Queda Suave
+
+**ID:** `55-queda-suave` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 130:
+
+- Identidade: Queda Suave (*Feather Fall*); 1º círculo; Transmutação; Bardo, Feiticeiro e Mago.
+- Conjuração: Reação, quando você ou uma criatura que possa ver a até 18 m cai; alcance 18 m; componentes V, M (uma pequena pena ou penugem); duração 1 minuto.
+- Alvos: até cinco criaturas em queda dentro do alcance.
+- Efeito: a velocidade de descida de cada criatura é reduzida para 18 m por rodada até o fim da magia.
+- Aterrissagem: se uma criatura aterrissar antes do fim da magia, não sofre dano da queda e o efeito termina para ela.
+
+**Resultado da auditoria:** campos e efeitos conferem; nenhum ajuste mecânico foi necessário. Teste de regressão adicionado para gatilho da Reação, limite de cinco criaturas, velocidade de descida e encerramento individual.
+
+## Ficha revisada — SRD 5.2.1 (2024): Raio de Fogo
+
+**ID:** `55-raio-de-fogo` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 132:
+
+- Identidade: Raio de Fogo (*Fire Bolt*); truque de Evocação; Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 36 m; componentes V, S; duração instantânea.
+- Alvo e ataque: uma criatura ou objeto no alcance; ataque mágico à distância.
+- Efeito: em um acerto, o alvo sofre 1d10 de dano de fogo. Um objeto inflamável atingido começa a queimar se não estiver sendo vestido ou carregado.
+- Progressão: 2d10 no nível de personagem 5, 3d10 no 11 e 4d10 no 17.
+
+**Correção aplicada:** a descrição em português foi reescrita para explicitar o mote de fogo, o ataque mágico à distância, o dano em caso de acerto e a condição exata para incendiar um objeto. Os campos de dano, ataque, efeito e progressão existentes foram preservados. Teste de regressão adicionado.
