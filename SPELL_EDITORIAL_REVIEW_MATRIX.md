@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa e três fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 181 títulos com ID candidato localizado (88 ainda sem cotejo editorial) e 158 sem ID local ligado; assim, 246 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir e Golpe Constritor, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 181 títulos com ID candidato localizado (87 ainda sem cotejo editorial) e 158 sem ID local ligado; assim, 245 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor e Emaranhar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -680,5 +680,16 @@ Conferidos 2º círculo, Transmutação; Bardo, Druida, Feiticeiro e Mago; 1 aç
 A ficha existente corresponde ao SRD 5.2.1: 1º círculo, Conjuração, Patrulheiro; Ação Bônus imediatamente após acertar uma criatura com um ataque usando arma; Pessoal; V; Concentração até 1 minuto. O alvo faz salvaguarda de Força, com Vantagem para criaturas Grandes ou maiores; em falha fica Contido. Enquanto Contido, sofre 1d6 de dano perfurante no início de cada turno. O alvo ou uma criatura ao seu alcance pode usar uma ação para fazer Força (Atletismo) contra a CD de magia e encerrar o efeito. O dano aumenta em 1d6 por nível do espaço acima do 1º. Nenhuma alteração em `SpellLibrary.kt`; o ID existente foi ligado à linha do inventário.
 
 **Teste de regressão já presente:** `test_ensnaring_strike_2024_exists_and_matches_ranger_restrain_damage_escape`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+
+
+## Décima nona rodada — Emaranhar (*Entangle*)
+
+**ID:** `55-emaranhar` · **Página impressa:** 128 · **Estado:** Revisada, sem alteração de catálogo.
+
+A ficha já corresponde ao SRD: 1º círculo, Conjuração; Druida e Patrulheiro; ação; 90 pés (27 m); V/S; Concentração até 1 minuto. Plantas brotam em quadrado de 20 pés (6 m), tornam a área Terreno Difícil e desaparecem quando a magia termina. Criaturas que não sejam o conjurador e estejam na área ao conjurar fazem salvaguarda de Força; em falha ficam Contidas. A criatura Contida pode usar ação e teste de Força (Atletismo) contra a CD de magia para se libertar. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi atualizado e o teste reforçado para cobrir a duração visual das plantas.
+
+**Teste de regressão:** `test_entangle_2024_uses_restrained_condition_and_athletics_escape`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
