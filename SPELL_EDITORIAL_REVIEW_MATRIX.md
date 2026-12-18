@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (52 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 198 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (51 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 197 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1377,3 +1377,17 @@ O cotejo confirmou a ficha de 2º círculo, Conjuração, da lista do Paladino; 
 **Regressão:** o teste `test_find_steed_2024_matches_full_otherworldly_steed_stat_block_and_actions` valida classificação, conjuração, substituição, atributos, salvaguardas, proficiência, telepatia, características e as três ações bônus.
  
 **Fonte primária:** [SRD 5.2.1 oficial, descrição de Encontrar Montaria e bloco Montaria Sobrenatural, páginas impressas 130–131](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130).
+
+## Ficha revisada — SRD 5.2.1 (2024): Sexto Sentido
+
+**IDs:** `55-previsao`, `55-sexto-sentido` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página impressa 134.
+
+O cotejo confirmou: 9º círculo, Adivinhação; Bardo, Druida, Bruxo e Mago; conjuração de 1 minuto; alcance Toque; componentes V, S, M (uma pena de beija-flor); duração de 8 horas. O alvo deve ser uma criatura voluntária. Durante a duração, recebe Vantagem em todos os Testes de D20, enquanto outras criaturas têm Desvantagem nas jogadas de ataque contra ele. A magia termina antecipadamente se o conjurador a conjurar novamente.
+
+**Divergência corrigida:** uma sobrescrita compartilhada aplicava aos dois IDs 2024 o texto de 2014: impossibilidade de ser Surpreendido e Vantagem separada em jogadas de ataque, testes de habilidade e testes de resistência. Essa redação não corresponde ao SRD 5.2.1 e omitia a cláusula de encerramento ao conjurar novamente.
+
+**Correção aplicada:** a sobrescrita foi separada por edição. Os IDs `55-previsao` e `55-sexto-sentido` agora usam Testes de D20 e o encerramento antecipado de 2024. O ID `5e-previsao` continua com a regra de 2014; nenhuma ficha legada foi alterada.
+
+**Regressão:** o teste `test_foresight_2024_uses_d20_tests_and_keeps_2014_rules_separate` confere os dois IDs modernos, as respectivas atribuições de identidade e a permanência da redação 2014 isolada.
+
+**Fonte primária:** [SRD 5.2.1 oficial, Foresight, página impressa 134](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133).
