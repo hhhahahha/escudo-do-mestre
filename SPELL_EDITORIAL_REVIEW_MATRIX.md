@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 185 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 154 sem ID local ligado; assim, 235 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 186 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 153 sem ID local ligado; assim, 234 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -790,5 +790,16 @@ O ID já existia no catálogo 2024, mas não estava ligado no inventário. O cot
 O registro SRD 5.2.1 corresponde a 2º círculo, Ilusão; Bardo, Clérigo e Patrulheiro; 1 ação ou ritual; alcance de 36 m; V/S; Concentração por até 10 minutos; esfera de 6 m de raio. Nenhum som pode ser criado dentro da esfera ou atravessá-la. Criaturas e objetos inteiramente dentro dela têm Imunidade a dano Trovejante; somente criaturas inteiramente dentro da área ficam Surdas. Magias com componente Verbal não podem ser conjuradas dentro da esfera. A ficha já estava mecanicamente correta no helper compartilhado; o inventário não tinha o ID vinculado e a identidade canônica dos dois registros por edição não estava cadastrada. Ambos os IDs foram mapeados sem fundir as edições.
 
 **Teste:** `test_silence_2024_matches_srd_and_keeps_creature_deafened_rule_precise`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 162](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162).
+
+
+## Vigésima nona rodada — Imagem Silenciosa (*Silent Image*)
+
+**IDs:** `5e-imagem-silenciosa` e `55-imagem-silenciosa` · **Página impressa:** 162 · **Estado:** Revisada e corrigida na edição 2024.
+
+Conferidos 1º círculo, Ilusão; Bardo, Feiticeiro e Mago; 1 ação; alcance de 18 m; V/S/M (um pouco de lã); Concentração por até 10 minutos; imagem visual de objeto, criatura ou fenômeno em um Cubo de até 4,5 m de lado. **Divergência corrigida:** o texto 2024 dizia apenas “com uma ação” para mover e alterar a imagem, sem especificar a Ação Mágica. Também não identificava corretamente a ação Estudar nem a salvaguarda editorial correspondente: Inteligência (Investigação) contra a CD de magia. O texto foi corrigido para refletir a Ação Mágica e a ação Estudar, além de deixar explícito que objetos e criaturas podem atravessar a imagem. O registro 2014 foi preservado separadamente.
+
+**Teste:** `test_silent_image_2024_uses_magic_action_and_study_action_separately_from_2014`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 162](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162).
