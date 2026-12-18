@@ -2173,5 +2173,23 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Você não pode ter mais de um familiar", spell)
 
 
+    def test_find_traps_2024_matches_line_of_sight_definition_and_limits(self):
+        start = self.source.index('s("55-detectar-armadilhas"')
+        end = self.source.index('s("55-lamina-flamejante"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Encontrar Armadilhas",2,"Adivinhação","1 ação","36 m","V, S","Instantânea"', spell)
+        self.assertIn('"Clérigo, Druida, Patrulheiro"', spell)
+        self.assertIn("qualquer armadilha dentro do alcance e da linha de visão", spell)
+        self.assertIn("objeto ou mecanismo criado para causar dano ou perigo", spell)
+        self.assertIn("Alarme", spell)
+        self.assertIn("Glifo de Proteção", spell)
+        self.assertIn("fosso mecânico", spell)
+        self.assertIn("não revela fraquezas naturais", spell)
+        self.assertIn("teto instável", spell)
+        self.assertIn("sumidouro oculto", spell)
+        self.assertIn("revela que uma armadilha está presente, mas não sua localização", spell)
+        self.assertIn("natureza geral do perigo", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
