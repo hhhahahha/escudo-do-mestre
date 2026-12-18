@@ -1137,5 +1137,112 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("Constituição é uma opção", spell)
 
 
+    def test_enhance_ability_2024_matches_five_abilities_and_slot_upcast(self):
+        start = self.source.index('s("55-aprimorar-habilidade"')
+        end = self.source.index('s("55-ampliar-reduzir"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de uma Besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago"', spell)
+        for ability in ("Força", "Destreza", "Inteligência", "Sabedoria", "Carisma"):
+            self.assertIn(ability, spell)
+        self.assertIn("Vantagem em testes de atributo", spell)
+        self.assertIn("+1 criatura por nível do espaço acima do 2º", spell)
+        self.assertIn("atributo diferente para cada alvo", spell)
+
+    def test_enlarge_reduce_2024_matches_object_target_and_both_effects(self):
+        start = self.source.index('s("55-ampliar-reduzir"')
+        end = self.source.index('s("55-detectar-armadilhas"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Aumentar/Reduzir",2,"Transmutação","1 ação","9 m","V, S, M (uma pitada de ferro em pó)","Concentração, até 1 minuto","Bardo, Druida, Feiticeiro, Mago"', spell)
+        self.assertIn("objeto alvo não pode estar sendo vestido nem carregado", spell)
+        self.assertIn("criatura involuntária", spell)
+        self.assertIn("Vantagem em testes de Força e salvaguardas de Força", spell)
+        self.assertIn("Desvantagem em testes de Força e salvaguardas de Força", spell)
+        self.assertIn("causam 1d4 de dano adicional", spell)
+        self.assertIn("causam 1d4 de dano a menos", spell)
+        self.assertIn("Qualquer item que ela solte volta imediatamente ao tamanho normal", spell)
+        self.assertIn("armas arremessadas e munições voltam ao tamanho normal", spell)
+
+    def test_ensnaring_strike_2024_exists_and_matches_ranger_restrain_damage_escape(self):
+        start = self.source.index("private fun srd2024MissingOfficialSpellBatch")
+        end = self.source.index("private fun baseSpellCatalog", start)
+        batch = self.source[start:end]
+        spell_start = batch.index('id = "55-golpe-constritor"')
+        spell = batch[spell_start:]
+        self.assertIn('name = "Golpe Constritor"', spell)
+        self.assertIn('englishName = "Ensnaring Strike"', spell)
+        self.assertIn('level = 1', spell)
+        self.assertIn('school = "Conjuração"', spell)
+        self.assertIn('castingTime = "Ação Bônus, imediatamente após acertar uma criatura com um ataque usando arma"', spell)
+        self.assertIn('range = "Pessoal"', spell)
+        self.assertIn('components = "V"', spell)
+        self.assertIn('duration = "Concentração, até 1 minuto"', spell)
+        self.assertIn('classes = "Patrulheiro"', spell)
+        self.assertIn("criaturas Grandes ou maiores têm Vantagem", spell)
+        self.assertIn("condição Contido", spell)
+        self.assertIn("1d6 de dano perfurante no início de cada um de seus turnos", spell)
+        self.assertIn("Força (Atletismo) contra sua CD de magia", spell)
+        self.assertIn("O dano aumenta em 1d6 por nível do espaço acima do 1º", spell)
+
+    def test_entangle_2024_uses_restrained_condition_and_athletics_escape(self):
+        start = self.source.index('s("55-emaranhar"')
+        end = self.source.index('s("55-medo"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Emaranhar",1,"Conjuração","1 ação","27 m","V, S","Concentração, até 1 minuto","Druida, Patrulheiro"', spell)
+        self.assertIn("Quadrado de 6 m", spell)
+        self.assertIn("Terreno Difícil", spell)
+        self.assertIn("Força; falha: condição Contido", spell)
+        self.assertIn("Todas as criaturas, exceto você, na área quando a magia é conjurada", spell)
+        self.assertIn("teste de Força (Atletismo) contra sua CD de magia", spell)
+        self.assertNotIn("Enredado", spell)
+
+    def test_enthrall_2024_is_mapped_and_applies_perception_penalty_except_combatants(self):
+        start = self.source.index('s("55-cativar"')
+        end = self.source.index('s("55-mesclar-pedra"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Cativar",2,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 minuto","Bardo, Bruxo"', spell)
+        self.assertIn('englishName = "Enthrall"', spell)
+        self.assertIn("Criaturas com as quais você ou seus aliados estejam lutando são automaticamente bem-sucedidas", spell)
+        self.assertIn("–10 em testes de Sabedoria (Percepção)", spell)
+        self.assertIn("Percepção Passiva", spell)
+
+    def test_etherealness_2024_matches_border_plane_movement_and_shunting(self):
+        start = self.source.index('s("55-eterealidade"')
+        end = self.source.index('s("55-esfera-congelante"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Eterealidade",7,"Conjuração","1 ação","Pessoal","V, S","Até 8 horas","Bardo, Clérigo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("Fronteira Etérea", spell)
+        self.assertIn("mover-se verticalmente custa o dobro do deslocamento", spell)
+        self.assertIn("em tons de cinza e não enxerga além de 18 m", spell)
+        self.assertIn("Só pode afetar e ser afetado", spell)
+        self.assertIn("espaço desocupado mais próximo", spell)
+        self.assertIn("dano de força igual ao dobro do número de pés que foi deslocado", spell)
+        self.assertIn("termina imediatamente se conjurada no Plano Etéreo", spell)
+        self.assertIn("até três criaturas voluntárias", spell)
+        self.assertIn("a até 3 m de você", spell)
+
+    def test_expeditious_retreat_2024_takes_dash_when_cast_and_bonus_action_later(self):
+        start = self.source.index('s("55-retirada-expedita"')
+        end = self.source.index('s("55-vida-falsa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Retirada Acelerada",1,"Transmutação","1 ação bônus","Pessoal","V, S","Concentração, até 10 minutos","Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("Ao conjurar a magia, você realiza imediatamente a ação Disparada", spell)
+        self.assertIn("como uma Ação Bônus em cada um dos seus turnos", spell)
+
+    def test_eyebite_2024_matches_three_effects_and_repeat_magic_action(self):
+        start = self.source.index('s("55-olhar-maligno"')
+        end = self.source.index('s("55-transformar-em-pedra"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Olhar Voraz",6,"Necromancia","1 ação","Pessoal","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("criatura que você possa ver a até 18 m de você", spell)
+        self.assertIn("salvaguarda de Sabedoria", spell)
+        self.assertIn("Sono: o alvo fica Inconsciente", spell)
+        self.assertIn("outra criatura usar uma ação para despertá-lo", spell)
+        self.assertIn("Pânico: o alvo fica Amedrontado", spell)
+        self.assertIn("ação Disparada", spell)
+        self.assertIn("a pelo menos 18 m de você onde não possa vê-lo", spell)
+        self.assertIn("Náusea: o alvo fica Envenenado", spell)
+        self.assertIn("Ação Mágica para afetar outra criatura", spell)
+        self.assertIn("obtido sucesso na salvaguarda contra esta conjuração", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
