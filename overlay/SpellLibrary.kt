@@ -6133,6 +6133,77 @@ private fun canonicalAuditedSpellSource(source: String): String {
     }
 }
 
+/**
+ * Localizes source titles only for presentation. The original source string remains
+ * the stable key used by source filters and saved per-edition preferences.
+ */
+private val spellSourceDisplayNames = mapOf(
+    "Player's Handbook (2014)" to "Livro do Jogador (2014)",
+    "Player's Handbook (2024)" to "Livro do Jogador (2024)",
+    "Basic Rules 2024" to "Regras Básicas 2024 / SRD 5.2.1",
+    "Basic Rules 2024 / SRD 5.2.1" to "Regras Básicas 2024 / SRD 5.2.1",
+    "SRD 5.1 (2014)" to "Documento de Referência do Sistema (SRD) 5.1 (2014)",
+    "SRD 5.2.1 (2024)" to "Documento de Referência do Sistema (SRD) 5.2.1 (2024)",
+    "Xanathar's Guide to Everything (XGE)" to "Guia de Xanathar para Todas as Coisas (XGE)",
+    "Tasha's Cauldron of Everything (TCE)" to "Caldeirão de Todas as Coisas de Tasha (TCE)",
+    "Elemental Evil Player's Companion (EEPC)" to "Compêndio do Jogador do Mal Elemental (EEPC)",
+    "Explorer's Guide to Wildemount (EGW)" to "Guia do Explorador de Wildemount (EGW)",
+    "Fizban's Treasury of Dragons (FTD)" to "Tesouro dos Dragões de Fizban (FTD)",
+    "Astral Adventurer's Guide (AAG)" to "Guia do Aventureiro Astral (AAG)",
+    "Guildmasters' Guide to Ravnica (GGR)" to "Guia dos Mestres de Guilda de Ravnica (GGR)",
+    "Icewind Dale: Rime of the Frostmaiden (IDRotF)" to "Vale do Vento Gélido: Geada da Donzela Gélida (IDRotF)",
+    "Lost Laboratory of Kwalish (LLK)" to "Laboratório Perdido de Kwalish (LLK)",
+    "Planescape: Sigil and the Outlands (SatO)" to "Planescape: Sigilo e as Terras Exteriores (SatO)",
+    "Strixhaven: A Curriculum of Chaos (SCC)" to "Strixhaven: Um Currículo de Caos (SCC)",
+    "The Book of Many Things (BMT)" to "O Livro de Muitas Coisas (BMT)",
+    "Arcana Unleashed (2026)" to "Arcana Desatada (2026)",
+    "Eberron: Forge of the Artificer (2025)" to "Eberron: Forja do Artífice (2025)",
+    "Forgotten Realms: Heroes of Faerûn (2025)" to "Reinos Esquecidos: Heróis de Faerûn (2025)",
+    "D&D Beyond Drops (May 2026)" to "Lançamentos do D&D Beyond (maio de 2026)",
+    "D&D Beyond Drops (June 2026)" to "Lançamentos do D&D Beyond (junho de 2026)",
+    "D&D Beyond Drops (maio de 2026)" to "Lançamentos do D&D Beyond (maio de 2026)",
+    "D&D Beyond Drops (junho de 2026)" to "Lançamentos do D&D Beyond (junho de 2026)",
+    "D&D Beyond Drops (setembro de 2026)" to "Lançamentos do D&D Beyond (setembro de 2026)",
+    "D&D Beyond Drops (dezembro de 2026)" to "Lançamentos do D&D Beyond (dezembro de 2026)",
+    "D&D Beyond Drops (maio de 2026), errata de agosto de 2026" to "Lançamentos do D&D Beyond (maio de 2026; errata de agosto de 2026)",
+    "D&D Beyond Drops (junho de 2026), errata de agosto de 2026" to "Lançamentos do D&D Beyond (junho de 2026; errata de agosto de 2026)",
+    "D&D: World of Warcraft Gameplay Expansion (2026)" to "D&D: Expansão de Jogo de World of Warcraft (2026)",
+    "Livro de referência enviado pelo usuário" to "Livro de referência enviado pelo usuário",
+    "Personalizada pelo usuário" to "Personalizada pelo usuário"
+)
+
+private fun displaySpellSourceName(source: String): String {
+    val reprintPrefix = Regex(
+        "^(?:(?:também|tambem)\\s+reimpresso\\s+em\\s+|reimpresso\\s+em\\s+|also\\s+reprinted\\s+in\\s+)",
+        RegexOption.IGNORE_CASE
+    )
+    val pageSuffix = Regex(
+        ",\\s*p{1,2}\\.\\s*\\d+(?:\\s*[-–—]\\s*\\d+)?$",
+        RegexOption.IGNORE_CASE
+    )
+
+    return source.split(";").joinToString("; ") { raw ->
+        var entry = raw.trim()
+        val prefix = reprintPrefix.find(entry)?.value.orEmpty()
+        if (prefix.isNotEmpty()) entry = entry.removePrefix(prefix)
+
+        val page = pageSuffix.find(entry)?.value.orEmpty()
+        if (page.isNotEmpty()) entry = entry.removeSuffix(page).trim()
+
+        val canonical = canonicalAuditedSpellSource(entry)
+        val localized = spellSourceDisplayNames[canonical]
+            ?: spellSourceDisplayNames[entry]
+            ?: entry
+        val localizedPrefix = when {
+            prefix.isBlank() -> ""
+            prefix.contains("also", ignoreCase = true) -> "Também reimpresso em "
+            prefix.startsWith("tamb", ignoreCase = true) -> "Também reimpresso em "
+            else -> "Reimpresso em "
+        }
+        localizedPrefix + localized + page
+    }
+}
+
 data class SpellLibrarySourceOption(
     val source: String,
     val spellCount: Int,
@@ -9549,7 +9620,7 @@ private fun SpellLibrarySourceEditionSettings(edition: String) {
                     ) {
                         Column(Modifier.weight(1f)) {
                             Text(
-                                option.source, color = SpellInk, fontSize = 12.sp,
+                                displaySpellSourceName(option.source), color = SpellInk, fontSize = 12.sp,
                                 maxLines = 2, overflow = TextOverflow.Ellipsis
                             )
                             Text(option.spellCount.toString() + " magia(s)", color = SpellMuted, fontSize = 10.sp)
@@ -9595,7 +9666,7 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                     Text(spell.name, color = SpellInk, fontSize = 15.sp, fontWeight = FontWeight.SemiBold)
                     spell.englishName?.let { Text(it, color = SpellMuted, fontSize = 9.sp) }
                     if (spell.id in independentSpellVariantIds) {
-                        Text(spell.source, color = SpellMuted, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                        Text(displaySpellSourceName(spell.source), color = SpellMuted, fontSize = 9.sp, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
                     Text(
                         (if (spell.level == 0) "Truque" else "${spell.level}º círculo") + " • ${spell.school} • ${spell.classes}",
@@ -9641,7 +9712,7 @@ private fun SpellEntryCard(spell: LibrarySpell, expanded: Boolean, onClick: () -
                 Text("Descrição", color = SpellGold, fontSize = 11.sp, fontWeight = FontWeight.Bold)
                 Text(spell.description, color = SpellInk, fontSize = 12.sp, lineHeight = 18.sp)
                 Spacer(Modifier.height(6.dp))
-                Text("Fonte: ${spell.source}", color = SpellMuted, fontSize = 9.sp)
+                Text("Fonte: ${displaySpellSourceName(spell.source)}", color = SpellMuted, fontSize = 9.sp)
             }
         }
     }
