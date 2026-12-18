@@ -325,6 +325,32 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos")', self.source)
         self.assertIn('"55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos")', self.source)
 
+    def test_speak_with_animals_2024_influence_and_2014_favor_remain_separate(self):
+        start = self.source.index('s("55-falar-animais"')
+        end = self.source.index('s("55-taumaturgia"', start)
+        modern = self.source[start:end]
+        self.assertIn('"Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro, Bruxo"', modern)
+        self.assertIn("compreender e se comunicar verbalmente com Bestas", modern)
+        self.assertIn("opções de perícia da ação Influenciar", modern)
+        self.assertIn("locais e monstros próximos", modern)
+        self.assertIn("percebeu no último dia", modern)
+        self.assertNotIn("Concentração", modern)
+        self.assertNotIn("Vantagem em testes de Carisma", modern)
+        self.assertNotIn("pequeno favor", modern)
+
+        start = self.source.index('s("5e-falar-com-animais"')
+        legacy = self.source[start:start + 900]
+        self.assertIn('"Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro"', legacy)
+        self.assertIn("percebem ou perceberam no último dia", legacy)
+        self.assertIn("A critério do Mestre", legacy)
+        self.assertIn("pequeno favor", legacy)
+        self.assertNotIn("Concentração", legacy)
+        self.assertNotIn("Vantagem em testes de Carisma", legacy)
+        self.assertNotIn("Influenciar", legacy)
+
+        self.assertIn('"5e-falar-com-animais" to ("Speak with Animals" to "Falar com Animais")', self.source)
+        self.assertIn('"55-falar-animais" to ("Speak with Animals" to "Falar com Animais")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -334,14 +360,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 111)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 112)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            79,
+            78,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 149)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **228** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **227** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
