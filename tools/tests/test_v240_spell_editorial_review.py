@@ -2151,5 +2151,27 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-escudo-fogo" to ("Fire Shield" to "Escudo Ardente")', self.source)
 
 
+    def test_find_familiar_2024_matches_forms_telepathy_touch_delivery_and_dismissal(self):
+        start = self.source.index('s("55-encontrar-familiar"')
+        end = self.source.index('s("55-raio-de-fogo"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Convocar Familiar",1,"Conjuração","1 hora ou ritual","3 m"', spell)
+        self.assertIn('"V, S, M (incenso aceso no valor de 10 PO ou mais, consumido)"', spell)
+        self.assertIn('"Instantânea","Mago"', spell)
+        self.assertIn("espaço desocupado no alcance", spell)
+        self.assertIn("Celestial, Feérico ou Ínfero", spell)
+        self.assertIn("outra Besta de ND 0", spell)
+        self.assertIn("rola sua própria iniciativa e age em turno próprio, mas não pode atacar", spell)
+        self.assertIn("a até 30 m de você, vocês podem se comunicar telepaticamente", spell)
+        self.assertIn("Como ação bônus, você pode ver e ouvir pelos sentidos do familiar até o início do seu próximo turno", spell)
+        self.assertIn("magia de alcance Toque", spell)
+        self.assertIn("usa sua Reação no momento da conjuração", spell)
+        self.assertIn("ação Mágica, você pode dispensá-lo temporariamente para um espaço extradimensional", spell)
+        self.assertIn("dispensá-lo para sempre", spell)
+        self.assertIn("espaço desocupado a até 9 m de você", spell)
+        self.assertIn("deixa no espaço tudo o que estiver vestindo ou carregando", spell)
+        self.assertIn("Você não pode ter mais de um familiar", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
