@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Setenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 168 títulos com ID candidato localizado (94 ainda sem cotejo editorial) e 171 sem ID local ligado; assim, 265 fichas continuam pendentes de revisão integral. As fichas recentes incluem Proteção contra a Morte, Bola de Fogo Retardada, as três magias de detecção e Detectar Pensamentos e Porta Dimensional, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Setenta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 170 títulos com ID candidato localizado (93 ainda sem cotejo editorial) e 169 sem ID local ligado; assim, 262 fichas continuam pendentes de revisão integral. As fichas recentes incluem as três magias de detecção, Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se e Desintegrar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -505,3 +505,28 @@ Conferidos o 4º círculo, Conjuração; Bardo, Feiticeiro, Bruxo e Mago; ação
 **Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py` protege ambos os registros.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+## Décima primeira rodada — Semiplano, Disfarçar-se e Desintegrar
+
+### Semiplano — *Demiplane*
+
+**ID:** `55-semiplano` · **Página impressa:** 122–123 · **Estado:** Revisada e corrigida.
+
+A ficha corresponde ao 8º círculo, Conjuração; Feiticeiro, Bruxo e Mago; 1 ação; alcance de 60 pés (18 m); componente S; duração de 1 hora. A comparação revelou que o resumo anterior mantinha criaturas e objetos no semiplano, mas omitia a opção de uma criatura sair quando a porta desaparece e o resultado de cair no espaço desocupado mais próximo. Também não distinguia a conexão com um semiplano criado por conjuração anterior sua da conexão com o semiplano de outro conjurador, que exige conhecer sua natureza e conteúdo. O override agora descreve a porta Média, a sala vazia de 9 m em cada dimensão, a permanência de objetos, a saída voluntária das criaturas com a condição Caído e as duas formas de conexão.
+
+### Disfarçar-se — *Disguise Self*
+
+**ID:** `55-disfarcar-se` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+Conferidos o 1º círculo, Ilusão; Bardo, Feiticeiro e Mago; 1 ação; Pessoal; V/S; duração de 1 hora. O texto agora registra os limites da ilusão: pode alterar a aparência de quem conjura e de seus pertences, fazer a pessoa parecer até 30 cm mais alta ou mais baixa e mais pesada ou mais leve, mas deve conservar a disposição básica dos membros. A inspeção física atravessa as partes ilusórias; para identificar o disfarce, outra criatura usa a Ação de Estudar e obtém sucesso em Inteligência (Investigação) contra a CD de magia. A descrição genérica anterior foi substituída por esses limites explícitos.
+
+### Desintegrar — *Disintegrate*
+
+**ID:** `55-desintegrar` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+A ficha corresponde ao 6º círculo, Transmutação; Feiticeiro e Mago; 1 ação; alcance de 60 pés (18 m); V/S/M (lodestone e poeira); duração instantânea. A ficha explicita que o alvo deve ser visível, que criaturas fazem salvaguarda de Destreza contra 10d6 + 40 de dano de força, e que, se esse dano reduzir a criatura a 0 PV, ela e seus itens não mágicos são desintegrados. Também registra a restauração somente por Ressurreição Verdadeira ou Desejo, a destruição automática de objetos não mágicos Grandes ou menores e criações de força, o limite de um Cubo de 3 m para objetos Enormes ou maiores e o aumento de +3d6 por nível do espaço acima do 6º.
+
+**Regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora contém verificações individuais para Semiplano, Disfarçar-se e Desintegrar; os testes de Detectar Pensamentos e Porta Dimensional protegem a rodada anterior.
+
+**Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 122–124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
