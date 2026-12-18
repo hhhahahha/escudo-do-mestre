@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **139** |
-| Fichas restantes para revisão integral | **200** |
+| Fichas revisadas individualmente | **140** |
+| Fichas restantes para revisão integral | **199** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **54** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **53** |
 
 ### Distribuição por círculo
 
@@ -180,7 +180,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Freedom of Movement | 4º círculo | Abjuração | Bardo, Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Freezing Sphere | 6º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-forma-gasosa` | Revisada |
-| Gate | 9º círculo | Conjuração | Clérigo, Feiticeiro, Bruxo, Mago | `55-portal`, `55-portao` | ID candidato mapeado; cotejo pendente |
+| Gate | 9º círculo | Conjuração | Clérigo, Feiticeiro, Bruxo, Mago | `55-portal`, `55-portao` | Revisada |
 | Geas | 5º círculo | Encantamento | Bardo, Clérigo, Druida, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Gentle Repose | 2º círculo | Necromancia | Clérigo, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Giant Insect | 4º círculo | Conjuração | Druida | Pendente de mapeamento | Pendente de mapeamento |
