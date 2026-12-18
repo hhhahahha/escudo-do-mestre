@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 180 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 159 sem ID local ligado; assim, 249 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística e Elementalismo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 180 títulos com ID candidato localizado (89 ainda sem cotejo editorial) e 159 sem ID local ligado; assim, 248 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo e Aprimorar Atributo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -649,3 +649,14 @@ A ficha já existia, mas seu efeito era resumido como utilidade genérica. O SRD
 **Testes de regressão:** `test_eldritch_blast_2024_targets_creature_or_object_and_scales_beams` e `test_elementalism_2024_includes_all_five_effects_and_area_limits`.
 
 **Fontes primárias:** [SRD 5.2.1 oficial, página impressa 126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126) e [página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+## Décima sexta rodada — Aprimorar Atributo (*Enhance Ability*)
+
+**ID:** `55-aprimorar-habilidade` · **Página impressa:** 127 · **Estado:** Revisada e corrigida.
+
+O registro já correspondia ao 2º círculo, Transmutação; Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro e Mago; ação, Toque, Concentração até 1 hora; escolha entre Força, Destreza, Inteligência, Sabedoria e Carisma; Vantagem em testes de atributo que usem a habilidade escolhida; e progressão de +1 criatura por nível de espaço acima do 2º, com escolha de atributo independente por alvo. O componente material havia sido restringido a pelo ou pena de uma Besta. O SRD diz somente “fur or a feather”; retiramos a qualificação não prevista. Nenhuma outra regra foi alterada.
+
+**Teste de regressão:** `test_enhance_ability_2024_matches_srd_components_targets_and_upcasting`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
