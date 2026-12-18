@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **79** |
-| Fichas restantes para revisão integral | **260** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **172** |
-| Títulos ainda sem ID local ligado na matriz | **167** |
+| Fichas revisadas individualmente | **87** |
+| Fichas restantes para revisão integral | **252** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **177** |
+| Títulos ainda sem ID local ligado na matriz | **162** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **93** |
 
 ### Distribuição por círculo
@@ -131,16 +131,16 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | `55-dissipar-bem-mal` | Revisada |
 | Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | `55-dissipar-magia` | Revisada |
 | Dissonant Whispers | 1º círculo | Encantamento | Bardo | `55-sussurros` | Revisada |
-| Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Divine Favor | 1º círculo | Transmutação | Paladino | Pendente de mapeamento | Pendente de mapeamento |
-| Divine Smite | 1º círculo | Evocação | Paladino | `55-golpe-divino` | ID candidato mapeado; cotejo pendente |
-| Divine Word | 7º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
-| Dominate Beast | 4º círculo | Encantamento | Druida, Patrulheiro, Feiticeiro | `55-dominar-besta` | ID candidato mapeado; cotejo pendente |
-| Dominate Monster | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | `55-divinacao` | Revisada |
+| Divine Favor | 1º círculo | Transmutação | Paladino | `55-favor-divino` | Revisada |
+| Divine Smite | 1º círculo | Evocação | Paladino | `55-golpe-divino` | Revisada |
+| Divine Word | 7º círculo | Evocação | Clérigo | `55-palavra-divina` | Revisada |
+| Dominate Beast | 4º círculo | Encantamento | Druida, Patrulheiro, Feiticeiro | `55-dominar-besta` | Revisada |
+| Dominate Monster | 8º círculo | Encantamento | Bardo, Feiticeiro, Bruxo, Mago | `55-dominar-monstro` | Revisada |
 | Dominate Person | 5º círculo | Encantamento | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | `55-sopro` | ID candidato mapeado; cotejo pendente |
-| Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | ID candidato mapeado; cotejo pendente |
+| Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | `55-sonho` | Revisada |
+| Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | Revisada |
 | Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
 | Eldritch Blast | Truque | Evocação | Bruxo | Pendente de mapeamento | Pendente de mapeamento |
 | Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
