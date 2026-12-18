@@ -2001,5 +2001,32 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("cadáver ou pilha de ossos diferente", spell)
 
 
+    def test_animate_objects_2024_matches_srd_targets_command_stat_block_and_upcast(self):
+        start = self.source.index('sp("55-animar-objetos"')
+        end = self.source.index('sp("55-animar-mortos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Animar Objetos",5,"Transmutação","1 ação","36 m","V, S","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("objetos não mágicos", spell)
+        self.assertIn("Médio ou menor conta como 1; Grande, 2; Enorme, 3", spell)
+        self.assertIn("não pode estar sendo vestido ou carregado", spell)
+        self.assertIn("não pode estar fixado a uma superfície", spell)
+        self.assertIn("não pode ser Colossal", spell)
+        self.assertNotIn("não pode ser usado", spell)
+        self.assertIn("Pancada: Médio ou menor 1d4 + 3", spell)
+        self.assertIn("Grande 2d6 + 3 + modificador de conjuração", spell)
+        self.assertIn("Enorme 2d12 + 3 + modificador de conjuração", spell)
+        self.assertIn("bônus igual ao seu modificador de ataque mágico, alcance 1,5 m", spell)
+        self.assertIn("Objeto Animado", spell)
+        self.assertIn("PV 10 (Médio ou menor), 20 (Grande) ou 40 (Enorme)", spell)
+        self.assertIn("Percepção às Cegas 9 m", spell)
+        self.assertIn("Bônus de Proficiência igual ao seu", spell)
+        self.assertIn("compartilham sua iniciativa", spell)
+        self.assertIn("ação bônus, comande mentalmente", spell)
+        self.assertIn("a até 150 m", spell)
+        self.assertIn("usam Esquivar", spell)
+        self.assertIn("retorna à forma de objeto e o dano excedente é transferido", spell)
+        self.assertIn("Pancada aumenta por nível acima do 5º: +1d4", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
