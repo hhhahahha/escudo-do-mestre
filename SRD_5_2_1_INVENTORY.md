@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **87** |
-| Fichas restantes para revisão integral | **252** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **177** |
-| Títulos ainda sem ID local ligado na matriz | **162** |
+| Fichas revisadas individualmente | **88** |
+| Fichas restantes para revisão integral | **251** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **178** |
+| Títulos ainda sem ID local ligado na matriz | **161** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **90** |
 
 ### Distribuição por círculo
@@ -141,7 +141,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dragon’s Breath | 2º círculo | Transmutação | Feiticeiro, Mago | `55-sopro` | ID candidato mapeado; cotejo pendente |
 | Dream | 5º círculo | Ilusão | Bardo, Bruxo, Mago | `55-sonho` | Revisada |
 | Druidcraft | Truque | Transmutação | Druida | `55-druidismo` | Revisada |
-| Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
+| Earthquake | 8º círculo | Transmutação | Clérigo, Druida, Feiticeiro | `55-terremoto` | Revisada |
 | Eldritch Blast | Truque | Evocação | Bruxo | Pendente de mapeamento | Pendente de mapeamento |
 | Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | ID candidato mapeado; cotejo pendente |
@@ -603,3 +603,14 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Proteção de regressão:** teste dedicado verifica as oito classes, a regra de CD para magias de 4º círculo ou superior e a regra de espaço superior.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+
+### Terremoto — *Earthquake*
+
+**ID:** `55-terremoto` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 127 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 8º círculo, Transmutação; Clérigo, Druida e Feiticeiro; 1 ação; 150 m; V, S, M (uma pedra fraturada); Concentração até 1 minuto. O tremor ocupa um círculo de 30 m de raio e transforma o solo em Terreno Difícil. Quando conjurada e ao final de cada turno do conjurador, criaturas no chão fazem salvaguarda de Destreza; em falha ficam Caídas e perdem a Concentração. No final do turno em que a magia é conjurada, abrem-se 1d6 fissuras em locais escolhidos pelo conjurador, fora de estruturas; cada uma tem profundidade de 1d10 × 3 m, largura de 3 m e atravessa a área de uma borda à outra. Criaturas no espaço fazem salvaguarda de Destreza ou caem; em sucesso acompanham a borda. Estruturas em contato com o solo sofrem 50 de dano contundente quando a magia é conjurada e ao final de cada turno do conjurador; ao chegar a 0 PV, desabam. Criaturas a até metade da altura da estrutura fazem salvaguarda de Destreza; em falha sofrem 12d6 de dano contundente, ficam Caídas e Soterradas, e precisam de uma ação e teste de Força (Atletismo) CD 20 para escapar; em sucesso sofrem metade do dano.
+
+**Resultado:** todos os campos e efeitos descritos coincidem com o SRD. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID existente e um teste de regressão protege área, salvaguardas, fissuras, dano estrutural e colapso.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
