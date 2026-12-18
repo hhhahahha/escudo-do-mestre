@@ -7849,7 +7849,7 @@ private fun nextSpellBatch7(edition: String): List<LibrarySpell> {
             "Você faz a luz solar se espalhar a partir de um ponto dentro do alcance ou de um objeto que não esteja sendo vestido ou carregado.",
             area="Esfera de 18 m de raio ou Emanação de 18 m a partir do objeto escolhido; Penumbra por mais 18 m.",
             rules="A área produz Luz Plena equivalente à luz solar. Ao conjurar sobre um objeto, a luz preenche a Emanação originada nele; cobrir o objeto com algo opaco, como uma tigela ou elmo, bloqueia a luz. Se a área se sobrepuser à Escuridão criada por magia de 3º círculo ou inferior, essa outra magia é dissipada."),
-        s("55-aprimorar-habilidade","Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (pelo ou pena de uma Besta)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago",
+        s("55-aprimorar-habilidade","Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (um pelo ou uma pena)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago",
             "Você toca uma criatura e escolhe Força, Destreza, Inteligência, Sabedoria ou Carisma. Durante a duração, o alvo tem Vantagem em testes de atributo que usem o atributo escolhido.",
             rules="Escolha Força, Destreza, Inteligência, Sabedoria ou Carisma. O alvo tem Vantagem em testes de atributo que usem o atributo escolhido durante a duração. Constituição não é uma opção para esta magia.",
             up="+1 criatura por nível do espaço acima do 2º; você pode escolher um atributo diferente para cada alvo."),
