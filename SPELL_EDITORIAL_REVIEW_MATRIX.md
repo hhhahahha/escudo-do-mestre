@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (53 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 199 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (52 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 198 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1361,3 +1361,19 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 134:
 - Agência: a criatura transportada não fica sob controle do conjurador, não se torna aliada nem é obrigada a cooperar; pode sair, atacar ou ajudar conforme decisão do Mestre.
 
 **Correção aplicada:** a descrição 2024 agora explicita que o destino deve ser uma localização precisa em um plano diferente. O registro de 2014 (`5e-portal`) foi preservado sem alteração, e um teste garante que a nova redação não seja aplicada à edição antiga.
+
+## Ficha revisada — SRD 5.2.1 (2024): Encontrar Montaria
+
+**ID:** `55-encontrar-montaria` · **Estado:** Revisada e completada · **Fonte:** SRD 5.2.1, pp. 130–131.
+
+O cotejo confirmou a ficha de 2º círculo, Conjuração, da lista do Paladino; conjuração de 1 ação, alcance de 9 m, componentes V/S e duração instantânea. A montaria aparece em um espaço desocupado dentro do alcance, é Grande, montável e tem tipo Celestial, Feérico ou Corruptor. Se o conjurador já tiver uma montaria desta magia, ela é substituída pela nova; ao conjurar novamente, também pode escolher a montaria que desapareceu ou uma diferente.
+
+**Bloco Montaria Sobrenatural:** alinhamento Neutro; CA 10 + nível do espaço; PV 5 + 10 por nível, com um Dado de Vida d10 por nível; deslocamento 18 m e voo 18 m a partir de espaço de 4º círculo. Atributos: For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1); salvaguardas For +4, Des +1, Con +2, Int -2, Sab +1 e Car -1; Percepção passiva 11; telepatia a 1,6 km somente com o conjurador; ND inexistente (0 XP) e Bônus de Proficiência igual ao do conjurador.
+
+**Características e ações:** a montaria compartilha a iniciativa e, se o conjurador ficar Incapacitado, age imediatamente após seu turno para protegê-lo. Vínculo Vital compartilha a cura recebida pelo conjurador por magia de 1º círculo ou superior quando a montaria está a até 1,5 m. Pancada Sobrenatural usa o bônus de ataque mágico e causa 1d8 + nível do espaço de dano Radiante, Psíquico ou Necrótico conforme o tipo. As três ações bônus próprias do tipo foram separadas e descritas: Toque Curativo (Celestial), Passo Feérico (Feérico) e Olhar Terrível (Corruptor), cada uma recuperada após Descanso Longo. O Passo Feérico agora especifica que a montaria e o cavaleiro surgem em espaço desocupado escolhido pelo conjurador, dentro de 18 m da montaria.
+
+**Correções aplicadas:** completados alinhamento, salvaguardas, ND/XP e Bônus de Proficiência; esclarecida a substituição de uma montaria ainda ativa; detalhadas as ações bônus específicas e a escolha do espaço desocupado no teleporte. Nenhuma ficha 2014 ou de suplemento foi alterada.
+
+**Regressão:** o teste `test_find_steed_2024_matches_full_otherworldly_steed_stat_block_and_actions` valida classificação, conjuração, substituição, atributos, salvaguardas, proficiência, telepatia, características e as três ações bônus.
+ 
+**Fonte primária:** [SRD 5.2.1 oficial, descrição de Encontrar Montaria e bloco Montaria Sobrenatural, páginas impressas 130–131](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=130).
