@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (51 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 197 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta e três fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (50 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 196 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1391,3 +1391,17 @@ O cotejo confirmou: 9º círculo, Adivinhação; Bardo, Druida, Bruxo e Mago; co
 **Regressão:** o teste `test_foresight_2024_uses_d20_tests_and_keeps_2014_rules_separate` confere os dois IDs modernos, as respectivas atribuições de identidade e a permanência da redação 2014 isolada.
 
 **Fonte primária:** [SRD 5.2.1 oficial, Foresight, página impressa 134](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=133).
+
+## Ficha revisada — SRD 5.2.1 (2024): Proteger Fortaleza
+
+**ID:** `55-guardioes-protecao` · **Estado:** Revisada e completada · **Fonte:** SRD 5.2.1, pp. 137–138.
+
+O cotejo confirmou: 6º círculo, Abjuração; Bardo e Mago; conjuração de 1 hora; alcance Toque; componentes V, S, M (bastão de prata no valor mínimo de 10 PO); duração de 24 horas. A proteção cobre até 232 m² de piso e 6 m de altura, configurada como um quadrado de 15,2 m de lado, 100 quadrados contíguos de 1,5 m ou 25 quadrados contíguos de 3 m. Ao conjurar, o usuário escolhe indivíduos não afetados e pode definir uma senha dita em voz alta a até 1,5 m da área protegida.
+
+**Quatro grupos de efeitos:** corredores com névoa Pesadamente Obscurecida e 50% de chance de confundir a direção em interseções; portas trancadas como por Tranca Arcana, com até dez ocultadas por ilusão; escadas preenchidas por teias que se regeneram em 10 minutos; e um efeito mágico adicional escolhido entre Luzes Dançantes, Boca Mágica, Nuvem Fétida, Lufada de Vento ou Sugestão, preservando as quantidades, locais e condições de cada opção.
+
+**Correções aplicadas:** detalhados os formatos possíveis da área, a distância e forma de ativação da senha, a confusão direcional, a tranca das portas, a regeneração das teias e as condições de cada efeito adicional. Também foi explicitado que Dissipar Magia não encerra a magia principal: apenas os quatro grupos de efeitos podem ser dissipados; quando todos forem dissipados, a magia termina. A conjuração diária durante 365 dias na mesma área mantém a magia até a dissipação de todos os efeitos.
+
+**Regressão:** o teste `test_guards_and_wards_2024_matches_layout_password_four_effects_and_dispel_rules` protege os parâmetros de conjuração, as dimensões e configurações da área, a senha, os quatro efeitos e a regra de dissipação.
+
+**Fonte primária:** [SRD 5.2.1 oficial, Guards and Wards, páginas impressas 137–138](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137).
