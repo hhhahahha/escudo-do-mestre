@@ -89,6 +89,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("dura até ser dissipada", spell)
         self.assertNotIn("Desvantagem em testes de resistência para manter Concentração", spell)
 
+    def test_shining_smite_2024_matches_srd_duration_light_and_upcast(self):
+        start = self.source.index('s("55-golpe-brilhante"')
+        end = self.source.index('s("55-alterar-se"', start)
+        spell = self.source[start:end]
+
+        self.assertIn('"Golpe Brilhante",2,"Transmutação"', spell)
+        self.assertIn('"1 ação bônus, imediatamente após acertar um alvo com arma corpo a corpo ou Ataque Desarmado"', spell)
+        self.assertIn('"Pessoal","V","Concentração, até 1 minuto","Paladino"', spell)
+        self.assertIn("2d6 de dano radiante adicional", spell)
+        self.assertIn("+1d6 por nível do espaço acima do 2º", spell)
+        self.assertIn("Luz Plena em raio de 1,5 m", spell)
+        self.assertIn("ataques contra ele têm Vantagem", spell)
+        self.assertIn("não pode se beneficiar da condição Invisível", spell)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -98,14 +112,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 101)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 102)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            82,
+            81,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 156)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **238** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **237** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
