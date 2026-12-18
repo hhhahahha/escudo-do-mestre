@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **130** |
-| Fichas restantes para revisão integral | **209** |
+| Fichas revisadas individualmente | **131** |
+| Fichas restantes para revisão integral | **208** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **63** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **62** |
 
 ### Distribuição por círculo
 
@@ -203,7 +203,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Heal | 6º círculo | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Healing Word | 1º círculo | Abjuração | Bardo, Clérigo, Druida | `55-palavra-curativa` | Revisada |
 | Heat Metal | 2º círculo | Transmutação | Bardo, Druida | `55-aquecer-metal` | ID candidato mapeado; cotejo pendente |
-| Hellish Rebuke | 1º círculo | Evocação | Bruxo | `55-retaliacao-infernal` | ID candidato mapeado; cotejo pendente |
+| Hellish Rebuke | 1º círculo | Evocação | Bruxo | `55-retaliacao-infernal` | Revisada |
 | Heroes’ Feast | 6º círculo | Conjuração | Bardo, Clérigo, Druida | `55-banquete-herois` | ID candidato mapeado; cotejo pendente |
 | Heroism | 1º círculo | Encantamento | Bardo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Hex | 1º círculo | Encantamento | Bruxo | `55-hex` | ID candidato mapeado; cotejo pendente |
