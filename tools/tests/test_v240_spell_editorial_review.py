@@ -327,8 +327,8 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
 
     def test_speak_with_animals_2024_influence_and_2014_favor_remain_separate(self):
         start = self.source.index('s("55-falar-animais"')
-        end = self.source.find('\\n        s("', start + 1)
-        branch_end = self.source.find('\\n    ) else listOf(', start)
+        end = self.source.find('\n        s("', start + 1)
+        branch_end = self.source.find('\n    ) else listOf(', start)
         if end == -1 or (branch_end != -1 and branch_end < end):
             end = branch_end
         self.assertGreater(end, start)
@@ -343,8 +343,8 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("pequeno favor", modern)
 
         start = self.source.index('s("5e-falar-com-animais"')
-        end = self.source.find('\\n        s("', start + 1)
-        branch_end = self.source.find('\\n    )\\n}', start)
+        end = self.source.find('\n        s("', start + 1)
+        branch_end = self.source.find('\n    )\n}', start)
         if end == -1 or (branch_end != -1 and branch_end < end):
             end = branch_end
         self.assertGreater(end, start)
@@ -362,7 +362,12 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
 
     def test_speak_with_dead_2024_and_2014_preserve_corpse_limits_and_hostility_wording(self):
         start = self.source.index('s("55-falar-mortos"')
-        modern = self.source[start:start + 1300]
+        end = self.source.find('        s("', start + 1)
+        branch_end = self.source.find('    ) else listOf(', start)
+        if end == -1 or (branch_end != -1 and branch_end < end):
+            end = branch_end
+        self.assertGreater(end, start)
+        modern = self.source[start:end]
         self.assertIn('"Falar com os Mortos",3,"Necromancia","1 ação","3 m","V, S, M (incenso aceso)","10 minutos","Bardo, Clérigo, Mago"', modern)
         self.assertIn("precisa ter boca", modern)
         self.assertIn("era Morto-Vivo quando morreu", modern)
@@ -375,7 +380,13 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("não pode especular sobre eventos futuros", modern)
 
         start = self.source.index('s("5e-falar-mortos"')
-        legacy = self.source[start:start + 1400]
+        end = self.source.find('        s("', start + 1)
+        branch_end = self.source.find('    )
+}', start)
+        if end == -1 or (branch_end != -1 and branch_end < end):
+            end = branch_end
+        self.assertGreater(end, start)
+        legacy = self.source[start:end]
         self.assertIn('"Falar com os Mortos",3,"Necromancia","1 ação","3 m","V, S, M (incenso aceso)","10 minutos","Bardo, Clérigo, Mago"', legacy)
         self.assertIn("precisa ainda ter boca", legacy)
         self.assertIn("não pode ser Morto-Vivo", legacy)
@@ -389,6 +400,39 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-falar-mortos" to ("Speak with Dead" to "Falar com os Mortos")', self.source)
         self.assertIn('"55-falar-mortos" to ("Speak with Dead" to "Falar com os Mortos")', self.source)
 
+    def test_speak_with_plants_2024_and_2014_keep_plant_effects_separate(self):
+        start = self.source.index('s("55-falar-plantas"')
+        end = self.source.index('s("55-imagem-maior"', start)
+        modern = self.source[start:end]
+        self.assertIn('"Falar com Plantas",3,"Transmutação","1 ação","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro"', modern)
+        self.assertIn("Emanação imóvel de 9 m", modern)
+        self.assertIn("eventos ocorridos na área da magia no último dia", modern)
+        self.assertIn("criaturas que passaram por ali, o clima e outras circunstâncias", modern)
+        self.assertIn("Terreno Difícil causado pelo crescimento de plantas", modern)
+        self.assertIn("terreno normal onde haja plantas em Terreno Difícil", modern)
+        self.assertIn("não podem arrancar suas raízes e se deslocar", modern)
+        self.assertIn("galhos, gavinhas e caules para você", modern)
+        self.assertIn("se comunicar com ela como se compartilhassem um idioma comum", modern)
+        self.assertNotIn("A critério do Mestre", modern)
+        self.assertNotIn("Emaranhar", modern)
+        self.assertNotIn("capacidade mágica de influenciá-la", modern)
+
+        start = self.source.index('s("5e-falar-plantas"')
+        end = self.source.index('s("5e-imagem-maior"', start)
+        legacy = self.source[start:end]
+        self.assertIn('"Falar com Plantas",3,"Transmutação","1 ação","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro"', legacy)
+        self.assertIn("Raio de 9 m centrado em você", legacy)
+        self.assertIn("eventos ocorridos na área no último dia", legacy)
+        self.assertIn("A critério do Mestre", legacy)
+        self.assertIn("realizar outras tarefas em seu benefício", legacy)
+        self.assertIn("mover livremente galhos, gavinhas e caules", legacy)
+        self.assertIn("não recebe capacidade mágica de influenciá-la", legacy)
+        self.assertIn("plantas criadas por Emaranhar libertem uma criatura Contida", legacy)
+        self.assertNotIn("Emanação imóvel", legacy)
+
+        self.assertIn('"5e-falar-plantas" to ("Speak with Plants" to "Falar com Plantas")', self.source)
+        self.assertIn('"55-falar-plantas" to ("Speak with Plants" to "Falar com Plantas")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -398,14 +442,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 113)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 114)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             78,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 148)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **226** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 147)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **225** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
