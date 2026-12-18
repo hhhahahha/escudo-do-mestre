@@ -1981,5 +1981,25 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-bolha-acida" to ("Acid Splash" to "Bolha Ácida")', self.source)
         self.assertIn('"55-respingos-acidos" to ("Acid Splash" to "Bolha Ácida")', self.source)
 
+    def test_animate_dead_2024_matches_srd_control_duration_reassertion_and_upcast(self):
+        start = self.source.index('sp("55-animar-mortos"')
+        end = self.source.index('sp("55-encontrar-montaria"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Animar Mortos",3,"Necromancia","1 minuto","3 m"', spell)
+        self.assertIn('"V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso)"', spell)
+        self.assertIn('"Instantânea"', spell)
+        self.assertIn("Humanoide Médio ou Pequeno", spell)
+        self.assertIn("Esqueleto", spell)
+        self.assertIn("Zumbi", spell)
+        self.assertIn("ação bônus para comandar mentalmente", spell)
+        self.assertIn("a até 18 m", spell)
+        self.assertIn("a mesma ordem", spell)
+        self.assertIn("usa Esquivar", spell)
+        self.assertIn("obedece por 24 horas", spell)
+        self.assertIn("reafirma o controle de até quatro criaturas", spell)
+        self.assertIn("duas criaturas mortas-vivas adicionais por nível do espaço acima do 3º", spell)
+        self.assertIn("cadáver ou pilha de ossos diferente", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
