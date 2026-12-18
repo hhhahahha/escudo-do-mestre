@@ -381,8 +381,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
 
         start = self.source.index('s("5e-falar-mortos"')
         end = self.source.find('        s("', start + 1)
-        branch_end = self.source.find('    )
-}', start)
+        branch_end = self.source.find('    )\n}', start)
         if end == -1 or (branch_end != -1 and branch_end < end):
             end = branch_end
         self.assertGreater(end, start)
