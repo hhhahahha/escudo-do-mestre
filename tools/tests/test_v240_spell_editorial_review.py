@@ -1071,5 +1071,22 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Brincadeira com Fogo", spell)
         self.assertIn("fogueira", spell)
 
+    def test_earthquake_2024_matches_srd_fissures_structures_and_collapse(self):
+        start = self.source.index('sp("55-terremoto"')
+        end = self.source.index('sp("55-explosao-solar"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Terremoto",8,"Transmutação","1 ação","150 m","V, S, M (uma pedra fraturada)","Concentração, até 1 minuto","Clérigo, Druida, Feiticeiro"', spell)
+        self.assertIn('area="Círculo de 30 m de raio; o solo torna-se Terreno Difícil."', spell)
+        self.assertIn("cada criatura no chão na área faz o teste", spell)
+        self.assertIn("1d6 fissuras", spell)
+        self.assertIn("não podem ficar sob estruturas", spell)
+        self.assertIn("profundidade de 1d10 × 3 m, largura de 3 m", spell)
+        self.assertIn("acompanha a borda enquanto ela se abre", spell)
+        self.assertIn("sofrem 50 de dano contundente", spell)
+        self.assertIn("12d6 contundente", spell)
+        self.assertIn("Soterradas", spell)
+        self.assertIn("Força (Atletismo) CD 20", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
