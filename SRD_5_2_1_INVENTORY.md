@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **93** |
-| Fichas restantes para revisão integral | **246** |
+| Fichas revisadas individualmente | **94** |
+| Fichas restantes para revisão integral | **245** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **181** |
 | Títulos ainda sem ID local ligado na matriz | **158** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **88** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **87** |
 
 ### Distribuição por círculo
 
@@ -147,7 +147,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | Revisada |
 | Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | Revisada |
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | `55-golpe-constritor` | Revisada |
-| Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | ID candidato mapeado; cotejo pendente |
+| Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | Revisada |
 | Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
 | Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | ID candidato mapeado; cotejo pendente |
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | ID candidato mapeado; cotejo pendente |
@@ -672,5 +672,18 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** a ficha já estava no catálogo como `55-golpe-constritor`; o inventário não a havia mapeado. Os campos e efeitos conferem com a fonte. Nenhuma alteração em `SpellLibrary.kt`.
 
 **Teste de regressão existente:** `test_ensnaring_strike_2024_exists_and_matches_ranger_restrain_damage_escape`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+
+
+### Emaranhar — *Entangle*
+
+**ID:** `55-emaranhar` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 128 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 1º círculo, Conjuração; Druida e Patrulheiro; 1 ação; 90 pés (27 m); V, S; Concentração até 1 minuto. Plantas agarradoras brotam do solo em um quadrado de 20 pés (6 m), transformando o terreno da área em Terreno Difícil durante a duração; desaparecem quando a magia termina. Cada criatura (exceto o conjurador) que esteja na área quando a magia é conjurada faz salvaguarda de Força; em falha, fica Contida até a magia terminar. Uma criatura Contida pode usar uma ação para fazer Força (Atletismo) contra a CD de magia; em sucesso, livra-se das plantas e deixa de estar Contida.
+
+**Resultado:** a ficha já correspondia ao SRD. Nenhuma alteração em `SpellLibrary.kt`; o ID foi marcado como revisado e o teste existente foi reforçado para proteger o desaparecimento das plantas ao fim da magia.
+
+**Teste de regressão:** `test_entangle_2024_uses_restrained_condition_and_athletics_escape`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
