@@ -1124,5 +1124,18 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("a forma dura 1 hora", spell)
 
 
+    def test_enhance_ability_2024_matches_srd_components_targets_and_upcasting(self):
+        start = self.source.index('s("55-aprimorar-habilidade"')
+        end = self.source.index('s("55-ampliar-reduzir"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Aprimorar Atributo",2,"Transmutação","1 ação","Toque","V, S, M (um pelo ou uma pena)","Concentração, até 1 hora","Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago"', spell)
+        self.assertIn("Você toca uma criatura e escolhe Força, Destreza, Inteligência, Sabedoria ou Carisma", spell)
+        self.assertIn("Vantagem em testes de atributo que usem o atributo escolhido", spell)
+        self.assertIn("+1 criatura por nível do espaço acima do 2º", spell)
+        self.assertIn("um atributo diferente para cada alvo", spell)
+        self.assertNotIn("de uma Besta", spell)
+        self.assertNotIn("Constituição é uma opção", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
