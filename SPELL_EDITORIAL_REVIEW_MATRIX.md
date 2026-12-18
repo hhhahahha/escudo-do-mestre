@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e catorze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (78 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 225 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e quinze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (77 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 224 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -918,3 +918,26 @@ As duas versões são magias de 3º círculo, Necromancia; Bardo, Clérigo e Mag
 **Teste:** `test_speak_with_plants_2024_and_2014_keep_plant_effects_separate`.
 
 **Fontes primárias:** [Basic Rules 2024, Speak with Plants](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithPlants); [Basic Rules 2014, Speak with Plants](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithPlants).
+
+
+## Ficha revisada — Acid Splash: diferenças entre 2014 e 2024
+
+**SRD 5.2.1 (2024):** IDs `55-bolha-acida` e `55-respingos-acidos` · **Estado:** Revisada.
+
+- Identidade: truque de Evocação; Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S; duração instantânea.
+- Área e alvos: esfera de 1,5 m de raio centrada em um ponto dentro do alcance; todas as criaturas na esfera fazem o teste de resistência de Destreza.
+- Efeito: cada criatura que falhar sofre 1d6 de dano ácido; sucesso evita o dano.
+- Progressão: 2d6 no nível de personagem 5, 3d6 no 11 e 4d6 no 17.
+- Os dois IDs 2024 permanecem preservados e apontam para a mesma magia; as descrições foram ajustadas para explicitar a esfera, a salvaguarda e o dano, sem fundir ou apagar registros.
+
+**SRD 5.1 (2014):** ID `5e-respingos-acidos` — Borrifo Ácido · **Conferência específica:** comparado separadamente; esta verificação não altera a contagem de revisão do SRD 5.2.1.
+
+- Identidade: truque de Conjuração; Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S; duração instantânea.
+- Alvos: uma criatura visível, ou duas criaturas visíveis a até 1,5 m uma da outra.
+- Efeito: cada alvo escolhido faz seu próprio teste de resistência de Destreza; em falha, sofre 1d6 de dano ácido.
+- Progressão: 2d6 no nível 5, 3d6 no 11 e 4d6 no 17.
+- O registro 2014 foi preservado sem importar a esfera de área da versão 2024.
+
+A comparação confirma que os dois textos precisam permanecer distintos: em 2014 a magia seleciona uma ou duas criaturas; em 2024 ela afeta todas as criaturas na esfera. Os metadados de cada edição, especialmente escola de magia, permanecem separados.
