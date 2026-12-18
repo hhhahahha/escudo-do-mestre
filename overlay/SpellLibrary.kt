@@ -1237,6 +1237,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos"),
     "5e-toque-chocante" to ("Shocking Grasp" to "Toque Chocante"),
     "55-toque-chocante" to ("Shocking Grasp" to "Toque Chocante"),
+    "5e-silencio" to ("Silence" to "Silêncio"),
+    "55-silencio" to ("Silence" to "Silêncio"),
     "55-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
     "55-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
     "55-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
