@@ -1203,9 +1203,11 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = self.source[start:end]
         self.assertIn('"Cativar",2,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 minuto","Bardo, Bruxo"', spell)
         self.assertIn('englishName = "Enthrall"', spell)
+        self.assertIn("Criaturas escolhidas que você possa ver a até 18 m", spell)
+        self.assertIn("Sabedoria; sucesso: a criatura não sofre o efeito", spell)
         self.assertIn("Criaturas com as quais você ou seus aliados estejam lutando são automaticamente bem-sucedidas", spell)
-        self.assertIn("–10 em testes de Sabedoria (Percepção)", spell)
-        self.assertIn("Percepção Passiva", spell)
+        self.assertIn("Em falha, o alvo sofre uma penalidade de –10 em testes de Sabedoria (Percepção)", spell)
+        self.assertIn("Percepção Passiva pela duração", spell)
 
     def test_etherealness_2024_matches_border_plane_movement_and_shunting(self):
         start = self.source.index('s("55-eterealidade"')
