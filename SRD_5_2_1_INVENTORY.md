@@ -10,8 +10,8 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **112** |
-| Fichas restantes para revisão integral | **227** |
+| Fichas revisadas individualmente | **113** |
+| Fichas restantes para revisão integral | **226** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |
 | Títulos ainda sem ID local ligado na matriz | **148** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **78** |
@@ -329,7 +329,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Sorcerous Burst | Truque | Evocação | Feiticeiro | `55-explosao-feiticeira` | Revisada |
 | Spare the Dying | Truque | Necromancia | Clérigo, Druida | `55-poupar-moribundos` | Revisada |
 | Speak with Animals | 1º círculo | Adivinhação | Bardo, Druida, Patrulheiro, Bruxo | `55-falar-animais` | Revisada |
-| Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-falar-mortos` | ID candidato mapeado; cotejo pendente |
+| Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-falar-mortos` | Revisada |
 | Speak with Plants | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Spider Climb | 2º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Spike Growth | 2º círculo | Transmutação | Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
