@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **97** |
-| Fichas restantes para revisão integral | **242** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **182** |
-| Títulos ainda sem ID local ligado na matriz | **157** |
+| Fichas revisadas individualmente | **98** |
+| Fichas restantes para revisão integral | **241** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |
+| Títulos ainda sem ID local ligado na matriz | **156** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **85** |
 
 ### Distribuição por círculo
@@ -151,7 +151,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | `55-cativar` | Revisada |
 | Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | Revisada |
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | Revisada |
-| Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | ID candidato mapeado; cotejo pendente |
+| Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | Revisada |
 | Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | ID candidato mapeado; cotejo pendente |
 | Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -719,5 +719,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** a ficha já preserva a regra de 2024, que inclui a Disparada imediata ao conjurar. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi atualizado e o teste existente protege os dois momentos de uso.
 
 **Teste de regressão:** `test_expeditious_retreat_2024_takes_dash_when_cast_and_bonus_action_later`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
+### Olhar Voraz — *Eyebite*
+
+**ID:** `55-olhar-maligno` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 129 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 6º círculo, Necromancia; Bardo, Feiticeiro, Bruxo e Mago; 1 ação; Pessoal; V, S; Concentração até 1 minuto. Uma criatura visível a até 60 pés (18 m) faz salvaguarda de Sabedoria; em falha, escolhe-se Sono (Inconsciente até sofrer dano ou outra criatura usar uma ação para despertá-la), Pânico (Amedrontado; deve usar Disparada e se afastar pelo caminho mais seguro/curto, terminando o efeito ao concluir turno a pelo menos 60 pés e sem poder ver o conjurador) ou Náusea (Envenenado). Em turnos posteriores, o conjurador pode usar Ação Mágica para afetar outra criatura; não pode voltar a escolher uma criatura que tenha obtido sucesso na salvaguarda contra essa conjuração.
+
+**Resultado:** a ficha existente corresponde aos três efeitos e às regras de repetição/seleção. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID já existente.
+
+**Teste de regressão:** `test_eyebite_2024_matches_three_effects_and_repeat_magic_action`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
