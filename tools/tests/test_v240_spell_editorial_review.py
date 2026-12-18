@@ -140,6 +140,28 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-silencio" to ("Silence" to "Silêncio")', self.source)
         self.assertIn('"55-silencio" to ("Silence" to "Silêncio")', self.source)
 
+    def test_silent_image_2024_uses_magic_action_and_study_action_separately_from_2014(self):
+        start = self.source.index('s("55-imagem-silenciosa"')
+        end = self.source.index('s("55-servo-invisivel"', start)
+        modern = self.source[start:end]
+
+        self.assertIn('"Imagem Silenciosa",1,"Ilusão","1 ação","18 m","V, S, M (um pouco de lã)","Concentração, até 10 minutos","Bardo, Feiticeiro, Mago"', modern)
+        self.assertIn("Cubo de até 4,5 m de lado", modern)
+        self.assertIn("Com uma Ação Mágica", modern)
+        self.assertIn("ação Estudar", modern)
+        self.assertIn("teste de Inteligência (Investigação)", modern)
+        self.assertIn("contra sua CD de magia", modern)
+        self.assertIn("objetos e criaturas podem atravessá-la", modern)
+        self.assertNotIn("Com uma ação,", modern)
+        self.assertNotIn("usar uma ação e um teste de Investigação", modern)
+
+        start = self.source.index('s("5e-imagem-silenciosa"')
+        end = self.source.index('s("5e-sono"', start)
+        legacy = self.source[start:end]
+        self.assertIn("A imagem não produz som, cheiro ou temperatura", legacy)
+        self.assertIn('"5e-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa")', self.source)
+        self.assertIn('"55-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -149,14 +171,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 104)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 105)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             81,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 154)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **185** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **235** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 153)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **186** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **234** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
