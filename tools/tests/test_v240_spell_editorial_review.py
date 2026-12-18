@@ -1244,5 +1244,22 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Ação Mágica para afetar outra criatura", spell)
         self.assertIn("obtido sucesso na salvaguarda contra esta conjuração", spell)
 
+    def test_enlarge_reduce_2024_matches_srd_size_saves_and_equipment_rules(self):
+        start = self.source.index('s("55-ampliar-reduzir"')
+        end = self.source.index('s("55-detectar-armadilhas"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Aumentar/Reduzir",2,"Transmutação","1 ação","9 m","V, S, M (uma pitada de ferro em pó)","Concentração, até 1 minuto","Bardo, Druida, Feiticeiro, Mago"', spell)
+        self.assertIn("uma criatura ou objeto que possa ver dentro do alcance", spell)
+        self.assertIn("não pode estar sendo vestido nem carregado", spell)
+        self.assertIn("criatura involuntária pode fazer a salvaguarda", spell)
+        self.assertIn("Tudo o que uma criatura afetada estiver vestindo ou carregando muda de tamanho junto com ela", spell)
+        self.assertIn("Qualquer item que ela solte volta imediatamente ao tamanho normal", spell)
+        self.assertIn("armas arremessadas e munições voltam ao tamanho normal logo após acertarem ou errarem", spell)
+        self.assertIn("Vantagem em testes de Força e salvaguardas de Força", spell)
+        self.assertIn("Desvantagem em testes de Força e salvaguardas de Força", spell)
+        self.assertIn("causam 1d4 de dano adicional ao acertar", spell)
+        self.assertIn("causam 1d4 de dano a menos ao acertar (mínimo 1)", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
