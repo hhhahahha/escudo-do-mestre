@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **77** |
-| Fichas restantes para revisão integral | **262** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **170** |
-| Títulos ainda sem ID local ligado na matriz | **169** |
+| Fichas revisadas individualmente | **78** |
+| Fichas restantes para revisão integral | **261** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **171** |
+| Títulos ainda sem ID local ligado na matriz | **168** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **93** |
 
 ### Distribuição por círculo
@@ -128,7 +128,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | Revisada |
 | Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | Revisada |
 | Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | `55-desintegrar` | Revisada |
-| Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
+| Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | `55-dissipar-bem-mal` | Revisada |
 | Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dissonant Whispers | 1º círculo | Encantamento | Bardo | `55-sussurros` | Revisada |
 | Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
@@ -577,3 +577,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Proteção de regressão:** teste dedicado preserva distância, classes, criatura voluntária, limites de posição e dano/falha por destino ocupado.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+### Dissipar o Bem e o Mal — *Dispel Evil and Good*
+
+**ID:** `55-dissipar-bem-mal` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 5º círculo, Abjuração; Clérigo e Paladino; 1 ação; Pessoal; V, S, M (prata e ferro em pó); Concentração até 1 minuto. Durante a duração, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos têm Desvantagem nas jogadas de ataque contra o conjurador. A magia pode ser encerrada por duas funções: Break Enchantment toca e liberta uma criatura Possuída ou com Enfeitiçado/Amedrontado causado por um ou mais tipos listados; Dismissal escolhe uma criatura visível desses tipos a até 1,5 m, que faz salvaguarda de Carisma. Em falha, ela retorna ao plano natal se ainda não estiver nele; Mortos-Vivos fora do plano natal vão ao Shadowfell e Fadas ao Feywild.
+
+**Divergência corrigida:** a ficha anterior dizia apenas que o alvo retornava ao plano natal, omitindo as destinações específicas para Mortos-Vivos e Fadas quando não estão em seus planos natais. A salvaguarda de Carisma também foi registrada no campo próprio.
+
+**Proteção de regressão:** teste dedicado protege classes, componentes, duração, lista de tipos, as duas funções de término, a salvaguarda e as destinações do Shadowfell/Feywild.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
