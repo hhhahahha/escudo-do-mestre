@@ -1324,4 +1324,4 @@ Conferência com a descrição oficial do SRD 5.2.1, pp. 134–135:
 - Encerramento: a magia termina para o alvo se ele chegar a 0 PV ou usar uma Ação Mágica para encerrá-la.
 - Espaços superiores: uma criatura adicional por nível do espaço acima do 3º.
 
-**Resultado da auditoria:** metadados e efeitos estavam de acordo com o SRD 5.2.1. Nenhuma alteração mecânica foi necessária; teste de regressão adicionado para alvo voluntário, deslocamento, resistências, imunidade, limites ambientais, objetos, encerramento e escalonamento.
+**Correção aplicada:** a ficha agora distingue tudo o que a criatura veste do que carrega ou segura. A restrição de largar, usar ou interagir aplica-se aos objetos carregados/segurados, como no SRD; a descrição também foi ajustada para “nuvem de névoa”. Teste de regressão atualizado para impedir que a restrição seja estendida indevidamente aos itens vestidos.
