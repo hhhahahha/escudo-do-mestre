@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **129** |
-| Fichas restantes para revisão integral | **210** |
+| Fichas revisadas individualmente | **130** |
+| Fichas restantes para revisão integral | **209** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **64** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **63** |
 
 ### Distribuição por círculo
 
@@ -201,7 +201,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Harm | 6º círculo | Necromancia | Clérigo | `55-ferir` | ID candidato mapeado; cotejo pendente |
 | Haste | 3º círculo | Transmutação | Feiticeiro, Mago | `55-aceleracao` | ID candidato mapeado; cotejo pendente |
 | Heal | 6º círculo | Abjuração | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Healing Word | 1º círculo | Abjuração | Bardo, Clérigo, Druida | `55-palavra-curativa` | ID candidato mapeado; cotejo pendente |
+| Healing Word | 1º círculo | Abjuração | Bardo, Clérigo, Druida | `55-palavra-curativa` | Revisada |
 | Heat Metal | 2º círculo | Transmutação | Bardo, Druida | `55-aquecer-metal` | ID candidato mapeado; cotejo pendente |
 | Hellish Rebuke | 1º círculo | Evocação | Bruxo | `55-retaliacao-infernal` | ID candidato mapeado; cotejo pendente |
 | Heroes’ Feast | 6º círculo | Conjuração | Bardo, Clérigo, Druida | `55-banquete-herois` | ID candidato mapeado; cotejo pendente |
