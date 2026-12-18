@@ -2252,5 +2252,22 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("+6 m de raio por nível acima do 1º", spell)
 
 
+    def test_grease_2024_triggers_saves_when_created_entered_or_turn_ends(self):
+        start = self.source.index('s("55-gordura"')
+        end = self.source.index('s("55-raio-guia"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Graxa",1,"Conjuração","1 ação","18 m"', spell)
+        self.assertIn('"V, S, M (pele de porco ou manteiga)","1 minuto"', spell)
+        self.assertIn('"Feiticeiro, Mago"', spell)
+        self.assertIn("graxa não inflamável", spell)
+        self.assertIn("Quadrado de 3 m", spell)
+        self.assertIn("Terreno Difícil", spell)
+        self.assertIn("quando a graxa surge", spell)
+        self.assertIn("cada criatura que esteja na área", spell)
+        self.assertIn("Uma criatura que entrar na área ou terminar o turno nela", spell)
+        self.assertIn("teste de Destreza ou fica Caída", spell)
+        self.assertNotIn("começar o turno", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
