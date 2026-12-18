@@ -1267,5 +1267,288 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("causam 1d4 de dano a menos ao acertar (mínimo 1)", spell)
 
 
+    def test_fabricate_2024_matches_material_size_skill_and_quality_limits(self):
+        start = self.source.index('id = "55-fabricar"')
+        end = self.source.index('id = "55-bola-fogo"', start)
+        spell = self.source[start:end]
+        self.assertIn('name = "Fabricar"', spell)
+        self.assertIn('englishName = "Fabricate"', spell)
+        self.assertIn('level = 4', spell)
+        self.assertIn('school = "Transmutação"', spell)
+        self.assertIn('classes = "Mago"', spell)
+        self.assertIn('castingTime = "10 minutos"', spell)
+        self.assertIn('range = "36 m"', spell)
+        self.assertIn("objeto Grande ou menor", spell)
+        self.assertIn("oito Cubos de 1,5 m conectados", spell)
+        self.assertIn("objeto não pode ser maior que Médio", spell)
+        self.assertIn("Criaturas e itens mágicos não podem ser criados", spell)
+        self.assertIn("proficiente com as Ferramentas de Artesão", spell)
+
+    def test_fireball_2024_matches_8d6_area_save_and_scaling(self):
+        start = self.source.index('id = "55-bola-fogo"')
+        end = self.source.index('id = "55-tempestade-fogo"', start)
+        spell = self.source[start:end]
+        self.assertIn('englishName = "Fireball"', spell)
+        self.assertIn('level = 3', spell)
+        self.assertIn('classes = "Feiticeiro, Mago"', spell)
+        self.assertIn('range = "45 m"', spell)
+        self.assertIn('components = "V, S, M (uma bola de guano de morcego e enxofre)"', spell)
+        self.assertIn('areaOfEffect = "Esfera de 6 m de raio."', spell)
+        self.assertIn('damageOrHealing = "8d6 de dano de fogo."', spell)
+        self.assertIn("Destreza; falha: dano total. Sucesso: metade do dano.", spell)
+        self.assertIn("A explosão contorna esquinas", spell)
+        self.assertIn("+1d6 de dano por nível do espaço acima do 3º", spell)
+
+    def test_fire_storm_2024_matches_ten_contiguous_cubes_and_7d10(self):
+        start = self.source.index('id = "55-tempestade-fogo"')
+        end = self.source.index('id = "55-voar"', start)
+        spell = self.source[start:end]
+        self.assertIn('englishName = "Fire Storm"', spell)
+        self.assertIn('level = 7', spell)
+        self.assertIn('classes = "Clérigo, Druida, Feiticeiro"', spell)
+        self.assertIn('range = "45 m"', spell)
+        self.assertIn("Até dez Cubos de 3 m de lado", spell)
+        self.assertIn("cada um contíguo a pelo menos outro", spell)
+        self.assertIn('damageOrHealing = "7d10 de dano de fogo."', spell)
+        self.assertIn("Destreza; falha: dano total. Sucesso: metade do dano.", spell)
+        self.assertIn("Objetos inflamáveis", spell)
+
+    def test_fly_2024_matches_touch_willing_target_hover_and_upcast(self):
+        start = self.source.index('id = "55-voar"')
+        end = self.source.index("private fun baseSpellCatalog", start)
+        spell = self.source[start:end]
+        self.assertIn('englishName = "Fly"', spell)
+        self.assertIn('level = 3', spell)
+        self.assertIn('classes = "Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn('range = "Toque"', spell)
+        self.assertIn('duration = "Concentração, até 10 minutos"', spell)
+        self.assertIn("criatura voluntária", spell)
+        self.assertIn("Deslocamento de Voo de 18 m e pode pairar", spell)
+        self.assertIn("o alvo cai se ainda estiver no ar", spell)
+        self.assertIn("uma criatura adicional como alvo por nível do espaço acima do 3º", spell)
+
+    def test_faerie_fire_2024_outlines_objects_and_creatures_and_grants_attack_advantage(self):
+        start = self.source.index('sp("55-fogo-das-fadas"')
+        end = self.source.index('sp("55-pressentir-futuro"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Fogo das Fadas", 1, "Evocação", "1 ação", "18 m"', spell)
+        self.assertIn('"Bardo, Druida"', spell)
+        self.assertIn("Objetos e criaturas afetados emitem Penumbra em um raio de 3 m", spell)
+        self.assertIn("não podem se beneficiar da condição Invisível", spell)
+        self.assertIn("Jogadas de ataque contra uma criatura ou objeto afetado têm Vantagem", spell)
+
+    def test_faithful_hound_2024_matches_bark_truesight_bite_and_magic_action_move(self):
+        start = self.source.index('s("55-cao-fiel"')
+        end = self.source.index('s("55-assassino-fantasmagorico"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Cão Fiel de Mordenkainen",4,"Conjuração","1 ação","9 m"', spell)
+        self.assertIn('"Mago"', spell)
+        self.assertIn("O cão late alto", spell)
+        self.assertIn("Somente você vê o cão", spell)
+        self.assertIn("intangível e invulnerável", spell)
+        self.assertIn("Visão Verdadeira a até 9 m", spell)
+        self.assertIn("4d8 de dano de força", spell)
+        self.assertIn("separados por mais de 91 m", spell)
+        self.assertIn("ação Mágica para movê-lo até 9 m", spell)
+
+    def test_false_life_2024_has_sorcerer_wizard_and_instantaneous_duration(self):
+        start = self.source.index('s("55-vida-falsa"')
+        end = self.source.index('s("55-armadura-arcana"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Vitalidade Vazia",1,"Necromancia","1 ação","Pessoal"', spell)
+        self.assertIn('"Instantânea","Feiticeiro, Mago"', spell)
+        self.assertIn("2d4 + 4 pontos de vida temporários", spell)
+        self.assertIn("5 PV temporários adicionais por nível do espaço acima do 1º", spell)
+
+    def test_fear_and_feather_fall_2024_match_save_escape_and_five_targets(self):
+        start = self.source.index('s("55-medo"')
+        end = self.source.index('s("55-encontrar-familiar"', start)
+        block = self.source[start:end]
+        fear_end = block.index('s("55-queda-suave"')
+        fear = block[:fear_end]
+        feather = block[fear_end:]
+        self.assertIn('"Medo",3,"Ilusão","1 ação","Pessoal"', fear)
+        self.assertIn("Cone de 9 m", fear)
+        self.assertIn("a criatura usa a ação Disparada", fear)
+        self.assertIn("pelo caminho mais seguro", fear)
+        self.assertIn("repete o teste", fear)
+        self.assertIn('"Queda Suave",1,"Transmutação"', feather)
+        self.assertIn("Até cinco criaturas em queda", feather)
+        self.assertIn("18 m por rodada", feather)
+        self.assertIn("não sofre dano da queda", feather)
+
+    def test_find_familiar_2024_matches_forms_types_telepathy_and_touch_delivery(self):
+        start = self.source.index('s("55-encontrar-familiar"')
+        end = self.source.index('s("55-raio-de-fogo"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Convocar Familiar",1,"Conjuração","1 hora ou ritual","3 m"', spell)
+        self.assertIn('"Mago"', spell)
+        self.assertIn("incenso aceso no valor de 10 PO ou mais, consumido", spell)
+        self.assertIn("Celestial, Feérico ou Ínfero", spell)
+        self.assertIn("ND 0", spell)
+        self.assertIn("a até 30 m de você", spell)
+        self.assertIn("usa sua Reação no momento da conjuração", spell)
+        self.assertIn("Você não pode ter mais de um familiar", spell)
+
+    def test_find_steed_2024_matches_paladin_otherworldly_steed_and_three_types(self):
+        start = self.source.index('sp("55-encontrar-montaria"')
+        end = self.source.index('sp("55-terremoto"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino"', spell)
+        self.assertIn("Montaria Sobrenatural", spell)
+        self.assertIn("Celestial, Feérico ou Corruptor", spell)
+        self.assertIn("compartilha sua iniciativa", spell)
+        self.assertIn("age por conta própria para protegê-lo", spell)
+        self.assertIn("Pancada Sobrenatural", spell)
+        self.assertIn("Vínculo Vital", spell)
+        self.assertIn("ação bônus especial", spell)
+
+    def test_find_traps_2024_defines_trap_and_general_danger_without_location(self):
+        start = self.source.index('s("55-detectar-armadilhas"')
+        end = self.source.index('s("55-lamina-flamejante"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Encontrar Armadilhas",2,"Adivinhação","1 ação","36 m","V, S","Instantânea","Clérigo, Druida, Patrulheiro"', spell)
+        self.assertIn("dentro do alcance e da linha de visão", spell)
+        self.assertIn("objeto ou mecanismo criado para causar dano ou perigo", spell)
+        self.assertIn("Alarme, Glifo de Proteção ou um fosso mecânico", spell)
+        self.assertIn("não revela fraquezas naturais", spell)
+        self.assertIn("não sua localização", spell)
+        self.assertIn("natureza geral do perigo", spell)
+
+    def test_find_the_path_2024_requires_familiarity_and_identifies_each_direct_path(self):
+        start = self.source.index('s("55-encontrar-caminho"')
+        end = self.source.index('s("55-barreira-laminas"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Encontrar o Caminho",6,"Adivinhação","1 minuto","Pessoal"', spell)
+        self.assertIn('"Bardo, Clérigo, Druida"', spell)
+        self.assertIn("ser familiarizado com o destino", spell)
+        self.assertIn("outro plano, for móvel ou não for específico", spell)
+        self.assertIn("sabe a distância e a direção até ele", spell)
+        self.assertIn("escolha de caminhos ao longo da rota", spell)
+        self.assertIn("qual deles é o mais direto", spell)
+
+    def test_fire_bolt_and_fire_shield_2024_match_attack_scaling_light_and_retaliation(self):
+        start = self.source.index('s("55-raio-de-fogo"')
+        end = self.source.index('s("55-esfera-flamejante"', start)
+        block = self.source[start:end]
+        shield = block[block.index('s("55-escudo-de-fogo"'):]
+        bolt = block[:block.index('s("55-escudo-de-fogo"')]
+        self.assertIn('"Raio de Fogo",0,"Evocação","1 ação","36 m"', bolt)
+        self.assertIn('"Feiticeiro, Mago"', bolt)
+        self.assertIn("1d10 de dano de fogo", bolt)
+        self.assertIn("2d10 no nível 5, 3d10 no 11 e 4d10 no 17", bolt)
+        self.assertIn("objeto inflamável atingido", bolt)
+        self.assertIn('"Escudo de Fogo",4,"Evocação","1 ação","Pessoal"', shield)
+        self.assertIn('"Druida, Feiticeiro, Mago"', shield)
+        self.assertIn("10 minutos", shield)
+        self.assertIn("Resistência ao tipo oposto", shield)
+        self.assertIn("2d8 de fogo ou frio", shield)
+
+    def test_flame_blade_and_flame_strike_2024_match_damage_light_and_slot_progression(self):
+        start = self.source.index('s("55-lamina-flamejante"')
+        end = self.source.index('s("55-marca-incandescente"', start)
+        blade = self.source[start:end]
+        self.assertIn('"Lâmina Flamejante",2,"Evocação","1 ação bônus","Pessoal"', blade)
+        self.assertIn('"Druida, Feiticeiro"', blade)
+        self.assertIn("3d6 + seu modificador de atributo de conjuração", blade)
+        self.assertIn("cimitarra", blade)
+        flame = self.source.index('s("55-coluna-chamas"')
+        strike = self.source[flame:flame+1100]
+        self.assertIn('"Coluna de Chamas",5,"Evocação"', strike)
+        self.assertIn("5d6 de dano de fogo e 5d6 de dano radiante", strike)
+        self.assertIn("+1d6 de dano de fogo e +1d6 de dano radiante por nível do espaço acima do 5º", strike)
+
+    def test_flaming_sphere_and_flesh_to_stone_2024_match_area_damage_and_saves(self):
+        start = self.source.index('s("55-esfera-flamejante"')
+        end = self.source.index('s("55-nevoa"', start)
+        sphere = self.source[start:end]
+        self.assertIn('"Esfera Flamejante",2,"Conjuração","1 ação","18 m"', sphere)
+        self.assertIn('"Druida, Feiticeiro, Mago"', sphere)
+        self.assertIn("2d6 de dano de fogo", sphere)
+        self.assertIn("mova-a até 9 m", sphere)
+        self.assertIn("passar por barreiras de até 1,5 m", sphere)
+        self.assertIn("saltar vãos de até 3 m", sphere)
+        self.assertIn("+1d6 de dano por nível de espaço acima do 2º", sphere)
+        fleshStart = self.source.index('s("55-transformar-em-pedra"')
+        flesh = self.source[fleshStart:fleshStart+1700]
+        self.assertIn('"Carne para Pedra",6,"Transmutação"', flesh)
+        self.assertIn("três sucessos", flesh)
+        self.assertIn("três falhas", flesh)
+        self.assertIn("Constructos têm sucesso automático", flesh)
+
+    def test_floating_disk_2024_matches_weight_distance_and_vertical_restriction(self):
+        start = self.source.index('s("55-disco-flutuante"')
+        end = self.source.index('s("55-boca-magica"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Disco Flutuante",1,"Conjuração","1 ação (ritual)","9 m"', spell)
+        self.assertIn("Disco de 90 cm de diâmetro, flutuando a 90 cm do chão", spell)
+        self.assertIn("sustenta até 227 kg", spell)
+        self.assertIn("a até 6 m", spell)
+        self.assertIn("desníveis de 3 m ou mais", spell)
+        self.assertIn("a mais de 30 m de você", spell)
+
+    def test_fog_cloud_2024_is_heavily_obscured_until_strong_wind_disperses_it(self):
+        start = self.source.index('s("55-nevoa"')
+        end = self.source.index('s("55-forma-gasosa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Névoa Obscurecente",1,"Conjuração","1 ação","36 m"', spell)
+        self.assertIn("Esfera de 6 m de raio", spell)
+        self.assertIn("Pesadamente Obscurecida", spell)
+        self.assertIn("vento forte", spell)
+        self.assertNotIn("vento moderado", spell)
+        self.assertIn("+6 m de raio por nível acima do 1º", spell)
+
+    def test_forbiddance_2024_matches_area_planar_travel_creature_types_and_password(self):
+        start = self.source.index('s("55-proibicao"')
+        end = self.source.index('s("55-guardioes-protecao"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Proibição",6,"Abjuração","10 minutos ou ritual","Toque"', spell)
+        self.assertIn("Clérigo", spell)
+        self.assertIn("Até 3.720 m² de piso e 9 m de altura", spell)
+        self.assertIn("não podem se teleportar para dentro da área", spell)
+        self.assertIn("viagem planar", spell)
+        self.assertIn("Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-vivos", spell)
+        self.assertIn("5d10 de dano radiante ou necrótico", spell)
+        self.assertIn("senha que evita o dano", spell)
+        self.assertIn("30 dias", spell)
+
+    def test_forcecage_2024_matches_cage_box_escape_ethereal_and_no_dispel(self):
+        start = self.source.index('sp("55-gaiola-de-forca"')
+        end = self.source.index('sp("55-inverter-gravidade"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Gaiola de Força",7,"Evocação","1 ação","30 m"', spell)
+        self.assertIn('"Concentração, até 1 hora"', spell)
+        self.assertIn("pó de rubi de pelo menos 1.500 PO, consumido", spell)
+        self.assertIn("Gaiola de até 6 m de lado ou caixa sólida de até 3 m de lado", spell)
+        self.assertIn("teste de Carisma", spell)
+        self.assertIn("Plano Etéreo", spell)
+        self.assertIn("Dissipar Magia não a encerra", spell)
+
+    def test_foresight_and_freedom_of_movement_2024_match_class_and_core_benefits(self):
+        start = self.source.index('s("55-previsao"')
+        foresight = self.source[start:start+850]
+        self.assertIn('"Sexto Sentido",9,"Adivinhação","1 minuto","Toque"', foresight)
+        self.assertIn('"Bardo, Druida, Bruxo, Mago"', foresight)
+        self.assertIn("Vantagem em jogadas de ataque, testes de habilidade e testes de resistência", foresight)
+        start = self.source.index('s("55-liberdade-movimento"')
+        end = self.source.index('s("55-pele-de-pedra"', start)
+        freedom = self.source[start:end]
+        self.assertIn('"Liberdade de Movimento",4,"Abjuração","1 ação","Toque"', freedom)
+        self.assertIn("Deslocamento de Natação igual ao seu Deslocamento", freedom)
+        self.assertIn("gastar 1,5 m de deslocamento", freedom)
+
+    def test_freezing_sphere_2024_matches_water_ice_restrained_globe_and_upcast(self):
+        start = self.source.index('s("55-esfera-congelante"')
+        end = self.source.index('s("55-rajada-vento"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Esfera Congelante de Otiluke",6,"Evocação","1 ação","90 m"', spell)
+        self.assertIn('"Feiticeiro, Mago"', spell)
+        self.assertIn("Esfera de 18 m de raio", spell)
+        self.assertIn("10d6 de dano de frio", spell)
+        self.assertIn("congela uma camada de 15 cm em uma área quadrada de 9 m de lado", spell)
+        self.assertIn("ficam Contidas no gelo", spell)
+        self.assertIn("pode ser lançado ou arremessado com funda", spell)
+        self.assertIn("+1d6 de dano por nível do espaço acima do 6º", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
