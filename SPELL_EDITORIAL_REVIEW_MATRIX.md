@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (58 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 204 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (57 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 203 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1270,3 +1270,21 @@ Conferência com a descrição oficial do SRD 5.2.1:
 - Espaços superiores: +1d6 de dano por nível do espaço acima do 1º.
 
 **Resultado da auditoria:** o registro existente corresponde aos campos e efeitos conferidos. Os dois IDs de 2024 continuam vinculados ao mesmo título canônico, sem criar cópia da ficha ou mesclar com a versão de 2014. Teste de regressão adicionado para dano, ataque, janela da Vantagem, progressão e aliases.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Esfera Flamejante
+
+**ID:** `55-esfera-flamejante` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 132:
+
+- Identidade: Esfera Flamejante (*Flaming Sphere*); 2º círculo; Conjuração; Druida, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S, M (uma bola de cera); Concentração, até 1 minuto.
+- Criação: esfera de fogo com 1,5 m de diâmetro em espaço desocupado no chão dentro do alcance.
+- Dano por proximidade: uma criatura que terminar o turno a até 1,5 m da esfera faz salvaguarda de Destreza; sofre 2d6 de dano de fogo em falha ou metade em sucesso.
+- Movimento: como Ação Bônus, mover até 9 m rolando pelo chão. Se entrar no espaço de uma criatura, ela faz a salvaguarda e a esfera para de se mover naquele turno.
+- Obstáculos: pode ser conduzida sobre barreiras de até 1,5 m de altura e saltar vãos de até 3 m de largura.
+- Incêndio e luz: objetos inflamáveis tocados começam a queimar se não estiverem sendo vestidos ou carregados. A esfera emite Luz Plena em 6 m e Penumbra por mais 6 m.
+- Espaços superiores: +1d6 de dano por nível do espaço acima do 2º.
+
+**Correção editorial aplicada:** a regra mecânica foi reescrita para explicitar a salvaguarda, o dano e sua redução em sucesso, o movimento com Ação Bônus, os limites de obstáculos e a condição exata dos objetos inflamáveis. Teste de regressão cobre cada cláusula.
