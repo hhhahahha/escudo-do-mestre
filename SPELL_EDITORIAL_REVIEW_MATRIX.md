@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e três fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (60 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 206 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (59 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 205 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1224,3 +1224,33 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 137:
 - Gatilhos contínuos: uma criatura que entrar na área ou terminar o turno nela também faz o teste de Destreza ou fica Caída.
 
 **Correção aplicada:** a ficha anterior usava “começar o turno” no lugar de “terminar o turno” e não deixava explícito o teste de quem já estava na área quando a magia surgiu. A descrição e a regra mecânica foram corrigidas para cobrir os três gatilhos exatos. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Graxa
+
+**ID:** `55-gordura` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 137:
+
+- Identidade: Graxa (*Grease*); 1º círculo; Conjuração; Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S, M (um pouco de torresmo ou manteiga); duração 1 minuto.
+- Área: graxa não inflamável cobre o chão em um quadrado de 3 m e o transforma em Terreno Difícil.
+- Gatilho inicial: quando a graxa surge, cada criatura que já esteja na área faz um teste de resistência de Destreza ou fica Caída.
+- Gatilhos contínuos: uma criatura que entrar na área ou terminar o turno nela também faz o teste de Destreza ou fica Caída.
+
+**Correção aplicada:** a ficha anterior usava “começar o turno” no lugar de “terminar o turno” e não deixava explícito o teste de quem já estava na área quando a magia surgiu. A descrição e a regra mecânica foram corrigidas para cobrir os três gatilhos exatos. Teste de regressão adicionado.
+
+## Ficha revisada — SRD 5.2.1 (2024): Guardião da Fé
+
+**ID:** `55-guardiao-fe` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 137:
+
+- Identidade: Guardião da Fé (*Guardian of Faith*); 4º círculo; Conjuração; Clérigo.
+- Conjuração: 1 ação; alcance 9 m; componente V; duração 8 horas.
+- Manifestação: guardião espectral Grande aparece e paira em espaço desocupado visível dentro do alcance; é invulnerável e assume forma apropriada à divindade ou panteão do conjurador.
+- Gatilhos: um inimigo que se mover para um espaço a até 3 m dele pela primeira vez em um turno ou começar seu turno nessa distância faz teste de resistência de Destreza.
+- Efeito: sofre 20 de dano radiante em falha ou metade em sucesso.
+- Limite: o guardião desaparece depois de causar 60 de dano no total.
+
+**Correções aplicadas:** incluído o gatilho de início de turno, acrescentado o teste de resistência e o dano pela metade em sucesso. A descrição também foi ampliada para incluir o pairar e a invulnerabilidade. Teste de regressão adicionado.
