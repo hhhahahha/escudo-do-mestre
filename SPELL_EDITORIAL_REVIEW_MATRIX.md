@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e dezoito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (74 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 221 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e dezenove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (73 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 220 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -991,3 +991,18 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 112:
 - Espaços superiores: uma criatura adicional por nível do espaço acima do 1º.
 
 **Correção aplicada:** a descrição passou a explicitar que as criaturas devem ser escolhidas e vistas dentro do alcance; a regra foi ajustada para deixar inequívoco que a penalidade só se aplica a quem falhar na salvaguarda. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Sinal de Esperança
+
+**IDs:** `55-sinal-de-esperanca`, `55-farol-esperanca` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 112:
+
+- Identidade: Sinal de Esperança (*Beacon of Hope*); 3º círculo; Abjuração; Clérigo.
+- Conjuração: 1 ação; alcance 9 m; componentes V, S; Concentração, até 1 minuto.
+- Alvos: qualquer número de criaturas dentro do alcance.
+- Benefícios: cada alvo tem Vantagem em testes de resistência de Sabedoria e em salvaguardas contra a morte.
+- Cura: sempre que um alvo receber cura durante a duração, recupera o número máximo possível de pontos de vida.
+
+**Resultado da auditoria:** os campos e efeitos da entrada existente correspondem ao SRD. Nenhuma correção mecânica foi necessária; foi acrescentado teste de regressão para alvos, salvaguardas, duração e cura máxima.
