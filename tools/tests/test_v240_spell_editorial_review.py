@@ -2028,5 +2028,26 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Pancada aumenta por nível acima do 5º: +1d4", spell)
 
 
+    def test_bane_2024_applies_penalty_only_after_failed_charisma_save(self):
+        start = self.source.index('sp("55-desventura"')
+        end = self.source.index('sp("55-banimento"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Perdição", 1, "Encantamento"', spell)
+        self.assertIn('"1 ação", "9 m"', spell)
+        self.assertIn('"V, S, M (uma gota de sangue)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Bardo, Clérigo, Bruxo"', spell)
+        self.assertIn("Até três criaturas à sua escolha", spell)
+        self.assertIn("que você possa ver dentro do alcance", spell)
+        self.assertIn("teste de resistência de Carisma", spell)
+        self.assertIn("As que falharem", spell)
+        self.assertIn("Cada criatura que falhar no teste subtrai 1d4", spell)
+        self.assertIn("jogada de ataque ou teste de resistência", spell)
+        self.assertIn("antes do fim da magia", spell)
+        self.assertIn("uma criatura adicional por nível do espaço acima do 1º", spell)
+        self.assertIn('"55-desventura" to ("Bane" to "Perdição")', self.source)
+        self.assertIn('"55-perdicao" to ("Bane" to "Perdição")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
