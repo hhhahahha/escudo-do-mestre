@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **141** |
-| Fichas restantes para revisão integral | **198** |
+| Fichas revisadas individualmente | **142** |
+| Fichas restantes para revisão integral | **197** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **52** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **51** |
 
 ### Distribuição por círculo
 
@@ -176,7 +176,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | `55-nevoa` | Revisada |
 | Forbiddance | 6º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
 | Forcecage | 7º círculo | Evocação | Bardo, Bruxo, Mago | `55-gaiola-de-forca`, `55-jaula-forca` | Revisada |
-| Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | `55-previsao`, `55-sexto-sentido` | ID candidato mapeado; cotejo pendente |
+| Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | `55-previsao`, `55-sexto-sentido` | Revisada |
 | Freedom of Movement | 4º círculo | Abjuração | Bardo, Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Freezing Sphere | 6º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-forma-gasosa` | Revisada |
