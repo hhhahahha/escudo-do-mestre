@@ -908,7 +908,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("porta sombria Média", override)
         self.assertIn("sala vazia de 9 m em cada dimensão", override)
         self.assertIn("objetos no semiplano permanecem lá", override)
-        self.assertIn("Criaturas também permanecem, a menos que escolham ser expulsas", override)
+        self.assertIn("Criaturas também permanecem, a menos que escolham sair pela porta", override)
         self.assertIn("surgem Caídas nos espaços desocupados mais próximos", override)
         self.assertIn("semiplano criado por conjuração anterior sua", override)
         self.assertIn("conhecer a natureza e o conteúdo de um semiplano criado por outra criatura", override)
