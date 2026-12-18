@@ -1,7 +1,7 @@
 # Inventário-mestre — SRD 5.2.1 (2024)
 
 **Fonte normativa:** [System Reference Document 5.2.1 (CC-BY-4.0), seção Spell Descriptions, pp. 107–175](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107).  
-**Data do inventário:** 16 de dezembro de 2026.  
+**Data do inventário:** 18 de dezembro de 2026.  
 **Branch de trabalho:** `audit/editorial-audit-v240` · **PR:** [#59](https://github.com/hhhahahha/escudo-do-mestre/pull/59).  
 **Escopo:** índice completo das 339 magias do SRD 5.2.1 e controle da revisão ficha por ficha. A inclusão na lista não declara auditoria concluída.
 
@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **69** |
-| Fichas restantes para revisão integral | **270** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **164** |
-| Títulos ainda sem ID local ligado na matriz | **175** |
+| Fichas revisadas individualmente | **72** |
+| Fichas restantes para revisão integral | **267** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **167** |
+| Títulos ainda sem ID local ligado na matriz | **172** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **95** |
 
 ### Distribuição por círculo
@@ -121,9 +121,9 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | `55-protecao-morte` | Revisada |
 | Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | Revisada |
 | Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
-| Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | `55-detectar-bem-mal` | Revisada |
+| Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | `55-detectar-magia` | Revisada |
+| Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | `55-detectar-veneno-doenca` | Revisada |
 | Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | ID candidato mapeado; cotejo pendente |
 | Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | ID candidato mapeado; cotejo pendente |
@@ -525,3 +525,36 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Proteção de regressão:** teste dedicado verifica os dois registros e a regra consolidada, incluindo acumulação de dano, contato/arremesso, explosão, objetos inflamáveis e espaços superiores.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+### Detectar o Bem e o Mal — *Detect Evil and Good*
+
+**ID:** `55-detectar-bem-mal` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+**Conferência:** 1º círculo, Adivinhação; Clérigo e Paladino; 1 ação; Pessoal; V, S; Concentração até 10 minutos. A ficha detecta a localização de Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos a até 9 m, e percebe se Consagrar está ativa no local e onde. A detecção é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo. Os campos conferidos coincidem com a fonte; nenhum ajuste foi necessário.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+### Detectar Magia — *Detect Magic*
+
+**ID:** `55-detectar-magia` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 1º círculo, Adivinhação; Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; 1 ação ou ritual; Pessoal; V, S; Concentração até 10 minutos. O conjurador sente a presença de magia a até 9 m e pode usar a Ação Mágica para ver uma aura tênue ao redor de criaturas ou objetos visíveis na área que carreguem magia. Se o efeito foi criado por uma magia, aprende a escola dessa magia. A detecção é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo.
+
+**Divergências corrigidas:** a lista de classes omitia Bruxo; o tempo de conjuração apresentava “1 ação (ritual)” em vez de “1 ação ou ritual”; o texto não condicionava a identificação da escola à origem do efeito por uma magia e restringia indevidamente o bloqueio a “metal comum”. Esses pontos foram ajustados à descrição do SRD.
+
+**Proteção de regressão:** teste específico protege classe Bruxo, conjuração ritual, Ação Mágica, identificação da escola e barreiras.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+### Detectar Veneno e Doença — *Detect Poison and Disease*
+
+**ID:** `55-detectar-veneno-doenca` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 1º círculo, Adivinhação; Clérigo, Druida, Paladino e Patrulheiro; 1 ação ou ritual; Pessoal; V, S, M (uma folha de teixo); Concentração até 10 minutos. A magia sente a presença e a localização de venenos, criaturas venenosas ou peçonhentas e contágios mágicos a até 9 m, identificando o tipo de veneno, criatura ou contágio em cada caso. A detecção é bloqueada por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo.
+
+**Divergência corrigida:** a descrição anterior dizia apenas que a magia percebia presenças “próximas”, sem explicitar a localização, o raio, a identificação do tipo em cada caso ou as barreiras físicas oficiais. Esses detalhes foram incluídos.
+
+**Proteção de regressão:** teste específico verifica alcance, alvos, identificação por tipo e todas as barreiras.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
