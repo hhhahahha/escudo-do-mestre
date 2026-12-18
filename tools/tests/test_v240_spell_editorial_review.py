@@ -70,6 +70,27 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("Constructo", mending_override)
 
 
+    def test_bestow_curse_2024_uses_all_four_srd_options_and_upcasting(self):
+        start = self.source.index('"55-maldicao" -> copy(')
+        end = self.source.index('"55-conjurar-celestial" -> copy(', start)
+        spell = self.source[start:end]
+        self.assertIn("Desvantagem em testes de atributo e salvaguardas", spell)
+        self.assertIn("Desvantagem em jogadas de ataque contra você", spell)
+        self.assertIn("salvaguarda de Sabedoria ou é forçado a usar a ação Esquivar", spell)
+        self.assertIn("1d8 de dano necrótico adicional", spell)
+        self.assertIn("sempre que você causar dano ao alvo com uma jogada de ataque ou uma magia", spell)
+        self.assertNotIn("Desvantagem em testes de resistência para manter Concentração", spell)
+
+    def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
+        start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
+        end = self.source.index("else -> this", start)
+        spell = self.source[start:end]
+        self.assertIn("Objetos no Cubo ficam delineados", spell)
+        self.assertIn("Cada criatura no Cubo também fica delineada se falhar", spell)
+        self.assertIn("emitem Penumbra em um raio de 3 m", spell)
+        self.assertIn("não podem se beneficiar da condição Invisível", spell)
+        self.assertIn("Jogadas de ataque contra uma criatura ou objeto afetado têm Vantagem", spell)
+
     def test_2024_spells_shared_by_srd_and_phb_keep_both_source_attributions(self):
         shared_source = (
             "SRD 5.2.1 (2024), resumo mecânico em português; "
