@@ -1088,5 +1088,41 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Força (Atletismo) CD 20", spell)
 
 
+    def test_eldritch_blast_2024_targets_creature_or_object_and_scales_beams(self):
+        start = self.source.index("private fun srd2024MissingOfficialSpellBatch")
+        end = self.source.index("private fun baseSpellCatalog", start)
+        batch = self.source[start:end]
+        start = batch.index('id = "55-rajada-mistica"')
+        spell = batch[start:]
+        self.assertIn('name = "Rajada Mística"', spell)
+        self.assertIn('englishName = "Eldritch Blast"', spell)
+        self.assertIn('level = 0', spell)
+        self.assertIn('school = "Evocação"', spell)
+        self.assertIn('classes = "Bruxo"', spell)
+        self.assertIn('range = "36 m"', spell)
+        self.assertIn("criatura ou objeto dentro do alcance", spell)
+        self.assertIn("1d10 de dano de força por feixe", spell)
+        self.assertIn("Dois feixes no nível 5, três feixes no nível 11 e quatro feixes no nível 17", spell)
+        self.assertIn("jogada de ataque separada", spell)
+
+    def test_elementalism_2024_includes_all_five_effects_and_area_limits(self):
+        start = self.source.index('"55-elementalismo" -> copy(')
+        end = self.source.index('"55-orbe-cromatico" -> copy(', start)
+        spell = self.source[start:end]
+        self.assertIn('englishName = "Elementalism"', spell)
+        self.assertIn("Chamar o Ar", spell)
+        self.assertIn("Chamar a Terra", spell)
+        self.assertIn("Chamar o Fogo", spell)
+        self.assertIn("Chamar a Água", spell)
+        self.assertIn("Esculpir Elemento", spell)
+        self.assertIn("Cubo de 1,5 m", spell)
+        self.assertIn("quadrado de 1,5 m", spell)
+        self.assertIn("Cubo de 30 cm", spell)
+        self.assertIn("não afeta o que estiver sendo mantido aberto", spell)
+        self.assertIn("aroma permanece por 1 minuto", spell)
+        self.assertIn("evaporando em 1 minuto", spell)
+        self.assertIn("a forma dura 1 hora", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
