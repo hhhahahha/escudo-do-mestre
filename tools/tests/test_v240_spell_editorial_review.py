@@ -901,9 +901,10 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Semiplano",8,"Conjuração","1 ação","18 m","S","1 hora","Feiticeiro, Bruxo, Mago"', spell)
 
         helper = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch14Rules2026()")
-        case_start = self.source.index('"55-semiplano" -> copy(', helper)
-        case_end = self.source.index('"55-tsunami" -> copy(', case_start)
-        override = self.source[case_start:case_end]
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch15Rules2026()", helper)
+        helper_block = self.source[helper:helper_end]
+        case_start = helper_block.index('"55-semiplano" -> copy(')
+        override = helper_block[case_start:]
         self.assertIn("porta sombria Média", override)
         self.assertIn("sala vazia de 9 m em cada dimensão", override)
         self.assertIn("objetos no semiplano permanecem lá", override)
