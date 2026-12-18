@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e doze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 191 títulos com ID candidato localizado (79 ainda sem cotejo editorial) e 148 sem ID local ligado; assim, 227 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e treze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 191 títulos com ID candidato localizado (78 ainda sem cotejo editorial) e 148 sem ID local ligado; assim, 226 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -892,3 +892,16 @@ Conferidos truque de Evocação para Feiticeiro; 1 ação; alcance de 36 m; comp
 **Teste:** `test_speak_with_animals_2024_influence_and_2014_favor_remain_separate`.
 
 **Fontes primárias:** [Basic Rules 2024, Speak with Animals](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithAnimals); [Basic Rules 2014, Speak with Animals](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithAnimals).
+
+
+## Trigésima sétima rodada — Falar com os Mortos (*Speak with Dead*)
+
+**IDs:** `5e-falar-mortos` e `55-falar-mortos` · **Estado:** Revisadas e completadas nas duas edições.
+
+As duas versões são magias de 3º círculo, Necromancia; Bardo, Clérigo e Mago; 1 ação; alcance de 3 m; V/S/M (incenso aceso); duração de 10 minutos. O cadáver deve ter boca, não pode ter sido alvo desta magia nos últimos 10 dias, responde até cinco perguntas, conhece apenas o que sabia em vida (incluindo idiomas) e costuma responder de forma breve, enigmática ou repetitiva. A magia não devolve a alma ao corpo, apenas o espírito animador; o cadáver não aprende informações novas, não entende o que ocorreu depois da morte e não especula sobre o futuro.
+
+**Diferença de redação preservada:** a edição 2014 diz que o cadáver não é obrigado a responder com verdade se o conjurador for hostil a ele ou se for reconhecido como inimigo. A edição 2024 usa “antagonista” no lugar de “hostil”. Ambas falham se o morto era Morto-Vivo quando morreu. Os dois IDs foram ligados ao nome canônico sem fundir os registros.
+
+**Teste:** `test_speak_with_dead_2024_and_2014_preserve_corpse_limits_and_hostility_wording`.
+
+**Fontes primárias:** [Basic Rules 2024, Speak with Dead](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithDead); [Basic Rules 2014, Speak with Dead](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithDead).
