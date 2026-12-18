@@ -258,5 +258,25 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         ):
             self.assertIn(patch, self.apply)
 
+    def test_sudden_awakening_is_labeled_ua_and_only_added_to_2014_catalog(self):
+        start = self.library.index("private fun unearthedArcana2017SpellBatch")
+        end = self.library.index("private fun baseSpellCatalog", start)
+        batch = self.library[start:end]
+
+        self.assertIn('if (edition != "5e") return emptyList()', batch)
+        self.assertIn('id = "supp-ua-starter-spells-sudden-awakening"', batch)
+        self.assertIn('name = "Despertar Súbito"', batch)
+        self.assertIn('englishName = "Sudden Awakening"', batch)
+        self.assertIn('level = 1', batch)
+        self.assertIn('school = "Encantamento"', batch)
+        self.assertIn('castingTime = "1 ação bônus"', batch)
+        self.assertIn('range = "3 m"', batch)
+        self.assertIn('components = "V"', batch)
+        self.assertIn('duration = "Instantânea"', batch)
+        self.assertIn('classes = "Bardo, Patrulheiro, Feiticeiro, Mago"', batch)
+        self.assertIn('source = "Unearthed Arcana: Starter Spells (2017)"', batch)
+        self.assertIn("unearthedArcana2017SpellBatch(edition)", self.library)
+        self.assertIn("sem gastar deslocamento", batch)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
