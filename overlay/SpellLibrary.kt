@@ -1247,6 +1247,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-sono" to ("Sleep" to "Sono"),
     "5e-lentidao" to ("Slow" to "Lentidão"),
     "55-lentidao" to ("Slow" to "Lentidão"),
+    "55-explosao-feiticeira" to ("Sorcerous Burst" to "Explosão Feiticeira"),
     "55-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
     "55-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
     "55-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
