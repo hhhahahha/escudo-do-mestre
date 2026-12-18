@@ -78,7 +78,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = self.source[start:end]
         self.assertIn("Desvantagem em testes de atributo e salvaguardas", spell)
         self.assertIn("Desvantagem em jogadas de ataque contra você", spell)
-        self.assertIn("salvaguarda de Sabedoria ou é forçado a usar a ação Esquivar", spell)
+        self.assertIn("salvaguarda de Sabedoria no início de cada um dos turnos dele ou é forçado a usar a ação Esquivar", spell)
         self.assertIn("1d8 de dano necrótico adicional", spell)
         self.assertIn("sempre que você causar dano ao alvo com uma jogada de ataque ou uma magia", spell)
         self.assertIn("Com espaço de 4º círculo", spell)
@@ -1454,7 +1454,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("passa a agir por conta própria para protegê-lo", spell)
         self.assertIn("Pancada Sobrenatural", spell)
         self.assertIn("Vínculo Vital", spell)
-        self.assertIn("ação bônus especial", spell)
+        self.assertIn("Ação bônus especial", spell)
 
     def test_find_traps_2024_defines_trap_and_general_danger_without_location(self):
         start = self.source.index('s("55-detectar-armadilhas"')
