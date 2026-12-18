@@ -1247,6 +1247,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-sono" to ("Sleep" to "Sono"),
     "5e-lentidao" to ("Slow" to "Lentidão"),
     "55-lentidao" to ("Slow" to "Lentidão"),
+    "5e-falar-com-animais" to ("Speak with Animals" to "Falar com Animais"),
+    "55-falar-animais" to ("Speak with Animals" to "Falar com Animais"),
     "55-explosao-feiticeira" to ("Sorcerous Burst" to "Explosão Feiticeira"),
     "55-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
     "55-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
@@ -7721,9 +7723,9 @@ private fun nextSpellBatch4(edition: String): List<LibrarySpell> {
             damage="1d8 de dano de fogo; aumenta para 2d8 no nível 5, 3d8 no 11 e 4d8 no 17.",
             attack="Ataque mágico à distância contra criatura a até 9 m.",
             rules="A chama ilumina intensamente 3 m e fornece penumbra por mais 3 m. Você pode arremessá-la como uma ação; ao fazê-lo, a magia termina."),
-        s("5e-falar-com-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","Concentração, até 10 minutos","Bardo, Druida, Patrulheiro",
+        s("5e-falar-com-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro",
             "Você ganha a capacidade de compreender e se comunicar verbalmente com Bestas durante a duração.",
-            rules="O conhecimento e a inteligência das Bestas limitam o que elas podem comunicar, mas podem fornecer informações sobre locais próximos e acontecimentos recentes. Você tem Vantagem em testes de Carisma para influenciá-las."),
+            rules="O conhecimento e a percepção das Bestas são limitados por sua Inteligência, mas elas podem fornecer informações sobre locais e monstros próximos, incluindo o que percebem ou perceberam no último dia. A critério do Mestre, você pode persuadir uma Besta a realizar um pequeno favor."),
         s("5e-servo-invisivel","Servo Invisível",1,"Conjuração","1 ação ou ritual","18 m","V, S, M (um pedaço de barbante e um pouco de madeira)","1 hora","Bardo, Bruxo, Mago",
             "Você cria uma força invisível, sem forma e sem mente, que executa tarefas simples sob suas ordens.",
             rules="O servo tem CA 10, Força 2 e 1 PV; não pode atacar. Ele pode realizar tarefas simples, carregar objetos e se mover até 4,5 m por rodada. Se ficar a mais de 18 m de você, a magia termina."),
@@ -8506,9 +8508,9 @@ private fun nextSpellBatch15(edition: String): List<LibrarySpell> {
         s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea","Bardo, Clérigo, Druida, Feiticeiro, Mago",
             "Você toca um objeto e recompõe magicamente uma quebra ou rasgo pequeno em sua estrutura. A magia restaura a continuidade do material e é útil para reparar ferramentas, roupas, peças e outros itens danificados dentro dos limites do efeito.",
             rules="Repare uma única ruptura ou rasgo de até 30 cm em um objeto. A magia pode consertar um objeto mágico ou um constructo físico, mas não restaura funções mágicas perdidas e não pode reconstruir um objeto destruído em várias partes."),
-        s("55-falar-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro",
-            "Você ganha a capacidade de compreender e se comunicar verbalmente com Bestas.",
-            rules="Bestas podem compartilhar informações sobre lugares próximos e acontecimentos que tenham percebido nos últimos dias. A inteligência delas limita o que conseguem transmitir; a magia não as torna amigáveis nem obriga que cooperem.")
+        s("55-falar-animais","Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro, Bruxo",
+            "Durante a duração, você pode compreender e se comunicar verbalmente com Bestas.",
+            rules="Você pode usar com Bestas qualquer uma das opções de perícia da ação Influenciar. A maioria das Bestas tem pouco a dizer sobre assuntos que não envolvam sobrevivência ou companheirismo, mas, no mínimo, uma Besta pode informar sobre locais e monstros próximos, incluindo tudo que percebeu no último dia.")
     ) else listOf(
         s("5e-criacao","Criação",5,"Ilusão","1 ação","9 m","V, S, M (um pequeno pedaço de matéria do mesmo tipo do material criado)","Especial","Mago",
             "Você transforma sombras em objetos não vivos feitos de matéria vegetal ou mineral.",
