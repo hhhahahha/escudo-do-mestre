@@ -949,6 +949,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
     "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
+    // SRD 5.2.1 (2024) — manter o ID da edição separado do registro 2014.
+    "55-bola-fogo" to ("Fireball" to "Bola de Fogo"),
     "5e-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
 
     // Explorer's Guide to Wildemount — manter o título original pesquisável.
