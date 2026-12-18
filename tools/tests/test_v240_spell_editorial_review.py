@@ -941,5 +941,21 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Cubo de 3 m de lado", spell)
         self.assertIn("+3d6 de dano por nível do espaço acima do 6º", spell)
 
+    def test_dispel_evil_and_good_2024_matches_srd_dismissal_destinations(self):
+        start = self.source.index('s("55-dissipar-bem-mal"')
+        end = self.source.index('s("55-praga-insetos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dissipar o Bem e o Mal",5,"Abjuração","1 ação","Pessoal","V, S, M (prata e ferro em pó)","Concentração, até 1 minuto","Clérigo, Paladino"', spell)
+        self.assertIn("Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos", spell)
+        self.assertIn("Desvantagem nas jogadas de ataque contra você", spell)
+        self.assertIn("Ação Mágica", spell)
+        self.assertIn("criatura Possuída ou com a condição Enfeitiçado ou Amedrontado", spell)
+        self.assertIn("salvaguarda de Carisma", spell)
+        self.assertIn("se ainda não estiver nele", spell)
+        self.assertIn("Mortos-Vivos que estejam fora de seu plano natal são enviados ao Shadowfell", spell)
+        self.assertIn("Fadas são enviadas ao Feywild", spell)
+        self.assertIn('save="Carisma; falha:', spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
