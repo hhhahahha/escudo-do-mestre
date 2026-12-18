@@ -2384,5 +2384,34 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")', self.source)
 
 
+    def test_gate_2024_requires_precise_other_plane_and_preserves_named_creature_rules(self):
+        start = self.source.index('s("55-portal"')
+        end = self.source.index('s("55-previsao"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Portal", 9, "Conjuração", "1 ação", "18 m"', spell)
+        self.assertIn('"V, S, M (diamante de pelo menos 5.000 PO)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Clérigo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("localização precisa em um plano de existência diferente", spell)
+        self.assertIn("Abertura circular de 1,5 m a 6 m de diâmetro", spell)
+        self.assertIn("orientável em qualquer direção", spell)
+        self.assertIn("frente e verso em cada plano", spell)
+        self.assertIn("só pode ser atravessada pela frente", spell)
+        self.assertIn("espaço desocupado mais próximo do outro lado", spell)
+        self.assertIn("Divindades e governantes planares podem impedir", spell)
+        self.assertIn("nome exato de uma criatura específica", spell)
+        self.assertIn("pseudônimo, título ou apelido não funciona", spell)
+        self.assertIn("o portal abre perto dela e a transporta", spell)
+        self.assertIn("espaço desocupado mais próximo do seu lado", spell)
+        self.assertIn("não lhe dá controle sobre a criatura", spell)
+        self.assertIn("não se torna sua aliada nem é obrigada a cooperar", spell)
+        self.assertIn("pode ir embora, atacar ou ajudar", spell)
+        legacy_start = self.source.index('s("5e-portal"')
+        legacy_end = self.source.index('s("5e-polimorfia"', legacy_start)
+        legacy = self.source[legacy_start:legacy_end]
+        self.assertIn("outro plano ou local", legacy)
+        self.assertNotIn("localização precisa em um plano de existência diferente", legacy)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
