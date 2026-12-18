@@ -2225,5 +2225,20 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("não afeta constructos", spell.lower())
 
 
+    def test_hellish_rebuke_2024_uses_damage_trigger_and_dexterity_save(self):
+        start = self.source.index('s("55-retaliacao-infernal"')
+        end = self.source.index('s("55-imobilizar-pessoa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Repreensão Diabólica",1,"Evocação"', spell)
+        self.assertIn("1 reação", spell)
+        self.assertIn("quando", spell)
+        self.assertIn("criatura visível a até 18 m causa dano a você", spell)
+        self.assertIn('"18 m","V, S","Instantânea","Bruxo"', spell)
+        self.assertIn("2d10 de dano de fogo", spell)
+        self.assertIn("Destreza; metade do dano em sucesso", spell)
+        self.assertIn("A criatura que causou o dano faz o teste", spell)
+        self.assertIn("+1d10 por nível acima do 1º", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
