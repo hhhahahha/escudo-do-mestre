@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **74** |
-| Fichas restantes para revisão integral | **265** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **168** |
-| Títulos ainda sem ID local ligado na matriz | **171** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **94** |
+| Fichas revisadas individualmente | **77** |
+| Fichas restantes para revisão integral | **262** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **170** |
+| Títulos ainda sem ID local ligado na matriz | **169** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **93** |
 
 ### Distribuição por círculo
 
@@ -120,14 +120,14 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Daylight | 3º círculo | Evocação | Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro | `55-luz-dia`, `55-luz-do-dia` | Revisada |
 | Death Ward | 4º círculo | Abjuração | Clérigo, Paladino | `55-protecao-morte` | Revisada |
 | Delayed Blast Fireball | 7º círculo | Evocação | Feiticeiro, Mago | `55-bola-fogo-adiavel`, `55-bola-fogo-retardada` | Revisada |
-| Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Demiplane | 8º círculo | Conjuração | Feiticeiro, Bruxo, Mago | `55-semiplano` | Revisada |
 | Detect Evil and Good | 1º círculo | Adivinhação | Clérigo, Paladino | `55-detectar-bem-mal` | Revisada |
 | Detect Magic | 1º círculo | Adivinhação | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | `55-detectar-magia` | Revisada |
 | Detect Poison and Disease | 1º círculo | Adivinhação | Clérigo, Druida, Paladino, Patrulheiro | `55-detectar-veneno-doenca` | Revisada |
 | Detect Thoughts | 2º círculo | Adivinhação | Bardo, Feiticeiro, Mago | `55-detectar-pensamentos` | Revisada |
 | Dimension Door | 4º círculo | Conjuração | Bardo, Feiticeiro, Bruxo, Mago | `55-porta-dimensional` | Revisada |
-| Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | ID candidato mapeado; cotejo pendente |
-| Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | Revisada |
+| Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | `55-desintegrar` | Revisada |
 | Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Dissonant Whispers | 1º círculo | Encantamento | Bardo | `55-sussurros` | Revisada |
