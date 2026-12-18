@@ -1926,6 +1926,26 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("teste de Carisma", spell)
         self.assertIn("Plano Etéreo", spell)
         self.assertIn("Dissipar Magia não a encerra", spell)
+        self.assertIn("prisão imóvel e invisível", spell.lower())
+        self.assertIn("Criaturas completamente dentro ficam presas", spell)
+        self.assertIn("parcialmente dentro ou grandes demais são empurradas para fora", spell)
+        self.assertIn("Na forma de jaula, as barras permitem a passagem de matéria e magias", spell)
+        self.assertIn("na forma de caixa sólida, nenhuma matéria atravessa", spell)
+        self.assertIn("magias não podem ser conjuradas para dentro ou para fora", spell)
+        self.assertIn("não pode sair por meios não mágicos", spell)
+        self.assertIn("teste de Carisma", spell)
+        self.assertIn("sucesso permite sair", spell)
+        self.assertIn("falha desperdiça a magia ou efeito", spell)
+        self.assertIn("se estende ao Plano Etéreo", spell)
+
+        override_start = self.source.index('"55-gaiola-de-forca", "55-jaula-forca" -> copy(')
+        override_end = self.source.index('"5e-bola-fogo-retardada"', override_start)
+        override = self.source[override_start:override_end]
+        self.assertIn("barras de 1,3 cm de diâmetro espaçadas 1,3 cm", override)
+        self.assertIn("caixa sólida: cubo de até 3 m de lado", override)
+        self.assertIn('"55-gaiola-de-forca" to ("Forcecage" to "Cárcere de Energia")', self.source)
+        self.assertIn('"55-jaula-forca" to ("Forcecage" to "Cárcere de Energia")', self.source)
+
 
     def test_foresight_and_freedom_of_movement_2024_match_class_and_core_benefits(self):
         start = self.source.index('s("55-previsao"')
