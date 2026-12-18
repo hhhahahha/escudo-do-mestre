@@ -365,8 +365,8 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             78,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 149)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 148)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |", self.inventory)
         self.assertIn("| Fichas restantes para revisão integral | **227** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
