@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Oitenta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 178 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 161 sem ID local ligado; assim, 251 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo e Terremoto, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 180 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 159 sem ID local ligado; assim, 249 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística e Elementalismo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -630,3 +630,22 @@ A ficha existente corresponde ao SRD 5.2.1: 8º círculo, Transmutação; Cléri
 **Teste de regressão:** `test_earthquake_2024_matches_srd_fissures_structures_and_collapse` protege o conjunto de efeitos. Nenhum texto de regra foi alterado.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+## Décima quinta rodada — Rajada Mística (*Eldritch Blast*) e Elementalismo (*Elementalism*)
+
+### Rajada Mística — *Eldritch Blast*
+
+**ID:** `55-rajada-mistica` · **Página impressa:** 126 · **Estado:** Adicionada e revisada.
+
+O SRD 5.2.1 inclui o truque para Bruxo: Evocação, 1 ação, alcance 120 pés, V/S, Instantânea; ataque mágico à distância contra uma criatura ou objeto; 1d10 de dano de força; dois feixes no nível 5, três no 11 e quatro no 17, com ataque separado por feixe e escolha de alvos iguais ou diferentes. O inventário não tinha ID local ligado e a ficha estava ausente do catálogo 2024. Foi incluída com título local “Rajada Mística” e nome original em inglês, além do alias “Raio Místico” para busca.
+
+### Elementalismo — *Elementalism*
+
+**ID:** `55-elementalismo` · **Página impressa:** 127 · **Estado:** Revisada e completada.
+
+A ficha já existia, mas seu efeito era resumido como utilidade genérica. O SRD traz cinco opções: Chamar o Ar, Chamar a Terra, Chamar o Fogo, Chamar a Água e Esculpir Elemento. Foram documentados os limites de Cubo de 1,5 m/quadrado de 1,5 m, o Cubo de 30 cm para esculpir matéria, a exceção para portas e venezianas mantidas abertas, a duração do aroma e da água criada (1 minuto) e a forma esculpida (1 hora). Círculo, escola, classe, conjuração, alcance, componentes e duração geral já conferiam; foram preservados.
+
+**Testes de regressão:** `test_eldritch_blast_2024_targets_creature_or_object_and_scales_beams` e `test_elementalism_2024_includes_all_five_effects_and_area_limits`.
+
+**Fontes primárias:** [SRD 5.2.1 oficial, página impressa 126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=126) e [página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
