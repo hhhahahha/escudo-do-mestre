@@ -1,22 +1,49 @@
-# EDM2.0 v2.39 — bibliotecas ativáveis por livro/suplemento
+# EDM2.0 v2.40 — auditoria editorial de magias
 
-**Estado:** concluída e aprovada para a main em 16 de dezembro de 2026.  
-**Versão:** versionName 2.39 / versionCode 142.  
-**Base:** v2.38 restaurada, versionCode 141.  
-**CI:** execução #1993 aprovada no commit ac879a14e2f9d06a369ee84facb4155355470a4f; APK assinado/verificado e artefatos gerados.  
-**Teste físico:** confirmado pelo responsável do projeto.
+**Estado:** planejamento e levantamento inicial concluídos; auditoria editorial em andamento.  
+**Base:** `main`, EDM2.0 v2.39 / versionCode 142.  
+**Branch:** `audit/editorial-audit-v240`.  
+**Alvo de release:** versionName 2.40 / versionCode 143, não aplicado até o aceite editorial.
 
-- [x] Restaurar e preservar a base funcional v2.38.
-- [x] Manter R8/minificação desativado e APK na faixa aproximada de 16 MB.
-- [x] Implementar controles locais por livro/suplemento nas edições 5e e 5.5e.
-- [x] Aplicar filtros à Biblioteca e ao seletor das caixinhas.
-- [x] Preservar magias personalizadas e reimpressões com atribuições múltiplas.
-- [x] Remover o gerenciador de download GZIP, o exportador ZIP e a infraestrutura de publicação por pacotes.
-- [x] Aprovar testes, auditoria, compilação, assinatura e verificação na CI.
-- [x] Confirmar o funcionamento no Android físico.
-- [x] Consolidar a versão 2.39 como principal e atualizar a documentação.
+- [x] Criar branch exclusiva sobre a main estável.
+- [x] Confirmar linha de base do catálogo em `overlay/SpellLibrary.kt`: 1.054 declarações, 1.052 IDs únicos.
+- [x] Confirmar a contagem por prefixo: 369 declarações/368 IDs únicos (2014), 385/384 (2024), 300/300 (suplementos).
+- [x] Comparar os IDs com as branches históricas de auditoria e recuperação; os 1.052 IDs únicos coincidem, sem perda de IDs em relação a essas bases.
+- [x] Confirmar que os 214 campos-base genéricos de classe possuem resolução dinâmica e os 92 marcadores de progressão possuem entradas de mapeamento.
+- [x] Criar o plano de auditoria e atualizar a matriz editorial.
+- [ ] Reconciliar todos os lotes de `SPELL_AUDIT.md` com a matriz, por ID e publicação.
+- [ ] Marcar separadamente revisão integral, correção pontual, evidência secundária e ficha bloqueada.
+- [x] Cotejar Sussurros Dissonantes (`55-sussurros`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Fundir-se à Pedra (`55-fundir-pedra`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Mensagem (`55-mensagem`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Cotejar Reparar (`55-consertar`) com Basic Rules 2024 e SRD 5.2.1 oficial.
+- [x] Corrigir Espinho Mental (`55-espinho-mental`): remover sobrescrita incorreta de truque/Evocação e alinhar nível 2, Adivinhação, componentes, alcance, concentração, rastreamento e progressão ao SRD 2024.
+- [x] Corrigir Enfeitiçar Monstro (`55-enfeiticar-monstro`): corrigir alcance para 9 m e registrar o encerramento quando o conjurador/aliados causam dano ao alvo.
+- [x] Cotejar Acalmar Emoções (`55-acalmar-emocoes`) com SRD 5.2.1 e corrigir restrição a Humanoides, área, escolha de efeitos e encerramento.
+- [x] Criar testes de regressão para os sete registros revisados.
+- [x] Revisar individualmente as três magias de detecção da p. 123: Detectar o Bem e o Mal, Detectar Magia e Detectar Veneno e Doença; conferir classes, alcance, barreiras e modos de detecção.
+- [x] Revisar Detectar Pensamentos (`55-detectar-pensamentos`): Sentir/Ler Pensamentos, restrições de idioma/telepatia, sondagem profunda, ciência do alvo e contramedida de Inteligência (Arcana).
+- [x] Revisar Porta Dimensional (`55-porta-dimensional`): distância/direção, criatura voluntária, espaços de chegada e falha com dano de força.
+- [x] Corrigir Semiplano (`55-semiplano`): saída voluntária de criaturas com condição Caído e ligação a semiplanos anteriores ou de outro conjurador conhecidos.
+- [x] Corrigir Disfarçar-se (`55-disfarcar-se`): variação de altura/peso, restrição de membros e inspeção pela Ação de Estudar.
+- [x] Revisar Desintegrar (`55-desintegrar`): alvo visível, dano, desintegração, tamanho de objetos e progressão de +3d6.
+- [x] Adicionar testes de regressão individuais para Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se e Desintegrar.
+- [x] Reconciliar o inventário SRD 5.2.1: 77 revisadas, 262 pendentes, 170 títulos mapeados e 169 ainda sem ID vinculado.
+- [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
+- [x] Corrigir atribuição de fonte para Chuva de Meteoros (`55-chuva-meteoros`), Ilusão Menor (`55-ilusao-menor`) e Mente em Branco (`55-mente-em-branco`): SRD 5.2.1 e reimpressão no Player’s Handbook 2024.
+- [ ] Auditar mecanicamente estas três fichas, além das demais fichas SRD ainda sem revisão integral.
+- [ ] Cotejar todas as fichas do SRD 5.1 (2014).
+- [ ] Cotejar todas as fichas do Player’s Handbook 2024.
+- [ ] Cotejar todas as fichas do Player’s Handbook 2014.
+- [ ] Revisar os suplementos já presentes no catálogo, livro por livro, preservando reimpressões e variantes.
+- [ ] Confirmar listas de classe, componentes, tempo, alcance, duração, mecânica, exceções e progressão.
+- [ ] Adicionar testes de regressão para cada correção e para todos os mapeamentos de classe/progressão.
+- [ ] Executar CI, compilar e assinar o APK sem alterar R8/minificação.
+- [ ] Testar a versão candidata no Android físico antes de promovê-la.
 
-**Regra de segurança:** desativar uma fonte apenas oculta suas magias. Nenhuma ficha, magia personalizada ou catálogo incorporado é apagado.
+**Limites:** não adicionar novos livros nesta entrega; não misturar 2014 e 2024; não inferir regras ausentes; conteúdo D&D: World of Warcraft permanece em trilha separada. Não declarar um livro revisado enquanto houver IDs sem status individual.
+
+
 
 ---
 
@@ -103,15 +130,15 @@
 - [ ] Conferir as duas fichas com o texto licenciado da publicação.
 - [ ] Continuar a auditoria das 69 magias; resolver Eye Beam somente com fonte primária/licenciada.
 
-## Biblioteca de magias — seleção individual por fonte
+## Biblioteca de magias — seleção individual por fonte (concluída na v2.39)
 
-- [ ] Mostrar cada livro/suplemento como opção independente em Configurações para D&D 5e e 5.5e.
-- [ ] Guardar as preferências separadamente por edição.
-- [ ] Aplicar as opções à Biblioteca e ao seletor de magia das notas.
-- [ ] Ao desativar um livro, manter magias reimpressas que ainda tenham outra fonte ativa.
-- [ ] Manter magias personalizadas sempre visíveis.
-- [ ] Remover os fluxos antigos de download GZIP, exportação ZIP e publicação de pacotes.
-- [ ] Confirmar que desativar/reativar fontes não apaga dados e persiste após reiniciar o aplicativo.
+- [x] Mostrar cada livro/suplemento como opção independente em Configurações para D&D 5e e 5.5e.
+- [x] Guardar as preferências separadamente por edição.
+- [x] Aplicar as opções à Biblioteca e ao seletor de magia das notas.
+- [x] Ao desativar um livro, manter magias reimpressas que ainda tenham outra fonte ativa.
+- [x] Manter magias personalizadas sempre visíveis.
+- [x] Remover os fluxos antigos de download GZIP, exportação ZIP e publicação de pacotes.
+- [x] Confirmar que desativar/reativar fontes não apaga dados e persiste após reiniciar o aplicativo.
 
 ## V2.28 — reconciliar a lista de Paladino 2014
 

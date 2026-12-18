@@ -1,0 +1,973 @@
+#!/usr/bin/env python3
+"""Regression anchors for the v2.40 source-verified 2024 spell reviews."""
+from pathlib import Path
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+SPELLS = ROOT / "overlay" / "SpellLibrary.kt"
+WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
+
+
+class V240ReviewedSpellRegressionTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.source = SPELLS.read_text(encoding="utf-8")
+        cls.workflow = WORKFLOW.read_text(encoding="utf-8")
+
+    def test_dissonant_whispers_reaction_and_scaling_are_preserved(self):
+        self.assertIn('"55-sussurros"', self.source)
+        self.assertIn('deve usar imediatamente a Reação, se disponível, para se mover o mais longe possível', self.source)
+        self.assertIn('+1d6 de dano por nível do espaço acima do 1º.', self.source)
+        self.assertIn('Movimento reativo completo de Sussurros Dissonantes ausente', self.workflow)
+
+    def test_meld_into_stone_2024_uses_force_damage_and_2024_movement(self):
+        self.assertIn('id = "55-fundir-pedra"', self.source)
+        self.assertIn('source = "Basic Rules 2024 / SRD 5.2.1"', self.source)
+        self.assertIn('Toque a pedra e use 1,5 m de deslocamento para entrar nela.', self.source)
+        self.assertIn('6d6 de dano de força.', self.source)
+        self.assertIn('causa 50 de dano de força.', self.source)
+        self.assertIn('fica Caído.', self.source)
+
+    def test_message_2024_uses_no_verbal_component_and_2024_barriers(self):
+        self.assertIn('s("55-mensagem","Mensagem",0,"Transmutação","1 ação","36 m","V, S, M (um pequeno fio de cobre)","1 rodada"', self.source)
+        self.assertIn('components = "S, M (um fio de cobre)"', self.source)
+        self.assertIn('classes = "Bardo, Druida, Feiticeiro, Mago"', self.source)
+        self.assertIn('Silêncio mágico, 30 cm de pedra, metal ou madeira, ou uma fina folha de chumbo bloqueiam a magia.', self.source)
+
+    def test_mind_spike_2024_matches_srd_level_school_and_casting(self):
+        start = self.source.index('"55-espinho-mental", "Espinho Mental", 2, "Adivinhação"')
+        end = self.source.index('"55-forca-fantasmagorica"', start)
+        spell = self.source[start:end]
+        self.assertIn('"36 m"', spell)
+        self.assertIn('"S", "Concentração, até 1 hora"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn('3d8 de dano psíquico; metade em sucesso', spell)
+        self.assertIn('+1d8 de dano por nível do espaço acima do 2º.', spell)
+        self.assertIn('o alvo não pode se esconder de você', spell)
+        self.assertNotIn('cobertura total', spell)
+        self.assertNotIn('"55-espinho-mental" -> copy(', self.source)
+
+    def test_charm_monster_2024_range_is_30_feet(self):
+        self.assertIn(
+            '"55-enfeiticar-monstro", "Enfeitiçar Monstro", 4, "Encantamento", "1 ação", "9 m",',
+            self.source,
+        )
+        self.assertIn(
+            'até a magia terminar ou até você ou seus aliados causarem dano a ele',
+            self.source,
+        )
+
+    def test_mending_2024_does_not_claim_construct_repair(self):
+        self.assertIn('s("55-consertar","Reparar",0,"Transmutação","1 minuto","Toque","V, S, M (duas pedras magnéticas)","Instantânea"', self.source)
+        self.assertIn('classes = "Bardo, Clérigo, Druida, Feiticeiro, Mago"', self.source)
+        self.assertIn('A magia pode reparar fisicamente um item mágico, mas não restaura a magia dele.', self.source)
+        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
+        helper = self.source[helper_start:helper_end]
+        case_start = helper.index('"55-consertar" -> copy(')
+        case_end = helper.index('"5e-mensagem" -> copy(', case_start)
+        mending_override = helper[case_start:case_end]
+        self.assertNotIn("Constructo", mending_override)
+
+
+    def test_2024_spells_shared_by_srd_and_phb_keep_both_source_attributions(self):
+        shared_source = (
+            "SRD 5.2.1 (2024), resumo mecânico em português; "
+            "reimpresso em Player's Handbook (2024)"
+        )
+        meteor_start = self.source.index('"55-chuva-meteoros", "55-chuva-de-meteoros" -> copy(')
+        meteor_end = self.source.index('"supp-xge-mindspike" -> copy(', meteor_start)
+        self.assertIn(shared_source, self.source[meteor_start:meteor_end])
+
+        minor_start = self.source.index('"55-ilusao-menor" -> copy(')
+        minor_end = self.source.index("else -> this", minor_start)
+        self.assertIn(shared_source, self.source[minor_start:minor_end])
+
+        mind_blank_start = self.source.index('id = "55-mente-em-branco"')
+        mind_blank_end = self.source.index("        ),", mind_blank_start)
+        self.assertIn(shared_source, self.source[mind_blank_start:mind_blank_end])
+
+    def test_calm_emotions_2024_matches_srd_humanoid_targets_and_effects(self):
+        start = self.source.index('s("55-acalmar-emocoes"')
+        end = self.source.index('s("55-cone-frio"', start)
+        spell = self.source[start:end]
+        self.assertIn("Humanoides em uma Esfera de raio de 6 m", spell)
+        self.assertIn("centrada em um ponto que escolha dentro do alcance", spell)
+        self.assertIn("Escolha um dos efeitos para cada Humanoide que falhar", spell)
+        self.assertIn("Imune às condições Enfeitiçado e Amedrontado", spell)
+        self.assertIn("suprimida durante a duração, sem ser encerrada", spell)
+        self.assertIn("Indiferente às criaturas de sua escolha às quais é Hostil", spell)
+        self.assertIn("testemunhar seus aliados sofrerem dano", spell)
+        self.assertIn("a atitude do alvo retorna ao normal", spell)
+        self.assertIn("o alvo pode escolher falhar", spell)
+
+
+    def test_chain_lightning_2024_includes_visible_initial_target_and_objects(self):
+        start = self.source.index('sp("55-relampago-encadeado"')
+        end = self.source.index('sp("55-circulo-da-morte"', start)
+        spell = self.source[start:end]
+        self.assertIn("alvo que possa ver dentro do alcance", spell)
+        self.assertIn("Três raios saltam do alvo inicial para até três outros alvos", spell)
+        self.assertIn("cada um a até 9 m do alvo inicial", spell)
+        self.assertIn("podem ser criaturas ou objetos", spell)
+        self.assertIn("cada alvo só pode ser atingido por um dos raios", spell)
+        self.assertIn("10d8 de dano elétrico em falha ou metade em sucesso", spell)
+        self.assertIn("Um raio adicional salta do alvo inicial", spell)
+
+
+    def test_clairvoyance_2024_matches_srd_range_focus_and_sensor_rules(self):
+        start = self.source.index('sp("55-clarividencia"')
+        end = self.source.index('sp("55-nuvem-mortifera"', start)
+        spell = self.source[start:end]
+        self.assertIn('"10 minutos", "1,6 km"', spell)
+        self.assertIn("chifre adornado para ouvir ou olho de vidro para ver", spell)
+        self.assertIn("local familiar que já tenha visitado ou visto", spell)
+        self.assertIn("local óbvio que ainda não conheça", spell)
+        self.assertIn("Sensor intangível e invulnerável", spell)
+        self.assertIn("Como ação bônus, você pode alternar entre visão e audição", spell)
+        self.assertIn("orbe luminoso do tamanho aproximado de seu punho", spell)
+
+
+    def test_acid_arrow_2024_identity_is_not_the_2014_melf_spell(self):
+        self.assertIn('"5e-flecha-acida" to ("Melf\'s Acid Arrow" to "Flecha Ácida de Melf")', self.source)
+        self.assertIn('"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")', self.source)
+        self.assertIn('s("55-flecha-acida","Flecha Ácida",2,"Evocação","1 ação","27 m"', self.source)
+        self.assertIn('4d4 de ácido imediato e 2d4 no final do próximo turno', self.source)
+        self.assertIn('+1d4 no dano inicial e posterior por nível acima do 2º.', self.source)
+
+    def test_aid_2024_matches_srd_targets_hit_points_and_scaling(self):
+        self.assertIn('s("55-auxilio","Auxílio",2,"Abjuração","1 ação","9 m"', self.source)
+        self.assertIn('"Bardo, Clérigo, Druida, Paladino, Patrulheiro"', self.source)
+        self.assertIn('Cada alvo aumenta seus PV atuais e seu máximo de PV em 5.', self.source)
+        self.assertIn('O aumento de PV de cada alvo cresce em 5 por nível do espaço acima do 2º.', self.source)
+
+    def test_alarm_2024_includes_touch_or_entry_trigger_and_exempt_creatures(self):
+        self.assertIn('Escolha uma porta, uma janela ou uma área de até um Cubo de 6 m dentro do alcance.', self.source)
+        self.assertIn('sempre que uma criatura tocar ou entrar na área protegida', self.source)
+        self.assertIn('escolha quais criaturas não acionam o alarme', self.source)
+        self.assertIn('alarme audível', self.source)
+        self.assertIn('alarme mental', self.source)
+        self.assertIn('desperta você se estiver dormindo', self.source)
+
+    def test_alter_self_2024_preserves_change_appearance_and_natural_weapon_limits(self):
+        self.assertIn('não muda estatísticas, tamanho nem forma básica do corpo', self.source)
+        self.assertIn('garras (Cortante), presas (Perfurante), chifres (Perfurante) ou cascos (Contundente)', self.source)
+        self.assertIn('Quando usar um Ataque Desarmado para causar dano com a nova estrutura', self.source)
+        self.assertIn('usa o modificador do atributo de conjuração nas jogadas de ataque e dano, não Força', self.source)
+        self.assertIn('pode usar uma Ação Mágica para alterar a aparência novamente', self.source)
+
+    def test_animal_friendship_2024_charm_ends_when_caster_or_ally_deals_damage(self):
+        self.assertIn('s("55-amizade-animal","Amizade Animal",1,"Encantamento","1 ação","9 m"', self.source)
+        self.assertIn('"Bardo, Druida, Patrulheiro"', self.source)
+        self.assertIn('Sabedoria; falha: a Besta recebe a condição Enfeitiçado.', self.source)
+        self.assertIn('A magia termina se você ou um aliado causar dano ao alvo.', self.source)
+        self.assertIn('Você pode escolher uma Besta adicional por nível do espaço acima do 1º.', self.source)
+
+
+    def _completed_core_overrides(self):
+        start = self.source.index("private fun LibrarySpell.withCompletedSpellRules()")
+        end = self.source.index("private fun LibrarySpell.withCompletedSupplementMechanics()", start)
+        return self.source[start:end]
+
+    def test_augury_2024_uses_indifference_and_no_answer_chance(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-augurio" -> copy(')
+        end = helper.index('"55-banimento" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Indifference (nem bom nem mau)', spell)
+        self.assertIn('não considera circunstâncias', spell)
+        self.assertIn('chance cumulativa de 25% por conjuração após a primeira de não receber resposta', spell)
+        self.assertNotIn('leituras aleatórias', spell)
+
+    def test_banishment_2024_replaces_2014_native_plane_rule(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-banimento" -> copy(')
+        end = helper.index('"55-barreira-laminas" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('M (um pentáculo)', spell)
+        self.assertIn('semiplano inofensivo', spell)
+        self.assertIn('fica Incapacitada', spell)
+        self.assertIn('Aberração, Celestial, Elemental, criatura Feérica ou Corruptor', spell)
+        self.assertIn('local aleatório em um plano associado ao seu tipo de criatura', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 4º', spell)
+        self.assertNotIn('nativa de outro plano', spell)
+
+    def test_blade_barrier_2024_uses_force_damage_three_quarters_cover_and_difficult_terrain(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-barreira-laminas" -> copy(')
+        end = helper.index('"55-bencao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('6d10 de dano de força', spell)
+        self.assertIn('Cobertura de Três Quartos', spell)
+        self.assertIn('Terreno Difícil', spell)
+        self.assertIn('1,5 m de espessura', spell)
+        self.assertIn('entra no espaço da parede ou termina seu turno nele', spell)
+        self.assertIn('Uma criatura faz esse teste apenas uma vez por turno', spell)
+        self.assertNotIn('6d10 cortante', spell)
+        self.assertNotIn('cobertura total', spell)
+
+    def test_bless_2024_uses_holy_symbol_component_and_adds_d4(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bencao" -> copy(')
+        end = helper.index('"55-bom-fruto" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('símbolo sagrado avaliado em pelo menos 5 PO', spell)
+        self.assertIn('soma 1d4 ao resultado', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 1º', spell)
+        self.assertNotIn('gota de água benta', spell)
+
+    def test_goodberry_2024_matches_school_range_duration_and_bonus_action(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bom-fruto" -> copy(')
+        end = helper.index('"55-bordao-magico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('school = "Conjuração"', spell)
+        self.assertIn('range = "Pessoal"', spell)
+        self.assertIn('duration = "24 horas"', spell)
+        self.assertIn('Dez bagas aparecem em sua mão', spell)
+        self.assertIn('Ação Bônus', spell)
+        self.assertIn('nutrição suficiente para sustentá-la por um dia', spell)
+        self.assertIn('bagas não consumidas desaparecem', spell)
+
+    def test_shillelagh_2024_does_not_grant_magic_property(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-bordao-magico" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('dado de dano passa a ser d8', spell)
+        self.assertIn('escolhe entre dano de força ou o tipo normal da arma', spell)
+        self.assertIn('atributo de conjuração no lugar de Força', spell)
+        self.assertNotIn('A arma se torna mágica', spell)
+
+    def test_aura_of_life_and_barkskin_2024_already_match_srd(self):
+        aura_start = self.source.index('"55-aura-da-vida"')
+        aura = self.source[aura_start:aura_start + 1500]
+        self.assertIn('"Concentração, até 10 minutos"', aura)
+        self.assertIn('Resistência a dano necrótico', aura)
+        self.assertIn('PV máximos não podem ser reduzidos', aura)
+        self.assertIn('0 PV no início do turno recupera 1 PV', aura)
+
+        bark_start = self.source.index('s("55-casca-arvore"')
+        bark = self.source[bark_start:bark_start + 700]
+        self.assertIn('"1 ação bônus","Toque"', bark)
+        self.assertIn('"1 hora"', bark)
+        self.assertIn('"Druida, Patrulheiro"', bark)
+        self.assertIn('CA do alvo passa a ser 17', bark)
+        self.assertNotIn('Concentração,', bark.split('rules=')[0])
+
+
+    def test_befuddlement_2024_repeat_save_and_end_conditions_match_srd(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-embotamento", "55-enfraquecer-intelecto" -> copy(')
+        end = helper.index('"55-malogro", "55-murchar" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('10d12 de dano psíquico', spell)
+        self.assertIn('não pode conjurar magias nem realizar a ação Mágica', spell)
+        self.assertIn('Ao final de cada período de 30 dias', spell)
+        self.assertIn('Restauração Maior, Curar ou Desejo', spell)
+
+    def test_black_tentacles_2024_matches_srd_area_and_escape_action(self):
+        start = self.source.index('sp("55-tentaculos-negros"')
+        spell = self.source[start:start + 1800]
+        self.assertIn('"27 m"', spell)
+        self.assertIn('"Mago"', spell)
+        self.assertIn('Quadrado de 6 m de lado', spell)
+        self.assertIn('Terreno Difícil', spell)
+        self.assertIn('3d6 de dano contundente', spell)
+        self.assertIn('Força (Atletismo)', spell)
+        self.assertIn('cada criatura só faz esse teste uma vez por turno', spell)
+
+    def test_blight_2024_plant_creatures_automatically_fail(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-malogro", "55-murchar" -> copy(')
+        end = helper.index('"55-cegueira-surdez" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('criatura do tipo Planta falha automaticamente', spell)
+        self.assertIn('planta não mágica que não seja uma criatura', spell)
+        self.assertIn('apenas murcha e morre', spell)
+        self.assertIn('1d8 por nível do espaço acima do 4º', spell)
+        self.assertNotIn('Desvantagem', spell)
+        self.assertNotIn('não afeta mortos-vivos nem constructos', spell)
+
+    def test_blindness_deafness_2024_uses_120_foot_range(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-cegueira-surdez" -> copy(')
+        end = helper.index('"55-piscar" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('range = "36 m"', spell)
+        self.assertIn('Cega ou Surda', spell)
+        self.assertIn('Ao final de cada um dos turnos dela', spell)
+        self.assertIn('uma criatura adicional por nível do espaço acima do 2º', spell)
+
+    def test_blink_2024_uses_d6_and_ethereal_return_rules(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-piscar" -> copy(')
+        end = helper.index('"55-nublar", "55-desfoque" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('role 1d6', spell)
+        self.assertIn('resultado de 4 a 6', spell)
+        self.assertIn('Plano Etéreo', spell)
+        self.assertIn('no início do seu próximo turno', spell)
+        self.assertIn('não houver espaço desocupado nesse alcance', spell)
+        self.assertNotIn('role 1d20', spell)
+
+    def test_blur_2024_only_blindsight_or_truesight_bypass(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-nublar", "55-desfoque" -> copy(')
+        end = helper.index('"55-convocar-relampagos", "55-invocar-relampago" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Visão às Cegas ou Visão Verdadeira', spell)
+        self.assertNotIn('não dependa da visão', spell)
+        self.assertNotIn('consiga perceber ilusões', spell)
+
+    def test_burning_hands_2024_matches_srd(self):
+        start = self.source.index('"55-maos-flamejantes"')
+        spell = self.source[start:start + 1500]
+        self.assertIn('"Cone de 4,5 m"', spell)
+        self.assertIn('"3d6 de dano de fogo"', spell)
+        self.assertIn('Destreza; metade do dano em sucesso.', spell)
+        self.assertIn('Objetos inflamáveis', spell)
+        self.assertIn('+1d6 de dano por nível do espaço acima do 1º.', spell)
+
+    def test_call_lightning_2024_has_correct_cloud_height_and_magic_action(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-convocar-relampagos", "55-invocar-relampago" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('18 m de raio e 3 m de altura', spell)
+        self.assertIn('a até 1,5 m do ponto escolhido', spell)
+        self.assertIn('3d10 de dano elétrico por raio', spell)
+        self.assertIn('Ação Mágica', spell)
+        self.assertIn('ao ar livre durante uma tempestade', spell)
+        self.assertIn('1d10 por nível do espaço acima do 3º', spell)
+        self.assertNotIn('Cilindro de 18 m de altura e 18 m de raio', spell)
+
+
+
+    def test_charm_person_2024_damage_ends_charm_and_target_is_friendly(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-enfeiticar-pessoa" -> copy(')
+        end = helper.index('"55-toque-arrepiante" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Um Humanoide que você possa ver', spell)
+        self.assertIn('Vantagem se você ou seus aliados estiverem lutando', spell)
+        self.assertIn('até que você ou seus aliados causem dano a ele', spell)
+        self.assertIn('A criatura Enfeitiçada é Amigável a você', spell)
+        self.assertIn('sabe que foi Enfeitiçado por você', spell)
+
+    def test_chill_touch_2024_does_not_include_grasping_spectral_hand(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-toque-arrepiante" -> copy(')
+        end = helper.index('"55-orbe-cromatico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('ataque mágico corpo a corpo', spell)
+        self.assertIn('1d10 de dano necrótico', spell)
+        self.assertIn('não pode recuperar Pontos de Vida até o final do seu próximo turno', spell)
+        self.assertNotIn('mão espectral se agarra', spell)
+
+    def test_chromatic_orb_2024_has_duplicate_d8_leap_and_slot_limits(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-orbe-cromatico" -> copy(')
+        end = helper.index('"55-clone" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('diamante avaliado em pelo menos 50 PO', spell)
+        self.assertIn('3d8 de dano ácido, frio, fogo, elétrico, veneno ou trovejante', spell)
+        self.assertIn('dois ou mais dados d8', spell)
+        self.assertIn('a até 9 m do alvo atingido', spell)
+        self.assertIn('espaço de 2º círculo ou superior', spell)
+        self.assertIn('no máximo um número de vezes igual ao nível do espaço gasto', spell)
+        self.assertIn('Uma criatura só pode ser alvo uma vez por conjuração', spell)
+
+    def test_clone_2024_flesh_is_target_not_material_component(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-clone" -> copy(')
+        end = helper.index('"55-nuvem-mortifera", "55-nevoa-mortal" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('diamante avaliado em pelo menos 1.000 PO, consumido pela magia', spell)
+        self.assertIn('recipiente selável avaliado em pelo menos 2.000 PO', spell)
+        self.assertNotIn('carne da criatura, consumida', spell)
+        self.assertIn('pelo menos 1 polegada cúbica de sua carne', spell)
+        self.assertIn('alma está em outro lugar', spell)
+
+    def test_cloudkill_aliases_share_srd_trigger_and_movement_rules(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-nuvem-mortifera", "55-nevoa-mortal" -> copy(')
+        end = helper.index('"55-leque-colorido", "55-leque-cromatico" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Esfera de 6 m de raio', spell)
+        self.assertIn('Pesadamente Obscurecida', spell)
+        self.assertIn('5d8 de dano de veneno', spell)
+        self.assertIn('quando a esfera se move para o espaço dela', spell)
+        self.assertIn('quando entra na esfera ou quando termina seu turno nela', spell)
+        self.assertIn('Uma criatura faz esse teste apenas uma vez por turno', spell)
+        self.assertIn('se move 3 m para longe de você', spell)
+        self.assertNotIn('mais pesada que o ar', spell)
+
+    def test_color_spray_aliases_use_constitution_save_not_hit_point_pool(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-leque-colorido", "55-leque-cromatico" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('Cone de 4,5 m originado em você', spell)
+        self.assertIn('teste de resistência de Constituição', spell)
+        self.assertIn('fica Cega até o final do seu próximo turno', spell)
+        self.assertNotIn('6d10', spell)
+        self.assertNotIn('pontos de vida atuais', spell)
+
+    def test_circle_of_death_2024_matches_srd_range_component_and_scaling(self):
+        start = self.source.index('sp("55-circulo-da-morte"')
+        spell = self.source[start:start + 1000]
+        self.assertIn('"45 m"', spell)
+        self.assertIn('pérola negra triturada de pelo menos 500 PO', spell)
+        self.assertIn('Esfera de 18 m de raio', spell)
+        self.assertIn('8d8 de dano necrótico', spell)
+        self.assertIn('+2d8 de dano por nível do espaço acima do 6º', spell)
+
+    def test_command_2024_all_five_options_and_upcast_match_srd(self):
+        start = self.source.index('s("55-comando"')
+        spell = self.source[start:start + 1600]
+        for option in ('Aproximar', 'Largar', 'Fugir', 'Deitar', 'Parar'):
+            self.assertIn(option, spell)
+        self.assertIn('mais curta e direta', spell)
+        self.assertIn('1,5 m', spell)
+        self.assertIn('não realiza ação nem ação bônus', spell)
+        self.assertIn('criatura adicional por nível do espaço acima do 1º', spell)
+
+
+
+
+    def test_commune_2024_uses_incense_and_cumulative_no_answer_chance(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-comunhao" -> copy(')
+        end = helper.index('"55-confusao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('components = "V, S, M (incenso)"', spell)
+        self.assertIn('até três perguntas', spell)
+        self.assertIn('resposta correta para cada uma', spell)
+        self.assertIn('chance cumulativa de 25% por conjuração após a primeira de não receber resposta', spell)
+        self.assertNotIn('água benta', spell)
+        self.assertNotIn('água profana', spell)
+
+    def test_commune_with_nature_2024_lists_all_five_facts_and_scope(self):
+        first = self.source.index('sp("55-comunhao-com-natureza"')
+        second = self.source.index('s("55-comunhao-natureza"')
+        for start in (first, second):
+            spell = self.source[start:start + 1500]
+            self.assertIn('4,8 km ao ar livre', spell)
+            self.assertIn('90 m em cavernas', spell)
+            self.assertIn('A magia não funciona onde a natureza foi substituída por construções', spell)
+            for phrase in ('povoados', 'portais planares', 'ND 10', 'planta, mineral ou Besta', "corpos d'água"):
+                self.assertIn(phrase, spell)
+
+    def test_comprehend_languages_2024_preserves_touch_and_reading_limits(self):
+        start = self.source.index('s("55-compreender-idiomas"')
+        spell = self.source[start:start + 900]
+        self.assertIn('"Pessoal"', spell)
+        self.assertIn('"1 hora"', spell)
+        self.assertIn('fuligem e sal', spell)
+        self.assertIn('Ao tocar a superfície', spell)
+        self.assertIn('uma página por minuto', spell)
+        self.assertIn('não decifra códigos', spell)
+        self.assertIn('mensagens secretas', spell)
+
+    def test_compulsion_2024_uses_bonus_action_horizontal_direction_and_repeat_save(self):
+        start = self.source.index('s("55-compulsao"')
+        spell = self.source[start:start + 1300]
+        self.assertIn('"9 m"', spell)
+        self.assertIn('ação bônus', spell)
+        self.assertIn('direção horizontal', spell)
+        self.assertIn('caminho mais seguro', spell)
+        self.assertIn('repete o teste de Sabedoria', spell)
+        self.assertIn('em sucesso, a magia termina para ele', spell)
+
+    def test_cone_of_cold_2024_includes_druid_and_full_damage_rule(self):
+        start = self.source.index('s("55-cone-frio"')
+        spell = self.source[start:start + 1100]
+        self.assertIn('"Druida, Feiticeiro, Mago"', spell)
+        self.assertIn('"Cone de 18 m."', spell)
+        self.assertIn('"8d8 de frio."', spell)
+        self.assertIn('Constituição; metade em sucesso.', spell)
+        self.assertIn('estátua congelada', spell)
+        self.assertIn('+1d8 por nível do espaço acima do 5º', spell)
+
+    def test_confusion_2024_has_full_d10_table_and_radius_upcast(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-confusao" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('Esfera de 3 m de raio', spell)
+        self.assertIn('não pode realizar Ações Bônus nem Reações', spell)
+        self.assertIn('rola 1d10 no início', spell)
+        self.assertIn('1 norte, 2 leste, 3 sul, 4 oeste', spell)
+        self.assertIn('2–6: não se move nem realiza ações', spell)
+        self.assertIn('7–8: não se move e realiza a ação Atacar', spell)
+        self.assertIn('9–10: escolhe seu comportamento', spell)
+        self.assertIn('Ao final de cada um dos seus turnos', spell)
+        self.assertIn('raio da esfera aumenta em 1,5 m', spell)
+        self.assertNotIn('quando a magia surge ou quando começam seu turno', spell)
+
+    def test_conjure_animals_2024_matches_pack_movement_and_once_per_turn_trigger(self):
+        start = self.source.index('sp("55-conjurar-animais"')
+        spell = self.source[start:start + 1900]
+        self.assertIn('"18 m"', spell)
+        self.assertIn('Matilha Grande', spell)
+        self.assertIn('Concentração, até 10 minutos', spell)
+        self.assertIn('mover a matilha até 9 m', spell)
+        self.assertIn('a até 3 m de uma criatura', spell)
+        self.assertIn('Cada criatura só faz o teste uma vez por turno', spell)
+        self.assertIn('Vantagem em testes de resistência de Força', spell)
+        self.assertIn('+1d10 de dano por nível do espaço acima do 3º', spell)
+
+    def test_conjure_celestial_2024_matches_cylinder_lights_and_movement(self):
+        start = self.source.index('s("55-conjurar-celestial"')
+        spell = self.source[start:start + 1900]
+        self.assertIn('"27 m"', spell)
+        self.assertIn('Cilindro de 3 m de raio e 12 m de altura', spell)
+        self.assertIn('Luz Curativa', spell)
+        self.assertIn('Luz Solarizante', spell)
+        self.assertIn('pode mover o cilindro até 9 m', spell)
+        self.assertIn('Uma criatura só pode ser afetada uma vez por turno', spell)
+        self.assertIn('+1d12 para a cura e para o dano por nível do espaço acima do 7º', spell)
+
+
+
+
+    def test_conjure_elemental_2024_uses_one_d8_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-elemental" -> copy(')
+        end = helper.index('"55-conjurar-feerico" -> copy(', start)
+        self.assertIn('1d8 por nível do espaço acima do 5º', helper[start:end])
+        self.assertNotIn('2d8 por nível do espaço acima do 5º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-elemental"')
+        spell = self.source[declaration:declaration + 1700]
+        self.assertIn('"Druida, Mago"', spell)
+        self.assertIn('8d8', spell)
+        self.assertIn('4d8 adicionais', spell)
+        self.assertIn('condição Contido', spell)
+
+    def test_conjure_fey_2024_uses_one_d12_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-feerico" -> copy(')
+        end = helper.index('"55-conjurar-elementais-menores" -> copy(', start)
+        self.assertIn('1d12 por nível do espaço acima do 6º', helper[start:end])
+        self.assertNotIn('2d12 por nível do espaço acima do 6º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-feerico"')
+        spell = self.source[declaration:declaration + 1500]
+        self.assertIn('"Druida"', spell)
+        self.assertIn('"18 m"', spell)
+        self.assertIn('3d12', spell)
+        self.assertIn('Amedrontado', spell)
+        self.assertIn('ação bônus', spell)
+
+    def test_conjure_minor_elementals_2024_uses_one_d8_slot_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-conjurar-elementais-menores" -> copy(')
+        end = helper.index('"55-contato-extraplanar" -> copy(', start)
+        self.assertIn('1d8 por nível do espaço acima do 4º', helper[start:end])
+        self.assertNotIn('2d8 por nível do espaço acima do 4º', helper[start:end])
+        declaration = self.source.index('s("55-conjurar-elementais-menores"')
+        spell = self.source[declaration:declaration + 1200]
+        self.assertIn('Emanação de 4,5 m', spell)
+        self.assertIn('+2d8 de dano ácido, frio, fogo ou elétrico', spell)
+        self.assertIn('Terreno Difícil', spell)
+
+    def test_conjure_woodland_beings_2024_uses_druid_ranger_and_once_per_turn(self):
+        declaration = self.source.index('s("55-conjurar-seres-floresta"')
+        spell = self.source[declaration:declaration + 1500]
+        self.assertIn('"Druida, Patrulheiro"', spell)
+        self.assertIn('Emanação de 3 m', spell)
+        self.assertIn('5d8 de dano de força', spell)
+        self.assertIn('save="Sabedoria;', spell)
+        self.assertIn('uma vez por turno', spell)
+        self.assertIn('Desengajar como ação bônus', spell)
+        self.assertIn('+1d8 de dano por nível do espaço acima do 4º', spell)
+
+    def test_contact_other_plane_2024_has_dc15_and_exact_failure_effect(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-contato-extraplanar" -> copy(')
+        end = helper.index('"55-contingencia" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Inteligência CD 15', spell)
+        self.assertIn('até cinco perguntas', spell)
+        self.assertIn('Em sucesso', spell)
+        self.assertIn('6d6 de dano psíquico', spell)
+        self.assertIn('fica Incapacitado até concluir um Descanso Longo', spell)
+        self.assertIn('Restauração Maior conjurada em você encerra esse efeito', spell)
+
+    def test_contagion_2024_matches_three_successes_or_failures_and_poisoned_gate(self):
+        declaration = self.source.index('s("55-contagio"')
+        spell = self.source[declaration:declaration + 1900]
+        self.assertIn('"7 dias"', spell)
+        self.assertIn('11d8 de dano necrótico', spell)
+        self.assertIn('três sucessos ou três falhas', spell)
+        self.assertIn('Três sucessos encerram a magia', spell)
+        self.assertIn('três falhas fazem a condição durar 7 dias', spell)
+        self.assertIn('novo teste de Constituição', spell)
+
+    def test_contingency_2024_triggers_on_first_occurrence_whether_wanted_or_not(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-contingencia" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('magia de 5º círculo ou inferior', spell)
+        self.assertIn('tempo de conjuração de uma ação', spell)
+        self.assertIn('gasta os espaços de magia de ambas', spell)
+        self.assertIn('imediatamente após o gatilho acontecer pela primeira vez, queira você ou não', spell)
+        self.assertIn('afeta somente você', spell)
+        self.assertIn('encerra a anterior', spell)
+        self.assertIn('componente material deixar de estar com você', spell)
+
+    def test_continual_flame_2024_material_cost_and_light_radii_match_srd(self):
+        declaration = self.source.index('s("55-chama-continua"')
+        spell = self.source[declaration:declaration + 1000]
+        self.assertIn('pó de rubi no valor de 50 PO ou mais, consumido', spell)
+        self.assertIn('"Até ser dissipada"', spell)
+        self.assertIn('Luz plena em raio de 6 m e penumbra por mais 6 m', spell)
+        self.assertIn('não produz calor nem consome combustível', spell)
+        self.assertIn('Pode ser coberta ou escondida, mas não apagada', spell)
+
+
+
+    def test_control_water_2024_has_official_classes_and_four_effects(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-controlar-agua" -> copy(')
+        end = helper.index('"55-criar-destruir-agua" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('Clérigo, Druida, Mago', self.source[self.source.index('s("55-controlar-agua"'):self.source.index('s("55-controlar-agua"') + 400])
+        self.assertIn('uma mistura de água e poeira', spell)
+        for effect in ('Inundação:', 'Separar Água:', 'Redirecionar Fluxo:', 'Redemoinho:'):
+            self.assertIn(effect, spell)
+        self.assertIn('25% de chance de virar', spell)
+        self.assertIn('2d8 de dano contundente', spell)
+        self.assertIn('Força (Atletismo)', spell)
+
+    def test_control_weather_2024_matches_five_mile_radius_and_outdoor_limit(self):
+        start = self.source.index('s("55-controlar-clima"')
+        spell = self.source[start:start + 1800]
+        self.assertIn('"Clérigo, Druida, Mago"', spell)
+        self.assertIn('Raio de 8 km centrado em você', spell)
+        self.assertIn('termina antecipadamente se entrar em um recinto fechado', spell)
+        self.assertIn('1d4 × 10 minutos', spell)
+        self.assertIn('Precipitação:', spell)
+        self.assertIn('Temperatura:', spell)
+        self.assertIn('Vento:', spell)
+
+    def test_counterspell_2024_uses_constitution_save_and_does_not_expend_slot(self):
+        start = self.source.index('sp("55-contramagica"')
+        spell = self.source[start:start + 1300]
+        self.assertIn('Constituição; falha: a magia se dissipa sem efeito', spell)
+        self.assertIn('ação, ação bônus ou Reação usada para conjurá-la é desperdiçada', spell)
+        self.assertIn('esse espaço não é gasto', spell)
+        self.assertIn('Feiticeiro, Bruxo, Mago', spell)
+
+    def test_create_food_and_water_2024_matches_quantities_and_spoilage(self):
+        start = self.source.index('s("55-criar-comida-agua"')
+        spell = self.source[start:start + 1100]
+        self.assertIn('45 pounds', spell) if '45 pounds' in spell else self.assertIn('20 kg de comida e 114 litros', spell)
+        self.assertIn('114 litros de água fresca', spell)
+        self.assertIn('estraga após 24 horas', spell)
+        self.assertIn('"Clérigo, Paladino"', spell)
+
+    def test_create_or_destroy_water_2024_uses_sand_and_upcasts_quantity_or_cube(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criar-destruir-agua" -> copy(')
+        end = helper.index('"55-criar-mortos-vivos" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('uma mistura de água e areia', spell)
+        self.assertIn('38 litros', spell)
+        self.assertIn('Cubo de 9 m', spell)
+        self.assertIn('38 litros adicionais', spell)
+        self.assertIn('aumenta em 1,5 m', spell)
+        self.assertNotIn('apenas 38 litros', spell)
+
+    def test_create_undead_2024_has_corpse_size_control_and_updated_upcast_types(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criar-mortos-vivos" -> copy(')
+        end = helper.index('"55-criacao" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('150 PO para cada cadáver', spell)
+        self.assertIn('Humanoides Médios ou Pequenos', spell)
+        self.assertIn('só pode conjurar esta magia à noite', spell)
+        self.assertIn('Esquivar e só se move para evitar dano', spell)
+        self.assertIn('continua a segui-la até completar a tarefa', spell)
+        self.assertIn('Carniçais Vorazes ou Aparições', spell)
+        self.assertIn('duas Múmias', spell)
+        self.assertNotIn('Carniçais Grandes', spell)
+
+    def test_creation_2024_uses_paintbrush_materials_table_and_cube_scaling(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-criacao" -> copy(')
+        end = helper.index('"55-curar-ferimentos" -> copy(', start)
+        spell = helper[start:end]
+        self.assertIn('M (um pincel)', spell)
+        self.assertIn('Cubo de 1,5 m', spell)
+        self.assertIn('Pendor das Sombras', spell)
+        self.assertIn('Matéria vegetal: 24 horas', spell)
+        self.assertIn('Pedra ou cristal: 12 horas', spell)
+        self.assertIn('Metais preciosos: 1 hora', spell)
+        self.assertIn('Gemas: 10 minutos', spell)
+        self.assertIn('Adamantina ou mitral: 1 minuto', spell)
+        self.assertIn('aumenta em 1,5 m', spell)
+
+    def test_cure_wounds_2024_does_not_exclude_undead_or_constructs(self):
+        helper = self._completed_core_overrides()
+        start = helper.index('"55-curar-ferimentos" -> copy(')
+        end = helper.index('    else -> this', start)
+        spell = helper[start:end]
+        self.assertIn('2d8 + seu modificador de atributo de conjuração', spell)
+        self.assertNotIn('não tem efeito sobre Mortos-Vivos', spell)
+        self.assertNotIn('nem Constructos', spell)
+        declaration = self.source.index('s("55-curar-ferimentos"')
+        self.assertIn('2d8 para cada nível do espaço acima do 1º', self.source[declaration:declaration + 1000])
+
+    def test_dancing_lights_2024_matches_srd_light_radius_spacing_and_movement(self):
+        start = self.source.index('s("55-luzes-dancantes"')
+        end = self.source.index('s("55-mensagem"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Ilusão","1 ação","36 m"', spell)
+        self.assertIn('"V, S, M (um pouco de fósforo)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("até quatro luzes do tamanho de tochas", spell)
+        self.assertIn("uma única forma brilhante de tamanho Médio e vagamente humanoide", spell)
+        self.assertIn("Penumbra em um raio de 3 m", spell)
+        self.assertIn("Ação Bônus", spell)
+        self.assertIn("até 18 m", spell)
+        self.assertIn("a até 6 m de outra luz criada por esta magia", spell)
+        self.assertIn("desaparece se sair do alcance da magia", spell)
+        self.assertNotIn("cubo de 9 m", spell)
+        self.assertNotIn("distrair observadores", spell)
+        self.assertNotIn("marcar um caminho", spell)
+
+    def test_darkness_2024_matches_srd_object_emission_and_light_dispelling(self):
+        start = self.source.index('s("55-escuridao"')
+        end = self.source.index('s("55-visao-no-escuro"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Escuridão",2,"Evocação","1 ação","18 m"', spell)
+        self.assertIn('"V, M (pele de morcego e um pedaço de carvão)"', spell)
+        self.assertIn('"Concentração, até 10 minutos"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn('Esfera de 4,5 m de raio', spell)
+        self.assertIn('Emanação de 4,5 m a partir do objeto escolhido', spell)
+        self.assertIn('objeto que não esteja sendo vestido ou carregado', spell)
+        self.assertIn('Visão no Escuro não atravessa a escuridão', spell)
+        self.assertIn('luz não mágica não a ilumina', spell)
+        self.assertIn('cobrir o objeto com algo opaco', spell)
+        self.assertIn('Luz Plena ou Penumbra criada por magia de 2º círculo ou inferior', spell)
+        self.assertIn('essa outra magia é dissipada', spell)
+
+    def test_darkvision_2024_both_catalog_ids_match_srd_45m_rule(self):
+        expected = (
+            '"Visão no Escuro",2,"Transmutação","1 ação","Toque",'
+            '"V, S, M (uma cenoura seca)","8 horas",'
+            '"Druida, Patrulheiro, Feiticeiro, Mago"'
+        )
+        for spell_id in ("55-visao-no-escuro", "55-visao-noturna"):
+            start = self.source.index(f's("{spell_id}"')
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn(expected, spell)
+            self.assertIn("alcance de 45 m", spell)
+        self.assertIn('"visaonoescuro" to "darkvision"', self.source)
+        self.assertIn('"visaonoturna" to "darkvision"', self.source)
+
+    def test_daylight_2024_both_catalog_ids_match_srd_sunlight_and_dispelling(self):
+        expected = (
+            '"Luz do Dia",3,"Evocação","1 ação","18 m","V, S","1 hora",'
+            '"Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro"'
+        )
+        for spell_id in ("55-luz-do-dia", "55-luz-dia"):
+            start = self.source.index(f's("{spell_id}"')
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn(expected, spell)
+            self.assertIn("Esfera de 18 m de raio", spell)
+            self.assertIn("Emanação de 18 m a partir do objeto escolhido", spell)
+            self.assertIn("penumbra por mais 18 m", spell.lower())
+            self.assertIn("objeto que não esteja sendo vestido ou carregado", spell)
+            self.assertIn("Luz Plena equivalente à luz solar", spell)
+            self.assertIn("cobrir o objeto com algo opaco", spell)
+            self.assertIn("Escuridão criada por magia de 3º círculo ou inferior", spell)
+            self.assertIn("essa outra magia é dissipada", spell)
+        self.assertIn('"55-luz-do-dia" to ("Daylight" to "Luz do Dia")', self.source)
+        self.assertIn('"55-luz-dia" to ("Daylight" to "Luz do Dia")', self.source)
+
+    def test_death_ward_2024_uses_unrestricted_zero_hp_clause(self):
+        start = self.source.index('s("55-protecao-morte"')
+        end = self.source.index("),", start) + 2
+        spell = self.source[start:end]
+        self.assertIn('"Proteção contra a Morte",4,"Abjuração","1 ação","Toque","V, S","8 horas","Clérigo, Paladino"', spell)
+        self.assertIn("Na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia", spell)
+        self.assertIn("em vez disso fica com 1 PV, e a magia termina", spell)
+        self.assertIn("Se a magia ainda estiver ativa quando o alvo for sujeito a um efeito que o mataria instantaneamente sem causar dano", spell)
+        self.assertIn("esse efeito é negado contra o alvo, e a magia termina", spell)
+        self.assertNotIn("sem ser morto instantaneamente", spell)
+
+    def test_delayed_blast_fireball_2024_both_ids_match_srd_accumulation_and_explosion(self):
+        declarations = (
+            ('sp("55-bola-fogo-retardada"', '55-bola-fogo-retardada'),
+            ('s("55-bola-fogo-adiavel"', '55-bola-fogo-adiavel'),
+        )
+        for declaration, spell_id in declarations:
+            start = self.source.index(declaration)
+            end = self.source.index("),", start) + 2
+            spell = self.source[start:end]
+            self.assertIn('"Bola de Fogo', spell)
+            self.assertIn('7,"Evocação","1ação","45m"', "".join(spell.split()))
+            self.assertIn('"Concentração, até 1 minuto"', spell)
+            self.assertIn('"Feiticeiro, Mago"', spell)
+            self.assertIn('"V, S, M (', spell)
+            self.assertNotIn("pequena bola", spell.lower())
+        start = self.source.index('"55-bola-fogo-retardada", "55-bola-fogo-adiavel" -> copy(')
+        end = self.source.index('"55-espada-arcana" -> copy(', start)
+        override = self.source[start:end]
+        self.assertIn('areaOfEffect = "Esfera de 6 m de raio"', override)
+        self.assertIn('12d6 de dano de fogo inicial; +1d6 no final de cada turno seu enquanto a magia não terminar', override)
+        self.assertIn('Destreza; falha: dano de fogo acumulado total. Sucesso: metade do dano.', override)
+        self.assertIn('Quando a magia termina, a conta explode', override)
+        self.assertIn('Se uma criatura tocar a conta antes do fim da magia', override)
+        self.assertIn('arremessar a conta até 12 m', override)
+        self.assertIn('entrar no espaço de uma criatura ou colidir com um objeto sólido', override)
+        self.assertIn('objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar', override.lower())
+        self.assertIn('O dano-base aumenta em 1d6 por nível do espaço acima do 7º.', override)
+        self.assertIn('"55-bola-fogo-retardada" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
+        self.assertIn('"55-bola-fogo-adiavel" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
+
+    def test_detect_spells_2024_match_srd_page_123_and_regressions(self):
+        start = self.source.index('s("55-detectar-bem-mal"')
+        end = self.source.index('s("55-retirada-expedita"', start)
+        detect_evil = self.source[start:end]
+        self.assertIn('"Detectar o Bem e o Mal",1,"Adivinhação","1 ação","Pessoal","V, S","Concentração, até 10 minutos","Clérigo, Paladino"', detect_evil)
+        self.assertIn("Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos", detect_evil)
+        self.assertIn("magia Consagrar está ativa no local e onde", detect_evil)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_evil)
+
+        start = self.source.index('s("55-detectar-magia"')
+        end = self.source.index('s("55-visao-noturna"', start)
+        detect_magic = self.source[start:end]
+        self.assertIn('"1 ação ou ritual"', detect_magic)
+        self.assertIn('"Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago"', detect_magic)
+        self.assertIn('area="Raio de 9 m centrado em você."', detect_magic)
+        self.assertIn("usar a Ação Mágica", detect_magic)
+        self.assertIn("Se o efeito foi criado por uma magia, você aprende a escola dessa magia", detect_magic)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_magic)
+        self.assertNotIn("metal comum", detect_magic)
+
+        start = self.source.index('s("55-detectar-veneno-doenca"')
+        end = self.source.index('s("55-purificar-alimentos"', start)
+        detect_poison = self.source[start:end]
+        self.assertIn('"1 ação ou ritual"', detect_poison)
+        self.assertIn('"V, S, M (uma folha de teixo)"', detect_poison)
+        self.assertIn('"Clérigo, Druida, Paladino, Patrulheiro"', detect_poison)
+        self.assertIn("presença e a localização de venenos, criaturas venenosas ou peçonhentas e contágios mágicos a até 9 m", detect_poison)
+        self.assertIn("Identifica o tipo de veneno, criatura ou contágio em cada caso", detect_poison)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_poison)
+
+
+    def test_detect_thoughts_2024_matches_srd_sense_read_and_deep_probe_rules(self):
+        start = self.source.index('s("55-detectar-pensamentos"')
+        end = self.source.index('s("55-polimorfia"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Detectar Pensamentos",2,"Adivinhação","1 ação","Pessoal","V, S, M (uma moeda de cobre)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("Sentir Pensamentos:", spell)
+        self.assertIn("conheçam idiomas ou sejam telepáticas, mas não lê o conteúdo", spell)
+        self.assertIn("Ler Pensamentos:", spell)
+        self.assertIn("escolha uma criatura que possa ver ou cuja presença tenha detectado", spell)
+        self.assertIn("Se ela não conhecer idiomas nem for telepática, você não aprende nada", spell)
+        self.assertIn("pode usar a Ação Mágica para sondar mais fundo", spell)
+        self.assertIn("o alvo faz um teste de resistência de Sabedoria", spell)
+        self.assertIn("o alvo sabe que você sondou sua mente", spell)
+        self.assertIn("teste de Inteligência (Arcana) contra sua CD de magia", spell)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", spell)
+
+    def test_dimension_door_2024_matches_srd_range_willing_creature_and_failure(self):
+        start = self.source.index('s("55-porta-dimensional"')
+        end = self.source.index('s("55-disfarcar-se"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Porta Dimensional",4,"Conjuração","1 ação","150 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("possa ver, visualizar ou descrever indicando distância e direção", spell)
+        self.assertIn("Pode levar uma criatura voluntária próxima", spell)
+        self.assertIn("A criatura voluntária deve estar a até 1,5 m de você", spell)
+        self.assertIn("aparece em um espaço a até 1,5 m do destino", spell)
+        self.assertIn("cada viajante sofre 4d6 de dano de força e o teletransporte falha", spell)
+        self.assertIn('"55-porta-dimensional" -> copy(', self.source)
+        self.assertIn("4d6 de dano de força a cada criatura transportada se o destino estiver ocupado ou totalmente preenchido por objetos.", self.source)
+
+
+    def test_demiplane_2024_matches_srd_room_exit_and_known_links(self):
+        start = self.source.index('s("55-semiplano"')
+        end = self.source.index('s("55-muralha-espinhos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Semiplano",8,"Conjuração","1 ação","18 m","S","1 hora","Feiticeiro, Bruxo, Mago"', spell)
+
+        helper = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch14Rules2026()")
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch15Rules2026()", helper)
+        helper_block = self.source[helper:helper_end]
+        case_start = helper_block.index('"55-semiplano" -> copy(')
+        override = helper_block[case_start:]
+        self.assertIn("porta sombria Média", override)
+        self.assertIn("sala vazia de 9 m em cada dimensão", override)
+        self.assertIn("objetos no semiplano permanecem lá", override)
+        self.assertIn("Criaturas também permanecem, a menos que escolham sair pela porta quando ela desaparece", override)
+        self.assertIn("surgem Caídas nos espaços desocupados mais próximos", override)
+        self.assertIn("semiplano criado por conjuração anterior sua", override)
+        self.assertIn("conhecer a natureza e o conteúdo de um semiplano criado por outra criatura", override)
+
+    def test_disguise_self_2024_matches_physical_illusion_limits_and_study_action(self):
+        start = self.source.index('s("55-disfarcar-se"')
+        end = self.source.index('s("55-emaranhar"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Disfarçar-se",1,"Ilusão","1 ação","Pessoal","V, S","1 hora","Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("até 30 cm mais alto ou mais baixo", spell)
+        self.assertIn("mais pesado ou mais leve", spell)
+        self.assertIn("mesma disposição básica de membros", spell)
+        self.assertIn("não resiste à inspeção física", spell)
+        self.assertIn("objetos atravessam partes ilusórias", spell)
+        self.assertIn("Ação de Estudar", spell)
+        self.assertIn("teste de Inteligência (Investigação) contra sua CD de magia", spell)
+
+    def test_disintegrate_2024_matches_visible_target_force_damage_and_upcast(self):
+        start = self.source.index('sp("55-desintegrar"')
+        end = self.source.index('sp("55-bola-fogo-retardada"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Desintegrar",6,"Transmutação","1 ação","18 m"', spell)
+        self.assertIn('"Feiticeiro, Mago"', spell)
+        self.assertIn("um alvo que você possa ver", spell)
+        self.assertIn("10d6 + 40 de dano de força", spell)
+        self.assertIn("teste de resistência de Destreza", spell)
+        self.assertIn("são desintegrados em pó cinzento", spell)
+        self.assertIn("só pode ser restaurada por Ressurreição Verdadeira ou Desejo", spell)
+        self.assertIn("objeto não mágico Grande ou menor", spell)
+        self.assertIn("Cubo de 3 m de lado", spell)
+        self.assertIn("+3d6 de dano por nível do espaço acima do 6º", spell)
+
+    def test_dispel_evil_and_good_2024_matches_srd_dismissal_destinations(self):
+        start = self.source.index('s("55-dissipar-bem-mal"')
+        end = self.source.index('s("55-praga-insetos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dissipar o Bem e o Mal",5,"Abjuração","1 ação","Pessoal","V, S, M (prata e ferro em pó)","Concentração, até 1 minuto","Clérigo, Paladino"', spell)
+        self.assertIn("Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos", spell)
+        self.assertIn("Desvantagem nas jogadas de ataque contra você", spell)
+        self.assertIn("Ação Mágica", spell)
+        self.assertIn("criatura Possuída ou com a condição Enfeitiçado ou Amedrontado", spell)
+        self.assertIn("salvaguarda de Carisma", spell)
+        self.assertIn("se ainda não estiver nele", spell)
+        self.assertIn("Mortos-Vivos que estejam fora de seu plano natal são enviados ao Shadowfell", spell)
+        self.assertIn("Fadas são enviadas ao Feywild", spell)
+        self.assertIn('save="Carisma; falha:', spell)
+
+
+    def test_dispel_magic_2024_includes_ranger_and_upcast_automatic_dispel(self):
+        start = self.source.index('s("55-dissipar-magia"')
+        end = self.source.index(') else listOf(', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dissipar Magia",3,"Abjuração","1 ação","36 m","V, S","Instantânea","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("Magias de 3º círculo ou inferior terminam", spell)
+        self.assertIn("CD 10 + o círculo da magia", spell)
+        self.assertIn("Em sucesso, a magia termina", spell)
+        self.assertIn("encerra automaticamente uma magia no alvo", spell)
+        self.assertIn("igual ou inferior ao nível do espaço usado", spell)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)

@@ -812,7 +812,8 @@ jobs:
             test "$(grep -Fc "s(\"$spell_id\"" "$SPELLS")" -eq 0 || { echo "::error::Declaração secundária repetida na biblioteca 5.5e: $spell_id"; exit 1; }
           done
           grep -Fq 'Uma criatura nativa do plano em que a magia foi conjurada retorna quando a magia termina' "$SPELLS" || { echo "::error::Retorno do alvo de Banimento ausente"; exit 1; }
-          grep -Fq 'O sensor pode ser percebido por uma criatura capaz de vê-lo ou detectá-lo' "$SPELLS" || { echo "::error::Visibilidade do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'orbe luminoso do tamanho aproximado de seu punho' "$SPELLS" || { echo "::error::Aparência visível do sensor de Clarividência ausente"; exit 1; }
+          grep -Fq 'Como ação bônus, você pode alternar entre visão e audição' "$SPELLS" || { echo "::error::Alternância sensorial de Clarividência ausente"; exit 1; }
           grep -Fq 'dentro do conhecimento da entidade contatada' "$SPELLS" || { echo "::error::Limite de conhecimento de Comunhão ausente"; exit 1; }
           # Quarta leva: consolidar os cinco últimos pares de declarações duplicadas 5.5e.
           for spell_id in 55-explosao-solar 55-ressurreicao-verdadeira 55-animar-objetos 55-animar-mortos 55-encontrar-montaria; do
@@ -1177,7 +1178,8 @@ jobs:
           grep -Fq '"55-animar-objetos" to ("Animate Objects" to "Animar Objetos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-animar-mortos" to ("Animate Dead" to "Animar Mortos")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-encontrar-montaria" to ("Find Steed" to "Convocar Montaria")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
-          grep -Fq "\"55-flecha-acida\" to (\"Melf's Acid Arrow\" to \"Flecha Ácida de Melf\")" "$SPELLS" || { echo "::error::Nome canônico PT-BR de Melf's Acid Arrow 2024 ausente ou incorreto"; exit 1; }
+          grep -Fq '"55-flecha-acida" to ("Acid Arrow" to "Flecha Ácida")' "$SPELLS" || { echo "::error::Nome canônico PT-BR de Acid Arrow 2024 ausente ou incorreto"; exit 1; }
+          grep -Fq "\"5e-flecha-acida\" to (\"Melf's Acid Arrow\" to \"Flecha Ácida de Melf\")" "$SPELLS" || { echo "::error::Nome canônico PT-BR de Melf's Acid Arrow 2014 ausente ou incorreto"; exit 1; }
           grep -Fq '"5e-flecha-acida" to ("Melf' "$SPELLS" || { echo "::error::Nome canônico PT-BR de Melf's Acid Arrow 2014 ausente"; exit 1; }
           grep -Fq '"5e-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra")' "$SPELLS" || { echo "::error::Nome canônico 2014 de Meld into Stone ausente"; exit 1; }
           grep -Fq '"55-fundir-pedra" to ("Meld into Stone" to "Fundir-se à Pedra")' "$SPELLS" || { echo "::error::Nome canônico 2024 de Meld into Stone ausente"; exit 1; }
@@ -1716,7 +1718,7 @@ jobs:
           grep -Fq 's("55-curar-ferimentos-massa","Curar Ferimentos em Massa",5,"Abjuração"' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: escola incorreta"; exit 1; }
           grep -Fq '5d8 + seu modificador de habilidade de conjuração em pontos de vida' "$SPELLS" || { echo "::error::Mass Cure Wounds 2024: cura incorreta"; exit 1; }
 
-          # Auditoria individual — lote alfabético 3: Meld into Stone, Melf's Acid Arrow, Melf's Minute Meteors, Mending e Message.
+          # Auditoria individual — lote alfabético 3: Meld into Stone, Acid Arrow 2024, Melf's Acid Arrow 2014, Melf's Minute Meteors, Mending e Message.
           grep -Fq 'id = "5e-fundir-pedra"' "$SPELLS" || { echo "::error::Meld into Stone 2014 ausente"; exit 1; }
           grep -Fq 'id = "55-fundir-pedra"' "$SPELLS" || { echo "::error::Meld into Stone 2024 ausente"; exit 1; }
           grep -Fq '6d6 de dano contundente' "$SPELLS" || { echo "::error::Meld into Stone 2014: expulsão parcial ausente"; exit 1; }
@@ -1724,7 +1726,10 @@ jobs:
           grep -Fq 'id = "5e-flecha-acida"' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2014 ausente"; exit 1; }
           grep -Fq 'name = "Flecha Ácida de Melf"' "$SPELLS" || { echo "::error::Melf's Acid Arrow: nome canônico ausente"; exit 1; }
           grep -Fq 'pó de folha de ruibarbo e estômago de víbora' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2014: componentes incompletos"; exit 1; }
-          grep -Fq 'pó de folha de ruibarbo)' "$SPELLS" || { echo "::error::Melf's Acid Arrow 2024: componente incorreto"; exit 1; }
+          grep -Fq 'pó de folha de ruibarbo)' "$SPELLS" || { echo "::error::Acid Arrow 2024: componente incorreto"; exit 1; }
+          grep -Fq 'sempre que uma criatura tocar ou entrar na área protegida' "$SPELLS" || { echo "::error::Alarme 2024: gatilho de toque/entrada ausente"; exit 1; }
+          grep -Fq 'não muda estatísticas, tamanho nem forma básica do corpo' "$SPELLS" || { echo "::error::Alterar-se 2024: limites de mudança de aparência ausentes"; exit 1; }
+          grep -Fq 'Quando usar um Ataque Desarmado para causar dano com a nova estrutura' "$SPELLS" || { echo "::error::Alterar-se 2024: regra de armas naturais ausente"; exit 1; }
           grep -Fq 'supp-xge-melfsminutemeteors' "$SPELLS" || { echo "::error::Melf's Minute Meteors: registro suplementar ausente"; exit 1; }
           grep -Fq 'supp-eepc-' "$SPELLS" || { echo "::error::Reimpressões EEPC/XGE: separação de origem ausente"; exit 1; }
           grep -Fq 'Você cria dois meteoros adicionais por espaço acima do 3º.' "$SPELLS" || { echo "::error::Melf's Minute Meteors: progressão ausente"; exit 1; }
@@ -1746,8 +1751,13 @@ jobs:
           for spell_id in 5e-mente-em-branco 55-mente-em-branco 55-farpas-mentais; do
             grep -Fq "id = \"$spell_id\"" "$SPELLS" || { echo "::error::Lote alfabético 4: ficha ausente: $spell_id"; exit 1; }
           done
-          grep -Fq '"55-espinho-mental" -> copy(' "$SPELLS" || { echo "::error::Mind Spike 2024: override ausente"; exit 1; }
-          grep -Fq 'level = 0' "$SPELLS" || { echo "::error::Mind Spike 2024 deve ser truque"; exit 1; }
+          grep -Fq '"55-espinho-mental", "Espinho Mental", 2, "Adivinhação", "1 ação", "36 m",' "$SPELLS" || { echo "::error::Mind Spike 2024: nível, escola ou alcance incorreto"; exit 1; }
+          grep -Fq '"S", "Concentração, até 1 hora", "Feiticeiro, Bruxo, Mago"' "$SPELLS" || { echo "::error::Mind Spike 2024: componentes, duração ou classes incorretos"; exit 1; }
+          grep -Fq 'Em falha, você sempre sabe a localização do alvo' "$SPELLS" || { echo "::error::Mind Spike SRD 5.2.1: rastreamento do alvo ausente"; exit 1; }
+          grep -Fq 'o alvo não pode se esconder de você' "$SPELLS" || { echo "::error::Mind Spike 2024: regra contra esconder-se ausente"; exit 1; }
+          grep -Fq 'não recebe os benefícios dessa condição contra você' "$SPELLS" || { echo "::error::Mind Spike 2024: regra contra Invisível ausente"; exit 1; }
+          grep -Fq '+1d8 de dano por nível do espaço acima do 2º.' "$SPELLS" || { echo "::error::Mind Spike 2024: progressão ausente"; exit 1; }
+          if grep -Fq '"55-espinho-mental" -> copy(' "$SPELLS"; then echo "::error::Mind Spike 2024: sobrescrita antiga voltou"; exit 1; fi
           grep -Fq '"supp-xge-mindspike" -> copy(' "$SPELLS" || { echo "::error::Mind Spike XGE 2014: revisão ausente"; exit 1; }
           grep -Fq '"supp-tce-mindsliver" -> copy(' "$SPELLS" || { echo "::error::Mind Sliver TCE: revisão ausente"; exit 1; }
           grep -Fq '"5e-chuva-meteoros", "5e-enxame-meteoros" -> copy(' "$SPELLS" || { echo "::error::Meteor Swarm 2014: revisão ausente"; exit 1; }

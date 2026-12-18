@@ -1,3 +1,26 @@
+## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
+
+- Próxima atualização dedicada exclusivamente à revisão editorial e mecânica das fichas já existentes.
+- Mantém separados D&D 5e (2014), D&D 5.5e (2024) e cada fonte de suplemento.
+- Não adiciona interface, compactação, download ou alterações de arquitetura.
+- A linha de base atual na `main` é de 1.054 declarações e 1.052 IDs únicos: 368 IDs `5e-`, 384 IDs `55-` e 300 IDs `supp-`; duas declarações repetidas são consolidadas por identidade.
+- Versão alvo: versionName 2.40 / versionCode 143; não aplicada até concluir auditoria, regressões, CI e teste físico.
+
+## EDM2.0 v2.40 — auditoria editorial de magias (em preparação)
+
+- Inventário completo do SRD 5.2.1 (2024) registrado em `SRD_5_2_1_INVENTORY.md`: 339 magias listadas, 62 fichas revisadas individualmente, 162 títulos com IDs candidatos (100 ainda sem cotejo) e 177 títulos sem ID local vinculado; 277 fichas ainda aguardam revisão integral. A segunda rodada acrescenta Augúrio, Aura da Vida, Banimento, Barreira de Lâminas, Bênção, Bom Fruto, Bordão Místico e Pele de Árvore.
+- Corrigida a ficha de Espinho Mental, que estava incorretamente convertida em truque de Evocação; restaurados nível 2, escola Adivinhação, alcance 36 m, componente S, concentração, rastreamento e progressão do SRD 5.2.1.
+- Corrigido o alcance de Enfeitiçar Monstro de 27 m para 9 m e completada a regra de término quando o conjurador ou aliados causam dano ao alvo.
+- Corrigidas também as fichas de Acalmar Emoções, Relâmpago em Cadeia e Clarividência, com restrições de alvo, efeitos, visibilidade, objetos, alcance, foco e sensor alinhados ao SRD 5.2.1.
+- Corrigidas as atribuições compartilhadas de Chuva de Meteoros, Ilusão Menor e Mente em Branco, preservando a disponibilidade nas bibliotecas SRD e PHB 2024.
+- No lote seguinte, completados os gatilhos de toque/entrada e as exceções de Alarme; corrigidas as limitações de Mudar Aparência e a regra de Ataque Desarmado em Alterar-se.
+- Corrigida a identidade inglesa de Flecha Ácida: *Acid Arrow* em 2024, mantendo *Melf's Acid Arrow* exclusivamente na ficha 2014.
+- Acrescentadas assertions de regressão para impedir o retorno dessas divergências.
+- Corrigidos nesta segunda rodada: regra de presságio de Augúrio; identidade mecânica 2024 de Banimento; dano/cobertura/terreno de Barreira de Lâminas; componente de Bênção; escola, alcance, duração e Ação Bônus de Bom Fruto; removida a propriedade mágica indevida de Bordão Místico. Aura da Vida e Pele de Árvore foram confirmadas sem divergências nos campos auditados.
+- Terceira rodada: corrigidos os testes periódicos e formas de encerramento de Befuddlement; a falha automática das criaturas Planta em Blight; o alcance de Blindness/Deafness; a rolagem e o retorno planar de Blink; a exceção de Blindsight/Truesight em Blur; e a geometria, os alvos e o dano de Call Lightning. Black Tentacles e Burning Hands passaram sem divergências nos campos auditados.
+- A matriz e os testes de regressão foram atualizados; a PR #59 continua em draft, sem alterações na `main`. A CI do novo head ainda precisa ser executada e aprovada.
+- Trabalho restrito ao conteúdo editorial; nenhuma funcionalidade do app ou configuração R8/minificação foi alterada. A PR #59 permanece em rascunho e não há release 2.40 publicada.
+
 ## EDM2.0 v2.39 — bibliotecas por fonte (concluída em 16 de dezembro de 2026)
 
 - Abandona a distribuição da biblioteca em pacotes compactados; os catálogos 5e (2014) e 5.5e (2024) permanecem incorporados ao aplicativo.
@@ -545,3 +568,20 @@ Validação: a função foi incorporada à candidata v2.17, cuja compilação, a
 - Versão Android candidata: versionCode 121 / versionName 2.20.
 
 Validação: a CI #1529 passou na auditoria estática, compilação, assinatura, verificação e empacotamento. Os artefatos dessa execução receberam incorretamente rótulos v2.19; a correção dos nomes está nesta branch e aguarda nova execução da CI. Teste em dispositivo/emulador permanece pendente.
+
+
+- Quarta rodada do SRD 5.2.1: corrigidos Enfeitiçar Pessoa, Toque Necrótico, Orbe Cromático, Clone, Névoa Mortal e Leque Cromático; Círculo da Morte e Comando conferidos sem alterações. Os aliases de Névoa Mortal e Leque Cromático agora compartilham regras uniformes.
+- A correção de Clone separa corretamente o material consumido (diamante) do alvo alternativo (uma polegada cúbica de carne). Toque Necrótico não acrescenta mais a mão espectral persistente da redação antiga; Leque Cromático deixa de usar a reserva de PV de 2014.
+- Acrescentados oito testes de regressão para a quarta rodada. CI do novo head ainda precisa concluir; teste manual do APK continua pendente.
+
+
+- Quinta rodada do SRD 5.2.1: corrigidos componente e presságios de Comunhão, lista de classes de Cone de Frio e tabela d10/progressão de Confusão. Comunhão com a Natureza, Compreender Idiomas, Compulsão, Conjurar Animais e Conjurar Celestial foram conferidas sem alterações.
+- Oito testes de regressão novos cobrem esta rodada; a CI do novo head segue pendente até concluir os testes, auditoria e build. O teste manual do APK no dispositivo ainda não foi feito.
+
+
+- Sexta rodada do SRD 5.2.1: corrigidas as progressões de dano de Conjure Elemental (+1d8), Conjure Fey (+1d12) e Conjure Minor Elementals (+1d8), conforme o espaço acima do nível-base. Contact Other Plane recebeu a CD 15 e os efeitos completos de sucesso/falha; Contingency agora registra a ativação inevitável no primeiro gatilho. Conjure Woodland Beings, Contagion e Continual Flame passaram sem divergências nos campos auditados.
+- Foram adicionados oito testes de regressão para a sexta rodada. CI do novo head está em execução; o APK ainda precisa de teste manual no dispositivo.
+
+
+- Sétima rodada do SRD 5.2.1: Control Water recebeu as classes oficiais e os quatro efeitos completos; Create or Destroy Water ganhou o componente e escalonamento corretos; Create Undead foi alinhada às categorias de cadáver e às opções de Ghast/Wight/Mummy por círculo; Creation recebeu pincel, tabela de materiais e limites; Cure Wounds deixou de excluir Mortos-Vivos e Constructos. Control Weather, Counterspell e Create Food and Water foram confirmadas sem divergências nos campos auditados.
+- Oito testes de regressão da sétima rodada foram adicionados. As primeiras execuções identificaram assertions imprecisas, já corrigidas no head atual; a CI precisa concluir novamente.

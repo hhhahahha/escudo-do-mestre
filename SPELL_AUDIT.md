@@ -2914,3 +2914,45 @@ Nenhuma diferença mecânica, de classe, componente, tempo, alcance, duração o
 **Progresso do cotejo individual:** **43/43 pares examinados; auditoria de reimpressões EEPC/XGE concluída.** Foram preservados 86 registros (43 EEPC e 43 XGE), separados por fonte. Duas diferenças de lista de classe foram preservadas corretamente nos clones EEPC: Onda de Maré e Redemoinho. Esta conclusão cobre apenas o cotejo dessas 43 reimpressões e não declara concluída toda a auditoria de suplementos, variantes ou de D&D 5e/5.5e.
 
 **Fontes do lote:** [EEPC — PDF oficial, páginas 23–24](https://media.wizards.com/2016/downloads/DND/EE-Players-Companion.pdf#page=23); [Vento Protetor — D&D Beyond](https://www.dndbeyond.com/spells/2407-warding-wind); [Esfera Aquática — D&D Beyond](https://www.dndbeyond.com/spells/2408-watery-sphere); [Redemoinho — D&D Beyond](https://www.dndbeyond.com/spells/2409-whirlwind); [Redemoinho — lista opcional XGE](https://5e.tools/spells/whirlwind-xge.html).
+
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Acalmar Emoções
+
+**ID:** `55-acalmar-emocoes` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 114.
+
+O cotejo com a descrição oficial confirmou: 2º círculo, Encantamento, Bardo/Clérigo, 1 ação, alcance 60 pés (18 m), componentes V/S, Concentração de até 1 minuto e Esfera de raio de 20 pés (6 m) centrada em um ponto escolhido dentro do alcance. Cada Humanoide na área faz um teste de resistência de Carisma. Em falha, recebe um de dois efeitos, escolhido individualmente para cada criatura:
+
+- Imunidade às condições Enfeitiçado e Amedrontado até o fim da magia; condições preexistentes ficam suprimidas durante a duração.
+- Indiferença às criaturas escolhidas pelo conjurador às quais o alvo é Hostil. O efeito termina se o alvo sofrer dano ou testemunhar seus aliados sofrerem dano; quando a magia termina, sua atitude retorna ao normal.
+
+**Divergência corrigida:** a ficha anterior generalizava os alvos como criaturas, não explicitava a restrição a Humanoides, não distinguia os dois efeitos por criatura e omitia o retorno da atitude ao normal. A correção está restrita ao registro `55-acalmar-emocoes`; nenhum registro 2014 ou suplementar foi alterado.
+
+A opção de falhar voluntariamente no teste foi preservada por ser uma regra geral de testes de resistência da edição 2024, embora a própria descrição da magia não a repita.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para a restrição a Humanoides, a área, a escolha individual, imunidade/supressão, indiferença, encerramento e retorno da atitude.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
+
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Relâmpago em Cadeia
+
+**ID:** `55-relampago-encadeado` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 114.
+
+A ficha mantém 6º círculo, Evocação, Feiticeiro/Mago, 1 ação, alcance de 150 pés (45 m), componentes V/S/M (três alfinetes de prata) e duração instantânea. O cotejo confirmou que o conjurador escolhe um alvo visível dentro do alcance; três raios saltam desse alvo para até três outros alvos escolhidos, cada um a até 30 pés (9 m) do alvo inicial. O alvo inicial e os adicionais podem ser criaturas ou objetos, e cada alvo só pode ser atingido por um dos raios. Cada alvo faz teste de resistência de Destreza, sofrendo 10d8 de dano elétrico em falha ou metade em sucesso. Cada nível de espaço acima do 6º acrescenta um raio que salta do alvo inicial para outro alvo.
+
+**Divergência corrigida:** a ficha anterior não explicitava que o alvo inicial precisava estar visível, que alvos adicionais podiam ser objetos, nem que os raios adicionais da progressão partem do alvo inicial. Nenhum registro 2014 foi alterado.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para visibilidade, quantidade e alcance dos alvos, alvos criatura/objeto, alvo único por raio, teste/dano e progressão.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Chain Lightning](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChainLightning); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114).
+
+## Auditoria editorial v2.40 — SRD 5.2.1 (2024): Clarividência
+
+**ID:** `55-clarividencia` · **Estado:** Revisada e corrigida · **Fonte:** SRD 5.2.1, página 115.
+
+A ficha mantém 3º círculo, Adivinhação, Bardo/Clérigo/Feiticeiro/Mago, conjuração de 10 minutos, componentes V/S/M e Concentração de até 10 minutos. O alcance foi corrigido de 1,5 km para 1 milha (aproximadamente 1,6 km). O foco vale pelo menos 100 PO: chifre adornado para ouvir ou olho de vidro para ver. O sensor invisível pode ser criado em local familiar já visitado/visto ou em local óbvio ainda desconhecido. Ao conjurar, escolhe-se ver ou ouvir através dele; uma ação bônus permite alternar os sentidos. O sensor é intangível e invulnerável, e uma criatura capaz de vê-lo por meios como Ver o Invisível ou Visão Verdadeira percebe um orbe luminoso do tamanho aproximado de um punho.
+
+**Divergências corrigidas:** alcance métrico incorreto; foco material sem distinção entre as opções de audição/visão; omissão da localização óbvia não familiar, da troca entre sentidos por ação bônus e da aparência do sensor para percepção especial. A ficha corrigida permanece no ID 2024 `55-clarividencia`; nenhum registro 2014 foi alterado.
+
+**Regressão:** acrescentado teste em `tools/tests/test_v240_spell_editorial_review.py` para alcance, foco material, escolha do local, sensor intangível/invulnerável, alternância de sentidos e aparência.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Clairvoyance](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Clairvoyance); [SRD 5.2.1 oficial, página 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115).
+

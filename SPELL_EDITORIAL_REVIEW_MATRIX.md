@@ -1,60 +1,554 @@
 # Matriz de revisão editorial de magias
 
-**Início:** 14 de dezembro de 2026  
-**Escopo:** catálogo oficial de D&D 5e (2014) e D&D 5.5e (2024).  
-**Regra:** uma ficha só recebe status editorial concluído depois de comparação campo a campo com a fonte daquela edição e daquele livro. Aprovação estrutural do JSON não equivale a aprovação editorial.
+**Atualizada:** 18 de dezembro de 2026.  
+**Versão principal:** EDM2.0 v2.39 / versionCode 142.  
+**Trabalho editorial:** EDM2.0 v2.40, branch `audit/editorial-audit-v240`.  
+**Fonte canônica do catálogo:** `overlay/SpellLibrary.kt`.
+
+## Linha de base do catálogo
+
+Leitura direta do arquivo canônico na `main` da v2.39:
+
+| Grupo | Prefixo | Declarações | IDs únicos |
+|---|---|---:|---:|
+| D&D 5e (2014) | `5e-` | 369 | 368 |
+| D&D 5.5e (2024) | `55-` | 385 | 384 |
+| Suplementos | `supp-` | 300 | 300 |
+| **Total** |  | **1.054** | **1.052** |
+
+A contagem não comprova cobertura integral dos livros nem fidelidade editorial das descrições. Duas IDs têm duas declarações estáticas: `5e-flecha-acida` (Player’s Handbook 2014/SRD 5.1) e `55-inverter-gravidade` (dois lotes SRD 5.2.1); o carregador as consolida por identidade e elas serão revistas nas fases correspondentes. A comparação com `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` encontrou o mesmo conjunto de 1.052 IDs únicos. O total histórico de 1.230 é uma divergência documental/contábil, não evidência de perda.
 
 ## Critérios por ficha
 
-- Identidade: nome PT-BR, nome original, ID estável, edição e fonte bibliográfica.
-- Classificação: círculo, escola e listas de classe.
-- Conjuração: tempo, alcance, componentes e custos/consumo de materiais.
-- Efeito: alvo, área, teste de resistência, jogada de ataque, dano/cura, condições, movimento, duração e concentração.
-- Progressão: efeitos de truques e espaços de círculo superior.
-- Exceções: imunidades, restrições, limites de uso, escolhas e encerramento do efeito.
-- Fidelidade editorial: ausência de resumo que altere regra, omissão de cláusula ou mistura entre reimpressões.
+- **Identidade:** nome PT-BR, nome original, ID estável, edição e fonte bibliográfica.
+- **Classificação:** círculo, escola e listas de classe, antecedente ou restrições especiais.
+- **Conjuração:** tempo, alcance, componentes, custos e consumo de materiais.
+- **Efeito:** alvo, área, jogada de ataque, teste de resistência, dano/cura, condições, movimento, duração e concentração.
+- **Progressão:** escalonamento de truques por nível de personagem e efeitos em espaços superiores.
+- **Exceções:** imunidades, limites de criaturas/objetos, repetição de gatilhos, escolhas e encerramento do efeito.
+- **Fidelidade editorial:** nenhuma cláusula mecânica, errata ou diferença entre publicações pode ser omitida ou inventada.
 
 ## Status
 
-- **Não iniciada:** nenhuma comparação editorial feita.
-- **Em revisão:** fonte consultada; comparação ficha a ficha em andamento.
-- **Ajuste necessário:** divergência encontrada e ainda não corrigida.
-- **Revisada:** todos os campos aplicáveis comparados e aprovados.
-- **Bloqueada:** fonte primária/licenciada indisponível ou texto insuficiente.
+- **Não iniciada:** nenhuma comparação editorial da ficha foi feita.
+- **Em revisão:** fonte identificada; comparação ficha a ficha em andamento.
+- **Ajuste necessário:** divergência confirmada e ainda não corrigida.
+- **Revisada:** todos os campos aplicáveis comparados e aprovados contra a fonte identificada.
+- **Bloqueada:** fonte primária/licenciada indisponível ou evidência insuficiente.
 
-## Rodada 1 — correção confirmada
+Aprovação estrutural, conferência de título/círculo em índice público e comparação com transcrição secundária são evidências úteis, mas não equivalem automaticamente à revisão integral.
 
-| Edição | Grupo de fonte | Ficha | Resultado |
-|---|---|---|---|
-| 5.5e (2024) | SRD 5.2.1 (2024) | Sussurros Dissonantes — `55-sussurros` | Mecânica detalhada adicionada; teste de regressão incluído; aguardando CI |
+## Fontes compartilhadas entre SRD 5.2.1 e Player’s Handbook (2024)
 
-A referência consultada para esta ficha é a descrição oficial de magias do D&D Beyond Basic Rules 2024. A ficha exige que o conjurador veja o alvo, usa teste de Sabedoria, causa 3d6 de dano psíquico em falha e força movimento com a Reação disponível; em sucesso causa metade do dano e não força movimento. A progressão é +1d6 por nível do espaço acima do 1º.
+A conferência do índice oficial de magias do SRD e das descrições nas páginas pertinentes confirmou que estes registros devem permanecer disponíveis quando qualquer uma das duas bibliotecas for ativada:
 
-## Fila de revisão por edição e fonte
+| ID | Magia | Estado editorial da fonte |
+|---|---|---|
+| `55-chuva-meteoros` / `55-chuva-de-meteoros` | Chuva de Meteoros (*Meteor Swarm*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa desta ficha permanece pendente. |
+| `55-ilusao-menor` | Ilusão Menor (*Minor Illusion*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa permanece pendente. |
+| `55-mente-em-branco` | Mente em Branco (*Mind Blank*) | **Atribuição corrigida.** SRD 5.2.1 e reimpressão no Player’s Handbook 2024; a auditoria mecânica completa permanece pendente. |
+
+A fonte de cada ficha agora inclui ambas as publicações, para que os controles individuais de biblioteca não ocultem uma magia que também pertence ao SRD. Farpas Mentais (*Mind Sliver*), Telepatia (*Telepathy*), Palavra de Poder: Fortificar (*Power Word Fortify*) e Tempestade Radiante de Jallarzi (*Jallarzi’s Storm of Radiance*) não foram identificadas no texto de magias do SRD 5.2.1 consultado e continuam atribuídas ao Player’s Handbook 2024. Não confundir a entrada de regra geral “Telepatia” do glossário com a magia Telepathy.
+
+## Estado por edição e grupo de fonte
 
 ### D&D 5.5e (2024)
 
-| Grupo de fonte | Estado | Próximo trabalho |
-|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Revisar todas as fichas, começando pelas que têm campos mecânicos resumidos ou incompletos |
-| Player’s Handbook (2024) | Não iniciada | Comparar as fichas próprias do livro e conferir diferenças em relação ao SRD |
-| Suplementos 2024 e reimpressões | Não iniciada | Revisar individualmente por livro; não deduplicar apenas por nome |
+| Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
+|---|---|---|---|
+| SRD 5.2.1 (2024) | Em revisão | Setenta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 172 títulos com ID candidato localizado (93 ainda sem cotejo editorial) e 167 sem ID local ligado; assim, 260 fichas continuam pendentes de revisão integral. As fichas recentes incluem as três magias de detecção, Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal e Dissipar Magia, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
+| Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
 ### D&D 5e (2014)
 
-| Grupo de fonte | Estado | Próximo trabalho |
+| Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
+|---|---|---|---|
+| SRD 5.1 (2014) | Revisão parcial | Há correções e verificações pontuais no histórico, mas a matriz não possui uma lista completa de fichas aprovadas. | Inventariar cada ID do SRD e realizar cotejo integral por ficha. |
+| Player’s Handbook (2014) | Revisão parcial | Existem lotes documentados de 7º, 8º e 9º círculos, além de fichas corrigidas e listas de classe. | Consolidar os lotes por ID e revisar todos os círculos restantes. |
+| Suplementos 2014 e reimpressões | Revisão parcial | Auditorias de Tasha, Xanathar, EEPC e outros livros foram iniciadas; o cotejo EEPC/XGE registra 43/43 pares examinados. | Confirmar cada publicação, errata, componente e lista de classe; manter separadas as variantes. |
+
+### Conteúdo parceiro não pertencente às regras centrais de D&D
+
+| Grupo | Estado | Tratamento |
 |---|---|---|
-| SRD 5.1 (2014) | Não iniciada | Revisar todas as fichas e preservar regras 2014 |
-| Player’s Handbook (2014) | Não iniciada | Comparar fichas e listas de classe contra a edição 2014 |
-| Suplementos 2014 e reimpressões | Não iniciada | Revisar individualmente por livro e registrar variantes |
+| D&D: World of Warcraft Gameplay Expansion | Trilha separada; revisão mecânica integral pendente | Manter 69 IDs reconciliados por título/círculo, mas não tratar metadados nem transcrições secundárias como validação integral do livro. |
+| Outros conteúdos parceiros | Revisão parcial | Identificar explicitamente a publicação e o grau de evidência; não misturar regras de parceiros com fontes oficiais de D&D. |
 
-## Registro de divergências
+## Rodada já registrada — Sussurros Dissonantes (2024)
 
-Cada divergência deve registrar: ID da ficha, edição, fonte exata, campo afetado, valor atual, valor confirmado na fonte, correção aplicada, teste de regressão e link/referência consultada. Se duas publicações divergirem, manter registros separados ou atribuições de fonte explícitas; não escolher uma versão silenciosamente.
+| Edição | Fonte | Ficha | Evidência / estado |
+|---|---|---|---|
+| 5.5e (2024) | SRD 5.2.1 | `55-sussurros` — Sussurros Dissonantes (*Dissonant Whispers*) | **Revisada.** Campos aplicáveis conferidos com D&D Beyond Basic Rules 2024 e SRD 5.2.1 oficial; regra de Reação protegida por assertion de CI. |
+| 5.5e (2024) | SRD 5.2.1 | `55-fundir-pedra` — Fundir-se à Pedra (*Meld into Stone*) | **Revisada.** Conjuração, alcance, componentes, duração, classes, custos de movimento, dano de força, expulsão e condição Caído conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-mensagem` — Mensagem (*Message*) | **Revisada.** Ação, alcance, componente S/M, duração, listas de classe, comunicação e bloqueios de barreira conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-consertar` — Reparar (*Mending*) | **Revisada.** Tempo, alcance, componentes, duração, listas de classe, limite do reparo e tratamento de itens mágicos conferidos contra a fonte oficial. |
+| 5.5e (2024) | SRD 5.2.1 | `55-espinho-mental` — Espinho Mental (*Mind Spike*) | **Revisada.** Corrigida divergência grave: nível 0/Evocação e componentes/alcance incorretos foram substituídos por nível 2/Adivinhação, S, 36 m e Concentração até 1 hora; rastreamento e progressão cotejados. |
+| 5.5e (2024) | SRD 5.2.1 | `55-enfeiticar-monstro` — Enfeitiçar Monstro (*Charm Monster*) | **Revisada.** Corrigido alcance de 27 m para 9 m e completado o encerramento do encanto quando o conjurador ou aliados causam dano ao alvo. Classes, salvaguarda, amizade e progressão conferidas. |
+| 5.5e (2024) | SRD 5.2.1 | `55-acalmar-emocoes` — Acalmar Emoções (*Calm Emotions*) | **Revisada e corrigida.** Restaurada a restrição a Humanoides, a esfera centrada em ponto escolhido, a escolha individual entre os dois efeitos e o retorno da atitude ao normal; teste de regressão adicionado. |
+| 5.5e (2024) | SRD 5.2.1 | `55-relampago-encadeado` — Relâmpago em Cadeia (*Chain Lightning*) | **Revisada e corrigida.** Explicitados o alvo inicial visível, os alvos adicionais a partir dele, o alcance relativo de 9 m, a possibilidade de atingir objetos e a regra de apenas um raio por alvo. |
+| 5.5e (2024) | SRD 5.2.1 | `55-clarividencia` — Clarividência (*Clairvoyance*) | **Revisada e corrigida.** Corrigido o alcance de 1,5 km para 1,6 km e completados os locais válidos do sensor, o foco material específico, a alternância entre visão/audição por ação bônus e sua aparência para visão especial. |
 
-## Limites desta rodada
+A documentação anterior indica alvo visível, teste de Sabedoria, dano psíquico, movimento pela Reação disponível, resultado em sucesso e progressão por espaço. A 2.39 passou pela CI, mas aprovação da build não substitui a conferência editorial da ficha.
 
-- A auditoria automática anterior confirmou 1.230 registros e IDs únicos, mas não certifica a fidelidade de cada descrição.
-- Os 69 registros de World of Warcraft seguem em trilha separada e não contam como revisão editorial de D&D.
-- A revisão de suplementos depende de fonte primária ou texto licenciado acessível. Não completar lacunas por inferência.
-- A aprovação para distribuição continua dependendo de análise de licenciamento independente da revisão editorial.
+
+## Ficha revisada — SRD 5.2.1 (2024): Sussurros Dissonantes
+
+**ID:** `55-sussurros` · **Estado:** Revisada.
+
+Conferência campo a campo da entrada canônica contra as descrições oficiais do D&D Beyond Basic Rules 2024 e do PDF do SRD 5.2.1:
+
+- Identidade: Dissonant Whispers; nível 1; Encantamento; Bardo.
+- Conjuração: 1 ação; alcance 18 m (60 pés); componente V; duração instantânea.
+- Efeito: uma criatura que o conjurador possa ver faz salvaguarda de Sabedoria; em falha sofre 3d6 psíquico e usa a Reação, se disponível, para se afastar pelo caminho mais seguro; em sucesso sofre metade do dano e não se move.
+- Progressão: +1d6 por nível do espaço acima do 1º.
+- A entrada contém o requisito de visão do alvo e não inclui concentração, área ou ataque, em conformidade com a fonte.
+
+**Proteção de regressão:** `.github/workflows/android.yml` inclui assertion que exige o trecho da movimentação pela Reação disponível. A aprovação de CI da versão principal não substitui esta conferência editorial, mas a assertion protege a regra contra remoção acidental.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Dissonant Whispers](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#DissonantWhispers); [SRD 5.2.1 oficial, página 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+## Rodada inicial — quatro fichas verificadas no SRD 5.2.1 (2024)
+
+### Fundir-se à Pedra — `55-fundir-pedra`
+
+**Estado:** Revisada. Identidade, nível 3, Transmutação, classes Clérigo/Druida/Patrulheiro, ação ou ritual, Toque, V/S, 8 horas, entrada e saída com 1,5 m de deslocamento, dano de 6d6 ou 50 de força e expulsão no espaço livre mais próximo com Caído foram conferidos. A regra de deslocamento em 1,5 m corresponde aos 5 pés da fonte.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Meld into Stone](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#MeldIntoStone); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Mensagem — `55-mensagem`
+
+**Estado:** Revisada. Truque de Transmutação, Bardo/Druida/Feiticeiro/Mago, ação, 36 m (120 pés), componente S/M (fio de cobre), duração de 1 rodada e regras de comunicação/barreiras conferidos. A sobrescrita corrigiu os dados-base antigos: remove V, inclui Druida e mantém apenas os bloqueios de barreira da regra 2024.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Message](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Message); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Reparar — `55-consertar`
+
+**Estado:** Revisada. Truque de Transmutação, Bardo/Clérigo/Druida/Feiticeiro/Mago, 1 minuto, Toque, V/S/M (duas pedras magnéticas), duração instantânea, reparo de uma ruptura ou rasgo até 30 cm e reparo físico de item mágico sem restaurar sua magia foram conferidos. A regra 2024 não concede a exceção de reparar Constructos que aparecia em descrições 2014 antigas.
+
+Fonte primária: [D&D Beyond — Basic Rules 2024, Mending](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Mending); [SRD 5.2.1 oficial, página 148](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=148).
+
+### Proteção de regressão
+
+O teste `tools/tests/test_v240_spell_editorial_review.py` protege as regras revistas de Sussurros Dissonantes, Fundir-se à Pedra, Mensagem e Reparar. O teste é descoberto pelo workflow existente de `unittest discover` em `tools/tests`; não altera o APK nem a lógica do aplicativo.
+
+## Correções confirmadas — rodada adicional SRD 5.2.1 (2024)
+
+### Espinho Mental — `55-espinho-mental` (*Mind Spike*)
+
+**Estado:** Revisada e corrigida. A ficha anterior continha uma sobrescrita editorial gravemente incorreta que convertia a magia em truque de Evocação. A fonte oficial confirma 2º círculo, Adivinhação, Feiticeiro/Bruxo/Mago, 1 ação, 36 m (120 pés), S, Concentração até 1 hora, salvaguarda de Sabedoria, 3d8 psíquico (metade em sucesso), rastreamento do alvo após falha enquanto ambos estão no mesmo plano, impedimento de esconder-se/invisibilidade contra o conjurador e +1d8 por espaço acima do 2º.
+
+**Correção aplicada:** removida a sobrescrita que declarava 0º círculo/Evocação e duração incorreta; base corrigida para 2º círculo/Adivinhação, alcance 36 m, componente S, concentração, regra de rastreamento e progressão. O ID de Mind Spike de XGE permanece como outra ficha, separada.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Mind Spike](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#MindSpike); [SRD 5.2.1 oficial, página 149](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=149).
+
+### Enfeitiçar Monstro — `55-enfeiticar-monstro` (*Charm Monster*)
+
+**Estado:** Revisada e corrigida. A fonte oficial confirma 4º círculo, Encantamento, Bardo/Druida/Feiticeiro/Bruxo/Mago, 1 ação, alcance 9 m (30 pés), V/S, duração de 1 hora e salvaguarda de Sabedoria com Vantagem se o conjurador ou aliados estiverem lutando contra a criatura. Em falha, o alvo fica Enfeitiçado e Amigável ao conjurador; o efeito termina quando a magia acaba ou quando o conjurador/aliados causam dano ao alvo. Ao fim, a criatura sabe que foi enfeitiçada. Espaços superiores afetam um alvo adicional por nível acima do 4º.
+
+**Correções aplicadas:** alcance de 27 m para 9 m e inclusão expressa da condição de encerramento por dano, preservando a duração e progressão da fonte.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Charm Monster](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CharmMonster); [SRD 5.2.1 oficial](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf).
+
+### Acalmar Emoções — `55-acalmar-emocoes` (*Calm Emotions*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página 114. A ficha mantém 2º círculo, Encantamento, Bardo/Clérigo, 1 ação, alcance de 18 m (60 pés), componentes V/S e Concentração de até 1 minuto. A área é uma Esfera de 6 m de raio centrada em um ponto escolhido dentro do alcance. Cada **Humanoide** na área faz teste de resistência de Carisma; em falha, recebe um dos dois efeitos, escolhido individualmente por criatura:
+
+1. Imunidade às condições Enfeitiçado e Amedrontado até o fim da magia; condições preexistentes ficam suprimidas durante a duração, não encerradas.
+2. Indiferença às criaturas escolhidas pelo conjurador às quais o alvo é Hostil; o efeito termina se o alvo sofrer dano ou testemunhar seus aliados sofrerem dano. Quando a magia termina, a atitude retorna ao normal.
+
+**Divergência encontrada:** a descrição anterior dizia genericamente “criaturas na área”, não limitava o alvo a Humanoides e não explicava a escolha separada de um efeito para cada alvo. A regra também omitia o retorno explícito da atitude ao normal. A correção foi aplicada somente ao ID `55-acalmar-emocoes`.
+
+**Falha voluntária:** mantida. Embora a descrição individual da magia não repita essa opção, a regra geral de testes de resistência de 2024 permite escolher falhar sem rolar; isso não é uma divergência da ficha.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora verifica a restrição a Humanoides, a esfera centrada no ponto escolhido, os dois efeitos, a supressão de condições, o gatilho de término e o retorno da atitude ao normal; também protege os alvos, os raios e a progressão de Relâmpago em Cadeia, além do alcance e dos sensores de Clarividência.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Calm Emotions](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#CalmEmotions); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114); [SRD 5.2.1 oficial, regra geral de testes de resistência, página 7](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=7).
+
+### Relâmpago em Cadeia — `55-relampago-encadeado` (*Chain Lightning*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página 114. A ficha mantém 6º círculo, Evocação, Feiticeiro/Mago, 1 ação, alcance de 45 m (150 pés), componentes V/S/M (três alfinetes de prata) e duração instantânea. O conjurador escolhe um alvo visível dentro do alcance; três raios saltam dele para até três outros alvos escolhidos, cada um a até 9 m do alvo inicial. O alvo inicial e cada alvo adicional podem ser criaturas ou objetos, e cada alvo só pode ser atingido uma vez. Todos fazem teste de resistência de Destreza, sofrendo 10d8 de dano elétrico em falha ou metade em sucesso. Cada nível de espaço acima do 6º acrescenta um raio que salta do alvo inicial para outro alvo.
+
+**Divergência corrigida:** o resumo anterior dizia apenas que o raio inicial saltava para alvos próximos; não registrava que o alvo inicial precisava estar visível, que os alvos adicionais podiam ser objetos, nem que o raio adicional dos espaços superiores parte do alvo inicial.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` verifica visibilidade do alvo inicial, limite dos alvos, distância em relação ao primeiro alvo, criaturas/objetos, alvo único por raio, salvaguarda/dano e progressão.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Chain Lightning](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#ChainLightning); [SRD 5.2.1 oficial, página 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114).
+
+### Clarividência — `55-clarividencia` (*Clairvoyance*)
+
+**Estado:** Revisada e corrigida contra o SRD 5.2.1, página 115. A ficha mantém 3º círculo, Adivinhação, Bardo/Clérigo/Feiticeiro/Mago, 10 minutos de conjuração, componentes V/S/M, Concentração de até 10 minutos e o sensor invisível. O alcance foi corrigido de 1,5 km para 1 milha (aproximadamente 1,6 km). O foco material vale pelo menos 100 PO e deve ser um chifre adornado para ouvir ou um olho de vidro para ver. O sensor pode ser colocado em local familiar que o conjurador já tenha visitado ou visto, ou em local óbvio ainda desconhecido. Ao conjurar, escolhe-se visão ou audição; como ação bônus, pode-se alternar entre os sentidos. O sensor é intangível e invulnerável; criaturas capazes de enxergá-lo por efeitos como Ver o Invisível ou Visão Verdadeira percebem um orbe luminoso aproximadamente do tamanho de um punho.
+
+**Divergências corrigidas:** alcance métrico abaixo da distância da fonte; foco genérico sem indicar qual objeto corresponde ao sentido escolhido; ausência das opções para local desconhecido, da troca de sentidos por ação bônus e da aparência do sensor para percepção especial.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` verifica o alcance, os dois focos, a escolha do local, a intangibilidade/invulnerabilidade, a troca por ação bônus e a aparência do sensor.
+
+**Fontes primárias:** [D&D Beyond — Basic Rules 2024, Clairvoyance](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#Clairvoyance); [SRD 5.2.1 oficial, página 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115).
+
+### Proteção de regressão
+
+`tools/tests/test_v240_spell_editorial_review.py` agora verifica nível, escola, alcance, componentes, duração, classes, efeito de rastreamento e progressão de Espinho Mental, além do alcance e término de Enfeitiçar Monstro e dos alvos/efeitos de Acalmar Emoções. Essas duas correções foram feitas apenas na branch da 2.40; a `main` 2.39 permanece intacta.
+
+## Reimpressões EEPC/XGE
+
+O relatório `SPELL_AUDIT.md` registra o cotejo individual de 43 pares EEPC/XGE (43/43), com 86 registros separados. Diferenças corrigidas por errata e divergências nas listas de classe, incluindo Onda de Maré e Redemoinho, foram preservadas.
+
+Este resultado cobre somente esses 43 pares. Não significa que toda a coleção de Xanathar, EEPC ou os demais suplementos esteja integralmente revisada.
+
+## Segunda rodada — oito fichas do SRD 5.2.1 (2024)
+
+**Inventário completo:** [`SRD_5_2_1_INVENTORY.md`](SRD_5_2_1_INVENTORY.md), com as 339 entradas oficiais, a distribuição por círculo e o estado individual de cobertura. Nesta rodada, oito fichas adicionais foram comparadas com as páginas oficiais pertinentes; o total individualmente revisado chega a 22.
+
+| ID | Magia | Página do SRD | Estado e resultado |
+|---|---|---:|---|
+| `55-augurio` | Augúrio (*Augury*) | 111 | **Revisada e corrigida.** O quarto presságio foi identificado como Indifference (nem bom nem mau), e a regra agora inclui circunstâncias que podem mudar o resultado e a chance cumulativa de 25% por conjuração após a primeira de não receber resposta. [Fonte oficial, p. 110](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111). |
+| `55-aura-da-vida` | Aura da Vida (*Aura of Life*) | 111 | **Revisada.** Emanação, Resistência a dano necrótico, proteção contra redução do máximo de PV e recuperação de 1 PV por aliado com 0 PV no início do turno correspondem à fonte; nenhum ajuste foi necessário. [Fonte oficial, p. 110](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=111). |
+| `55-banimento` | Banimento (*Banishment*) | 112 | **Revisada e corrigida.** Substituída a regra de retorno ao plano natal da versão 2014 pela regra 2024: pentáculo como componente, semiplano inofensivo, condição Incapacitado, destino especial para Aberrações/Celestiais/Elementais/Feéricos/Corruptores se a duração completa for mantida e escalonamento de alvos. [Fonte oficial, p. 111](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112). |
+| `55-barreira-laminas` | Barreira de Lâminas (*Blade Barrier*) | 113 | **Revisada e corrigida.** Dano alterado para força; cobertura ajustada para três quartos; Terreno Difícil, espessura da parede e gatilhos de entrada/fim do turno foram incluídos, com limite de uma salvaguarda por turno. [Fonte oficial, p. 112](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-bencao` | Bênção (*Bless*) | 113 | **Revisada e corrigida.** Componente material corrigido para símbolo sagrado avaliado em pelo menos 5 PO, e a regra agora afirma que o alvo soma 1d4 às jogadas de ataque e testes de resistência. [Fonte oficial, p. 112](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-bom-fruto` | Bom Fruto (*Goodberry*) | 137 | **Revisada e corrigida.** Escola Conjuração, alcance Pessoal, duração de 24 horas e consumo como Ação Bônus corrigidos; incluídos nutrição diária e desaparecimento de bagas não consumidas. [Fonte oficial, p. 136](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=137). |
+| `55-bordao-magico` | Bordão Místico (*Shillelagh*) | 162 | **Revisada e corrigida.** Removida a concessão indevida da propriedade mágica à arma; mantidos o dado de dano, a escolha entre força e tipo normal e os aprimoramentos por nível de personagem. [Fonte oficial, p. 161](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162). |
+| `55-casca-arvore` | Pele de Árvore (*Barkskin*) | 112 | **Revisada.** Ação bônus, Toque, duração de 1 hora, ausência de Concentração e CA 17 quando a CA atual for inferior correspondem à fonte; nenhum ajuste foi necessário. [Fonte oficial, p. 111](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112). |
+
+**Proteção de regressão:** sete testes adicionais foram incluídos em `tools/tests/test_v240_spell_editorial_review.py`, cobrindo as seis correções e a confirmação sem ajustes de Aura da Vida e Pele de Árvore. A execução da CI será vinculada ao novo head da PR; a aprovação anterior não é reaproveitada como aprovação deste commit.
+
+## Terceira rodada — oito magias do SRD 5.2.1 (2024)
+
+Foram revisadas mais oito magias, incluindo IDs duplicados/aliases que representam o mesmo título inglês. O total sobe para **30 fichas revisadas individualmente**.
+
+| ID(s) | Magia | Página do SRD | Estado e resultado |
+|---|---|---:|---|
+| `55-embotamento` / `55-enfraquecer-intelecto` | Suplício (*Befuddlement*) | 112 | **Revisada e corrigida.** Os dois IDs agora compartilham a regra: 10d12 psíquico em falha, bloqueio de magias e ação Mágica, novo teste ao fim de cada período de 30 dias, e encerramento por Restauração Maior, Curar ou Desejo. [Fonte oficial, p. 112](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112). |
+| `55-tentaculos-negros` | Tentáculos Negros (*Black Tentacles*) | 113 | **Revisada.** Área de 6 m quadrados, Terreno Difícil, teste de Força, dano contundente, condição Contida, limite de uma tentativa por turno e ação para escapar correspondem à fonte nos campos auditados. [Fonte oficial, p. 113](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-malogro` / `55-murchar` | Malogro (*Blight*) | 113 | **Revisada e corrigida.** Criaturas do tipo Planta agora falham automaticamente no teste; uma planta não mágica que não seja criatura murcha e morre sem teste. Removida a regra antiga de imunidade a mortos-vivos e constructos. [Fonte oficial, p. 113](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-cegueira-surdez` | Cegueira/Surdez (*Blindness/Deafness*) | 113 | **Revisada e corrigida.** Alcance corrigido de 9 m para 36 m; alvo, escolha da condição, repetição de teste e escalonamento conferidos. [Fonte oficial, p. 113](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-piscar` | Piscar (*Blink*) | 113 | **Revisada e corrigida.** Substituída a rolagem incorreta de 1d20/11+ pela rolagem 1d6/4–6; completadas a interação com o Plano Etéreo e as regras de retorno. [Fonte oficial, p. 113](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=113). |
+| `55-nublar` / `55-desfoque` | Turvar (*Blur*) | 114 | **Revisada e corrigida.** A imunidade ao efeito fica restrita a atacantes que percebam o alvo com Visão às Cegas ou Visão Verdadeira; removida a exceção ampla baseada em não depender da visão ou perceber ilusões. [Fonte oficial, p. 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114). |
+| `55-maos-flamejantes` | Mãos Flamejantes (*Burning Hands*) | 114 | **Revisada.** Cone de 4,5 m, 3d6 de fogo, teste de Destreza, objetos inflamáveis e progressão foram conferidos sem divergência nos campos auditados. [Fonte oficial, p. 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114). |
+| `55-convocar-relampagos` / `55-invocar-relampago` | Convocar Relâmpagos (*Call Lightning*) | 114 | **Revisada e corrigida.** Corrigida a altura do cilindro de 18 m para 3 m e completados ponto visível, raio de 1,5 m, dano de 3d10, Ação Mágica, bônus por tempestade e escalonamento. Os dois IDs agora compartilham a mesma regra. [Fonte oficial, p. 114](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=114). |
+
+**Regressão:** oito novos testes cobrem os registros e aliases desta rodada. Os testes distinguem a regra de 2024 das variantes antigas, especialmente em Blight, Blink e Blur.
+
+## Registro obrigatório de divergências
+
+Cada achado deve conter: ID, edição, livro, referência/página ou URL oficial, campo afetado, valor atual, valor confirmado, errata aplicada, correção proposta, teste de regressão e status. Quando a fonte não estiver disponível, registrar **Bloqueada** e não completar a regra por inferência.
+
+## Próxima rodada — EDM2.0 v2.40
+
+1. Reconciliar esta matriz com todos os lotes existentes em `SPELL_AUDIT.md`, separando revisão integral, correção pontual, metadados públicos e evidência secundária.
+2. Fechar o SRD 5.2.1 (2024), ficha por ficha.
+3. Revisar o SRD 5.1 (2014), ficha por ficha.
+4. Completar a revisão dos PHBs 2024 e 2014, cada um em sua própria lista.
+5. Conferir suplementos já presentes no catálogo por livro, sem acrescentar novos títulos nesta atualização.
+6. Acrescentar assertions de CI para cada correção e para a resolução de classes/progressão.
+
+**Regra de aceite:** nenhum grupo de fonte será marcado como revisado enquanto houver IDs sem status individual ou divergências sem resolução. A v2.40 não declara cobertura total antes de existir evidência por ficha.
+
+
+## Rodada adicional — cinco primeiras fichas alfabéticas do SRD 5.2.1 (2024)
+
+**Fonte primária do lote:** SRD 5.2.1 oficial, página impressa 107. As cinco entradas foram conferidas separadamente pelo ID 2024; a ficha 2014 homônima de Flecha Ácida permanece independente.
+
+### Flecha Ácida — `55-flecha-acida` (*Acid Arrow*)
+
+**Estado:** Revisada; identidade bibliográfica corrigida. Nível 2, Evocação, Mago, 1 ação, 90 pés (27 m), V/S/M (pó de folha de ruibarbo), duração instantânea e ataque mágico à distância. Em acerto, causa 4d4 de dano ácido e mais 2d4 ao final do próximo turno; em erro, causa metade do dano inicial e nenhum dano posterior. Cada nível de espaço acima do 2º acrescenta 1d4 aos dois danos.
+
+**Correção de identidade:** o alias inglês da ficha 2024 estava incorretamente rotulado como *Melf's Acid Arrow*, nome da publicação 2014. O ID `55-flecha-acida` agora usa *Acid Arrow*; o ID `5e-flecha-acida` continua usando *Melf's Acid Arrow*. Nenhuma regra 2014 foi alterada.
+
+### Auxílio — `55-auxilio` (*Aid*)
+
+**Estado:** Revisada. Nível 2, Abjuração, Bardo/Clérigo/Druida/Paladino/Patrulheiro, 1 ação, 30 pés (9 m), V/S/M (uma tira de tecido branco) e duração de 8 horas. Até três criaturas no alcance têm seus pontos de vida atuais e máximos aumentados em 5 durante a duração. O aumento cresce em 5 por nível do espaço acima do 2º.
+
+### Alarme — `55-alarme` (*Alarm*)
+
+**Estado:** Revisada e corrigida. Nível 1, Abjuração, Patrulheiro/Mago, 1 minuto ou ritual, 30 pés (9 m), V/S/M (um sino pequeno e fio de prata) e duração de 8 horas. A área escolhida é uma porta, janela ou cubo de até 20 pés (6 m). A magia alerta quando uma criatura toca ou entra na área protegida, exceto as criaturas que o conjurador designar como não acionadoras. O alarme pode ser audível (som de sino por 10 segundos, audível a até 60 pés/18 m) ou mental (aviso se o conjurador estiver a até 1 milha/1,6 km, acordando-o se estiver dormindo).
+
+**Divergência corrigida:** a ficha dizia que o alarme avisava quando alguém atravessava a área, mas omitia o gatilho de tocar a área protegida e não explicitava o evento de entrada como condição mecânica. A descrição e as regras agora incluem ambos os gatilhos e as criaturas isentas.
+
+### Alterar-se — `55-alterar-se` (*Alter Self*)
+
+**Estado:** Revisada e corrigida. Nível 2, Transmutação, Feiticeiro/Mago, 1 ação, Pessoal, V/S e Concentração até 1 hora. A magia oferece Adaptação Aquática (brânquias e membranas entre os dedos, respiração aquática e deslocamento de natação igual ao deslocamento), Mudar Aparência e Armas Naturais. A aparência não pode mudar estatísticas, tamanho nem forma básica do corpo; uma nova aparência pode ser escolhida por Ação Mágica. Armas Naturais permitem escolher garras (Cortante), presas (Perfurante), chifres (Perfurante) ou cascos (Contundente). Ao usar Ataque Desarmado para causar dano com essa estrutura, o dano passa a 1d6 do tipo escolhido e usa o modificador do atributo de conjuração para ataque e dano, em vez de Força; a opção também pode ser alterada por Ação Mágica.
+
+**Divergência corrigida:** a ficha não limitava a mudança de aparência em relação ao tamanho e à forma básica, nem explicava que o dano especial das armas naturais só substitui o dano de um Ataque Desarmado. Também foram detalhados os tipos de dano associados às opções.
+
+### Amizade Animal — `55-amizade-animal` (*Animal Friendship*)
+
+**Estado:** Revisada. Nível 1, Encantamento, Bardo/Druida/Patrulheiro, 1 ação, 30 pés (9 m), V/S/M (um bocado de comida) e duração de 24 horas. Uma Besta visível no alcance faz um teste de resistência de Sabedoria; em falha, recebe a condição Enfeitiçado durante a duração. A magia termina se o conjurador ou um aliado causar dano ao alvo. Cada nível de espaço acima do 1º permite escolher uma Besta adicional.
+
+**Fontes primárias:** [SRD 5.2.1 oficial, página 107](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=107); [D&D Beyond — SRD 5.2.1](https://www.dndbeyond.com/srd).
+
+
+
+## Quarta rodada — oito magias do SRD 5.2.1 (2024)
+
+As entradas desta rodada foram comparadas com o texto oficial nas páginas impressas 115–116 do SRD 5.2.1. O total chega a **38 fichas distintas revisadas individualmente**. Os aliases da biblioteca são citados juntos, para impedir divergência de regra entre IDs que representam a mesma magia.
+
+| ID(s) | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-enfeiticar-pessoa` | Enfeitiçar Pessoa (*Charm Person*) | 115 | **Revisada e corrigida.** Incluídos o término do efeito quando o conjurador ou aliados causarem dano ao alvo e a atitude Amigável da criatura Enfeitiçada. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-toque-arrepiante` | Toque Necrótico (*Chill Touch*) | 115 | **Revisada e corrigida.** Removido o acréscimo indevido de que a mão espectral permanece agarrada ao alvo. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-orbe-cromatico` | Orbe Cromático (*Chromatic Orb*) | 115 | **Revisada e corrigida.** Detalhados os seis tipos de dano, o salto quando dois ou mais d8 mostram o mesmo resultado, a distância de salto e o número máximo de saltos conforme o espaço usado. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-circulo-da-morte` / `55-circulo-morte` | Círculo da Morte (*Circle of Death*) | 115 | **Revisada.** Alcance de 45 m, componente de pérola negra de pelo menos 500 PO, esfera de 18 m de raio, 8d8 necrótico e progressão de +2d8 foram conferidos sem divergências nos campos auditados. [Fonte oficial, p. 115](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-clone` | Clone (*Clone*) | 115–116 | **Revisada e corrigida.** A carne tocada ou a polegada cúbica de carne é parte do alvo, não componente material consumido. O diamante é consumido; o recipiente selável é o outro componente material. [Fonte oficial, pp. 115–116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=115). |
+| `55-nuvem-mortifera` / `55-nevoa-mortal` | Névoa Mortal (*Cloudkill*) | 116 | **Revisada e corrigida.** Unificadas as variantes: salvaguarda na criação, quando a esfera se move para o espaço da criatura, quando entra ou termina turno nela; uma salvaguarda por turno; deslocamento de 3 m para longe do conjurador e dispersão por vento forte. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+| `55-leque-colorido` / `55-leque-cromatico` | Leque Cromático (*Color Spray*) | 116 | **Revisada e corrigida.** Removida a reserva de pontos de vida da versão antiga; a regra 2024 usa um teste de Constituição para evitar a condição Cego até o final do próximo turno. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+| `55-comando` | Comando (*Command*) | 116 | **Revisada.** Os cinco comandos, o teste de Sabedoria, o alcance de 18 m e o escalonamento por espaços superiores foram conferidos sem divergências nos campos auditados. [Fonte oficial, p. 116](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=116). |
+
+**Regressão:** oito novos testes foram adicionados para as oito magias desta rodada, incluindo a validação das variantes duplicadas de Névoa Mortal e Leque Cromático.
+
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Mensageiro Animal
+
+**ID:** `55-mensageiro-animal` · **Nome original:** *Animal Messenger* · **Estado:** Revisada.
+
+Conferência individual da ficha canônica com a descrição oficial de *Animal Messenger* nas Basic Rules 2024 e no SRD 5.2.1:
+
+- Identidade e classificação: 2º círculo, Encantamento; Bardo, Druida e Patrulheiro.
+- Conjuração: 1 ação ou Ritual; alcance 9 m (30 pés); V, S, M (uma porção de alimento); duração de 24 horas.
+- Alvo e salvaguarda: Besta Miúda que o conjurador possa ver; teste de Carisma. Se o ND da Besta não for 0, ela obtém sucesso automaticamente.
+- Mensagem: local que o conjurador já tenha visitado, destinatário descrito genericamente e mensagem de até 25 palavras.
+- Viagem e entrega: cerca de 40 km por 24 horas, ou 80 km se a Besta puder voar; ao chegar, entrega a mensagem imitando a comunicação do conjurador. Se não alcançar o destino antes do fim da magia, a mensagem se perde e a Besta retorna ao local da conjuração.
+- Progressão: duração aumenta em 48 horas por nível do espaço acima do 2º.
+
+**Resultado:** os valores e cláusulas registrados na ficha correspondem à descrição oficial. As conversões de 25/50 milhas para aproximadamente 40/80 km são arredondamentos métricos coerentes, não divergências mecânicas. Nenhuma alteração no código foi necessária.
+
+**Fonte primária:** [D&D Beyond — Basic Rules 2024, Spell Descriptions, Animal Messenger](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#AnimalMessenger); [SRD 5.2.1 oficial, Spell Descriptions](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=109).
+
+
+
+## Quinta rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas seguintes foram conferidas com as páginas impressas 117–118 do SRD 5.2.1. O total chega a **46 fichas distintas revisadas individualmente**.
+
+| ID(s) | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-comunhao` | Comunhão (*Commune*) | 117 | **Revisada e corrigida.** Material ajustado para incenso; incluídos o limite de três perguntas, as respostas incertas em assuntos desconhecidos e a chance cumulativa de 25% de não receber resposta após conjurações repetidas antes de um Descanso Longo. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-comunhao-com-natureza` / `55-comunhao-natureza` | Comunhão com a Natureza (*Commune with Nature*) | 117 | **Revisada.** Dois aliases conferidos quanto ao alcance de 3 milhas ao ar livre/300 pés em cavernas, limite em locais construídos e cinco categorias de fatos; sem ajuste necessário. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-compreender-idiomas` | Compreender Idiomas (*Comprehend Languages*) | 117 | **Revisada.** Compreensão literal de idiomas ouvidos/sinalizados, toque na superfície escrita, leitura de uma página por minuto e exclusão de símbolos/mensagens secretas conferidos. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-compulsao` | Compulsão (*Compulsion*) | 117 | **Revisada.** Direção horizontal designada por Ação Bônus, movimento pelo caminho mais seguro e repetição do teste ao final do movimento correspondem à fonte nos campos auditados. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-cone-frio` | Cone de Frio (*Cone of Cold*) | 117 | **Revisada e corrigida.** Druida foi acrescentado à lista de classes de 2024. Cone de 18 m, 8d8 de frio, teste de Constituição, estátua congelada e progressão foram conferidos. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-confusao` | Confusão (*Confusion*) | 117 | **Revisada e corrigida.** Reposta a tabela completa de comportamento d10, proibição de Ações Bônus/Reações, repetição do teste ao fim do turno e aumento de 1,5 m no raio por nível de espaço acima do 4º. [Fonte oficial, p. 117](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=117). |
+| `55-conjurar-animais` | Conjurar Animais (*Conjure Animals*) | 118 | **Revisada.** Área de matilha Grande, movimento, gatilhos de aproximação/entrada/fim de turno, dano e limite de uma salvaguarda por criatura por turno conferidos sem ajuste. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-celestial` | Conjurar Celestial (*Conjure Celestial*) | 118 | **Revisada.** Cilindro de 3 m de raio por 12 m de altura, escolha entre luz curativa/radiante, movimento de 9 m, recorrência por turno e escalonamento conferidos sem ajuste. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+
+**Regressão:** oito testes novos cobrem as fichas desta rodada, incluindo ambos os aliases de Comunhão com a Natureza.
+
+
+
+
+## Sexta rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas foram cotejadas com o texto oficial nas páginas impressas 118–119 do SRD 5.2.1. O total chega a **54 fichas distintas revisadas individualmente**.
+
+| ID | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-conjurar-elemental` | Conjurar Elemental (*Conjure Elemental*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d8 de dano por nível de espaço acima do 5º, conforme o SRD. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-feerico` | Conjurar Feérico (*Conjure Fey*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d12 por nível de espaço acima do 6º; a ficha já correspondia nos demais campos auditados. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-elementais-menores` | Conjurar Elementais Menores (*Conjure Minor Elementals*) | 118 | **Revisada e corrigida.** A progressão foi ajustada para +1d8 por nível de espaço acima do 4º; o dano base adicional de +2d8 por ataque e a emanação foram conferidos. [Fonte oficial, p. 118](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-conjurar-seres-floresta` | Conjurar Seres da Floresta (*Conjure Woodland Beings*) | 118–119 | **Revisada.** Classes Druida/Patrulheiro, emanação de 3 m, gatilhos, salvaguarda de Sabedoria, 5d8 de força, uma salvaguarda por turno e Desengajar como Ação Bônus correspondem à fonte nos campos auditados. [Fonte oficial, pp. 118–119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=118). |
+| `55-contato-extraplanar` | Contato Extraplanar (*Contact Other Plane*) | 119 | **Revisada e corrigida.** Incluídos teste de Inteligência CD 15, perguntas em caso de sucesso, 6d6 de dano psíquico e condição Incapacitado até Descanso Longo em falha, além do encerramento por Restauração Maior. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-contagio` | Contágio (*Contagion*) | 119 | **Revisada.** Dano 11d8, condição Envenenado, testes repetidos até três sucessos/falhas e salvaguarda para impedir a remoção do envenenamento foram conferidos sem divergências. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-contingencia` | Contingência (*Contingency*) | 119 | **Revisada e corrigida.** Explicitado que o efeito contingente é ativado imediatamente na primeira ocorrência do gatilho, queira o conjurador ou não, e que Contingência termina após a ativação. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+| `55-chama-continua` | Chama Contínua (*Continual Flame*) | 119 | **Revisada.** Custo e consumo do pó de rubi, duração, raios de Luz Plena/Penumbra e propriedades da chama correspondem à fonte nos campos auditados. [Fonte oficial, p. 119](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=119). |
+
+**Regressão:** oito testes novos cobrem as três progressões de dano, o efeito de Contato Extraplanar, Contingência e as quatro fichas sem alterações necessárias.
+
+
+
+
+## Sétima rodada — oito magias do SRD 5.2.1 (2024)
+
+As oito fichas seguintes foram conferidas nas páginas impressas 120–121 do SRD 5.2.1. O total chega a **62 magias distintas revisadas individualmente**.
+
+| ID | Magia | Página impressa | Estado e resultado |
+|---|---|---:|---|
+| `55-controlar-agua` | Controlar Água (*Control Water*) | 120 | **Revisada e corrigida.** Classes corrigidas para Clérigo/Druida/Mago; componente ajustado para mistura de água e poeira; completados Inundação, Separar Água, Redirecionar Fluxo e Redemoinho, com todas as medidas, testes e efeitos de veículos. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-controlar-clima` | Controlar o Clima (*Control Weather*) | 120 | **Revisada.** Alcance de 5 milhas (aproximadamente 8 km), exigência de estar ao ar livre, tabela de estágios e intervalo de 1d4 × 10 minutos correspondem à fonte nos campos auditados. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-contramagica` | Contramágica (*Counterspell*) | 120 | **Revisada.** Gatilho de Reação, componentes da magia interrompida, teste de Constituição e não gasto do espaço em falha do alvo correspondem à fonte. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-criar-comida-agua` | Criar Comida e Água (*Create Food and Water*) | 120 | **Revisada.** 45 libras (aproximadamente 20 kg) de comida, 30 galões (aproximadamente 114 litros) de água fresca e deterioração da comida após 24 horas foram conferidos. [Fonte oficial, p. 120](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=120). |
+| `55-criar-destruir-agua` | Criar ou Destruir Água (*Create or Destroy Water*) | 121 | **Revisada e corrigida.** Componente ajustado para mistura de água e areia; adicionada progressão de 10 galões (aproximadamente 38 litros) ou 5 pés (aproximadamente 1,5 m) de Cubo por nível de espaço acima do 1º. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-criar-mortos-vivos` | Criar Mortos-Vivos (*Create Undead*) | 121 | **Revisada e corrigida.** Especificados cadáveres de Humanoides Médios/Pequenos; adicionadas as regras de comando, comportamento sem ordem e manutenção do controle; corrigidos os tipos de criaturas disponíveis nos espaços de 8º/9º círculos. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-criacao` | Criação (*Creation*) | 121 | **Revisada e corrigida.** Componente alterado para pincel; incluídos limite de Cubo de 5 pés, forma/material já vistos, tabela de duração por material e aumento do Cubo por nível de espaço. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+| `55-curar-ferimentos` | Curar Ferimentos (*Cure Wounds*) | 121 | **Revisada e corrigida.** Removida a exclusão de Mortos-Vivos e Constructos; o SRD 2024 determina apenas recuperação de 2d8 + modificador de atributo de conjuração. [Fonte oficial, p. 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121). |
+
+**Regressão:** oito testes novos cobrem esta rodada, incluindo a distinção das regras 2024 em Criar Mortos-Vivos, Criação e Curar Ferimentos.
+
+
+
+## Oitava ficha — Luzes Dançantes (*Dancing Lights*)
+
+**ID:** `55-luzes-dancantes` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 121 · **Estado:** Revisada e corrigida.
+
+Conferência campo a campo com o texto oficial:
+
+- Identidade e classificação: truque de Ilusão; Bardo, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 120 pés (36 m); V/S/M (um pouco de fósforo); Concentração até 1 minuto.
+- Efeito: cria até quatro luzes do tamanho de tochas, que podem parecer tochas, lanternas ou orbes brilhantes flutuantes; alternativamente, as quatro luzes podem ser combinadas em uma única forma luminosa Média e vagamente humanoide.
+- Iluminação: cada luz emite Penumbra em um raio de 10 pés (aproximadamente 3 m).
+- Movimento e restrições: como Ação Bônus, move as luzes até 60 pés (18 m) para espaços dentro do alcance. Cada luz deve ficar a até 20 pés (aproximadamente 6 m) de outra luz criada pela magia; uma luz desaparece se ultrapassar o alcance da magia.
+- Progressão: não há escalonamento por espaços superiores, pois é um truque.
+
+**Divergências encontradas:** a ficha anterior inventava um limite de Cubo de 9 m, omitia o raio de Penumbra, o espaçamento obrigatório entre as luzes e o desaparecimento quando uma luz sai do alcance. Também incluía aplicações narrativas de distrair observadores e marcar caminhos, que não fazem parte do texto mecânico do SRD.
+
+**Correção aplicada:** removido o campo de área incorreto; a descrição e as regras agora refletem os quatro pontos de luz, a forma combinada, a iluminação, o movimento e todas as restrições de posição.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` valida os campos principais e impede o retorno do Cubo de 9 m e das cláusulas não sustentadas pelo SRD.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 121](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=121).
+
+
+## Ficha individual — Escuridão (*Darkness*)
+
+**ID:** `55-escuridao` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada, sem correção necessária.
+
+Comparação da ficha 2024 com o texto oficial:
+
+- **Identidade e classificação:** *Darkness*, 2º círculo, Evocação; Feiticeiro, Bruxo e Mago.
+- **Conjuração:** 1 ação; alcance 60 pés (18 m); V/M (pele de morcego e um pedaço de carvão); Concentração até 10 minutos.
+- **Forma e área:** Esfera de raio de 15 pés (4,5 m) a partir de um ponto dentro do alcance; alternativamente, Emanação de 15 pés (4,5 m) originada em objeto que não esteja sendo vestido ou carregado.
+- **Visão e iluminação:** Visão no Escuro não atravessa a área; luz não mágica não ilumina a escuridão.
+- **Objeto:** cobrir o objeto escolhido com algo opaco, como tigela ou elmo, bloqueia a escuridão.
+- **Interação mágica:** se a área se sobrepõe a Luz Plena ou Penumbra criadas por magia de 2º círculo ou inferior, a outra magia é dissipada.
+- **Progressão:** não há efeito de espaços superiores descrito no SRD.
+
+**Resultado:** os campos e efeitos conferidos já correspondiam ao SRD 5.2.1. Não foi encontrada divergência comprovada e nenhuma linha de `SpellLibrary.kt` foi modificada.
+
+**Proteção de regressão:** `tools/tests/test_v240_spell_editorial_review.py` recebeu uma verificação específica que protege os dados de conjuração, geometrias, restrições do objeto, Visão no Escuro, iluminação e dissipação de luz mágica.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Visão no Escuro (*Darkvision*)
+
+**IDs:** `55-visao-no-escuro` e `55-visao-noturna` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+Os dois registros 2024 foram cotejados separadamente com a descrição oficial e correspondem à mesma magia, sem diferença de regra: 2º círculo, Transmutação; Druida, Patrulheiro, Feiticeiro e Mago; 1 ação; toque; componentes V, S, M (uma cenoura seca); duração de 8 horas; uma criatura voluntária tocada recebe Visão no Escuro com alcance de 150 pés (45 m). O primeiro registro expressa o efeito em `fx`; o segundo, em `rules`. Essa diferença de representação não cria uma variante de magia. Ambos os IDs permanecem intactos e cobertos pelo teste de regressão.
+
+**Resultado:** nenhum ajuste em `SpellLibrary.kt`; sem divergência editorial ou mecânica confirmada.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Luz do Dia (*Daylight*)
+
+**IDs:** `55-luz-do-dia` e `55-luz-dia` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+Os dois IDs foram revisados individualmente e mapeiam para Daylight. Ambos correspondem à regra oficial: 3º círculo, Evocação; Clérigo, Druida, Paladino, Patrulheiro e Feiticeiro; 1 ação; alcance de 60 pés (18 m); componentes V/S; duração de 1 hora. A área é uma Esfera de raio de 60 pés (18 m), com Luz Plena e Penumbra por mais 60 pés (18 m). A alternativa em objeto gera Emanação de 60 pés (18 m), desde que o objeto não esteja sendo vestido ou carregado; uma cobertura opaca bloqueia a luz. A sobreposição com Escuridão de magia de 3º círculo ou inferior dissipa essa outra magia. Os dois registros expressam esses dados em campos equivalentes (fx/area e rules/area), sem divergência de regra. Nenhum ID foi removido ou fundido.
+
+**Resultado:** nenhuma correção necessária em SpellLibrary.kt; teste de regressão adicionado para os dois IDs.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Proteção contra a Morte (*Death Ward*)
+
+**ID:** `55-protecao-morte` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada e corrigida.
+
+A conferência confirmou 4º círculo, Abjuração; Clérigo e Paladino; 1 ação; toque; componentes V/S; duração de 8 horas. A primeira proteção atua na primeira vez em que o alvo seria reduzido a 0 PV antes do fim da magia: ele fica com 1 PV e a magia termina. Separadamente, se a magia ainda estiver ativa quando o alvo for sujeito a efeito que o mataria instantaneamente sem causar dano, esse efeito é negado e a magia termina.
+
+**Divergência:** o resumo anterior restringia a primeira cláusula aos casos em que o alvo não fosse morto instantaneamente. A redação do SRD 5.2.1 não contém essa restrição; a primeira cláusula refere-se à redução a 0 PV, sem limitar a causa. A morte instantânea sem dano está tratada na cláusula seguinte. A ficha 2024 foi corrigida, com teste de regressão dedicado. A ficha 2014 permanece inalterada para auditoria própria.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Ficha individual — Bola de Fogo Retardada (*Delayed Blast Fireball*)
+
+**IDs:** `55-bola-fogo-retardada` e `55-bola-fogo-adiavel` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 122 · **Estado:** Revisada.
+
+Os dois registros são provenientes de lotes do SRD 5.2.1 e compartilham o ajuste mecânico aplicado aos dois IDs. A ficha corresponde ao 7º círculo, Evocação; Feiticeiro e Mago; 1 ação; alcance de 150 pés (45 m); V/S/M (uma bola de guano de morcego e enxofre); Concentração até 1 minuto; Esfera de raio de 20 pés (6 m); dano-base de 12d6, acumulando +1d6 ao fim de cada turno do conjurador enquanto a magia não terminar; teste de Destreza para o dano acumulado; interação de toque com teste, explosão em falha e arremesso de até 40 pés em sucesso; detonação se a conta arremessada entrar no espaço de criatura ou colidir com objeto sólido; ignição de objetos inflamáveis não vestidos/carregados; +1d6 ao dano-base por círculo acima do 7º.
+
+**Ajuste editorial:** retirado “pequena” de um dos componentes materiais, detalhe ausente na fonte primária. A mecânica compartilhada foi verificada para ambos os IDs; nenhuma identidade foi fundida ou removida.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 122](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Oitava rodada — três magias de detecção do SRD 5.2.1 (2024)
+
+### Detectar o Bem e o Mal — *Detect Evil and Good*
+
+**ID:** `55-detectar-bem-mal` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+1º círculo, Adivinhação; Clérigo e Paladino; 1 ação; Pessoal; V/S; Concentração até 10 minutos. A ficha identifica a localização de Aberrações, Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos a até 9 m e detecta se Consagrar está ativa no local e onde. A barreira de detecção corresponde ao SRD: 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo. Não houve alteração no catálogo.
+
+### Detectar Magia — *Detect Magic*
+
+**ID:** `55-detectar-magia` · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+A ficha estava sem Bruxo na lista de classes; o tempo de conjuração estava representado como “1 ação (ritual)”; e o texto não distinguia a detecção geral de magia da identificação da escola de um efeito criado por uma magia. Também qualificava o metal bloqueador como “comum”, restrição ausente na fonte. Corrigidos para incluir Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; “1 ação ou ritual”; uso da Ação Mágica para observar a aura; identificação da escola somente quando o efeito foi criado por uma magia; e bloqueio por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou fina folha de chumbo.
+
+### Detectar Veneno e Doença — *Detect Poison and Disease*
+
+**ID:** `55-detectar-veneno-doenca` · **Página impressa:** 123 · **Estado:** Revisada e corrigida.
+
+O resumo anterior era genérico demais. A regra foi completada para explicitar a presença e a localização de venenos, criaturas venenosas ou peçonhentas e contágios mágicos dentro de 9 m; identificação do tipo de veneno, criatura ou contágio em cada caso; e bloqueio da detecção por 30 cm de pedra, terra ou madeira, 2,5 cm de metal ou fina folha de chumbo. Círculo, escola, classes, tempo, alcance, componentes e duração coincidem com a fonte.
+
+**Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py::test_detect_spells_2024_match_srd_page_123_and_regressions` protege os três registros e as duas correções.
+
+**Fonte primária das três fichas:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+## Décima rodada — Detectar Pensamentos e Porta Dimensional
+
+### Detectar Pensamentos — *Detect Thoughts*
+
+**ID:** `55-detectar-pensamentos` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+O registro já contempla Sentir Pensamentos e Ler Pensamentos, incluindo a restrição a criaturas que conheçam idiomas ou sejam telepáticas, o limite de 9 m, a sondagem profunda com Ação Mágica e salvaguarda de Sabedoria, a percepção do alvo sondado e a tentativa posterior de encerrar o efeito com Inteligência (Arcana). Componentes, duração e lista de classes também conferem. A ficha existia no catálogo, mas seu ID não estava ligado na linha do inventário; a ligação foi corrigida na matriz. Nenhuma alteração em `SpellLibrary.kt`.
+
+### Porta Dimensional — *Dimension Door*
+
+**ID:** `55-porta-dimensional` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+Conferidos o 4º círculo, Conjuração; Bardo, Feiticeiro, Bruxo e Mago; ação; 500 pés (150 m, arredondamento métrico adotado no catálogo); V; duração instantânea; destino visível, visualizado ou descrito por distância/direção; uma criatura voluntária a até 1,5 m; chegada em espaço a até 1,5 m do destino; e dano de 4d6 de força por viajante quando o destino está ocupado ou completamente preenchido por objetos, com falha do teletransporte. Nenhuma divergência foi encontrada e nenhum campo precisou ser alterado.
+
+**Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py` protege ambos os registros.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+## Décima primeira rodada — Semiplano, Disfarçar-se e Desintegrar
+
+### Semiplano — *Demiplane*
+
+**ID:** `55-semiplano` · **Página impressa:** 122–123 · **Estado:** Revisada e corrigida.
+
+A ficha corresponde ao 8º círculo, Conjuração; Feiticeiro, Bruxo e Mago; 1 ação; alcance de 60 pés (18 m); componente S; duração de 1 hora. A comparação revelou que o resumo anterior mantinha criaturas e objetos no semiplano, mas omitia a opção de uma criatura sair quando a porta desaparece e o resultado de cair no espaço desocupado mais próximo. Também não distinguia a conexão com um semiplano criado por conjuração anterior sua da conexão com o semiplano de outro conjurador, que exige conhecer sua natureza e conteúdo. O override agora descreve a porta Média, a sala vazia de 9 m em cada dimensão, a permanência de objetos, a saída voluntária das criaturas com a condição Caído e as duas formas de conexão.
+
+### Disfarçar-se — *Disguise Self*
+
+**ID:** `55-disfarcar-se` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+Conferidos o 1º círculo, Ilusão; Bardo, Feiticeiro e Mago; 1 ação; Pessoal; V/S; duração de 1 hora. O texto agora registra os limites da ilusão: pode alterar a aparência de quem conjura e de seus pertences, fazer a pessoa parecer até 30 cm mais alta ou mais baixa e mais pesada ou mais leve, mas deve conservar a disposição básica dos membros. A inspeção física atravessa as partes ilusórias; para identificar o disfarce, outra criatura usa a Ação de Estudar e obtém sucesso em Inteligência (Investigação) contra a CD de magia. A descrição genérica anterior foi substituída por esses limites explícitos.
+
+### Desintegrar — *Disintegrate*
+
+**ID:** `55-desintegrar` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+A ficha corresponde ao 6º círculo, Transmutação; Feiticeiro e Mago; 1 ação; alcance de 60 pés (18 m); V/S/M (lodestone e poeira); duração instantânea. A ficha explicita que o alvo deve ser visível, que criaturas fazem salvaguarda de Destreza contra 10d6 + 40 de dano de força, e que, se esse dano reduzir a criatura a 0 PV, ela e seus itens não mágicos são desintegrados. Também registra a restauração somente por Ressurreição Verdadeira ou Desejo, a destruição automática de objetos não mágicos Grandes ou menores e criações de força, o limite de um Cubo de 3 m para objetos Enormes ou maiores e o aumento de +3d6 por nível do espaço acima do 6º.
+
+**Regressão:** `tools/tests/test_v240_spell_editorial_review.py` agora contém verificações individuais para Semiplano, Disfarçar-se e Desintegrar; os testes de Detectar Pensamentos e Porta Dimensional protegem a rodada anterior.
+
+**Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 122–124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=122).
+
+
+## Décima segunda rodada — Dissipar o Bem e o Mal (*Dispel Evil and Good*)
+
+**ID:** `55-dissipar-bem-mal` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+O registro corresponde a 5º círculo, Abjuração; Clérigo e Paladino; 1 ação; Pessoal; V/S/M (prata e ferro em pó); Concentração até 1 minuto. O efeito contínuo de Desvantagem em ataques de Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos estava presente. A divergência estava na função Dismissal: o resumo só dizia que o alvo retornava ao plano natal. O SRD especifica que Mortos-Vivos fora de seu plano natal são enviados ao Shadowfell e Fadas ao Feywild. A salvaguarda de Carisma também foi movida para o campo próprio. Break Enchantment foi conferida: uma Ação Mágica para tocar uma criatura Possuída ou com Enfeitiçado/Amedrontado causado por esses tipos e encerrar tais efeitos.
+
+**Teste de regressão:** `test_dispel_evil_and_good_2024_matches_srd_dismissal_destinations` protege as duas funções, a salvaguarda e os destinos excepcionais.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+
+## Décima terceira rodada — Dissipar Magia (*Dispel Magic*)
+
+**ID:** `55-dissipar-magia` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+A ficha já trazia o 3º círculo, Abjuração; 1 ação; alcance de 36 m; V/S; duração instantânea; e o teste de atributo de conjuração contra CD 10 + o círculo para magias de 4º círculo ou superior. O cotejo encontrou duas omissões: Patrulheiro estava fora da lista de classes, e faltava a regra de espaço de círculo superior que encerra automaticamente qualquer magia no alvo cujo círculo seja igual ou inferior ao espaço utilizado. Corrigidas as duas.
+
+**Teste de regressão:** `test_dispel_magic_2024_includes_ranger_and_upcast_automatic_dispel`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).

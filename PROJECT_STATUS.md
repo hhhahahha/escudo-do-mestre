@@ -1,20 +1,45 @@
-# Estado da candidata — EDM2.0 v2.39
+# Estado do projeto — EDM2.0 v2.39
 
-**Branch:** `feat/individual-spell-library-toggles`, baseada no commit de restauração da v2.38.  
-**Base funcional restaurada:** commit `966e9446b6f3d70c6103645090183edb65fff5e8`.  
-**Versão candidata:** versionName 2.39 / versionCode 142.  
-**Minificação R8:** desativada; a base restaurada v2.38 voltou a produzir APK assinado com aproximadamente 15,5 MB.
+**Versão principal:** EDM2.0 v2.39 / versionCode 142.  
+**Branch principal:** `main`, commit `141d2f480a028677dd49a13dac69b432d6c0f4dd`.  
+**PR #58:** integrada em 16 de dezembro de 2026.  
+**CI pós-merge:** execução #2001 aprovada; testes, auditoria, compilação Android, assinatura e verificação passaram.  
+**R8/minificação:** desativado; manter esta configuração até que exista plano separado, testes e evidência de que o catálogo não será removido.  
+**Base de estabilidade:** a linha 2.38 foi preservada; a 2.39 altera apenas a seleção/filtragem das bibliotecas de magia e remove a abordagem de pacotes compactados.
 
-## Escopo atual
+## Próxima atualização — EDM2.0 v2.40
 
-Substituir qualquer distribuição compactada da biblioteca de magias por controles simples de ativar/desativar cada livro e suplemento nas duas edições. O catálogo completo continua dentro do APK; as opções apenas filtram as listas exibidas.
+**Objetivo:** auditoria editorial exclusiva das magias já presentes no catálogo.  
+**Branch:** `audit/editorial-audit-v240`, criada sobre a `main` da 2.39.  
+**Alvo de versão:** versionName 2.40 / versionCode 143, ainda não aplicado ao build.
+**Última CI:** head `5d9f72073c52cfc1d95351b82e8e703d6cf38453` aprovado nas execuções #49863892808 (push) e #49863904127 (pull_request). Testes de bibliotecas ativáveis, auditoria, compilação Android, geração do APK assinado, verificação da assinatura e empacotamento do projeto-fonte passaram. APK ainda precisa de instalação e teste manual em dispositivo.  
+**Escopo:** conferir cada ficha contra a fonte correta, edição, publicação e errata; manter as regras de 2014 e 2024 independentes.
 
-A seleção deve ser salva localmente por edição e aplicada tanto à tela Biblioteca quanto ao seletor de magia nas notas. Reimpressões com fontes múltiplas permanecem visíveis enquanto qualquer fonte associada estiver ativa. Magias personalizadas nunca são filtradas.
+A 2.40 não deve alterar interface, downloads, compactação, sincronização, armazenamento ou arquitetura do APK. Não adicionar novos livros nesta entrega. Correções de catálogo só entram com evidência documentada e teste de regressão.
 
-**CI da base restaurada:** aprovada; a v2.38 (versionCode 141) foi preservada como base de atualização.  
-**CI da v2.39:** aprovada na execução #1993, commit ac879a14e2f9d06a369ee84facb4155355470a4f; testes de regressão, auditoria do overlay, build Android, assinatura e verificação do APK concluídos. Artefatos EDM2.0-APK-v2.39 e EDM2.0-PROJETO-FONTE-v2.39 gerados.  
-**Teste físico:** confirmado pelo responsável do projeto; abertura, controles nas duas telas e persistência foram validados.  
-**Resultado:** v2.39 integrada à main; versionName 2.39 / versionCode 142. R8/minificação permanece desativado para preservar a estabilidade e o tamanho aproximado de 16 MB.
+### Ponto de controle atual — inventário SRD 5.2.1 (16 de dezembro de 2026)
+
+- Inventário-mestre criado em `SRD_5_2_1_INVENTORY.md`, com as **339 magias** do SRD 5.2.1 e distribuição por círculo.
+- **62 fichas revisadas individualmente**: 14 da primeira rodada e seis rodadas adicionais de 8 fichas. O inventário liga 162 títulos oficiais a IDs candidatos; 100 desses ainda aguardam cotejo. Outros 177 títulos permanecem sem ID local ligado. No total, **277 fichas ainda aguardam revisão integral**; o grupo SRD 5.2.1 não está concluído.
+- Correções da segunda rodada: Augúrio, Banimento, Barreira de Lâminas, Bênção, Bom Fruto e Bordão Místico. Aura da Vida e Pele de Árvore foram conferidas sem ajustes.
+- Terceira rodada: Befuddlement, Black Tentacles, Blight, Blindness/Deafness, Blink, Blur, Burning Hands e Call Lightning; correções aplicadas a Befuddlement, Blight, Blindness/Deafness, Blink, Blur e Call Lightning. Black Tentacles e Burning Hands foram confirmadas sem ajustes.
+- Quarta rodada: Charm Person, Chill Touch, Chromatic Orb, Circle of Death, Clone, Cloudkill, Color Spray e Command. Corrigidos Charm Person, Chill Touch, Chromatic Orb, Clone, Cloudkill e Color Spray; Circle of Death e Command foram confirmadas sem ajustes.
+- Quinta rodada: Commune, Commune with Nature, Comprehend Languages, Compulsion, Cone of Cold, Confusion, Conjure Animals e Conjure Celestial. Corrigidos Commune, Cone of Cold e Confusion; as outras cinco foram conferidas sem alterações nos campos auditados.
+- Sexta rodada: Conjure Elemental, Conjure Fey, Conjure Minor Elementals, Conjure Woodland Beings, Contact Other Plane, Contagion, Contingency e Continual Flame. Corrigidas três progressões de dano, o resultado de falha de Contact Other Plane e o gatilho de Contingency; as outras três conferidas sem divergências nos campos auditados.
+- Sétima rodada: Control Water, Control Weather, Counterspell, Create Food and Water, Create or Destroy Water, Create Undead, Creation e Cure Wounds. Corrigidos Control Water, Create or Destroy Water, Create Undead, Creation e Cure Wounds; as outras três foram conferidas sem divergências.
+- Oito testes de regressão acrescentados na quarta rodada e oito na quinta em `tools/tests/test_v240_spell_editorial_review.py`.
+- Arquivos de catálogo, matriz e testes alterados exclusivamente na branch `audit/editorial-audit-v240`. Nenhuma alteração na `main`, interface, arquitetura, armazenamento ou funções do APK.
+- **Validação pendente:** CI do novo head após as alterações e teste manual do APK em dispositivo. A aprovação de CI do commit anterior não valida este novo commit.
+- PR #59 continua em draft. Não integrar nem publicar v2.40 até concluir as 339 revisões, as etapas 2014/PHB/suplementos e o teste do dispositivo.
+
+### Linha de base editorial verificada
+
+A leitura direta de `overlay/SpellLibrary.kt` na versão principal encontrou **1.054 declarações e 1.052 IDs únicos**: 369 declarações/368 IDs únicos `5e-`, 385/384 `55-` e 300/300 `supp-`. A extração inicial deixou de contar 17 declarações feitas com argumentos nomeados/`wish(...)`; a comparação robusta com as branches históricas encontrou os mesmos 1.052 IDs únicos. Duas IDs repetem declaração: `5e-flecha-acida` e `55-inverter-gravidade`, sob consolidação por identidade no carregador. O total histórico de 1.230 não é reproduzível e é tratado como divergência de contagem/documentação, não como prova de perda.
+
+Foram encontrados 214 campos-base genéricos de classe e 92 marcadores-base de progressão em espaços superiores. A resolução em runtime possui mapeamento para todas as 214 IDs de classe e para todas as 92 IDs de progressão; a 2.40 deve confirmar os valores contra as respectivas fontes, não apenas confiar na existência do helper.
+
+**Estado inicial da revisão:** a matriz editorial está sendo reconciliada com os lotes de `SPELL_AUDIT.md`, por ficha e publicação. Quatorze fichas do SRD 5.2.1 (2024) foram cotejadas individualmente com a fonte primária: Sussurros Dissonantes, Fundir-se à Pedra, Mensagem, Reparar, Espinho Mental, Enfeitiçar Monstro, Acalmar Emoções, Relâmpago em Cadeia, Clarividência, Flecha Ácida, Auxílio, Alarme, Alterar-se e Amizade Animal. No primeiro lote foram corrigidas cinco divergências mecânicas: Mind Spike estava sobrescrita como truque de Evocação; Charm Monster tinha alcance incorreto e omitia uma condição de término; Calm Emotions não limitava o alvo a Humanoides nem detalhava os dois efeitos; Chain Lightning omitia o alvo inicial visível e a possibilidade de alvos adicionais serem objetos; Clairvoyance tinha alcance métrico abaixo da fonte e não registrava foco e detalhes essenciais do sensor. No lote alfabético seguinte, foram completados os gatilhos de Alarme (toque ou entrada), corrigidas as limitações de Mudar Aparência e o uso das armas naturais em Alterar-se, e corrigida a identidade inglesa de Acid Arrow para 2024, mantendo Melf's Acid Arrow na ficha 2014. Auxílio e Amizade Animal foram confirmadas sem divergência nos campos auditados. Os testes de regressão foram ampliados em `tools/tests/test_v240_spell_editorial_review.py`. Também foi corrigida a atribuição bibliográfica de Chuva de Meteoros, Ilusão Menor e Mente em Branco: as três constam no SRD 5.2.1 e são reimpressas no Player’s Handbook 2024; a fonte agora lista ambas as bibliotecas para preservar a ativação independente. A CI do head `35581988d8afb6a5585414aafba47e8a0910a207` foi aprovada na execução #49859789310: testes de regressão, auditoria, build Android, APK assinado e verificação de assinatura concluídos. A CI #2108 do head `d87c44566820881c6a39ea20e24e2e9ff59c8f85` falhou na etapa de auditoria estática porque uma assertion antiga exigia o alias de *Melf's Acid Arrow* para o ID 2024. O workflow foi corrigido para distinguir *Acid Arrow* (2024) de *Melf's Acid Arrow* (2014) e agora inclui checks das correções de Alarme e Alterar-se. Uma nova execução depois da correção ainda não foi observada; build/assinatura da v2.40 não estão aprovados por enquanto. O restante do SRD, os dois PHBs e os suplementos continuam pendentes.
+
 
 
 ---
@@ -51,34 +76,15 @@ A próxima versão concentra-se em desempenho sem reduzir a fluidez do editor e 
 
 ---
 
-# Atualização prioritária — revisão editorial por edição e fonte
+# Registro histórico — auditoria editorial e exportação de catálogo (14 de dezembro de 2026)
 
-**PR #50:** aberta, branch `feat/audit-export-catalogs-v231`; alterações ainda não integradas à main.
+A PR #50 e os relatórios relacionados documentaram uma auditoria por fonte em uma linha anterior de desenvolvimento. O resumo histórico mencionou 1.230 registros (685 de 5.5e e 545 de 5e), mas essa soma não é reproduzível a partir do arquivo canônico `overlay/SpellLibrary.kt` no head atual.
 
-**Sussurros Dissonantes (SRD 5.2.1 / 2024):** mecânica detalhada adicionada e protegida por teste de exportação. A ficha agora explicita alvo visível, teste de Sabedoria, dano, deslocamento com Reação, resultado em sucesso e progressão. A validação automática desta alteração ainda depende da CI do novo head.
+Na preparação da v2.40, a extração direta da `main` encontrou 1.037 declarações/IDs únicos (362 5e, 375 5.5e e 300 suplementos). A comparação da lista de IDs da main com `feat/audit-export-catalogs-v231` e `recovery/v2.30-stable-base` confirmou o mesmo conjunto de 1.037 IDs. Portanto, a diferença entre 1.230 e 1.037 é tratada como divergência histórica de relatório/contagem, não como evidência de que 193 IDs tenham sido removidos.
 
-**Revisão editorial:** iniciada com matriz independente por edição e grupo de fonte em `SPELL_EDITORIAL_REVIEW_MATRIX.md`. A revisão é por ficha, não por nome isolado; versões com regras diferentes permanecem separadas. Nenhum livro será marcado como revisado apenas por passar na auditoria estrutural.
+As correções documentadas nos lotes anteriores continuam como evidência histórica, mas devem ser reconciliadas com a matriz atual por ID. Uma correção pontual ou comparação secundária não será automaticamente promovida a revisão editorial integral.
 
-**Próxima fila:** concluir o SRD 5.2.1 (2024) e SRD 5.1 (2014), depois revisar cada grupo do Player’s Handbook e suplementos, sem consolidar reimpressões ou variantes antes de comparar as mecânicas.
-
----
-
-**PR #50:** aberta, candidata EDM2.0 v2.31; alterações ainda não integradas à main.  
-**Auditoria real:** CI #31 aprovada; exportação Kotlin executada e relatório independente publicado.  
-**Catálogo 5.5e (2024):** 685 registros, 685 IDs únicos, 36 grupos de fonte.  
-**Catálogo 5e (2014):** 545 registros, 545 IDs únicos, 22 grupos de fonte.  
-**Total:** 1.230 registros e 58 grupos de fonte; zero IDs duplicados e zero mistura dos prefixos 2014/2024 na auditoria independente.
-
-Correções concluídas:
-- IDs independentes para Limpar a Mente no SRD 5.1 e SRD 5.2.1, preservando Mente em Branco dos respectivos PHBs.
-- Animar Objetos, Animar Mortos e Convocar Montaria de 2024 movidas ao ramo 5.5e; as fichas 2014 permanecem no catálogo 5e.
-- Exportador e auditor normalizam aliases de SRD 5.1 (2014) e SRD 5.2.1 (2024).
-- Teste JVM verifica que cada ID permanece na edição e fonte corretas.
-
-**Única revisão editorial identificada:** Sussurros Dissonantes, no SRD 5.2.1, ainda está sem mecânica detalhada. Por isso 5e está estruturalmente APROVADA e 5.5e está em REVISAR, não reprovada. A revisão mecânica das 69 magias de World of Warcraft também continua aberta, embora seus registros tenham passado pela verificação estrutural.
-
-**Build Android:** validação estática já passou; compilação/assinatura da execução mais recente ainda em andamento no momento desta atualização.  
-**Relatório:** [SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md](SPELL_SOURCE_EXPORT_AUDIT_2026-12-14.md).
+**Referências históricas mantidas:** as auditorias de SRD 5.1/5.2.1, os lotes de círculo, Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn, EEPC/XGE e WoW permanecem registradas em `SPELL_AUDIT.md`, `WOW_SPELL_AUDIT.md` e nos relatórios de cobertura. A 2.40 deverá consolidar seus estados sem repetir silenciosamente trabalho nem declarar conclusão sem evidência por ficha.
 
 ---
 
