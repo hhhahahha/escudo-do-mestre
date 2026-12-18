@@ -813,7 +813,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             end = self.source.index("),", start) + 2
             spell = self.source[start:end]
             self.assertIn('"Bola de Fogo', spell)
-            self.assertIn('7,"Evocação","1 ação","45 m"', spell)
+            self.assertIn('7, "Evocação", "1 ação", "45 m"', spell)
             self.assertIn('"Concentração, até 1 minuto"', spell)
             self.assertIn('"Feiticeiro, Mago"', spell)
             self.assertIn('"V, S, M (', spell)
