@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **101** |
-| Fichas restantes para revisão integral | **238** |
+| Fichas revisadas individualmente | **102** |
+| Fichas restantes para revisão integral | **237** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |
 | Títulos ainda sem ID local ligado na matriz | **156** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **83** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **81** |
 
 ### Distribuição por círculo
 
@@ -318,7 +318,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Shield | 1º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Shield of Faith | 1º círculo | Abjuração | Clérigo, Paladino | Pendente de mapeamento | Pendente de mapeamento |
 | Shillelagh | Truque | Transmutação | Druida | `55-bordao-magico` | Revisada |
-| Shining Smite | 2º círculo | Transmutação | Paladino | `55-golpe-brilhante` | ID candidato mapeado; cotejo pendente |
+| Shining Smite | 2º círculo | Transmutação | Paladino | `55-golpe-brilhante` | Revisada |
 | Shocking Grasp | Truque | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Silence | 2º círculo | Ilusão | Bardo, Clérigo, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Silent Image | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
