@@ -1792,17 +1792,30 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("usa sua Reação no momento da conjuração", spell)
         self.assertIn("Você não pode ter mais de um familiar", spell)
 
-    def test_find_steed_2024_matches_paladin_otherworldly_steed_and_three_types(self):
+    def test_find_steed_2024_matches_full_otherworldly_steed_stat_block_and_actions(self):
         start = self.source.index('sp("55-encontrar-montaria"')
         spell = self.source[start:start + 5200]
         self.assertIn('"Encontrar Montaria",2,"Conjuração","1 ação","9 m","V, S","Instantânea","Paladino"', spell)
-        self.assertIn("Montaria Sobrenatural", spell)
+        self.assertIn("em um espaço desocupado dentro do alcance", spell)
+        self.assertIn("Se você já tiver uma montaria criada por esta magia, ela é substituída pela nova", spell)
         self.assertIn("Celestial, Feérico ou Corruptor", spell)
+        self.assertIn("alinhamento Neutro", spell)
+        self.assertIn("CA 10 + nível do espaço", spell)
+        self.assertIn("PV 5 + 10 por nível, com um Dado de Vida d10 por nível", spell)
+        self.assertIn("For 18 (+4), Des 12 (+1), Con 14 (+2), Int 6 (-2), Sab 12 (+1), Car 8 (-1)", spell)
+        self.assertIn("Salvaguardas: For +4, Des +1, Con +2, Int -2, Sab +1, Car -1", spell)
+        self.assertIn("ND inexistente (0 XP); Bônus de Proficiência igual ao seu", spell)
+        self.assertIn("telepatia a 1,6 km somente com você", spell)
         self.assertIn("compartilha sua iniciativa", spell)
         self.assertIn("passa a agir por conta própria para protegê-lo", spell)
-        self.assertIn("Pancada Sobrenatural", spell)
         self.assertIn("Vínculo Vital", spell)
-        self.assertIn("Ação bônus especial", spell)
+        self.assertIn("Pancada Sobrenatural: ataque mágico corpo a corpo", spell)
+        self.assertIn("Toque Curativo (Healing Touch)", spell)
+        self.assertIn("Passo Feérico (Fey Step)", spell)
+        self.assertIn("espaço desocupado à sua escolha a até 18 m de onde ela está", spell)
+        self.assertIn("Olhar Terrível (Fell Glare)", spell)
+        self.assertIn("salvaguarda de Sabedoria contra sua CD de magia", spell)
+        self.assertIn("cada uma recupera o uso após Descanso Longo", spell)
 
     def test_find_traps_2024_defines_trap_and_general_danger_without_location(self):
         start = self.source.index('s("55-detectar-armadilhas"')
