@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Setenta e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 167 títulos com ID candidato localizado (95 ainda sem cotejo editorial) e 172 sem ID local ligado; assim, 267 fichas continuam pendentes de revisão integral. As fichas recentes incluem Proteção contra a Morte, Bola de Fogo Retardada, Detectar o Bem e o Mal, Detectar Magia e Detectar Veneno e Doença, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Setenta e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 168 títulos com ID candidato localizado (94 ainda sem cotejo editorial) e 171 sem ID local ligado; assim, 265 fichas continuam pendentes de revisão integral. As fichas recentes incluem Proteção contra a Morte, Bola de Fogo Retardada, as três magias de detecção e Detectar Pensamentos e Porta Dimensional, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -486,3 +486,22 @@ O resumo anterior era genérico demais. A regra foi completada para explicitar a
 **Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py::test_detect_spells_2024_match_srd_page_123_and_regressions` protege os três registros e as duas correções.
 
 **Fonte primária das três fichas:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
+
+
+## Décima rodada — Detectar Pensamentos e Porta Dimensional
+
+### Detectar Pensamentos — *Detect Thoughts*
+
+**ID:** `55-detectar-pensamentos` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+O registro já contempla Sentir Pensamentos e Ler Pensamentos, incluindo a restrição a criaturas que conheçam idiomas ou sejam telepáticas, o limite de 9 m, a sondagem profunda com Ação Mágica e salvaguarda de Sabedoria, a percepção do alvo sondado e a tentativa posterior de encerrar o efeito com Inteligência (Arcana). Componentes, duração e lista de classes também conferem. A ficha existia no catálogo, mas seu ID não estava ligado na linha do inventário; a ligação foi corrigida na matriz. Nenhuma alteração em `SpellLibrary.kt`.
+
+### Porta Dimensional — *Dimension Door*
+
+**ID:** `55-porta-dimensional` · **Página impressa:** 123 · **Estado:** Revisada, sem correção necessária.
+
+Conferidos o 4º círculo, Conjuração; Bardo, Feiticeiro, Bruxo e Mago; ação; 500 pés (150 m, arredondamento métrico adotado no catálogo); V; duração instantânea; destino visível, visualizado ou descrito por distância/direção; uma criatura voluntária a até 1,5 m; chegada em espaço a até 1,5 m do destino; e dano de 4d6 de força por viajante quando o destino está ocupado ou completamente preenchido por objetos, com falha do teletransporte. Nenhuma divergência foi encontrada e nenhum campo precisou ser alterado.
+
+**Teste de regressão:** `tools/tests/test_v240_spell_editorial_review.py` protege ambos os registros.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 123](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
