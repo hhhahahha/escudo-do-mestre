@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **115** |
-| Fichas restantes para revisão integral | **224** |
+| Fichas revisadas individualmente | **116** |
+| Fichas restantes para revisão integral | **223** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **77** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **76** |
 
 ### Distribuição por círculo
 
@@ -49,7 +49,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Animal Friendship | 1º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-amizade-animal` | Revisada |
 | Animal Messenger | 2º círculo | Encantamento | Bardo, Druida, Patrulheiro | `55-mensageiro-animal` | Revisada |
 | Animal Shapes | 8º círculo | Transmutação | Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | ID candidato mapeado; cotejo pendente |
+| Animate Dead | 3º círculo | Necromancia | Clérigo, Mago | `55-animar-mortos` | Revisada |
 | Animate Objects | 5º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-animar-objetos` | ID candidato mapeado; cotejo pendente |
 | Antimagic Field | 8º círculo | Abjuração | Clérigo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Antipathy/Sympathy | 8º círculo | Encantamento | Bardo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
