@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (65 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 212 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (65 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 211 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1131,3 +1131,19 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 131:
 - Efeito adicional: um Humanoide morto pela magia ergue-se no início do próximo turno do conjurador como Zumbi e segue suas ordens verbais.
 
 **Resultado da auditoria:** campos, dano, salvaguarda, gatilho de morte e momento de criação do Zumbi correspondem ao SRD. Os dois IDs 2024 foram preservados e cobertos por teste, sem fundi-los nem alterar os IDs legados 2014.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Bola de Fogo
+
+**ID:** `55-bola-fogo` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 131:
+
+- Identidade: Bola de Fogo (*Fireball*); 3º círculo; Evocação; Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 45 m; componentes V, S, M (uma bola de guano de morcego e enxofre); duração instantânea.
+- Área: esfera de 6 m de raio centrada em um ponto dentro do alcance.
+- Efeito: cada criatura na esfera faz salvaguarda de Destreza; sofre 8d6 de dano de fogo em falha ou metade em sucesso.
+- Exceções: a explosão contorna esquinas; objetos inflamáveis na área que não estejam sendo vestidos ou carregados começam a queimar.
+- Espaços superiores: +1d6 de dano por nível do espaço acima do 3º.
+
+**Correção de mapeamento:** o registro `55-bola-fogo` já existia na ficha 2024, com os efeitos e campos confirmados, mas estava ausente do mapa canônico de nomes e aparecia como “Pendente de mapeamento” no inventário. O ID foi vinculado explicitamente a *Fireball* / “Bola de Fogo” no mapa canônico e registrado no inventário. O registro `5e-bola-fogo` de 2014 foi preservado e não foi auditado nem alterado nesta etapa.
