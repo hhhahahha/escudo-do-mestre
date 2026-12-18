@@ -6079,10 +6079,10 @@ private fun flameStrikeCoreSpell(edition: String): List<LibrarySpell> {
 
 /**
  * Unearthed Arcana: Starter Spells (2017) playtest entry.
- * Keep it in the 2014 catalog only; it is not part of the 2024 rules catalog.
+ * Expose it as a separately toggleable legacy source in both edition catalogs.
+ * Its source label keeps it distinct from official 2014/2024 rulebooks.
  */
 private fun unearthedArcana2017SpellBatch(edition: String): List<LibrarySpell> {
-    if (edition != "5e") return emptyList()
     return listOf(
         LibrarySpell(
             id = "supp-ua-starter-spells-sudden-awakening",
