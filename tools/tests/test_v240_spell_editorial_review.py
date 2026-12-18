@@ -1946,5 +1946,40 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("pode ser lançado ou arremessado com funda", spell)
         self.assertIn("+1d6 de dano por nível do espaço acima do 6º", spell)
 
+    def test_acid_splash_2014_and_2024_keep_distinct_target_rules(self):
+        modern = self.source[
+            self.source.index('s("55-bolha-acida"'):
+            self.source.index('s("55-perdicao"', self.source.index('s("55-bolha-acida"'))
+        ]
+        self.assertIn('"Bolha Ácida", 0, "Evocação"', modern)
+        self.assertIn('"1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago"', modern)
+        self.assertIn("Esfera de 1,5 m de raio", modern)
+        self.assertIn("cada criatura na área", modern)
+        self.assertIn("teste de resistência de Destreza", modern)
+        self.assertIn("1d6 de dano ácido", modern)
+        self.assertIn("níveis de personagem 5, 11 e 17", modern)
+
+        legacy_start = self.source.index('"5e-respingos-acidos", "Borrifo Ácido"')
+        legacy_end = self.source.index('"5e-desventura"', legacy_start)
+        legacy = self.source[legacy_start:legacy_end]
+        self.assertIn('"Conjuração"', legacy)
+        self.assertIn("uma ou duas criaturas", legacy)
+        self.assertIn("possa ver", legacy)
+        self.assertIn("até 1,5 m uma da outra", legacy)
+        self.assertIn("não exige jogada de ataque", legacy)
+        self.assertIn("teste de resistência de Destreza", legacy)
+        self.assertIn("2d6 no nível 5", legacy)
+
+        secondary_start = self.source.index('sp("55-respingos-acidos"')
+        secondary_end = self.source.index('sp("55-olho-arcano"', secondary_start)
+        secondary = self.source[secondary_start:secondary_end]
+        self.assertIn("Esfera de 1,5 m de raio", secondary)
+        self.assertIn("cada criatura na área", secondary)
+        self.assertIn("teste de resistência de Destreza", secondary)
+
+        self.assertIn('"5e-respingos-acidos" to ("Acid Splash" to "Borrifo Ácido")', self.source)
+        self.assertIn('"55-bolha-acida" to ("Acid Splash" to "Bolha Ácida")', self.source)
+        self.assertIn('"55-respingos-acidos" to ("Acid Splash" to "Bolha Ácida")', self.source)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
