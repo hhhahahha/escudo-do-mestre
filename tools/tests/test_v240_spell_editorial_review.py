@@ -288,6 +288,21 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"5e-lentidao" to ("Slow" to "Lentidão")', self.source)
         self.assertIn('"55-lentidao" to ("Slow" to "Lentidão")', self.source)
 
+    def test_sorcerous_burst_2024_matches_srd_damage_types_dice_cascade_and_scaling(self):
+        start = self.source.index('"55-explosao-feiticeira", "Explosão Feiticeira"')
+        end = self.source.index('"55-fagulha-estelar"', start)
+        spell = self.source[start:end]
+
+        self.assertIn('0, "Evocação", "1 ação", "36 m"', spell)
+        self.assertIn('"V, S", "Instantânea", "Feiticeiro"', spell)
+        self.assertIn("1d8 de dano ácido, frio, fogo, elétrico, veneno, psíquico ou trovejante", spell)
+        self.assertIn("Ataque mágico à distância", spell)
+        self.assertIn("Quando qualquer d8 mostrar 8, role outro d8 e some ao dano", spell)
+        self.assertIn("número máximo de dados adicionais é igual ao seu modificador de conjuração", spell)
+        self.assertIn("2d8 no nível 5, 3d8 no nível 11 e 4d8 no nível 17", spell)
+        self.assertIn("antes dos dados extras por resultado 8", spell)
+        self.assertIn('"55-explosao-feiticeira" to ("Sorcerous Burst" to "Explosão Feiticeira")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -297,14 +312,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 109)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 110)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             80,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 150)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **189** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **230** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 149)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **229** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
