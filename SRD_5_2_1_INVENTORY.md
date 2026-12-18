@@ -12,8 +12,8 @@
 | Magias listadas no SRD 5.2.1 | **339** |
 | Fichas revisadas individualmente | **112** |
 | Fichas restantes para revisão integral | **227** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **190** |
-| Títulos ainda sem ID local ligado na matriz | **149** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |
+| Títulos ainda sem ID local ligado na matriz | **148** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **78** |
 
 ### Distribuição por círculo
