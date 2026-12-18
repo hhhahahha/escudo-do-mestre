@@ -739,3 +739,23 @@ Conferidos 4º círculo, Transmutação; Mago; 10 minutos; alcance 120 pés (36 
 **Teste:** `test_fabricate_2024_matches_material_size_skill_and_quality_limits`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
+
+## Vigésima quinta rodada — Fogo das Fadas e Rogar Maldição (*Faerie Fire*, *Bestow Curse*)
+
+### Fogo das Fadas — *Faerie Fire*
+
+**IDs:** `55-fogo-das-fadas` e `55-fogo-fadas` · **Página impressa:** 129 · **Estado:** Revisada e corrigida.
+
+O SRD 5.2.1 determina que objetos no Cubo de 6 m são delineados automaticamente; criaturas só ficam delineadas se falharem na salvaguarda de Destreza. Objetos e criaturas afetados emitem Penumbra em raio de 3 m, não recebem benefício da condição Invisível e concedem Vantagem em ataques contra eles quando o atacante consegue vê-los. A síntese anterior omitia o delineamento automático de objetos e a emissão de Penumbra, e não explicitava a diferença entre objetos e criaturas na salvaguarda. A regra comum foi aplicada aos dois IDs, sem fundi-los.
+
+**Teste:** `test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save`.
+
+### Rogar Maldição — *Bestow Curse*
+
+**ID:** `55-maldicao` · **Página impressa:** 112 · **Estado:** Revisada e corrigida.
+
+A ficha misturava opções da versão anterior da magia com a lista do SRD 5.2.1. Foram removidas a opção de impor Desvantagem em testes de Concentração e a opção incorreta de conceder Vantagem nos ataques contra o alvo. As quatro opções atuais são: Desvantagem em testes e salvaguardas de um atributo; Desvantagem nos ataques do alvo contra o conjurador; salvaguarda de Sabedoria no início de cada turno para evitar ser forçado a Esquivar; ou 1d8 necrótico adicional sempre que o conjurador causar dano ao alvo com uma jogada de ataque ou magia. A progressão de duração por espaço superior foi preservada e conferida separadamente.
+
+**Teste:** `test_bestow_curse_2024_uses_all_four_srd_options_and_upcasting`.
+
+**Fontes primárias:** [SRD 5.2.1, página impressa 129, Fogo das Fadas](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129) e [página impressa 112, Rogar Maldição](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=112).
