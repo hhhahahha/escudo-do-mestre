@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **132** |
-| Fichas restantes para revisão integral | **207** |
+| Fichas revisadas individualmente | **133** |
+| Fichas restantes para revisão integral | **206** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **61** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **60** |
 
 ### Distribuição por círculo
 
@@ -188,7 +188,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Globe of Invulnerability | 6º círculo | Abjuração | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Glyph of Warding | 3º círculo | Abjuração | Bardo, Clérigo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Goodberry | 1º círculo | Conjuração | Druida, Patrulheiro | `55-bom-fruto` | Revisada |
-| Grease | 1º círculo | Conjuração | Feiticeiro, Mago | `55-gordura` | ID candidato mapeado; cotejo pendente |
+| Grease | 1º círculo | Conjuração | Feiticeiro, Mago | `55-gordura` | Revisada |
 | Greater Invisibility | 4º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Greater Restoration | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Guardian of Faith | 4º círculo | Conjuração | Clérigo | `55-guardiao-fe` | ID candidato mapeado; cotejo pendente |
