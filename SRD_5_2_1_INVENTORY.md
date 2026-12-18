@@ -10,9 +10,9 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **98** |
-| Fichas restantes para revisão integral | **241** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **183** |
+| Fichas revisadas individualmente | **99** |
+| Fichas restantes para revisão integral | **240** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **184** |
 | Títulos ainda sem ID local ligado na matriz | **156** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **85** |
 
@@ -152,7 +152,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | Revisada |
 | Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | Revisada |
 | Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | Revisada |
-| Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Fabricate | 4º círculo | Transmutação | Mago | `55-fabricar` | Revisada |
 | Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | ID candidato mapeado; cotejo pendente |
 | Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | False Life | 1º círculo | Necromancia | Feiticeiro, Mago | `55-vida-falsa` | ID candidato mapeado; cotejo pendente |
@@ -730,5 +730,16 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Resultado:** a ficha existente corresponde aos três efeitos e às regras de repetição/seleção. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi ligado ao ID já existente.
 
 **Teste de regressão:** `test_eyebite_2024_matches_three_effects_and_repeat_magic_action`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
+### Fabricar — *Fabricate*
+
+**ID:** `55-fabricar` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 129 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 4º círculo, Transmutação; Mago; 10 minutos; 120 pés (36 m); V, S; Instantânea. Converte matérias-primas visíveis em produtos acabados do mesmo material. Pode criar objeto Grande ou menor, contido em Cubo de 10 pés (3 m) ou oito Cubos conectados de 5 pés (1,5 m), desde que haja matéria suficiente. Para metal, pedra ou outra substância mineral, o limite é objeto Médio em Cubo de 5 pés (1,5 m). A qualidade depende da matéria-prima. Não cria criaturas nem itens mágicos e não cria itens que exijam alto grau de perícia (como armas e armaduras) sem proficiência nas Ferramentas de Artesão usadas.
+
+**Resultado:** todos os campos e limitações conferem com o SRD 5.2.1. Nenhuma alteração em `SpellLibrary.kt`; o ID existente foi ligado ao inventário e o teste foi reforçado para proteger componentes, duração, dimensões e restrições.
+
+**Teste de regressão:** `test_fabricate_2024_matches_material_size_skill_and_quality_limits`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
