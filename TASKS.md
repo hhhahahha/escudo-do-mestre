@@ -21,6 +21,14 @@
 - [x] Corrigir Enfeitiçar Monstro (`55-enfeiticar-monstro`): corrigir alcance para 9 m e registrar o encerramento quando o conjurador/aliados causam dano ao alvo.
 - [x] Cotejar Acalmar Emoções (`55-acalmar-emocoes`) com SRD 5.2.1 e corrigir restrição a Humanoides, área, escolha de efeitos e encerramento.
 - [x] Criar testes de regressão para os sete registros revisados.
+- [x] Revisar individualmente as três magias de detecção da p. 123: Detectar o Bem e o Mal, Detectar Magia e Detectar Veneno e Doença; conferir classes, alcance, barreiras e modos de detecção.
+- [x] Revisar Detectar Pensamentos (`55-detectar-pensamentos`): Sentir/Ler Pensamentos, restrições de idioma/telepatia, sondagem profunda, ciência do alvo e contramedida de Inteligência (Arcana).
+- [x] Revisar Porta Dimensional (`55-porta-dimensional`): distância/direção, criatura voluntária, espaços de chegada e falha com dano de força.
+- [x] Corrigir Semiplano (`55-semiplano`): saída voluntária de criaturas com condição Caído e ligação a semiplanos anteriores ou de outro conjurador conhecidos.
+- [x] Corrigir Disfarçar-se (`55-disfarcar-se`): variação de altura/peso, restrição de membros e inspeção pela Ação de Estudar.
+- [x] Revisar Desintegrar (`55-desintegrar`): alvo visível, dano, desintegração, tamanho de objetos e progressão de +3d6.
+- [x] Adicionar testes de regressão individuais para Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se e Desintegrar.
+- [x] Reconciliar o inventário SRD 5.2.1: 77 revisadas, 262 pendentes, 170 títulos mapeados e 169 ainda sem ID vinculado.
 - [ ] Cotejar todas as demais fichas do SRD 5.2.1 (2024), com status por ID.
 - [x] Corrigir atribuição de fonte para Chuva de Meteoros (`55-chuva-meteoros`), Ilusão Menor (`55-ilusao-menor`) e Mente em Branco (`55-mente-em-branco`): SRD 5.2.1 e reimpressão no Player’s Handbook 2024.
 - [ ] Auditar mecanicamente estas três fichas, além das demais fichas SRD ainda sem revisão integral.
