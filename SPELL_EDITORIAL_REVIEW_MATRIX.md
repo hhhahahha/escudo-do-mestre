@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 183 títulos com ID candidato localizado (85 ainda sem cotejo editorial) e 156 sem ID local ligado; assim, 241 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada e Olhar Voraz, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 184 títulos com ID candidato localizado (85 ainda sem cotejo editorial) e 156 sem ID local ligado; assim, 240 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -728,5 +728,14 @@ A ficha existente corresponde ao SRD 5.2.1: 1º círculo, Transmutação; Feitic
 A ficha existente corresponde ao 6º círculo, Necromancia; Bardo, Feiticeiro, Bruxo e Mago; ação, Pessoal, V/S, Concentração até 1 minuto. Foram cotejados os três efeitos: Sono (Inconsciente até sofrer dano ou alguém usar uma ação para despertá-lo), Pânico (Amedrontado, ação Disparada e movimento de afastamento; encerra ao fim de turno a pelo menos 60 pés e sem visão do conjurador) e Náusea (Envenenado). A regra de usar Ação Mágica em turnos posteriores para afetar outra criatura e a proibição de repetir o alvo que teve sucesso na salvaguarda também estão presentes. Nenhuma alteração no código; o ID existente foi ligado ao inventário.
 
 **Teste:** `test_eyebite_2024_matches_three_effects_and_repeat_magic_action`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
+## Vigésima quarta rodada — Fabricar (*Fabricate*)
+
+**ID:** `55-fabricar` · **Página impressa:** 129 · **Estado:** Revisada, sem alteração de catálogo.
+
+Conferidos 4º círculo, Transmutação; Mago; 10 minutos; alcance 120 pés (36 m); V/S; Instantânea. A ficha permite converter matérias-primas visíveis em produtos acabados do mesmo material. O limite é objeto Grande em Cubo de 10 pés (3 m) ou oito Cubos contíguos de 5 pés (1,5 m), com material suficiente. Para metal, pedra e outras substâncias minerais, o limite é objeto Médio em Cubo de 5 pés. A qualidade depende da matéria-prima; criaturas e itens mágicos não podem ser criados; itens que exigem alto grau de perícia, como armas e armaduras, dependem de proficiência nas Ferramentas de Artesão usadas. Todos os pontos já estavam presentes na ficha; o teste foi ampliado e o inventário foi ligado ao ID.
+
+**Teste:** `test_fabricate_2024_matches_material_size_skill_and_quality_limits`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
