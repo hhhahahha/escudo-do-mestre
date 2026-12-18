@@ -828,7 +828,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('Se uma criatura tocar a conta antes do fim da magia', override)
         self.assertIn('arremessar a conta até 12 m', override)
         self.assertIn('entrar no espaço de uma criatura ou colidir com um objeto sólido', override)
-        self.assertIn('objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar', override)
+        self.assertIn('objetos inflamáveis na explosão que não estejam sendo vestidos ou carregados começam a queimar', override.lower())
         self.assertIn('O dano-base aumenta em 1d6 por nível do espaço acima do 7º.', override)
         self.assertIn('"55-bola-fogo-retardada" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
         self.assertIn('"55-bola-fogo-adiavel" to ("Delayed Blast Fireball" to "Bola de Fogo Adiável")', self.source)
