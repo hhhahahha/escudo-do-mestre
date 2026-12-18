@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **91** |
-| Fichas restantes para revisão integral | **248** |
+| Fichas revisadas individualmente | **92** |
+| Fichas restantes para revisão integral | **247** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **180** |
 | Títulos ainda sem ID local ligado na matriz | **159** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **89** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **88** |
 
 ### Distribuição por círculo
 
@@ -145,7 +145,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Eldritch Blast | Truque | Evocação | Bruxo | `55-rajada-mistica` | Revisada |
 | Elementalism | Truque | Transmutação | Druida, Feiticeiro, Mago | `55-elementalismo` | Revisada |
 | Enhance Ability | 2º círculo | Transmutação | Bardo, Clérigo, Druida, Patrulheiro, Feiticeiro, Mago | `55-aprimorar-habilidade` | Revisada |
-| Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | ID candidato mapeado; cotejo pendente |
+| Enlarge/Reduce | 2º círculo | Transmutação | Bardo, Druida, Feiticeiro, Mago | `55-ampliar-reduzir` | Revisada |
 | Ensnaring Strike | 1º círculo | Conjuração | Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | ID candidato mapeado; cotejo pendente |
 | Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | Pendente de mapeamento | Pendente de mapeamento |
@@ -650,3 +650,14 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Proteção de regressão:** `test_enhance_ability_2024_matches_srd_components_targets_and_upcasting` verifica classes, componente material, atributos válidos, Vantagem e progressão.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+### Aumentar/Reduzir — *Enlarge/Reduce*
+
+**ID:** `55-ampliar-reduzir` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 128 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 2º círculo, Transmutação; Bardo, Druida, Feiticeiro e Mago; 1 ação; 30 pés (9 m); V, S, M (uma pitada de ferro em pó); Concentração até 1 minuto. O alvo é uma criatura ou objeto visível no alcance; um objeto não pode estar sendo vestido ou carregado, e uma criatura involuntária pode fazer salvaguarda de Constituição. Tudo que a criatura afetada veste ou carrega muda de tamanho; item solto retorna imediatamente ao tamanho normal, assim como armas arremessadas e munições após acertarem ou errarem. Aumentar: uma categoria de tamanho maior, Vantagem em testes e salvaguardas de Força, e +1d4 ao acertar com armas aumentadas ou Ataques Desarmados. Reduzir: uma categoria menor, Desvantagem nos testes e salvaguardas de Força, e -1d4 ao acertar (mínimo 1).
+
+**Resultado:** todos os campos e efeitos conferem com o SRD. Nenhuma alteração em `SpellLibrary.kt`; o ID foi marcado como revisado e um teste de regressão protege salvaguarda, tamanho, equipamento e danos dos dois modos.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
