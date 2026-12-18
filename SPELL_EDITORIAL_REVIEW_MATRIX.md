@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e cinco fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 186 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 153 sem ID local ligado; assim, 234 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 187 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 152 sem ID local ligado; assim, 233 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -803,3 +803,16 @@ Conferidos 1º círculo, Ilusão; Bardo, Feiticeiro e Mago; 1 ação; alcance de
 **Teste:** `test_silent_image_2024_uses_magic_action_and_study_action_separately_from_2014`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 162](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=162).
+
+
+## Trigésima rodada — Simulacro (*Simulacrum*)
+
+**IDs:** `5e-simulacro` e `55-simulacro` · **Página impressa:** 163 · **Estado:** Revisada; diferenças entre edições protegidas por teste.
+
+O SRD 5.2.1 confirma 7º círculo, Ilusão, Mago; conjuração de 12 horas; Toque; V/S/M (rubi em pó no valor mínimo de 1.500 PO, consumido); duração até ser dissipada. A criatura original deve ser uma Besta ou Humanoide a até 3 m durante toda a conjuração. Ao final, o conjurador toca a criatura e uma pilha de gelo/neve do mesmo tamanho, que se transforma no simulacro. O simulacro é Constructo, usa as estatísticas do original, tem metade do máximo de PV e não pode conjurar esta magia. É Amigável ao conjurador e criaturas designadas; obedece comandos e age no turno do conjurador em combate. Não ganha níveis nem realiza Descansos Curtos ou Longos. Após sofrer dano, só recupera PV por reparo durante um Descanso Longo do conjurador, com componentes de 100 PO por PV, permanecendo a até 1,5 m dele. A 0 PV, volta a ser neve e derrete; uma nova conjuração destrói instantaneamente os simulacros anteriores do mesmo conjurador.
+
+**Diferença de 2014 preservada:** a ficha antiga exige neve/gelo e parte do corpo como materiais adicionais, não concede equipamento, não recupera espaços de magia gastos e descreve reparo em laboratório alquímico. Esses detalhes não foram transportados para a ficha 2024, cujo componente consumido é apenas o rubi em pó.
+
+**Teste:** `test_simulacrum_2024_matches_srd_and_keeps_2014_materials_separate`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 162–163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
