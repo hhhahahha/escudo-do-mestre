@@ -1241,6 +1241,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-silencio" to ("Silence" to "Silêncio"),
     "5e-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa"),
     "55-imagem-silenciosa" to ("Silent Image" to "Imagem Silenciosa"),
+    "5e-simulacro" to ("Simulacrum" to "Simulacro"),
+    "55-simulacro" to ("Simulacrum" to "Simulacro"),
     "55-toque-arrepiante" to ("Chill Touch" to "Toque Necrótico"),
     "55-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
     "55-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
