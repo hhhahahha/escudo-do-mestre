@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **113** |
-| Fichas restantes para revisão integral | **226** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **191** |
-| Títulos ainda sem ID local ligado na matriz | **148** |
+| Fichas revisadas individualmente | **114** |
+| Fichas restantes para revisão integral | **225** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
+| Títulos ainda sem ID local ligado na matriz | **147** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **78** |
 
 ### Distribuição por círculo
@@ -330,7 +330,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Spare the Dying | Truque | Necromancia | Clérigo, Druida | `55-poupar-moribundos` | Revisada |
 | Speak with Animals | 1º círculo | Adivinhação | Bardo, Druida, Patrulheiro, Bruxo | `55-falar-animais` | Revisada |
 | Speak with Dead | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-falar-mortos` | Revisada |
-| Speak with Plants | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
+| Speak with Plants | 3º círculo | Transmutação | Bardo, Druida, Patrulheiro | `55-falar-plantas` | Revisada |
 | Spider Climb | 2º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Spike Growth | 2º círculo | Transmutação | Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Spirit Guardians | 3º círculo | Conjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
