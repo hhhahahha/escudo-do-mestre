@@ -128,12 +128,9 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         spell = self.source[start:end]
         self.assertIn('"Silêncio",2,"Ilusão","1 ação ou ritual","36 m","V, S","Concentração, até 10 minutos","Bardo, Clérigo, Patrulheiro"', spell)
 
-        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
-        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
-        helper = self.source[helper_start:helper_end]
-        start = helper.index('"5e-silencio", "55-silencio" -> copy(')
-        end = helper.index('"5e-sugestao" -> copy(', start)
-        silence = helper[start:end]
+        start = self.source.index('"5e-silencio", "55-silencio" -> copy(')
+        end = self.source.index('"5e-sugestao" -> copy(', start)
+        silence = self.source[start:end]
         self.assertIn("Esfera de 6 m de raio", silence)
         self.assertIn("Nenhum som pode ser criado dentro da esfera ou atravessá-la.", silence)
         self.assertIn("Criaturas e objetos inteiramente dentro dela são imunes a dano trovejante; criaturas ficam Surdas enquanto permanecerem inteiramente na área.", silence)
