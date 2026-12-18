@@ -327,7 +327,11 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
 
     def test_speak_with_animals_2024_influence_and_2014_favor_remain_separate(self):
         start = self.source.index('s("55-falar-animais"')
-        end = self.source.index('s("55-taumaturgia"', start)
+        end = self.source.find('\\n        s("', start + 1)
+        branch_end = self.source.find('\\n    ) else listOf(', start)
+        if end == -1 or (branch_end != -1 and branch_end < end):
+            end = branch_end
+        self.assertGreater(end, start)
         modern = self.source[start:end]
         self.assertIn('"Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro, Bruxo"', modern)
         self.assertIn("compreender e se comunicar verbalmente com Bestas", modern)
@@ -339,7 +343,12 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertNotIn("pequeno favor", modern)
 
         start = self.source.index('s("5e-falar-com-animais"')
-        legacy = self.source[start:start + 900]
+        end = self.source.find('\\n        s("', start + 1)
+        branch_end = self.source.find('\\n    )\\n}', start)
+        if end == -1 or (branch_end != -1 and branch_end < end):
+            end = branch_end
+        self.assertGreater(end, start)
+        legacy = self.source[start:end]
         self.assertIn('"Falar com Animais",1,"Adivinhação","1 ação ou ritual","Pessoal","V, S","10 minutos","Bardo, Druida, Patrulheiro"', legacy)
         self.assertIn("percebem ou perceberam no último dia", legacy)
         self.assertIn("A critério do Mestre", legacy)
