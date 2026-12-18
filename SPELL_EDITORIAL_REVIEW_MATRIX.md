@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 188 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 151 sem ID local ligado; assim, 232 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 188 títulos com ID candidato localizado (80 ainda sem cotejo editorial) e 151 sem ID local ligado; assim, 231 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -829,3 +829,16 @@ O SRD 5.2.1 confirma 1º círculo, Encantamento; Bardo, Feiticeiro e Mago; açã
 **Teste:** `test_sleep_2024_repeats_wisdom_save_after_next_turn_and_preserves_2014_pool`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
+
+
+## Trigésima segunda rodada — Nevasca (*Sleet Storm*, 2024) e Tempestade de Granizo (2014)
+
+**IDs:** `55-tempestade-granizo` e `5e-tempestade-granizo` · **Página impressa:** 163 (2024) · **Estado:** Revisadas, com correções nas duas edições.
+
+**2024:** 3º círculo, Conjuração; Druida, Feiticeiro e Mago; 1 ação; alcance 45 m; V/S/M (um guarda-chuva em miniatura); Concentração por até 1 minuto. A área é um Cilindro de 6 m de raio e 12 m de altura, Pesadamente Obscurecido; chamas expostas se apagam e o chão é Terreno Difícil. Uma criatura que entra na área pela primeira vez em um turno ou começa o turno nela faz salvaguarda de Destreza; em falha, fica Caída e perde a Concentração. O campo de dano foi removido, pois a magia não causa dano.
+
+**2014:** mantida a mesma duração e alcance, mas corrigida a área para Cilindro de 12 m de raio e 6 m de altura. Removidos os 5d6 de concussão indevidos. A salvaguarda de Destreza pode deixar a criatura Caída; a perda de Concentração é um teste separado de Constituição contra a CD da magia, exigido quando a criatura começa o turno na área enquanto está Concentrando. O componente material permanece poeira e gotas de água, sem substituição pelo guarda-chuva de 2024.
+
+**Teste:** `test_sleet_storm_2024_and_2014_keep_area_and_concentration_rules_separate`.
+
+**Fontes primárias:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163); [Basic Rules 2014, Sleet Storm](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SleetStorm).
