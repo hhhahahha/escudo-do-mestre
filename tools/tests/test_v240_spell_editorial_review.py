@@ -908,7 +908,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("porta sombria Média", override)
         self.assertIn("sala vazia de 9 m em cada dimensão", override)
         self.assertIn("objetos no semiplano permanecem lá", override)
-        self.assertIn("Criaturas também permanecem, a menos que escolham sair pela porta", override)
+        self.assertIn("Criaturas também permanecem, a menos que escolham sair pela porta quando ela desaparece", override)
         self.assertIn("surgem Caídas nos espaços desocupados mais próximos", override)
         self.assertIn("semiplano criado por conjuração anterior sua", override)
         self.assertIn("conhecer a natureza e o conteúdo de um semiplano criado por outra criatura", override)
@@ -955,6 +955,18 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Mortos-Vivos que estejam fora de seu plano natal são enviados ao Shadowfell", spell)
         self.assertIn("Fadas são enviadas ao Feywild", spell)
         self.assertIn('save="Carisma; falha:', spell)
+
+
+    def test_dispel_magic_2024_includes_ranger_and_upcast_automatic_dispel(self):
+        start = self.source.index('s("55-dissipar-magia"')
+        end = self.source.index(') else listOf(', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dissipar Magia",3,"Abjuração","1 ação","36 m","V, S","Instantânea","Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("Magias de 3º círculo ou inferior terminam", spell)
+        self.assertIn("CD 10 + o círculo da magia", spell)
+        self.assertIn("Em sucesso, a magia termina", spell)
+        self.assertIn("encerra automaticamente uma magia no alvo", spell)
+        self.assertIn("igual ou inferior ao nível do espaço usado", spell)
 
 
 if __name__ == "__main__":
