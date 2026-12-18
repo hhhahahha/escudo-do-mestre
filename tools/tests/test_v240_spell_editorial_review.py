@@ -2341,5 +2341,28 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("Restauração Maior ou magia semelhante", spell)
 
 
+    def test_gaseous_form_2024_matches_willing_target_flight_resistances_and_limits(self):
+        start = self.source.index('s("55-forma-gasosa"')
+        end = self.source.index('s("55-gordura"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Forma Gasosa",3,"Transmutação","1 ação","Toque"', spell)
+        self.assertIn('"V, S, M (um pouco de gaze)"', spell)
+        self.assertIn('"Concentração, até 1 hora"', spell)
+        self.assertIn('"Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("criatura voluntária", spell)
+        self.assertIn("junto com o que ela veste e carrega", spell)
+        self.assertIn("deslocamento de voo de 3 m e pode pairar", spell)
+        self.assertIn("entrar e ocupar o espaço de outra criatura", spell)
+        self.assertIn("Resistência a dano Contundente, Perfurante e Cortante", spell)
+        self.assertIn("Imunidade à condição Caído", spell)
+        self.assertIn("Vantagem em testes de resistência de Força, Destreza e Constituição", spell)
+        self.assertIn("Líquidos são tratados como superfícies sólidas", spell)
+        self.assertIn("não pode falar, atacar, conjurar magias nem manipular objetos", spell)
+        self.assertIn("não pode ser largado, usado ou manipulado", spell)
+        self.assertIn("chegar a 0 PV ou usar uma ação Mágica para encerrá-la", spell)
+        self.assertIn("uma criatura adicional por nível do espaço acima do 3º", spell)
+        self.assertIn('"55-forma-gasosa" to ("Gaseous Form" to "Forma Gasosa")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
