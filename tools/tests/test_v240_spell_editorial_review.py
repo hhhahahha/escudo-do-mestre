@@ -2049,5 +2049,21 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-perdicao" to ("Bane" to "Perdição")', self.source)
 
 
+    def test_beacon_of_hope_2024_matches_targets_saving_throws_and_healing(self):
+        start = self.source.index('sp("55-sinal-de-esperanca"')
+        end = self.source.index('sp("55-tentaculos-negros"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Sinal de Esperança", 3, "Abjuração"', spell)
+        self.assertIn('"1 ação", "9 m"', spell)
+        self.assertIn('"V, S"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Clérigo"', spell)
+        self.assertIn("qualquer número de criaturas que possa ver dentro do alcance", spell)
+        self.assertIn("Vantagem em testes de resistência de Sabedoria e contra a morte", spell)
+        self.assertIn("recuperam o máximo possível de PV sempre que receberem cura", spell)
+        self.assertIn('"55-sinal-de-esperanca" to ("Beacon of Hope" to "Sinal de Esperança")', self.source)
+        self.assertIn('"55-farol-esperanca" to ("Beacon of Hope" to "Sinal de Esperança")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
