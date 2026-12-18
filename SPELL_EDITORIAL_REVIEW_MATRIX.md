@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e treze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 191 títulos com ID candidato localizado (78 ainda sem cotejo editorial) e 148 sem ID local ligado; assim, 226 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e catorze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (78 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 225 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -905,3 +905,16 @@ As duas versões são magias de 3º círculo, Necromancia; Bardo, Clérigo e Mag
 **Teste:** `test_speak_with_dead_2024_and_2014_preserve_corpse_limits_and_hostility_wording`.
 
 **Fontes primárias:** [Basic Rules 2024, Speak with Dead](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithDead); [Basic Rules 2014, Speak with Dead](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithDead).
+
+
+## Trigésima oitava rodada — Falar com Plantas (*Speak with Plants*)
+
+**IDs:** `5e-falar-plantas` e `55-falar-plantas` · **Estado:** Revisadas e completadas nas duas edições.
+
+**2024:** 3º círculo, Transmutação; Bardo, Druida e Patrulheiro; 1 ação; alcance Pessoal; V/S; duração de 10 minutos; Emanação imóvel de 9 m. As plantas recebem senciência e animação limitadas, podem comunicar eventos da área no último dia, incluindo criaturas que passaram, clima e outras circunstâncias, e obedecem comandos simples. A magia altera Terreno Difícil causado por plantas para terreno normal, ou terreno normal com plantas para Terreno Difícil, até o fim da magia. As plantas não arrancam raízes, mas movem galhos, gavinhas e caules para o conjurador. Criaturas Planta na área podem conversar como se compartilhassem idioma comum.
+
+**2014:** preservados os efeitos adicionais próprios da edição: plantas podem realizar outras tarefas a critério do Mestre; podem mover livremente galhos, gavinhas e caules, mas não arrancar raízes; comunicar-se com criaturas Planta não concede influência mágica; e a magia pode libertar uma criatura Contida por plantas de Emaranhar. Esses efeitos não foram copiados para 2024.
+
+**Teste:** `test_speak_with_plants_2024_and_2014_keep_plant_effects_separate`.
+
+**Fontes primárias:** [Basic Rules 2024, Speak with Plants](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithPlants); [Basic Rules 2014, Speak with Plants](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithPlants).
