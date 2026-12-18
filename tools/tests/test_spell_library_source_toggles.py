@@ -177,5 +177,24 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
         ):
             self.assertIn(patch, self.apply)
 
+
+    def test_source_titles_are_translated_only_when_displayed(self):
+        expected = {
+            "Player's Handbook (2014)": "Livro do Jogador (2014)",
+            "Player's Handbook (2024)": "Livro do Jogador (2024)",
+            "Xanathar's Guide to Everything (XGE)": "Guia de Xanathar para Todas as Coisas (XGE)",
+            "Tasha's Cauldron of Everything (TCE)": "Caldeirão de Todas as Coisas de Tasha (TCE)",
+            "D&D Beyond Drops (June 2026)": "Lançamentos do D&D Beyond (junho de 2026)",
+        }
+        for original, localized in expected.items():
+            with self.subTest(source=original):
+                self.assertIn(f'"{original}" to "{localized}"', self.library)
+
+        self.assertIn("displaySpellSourceName(option.source)", self.library)
+        self.assertIn("displaySpellSourceName(spell.source)", self.library)
+        # Keep original source values as persistence/filter keys, not translated labels.
+        self.assertIn("setSpellLibrarySourceEnabled(context, edition, option.source, enabled)", self.library)
+        self.assertIn("source !in disabledSources", self.library)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
