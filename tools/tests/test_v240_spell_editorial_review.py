@@ -2107,7 +2107,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         end = self.source.index('s("55-escudo-de-fogo"', start)
         spell = self.source[start:end]
         self.assertIn('"Raio de Fogo",0,"Evocação","1 ação","36 m","V, S","Instantânea","Feiticeiro, Mago"', spell)
-        self.assertIn("contra uma criatura ou objeto no alcance", spell)
+        self.assertIn("contra uma criatura ou objeto dentro do alcance", spell)
         self.assertIn("ataque mágico à distância", spell)
         self.assertIn("1d10 de dano de fogo", spell)
         self.assertIn("objeto inflamável atingido", spell)
