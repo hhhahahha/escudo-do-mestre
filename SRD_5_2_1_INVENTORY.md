@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **131** |
-| Fichas restantes para revisão integral | **208** |
+| Fichas revisadas individualmente | **132** |
+| Fichas restantes para revisão integral | **207** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **62** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **61** |
 
 ### Distribuição por círculo
 
@@ -173,7 +173,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Flesh to Stone | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | `55-transformar-em-pedra` | ID candidato mapeado; cotejo pendente |
 | Floating Disk | 1º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Fly | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | `55-nevoa` | ID candidato mapeado; cotejo pendente |
+| Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | `55-nevoa` | Revisada |
 | Forbiddance | 6º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
 | Forcecage | 7º círculo | Evocação | Bardo, Bruxo, Mago | `55-gaiola-de-forca`, `55-jaula-forca` | ID candidato mapeado; cotejo pendente |
 | Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | `55-previsao`, `55-sexto-sentido` | ID candidato mapeado; cotejo pendente |
