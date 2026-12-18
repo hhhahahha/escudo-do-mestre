@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (56 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 202 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (55 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 201 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1306,3 +1306,22 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 133:
 - Concentração completa: se o conjurador mantiver a Concentração durante toda a duração possível, o alvo permanece Petrificado até a condição ser encerrada por Restauração Maior ou magia semelhante.
 
 **Resultado da auditoria:** o registro já inclui os efeitos específicos de 2024, sem importar a condição de que o alvo tenha corpo de carne da redação de 2014. Teste de regressão adicionado para a sequência de salvaguardas, resultado inicial, regra de Constructos e Petrificação prolongada.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Forma Gasosa
+
+**ID:** `55-forma-gasosa` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, pp. 134–135:
+
+- Identidade: Forma Gasosa (*Gaseous Form*); 3º círculo; Transmutação; Feiticeiro, Bruxo e Mago.
+- Conjuração: 1 ação; alcance Toque; componentes V, S, M (um pouco de gaze); Concentração, até 1 hora.
+- Alvo: uma criatura voluntária tocada; ela e tudo o que veste e carrega se transformam em nuvem de névoa.
+- Movimento: somente deslocamento de voo de 3 m, podendo pairar; pode entrar e ocupar o espaço de outra criatura e atravessar aberturas estreitas.
+- Defesas: Resistência a dano Contundente, Perfurante e Cortante; Imunidade à condição Caído; Vantagem em testes de resistência de Força, Destreza e Constituição.
+- Limite ambiental: líquidos são tratados como superfícies sólidas.
+- Restrições: não pode falar, atacar, conjurar magias ou manipular objetos. O que estiver carregando ou segurando não pode ser largado, usado ou manipulado.
+- Encerramento: a magia termina para o alvo se ele chegar a 0 PV ou usar uma Ação Mágica para encerrá-la.
+- Espaços superiores: uma criatura adicional por nível do espaço acima do 3º.
+
+**Resultado da auditoria:** metadados e efeitos estavam de acordo com o SRD 5.2.1. Nenhuma alteração mecânica foi necessária; teste de regressão adicionado para alvo voluntário, deslocamento, resistências, imunidade, limites ambientais, objetos, encerramento e escalonamento.
