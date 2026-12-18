@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (70 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 217 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e três fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (69 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 216 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1051,3 +1051,19 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 132:
 - Progressão: 2d10 no nível de personagem 5, 3d10 no 11 e 4d10 no 17.
 
 **Correção aplicada:** a descrição em português foi reescrita para explicitar o mote de fogo, o ataque mágico à distância, o dano em caso de acerto e a condição exata para incendiar um objeto. Os campos de dano, ataque, efeito e progressão existentes foram preservados. Teste de regressão adicionado.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Medo
+
+**ID:** `55-medo` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 130:
+
+- Identidade: Medo (*Fear*); 3º círculo; Ilusão; Bardo, Feiticeiro, Bruxo e Mago.
+- Conjuração: 1 ação; alcance Pessoal; componentes V, S, M (uma pena branca); Concentração, até 1 minuto.
+- Área e salvaguarda: Cone de 9 m; cada criatura na área faz um teste de resistência de Sabedoria.
+- Falha: larga tudo o que estiver segurando e fica Amedrontada pela duração.
+- Movimento: em cada turno, a criatura usa a ação Disparada e se afasta do conjurador pelo caminho mais seguro, salvo se não houver para onde se mover.
+- Repetição: se terminar o turno em um espaço sem linha de visão para o conjurador, faz novo teste de Sabedoria; em sucesso, a magia termina apenas para aquela criatura.
+
+**Resultado da auditoria:** a ficha existente já representa os efeitos oficiais. Nenhuma alteração de regra foi necessária; foi acrescentado teste para proteger área, salvaguarda, perda dos itens segurados, fuga e repetição do teste ao perder linha de visão.
