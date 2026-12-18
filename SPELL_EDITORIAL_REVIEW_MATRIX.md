@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 182 títulos com ID candidato localizado (86 ainda sem cotejo editorial) e 157 sem ID local ligado; assim, 243 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar e Eterealidade, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 182 títulos com ID candidato localizado (85 ainda sem cotejo editorial) e 157 sem ID local ligado; assim, 242 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade e Retirada Acelerada, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -712,3 +712,12 @@ A ficha corresponde ao 7º círculo, Conjuração; Bardo, Clérigo, Feiticeiro, 
 **Teste:** `test_etherealness_2024_matches_border_plane_movement_and_shunting` protege a progressão e os demais detalhes de movimento e retorno.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+## Vigésima segunda rodada — Retirada Acelerada (*Expeditious Retreat*)
+
+**ID:** `55-retirada-expedita` · **Página impressa:** 129 · **Estado:** Revisada, sem alteração de catálogo.
+
+A ficha existente corresponde ao SRD 5.2.1: 1º círculo, Transmutação; Feiticeiro, Bruxo e Mago; Ação Bônus; Pessoal; V/S; Concentração até 10 minutos. A regra de 2024 exige a ação Disparada imediatamente no momento da conjuração e permite usá-la novamente como Ação Bônus em cada turno subsequente enquanto a magia durar. Os dois efeitos já estão registrados no catálogo e cobertos por teste; nenhuma alteração em `SpellLibrary.kt`.
+
+**Teste:** `test_expeditious_retreat_2024_takes_dash_when_cast_and_bonus_action_later`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
