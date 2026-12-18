@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e três fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (69 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 216 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e vinte e quatro fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (68 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 215 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1067,3 +1067,18 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 130:
 - Repetição: se terminar o turno em um espaço sem linha de visão para o conjurador, faz novo teste de Sabedoria; em sucesso, a magia termina apenas para aquela criatura.
 
 **Resultado da auditoria:** a ficha existente já representa os efeitos oficiais. Nenhuma alteração de regra foi necessária; foi acrescentado teste para proteger área, salvaguarda, perda dos itens segurados, fuga e repetição do teste ao perder linha de visão.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Escudo de Fogo
+
+**IDs:** `55-escudo-de-fogo`, `55-escudo-fogo` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 132:
+
+- Identidade: Escudo de Fogo (*Fire Shield*); 4º círculo; Evocação; Druida, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance Pessoal; componentes V, S, M (um pouco de fósforo ou um vaga-lume); duração 10 minutos.
+- Luz: o corpo emite Luz Plena em um raio de 3 m e Penumbra por mais 3 m.
+- Escolha do escudo: o escudo quente concede Resistência a dano de frio; o escudo frio concede Resistência a dano de fogo.
+- Retaliação: quando uma criatura a até 1,5 m acerta o conjurador com um ataque corpo a corpo, sofre 2d8 de dano de fogo (escudo quente) ou frio (escudo frio).
+
+**Correções aplicadas:** removida a afirmação incorreta de que a magia dificulta a aproximação de criaturas; incluída a emissão de luz que estava ausente da explicação mecânica; esclarecida a correspondência entre escudo quente/frio, resistência e dano retaliatório. Teste de regressão adicionado.
