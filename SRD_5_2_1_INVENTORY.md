@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **133** |
-| Fichas restantes para revisão integral | **206** |
+| Fichas revisadas individualmente | **134** |
+| Fichas restantes para revisão integral | **205** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **60** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **59** |
 
 ### Distribuição por círculo
 
@@ -191,7 +191,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Grease | 1º círculo | Conjuração | Feiticeiro, Mago | `55-gordura` | Revisada |
 | Greater Invisibility | 4º círculo | Ilusão | Bardo, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Greater Restoration | 5º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
-| Guardian of Faith | 4º círculo | Conjuração | Clérigo | `55-guardiao-fe` | ID candidato mapeado; cotejo pendente |
+| Guardian of Faith | 4º círculo | Conjuração | Clérigo | `55-guardiao-fe` | Revisada |
 | Guards and Wards | 6º círculo | Abjuração | Bardo, Mago | `55-guardioes-protecao` | ID candidato mapeado; cotejo pendente |
 | Guidance | Truque | Adivinhação | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
 | Guiding Bolt | 1º círculo | Evocação | Clérigo | `55-raio-guia`, `55-raio-guiador` | ID candidato mapeado; cotejo pendente |
