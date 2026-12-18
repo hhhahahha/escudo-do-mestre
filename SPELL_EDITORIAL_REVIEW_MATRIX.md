@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Setenta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 172 títulos com ID candidato localizado (93 ainda sem cotejo editorial) e 167 sem ID local ligado; assim, 260 fichas continuam pendentes de revisão integral. As fichas recentes incluem as três magias de detecção, Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal e Dissipar Magia, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Oitenta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 177 títulos com ID candidato localizado (90 ainda sem cotejo editorial) e 162 sem ID local ligado; assim, 252 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho e Druidismo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -552,3 +552,70 @@ A ficha já trazia o 3º círculo, Abjuração; 1 ação; alcance de 36 m; V/S; 
 **Teste de regressão:** `test_dispel_magic_2024_includes_ranger_and_upcast_automatic_dispel`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+
+## Décima segunda rodada — Dissipar Magia, Divinação e magias de D
+
+### Dissipar o Bem e o Mal — *Dispel Evil and Good*
+
+**ID:** `55-dissipar-bem-mal` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+A ficha agora explicita as duas opções de encerramento antecipado com Ação Mágica: quebrar possessão/Enfeitiçamento/Amedrontamento causado pelos tipos indicados; ou tentar expulsar uma criatura visível a até 1,5 m com salvaguarda de Carisma. Também registra que Mortos-Vivos fora de seu plano natal são enviados ao Shadowfell e Fadas ao Feywild. As demais criaturas são enviadas ao plano natal, se ainda não estiverem nele.
+
+### Dissipar Magia — *Dispel Magic*
+
+**ID:** `55-dissipar-magia` · **Página impressa:** 124 · **Estado:** Revisada, sem correção de regra pendente.
+
+A lista de classes inclui Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago. Magias de 3º círculo ou inferior no alvo terminam automaticamente; para cada magia de 4º círculo ou superior, faz-se teste de atributo de conjuração contra CD 10 + círculo. Ao usar espaço superior, uma magia no alvo termina automaticamente se seu círculo for igual ou inferior ao espaço usado. A correção de classes e o efeito de espaço superior estão cobertos por teste.
+
+### Divinação — *Divination*
+
+**ID:** `55-divinacao` · **Página impressa:** 125 · **Estado:** Ficha adicionada e revisada.
+
+Não havia ficha local ligada a esta entrada. Foi criada a ficha 2024 de 4º círculo, Adivinhação; Clérigo, Druida e Mago; 1 ação ou ritual; Pessoal; V/S/M (incenso de 25 PO ou mais, consumido); instantânea. A descrição inclui pergunta sobre objetivo, evento ou atividade nos próximos sete dias, resposta verdadeira do Mestre (possivelmente breve ou enigmática), circunstâncias que podem alterar a resposta e chance cumulativa de 25% de não obter resposta por conjurações adicionais antes do próximo Descanso Longo.
+
+### Favor Divino — *Divine Favor*
+
+**ID:** `55-favor-divino` · **Página impressa:** 125 · **Estado:** Revisada, sem correção necessária.
+
+A ficha já confere: 1º círculo, Transmutação; Paladino; Ação Bônus; Pessoal; V/S; 1 minuto; ataques com arma causam +1d4 de dano radiante adicional. A versão 2024 não exige Concentração.
+
+### Destruição Divina — *Divine Smite*
+
+**ID:** `55-golpe-divino` · **Página impressa:** 125 · **Estado:** Revisada, sem correção necessária.
+
+A ficha já corresponde à magia de 1º círculo, Evocação, do Paladino: Ação Bônus imediatamente após acertar com arma corpo a corpo ou Ataque Desarmado; dano radiante adicional de 2d8, +1d8 se o alvo for Corruptor ou Morto-Vivo, e +1d8 por nível do espaço acima do 1º.
+
+### Palavra Sagrada — *Divine Word*
+
+**ID:** `55-palavra-divina` · **Página impressa:** 125 · **Estado:** Revisada e esclarecida.
+
+A tabela é aplicada a alvos com 50 PV ou menos: 41–50 ficam Surdos; 31–40 ficam Cegos e Surdos; 21–30 ficam Cegos, Surdos e Atordoados; 20 ou menos morrem. A expulsão de Celestiais, Elementais, Fadas e Corruptores que falhem é independente dos PV atuais: são enviados ao plano natal, se ainda não estiverem nele, e não podem retornar ao plano atual por 24 horas, exceto por Desejo.
+
+### Dominar Besta — *Dominate Beast*
+
+**ID:** `55-dominar-besta` · **Página impressa:** 125 · **Estado:** Revisada e corrigida.
+
+Corrigida a lista de classes para Druida, Patrulheiro e Feiticeiro. O texto agora descreve o alvo Enfeitiçado, o elo telepático no mesmo plano, os comandos sem gastar ação, a volta ao comportamento de autopreservação quando a ordem é concluída, o custo da Reação do conjurador ao comandar uma Reação e a repetição da salvaguarda sempre que o alvo sofre dano. A progressão foi corrigida: espaço de 5º círculo, 10 minutos; 6º, 1 hora; 7º ou superior, 8 horas. Removida a regra indevida de controle preciso por ação.
+
+### Dominar Monstro — *Dominate Monster*
+
+**ID:** `55-dominar-monstro` · **Página impressa:** 125–126 · **Estado:** Revisada, sem correção necessária.
+
+A ficha já contempla alvo visível, salvaguarda de Sabedoria com Vantagem se o alvo estiver lutando contra você ou aliados, condição Enfeitiçado, repetição da salvaguarda ao sofrer dano, elo telepático no mesmo plano, comandos sem ação, retorno à autopreservação após concluir a ordem, gasto da Reação do conjurador para comandar uma Reação e duração de 8 horas com espaço de 9º círculo.
+
+### Sonho — *Dream*
+
+**ID:** `55-sonho` · **Página impressa:** 126 · **Estado:** Revisada e corrigida.
+
+A ficha agora registra que o mensageiro entra em transe, fica Incapacitado e com Deslocamento 0; conversa com o alvo enquanto ele dorme e pode moldar o cenário; pode sair do transe a qualquer momento, encerrando a magia; e o alvo recorda perfeitamente o sonho. Se o alvo estiver acordado, o mensageiro sabe disso e pode encerrar o efeito ou esperar até que adormeça. Na versão aterrorizante, a mensagem tem até dez palavras, seguida de salvaguarda de Sabedoria; em falha, o alvo não recebe benefício do descanso e sofre 3d6 de dano psíquico ao despertar.
+
+### Druidismo — *Druidcraft*
+
+**ID:** `55-druidismo` · **Página impressa:** 126 · **Estado:** Revisada e corrigida.
+
+A ficha distingue os quatro efeitos: Sensor do Tempo (previsão para as próximas 24 horas, com sinal sensorial por 1 rodada); Florescimento (flor, vagem ou broto); Efeito Sensorial (efeito inofensivo limitado a um Cubo de 1,5 m); e Brincadeira com Fogo (acender ou apagar vela, tocha ou fogueira).
+
+**Testes de regressão:** `tools/tests/test_v240_spell_editorial_review.py` cobre Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho e Druidismo, além do teste já existente de Dissipar o Bem e o Mal.
+
+**Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 124–126](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=123).
