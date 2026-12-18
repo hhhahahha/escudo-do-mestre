@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e onze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 190 títulos com ID candidato localizado (79 ainda sem cotejo editorial) e 149 sem ID local ligado; assim, 228 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e doze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 190 títulos com ID candidato localizado (78 ainda sem cotejo editorial) e 149 sem ID local ligado; assim, 227 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -879,3 +879,16 @@ Conferidos truque de Evocação para Feiticeiro; 1 ação; alcance de 36 m; comp
 **Teste:** `test_spare_the_dying_2024_range_and_2014_touch_exceptions_stay_separate`.
 
 **Fontes primárias:** [Basic Rules 2024, Spare the Dying](https://www.dndbeyond.com/sources/dnd/br-2024/spells#SparetheDying); [Basic Rules 2014, Spare the Dying](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SparetheDying).
+
+
+## Trigésima sexta rodada — Falar com Animais (*Speak with Animals*)
+
+**IDs:** `5e-falar-com-animais` e `55-falar-animais` · **Estado:** Revisadas e corrigidas nas duas edições.
+
+**2024:** 1º círculo, Adivinhação; Bardo, Druida, Patrulheiro e Bruxo; 1 ação ou ritual; alcance Pessoal; V/S; duração de 10 minutos, sem Concentração. O conjurador compreende e se comunica verbalmente com Bestas e pode usar com elas qualquer uma das opções de perícia da ação Influenciar. A ficha foi corrigida para incluir Bruxo, registrar a ação Influenciar e limitar as informações mínimas que uma Besta pode oferecer a locais e monstros próximos e ao que percebeu no último dia.
+
+**2014:** 1º círculo, Adivinhação (ritual); Bardo, Druida e Patrulheiro; 1 ação; alcance Pessoal; V/S; duração de 10 minutos, também sem Concentração. A regra permite tentar persuadir uma Besta a realizar um pequeno favor, a critério do Mestre. **Divergências corrigidas:** removidos Concentração e Vantagem em testes de Carisma, que não constam no texto oficial de 2014. A opção de perícia Influenciar de 2024 não foi importada para a ficha antiga.
+
+**Teste:** `test_speak_with_animals_2024_influence_and_2014_favor_remain_separate`.
+
+**Fontes primárias:** [Basic Rules 2024, Speak with Animals](https://www.dndbeyond.com/sources/dnd/br-2024/spell-descriptions#SpeakwithAnimals); [Basic Rules 2014, Speak with Animals](https://www.dndbeyond.com/sources/dnd/basic-rules-2014/spells#SpeakwithAnimals).
