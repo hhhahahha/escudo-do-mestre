@@ -10,5 +10,6 @@ EDM2.0 v2.40 — reconhecimento de magias nas notas
 - Preserva a diferença entre edições: SRD 5.1 (2014) usa 4d6 de fogo + 4d6 radiante; SRD 5.2.1 (2024) usa 5d6 de fogo + 5d6 radiante. A progressão de espaços superiores também respeita cada edição.
 - Mantém D&D 5e (2014) e D&D 5.5e (2024) separados, sem reescrever fichas existentes nem alterar magias personalizadas ou filtros individuais de bibliotecas.
 - Testes de regressão cobrem os aliases das notas, a presença de Coluna de Chamas nos dois catálogos e os valores por edição.
+- Acrescenta Despertar Súbito (Sudden Awakening), de Unearthed Arcana: Starter Spells (2017), como magia de 1º círculo no catálogo 5e/2014, identificada expressamente como material de playtest e ausente do catálogo 5.5e/2024.
 - Versão Android: versionName 2.40 / versionCode 143, para permitir atualização sobre a instalação v2.39 sem desinstalação.
 - A compilação, assinatura e verificação do APK precisam passar na CI. Teste visual em aparelho físico ainda é necessário para confirmar os sublinhados no editor.
