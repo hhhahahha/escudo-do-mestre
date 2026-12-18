@@ -441,14 +441,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 114)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 115)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            78,
+            77,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 147)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **225** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **224** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
