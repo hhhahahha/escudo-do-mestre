@@ -122,6 +122,27 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-toque-chocante" to ("Shocking Grasp" to "Toque Chocante")', self.source)
         self.assertIn('"5e-toque-chocante" to ("Shocking Grasp" to "Toque Chocante")', self.source)
 
+    def test_silence_2024_matches_srd_and_keeps_creature_deafened_rule_precise(self):
+        start = self.source.index('s("55-silencio"')
+        end = self.source.index('s("55-crescimento-espinhos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Silêncio",2,"Ilusão","1 ação ou ritual","36 m","V, S","Concentração, até 10 minutos","Bardo, Clérigo, Patrulheiro"', spell)
+
+        helper_start = self.source.index("private fun LibrarySpell.withAuditedCoreSpellRules2026()")
+        helper_end = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch5Rules2026()", helper_start)
+        helper = self.source[helper_start:helper_end]
+        start = helper.index('"5e-silencio", "55-silencio" -> copy(')
+        end = helper.index('"5e-sugestao" -> copy(', start)
+        silence = helper[start:end]
+        self.assertIn("Esfera de 6 m de raio", silence)
+        self.assertIn("Nenhum som pode ser criado dentro da esfera ou atravessá-la.", silence)
+        self.assertIn("Criaturas e objetos inteiramente dentro dela são imunes a dano trovejante; criaturas ficam Surdas enquanto permanecerem inteiramente na área.", silence)
+        self.assertIn("É impossível conjurar magia com componente Verbal dentro da esfera.", silence)
+        self.assertIn("Pode ser conjurada como ritual.", silence)
+
+        self.assertIn('"5e-silencio" to ("Silence" to "Silêncio")', self.source)
+        self.assertIn('"55-silencio" to ("Silence" to "Silêncio")', self.source)
+
     def test_srd_5_2_1_inventory_counts_reconcile_to_339_entries(self):
         rows = [
             line for line in self.inventory.splitlines()
@@ -131,14 +152,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 103)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 104)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
             81,
         )
-        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 155)
-        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **184** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **236** |", self.inventory)
+        self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 154)
+        self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **185** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **235** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
