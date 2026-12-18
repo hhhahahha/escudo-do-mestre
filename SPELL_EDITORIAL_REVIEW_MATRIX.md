@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (57 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 203 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (56 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 202 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1288,3 +1288,21 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 132:
 - Espaços superiores: +1d6 de dano por nível do espaço acima do 2º.
 
 **Correção editorial aplicada:** a regra mecânica foi reescrita para explicitar a salvaguarda, o dano e sua redução em sucesso, o movimento com Ação Bônus, os limites de obstáculos e a condição exata dos objetos inflamáveis. Teste de regressão cobre cada cláusula.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Carne para Pedra
+
+**ID:** `55-transformar-em-pedra` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 133:
+
+- Identidade: Carne para Pedra (*Flesh to Stone*); 6º círculo; Transmutação; Druida, Feiticeiro e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S, M (uma pena de cocatriz); Concentração, até 1 minuto.
+- Alvo: uma criatura que o conjurador possa ver dentro do alcance; teste de resistência de Constituição.
+- Falha inicial: o alvo fica Contido pela duração e repete o teste no fim de cada turno.
+- Três sucessos: a magia termina. Três falhas: o alvo fica Petrificado pela duração. Sucessos e falhas não precisam ser consecutivos; conte cada grupo até chegar a três.
+- Sucesso inicial: o deslocamento do alvo fica 0 até o início do próximo turno do conjurador.
+- Constructos: têm sucesso automático na salvaguarda.
+- Concentração completa: se o conjurador mantiver a Concentração durante toda a duração possível, o alvo permanece Petrificado até a condição ser encerrada por Restauração Maior ou magia semelhante.
+
+**Resultado da auditoria:** o registro já inclui os efeitos específicos de 2024, sem importar a condição de que o alvo tenha corpo de carne da redação de 2014. Teste de regressão adicionado para a sequência de salvaguardas, resultado inicial, regra de Constructos e Petrificação prolongada.
