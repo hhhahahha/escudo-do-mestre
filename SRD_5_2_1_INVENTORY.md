@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **134** |
-| Fichas restantes para revisão integral | **205** |
+| Fichas revisadas individualmente | **135** |
+| Fichas restantes para revisão integral | **204** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **59** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **58** |
 
 ### Distribuição por círculo
 
@@ -194,7 +194,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Guardian of Faith | 4º círculo | Conjuração | Clérigo | `55-guardiao-fe` | Revisada |
 | Guards and Wards | 6º círculo | Abjuração | Bardo, Mago | `55-guardioes-protecao` | ID candidato mapeado; cotejo pendente |
 | Guidance | Truque | Adivinhação | Clérigo, Druida | Pendente de mapeamento | Pendente de mapeamento |
-| Guiding Bolt | 1º círculo | Evocação | Clérigo | `55-raio-guia`, `55-raio-guiador` | ID candidato mapeado; cotejo pendente |
+| Guiding Bolt | 1º círculo | Evocação | Clérigo | `55-raio-guia`, `55-raio-guiador` | Revisada |
 | Gust of Wind | 2º círculo | Evocação | Druida, Patrulheiro, Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Hallow | 5º círculo | Abjuração | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
 | Hallucinatory Terrain | 4º círculo | Ilusão | Bardo, Druida, Bruxo, Mago | `55-terreno-alucinogeno` | ID candidato mapeado; cotejo pendente |
