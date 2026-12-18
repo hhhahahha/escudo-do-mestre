@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Setenta e oito fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 171 títulos com ID candidato localizado (93 ainda sem cotejo editorial) e 168 sem ID local ligado; assim, 261 fichas continuam pendentes de revisão integral. As fichas recentes incluem as três magias de detecção, Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se, Desintegrar e Dissipar o Bem e o Mal, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Setenta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 172 títulos com ID candidato localizado (93 ainda sem cotejo editorial) e 167 sem ID local ligado; assim, 260 fichas continuam pendentes de revisão integral. As fichas recentes incluem as três magias de detecção, Detectar Pensamentos, Porta Dimensional, Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal e Dissipar Magia, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -539,5 +539,16 @@ A ficha corresponde ao 6º círculo, Transmutação; Feiticeiro e Mago; 1 ação
 O registro corresponde a 5º círculo, Abjuração; Clérigo e Paladino; 1 ação; Pessoal; V/S/M (prata e ferro em pó); Concentração até 1 minuto. O efeito contínuo de Desvantagem em ataques de Celestiais, Elementais, Fadas, Corruptores e Mortos-Vivos estava presente. A divergência estava na função Dismissal: o resumo só dizia que o alvo retornava ao plano natal. O SRD especifica que Mortos-Vivos fora de seu plano natal são enviados ao Shadowfell e Fadas ao Feywild. A salvaguarda de Carisma também foi movida para o campo próprio. Break Enchantment foi conferida: uma Ação Mágica para tocar uma criatura Possuída ou com Enfeitiçado/Amedrontado causado por esses tipos e encerrar tais efeitos.
 
 **Teste de regressão:** `test_dispel_evil_and_good_2024_matches_srd_dismissal_destinations` protege as duas funções, a salvaguarda e os destinos excepcionais.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+
+## Décima terceira rodada — Dissipar Magia (*Dispel Magic*)
+
+**ID:** `55-dissipar-magia` · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+A ficha já trazia o 3º círculo, Abjuração; 1 ação; alcance de 36 m; V/S; duração instantânea; e o teste de atributo de conjuração contra CD 10 + o círculo para magias de 4º círculo ou superior. O cotejo encontrou duas omissões: Patrulheiro estava fora da lista de classes, e faltava a regra de espaço de círculo superior que encerra automaticamente qualquer magia no alvo cujo círculo seja igual ou inferior ao espaço utilizado. Corrigidas as duas.
+
+**Teste de regressão:** `test_dispel_magic_2024_includes_ranger_and_upcast_automatic_dispel`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
