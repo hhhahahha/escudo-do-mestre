@@ -10,10 +10,10 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **78** |
-| Fichas restantes para revisão integral | **261** |
-| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **171** |
-| Títulos ainda sem ID local ligado na matriz | **168** |
+| Fichas revisadas individualmente | **79** |
+| Fichas restantes para revisão integral | **260** |
+| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **172** |
+| Títulos ainda sem ID local ligado na matriz | **167** |
 | Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **93** |
 
 ### Distribuição por círculo
@@ -129,7 +129,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Disguise Self | 1º círculo | Ilusão | Bardo, Feiticeiro, Mago | `55-disfarcar-se` | Revisada |
 | Disintegrate | 6º círculo | Transmutação | Feiticeiro, Mago | `55-desintegrar` | Revisada |
 | Dispel Evil and Good | 5º círculo | Abjuração | Clérigo, Paladino | `55-dissipar-bem-mal` | Revisada |
-| Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
+| Dispel Magic | 3º círculo | Abjuração | Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo, Mago | `55-dissipar-magia` | Revisada |
 | Dissonant Whispers | 1º círculo | Encantamento | Bardo | `55-sussurros` | Revisada |
 | Divination | 4º círculo | Adivinhação | Clérigo, Druida, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Divine Favor | 1º círculo | Transmutação | Paladino | Pendente de mapeamento | Pendente de mapeamento |
@@ -588,5 +588,18 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Divergência corrigida:** a ficha anterior dizia apenas que o alvo retornava ao plano natal, omitindo as destinações específicas para Mortos-Vivos e Fadas quando não estão em seus planos natais. A salvaguarda de Carisma também foi registrada no campo próprio.
 
 **Proteção de regressão:** teste dedicado protege classes, componentes, duração, lista de tipos, as duas funções de término, a salvaguarda e as destinações do Shadowfell/Feywild.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
+
+
+### Dissipar Magia — *Dispel Magic*
+
+**ID:** `55-dissipar-magia` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 124 · **Estado:** Revisada e corrigida.
+
+**Conferência:** 3º círculo, Abjuração; Bardo, Clérigo, Druida, Paladino, Patrulheiro, Feiticeiro, Bruxo e Mago; 1 ação; 36 m; V, S; Instantânea. A magia encerra automaticamente efeitos de magias de 3º círculo ou inferior no alvo escolhido. Para cada magia de 4º círculo ou superior, o conjurador faz um teste de atributo de conjuração contra CD 10 + o círculo daquela magia; em sucesso, ela termina. Ao usar espaço de círculo superior, uma magia no alvo termina automaticamente se o círculo dela for igual ou inferior ao nível do espaço usado.
+
+**Divergências corrigidas:** a ficha omitia Patrulheiro da lista de classes e não registrava a regra de encerramento automático ao usar espaço de círculo superior.
+
+**Proteção de regressão:** teste dedicado verifica as oito classes, a regra de CD para magias de 4º círculo ou superior e a regra de espaço superior.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 124](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=124).
