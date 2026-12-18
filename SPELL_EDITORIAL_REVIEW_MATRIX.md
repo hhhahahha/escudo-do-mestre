@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Noventa e uma fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 180 títulos com ID candidato localizado (89 ainda sem cotejo editorial) e 159 sem ID local ligado; assim, 248 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo e Aprimorar Atributo, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Noventa e duas fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 180 títulos com ID candidato localizado (88 ainda sem cotejo editorial) e 159 sem ID local ligado; assim, 247 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo e Aumentar/Reduzir, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -660,3 +660,14 @@ O registro já correspondia ao 2º círculo, Transmutação; Bardo, Clérigo, Dr
 **Teste de regressão:** `test_enhance_ability_2024_matches_srd_components_targets_and_upcasting`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 127](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=127).
+
+
+## Décima sétima rodada — Aumentar/Reduzir (*Enlarge/Reduce*)
+
+**ID:** `55-ampliar-reduzir` · **Página impressa:** 128 · **Estado:** Revisada, sem alteração de catálogo.
+
+Conferidos 2º círculo, Transmutação; Bardo, Druida, Feiticeiro e Mago; 1 ação, 30 pés, V/S/M (pitada de ferro em pó), Concentração até 1 minuto. A ficha cobre criatura ou objeto visível; objetos não podem estar vestidos/carregados; criatura involuntária tem salvaguarda de Constituição; vestimentas e equipamentos acompanham a mudança de tamanho; itens soltos, armas arremessadas e munições retornam ao tamanho normal. O efeito Aumentar confere uma categoria de tamanho maior, Vantagem em testes e salvaguardas de Força e +1d4 em ataques com armas aumentadas/Ataques Desarmados. Reduzir aplica o inverso e -1d4 de dano, mínimo 1. Todos os campos conferem com a fonte; nenhuma alteração em `SpellLibrary.kt`.
+
+**Teste de regressão:** `test_enlarge_reduce_2024_matches_srd_size_saves_and_equipment_rules`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
