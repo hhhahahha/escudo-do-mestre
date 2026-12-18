@@ -910,7 +910,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("objetos no semiplano permanecem lá", override)
         self.assertIn("Criaturas também permanecem, a menos que escolham sair pela porta quando ela desaparece", override)
         self.assertIn("surgem Caídas nos espaços desocupados mais próximos", override)
-        self.assertIn("semiplano criado por conjuração anterior sua", override)
+        self.assertIn("semiplano criado por uma conjuração anterior desta magia", override)
         self.assertIn("conhecer a natureza e o conteúdo de um semiplano criado por outra criatura", override)
 
     def test_disguise_self_2024_matches_physical_illusion_limits_and_study_action(self):
@@ -1024,7 +1024,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("emitir comandos sem gastar ação", spell)
         self.assertIn("priorizando a própria proteção", spell)
         self.assertIn("também deve gastar sua própria Reação", spell)
-        self.assertIn("sempre que o alvo sofrer dano", spell)
+        self.assertIn("Sempre que o alvo sofrer dano", spell)
         self.assertIn("5º círculo: Concentração até 10 minutos", spell)
         self.assertIn("6º: até 1 hora", spell)
         self.assertIn("7º ou superior: até 8 horas", spell)
@@ -1061,7 +1061,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         end = self.source.index('s("55-mao-magica"', start)
         spell = self.source[start:end]
         self.assertIn('"Druidismo",0,"Transmutação","1 ação","9 m","V, S","Instantânea","Druida"', spell)
-        self.assertIn("sussurre aos espíritos da natureza", spell)
+        self.assertIn("Sussurre aos espíritos da natureza", spell)
         self.assertIn("Sensor do Tempo", spell)
         self.assertIn("próximas 24 horas", spell)
         self.assertIn("dura 1 rodada", spell)
