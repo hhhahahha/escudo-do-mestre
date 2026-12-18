@@ -864,5 +864,35 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", detect_poison)
 
 
+    def test_detect_thoughts_2024_matches_srd_sense_read_and_deep_probe_rules(self):
+        start = self.source.index('s("55-detectar-pensamentos"')
+        end = self.source.index('s("55-polimorfia"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Detectar Pensamentos",2,"Adivinhação","1 ação","Pessoal","V, S, M (uma moeda de cobre)","Concentração, até 1 minuto","Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("Sentir Pensamentos:", spell)
+        self.assertIn("conheçam idiomas ou sejam telepáticas, mas não lê o conteúdo", spell)
+        self.assertIn("Ler Pensamentos:", spell)
+        self.assertIn("escolha uma criatura que possa ver ou cuja presença tenha detectado", spell)
+        self.assertIn("Se ela não conhecer idiomas nem for telepática, você não aprende nada", spell)
+        self.assertIn("pode usar a Ação Mágica para sondar mais fundo", spell)
+        self.assertIn("o alvo faz um teste de resistência de Sabedoria", spell)
+        self.assertIn("o alvo sabe que você sondou sua mente", spell)
+        self.assertIn("teste de Inteligência (Arcana) contra sua CD de magia", spell)
+        self.assertIn("30 cm de pedra, terra ou madeira, 2,5 cm de metal ou uma fina folha de chumbo", spell)
+
+    def test_dimension_door_2024_matches_srd_range_willing_creature_and_failure(self):
+        start = self.source.index('s("55-porta-dimensional"')
+        end = self.source.index('s("55-disfarcar-se"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Porta Dimensional",4,"Conjuração","1 ação","150 m","V","Instantânea","Bardo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("possa ver, visualizar ou descrever indicando distância e direção", spell)
+        self.assertIn("Pode levar uma criatura voluntária próxima", spell)
+        self.assertIn("A criatura voluntária deve estar a até 1,5 m de você", spell)
+        self.assertIn("aparece em um espaço a até 1,5 m do destino", spell)
+        self.assertIn("cada viajante sofre 4d6 de dano de força e o teletransporte falha", spell)
+        self.assertIn('"55-porta-dimensional" -> copy(', self.source)
+        self.assertIn("4d6 de dano de força a cada criatura transportada se o destino estiver ocupado ou totalmente preenchido por objetos.", self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
