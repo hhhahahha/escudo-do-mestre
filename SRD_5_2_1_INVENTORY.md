@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **124** |
-| Fichas restantes para revisão integral | **215** |
+| Fichas revisadas individualmente | **125** |
+| Fichas restantes para revisão integral | **214** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **68** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **67** |
 
 ### Distribuição por círculo
 
@@ -158,7 +158,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | False Life | 1º círculo | Necromancia | Feiticeiro, Mago | `55-vida-falsa` | ID candidato mapeado; cotejo pendente |
 | Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-medo` | Revisada |
 | Feather Fall | 1º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-queda-suave` | Revisada |
-| Find Familiar | 1º círculo | Conjuração | Mago | `55-encontrar-familiar` | ID candidato mapeado; cotejo pendente |
+| Find Familiar | 1º círculo | Conjuração | Mago | `55-encontrar-familiar` | Revisada |
 | Find Steed | 2º círculo | Conjuração | Paladino | `55-encontrar-montaria` | ID candidato mapeado; cotejo pendente |
 | Find Traps | 2º círculo | Adivinhação | Clérigo, Druida, Patrulheiro | `55-detectar-armadilhas` | ID candidato mapeado; cotejo pendente |
 | Finger of Death | 7º círculo | Necromancia | Feiticeiro, Bruxo, Mago | `55-dedo-da-morte`, `55-dedo-morte` | ID candidato mapeado; cotejo pendente |
