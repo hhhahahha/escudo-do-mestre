@@ -2133,5 +2133,21 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("pode repetir o teste; em sucesso, a magia termina para ela", spell)
 
 
+    def test_fire_shield_2024_matches_light_opposite_resistance_and_melee_retribution(self):
+        start = self.source.index('s("55-escudo-de-fogo"')
+        end = self.source.index('s("55-esfera-flamejante"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Escudo de Fogo",4,"Evocação","1 ação","Pessoal"', spell)
+        self.assertIn('"V, S, M (fósforo ou vaga-lume)"', spell)
+        self.assertIn('"10 minutos","Druida, Feiticeiro, Mago"', spell)
+        self.assertNotIn("dificulta que criaturas se aproximem", spell)
+        self.assertIn("Luz Plena em um raio de 3 m e Penumbra por mais 3 m", spell)
+        self.assertIn("escudo quente concede Resistência a dano de frio", spell)
+        self.assertIn("escudo frio concede Resistência a dano de fogo", spell)
+        self.assertIn("ataque corpo a corpo a até 1,5 m sofre 2d8 de fogo ou frio", spell)
+        self.assertIn('"55-escudo-de-fogo" to ("Fire Shield" to "Escudo Ardente")', self.source)
+        self.assertIn('"55-escudo-fogo" to ("Fire Shield" to "Escudo Ardente")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
