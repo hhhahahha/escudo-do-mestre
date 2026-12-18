@@ -441,14 +441,14 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
             and "Nome original no SRD" not in line
         ]
         self.assertEqual(len(rows), 339)
-        self.assertEqual(sum("| Revisada |" in line for line in rows), 139)
+        self.assertEqual(sum("| Revisada |" in line for line in rows), 140)
         self.assertEqual(
             sum("| ID candidato mapeado; cotejo pendente |" in line for line in rows),
-            54,
+            53,
         )
         self.assertEqual(sum("| Pendente de mapeamento |" in line for line in rows), 146)
         self.assertIn("| Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |", self.inventory)
-        self.assertIn("| Fichas restantes para revisão integral | **200** |", self.inventory)
+        self.assertIn("| Fichas restantes para revisão integral | **199** |", self.inventory)
 
     def test_faerie_fire_2024_outlines_objects_automatically_and_creatures_on_failed_save(self):
         start = self.source.index('"55-fogo-das-fadas", "55-fogo-fadas" -> copy(')
@@ -1868,7 +1868,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"Esfera Flamejante",2,"Conjuração","1 ação","18 m"', sphere)
         self.assertIn('"Druida, Feiticeiro, Mago"', sphere)
         self.assertIn("2d6 de dano de fogo", sphere)
-        self.assertIn("mova-a até 9 m", sphere)
+        self.assertIn("mova a esfera até 9 m", sphere)
         self.assertIn("passar por barreiras de até 1,5 m", sphere)
         self.assertIn("saltar vãos de até 3 m", sphere)
         self.assertIn("+1d6 de dano por nível de espaço acima do 2º", sphere)
@@ -1942,7 +1942,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         override_end = self.source.index('"5e-bola-fogo-retardada"', override_start)
         override = self.source[override_start:override_end]
         self.assertIn("barras de 1,3 cm de diâmetro espaçadas 1,3 cm", override)
-        self.assertIn("caixa sólida: cubo de até 3 m de lado", override)
+        self.assertIn("Caixa sólida: cubo de até 3 m de lado", override)
         self.assertIn('"55-gaiola-de-forca" to ("Forcecage" to "Cárcere de Energia")', self.source)
         self.assertIn('"55-jaula-forca" to ("Forcecage" to "Cárcere de Energia")', self.source)
 
@@ -2407,7 +2407,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("não se torna sua aliada nem é obrigada a cooperar", spell)
         self.assertIn("pode ir embora, atacar ou ajudar", spell)
         legacy_start = self.source.index('s("5e-portal"')
-        legacy_end = self.source.index('s("5e-polimorfia"', legacy_start)
+        legacy_end = self.source.index(") else listOf(", legacy_start)
         legacy = self.source[legacy_start:legacy_end]
         self.assertIn("outro plano ou local", legacy)
         self.assertNotIn("localização precisa em um plano de existência diferente", legacy)
