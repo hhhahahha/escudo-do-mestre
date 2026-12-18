@@ -894,5 +894,51 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("4d6 de dano de força a cada criatura transportada se o destino estiver ocupado ou totalmente preenchido por objetos.", self.source)
 
 
+    def test_demiplane_2024_matches_srd_room_exit_and_known_links(self):
+        start = self.source.index('s("55-semiplano"')
+        end = self.source.index('s("55-muralha-espinhos"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Semiplano",8,"Conjuração","1 ação","18 m","S","1 hora","Feiticeiro, Bruxo, Mago"', spell)
+
+        helper = self.source.index("private fun LibrarySpell.withAlphabeticalSpellBatch14Rules2026()")
+        case_start = self.source.index('"55-semiplano" -> copy(', helper)
+        case_end = self.source.index('"55-tsunami" -> copy(', case_start)
+        override = self.source[case_start:case_end]
+        self.assertIn("porta sombria Média", override)
+        self.assertIn("sala vazia de 9 m em cada dimensão", override)
+        self.assertIn("objetos no semiplano permanecem lá", override)
+        self.assertIn("Criaturas também permanecem, a menos que escolham ser expulsas", override)
+        self.assertIn("surgem Caídas nos espaços desocupados mais próximos", override)
+        self.assertIn("semiplano criado por conjuração anterior sua", override)
+        self.assertIn("conhecer a natureza e o conteúdo de um semiplano criado por outra criatura", override)
+
+    def test_disguise_self_2024_matches_physical_illusion_limits_and_study_action(self):
+        start = self.source.index('s("55-disfarcar-se"')
+        end = self.source.index('s("55-emaranhar"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Disfarçar-se",1,"Ilusão","1 ação","Pessoal","V, S","1 hora","Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("até 30 cm mais alto ou mais baixo", spell)
+        self.assertIn("mais pesado ou mais leve", spell)
+        self.assertIn("mesma disposição básica de membros", spell)
+        self.assertIn("não resiste à inspeção física", spell)
+        self.assertIn("objetos atravessam partes ilusórias", spell)
+        self.assertIn("Ação de Estudar", spell)
+        self.assertIn("teste de Inteligência (Investigação) contra sua CD de magia", spell)
+
+    def test_disintegrate_2024_matches_visible_target_force_damage_and_upcast(self):
+        start = self.source.index('sp("55-desintegrar"')
+        end = self.source.index('sp("55-bola-fogo-retardada"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Desintegrar",6,"Transmutação","1 ação","18 m"', spell)
+        self.assertIn('"Feiticeiro, Mago"', spell)
+        self.assertIn("um alvo que você possa ver", spell)
+        self.assertIn("10d6 + 40 de dano de força", spell)
+        self.assertIn("teste de resistência de Destreza", spell)
+        self.assertIn("são desintegrados em pó cinzento", spell)
+        self.assertIn("só pode ser restaurada por Ressurreição Verdadeira ou Desejo", spell)
+        self.assertIn("objeto não mágico Grande ou menor", spell)
+        self.assertIn("Cubo de 3 m de lado", spell)
+        self.assertIn("+3d6 de dano por nível do espaço acima do 6º", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
