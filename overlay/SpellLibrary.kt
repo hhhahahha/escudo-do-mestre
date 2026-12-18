@@ -7302,7 +7302,7 @@ private fun nextSpellBatch(edition: String): List<LibrarySpell> {
     return if (edition == "5.5e") listOf(
         sp("55-respingos-acidos", "Respingos Ácidos", 0, "Evocação", "1 ação", "18 m",
             "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Você cria uma bolha ácida em um ponto dentro do alcance; ela explode e atinge todas as criaturas próximas.",
+            "Você cria uma bolha ácida em um ponto dentro do alcance. Ela explode em uma Esfera de 1,5 m de raio; cada criatura na área deve ser bem-sucedida em um teste de resistência de Destreza ou sofre 1d6 de dano ácido.",
             area = "Esfera de 1,5 m de raio centrada em um ponto dentro do alcance.",
             damage = "1d6 de dano ácido.",
             save = "Destreza; falha: sofre 1d6 de dano ácido.",
@@ -8901,7 +8901,7 @@ private fun nextSpellBatch22(edition: String): List<LibrarySpell> {
 
     return if (edition == "5.5e") listOf(
         s("55-bolha-acida", "Bolha Ácida", 0, "Evocação", "1 ação", "18 m", "V, S", "Instantânea", "Feiticeiro, Mago",
-            "Você cria uma bolha de ácido em um ponto dentro do alcance, onde ela explode em uma esfera que corrói as criaturas atingidas.",
+            "Você cria uma bolha de ácido em um ponto dentro do alcance. Ela explode em uma Esfera de 1,5 m de raio; cada criatura na área deve ser bem-sucedida em um teste de resistência de Destreza ou sofre 1d6 de dano ácido.",
             area = "Esfera de 1,5 m de raio centrada em um ponto no alcance.",
             damage = "1d6 de dano ácido a cada criatura na esfera.",
             save = "Destreza; cada criatura na esfera faz o teste e sofre o dano em falha.",
