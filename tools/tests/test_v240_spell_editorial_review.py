@@ -969,5 +969,107 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("igual ou inferior ao nível do espaço usado", spell)
 
 
+    def test_divination_2024_is_present_and_matches_question_scope_and_repeat_chance(self):
+        start = self.source.index("private fun srd2024MissingOfficialSpellBatch")
+        end = self.source.index("private fun baseSpellCatalog", start)
+        batch = self.source[start:end]
+        self.assertIn('id = "55-divinacao"', batch)
+        self.assertIn('name = "Adivinhação"', batch)
+        self.assertIn('englishName = "Divination"', batch)
+        self.assertIn('level = 4', batch)
+        self.assertIn('school = "Adivinhação"', batch)
+        self.assertIn('castingTime = "1 ação ou ritual"', batch)
+        self.assertIn('components = "V, S, M (incenso no valor de 25 PO ou mais, consumido)"', batch)
+        self.assertIn('classes = "Clérigo, Druida, Mago"', batch)
+        self.assertIn("objetivo, evento ou atividade específica que ocorrerá em até sete dias", batch)
+        self.assertIn("chance cumulativa de 25%", batch)
+        self.assertIn("srd2024MissingOfficialSpellBatch(edition)", self.source)
+
+    def test_divine_favor_and_divine_smite_2024_match_srd_paladin_entries(self):
+        start = self.source.index('s("55-favor-divino"')
+        end = self.source.index('s("55-escrita-ilusoria"', start)
+        favor = self.source[start:end]
+        self.assertIn('"Favor Divino",1,"Transmutação","1 ação bônus","Pessoal","V, S","1 minuto","Paladino"', favor)
+        self.assertIn("+1d4 de dano radiante adicional", favor)
+        self.assertIn("Não exige Concentração", favor)
+
+        start = self.source.index('LibrarySpell("55-golpe-divino"')
+        smite = self.source[start:start + 1300]
+        self.assertIn('"Destruição Divina", 1, "Evocação"', smite)
+        self.assertIn("imediatamente após acertar", smite)
+        self.assertIn("2d8 de dano radiante adicional", smite)
+        self.assertIn("+1d8 se o alvo for um corruptor ou morto-vivo", smite)
+        self.assertIn("+1d8 de dano radiante por nível do espaço acima do 1º", smite)
+
+    def test_divine_word_2024_matches_hit_point_table_and_planar_ejection(self):
+        start = self.source.index('s("55-palavra-divina"')
+        end = self.source.index('s("55-muralha-prismatica"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Palavra Sagrada",7,"Evocação","1 ação bônus","9 m","V","Instantânea","Clérigo"', spell)
+        self.assertIn("a tabela aplica-se a alvos com 50 PV ou menos", spell)
+        self.assertIn("41–50 PV: Surda por 1 minuto", spell)
+        self.assertIn("31–40 PV: Cega e Surda por 10 minutos", spell)
+        self.assertIn("21–30 PV: Cega, Surda e Atordoada por 1 hora", spell)
+        self.assertIn("20 PV ou menos: morre", spell)
+        self.assertIn("Independentemente dos PV atuais", spell)
+        self.assertIn("não podem retornar ao plano atual por 24 horas", spell)
+        self.assertIn("Desejo", spell)
+
+    def test_dominate_beast_2024_matches_ranger_commands_reactions_and_upcasting(self):
+        start = self.source.index('s("55-dominar-besta"')
+        end = self.source.index('s("55-guardiao-fe"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dominar Besta",4,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 minuto","Druida, Patrulheiro, Feiticeiro"', spell)
+        self.assertIn("o alvo fica Enfeitiçado pela duração", spell)
+        self.assertIn("emitir comandos sem gastar ação", spell)
+        self.assertIn("priorizando a própria proteção", spell)
+        self.assertIn("também deve gastar sua própria Reação", spell)
+        self.assertIn("sempre que o alvo sofrer dano", spell)
+        self.assertIn("5º círculo: Concentração até 10 minutos", spell)
+        self.assertIn("6º: até 1 hora", spell)
+        self.assertIn("7º ou superior: até 8 horas", spell)
+        self.assertNotIn("assume controle preciso", spell)
+
+    def test_dominate_monster_2024_matches_charm_commands_reaction_and_upcast(self):
+        start = self.source.index('sp("55-dominar-monstro"')
+        end = self.source.index('sp("55-terremoto"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Dominar Monstro",8,"Encantamento","1 ação","18 m","V, S","Concentração, até 1 hora","Bardo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("o alvo fica Enfeitiçado", spell)
+        self.assertIn("mantém um elo telepático", spell)
+        self.assertIn("emitir comandos sem gastar ação", spell)
+        self.assertIn("priorizando a própria proteção", spell)
+        self.assertIn("também deve gastar sua própria Reação", spell)
+        self.assertIn("a Concentração pode durar até 8 horas", spell)
+
+    def test_dream_2024_matches_trance_awake_target_and_terrifying_dream(self):
+        start = self.source.index('s("55-sonho"')
+        end = self.source.index('s("55-circulo-teletransporte"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Sonho",5,"Ilusão","1 minuto","Especial","V, S, M (um punhado de areia)","8 horas","Bardo, Bruxo, Mago"', spell)
+        self.assertIn("fica Incapacitado e seu Deslocamento é 0", spell)
+        self.assertIn("enquanto permanecer adormecido", spell)
+        self.assertIn("moldar o ambiente, criando paisagens, objetos e imagens", spell)
+        self.assertIn("se lembra perfeitamente do sonho ao acordar", spell)
+        self.assertIn("Se o alvo estiver acordado", spell)
+        self.assertIn("esperar até o alvo dormir", spell)
+        self.assertIn("mensagem de até dez palavras", spell)
+        self.assertIn("3d6 de dano psíquico ao acordar", spell)
+
+    def test_druidcraft_2024_matches_all_four_effects_and_sensory_cube(self):
+        start = self.source.index('s("55-druidismo"')
+        end = self.source.index('s("55-mao-magica"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Druidismo",0,"Transmutação","1 ação","9 m","V, S","Instantânea","Druida"', spell)
+        self.assertIn("sussurre aos espíritos da natureza", spell)
+        self.assertIn("Sensor do Tempo", spell)
+        self.assertIn("próximas 24 horas", spell)
+        self.assertIn("dura 1 rodada", spell)
+        self.assertIn("Florescimento", spell)
+        self.assertIn("Efeito Sensorial", spell)
+        self.assertIn("Cubo de 1,5 m", spell)
+        self.assertIn("Brincadeira com Fogo", spell)
+        self.assertIn("fogueira", spell)
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
