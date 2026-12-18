@@ -2084,7 +2084,7 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("3d6 de dano ácido, frio, fogo, elétrico ou veneno", override)
         self.assertIn("Destreza; metade do dano em sucesso", override)
         self.assertIn("Ação Mágica", override)
-        self.assertIn("cada criatura na área", override)
+        self.assertIn("Cada criatura na área", override)
         self.assertIn("+1d6 de dano por nível do espaço acima do 2º", override)
         self.assertIn('"55-sopro" to ("Dragon\'s Breath" to "Sopro de Dragão")', self.source)
 
