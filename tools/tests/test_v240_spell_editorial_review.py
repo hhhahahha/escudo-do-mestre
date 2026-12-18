@@ -2089,5 +2089,32 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-sopro" to ("Dragon\'s Breath" to "Sopro de Dragão")', self.source)
 
 
+    def test_feather_fall_2024_matches_reaction_trigger_five_targets_and_safe_landing(self):
+        start = self.source.index('s("55-queda-suave"')
+        end = self.source.index('s("55-encontrar-familiar"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Queda Suave",1,"Transmutação"', spell)
+        self.assertIn('"1 reação, quando você ou uma criatura que possa ver a até 18 m cai"', spell)
+        self.assertIn('"18 m","V, M (pena ou penugem)","1 minuto"', spell)
+        self.assertIn('"Bardo, Feiticeiro, Mago"', spell)
+        self.assertIn("Até cinco criaturas em queda dentro do alcance", spell)
+        self.assertIn("18 m por rodada", spell)
+        self.assertIn("não sofre dano da queda", spell)
+        self.assertIn("a magia termina para ela", spell)
+
+    def test_fire_bolt_2024_matches_ranged_spell_attack_damage_burning_and_scaling(self):
+        start = self.source.index('s("55-raio-de-fogo"')
+        end = self.source.index('s("55-escudo-de-fogo"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Raio de Fogo",0,"Evocação","1 ação","36 m","V, S","Instantânea","Feiticeiro, Mago"', spell)
+        self.assertIn("contra uma criatura ou objeto no alcance", spell)
+        self.assertIn("ataque mágico à distância", spell)
+        self.assertIn("1d10 de dano de fogo", spell)
+        self.assertIn("objeto inflamável atingido", spell)
+        self.assertIn("não esteja sendo vestido ou carregado", spell)
+        self.assertIn("2d10 no nível 5, 3d10 no 11 e 4d10 no 17", spell)
+        self.assertIn('"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
