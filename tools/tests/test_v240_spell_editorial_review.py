@@ -2116,5 +2116,22 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo")', self.source)
 
 
+    def test_fear_2024_matches_cone_save_drop_dash_and_line_of_sight_repeat(self):
+        start = self.source.index('s("55-medo"')
+        end = self.source.index('s("55-queda-suave"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Medo",3,"Ilusão","1 ação","Pessoal"', spell)
+        self.assertIn('"V, S, M (uma pena branca)"', spell)
+        self.assertIn('"Concentração, até 1 minuto"', spell)
+        self.assertIn('"Bardo, Feiticeiro, Bruxo, Mago"', spell)
+        self.assertIn("Cone de 9 m", spell)
+        self.assertIn("Sabedoria; falha: Amedrontado e larga o que estiver segurando", spell)
+        self.assertIn("usa a ação Disparada", spell)
+        self.assertIn("se afasta de você pelo caminho mais seguro", spell)
+        self.assertIn("a menos que não haja para onde se mover", spell)
+        self.assertIn("terminar o turno em um espaço de onde não tenha linha de visão para você", spell)
+        self.assertIn("pode repetir o teste; em sucesso, a magia termina para ela", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
