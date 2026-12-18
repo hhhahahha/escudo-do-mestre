@@ -184,6 +184,8 @@ private val spellIdentityAliases = mapOf(
     "encontrarmontaria" to "findsteed",
     "similaridade" to "seeming",
     "aparencia" to "seeming",
+    "rajadamistica" to "eldritchblast",
+    "raiomistico" to "eldritchblast",
     "raioguiador" to "guidingbolt",
     "raioguia" to "guidingbolt",
     "raioardente" to "scorchingray",
@@ -1321,6 +1323,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-queda-suave" to ("Feather Fall" to "Queda Suave"),
     "55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar"),
     "55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo"),
+    "55-rajada-mistica" to ("Eldritch Blast" to "Rajada Mística"),
     "55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas"),
     "55-fogo-fadas" to ("Faerie Fire" to "Fogo das Fadas"),
     "55-esfera-flamejante" to ("Flaming Sphere" to "Esfera Flamejante"),
@@ -6164,6 +6167,24 @@ private fun srd2024MissingOfficialSpellBatch(edition: String): List<LibrarySpell
             description = "Você faz uma pergunta sobre um objetivo, evento ou atividade específica que ocorrerá nos próximos sete dias e recebe uma resposta verdadeira.",
             source = "Basic Rules 2024 / SRD 5.2.1",
             mechanics = "Esta magia põe você em contato com um deus ou servidores de um deus. Faça uma pergunta sobre um objetivo, evento ou atividade específica que ocorrerá em até sete dias. O Mestre oferece uma resposta verdadeira, que pode ser uma frase curta ou uma rima enigmática. A magia não leva em conta circunstâncias que possam alterar a resposta, como a conjuração de outras magias. Se você conjurar esta magia mais de uma vez antes de terminar um Descanso Longo, há uma chance cumulativa de 25% por conjuração após a primeira de não receber resposta."
+        ),
+        LibrarySpell(
+            id = "55-rajada-mistica",
+            name = "Rajada Mística",
+            englishName = "Eldritch Blast",
+            level = 0,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Bruxo",
+            description = "Você arremessa um feixe de energia crepitante contra uma criatura ou objeto dentro do alcance.",
+            source = "Basic Rules 2024 / SRD 5.2.1",
+            attack = "Ataque mágico à distância contra uma criatura ou objeto dentro do alcance.",
+            damageOrHealing = "1d10 de dano de força por feixe.",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura ou objeto dentro do alcance. Em um acerto, o alvo sofre 1d10 de dano de força. A magia cria feixes adicionais conforme o nível do personagem; cada feixe exige uma jogada de ataque separada e pode ser direcionado ao mesmo alvo ou a alvos diferentes.",
+            higherLevels = "Dois feixes no nível 5, três feixes no nível 11 e quatro feixes no nível 17."
         )
     )
 }
@@ -6377,7 +6398,10 @@ private fun LibrarySpell.withCompleteRules(): LibrarySpell = when (id) {
         mechanics = "Com uma ação, você identifica uma aura ao redor de uma criatura ou objeto visível que contenha magia e descobre sua escola, se houver. A detecção é bloqueada por 30 cm de pedra, 2,5 cm de metal comum, uma fina camada de chumbo ou 90 cm de madeira ou terra."
     )
     "55-elementalismo" -> copy(
-        mechanics = "Truque de utilidade. Os efeitos são pequenos e controlados; a magia não causa dano direto nem cria objetos valiosos."
+        englishName = "Elementalism",
+        description = "Você sussurra aos espíritos da natureza e escolhe um dos cinco efeitos abaixo dentro do alcance.",
+        areaOfEffect = "Varia por efeito: Cubo de 1,5 m, quadrado de 1,5 m ou Cubo de 30 cm.",
+        mechanics = "Chamar o Ar: cria uma brisa em um Cubo de 1,5 m, forte o bastante para ondular tecido, mover poeira, farfalhar folhas e fechar portas ou venezianas abertas; não afeta o que estiver sendo mantido aberto por alguém ou alguma coisa. Chamar a Terra: cria uma fina camada de poeira ou areia sobre superfícies em um quadrado de 1,5 m, ou faz uma única palavra aparecer com sua caligrafia em terra ou areia. Chamar o Fogo: cria uma nuvem fina de brasas inofensivas e fumaça colorida e perfumada em um Cubo de 1,5 m; você escolhe cor e aroma, as brasas podem acender velas, tochas ou lampiões, e o aroma permanece por 1 minuto. Chamar a Água: cria uma borrifada de névoa fria que umedece levemente criaturas e objetos em um Cubo de 1,5 m; alternativamente, cria 1 xícara de água limpa em recipiente aberto ou sobre uma superfície, evaporando em 1 minuto. Esculpir Elemento: molda terra, areia, fogo, fumaça, névoa ou água que caiba em um Cubo de 30 cm em uma forma rudimentar, como a de uma criatura; a forma dura 1 hora."
     )
     "55-orbe-cromatico" -> copy(
         components = "V, S, M (diamante de 50 PO ou mais)",
