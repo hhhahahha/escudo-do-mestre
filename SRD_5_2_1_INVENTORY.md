@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **136** |
-| Fichas restantes para revisão integral | **203** |
+| Fichas revisadas individualmente | **137** |
+| Fichas restantes para revisão integral | **202** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **57** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **56** |
 
 ### Distribuição por círculo
 
@@ -170,7 +170,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Flame Blade | 2º círculo | Evocação | Druida, Feiticeiro | Pendente de mapeamento | Pendente de mapeamento |
 | Flame Strike | 5º círculo | Evocação | Clérigo | Pendente de mapeamento | Pendente de mapeamento |
 | Flaming Sphere | 2º círculo | Conjuração | Druida, Feiticeiro, Mago | `55-esfera-flamejante` | Revisada |
-| Flesh to Stone | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | `55-transformar-em-pedra` | ID candidato mapeado; cotejo pendente |
+| Flesh to Stone | 6º círculo | Transmutação | Druida, Feiticeiro, Mago | `55-transformar-em-pedra` | Revisada |
 | Floating Disk | 1º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Fly | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Fog Cloud | 1º círculo | Conjuração | Druida, Patrulheiro, Feiticeiro, Mago | `55-nevoa` | Revisada |
