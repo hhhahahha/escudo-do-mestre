@@ -2065,5 +2065,29 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn('"55-farol-esperanca" to ("Beacon of Hope" to "Sinal de Esperança")', self.source)
 
 
+    def test_dragons_breath_2024_keeps_willing_target_and_elemental_cone_rules(self):
+        base_start = self.source.index('LibrarySpell("55-sopro"')
+        base_end = self.source.index('LibrarySpell("55-hex"', base_start)
+        base = self.source[base_start:base_end]
+        self.assertIn('"Sopro Dracônico", 2, "Transmutação"', base)
+        self.assertIn('"1 ação bônus", "Toque"', base)
+        self.assertIn('"V, S, M"', base)
+        self.assertIn('"Concentração, até 1 minuto"', base)
+        self.assertIn('"Feiticeiro, Mago"', base)
+        self.assertIn("criatura voluntária", base)
+
+        override_start = self.source.index('"55-sopro" -> copy(')
+        override_end = self.source.index('"55-hex" -> copy(', override_start)
+        override = self.source[override_start:override_end]
+        self.assertIn("V, S, M (pimenta picante)", override)
+        self.assertIn("Cone de 4,5 m", override)
+        self.assertIn("3d6 de dano ácido, frio, fogo, elétrico ou veneno", override)
+        self.assertIn("Destreza; metade do dano em sucesso", override)
+        self.assertIn("Ação Mágica", override)
+        self.assertIn("cada criatura na área", override)
+        self.assertIn("+1d6 de dano por nível do espaço acima do 2º", override)
+        self.assertIn('"55-sopro" to ("Dragon\'s Breath" to "Sopro de Dragão")', self.source)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
