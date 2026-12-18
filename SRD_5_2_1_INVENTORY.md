@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **122** |
-| Fichas restantes para revisão integral | **217** |
+| Fichas revisadas individualmente | **123** |
+| Fichas restantes para revisão integral | **216** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **70** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **69** |
 
 ### Distribuição por círculo
 
@@ -156,7 +156,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | Revisada |
 | Faithful Hound | 4º círculo | Conjuração | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | False Life | 1º círculo | Necromancia | Feiticeiro, Mago | `55-vida-falsa` | ID candidato mapeado; cotejo pendente |
-| Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-medo` | ID candidato mapeado; cotejo pendente |
+| Fear | 3º círculo | Ilusão | Bardo, Feiticeiro, Bruxo, Mago | `55-medo` | Revisada |
 | Feather Fall | 1º círculo | Transmutação | Bardo, Feiticeiro, Mago | `55-queda-suave` | Revisada |
 | Find Familiar | 1º círculo | Conjuração | Mago | `55-encontrar-familiar` | ID candidato mapeado; cotejo pendente |
 | Find Steed | 2º círculo | Conjuração | Paladino | `55-encontrar-montaria` | ID candidato mapeado; cotejo pendente |
