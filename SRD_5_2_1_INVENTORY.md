@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **137** |
-| Fichas restantes para revisão integral | **202** |
+| Fichas revisadas individualmente | **138** |
+| Fichas restantes para revisão integral | **201** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **193** |
 | Títulos ainda sem ID local ligado na matriz | **146** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **56** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **55** |
 
 ### Distribuição por círculo
 
@@ -179,7 +179,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Foresight | 9º círculo | Adivinhação | Bardo, Druida, Bruxo, Mago | `55-previsao`, `55-sexto-sentido` | ID candidato mapeado; cotejo pendente |
 | Freedom of Movement | 4º círculo | Abjuração | Bardo, Clérigo, Druida, Patrulheiro | Pendente de mapeamento | Pendente de mapeamento |
 | Freezing Sphere | 6º círculo | Evocação | Feiticeiro, Mago | Pendente de mapeamento | Pendente de mapeamento |
-| Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-forma-gasosa` | ID candidato mapeado; cotejo pendente |
+| Gaseous Form | 3º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-forma-gasosa` | Revisada |
 | Gate | 9º círculo | Conjuração | Clérigo, Feiticeiro, Bruxo, Mago | `55-portal`, `55-portao` | ID candidato mapeado; cotejo pendente |
 | Geas | 5º círculo | Encantamento | Bardo, Clérigo, Druida, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Gentle Repose | 2º círculo | Necromancia | Clérigo, Paladino, Mago | Pendente de mapeamento | Pendente de mapeamento |
