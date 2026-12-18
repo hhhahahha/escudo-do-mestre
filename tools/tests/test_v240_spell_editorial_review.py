@@ -2240,5 +2240,17 @@ class V240ReviewedSpellRegressionTests(unittest.TestCase):
         self.assertIn("+1d10 por nível acima do 1º", spell)
 
 
+    def test_fog_cloud_2024_matches_radius_obscuration_wind_and_upcast(self):
+        start = self.source.index('s("55-nevoa"')
+        end = self.source.index('s("55-forma-gasosa"', start)
+        spell = self.source[start:end]
+        self.assertIn('"Névoa Obscurecente",1,"Conjuração","1 ação","36 m","V, S","Concentração, até 1 hora"', spell)
+        self.assertIn('"Druida, Patrulheiro, Feiticeiro, Mago"', spell)
+        self.assertIn("Esfera de 6 m de raio", spell)
+        self.assertIn("Pesadamente Obscurecida", spell)
+        self.assertIn("dispersada por um vento forte", spell)
+        self.assertIn("+6 m de raio por nível acima do 1º", spell)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)
