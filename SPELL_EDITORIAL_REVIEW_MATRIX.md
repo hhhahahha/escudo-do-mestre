@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e quinze fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (77 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 224 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e dezesseis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 192 títulos com ID candidato localizado (76 ainda sem cotejo editorial) e 147 sem ID local ligado; assim, 223 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -941,3 +941,20 @@ As duas versões são magias de 3º círculo, Necromancia; Bardo, Clérigo e Mag
 - O registro 2014 foi preservado sem importar a esfera de área da versão 2024.
 
 A comparação confirma que os dois textos precisam permanecer distintos: em 2014 a magia seleciona uma ou duas criaturas; em 2024 ela afeta todas as criaturas na esfera. Os metadados de cada edição, especialmente escola de magia, permanecem separados.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Animar Mortos
+
+**ID:** `55-animar-mortos` · **Estado:** Revisada.
+
+Conferência da ficha com a descrição oficial do SRD 5.2.1, p. 108:
+
+- Identidade: Animar Mortos (*Animate Dead*); 3º círculo; Necromancia; Clérigo e Mago.
+- Conjuração: 1 minuto; alcance 3 m; componentes V, S, M (gota de sangue, pedaço de carne e pitada de pó de osso); duração instantânea.
+- Alvo: pilha de ossos ou cadáver de Humanoide Médio ou Pequeno; ossos geram um Esqueleto e cadáver gera um Zumbi.
+- Comando: ação bônus para comandar mentalmente criaturas criadas pela magia a até 18 m; pode comandar várias simultaneamente com a mesma ordem.
+- Comportamento: o conjurador determina ação e movimento do próximo turno ou emite ordem geral; sem comando, a criatura usa Esquivar e só se move para evitar dano; uma ordem persiste até a tarefa terminar.
+- Controle: dura 24 horas; para renová-lo, conjure novamente na criatura antes do fim do prazo. A renovação reafirma o controle de até quatro criaturas já animadas, em vez de criar outra.
+- Espaços superiores: duas criaturas mortas-vivas adicionais por nível acima do 3º; cada uma deve vir de um cadáver ou pilha de ossos diferente.
+
+O registro existente corresponde aos campos e cláusulas mecânicas conferidos. Nenhuma alteração de regra foi necessária; foi acrescentado teste de regressão para proteger os limites de alvo, comando, duração, renovação e escalonamento.
