@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **118** |
-| Fichas restantes para revisão integral | **221** |
+| Fichas revisadas individualmente | **119** |
+| Fichas restantes para revisão integral | **220** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **192** |
 | Títulos ainda sem ID local ligado na matriz | **147** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **74** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **73** |
 
 ### Distribuição por círculo
 
@@ -66,7 +66,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Bane | 1º círculo | Encantamento | Bardo, Clérigo, Bruxo | `55-desventura`, `55-perdicao` | Revisada |
 | Banishment | 4º círculo | Abjuração | Clérigo, Paladino, Feiticeiro, Bruxo, Mago | `55-banimento` | Revisada |
 | Barkskin | 2º círculo | Transmutação | Druida, Patrulheiro | `55-casca-arvore` | Revisada |
-| Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | ID candidato mapeado; cotejo pendente |
+| Beacon of Hope | 3º círculo | Abjuração | Clérigo | `55-farol-esperanca`, `55-sinal-de-esperanca` | Revisada |
 | Befuddlement | 8º círculo | Encantamento | Bardo, Druida, Bruxo, Mago | `55-embotamento`, `55-enfraquecer-intelecto` | Revisada |
 | Bestow Curse | 3º círculo | Necromancia | Bardo, Clérigo, Mago | `55-maldicao` | Revisada |
 | Black Tentacles | 4º círculo | Conjuração | Mago | `55-tentaculos-negros` | Revisada |
