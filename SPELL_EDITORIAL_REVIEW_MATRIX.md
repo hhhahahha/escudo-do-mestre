@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e trinta e nove fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (54 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 200 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e quarenta fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 193 títulos com ID candidato localizado (53 ainda sem cotejo editorial) e 146 sem ID local ligado; assim, 199 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -1343,3 +1343,21 @@ Conferência com a descrição oficial do SRD 5.2.1, p. 134:
 - Dissipação: Dissipar Magia não encerra a prisão.
 
 **Resultado da auditoria:** os dados e efeitos estavam corretos no registro. O teste existente foi ampliado para cobrir os dois formatos, dimensões, espaçamento das barras, criaturas parcialmente dentro, bloqueio de fuga planar e a imunidade a Dissipar Magia. Os dois aliases de 2024 foram preservados.
+
+
+## Ficha revisada — SRD 5.2.1 (2024): Portal
+
+**IDs:** `55-portal`, `55-portao` · **Estado:** Revisada.
+
+Conferência com a descrição oficial do SRD 5.2.1, p. 134:
+
+- Identidade: Portal (*Gate*); 9º círculo; Conjuração; Clérigo, Feiticeiro, Bruxo e Mago.
+- Conjuração: 1 ação; alcance 18 m; componentes V, S, M (diamante no valor de pelo menos 5.000 PO); Concentração, até 1 minuto.
+- Destino: um espaço desocupado que o conjurador possa ver dentro do alcance e uma localização precisa em um plano de existência diferente.
+- Abertura: portal circular de 1,5 m a 6 m de diâmetro, orientável em qualquer direção; o destino pode ser visto através dele.
+- Travessia: o portal tem frente e verso em cada plano, mas só pode ser atravessado pela frente. Quem atravessa surge no espaço desocupado mais próximo do outro lado.
+- Bloqueio: divindades e governantes planares podem impedir a abertura em sua presença ou domínio.
+- Criatura nomeada: ao conjurar, o conjurador pode pronunciar o nome exato de uma criatura específica. Pseudônimo, título ou apelido não funciona. Se ela estiver em outro plano, o portal abre perto dela e a transporta para o espaço desocupado mais próximo do lado do conjurador.
+- Agência: a criatura transportada não fica sob controle do conjurador, não se torna aliada nem é obrigada a cooperar; pode sair, atacar ou ajudar conforme decisão do Mestre.
+
+**Correção aplicada:** a descrição 2024 agora explicita que o destino deve ser uma localização precisa em um plano diferente. O registro de 2014 (`5e-portal`) foi preservado sem alteração, e um teste garante que a nova redação não seja aplicada à edição antiga.
