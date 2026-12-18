@@ -10,11 +10,11 @@
 | Indicador | Quantidade |
 |---|---:|
 | Magias listadas no SRD 5.2.1 | **339** |
-| Fichas revisadas individualmente | **96** |
-| Fichas restantes para revisão integral | **243** |
+| Fichas revisadas individualmente | **97** |
+| Fichas restantes para revisão integral | **242** |
 | Títulos com pelo menos um ID candidato localizado no catálogo 2024 | **182** |
 | Títulos ainda sem ID local ligado na matriz | **157** |
-| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **86** |
+| Títulos com ID candidato localizado, mas ainda sem cotejo editorial | **85** |
 
 ### Distribuição por círculo
 
@@ -150,7 +150,7 @@ O prefixo `55-` identifica a edição 2024 no catálogo, mas **não prova, sozin
 | Entangle | 1º círculo | Conjuração | Druida, Patrulheiro | `55-emaranhar` | Revisada |
 | Enthrall | 2º círculo | Encantamento | Bardo, Bruxo | `55-cativar` | Revisada |
 | Etherealness | 7º círculo | Conjuração | Bardo, Clérigo, Feiticeiro, Bruxo, Mago | `55-eterealidade` | Revisada |
-| Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | ID candidato mapeado; cotejo pendente |
+| Expeditious Retreat | 1º círculo | Transmutação | Feiticeiro, Bruxo, Mago | `55-retirada-expedita` | Revisada |
 | Eyebite | 6º círculo | Necromancia | Bardo, Feiticeiro, Bruxo, Mago | `55-olhar-maligno` | ID candidato mapeado; cotejo pendente |
 | Fabricate | 4º círculo | Transmutação | Mago | Pendente de mapeamento | Pendente de mapeamento |
 | Faerie Fire | 1º círculo | Evocação | Bardo, Druida | `55-fogo-das-fadas`, `55-fogo-fadas` | ID candidato mapeado; cotejo pendente |
@@ -710,3 +710,14 @@ O mapeamento de IDs é um instrumento de navegação, não uma aprovação edito
 **Teste de regressão:** `test_etherealness_2024_matches_border_plane_movement_and_shunting` agora verifica a progressão por nível de espaço e impede a limitação indevida a três criaturas no total.
 
 **Fonte primária:** [SRD 5.2.1 oficial, página impressa 128](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=128).
+### Retirada Acelerada — *Expeditious Retreat*
+
+**ID:** `55-retirada-expedita` · **Edição:** 2024 · **Fonte:** SRD 5.2.1 · **Página impressa:** 129 · **Estado:** Revisada, sem correção de regra necessária.
+
+**Conferência:** 1º círculo, Transmutação; Feiticeiro, Bruxo e Mago; Ação Bônus; Pessoal; V, S; Concentração até 10 minutos. Ao conjurar a magia, o conjurador realiza imediatamente a ação Disparada; até o fim da magia, pode realizar Disparada novamente como Ação Bônus em cada um dos seus turnos.
+
+**Resultado:** a ficha já preserva a regra de 2024, que inclui a Disparada imediata ao conjurar. Nenhuma alteração em `SpellLibrary.kt`; o inventário foi atualizado e o teste existente protege os dois momentos de uso.
+
+**Teste de regressão:** `test_expeditious_retreat_2024_takes_dash_when_cast_and_bonus_action_later`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 129](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=129).
