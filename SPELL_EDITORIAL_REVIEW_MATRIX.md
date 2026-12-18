@@ -56,7 +56,7 @@ A fonte de cada ficha agora inclui ambas as publicações, para que os controles
 
 | Grupo de fonte | Estado | Evidência existente | Próximo trabalho |
 |---|---|---|---|
-| SRD 5.2.1 (2024) | Em revisão | Cento e seis fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 187 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 152 sem ID local ligado; assim, 233 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
+| SRD 5.2.1 (2024) | Em revisão | Cento e sete fichas estão revisadas individualmente por ID. O inventário de 339 entradas em `SRD_5_2_1_INVENTORY.md` mostra 188 títulos com ID candidato localizado (81 ainda sem cotejo editorial) e 151 sem ID local ligado; assim, 232 fichas continuam pendentes de revisão integral. As fichas recentes incluem Semiplano, Disfarçar-se, Desintegrar, Dissipar o Bem e o Mal, Dissipar Magia, Divinação, Favor Divino, Destruição Divina, Palavra Sagrada, Dominar Besta, Dominar Monstro, Sonho, Druidismo, Terremoto, Rajada Mística, Elementalismo, Aprimorar Atributo, Aumentar/Reduzir, Golpe Constritor, Emaranhar, Cativar, Eterealidade, Retirada Acelerada, Olhar Voraz e Fabricar, além dos lotes anteriores documentados nesta matriz. | Continuar a revisão ficha a ficha do SRD 5.2.1, começando pelas próximas entradas ainda pendentes, sem inferir conclusão a partir de lotes parciais. |
 | Player’s Handbook (2024) | Revisão parcial | Existem lotes documentados para 7º, 8º e 9º círculos e comparações pontuais. | Inventariar o PHB inteiro e marcar cada ficha por ID, sem inferir cobertura global a partir dos lotes de círculos altos. |
 | Suplementos 2024 e reimpressões | Revisão parcial | Lotes de Tasha, Wildemount, Fizban, Arcana Unleashed, Forgotten Realms: Heroes of Faerûn e outras fontes aparecem no relatório. | Conciliar por livro, errata e ID; identificar fichas cuja comparação foi apenas secundária ou parcial. |
 
@@ -816,3 +816,16 @@ O SRD 5.2.1 confirma 7º círculo, Ilusão, Mago; conjuração de 12 horas; Toqu
 **Teste:** `test_simulacrum_2024_matches_srd_and_keeps_2014_materials_separate`.
 
 **Fonte primária:** [SRD 5.2.1 oficial, páginas impressas 162–163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
+
+
+## Trigésima primeira rodada — Sono (*Sleep*)
+
+**IDs:** `5e-sono` e `55-sono` · **Página impressa:** 163 · **Estado:** Revisada e corrigida na edição 2024.
+
+O SRD 5.2.1 confirma 1º círculo, Encantamento; Bardo, Feiticeiro e Mago; ação; alcance de 18 m; V/S/M (uma pitada de areia ou pétalas de rosa); Concentração por até 1 minuto; esfera de 1,5 m de raio. Cada criatura escolhida na área faz salvaguarda de Sabedoria. Em falha, fica Incapacitada até o fim do próximo turno dela; ao término desse turno, repete a salvaguarda. Uma segunda falha deixa o alvo Inconsciente pela duração. O efeito termina para o alvo se sofrer dano ou se alguém a até 1,5 m usar uma ação para sacudi-lo. Criaturas que não dormem e criaturas imunes à condição Exaustão são automaticamente bem-sucedidas.
+
+**Divergência corrigida:** a regra 2024 já indicava dois testes, mas não esclarecia que o segundo ocorre ao fim do próximo turno. A redação foi explicitada. A ficha 2014 continua separada, com sua rolagem de 5d8 e seleção de criaturas em ordem crescente de PV atuais, sem importar a nova sequência de salvaguardas.
+
+**Teste:** `test_sleep_2024_repeats_wisdom_save_after_next_turn_and_preserves_2014_pool`.
+
+**Fonte primária:** [SRD 5.2.1 oficial, página impressa 163](https://media.dndbeyond.com/compendium-images/srd/5.2/SRD_CC_v5.2.1.pdf#page=163).
