@@ -36,7 +36,7 @@ class NoteImageMemoryV242Tests(unittest.TestCase):
         ):
             self.assertIn(token, patch)
 
-    def test_workflow_builds_v243_and_checks_runtime_safeguards(self):
+    def test_workflow_builds_v244_and_checks_runtime_safeguards(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         for token in (
             "fix-note-image-memory-v242.py.zlib.b64",
@@ -46,9 +46,9 @@ class NoteImageMemoryV242Tests(unittest.TestCase):
             "releaseCoverImageView(imageView)",
             "cover_image_layout_listener",
             "cover_image_pending_layout",
-            "versionCode = 146",
-            'versionName = "2.43"',
-            "EDM2.0-APK-v2.43",
+            "versionCode = 147",
+            'versionName = "2.44"',
+            "EDM2.0-APK-v2.44",
         ):
             self.assertIn(token, workflow)
 

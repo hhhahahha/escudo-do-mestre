@@ -1,0 +1,12 @@
+EDM2.0 v2.44 — sincronização Firestore com memória limitada
+
+- Corrige o OutOfMemoryError confirmado no Firestore 25.1.1 durante WriteStream.writeMutations: a v2.43 podia montar várias mutações/JSON grandes antes de enviar a sincronização.
+- Envia uma nota por gravação e aguarda a confirmação antes de preparar a próxima; sincronizações concorrentes são serializadas.
+- Consulta IDs remotos e carrega notas da nuvem em páginas pequenas, evitando manter um QuerySnapshot de toda a coleção.
+- Usa serialização JSON em fluxo com limite rígido de 350 KB durante a escrita, sem criar uma string gigante para depois verificar seu tamanho.
+- Limita as imagens da cópia de nuvem a prévias compactas e aplica orçamento agregado de mídia por nota. Notas que ultrapassarem os limites não são enviadas parcialmente: permanecem completas no armazenamento local e são sinalizadas na mensagem de sincronização.
+- Remove campos de texto duplicados quando o conteúdo já existe nos blocos da página e reconstitui o texto ao carregar da nuvem.
+- Exclusões remotas são realizadas em lotes pequenos e apenas depois dos envios bem-sucedidos das notas retidas.
+- Notas locais, páginas, textos, caixinhas e arquivos originais de imagem não são apagados nem truncados. Apenas as cópias preparadas para a nuvem são compactadas.
+- Versão Android: versionName 2.44 / versionCode 147, compatível com atualização sobre a v2.43 sem desinstalar.
+- A confirmação final depende de repetir a sincronização no aparelho que apresentou o OutOfMemoryError do Firestore.

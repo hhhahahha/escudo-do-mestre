@@ -505,6 +505,20 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYV243
 
+# Bound Firestore reads and writes; one note is serialized and acknowledged at a time.
+python3 - "$OVERLAY_DIR/fix-firestore-write-memory-v244.py.zlib.b64" "$MAIN" <<'PYV244'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-firestore-write-memory-v244.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYV244
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -560,7 +574,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.43" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.43.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.44" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.44.txt" >> "$NOTES"
+fi
 
-# Always stamp a higher Android versionCode so this build upgrades installed v2.42 apps in place.
-sed -i -E 's/versionCode = [0-9]+/versionCode = 146/' "$GRADLE"
-sed -i -E 's/versionName = "[^"]+"/versionName = "2.43"/' "$GRADLE"
+# Always stamp a higher Android versionCode so this build upgrades installed v2.43 apps in place.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 147/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.44"/' "$GRADLE"
