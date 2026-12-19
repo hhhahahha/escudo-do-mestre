@@ -238,17 +238,46 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             with self.subTest(alias=alias):
                 self.assertEqual(aliases.get(alias), identity)
 
-    def test_v240_build_increments_android_version_and_artifact_names(self):
-        self.assertIn("versionCode = 143", self.apply)
-        self.assertIn('versionName = "2.40"', self.apply)
-        self.assertIn('release-notes-v2.40.txt', self.apply)
-        self.assertIn("versionCode = 143", (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8"))
+    def test_v241_build_increments_android_version_and_artifact_names(self):
+        self.assertIn("versionCode = 144", self.apply)
+        self.assertIn('versionName = "2.41"', self.apply)
+        self.assertIn('release-notes-v2.41.txt', self.apply)
+        self.assertIn("versionCode = 144", (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8"))
         workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
-        self.assertIn('versionName = "2.40"', workflow)
-        self.assertIn("EDM2.0-APK-v2.40", workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.40", workflow)
-        self.assertNotIn("versionCode = 142", self.apply)
-        self.assertNotIn('versionName = "2.39"', self.apply)
+        self.assertIn('versionName = "2.41"', workflow)
+        self.assertIn("EDM2.0-APK-v2.41", workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.41", workflow)
+        self.assertNotIn("versionCode = 143", self.apply)
+        self.assertNotIn('versionName = "2.40"', self.apply)
+
+    def test_v241_image_memory_patch_is_integrated_and_bounded(self):
+        patch_path = ROOT / "overlay" / "fix-note-image-memory-v241.py"
+        self.assertTrue(patch_path.is_file())
+        patch = patch_path.read_text(encoding="utf-8")
+        self.assertIn('python3 "$OVERLAY_DIR/fix-note-image-memory-v241.py" "$MAIN"', self.apply)
+        for marker in (
+            "maxDecodeSide = 512",
+            "maxDecodeSide = 384",
+            "onRelease = { imageView ->",
+            "Bitmap.Config.RGB_565",
+            "Executors.newFixedThreadPool(1)",
+            "coerceIn(72, 1024)",
+            "object : LruCache<String, Bitmap>(1 * 1024)",
+            "refreshed = true",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, patch)
+
+        workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
+        for marker in (
+            "fix-note-image-memory-v241.py",
+            "maxDecodeSide = 512",
+            "maxDecodeSide = 384",
+            "onRelease = { imageView ->",
+            "Bitmap.Config.RGB_565",
+        ):
+            with self.subTest(workflow_marker=marker):
+                self.assertIn(marker, workflow)
 
     def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
         for patch in (
