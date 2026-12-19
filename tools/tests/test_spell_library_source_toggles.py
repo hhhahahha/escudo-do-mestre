@@ -262,7 +262,7 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "Bitmap.Config.RGB_565",
             "Executors.newFixedThreadPool(1)",
             "coerceIn(72, 1024)",
-            "object : LruCache<String, Bitmap>(1 * 1024)",
+            "maxKb.coerceAtLeast(1024)",
             "refreshed = true",
         ):
             with self.subTest(marker=marker):
