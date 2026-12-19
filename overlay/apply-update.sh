@@ -443,6 +443,9 @@ python3 "$OVERLAY_DIR/integrate-spell-library-source-toggles.py" "$SPELLS" "$MAI
 # Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 
+# Limitar picos de memória ao navegar entre notas que contêm imagens.
+python3 "$OVERLAY_DIR/fix-note-image-memory-v240.py" "$MAIN"
+
 # Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
 python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
 from pathlib import Path
