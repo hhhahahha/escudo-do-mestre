@@ -1970,12 +1970,15 @@ jobs:
           grep -Fq 'private var cachedTitlePaint: TextPaint? = null' "$MAIN" || { echo "::error::TextPaint das caixinhas não é reutilizado"; exit 1; }
           grep -Fq 'private val reusableCardRect = RectF()' "$MAIN" || { echo "::error::Geometria das caixinhas ainda aloca retângulos por desenho"; exit 1; }
           grep -Fq 'private val reusableThumbnailRect = RectF()' "$MAIN" || { echo "::error::Geometria das miniaturas ainda aloca retângulos por desenho"; exit 1; }
-          grep -Fq 'coerceIn(256, 1024)' "$MAIN" || { echo "::error::Limite de decodificação de capa de 1024px ausente"; exit 1; }
-          grep -Fq 'val maxKb = minOf(8 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 8MB ausente"; exit 1; }
-          grep -Fq 'object : LruCache<String, Bitmap>(2 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 2MB"; exit 1; }
+          grep -Fq 'coerceIn(256, 768)' "$MAIN" || { echo "::error::Limite de decodificação de capa de 768px ausente"; exit 1; }
+          grep -Fq 'val maxKb = minOf(4 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 4MB ausente"; exit 1; }
+          grep -Fq 'object : LruCache<String, Bitmap>(1 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 1MB"; exit 1; }
           grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Limpeza de caches sob pressão de memória ausente"; exit 1; }
           grep -Fq 'cloudSnapshotBuildJob' "$MAIN" || { echo "::error::Cancelamento de snapshots de nuvem obsoletos ausente"; exit 1; }
           grep -Fq 'decodeSampledProfileImage' "$MAIN" || { echo "::error::Decodificação amostrada de fotos de perfil ausente"; exit 1; }
+          grep -Fq 'Executors.newSingleThreadExecutor' "$MAIN" || { echo "::error::Decodificação de imagens ainda permite concorrência excessiva"; exit 1; }
+          grep -Fq 'coerceIn(72, 1024)' "$MAIN" || { echo "::error::Limite de decodificação inline de 1024px ausente"; exit 1; }
+          grep -Fq 'object : LruCache<String, Float>(96) {}' "$MAIN" || { echo "::error::Cache de proporções de imagem não foi limitado"; exit 1; }
           grep -Fq 'runCatching {' "$MAIN" || { echo "::error::Proteção de serialização por ficha ausente"; exit 1; }
           if grep -Fq 'LruCache<String, Bitmap>(8 * 1024)' "$MAIN"; then
             echo "::error::Cache de miniaturas ainda está com capacidade de 8MB."
