@@ -158,32 +158,32 @@ jobs:
             grep -Fq "$required" "$MAIN" || { echo "::error::Proteção Firestore v2.44 ausente: $required"; exit 1; }
           done
           python3 - "$MAIN" <<'PYFIRESTORE244'
-from pathlib import Path
-import sys
-source = Path(sys.argv[1]).read_text(encoding="utf-8")
-start = source.index("    fun pushCloudSnapshot(")
-end = source.index("    fun scheduleCloudSnapshot(", start)
-writer = source[start:end]
-for forbidden in (
-    "val payloads =",
-    "payloads.forEach",
-    "batch.set(notesCollection.document",
-    "gson.toJson(cloudNote)",
-    "json.toByteArray(Charsets.UTF_8).size",
-):
-    if forbidden in writer:
-        raise SystemExit(f"Escrita Firestore voltou a acumular payloads grandes: {forbidden}")
-for required in (
-    "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
-    "serializeCloudNoteBounded(it, gson)",
-    "cloudSyncMutex.lock()",
-    "staleRemoteIds.chunked(40)",
-):
-    if required not in writer:
-        raise SystemExit(f"Sincronização Firestore v2.44 incompleta: {required}")
-print("Checkpoint: Firestore serializado e limitado por nota.")
-PYFIRESTORE244
-          grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("    fun pushCloudSnapshot(")
+          end = source.index("    fun scheduleCloudSnapshot(", start)
+          writer = source[start:end]
+          for forbidden in (
+              "val payloads =",
+              "payloads.forEach",
+              "batch.set(notesCollection.document",
+              "gson.toJson(cloudNote)",
+              "json.toByteArray(Charsets.UTF_8).size",
+          ):
+              if forbidden in writer:
+                  raise SystemExit(f"Escrita Firestore voltou a acumular payloads grandes: {forbidden}")
+          for required in (
+              "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
+              "serializeCloudNoteBounded(it, gson)",
+              "cloudSyncMutex.lock()",
+              "staleRemoteIds.chunked(40)",
+          ):
+              if required not in writer:
+                  raise SystemExit(f"Sincronização Firestore v2.44 incompleta: {required}")
+          print("Checkpoint: Firestore serializado e limitado por nota.")
+          
+          PYFIRESTORE244          grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
           grep -Fq 'fun flushBeforeBackground()' "$MAIN" || { echo "::error::Checkpoint local antes de segundo plano ausente"; exit 1; }
