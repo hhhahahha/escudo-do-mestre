@@ -183,7 +183,8 @@ jobs:
                   raise SystemExit(f"Sincronização Firestore v2.44 incompleta: {required}")
           print("Checkpoint: Firestore serializado e limitado por nota.")
           
-          PYFIRESTORE244          grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
+          PYFIRESTORE244
+          grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
           grep -Fq 'fun flushBeforeBackground()' "$MAIN" || { echo "::error::Checkpoint local antes de segundo plano ausente"; exit 1; }
