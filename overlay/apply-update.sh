@@ -476,6 +476,20 @@ PYDURABLE237
 # Prevent memory spikes when several note cards and editor images are loaded.
 python3 "$OVERLAY_DIR/fix-note-image-memory-v241.py" "$MAIN"
 
+# Cancel stale note-image work and persist Android crash diagnostics for the next launch.
+python3 - "$OVERLAY_DIR/fix-note-image-memory-v242.py.zlib.b64" "$MAIN" "$PROJECT_DIR/app/src/main/res/values/ids.xml" <<'PYV242'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-note-image-memory-v242.py"
+sys.argv = [script_name, sys.argv[2], sys.argv[3]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYV242
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -525,7 +539,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.41" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.41.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.42" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.42.txt" >> "$NOTES"
+fi
 
-# Always stamp a higher Android versionCode so this build upgrades installed v2.40 and v2.39 apps in place.
-sed -i -E 's/versionCode = [0-9]+/versionCode = 144/' "$GRADLE"
-sed -i -E 's/versionName = "[^"]+"/versionName = "2.41"/' "$GRADLE"
+# Always stamp a higher Android versionCode so this build upgrades installed v2.41 apps in place.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 145/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.42"/' "$GRADLE"
