@@ -46,6 +46,7 @@ jobs:
 
           required_files=(
             app/src/main/java/br/com/escudodomestre/MainActivity.kt
+            app/src/main/java/br/com/escudodomestre/NoteStorage.kt
             app/src/main/java/br/com/escudodomestre/SpellLibrary.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetProvider.kt
             app/src/main/java/br/com/escudodomestre/NoteWidgetConfigureActivity.kt
@@ -118,6 +119,71 @@ jobs:
           for required in 'maxDecodeSide = 512' 'maxDecodeSide = 384' 'onRelease = { imageView ->' 'Bitmap.Config.RGB_565' 'Executors.newFixedThreadPool(1)' 'coerceIn(72, 1024)' 'refreshed = true'; do
             grep -Fq "$required" "$MAIN" || { echo "::error::Proteção de memória de imagens ausente: $required"; exit 1; }
           done
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-image-memory-v242.py.zlib.b64" || { echo "::error::Patch de ciclo de vida/diagnóstico v2.42 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.42.txt" || { echo "::error::Nota de versão v2.42 ausente"; exit 1; }
+          grep -Fq 'fix-note-image-memory-v242.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.42 não integrado ao overlay"; exit 1; }
+          for required in 'private object AppCrashDiagnostics' 'ApplicationExitInfo.REASON_LOW_MEMORY' 'getHistoricalProcessExitReasons' 'private class PendingCoverImageLoad' 'private fun releaseCoverImageTarget(' 'private fun releaseCoverImageView(' 'releaseCoverImageView(imageView)' 'FutureTask<Unit>' 'coverImageExecutor.remove(task)' 'cover_image_layout_listener' 'cover_image_pending_layout' 'Note cards intentionally avoid decoding paper-background images' 'editorReference.get()'; do
+            grep -Fq "$required" "$MAIN" || { echo "::error::Proteção de ciclo de vida/diagnóstico ausente: $required"; exit 1; }
+          done
+          IDS="$PROJECT_DIR/app/src/main/res/values/ids.xml"
+          grep -Fq 'name="cover_image_layout_listener" type="id"' "$IDS" || { echo "::error::ID do listener de capa ausente"; exit 1; }
+          grep -Fq 'name="cover_image_pending_layout" type="id"' "$IDS" || { echo "::error::ID do callback de layout de capa ausente"; exit 1; }
+          echo "Checkpoint: v2.42 image lifecycle and crash diagnostics assertions passed."
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-persistence-v243.py.zlib.b64" || { echo "::error::Patch de persistência v2.43 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/NoteStorage.kt.zlib.b64" || { echo "::error::Fonte de armazenamento por nota v2.43 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.43.txt" || { echo "::error::Nota de versão v2.43 ausente"; exit 1; }
+          grep -Fq 'fix-note-persistence-v243.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Persistência v2.43 não integrada"; exit 1; }
+          NOTE_STORAGE="$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/NoteStorage.kt"
+          for required in 'object NoteStorage' 'AtomicFile(target)' 'gson.toJson(note, writer)' 'generationKey(storageKey)' 'oldGeneration' 'shouldCommit()' 'readNoteSummaries'; do
+            grep -Fq "$required" "$NOTE_STORAGE" || { echo "::error::Armazenamento por nota incompleto: $required"; exit 1; }
+          done
+          for required in 'NoteStorage.writeNotes(' 'NoteStorage.readNotes(' 'gson.toJson(backup, manifestWriter)'; do
+            grep -Fq "$required" "$MAIN" || { echo "::error::Persistência por nota ausente no editor: $required"; exit 1; }
+          done
+          for file in NoteWidgetProvider.kt NoteWidgetRemoteViewsService.kt NoteWidgetConfigureActivity.kt; do
+            grep -Fq 'NoteStorage.' "$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/$file" || { echo "::error::Widget não usa armazenamento por nota: $file"; exit 1; }
+          done
+          grep -Fq 'NoteStorage.readNoteObject' "$PROVIDER" || { echo "::error::Widget principal não localiza uma nota individual"; exit 1; }
+          grep -Fq 'NoteStorage.readNoteObject' "$SERVICE" || { echo "::error::Widget remoto não lê uma nota individual"; exit 1; }
+          grep -Fq 'NoteStorage.readNoteSummaries' "$CONFIG" || { echo "::error::Seletor de widgets retém o caderno inteiro na memória"; exit 1; }
+          if grep -Eq 'gson.toJson\((notesSnapshot|normalized|mergedNotes|notes.toList\(\))\)' "$MAIN"; then
+            echo "::error::Serialização do caderno inteiro voltou a criar uma String JSON gigante."
+            exit 1
+          fi
+          echo "Checkpoint: v2.43 streamed per-note persistence assertions passed."
+          test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-write-memory-v244.py.zlib.b64" || { echo "::error::Patch de memória Firestore v2.44 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.44.txt" || { echo "::error::Nota de versão v2.44 ausente"; exit 1; }
+          grep -Fq 'fix-firestore-write-memory-v244.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch Firestore v2.44 não integrado"; exit 1; }
+          for required in 'private suspend fun <T> Task<T>.awaitFirestoreTask()' 'private class CloudLimitedByteArrayOutputStream' 'private fun serializeCloudNoteBounded(' 'private const val CLOUD_NOTE_MAX_JSON_BYTES = 350_000' 'private const val CLOUD_NOTE_IMAGE_BUDGET_CHARS = 160_000' 'private fun noteForCloud(context: Context, note: Note): Note?' 'cloudSyncMutex.lock()' 'notesCollection.document(note.id).set(payload).awaitFirestoreTask()' 'staleRemoteIds.chunked(40)' 'notesCollection.limit(1).get()' 'orderBy(FieldPath.documentId()).limit(2)' 'startAfter(lastRemoteDocument).limit(2)' 'CLOUD_IMAGE_MAX_SIDE = 768' 'CLOUD_IMAGE_MAX_BYTES = 24_000'; do
+            grep -Fq "$required" "$MAIN" || { echo "::error::Proteção Firestore v2.44 ausente: $required"; exit 1; }
+          done
+          python3 - "$MAIN" <<'PYFIRESTORE244'
+          from pathlib import Path
+          import sys
+          source = Path(sys.argv[1]).read_text(encoding="utf-8")
+          start = source.index("    fun pushCloudSnapshot(")
+          end = source.index("    fun scheduleCloudSnapshot(", start)
+          writer = source[start:end]
+          for forbidden in (
+              "val payloads =",
+              "payloads.forEach",
+              "batch.set(notesCollection.document",
+              "gson.toJson(cloudNote)",
+              "json.toByteArray(Charsets.UTF_8).size",
+          ):
+              if forbidden in writer:
+                  raise SystemExit(f"Escrita Firestore voltou a acumular payloads grandes: {forbidden}")
+          for required in (
+              "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
+              "serializeCloudNoteBounded(it, gson)",
+              "cloudSyncMutex.lock()",
+              "staleRemoteIds.chunked(40)",
+          ):
+              if required not in writer:
+                  raise SystemExit(f"Sincronização Firestore v2.44 incompleta: {required}")
+          print("Checkpoint: Firestore serializado e limitado por nota.")
+          
+          PYFIRESTORE244
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -130,7 +196,7 @@ jobs:
           grep -Fq 'profilePrefs.getLong("updated_at", 0L)' "$MAIN" || { echo "::error::Conflito entre cópia local e cópia da nuvem não é verificado"; exit 1; }
           grep -Fq 'private fun mergeNoteSnapshots(localNotes: List<Note>, cloudNotes: List<Note>)' "$MAIN" || { echo "::error::Mesclagem local/nuvem de notas ausente"; exit 1; }
           grep -Fq 'val updatedAt: Long = 0L' "$MAIN" || { echo "::error::Versão de edição por nota ausente"; exit 1; }
-          grep -Fq 'parsed.copy(updatedAt = maxOf(parsed.updatedAt, documentUpdatedAt))' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
+          grep -Fq 'updatedAt = maxOf(cloudNote.updatedAt, documentUpdatedAt)' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
           grep -Fq 'val mergedNotes = mergeNoteSnapshots(notes.toList(), cloudNotes)' "$MAIN" || { echo "::error::Carregamento da nuvem ainda substitui notas locais"; exit 1; }
           grep -Fq 'val saved = updated.copy(updatedAt = System.currentTimeMillis())' "$MAIN" || { echo "::error::Autosave do editor não marca a versão da nota"; exit 1; }
           grep -Fq 'checkpointFinished.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)' "$MAIN" || { echo "::error::Checkpoint final do onStop não é confirmado"; exit 1; }
@@ -2082,12 +2148,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 144' "$GRADLE" || {
-            echo "::error::versionCode 143 nao encontrado."
+          grep -Fq 'versionCode = 147' "$GRADLE" || {
+            echo "::error::versionCode 147 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.41"' "$GRADLE" || {
-            echo "::error::versionName 2.40 nao encontrado."
+          grep -Fq 'versionName = "2.44"' "$GRADLE" || {
+            echo "::error::versionName 2.44 nao encontrado."
             exit 1
           }
 
@@ -2296,18 +2362,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.41.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.44.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.41
+          name: EDM2.0-APK-v2.44
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.41
-          path: EDM2.0-PROJETO-FONTE-v2.41.zip
+          name: EDM2.0-PROJETO-FONTE-v2.44
+          path: EDM2.0-PROJETO-FONTE-v2.44.zip
           if-no-files-found: error
