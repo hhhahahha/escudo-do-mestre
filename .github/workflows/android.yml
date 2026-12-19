@@ -119,6 +119,7 @@ jobs:
             grep -Fq "$required" "$MAIN" || { echo "::error::Proteção de memória de imagens ausente: $required"; exit 1; }
           done
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-image-memory-v242.py.zlib.b64" || { echo "::error::Patch de ciclo de vida/diagnóstico v2.42 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.42.txt" || { echo "::error::Nota de versão v2.42 ausente"; exit 1; }
           grep -Fq 'fix-note-image-memory-v242.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.42 não integrado ao overlay"; exit 1; }
           for required in 'private object AppCrashDiagnostics' 'ApplicationExitInfo.REASON_LOW_MEMORY' 'getHistoricalProcessExitReasons' 'private class PendingCoverImageLoad' 'private fun releaseCoverImageTarget(' 'private fun releaseCoverImageView(' 'FutureTask<Unit>' 'coverImageExecutor.remove(task)' 'cover_image_layout_listener' 'cover_image_pending_layout' 'Note cards intentionally avoid decoding paper-background images' 'editorReference.get()'; do
             grep -Fq "$required" "$MAIN" || { echo "::error::Proteção de ciclo de vida/diagnóstico ausente: $required"; exit 1; }
