@@ -443,6 +443,9 @@ python3 "$OVERLAY_DIR/integrate-spell-library-source-toggles.py" "$SPELLS" "$MAI
 # Limites de memória, decodificação de imagens e cancelamento de snapshots de nuvem.
 python3 "$OVERLAY_DIR/fix-note-cover-delete-stability-v234.py" "$MAIN"
 
+# Limitar picos de memória ao navegar entre notas que contêm imagens.
+python3 "$OVERLAY_DIR/fix-note-image-memory-v240.py" "$MAIN"
+
 # Debounced profile autosave, durable local checkpoints and Android lifecycle flush.
 python3 - "$OVERLAY_DIR/performance-autosave-v236.py.zlib.b64" "$PROJECT_DIR" <<'PYAUTOSAVE236'
 from pathlib import Path
@@ -469,6 +472,10 @@ sys.argv = [script_name, sys.argv[2]]
 namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYDURABLE237
+
+# Prevent memory spikes when several note cards and editor images are loaded.
+python3 "$OVERLAY_DIR/fix-note-image-memory-v241.py" "$MAIN"
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -512,10 +519,13 @@ fi
 if ! grep -Fq "EDM2.0 v2.39" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.39.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.40" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.40.txt" >> "$NOTES"
+fi
+if ! grep -Fq "EDM2.0 v2.41" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.41.txt" >> "$NOTES"
+fi
 
-if ! grep -Fq 'versionCode = 142' "$GRADLE"; then
-  sed -i -E 's/versionCode = [0-9]+/versionCode = 142/' "$GRADLE"
-fi
-if ! grep -Fq 'versionName = "2.39"' "$GRADLE"; then
-  sed -i -E 's/versionName = "[^"]+"/versionName = "2.39"/' "$GRADLE"
-fi
+# Always stamp a higher Android versionCode so this build upgrades installed v2.40 and v2.39 apps in place.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 144/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.41"/' "$GRADLE"

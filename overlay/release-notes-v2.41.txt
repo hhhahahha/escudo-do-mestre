@@ -1,0 +1,13 @@
+EDM2.0 v2.41 — estabilidade do editor com imagens
+
+- Limita capas e fundos decorativos nos cartões da lista a prévias menores (até 512 px para capas e 384 px para fundos), em vez de decodificar cada cartão perto da resolução de tela cheia.
+- Limita imagens inline a 1024 px e miniaturas de caixas a resoluções adequadas ao espaço em que são exibidas.
+- Reduz os caches de miniaturas e imagens inline de 2 MB para 1 MB e o cache de capas de 8 MB para 4 MB.
+- Reduz para um trabalhador por fila as decodificações de capas/imagens inline e de miniaturas de caixas, evitando vários bitmaps grandes sendo decodificados ao mesmo tempo.
+- Usa RGB_565 para fotografias JPEG sem transparência e mantém ARGB_8888 para imagens que precisam de canal alfa.
+- Libera o bitmap e as referências da ImageView quando um cartão de nota sai definitivamente da composição.
+- Evita solicitar novo layout do editor quando uma imagem carregada tardiamente já não corresponde a nenhum trecho ativo.
+- Preserva os arquivos originais de imagem, as notas, as fichas, as caixinhas e os dados sincronizados; as alterações afetam somente as cópias decodificadas em memória e suas prévias.
+- Acrescenta verificações de CI para garantir que os limites de resolução, a liberação das ImageViews e os limites de concorrência permaneçam aplicados.
+- Versão Android: versionName 2.41 / versionCode 144, instalável sobre a v2.40 ou a v2.39 sem desinstalar o aplicativo.
+- A CI valida a aplicação do overlay, os testes de regressão, a compilação, a assinatura e o empacotamento. O uso prolongado em aparelho físico continua necessário para confirmar a estabilidade no dispositivo que apresentou a falha.

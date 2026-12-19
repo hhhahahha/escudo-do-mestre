@@ -113,6 +113,11 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-durable-note-sync-v237.py.zlib.b64" || { echo "::error::Patch de persistência v2.37 ausente"; exit 1; }
           grep -Fq 'fix-durable-note-sync-v237.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de persistência v2.37 não integrado"; exit 1; }
           grep -Fq 'performance-autosave-v236.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch v2.36 não integrado ao overlay"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-image-memory-v241.py" || { echo "::error::Patch de memória de imagens v2.41 ausente"; exit 1; }
+          grep -Fq 'fix-note-image-memory-v241.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de memória de imagens v2.41 não integrado"; exit 1; }
+          for required in 'maxDecodeSide = 512' 'maxDecodeSide = 384' 'onRelease = { imageView ->' 'Bitmap.Config.RGB_565' 'Executors.newFixedThreadPool(1)' 'coerceIn(72, 1024)' 'refreshed = true'; do
+            grep -Fq "$required" "$MAIN" || { echo "::error::Proteção de memória de imagens ausente: $required"; exit 1; }
+          done
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -1970,12 +1975,15 @@ jobs:
           grep -Fq 'private var cachedTitlePaint: TextPaint? = null' "$MAIN" || { echo "::error::TextPaint das caixinhas não é reutilizado"; exit 1; }
           grep -Fq 'private val reusableCardRect = RectF()' "$MAIN" || { echo "::error::Geometria das caixinhas ainda aloca retângulos por desenho"; exit 1; }
           grep -Fq 'private val reusableThumbnailRect = RectF()' "$MAIN" || { echo "::error::Geometria das miniaturas ainda aloca retângulos por desenho"; exit 1; }
-          grep -Fq 'coerceIn(256, 1024)' "$MAIN" || { echo "::error::Limite de decodificação de capa de 1024px ausente"; exit 1; }
-          grep -Fq 'val maxKb = minOf(8 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 8MB ausente"; exit 1; }
-          grep -Fq 'object : LruCache<String, Bitmap>(2 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 2MB"; exit 1; }
+          grep -Fq 'coerceIn(256, 768)' "$MAIN" || { echo "::error::Limite de decodificação de capa de 768px ausente"; exit 1; }
+          grep -Fq 'val maxKb = minOf(4 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 4MB ausente"; exit 1; }
+          grep -Fq 'object : LruCache<String, Bitmap>(1 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 1MB"; exit 1; }
           grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Limpeza de caches sob pressão de memória ausente"; exit 1; }
           grep -Fq 'cloudSnapshotBuildJob' "$MAIN" || { echo "::error::Cancelamento de snapshots de nuvem obsoletos ausente"; exit 1; }
           grep -Fq 'decodeSampledProfileImage' "$MAIN" || { echo "::error::Decodificação amostrada de fotos de perfil ausente"; exit 1; }
+          grep -Fq 'Executors.newSingleThreadExecutor' "$MAIN" || { echo "::error::Decodificação de imagens ainda permite concorrência excessiva"; exit 1; }
+          grep -Fq 'coerceIn(72, 1024)' "$MAIN" || { echo "::error::Limite de decodificação inline de 1024px ausente"; exit 1; }
+          grep -Fq 'object : LruCache<String, Float>(96) {}' "$MAIN" || { echo "::error::Cache de proporções de imagem não foi limitado"; exit 1; }
           grep -Fq 'runCatching {' "$MAIN" || { echo "::error::Proteção de serialização por ficha ausente"; exit 1; }
           if grep -Fq 'LruCache<String, Bitmap>(8 * 1024)' "$MAIN"; then
             echo "::error::Cache de miniaturas ainda está com capacidade de 8MB."
@@ -2074,12 +2082,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 142' "$GRADLE" || {
-            echo "::error::versionCode 142 nao encontrado."
+          grep -Fq 'versionCode = 144' "$GRADLE" || {
+            echo "::error::versionCode 143 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.39"' "$GRADLE" || {
-            echo "::error::versionName 2.39 nao encontrado."
+          grep -Fq 'versionName = "2.41"' "$GRADLE" || {
+            echo "::error::versionName 2.40 nao encontrado."
             exit 1
           }
 
@@ -2288,18 +2296,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.39.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.41.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.39
+          name: EDM2.0-APK-v2.41
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.39
-          path: EDM2.0-PROJETO-FONTE-v2.39.zip
+          name: EDM2.0-PROJETO-FONTE-v2.41
+          path: EDM2.0-PROJETO-FONTE-v2.41.zip
           if-no-files-found: error

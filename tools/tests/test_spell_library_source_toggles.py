@@ -86,6 +86,16 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "decarneparapedra": "fleshtostone",
             "teletransporte": "teleport",
             "teleporte": "teleport",
+            "invertergravidade": "reversegravity",
+            "inverteragravidade": "reversegravity",
+            "invertergravida": "reversegravity",
+            "lendasehistorias": "legendlore",
+            "vinculotelepatica": "telepathicbond",
+            "ligacaotelepatica": "telepathicbond",
+            "esferaresiliente": "otilukesresilientsphere",
+            "esferaresilientedeotiluke": "otilukesresilientsphere",
+            "espadademordenkainen": "mordenkainenssword",
+            "espadaarcana": "mordenkainenssword",
             "golpeflamejante": "flamestrike",
             "colunadechamas": "flamestrike",
             "auradevida": "auraoflife",
@@ -169,6 +179,106 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             with self.subTest(spell_id=spell_id):
                 self.assertIn(f'"{spell_id}"', self.library)
 
+    def test_2024_phb_paladin_spell_records_missing_from_picker_are_present(self):
+        start = self.library.index("private fun playerHandbook2024SpellBatch(edition: String)")
+        end = self.library.index("/** Official 2024 Basic Rules", start)
+        batch = self.library[start:end]
+        expected = (
+            ("55-golpe-trovejante", "Thunderous Smite", "Evocação", "Paladino"),
+            ("55-manto-cruzado", "Crusader's Mantle", "Evocação", "Paladino"),
+            ("55-aura-pureza", "Aura of Purity", "Abjuração", "Clérigo, Paladino"),
+            ("55-golpe-banidor", "Banishing Smite", "Conjuração", "Paladino"),
+            ("55-onda-destrutiva", "Destructive Wave", "Evocação", "Paladino"),
+            ("55-circulo-poder", "Circle of Power", "Abjuração", "Clérigo, Paladino, Mago"),
+        )
+        for spell_id, english_name, school, classes in expected:
+            with self.subTest(spell_id=spell_id):
+                self.assertIn(f'id = "{spell_id}"', batch)
+                self.assertIn(f'englishName = "{english_name}"', batch)
+                self.assertIn(f'school = "{school}"', batch)
+                self.assertIn(f'classes = "{classes}"', batch)
+                self.assertIn('source = "Player\'s Handbook (2024)"', batch)
+
+        # The 2014 PHB entries remain separately available and are not overwritten.
+        self.assertIn('"5e-circulo-poder"', self.library)
+        self.assertIn('"5e-manto-cruzado"', self.library)
+        self.assertIn('"5e-aura-pureza"', self.library)
+        self.assertIn('"5e-golpe-banidor"', self.library)
+        self.assertIn('"5e-onda-destrutiva"', self.library)
+        self.assertIn('"5e-golpe-trovejante"', self.library)
+
+    def test_2024_phb_new_smiterules_are_not_the_2014_pre_hit_concentration_versions(self):
+        start = self.library.index('id = "55-golpe-trovejante"')
+        end = self.library.index('id = "55-manto-cruzado"', start)
+        thunderous = self.library[start:end]
+        self.assertIn("imediatamente após acertar", thunderous)
+        self.assertIn('duration = "Instantânea"', thunderous)
+        self.assertNotIn("Concentração", thunderous)
+        self.assertIn('+1d6 de dano trovejante por nível do espaço acima do 1º.', thunderous)
+        self.assertIn('salvaguarda de Força', thunderous)
+        self.assertIn('3 m para longe de você', thunderous)
+
+        start = self.library.index('id = "55-golpe-banidor"')
+        end = self.library.index('id = "55-onda-destrutiva"', start)
+        banishing = self.library[start:end]
+        self.assertIn("5d10 de dano de força", banishing)
+        self.assertIn("50 Pontos de Vida ou menos", banishing)
+        self.assertIn("semiplano inofensivo", banishing)
+        self.assertIn('duration = "Concentração, até 1 minuto"', banishing)
+
+    def test_note_aliases_cover_canonical_names_after_edition_specific_overrides(self):
+        alias_section = self.library.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
+        aliases = dict(re.findall(r'"([^"]+)"\s+to\s+"([^"]+)"', alias_section))
+        for alias, identity in {
+            "lendasehistorias": "legendlore",
+            "vinculotelepatica": "telepathicbond",
+            "esferaresiliente": "otilukesresilientsphere",
+            "espadademordenkainen": "mordenkainenssword",
+        }.items():
+            with self.subTest(alias=alias):
+                self.assertEqual(aliases.get(alias), identity)
+
+    def test_v241_build_increments_android_version_and_artifact_names(self):
+        self.assertIn("versionCode = 144", self.apply)
+        self.assertIn('versionName = "2.41"', self.apply)
+        self.assertIn('release-notes-v2.41.txt', self.apply)
+        self.assertIn("versionCode = 144", (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8"))
+        workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
+        self.assertIn('versionName = "2.41"', workflow)
+        self.assertIn("EDM2.0-APK-v2.41", workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.41", workflow)
+        self.assertNotIn("versionCode = 143", self.apply)
+        self.assertNotIn('versionName = "2.40"', self.apply)
+
+    def test_v241_image_memory_patch_is_integrated_and_bounded(self):
+        patch_path = ROOT / "overlay" / "fix-note-image-memory-v241.py"
+        self.assertTrue(patch_path.is_file())
+        patch = patch_path.read_text(encoding="utf-8")
+        self.assertIn('python3 "$OVERLAY_DIR/fix-note-image-memory-v241.py" "$MAIN"', self.apply)
+        for marker in (
+            "maxDecodeSide = 512",
+            "maxDecodeSide = 384",
+            "onRelease = { imageView ->",
+            "Bitmap.Config.RGB_565",
+            "Executors.newFixedThreadPool(1)",
+            "coerceIn(72, 1024)",
+            "maxKb.coerceAtLeast(1024)",
+            "refreshed = true",
+        ):
+            with self.subTest(marker=marker):
+                self.assertIn(marker, patch)
+
+        workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
+        for marker in (
+            "fix-note-image-memory-v241.py",
+            "maxDecodeSide = 512",
+            "maxDecodeSide = 384",
+            "onRelease = { imageView ->",
+            "Bitmap.Config.RGB_565",
+        ):
+            with self.subTest(workflow_marker=marker):
+                self.assertIn(marker, workflow)
+
     def test_note_spell_recognition_pipeline_keeps_yellow_suggestions_connected(self):
         for patch in (
             "enhance-note-spell-recognition-v223.py.zlib.b64",
@@ -176,6 +286,27 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             "note-spell-suggestions-v226.patch.zlib.b64",
         ):
             self.assertIn(patch, self.apply)
+
+    def test_sudden_awakening_is_available_in_both_catalogs_as_ua_playtest(self):
+        start = self.library.index("private fun unearthedArcana2017SpellBatch")
+        end = self.library.index("private fun baseSpellCatalog", start)
+        batch = self.library[start:end]
+
+        self.assertNotIn('if (edition != "5e") return emptyList()', batch)
+        self.assertNotIn('if (edition == "5.5e")', batch)
+        self.assertIn('id = "supp-ua-starter-spells-sudden-awakening"', batch)
+        self.assertIn('name = "Despertar Súbito"', batch)
+        self.assertIn('englishName = "Sudden Awakening"', batch)
+        self.assertIn('level = 1', batch)
+        self.assertIn('school = "Encantamento"', batch)
+        self.assertIn('castingTime = "1 ação bônus"', batch)
+        self.assertIn('range = "3 m"', batch)
+        self.assertIn('components = "V"', batch)
+        self.assertIn('duration = "Instantânea"', batch)
+        self.assertIn('classes = "Bardo, Patrulheiro, Feiticeiro, Mago"', batch)
+        self.assertIn('source = "Unearthed Arcana: Starter Spells (2017)"', batch)
+        self.assertIn("unearthedArcana2017SpellBatch(edition)", self.library)
+        self.assertIn("sem gastar deslocamento", batch)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
