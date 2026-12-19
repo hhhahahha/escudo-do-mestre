@@ -74,7 +74,7 @@ override fun onTrimMemory(level: Int) {}
             self.assertIn("LruCache<String, Float>(96)", hardened)
             self.assertIn("decodeSampledProfileImage(context, uri, 512)", hardened)
             self.assertIn("decodeSampledProfileImage(context, uri, 1024)", hardened)
-            self.assertIn("already applied", (first.stdout + first.stderr).lower())
+            self.assertIn("limits applied", (first.stdout + first.stderr).lower())
 
             # A second overlay pass must be harmless.
             second = subprocess.run(
