@@ -143,6 +143,9 @@ jobs:
           for file in NoteWidgetProvider.kt NoteWidgetRemoteViewsService.kt NoteWidgetConfigureActivity.kt; do
             grep -Fq 'NoteStorage.' "$PROJECT_DIR/app/src/main/java/br/com/escudodomestre/$file" || { echo "::error::Widget não usa armazenamento por nota: $file"; exit 1; }
           done
+          grep -Fq 'NoteStorage.readNoteObject' "$PROVIDER" || { echo "::error::Widget principal não localiza uma nota individual"; exit 1; }
+          grep -Fq 'NoteStorage.readNoteObject' "$SERVICE" || { echo "::error::Widget remoto não lê uma nota individual"; exit 1; }
+          grep -Fq 'NoteStorage.readNoteSummaries' "$CONFIG" || { echo "::error::Seletor de widgets retém o caderno inteiro na memória"; exit 1; }
           if grep -Eq 'gson.toJson\((notesSnapshot|normalized|mergedNotes|notes.toList\(\))\)' "$MAIN"; then
             echo "::error::Serialização do caderno inteiro voltou a criar uma String JSON gigante."
             exit 1

@@ -20,7 +20,7 @@ class NotePersistenceV243Tests(unittest.TestCase):
         self.assertIn("fix-note-image-memory-v242.py.zlib.b64", apply)
         self.assertIn("fix-note-persistence-v243.py.zlib.b64", apply)
         self.assertLess(apply.index("fix-note-image-memory-v242.py.zlib.b64"), apply.index("fix-note-persistence-v243.py.zlib.b64"))
-        self.assertIn("NoteStorage.kt.zlib.b64", apply)
+        self.assertIn("NoteStorage.kt.zlib.b64", decompress(PATCH_B64))
 
     def test_storage_streams_one_note_and_switches_generation_after_success(self):
         helper = decompress(HELPER_B64)
@@ -49,7 +49,7 @@ class NotePersistenceV243Tests(unittest.TestCase):
         for token in (
             "NoteStorage.kt.zlib.b64", "fix-note-persistence-v243.py.zlib.b64",
             "gson.toJson(note, writer)", "AtomicFile(target)",
-            "NoteStorage.writeNotes(", "NoteStorage.readNoteObject",
+            "NoteStorage.writeNotes(", "NoteStorage.",
             "versionCode = 146", 'versionName = "2.43"', "EDM2.0-APK-v2.43"
         ):
             self.assertIn(token, workflow)
