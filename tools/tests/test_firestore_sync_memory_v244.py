@@ -44,7 +44,7 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
             "CloudLimitedByteArrayOutputStream",
             "CLOUD_NOTE_MAX_JSON_BYTES = 350_000",
             "CLOUD_NOTE_IMAGE_BUDGET_CHARS = 160_000",
-            "serializeCloudNoteBounded(note, gson)",
+            "serializeCloudNoteBounded(note: Note, gson: Gson)",
             "CloudPayloadLimitExceeded",
             "encodedImageChars + encoded.length > CLOUD_NOTE_IMAGE_BUDGET_CHARS",
             "val json = cloudNote?.let { serializeCloudNoteBounded(it, gson) }",
