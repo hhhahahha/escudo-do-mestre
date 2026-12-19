@@ -1,0 +1,11 @@
+EDM2.0 v2.42 — estabilidade das imagens e diagnóstico de encerramento
+
+- Remove a decodificação de imagens decorativas de fundo dos cartões da lista de notas. A imagem completa continua preservada e aparece dentro da nota e na prévia das configurações.
+- Cancela tarefas de decodificação de capas quando o último cartão que aguardava aquela imagem sai da composição; tarefas canceladas também são removidas da fila do executor.
+- Remove listeners de layout e callbacks de medição das ImageViews quando os cartões são descartados, impedindo que callbacks atrasados iniciem novas leituras para cartões que já não existem.
+- Mantém apenas referências fracas aos editores e às caixinhas que aguardam miniaturas, evitando que a fila de decodificação retenha editores antigos após a troca de nota ou página.
+- Mantém a decodificação compartilhada de imagens visíveis e os limites de cache/resolução da v2.41.
+- Registra exceções Java não tratadas e consulta os motivos de encerramento que o Android disponibiliza (falha Java/nativa, ANR ou encerramento por falta de memória). Na próxima abertura, oferece copiar o diagnóstico. O relatório não envia dados automaticamente.
+- Preserva notas, imagens originais, fichas, caixinhas e sincronização. A alteração afeta o carregamento de prévias e o ciclo de vida de referências em memória.
+- Versão Android: versionName 2.42 / versionCode 145, compatível com atualização sobre v2.41 sem desinstalar o aplicativo.
+- A confirmação definitiva ainda depende de repetir no aparelho a navegação que provocou o encerramento.
