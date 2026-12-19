@@ -196,7 +196,7 @@ jobs:
           grep -Fq 'profilePrefs.getLong("updated_at", 0L)' "$MAIN" || { echo "::error::Conflito entre cópia local e cópia da nuvem não é verificado"; exit 1; }
           grep -Fq 'private fun mergeNoteSnapshots(localNotes: List<Note>, cloudNotes: List<Note>)' "$MAIN" || { echo "::error::Mesclagem local/nuvem de notas ausente"; exit 1; }
           grep -Fq 'val updatedAt: Long = 0L' "$MAIN" || { echo "::error::Versão de edição por nota ausente"; exit 1; }
-          grep -Fq 'parsed.copy(updatedAt = maxOf(parsed.updatedAt, documentUpdatedAt))' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
+          grep -Fq 'updatedAt = maxOf(cloudNote.updatedAt, documentUpdatedAt)' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
           grep -Fq 'val mergedNotes = mergeNoteSnapshots(notes.toList(), cloudNotes)' "$MAIN" || { echo "::error::Carregamento da nuvem ainda substitui notas locais"; exit 1; }
           grep -Fq 'val saved = updated.copy(updatedAt = System.currentTimeMillis())' "$MAIN" || { echo "::error::Autosave do editor não marca a versão da nota"; exit 1; }
           grep -Fq 'checkpointFinished.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)' "$MAIN" || { echo "::error::Checkpoint final do onStop não é confirmado"; exit 1; }
