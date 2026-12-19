@@ -13,3 +13,4 @@ EDM2.0 v2.40 — reconhecimento de magias nas notas
 - Acrescenta Despertar Súbito (Sudden Awakening), de Unearthed Arcana: Starter Spells (2017), como magia de 1º círculo nos catálogos 5e/2014 e 5.5e/2024, identificada expressamente como fonte opcional de playtest e separada das regras oficiais das duas edições.
 - Versão Android: versionName 2.40 / versionCode 143, para permitir atualização sobre a instalação v2.39 sem desinstalação.
 - A compilação, assinatura e verificação do APK precisam passar na CI. Teste visual em aparelho físico ainda é necessário para confirmar os sublinhados no editor.
+- Reforça a estabilidade do editor de notas com decodificação de imagens em fila única, caches de bitmaps menores e limites de resolução mais conservadores para imagens de página, imagens inline e fotos de perfil. A alteração reduz picos de memória ao alternar entre notas com imagens; requer validação de uso prolongado em aparelho físico.
