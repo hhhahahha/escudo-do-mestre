@@ -98,7 +98,7 @@ replace_once(
 replace_once(
     '    val decodeSide = (max(view.width, view.height) * 2).coerceIn(256, 768)',
     '    val safeMaxDecodeSide = maxDecodeSide.coerceIn(256, 768)\n'
-    '    val decodeSide = (max(view.width, view.height) * 2).coerceIn(192, safeMaxDecodeSide)',
+    '    val decodeSide = (max(view.width, view.height) * 2).coerceIn(256, 768).coerceAtMost(safeMaxDecodeSide)',
     "Cover decode cap by use case",
 )
 
