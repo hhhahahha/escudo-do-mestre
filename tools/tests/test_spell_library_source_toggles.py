@@ -238,18 +238,18 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             with self.subTest(alias=alias):
                 self.assertEqual(aliases.get(alias), identity)
 
-    def test_v242_build_increments_android_version_and_artifact_names(self):
-        self.assertIn("versionCode = 145", self.apply)
-        self.assertIn('versionName = "2.42"', self.apply)
-        self.assertIn('release-notes-v2.41.txt', self.apply)
+    def test_v243_build_increments_android_version_and_artifact_names(self):
+        self.assertIn("versionCode = 146", self.apply)
+        self.assertIn('versionName = "2.43"', self.apply)
         self.assertIn('release-notes-v2.42.txt', self.apply)
+        self.assertIn('release-notes-v2.43.txt', self.apply)
         workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
-        self.assertIn("versionCode = 145", workflow)
-        self.assertIn('versionName = "2.42"', workflow)
-        self.assertIn("EDM2.0-APK-v2.42", workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.42", workflow)
-        self.assertNotIn("versionCode = 144", self.apply)
-        self.assertNotIn('versionName = "2.41"', self.apply)
+        self.assertIn("versionCode = 146", workflow)
+        self.assertIn('versionName = "2.43"', workflow)
+        self.assertIn("EDM2.0-APK-v2.43", workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.43", workflow)
+        self.assertNotIn("versionCode = 145", self.apply)
+        self.assertNotIn('versionName = "2.42"', self.apply)
 
     def test_v241_image_memory_patch_is_integrated_and_bounded(self):
         patch_path = ROOT / "overlay" / "fix-note-image-memory-v241.py"

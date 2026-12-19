@@ -490,6 +490,21 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYV242
 
+# Replace full-notebook JSON snapshots with atomically switched, streamed per-note files.
+python3 - "$OVERLAY_DIR/fix-note-persistence-v243.py.zlib.b64" "$PROJECT_DIR" <<'PYV243'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+patch_path = Path(sys.argv[1])
+payload = zlib.decompress(base64.b64decode(patch_path.read_text(encoding="ascii")))
+script_name = str(patch_path.with_name("fix-note-persistence-v243.py"))
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYV243
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -542,7 +557,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.42" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.42.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.43" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.43.txt" >> "$NOTES"
+fi
 
-# Always stamp a higher Android versionCode so this build upgrades installed v2.41 apps in place.
-sed -i -E 's/versionCode = [0-9]+/versionCode = 145/' "$GRADLE"
-sed -i -E 's/versionName = "[^"]+"/versionName = "2.42"/' "$GRADLE"
+# Always stamp a higher Android versionCode so this build upgrades installed v2.42 apps in place.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 146/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.43"/' "$GRADLE"
