@@ -2440,6 +2440,6 @@ jobs:
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.45
-          path: EDM2.0-PROJETO-FONTE-v2.45.zip
+          name: EDM2.0-PROJETO-FONTE-v2.46
+          path: EDM2.0-PROJETO-FONTE-v2.46.zip
           if-no-files-found: error
