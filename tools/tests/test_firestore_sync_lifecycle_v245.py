@@ -25,11 +25,15 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
             "Channel.CONFLATED",
             "withContext(NonCancellable)",
             "cloudSnapshotRequests.trySend(request)",
-            "pushCloudSnapshot(request.uid, request.notes, request.markers, request.version).join()",
+            "val localNotes = notes.toList()",
+            "val localMarkers = savedMarkers.toList()",
+            "pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()",
             "cloudSnapshotBuildJob?.cancel()",
         ):
             self.assertIn(token, patch)
         self.assertIn("count != 3", patch)
+        self.assertNotIn("notes: List<Note>", patch)
+        self.assertNotIn("markers: List<String>", patch)
 
     def test_workflow_checks_runtime_guards_and_v245_artifacts(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
@@ -37,6 +41,8 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
             "fix-firestore-sync-coalescing-v245.py",
             "Channel<CloudSnapshotRequest>(Channel.CONFLATED)",
             "withContext(NonCancellable) {",
+            "val localNotes = notes.toList()",
+            "val localMarkers = savedMarkers.toList()",
             "versionCode = 148",
             'versionName = "2.45"',
             "EDM2.0-APK-v2.45",
