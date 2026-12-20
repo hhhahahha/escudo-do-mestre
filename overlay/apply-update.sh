@@ -587,3 +587,22 @@ fi
 # v2.45 keeps each Firestore Task acknowledged before the next mutation can be queued.
 sed -i -E 's/versionCode = [0-9]+/versionCode = 148/' "$GRADLE"
 sed -i -E 's/versionName = "[^"]+"/versionName = "2.45"/' "$GRADLE"
+
+# v2.46: retire Firestore automatic reads/writes and remove its SDK from the APK.
+# Keep Firebase Auth only for local profile separation; local notes and ZIP backup remain.
+python3 - "$OVERLAY_DIR/disable-firestore-auto-sync-v246.py.zlib.b64" "$MAIN" "$GRADLE" <<'PYLOCALONLY246'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii").strip(), validate=True))
+script_name = "disable-firestore-auto-sync-v246.py"
+sys.argv = [script_name, sys.argv[2], sys.argv[3]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYLOCALONLY246
+
+if ! grep -Fq "EDM2.0 v2.46" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.46.txt" >> "$NOTES"
+fi
