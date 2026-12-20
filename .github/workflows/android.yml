@@ -2346,10 +2346,23 @@ jobs:
           jq -r '.keystoreBase64' "$RUNNER_TEMP/edm-signing.json" | base64 --decode > "$RUNNER_TEMP/edm-release.jks"
           test -s "$RUNNER_TEMP/edm-release.jks"
 
-          echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks" >> "$GITHUB_ENV"
-          echo "ANDROID_KEYSTORE_PASSWORD=$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_ALIAS=$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
-          echo "ANDROID_KEY_PASSWORD=$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")" >> "$GITHUB_ENV"
+          STORE_PASSWORD="$(jq -r '.storePassword' "$RUNNER_TEMP/edm-signing.json")"
+          KEY_ALIAS="$(jq -r '.keyAlias' "$RUNNER_TEMP/edm-signing.json")"
+          KEY_PASSWORD="$(jq -r '.keyPassword' "$RUNNER_TEMP/edm-signing.json")"
+
+          # Values exported through GITHUB_ENV are printed in later Actions step environments.
+          # Register masks before exporting them so signing credentials never appear in logs.
+          printf '::add-mask::%s\n' "$STORE_PASSWORD"
+          printf '::add-mask::%s\n' "$KEY_ALIAS"
+          printf '::add-mask::%s\n' "$KEY_PASSWORD"
+
+          {
+            echo "ANDROID_KEYSTORE_FILE=$RUNNER_TEMP/edm-release.jks"
+            echo "ANDROID_KEYSTORE_PASSWORD=$STORE_PASSWORD"
+            echo "ANDROID_KEY_ALIAS=$KEY_ALIAS"
+            echo "ANDROID_KEY_PASSWORD=$KEY_PASSWORD"
+          } >> "$GITHUB_ENV"
+          unset STORE_PASSWORD KEY_ALIAS KEY_PASSWORD
           rm -f "$RUNNER_TEMP/edm-signing.json"
 
       - name: Configurar Gradle
