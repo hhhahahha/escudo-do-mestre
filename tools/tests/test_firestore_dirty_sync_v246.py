@@ -12,10 +12,20 @@ WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
 
 
 def patch_source() -> str:
-    return zlib.decompress(base64.b64decode(PATCH.read_text(encoding="ascii"))).decode("utf-8")
+    encoded = PATCH.read_text(encoding="ascii").strip()
+    compressed = base64.b64decode(encoded, validate=True)
+    return zlib.decompress(compressed).decode("utf-8")
 
 
 class FirestoreDirtySyncV246Tests(unittest.TestCase):
+    def test_compressed_patch_is_complete_base64_and_valid_zlib(self):
+        encoded = PATCH.read_text(encoding="ascii").strip()
+        self.assertGreater(len(encoded), 0)
+        self.assertEqual(len(encoded) % 4, 0, "v2.46 patch Base64 was truncated")
+        compressed = base64.b64decode(encoded, validate=True)
+        source = zlib.decompress(compressed).decode("utf-8")
+        self.assertIn("CLOUD_SYNC_NOTES_PER_CYCLE", source)
+
     def test_incremental_patch_runs_after_v245_and_bumps_release(self):
         apply = APPLY.read_text(encoding="utf-8")
         self.assertIn("fix-firestore-sync-coalescing-v245.py", apply)
