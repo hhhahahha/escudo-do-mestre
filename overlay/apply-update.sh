@@ -522,6 +522,20 @@ PYV244
 # Keep in-flight Firestore writes alive until acknowledgement and coalesce pending snapshots.
 python3 "$OVERLAY_DIR/fix-firestore-sync-coalescing-v245.py" "$MAIN"
 
+# Sync only changed note revisions, avoid duplicate remote scans and cap each Firestore cycle.
+python3 - "$OVERLAY_DIR/fix-firestore-dirty-sync-v246.py.zlib.b64" "$MAIN" <<'PYV246'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii")))
+script_name = "fix-firestore-dirty-sync-v246.py"
+sys.argv = [script_name, sys.argv[2]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYV246
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -583,7 +597,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.45" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.45.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.46" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.46.txt" >> "$NOTES"
+fi
 
-# v2.45 keeps each Firestore Task acknowledged before the next mutation can be queued.
-sed -i -E 's/versionCode = [0-9]+/versionCode = 148/' "$GRADLE"
-sed -i -E 's/versionName = "[^"]+"/versionName = "2.45"/' "$GRADLE"
+# v2.46 uploads only dirty notes and limits work per acknowledged Firestore cycle.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 149/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.46"/' "$GRADLE"
