@@ -19,11 +19,13 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
         self.assertIn("fix-note-persistence-v243.py.zlib.b64", apply)
         self.assertIn("fix-firestore-write-memory-v244.py.zlib.b64", apply)
         self.assertLess(apply.index("fix-note-persistence-v243.py.zlib.b64"), apply.index("fix-firestore-write-memory-v244.py.zlib.b64"))
-        self.assertIn('versionCode = 148', apply)
-        self.assertIn('versionName = "2.45"', apply)
+        self.assertIn('versionCode = 149', apply)
+        self.assertIn('versionName = "2.46"', apply)
         self.assertIn("release-notes-v2.44.txt", apply)
         self.assertIn("fix-firestore-sync-coalescing-v245.py", apply)
         self.assertIn("release-notes-v2.45.txt", apply)
+        self.assertIn("fix-firestore-dirty-sync-v246.py.zlib.b64", apply)
+        self.assertIn("release-notes-v2.46.txt", apply)
 
     def test_firestore_writes_one_note_at_a_time_and_pages_reads(self):
         patch = patch_source()
@@ -60,11 +62,14 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
             "CloudLimitedByteArrayOutputStream",
             "CLOUD_NOTE_MAX_JSON_BYTES = 350_000",
             "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
-            "staleRemoteIds.chunked(40)",
-            "versionCode = 148",
-            'versionName = "2.45"',
-            "EDM2.0-APK-v2.45",
-            "EDM2.0-PROJETO-FONTE-v2.45",
+            "CLOUD_SYNC_DELETES_PER_CYCLE = 10",
+            "notesCollection.orderBy(FieldPath.documentId()).limit(1)",
+            "notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)",
+            "val deleteIds = staleRemoteIds.take(CLOUD_SYNC_DELETES_PER_CYCLE)",
+            "versionCode = 149",
+            'versionName = "2.46"',
+            "EDM2.0-APK-v2.46",
+            "EDM2.0-PROJETO-FONTE-v2.46",
         ):
             self.assertIn(token, workflow)
 
