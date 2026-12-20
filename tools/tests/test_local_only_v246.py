@@ -80,6 +80,16 @@ class LocalOnlyV246Tests(unittest.TestCase):
         self.assertIn("backup ZIP", notes)
         self.assertIn("Não apaga o cache persistente antigo", notes)
 
+    def test_memory_guard_has_no_orphaned_unconditional_exit(self):
+        workflow_lines = WORKFLOW.read_text(encoding="utf-8").splitlines()
+        trim_index = next(
+            i for i, line in enumerate(workflow_lines)
+            if "TRIM_MEMORY_RUNNING_LOW" in line and "$MAIN" in line
+        )
+        self.assertIn("decodeSampledProfileImage", workflow_lines[trim_index + 1])
+        self.assertNotEqual(workflow_lines[trim_index + 1].strip(), "exit 1")
+        self.assertNotEqual(workflow_lines[trim_index + 2].strip(), "fi")
+
     def test_workflow_checks_local_only_runtime_and_v246_artifacts(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         for token in (
