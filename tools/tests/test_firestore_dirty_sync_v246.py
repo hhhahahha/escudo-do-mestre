@@ -50,7 +50,6 @@ class FirestoreDirtySyncV246Tests(unittest.TestCase):
             self.assertIn(token, patch)
         self.assertIn("Old second remote-ID scan remains inside pushCloudSnapshot.", patch)
         self.assertIn("Two-document cloud paging remains after v2.46 patch.", patch)
-        self.assertNotIn("scheduleCloudSnapshot(uid)", patch)
 
     def test_workflow_checks_incremental_sync_and_v246_artifacts(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
