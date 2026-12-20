@@ -29,8 +29,11 @@ for required in (
 ):
     if required not in source:
         raise SystemExit(f"Continuação Firestore v2.46 ausente: {required}")
-if "scheduleCloudSnapshot(uid)" in source:
-    raise SystemExit("A chamada local com declaração posterior ainda existe.")
+start = source.index("    fun pushCloudSnapshot(")
+end = source.index("    fun scheduleCloudSnapshot(", start)
+writer = source[start:end]
+if "scheduleCloudSnapshot(uid)" in writer:
+    raise SystemExit("A chamada local com declaração posterior ainda existe no writer.")
 
 path.write_text(source, encoding="utf-8")
 print("Firestore v2.46 continuation now enqueues a lightweight current-version request directly.")
