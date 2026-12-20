@@ -7,6 +7,7 @@ import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 PATCH = ROOT / "overlay" / "fix-firestore-dirty-sync-v246.py.zlib.b64"
+CONTINUATION_PATCH = ROOT / "overlay" / "fix-firestore-sync-continuation-v246.py"
 APPLY = ROOT / "overlay" / "apply-update.sh"
 WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
 
@@ -37,6 +38,17 @@ class FirestoreDirtySyncV246Tests(unittest.TestCase):
         self.assertIn("versionCode = 149", apply)
         self.assertIn('versionName = "2.46"', apply)
         self.assertIn("release-notes-v2.46.txt", apply)
+        self.assertIn("fix-firestore-sync-continuation-v246.py", apply)
+        self.assertLess(
+            apply.index("fix-firestore-dirty-sync-v246.py.zlib.b64"),
+            apply.index("fix-firestore-sync-continuation-v246.py"),
+        )
+
+    def test_continuation_queues_latest_version_without_forward_reference(self):
+        continuation = CONTINUATION_PATCH.read_text(encoding="utf-8")
+        self.assertIn("cloudSnapshotRequests.trySend(nextRequest)", continuation)
+        self.assertIn("cloudWriteVersion.get()", continuation)
+        self.assertNotIn("scheduleCloudSnapshot(uid)", continuation)
 
     def test_patch_skips_unchanged_notes_and_limits_each_sync_cycle(self):
         patch = patch_source()
