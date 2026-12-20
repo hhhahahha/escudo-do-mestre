@@ -12,32 +12,32 @@ if "import kotlinx.coroutines.NonCancellable" not in source:
     anchor = "import kotlinx.coroutines.Job"
     if source.count(anchor) != 1:
         raise SystemExit("Import de Job não encontrado de forma única.")
-    source = source.replace(anchor, anchor + "\\nimport kotlinx.coroutines.NonCancellable", 1)
+    source = source.replace(anchor, anchor + "\nimport kotlinx.coroutines.NonCancellable", 1)
 if "import kotlinx.coroutines.channels.Channel" not in source:
     anchor = "import kotlinx.coroutines.NonCancellable"
-    source = source.replace(anchor, anchor + "\\nimport kotlinx.coroutines.channels.Channel", 1)
+    source = source.replace(anchor, anchor + "\nimport kotlinx.coroutines.channels.Channel", 1)
 
 # A conflated queue retains at most one pending snapshot while one acknowledged write
 # is in flight. New autosaves replace the pending snapshot rather than spawning writers.
 if "private data class CloudSnapshotRequest(" not in source:
-    anchor = "\\ndata class QuickRibbonNote("
+    anchor = "\ndata class QuickRibbonNote("
     if source.count(anchor) != 1:
         raise SystemExit("Ponto de inserção de CloudSnapshotRequest não encontrado.")
-    model = """\\nprivate data class CloudSnapshotRequest(\\n    val uid: String,\\n    val notes: List<Note>,\\n    val markers: List<String>,\\n    val version: Long\\n)\\n\\n"""
+    model = """\nprivate data class CloudSnapshotRequest(\n    val uid: String,\n    val notes: List<Note>,\n    val markers: List<String>,\n    val version: Long\n)\n\n"""
     source = source.replace(anchor, model + anchor, 1)
 
 if "val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }" not in source:
-    anchor = "    val cloudWriteVersion = remember { AtomicLong(0L) }\\n"
+    anchor = "    val cloudWriteVersion = remember { AtomicLong(0L) }\n"
     if source.count(anchor) != 1:
         raise SystemExit("Versão de sincronização não encontrada.")
-    source = source.replace(anchor, anchor + "    val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }\\n", 1)
+    source = source.replace(anchor, anchor + "    val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }\n", 1)
 
-old_cancel = "        cloudSnapshotBuildJob?.cancel()\\n"
+old_cancel = "        cloudSnapshotBuildJob?.cancel()\n"
 count = source.count(old_cancel)
 if count != 3:
     raise SystemExit(f"Esperava 3 cancelamentos perigosos do writer; encontrei {count}.")
 source = source.replace(old_cancel, "")
-old_state = "    var cloudSnapshotBuildJob by remember { mutableStateOf<Job?>(null) }\\n"
+old_state = "    var cloudSnapshotBuildJob by remember { mutableStateOf<Job?>(null) }\n"
 if source.count(old_state) != 1:
     raise SystemExit("Estado antigo cloudSnapshotBuildJob não encontrado.")
 source = source.replace(old_state, "", 1)
@@ -45,7 +45,7 @@ source = source.replace(old_state, "", 1)
 replacements = [
     (
         "                    notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
-        "                    withContext(NonCancellable) {\\n                        notesCollection.document(note.id).set(payload).awaitFirestoreTask()\\n                    }",
+        "                    withContext(NonCancellable) {\n                        notesCollection.document(note.id).set(payload).awaitFirestoreTask()\n                    }",
     ),
     (
         "                    deleteBatch.commit().awaitFirestoreTask()",
