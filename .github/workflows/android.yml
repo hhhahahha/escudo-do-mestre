@@ -1350,6 +1350,7 @@ jobs:
           grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
           set +x
           # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
+          set -x
           for spell_id in \
             "supp-ddb-astralflood" \
             "supp-ddb-buzzingbee" \
