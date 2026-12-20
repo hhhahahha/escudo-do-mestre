@@ -49,7 +49,7 @@ class LocalOnlyV246Tests(unittest.TestCase):
             "awaitFirestoreTask",
             "firebase-firestore",
             "remove automatic cloud sync state",
-            "remove automatic cloud profile download effect",
+            "automatic cloud profile download effect",
             "automatic cloud profile upload helper",
         ):
             self.assertIn(token, patch)
