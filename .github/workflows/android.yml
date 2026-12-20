@@ -1192,6 +1192,7 @@ jobs:
               f"{len(up_ids)} progressões individualizadas e {len(xge_placeholders)} placeholders XGE cobertos."
           )
           PY
+          set -x
           # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
           for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
             grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
@@ -1215,6 +1216,7 @@ jobs:
           grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
           grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
+          set +x
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq 'A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior' "$SPELLS" || { echo "::error::Limite de saltos de Orbe Cromático 2024 ausente"; exit 1; }
