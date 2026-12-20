@@ -1193,7 +1193,7 @@ jobs:
           )
           PY
           # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
-          set -x # diagnóstico temporário para localizar a asserção que interrompe a auditoria.\n          for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
+          for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
             grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
           done
           # Exigir regras individualizadas para todas as 33 magias de Arcana Unleashed.
@@ -2145,7 +2145,7 @@ jobs:
           grep -Fq 'DiceTrayDialog(onDismiss = { showQuickDiceTray = false })' "$MAIN" || { echo "::error::Atalho para a mesa de dados ausente"; exit 1; }
           grep -Fq 'title = spell.name' "$MAIN" || { echo "::error::Título da caixinha não recebe o nome da magia"; exit 1; }
           grep -Fq 'SpellCollectionPickerDialog(' "$MAIN" || { echo "::error::Seletor não está conectado ao editor de notas"; exit 1; }
-          grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }\n          set +x
+          grep -Fq 'Substituir o conteúdo da caixinha?' "$MAIN" || { echo "::error::Proteção contra sobrescrever texto pessoal ausente"; exit 1; }
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
