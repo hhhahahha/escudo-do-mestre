@@ -1,0 +1,9 @@
+EDM2.0 v2.45 — fila Firestore com backpressure e snapshots coalescidos
+
+- Corrige um caminho que a v2.44 ainda deixava aberto: cancelar a coroutine que aguardava um Firebase Task não cancela a gravação já enviada ao Firestore.
+- Mantém cada gravação, lote de exclusões e gravação de metadados dentro de NonCancellable até o Firestore confirmar ou falhar. O mutex só é liberado depois da conclusão real da operação.
+- Substitui a criação/cancelamento de vários jobs de sincronização por um worker único e um Channel.CONFLATED: durante uma gravação ativa, snapshots pendentes são substituídos pelo mais recente.
+- Preserva o debounce de autosave; mudanças rápidas não geram uma fila crescente de snapshots e gravações antigas não são abandonadas silenciosamente.
+- Mantém os limites por nota, paginação e proteção do armazenamento local introduzidos nas versões anteriores.
+- versionCode 148 / versionName 2.45. A atualização é incremental sobre a v2.44 e não remove notas nem limpa o cache do Firestore.
+- A CI valida os caminhos de cancelamento, a fila coalescida, os awaits não canceláveis, compilação e assinatura. O teste final do cenário offline ainda precisa ocorrer no aparelho.

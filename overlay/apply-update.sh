@@ -519,6 +519,9 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYV244
 
+# Keep in-flight Firestore writes alive until acknowledgement and coalesce pending snapshots.
+python3 "$OVERLAY_DIR/fix-firestore-sync-coalescing-v245.py" "$MAIN"
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
@@ -577,7 +580,10 @@ fi
 if ! grep -Fq "EDM2.0 v2.44" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.44.txt" >> "$NOTES"
 fi
+if ! grep -Fq "EDM2.0 v2.45" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.45.txt" >> "$NOTES"
+fi
 
-# Always stamp a higher Android versionCode so this build upgrades installed v2.43 apps in place.
-sed -i -E 's/versionCode = [0-9]+/versionCode = 147/' "$GRADLE"
-sed -i -E 's/versionName = "[^"]+"/versionName = "2.44"/' "$GRADLE"
+# v2.45 keeps each Firestore Task acknowledged before the next mutation can be queued.
+sed -i -E 's/versionCode = [0-9]+/versionCode = 148/' "$GRADLE"
+sed -i -E 's/versionName = "[^"]+"/versionName = "2.45"/' "$GRADLE"
