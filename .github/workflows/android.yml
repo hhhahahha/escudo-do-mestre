@@ -3,6 +3,8 @@ name: Build EDM2.0 APK
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "23 6 * * 1" # Toda segunda-feira, 06:23 UTC (03:23 no horário de Brasília)
   pull_request:
     branches: [main, fix/spell-library-content-audit-2026-12-09, validation/supplement-audit-current-2026-12-09, 'recovery/**']
   push:
