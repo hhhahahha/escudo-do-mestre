@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Regression checks for differential, backpressured Firestore sync in v2.46."""
+from pathlib import Path
+import base64
+import unittest
+import zlib
+
+ROOT = Path(__file__).resolve().parents[2]
+PATCH = ROOT / "overlay" / "fix-firestore-dirty-sync-v246.py.zlib.b64"
+APPLY = ROOT / "overlay" / "apply-update.sh"
+WORKFLOW = ROOT / ".github" / "workflows" / "android.yml"
+
+
+def patch_source() -> str:
+    return zlib.decompress(base64.b64decode(PATCH.read_text(encoding="ascii"))).decode("utf-8")
+
+
+class FirestoreDirtySyncV246Tests(unittest.TestCase):
+    def test_incremental_patch_runs_after_v245_and_bumps_release(self):
+        apply = APPLY.read_text(encoding="utf-8")
+        self.assertIn("fix-firestore-sync-coalescing-v245.py", apply)
+        self.assertIn("fix-firestore-dirty-sync-v246.py.zlib.b64", apply)
+        self.assertLess(
+            apply.index("fix-firestore-sync-coalescing-v245.py"),
+            apply.index("fix-firestore-dirty-sync-v246.py.zlib.b64"),
+        )
+        self.assertIn("versionCode = 149", apply)
+        self.assertIn('versionName = "2.46"', apply)
+        self.assertIn("release-notes-v2.46.txt", apply)
+
+    def test_patch_skips_unchanged_notes_and_limits_each_sync_cycle(self):
+        patch = patch_source()
+        for token in (
+            "CLOUD_SYNC_NOTES_PER_CYCLE = 2",
+            "CLOUD_SYNC_DELETES_PER_CYCLE = 10",
+            "private data class CloudNoteSyncStamp(",
+            "val pendingNotes = localNotes.withIndex().filter",
+            "val notesForThisCycle = pendingNotes.take(CLOUD_SYNC_NOTES_PER_CYCLE)",
+            "remote.updatedAt < currentVersion",
+            "remote.position != indexed.index",
+            "withContext(NonCancellable)",
+            "cloudRemoteNoteStamps[note.id] = CloudNoteSyncStamp(syncUpdatedAt, index)",
+            "cloudRemoteMarkersJson",
+            "delay(1_200)",
+            "notesCollection.orderBy(FieldPath.documentId()).limit(1)",
+            "notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)",
+            "local.updatedAt == cloud.updatedAt && local.copy(updatedAt = cloud.updatedAt) != cloud",
+        ):
+            self.assertIn(token, patch)
+        self.assertIn("Old second remote-ID scan remains inside pushCloudSnapshot.", patch)
+        self.assertIn("Two-document cloud paging remains after v2.46 patch.", patch)
+
+    def test_workflow_checks_incremental_sync_and_v246_artifacts(self):
+        workflow = WORKFLOW.read_text(encoding="utf-8")
+        for token in (
+            "fix-firestore-dirty-sync-v246.py.zlib.b64",
+            "CLOUD_SYNC_NOTES_PER_CYCLE = 2",
+            "CLOUD_SYNC_DELETES_PER_CYCLE = 10",
+            "private data class CloudNoteSyncStamp(",
+            "val notesForThisCycle = pendingNotes.take(CLOUD_SYNC_NOTES_PER_CYCLE)",
+            "cloudRemoteNoteStamps.putAll(cloudLoad.second)",
+            "remote.position != indexed.index",
+            "versionCode = 149",
+            'versionName = "2.46"',
+            "EDM2.0-APK-v2.46",
+            "EDM2.0-PROJETO-FONTE-v2.46",
+            "path: EDM2.0-PROJETO-FONTE-v2.46.zip",
+        ):
+            self.assertIn(token, workflow)
+
+
+if __name__ == "__main__":
+    unittest.main(verbosity=2)
