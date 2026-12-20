@@ -20,10 +20,10 @@ if "import kotlinx.coroutines.channels.Channel" not in source:
 # A conflated queue retains at most one pending snapshot while one acknowledged write
 # is in flight. New autosaves replace the pending snapshot rather than spawning writers.
 if "private data class CloudSnapshotRequest(" not in source:
-    anchor = "\ndata class QuickRibbonNote("
+    anchor = "/** Small account-local bookmarks shown above the home grid and along the editor edge. */\ndata class QuickRibbonNote("
     if source.count(anchor) != 1:
         raise SystemExit("Ponto de inserção de CloudSnapshotRequest não encontrado.")
-    model = """\nprivate data class CloudSnapshotRequest(\n    val uid: String,\n    val notes: List<Note>,\n    val markers: List<String>,\n    val version: Long\n)\n\n"""
+    model = """\nprivate data class CloudSnapshotRequest(\n    val uid: String,\n    val version: Long\n)\n\n"""
     source = source.replace(anchor, model + anchor, 1)
 
 if "val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }" not in source:
@@ -91,12 +91,7 @@ replacement = """    fun scheduleCloudSnapshot(uid: String, immediate: Boolean =
         cloudWriteJob = appScope.launch {
             if (!immediate) delay(700)
             if (version == cloudWriteVersion.get() && firebaseAuth.currentUser?.uid == uid) {
-                val request = CloudSnapshotRequest(
-                    uid = uid,
-                    notes = notes.toList(),
-                    markers = savedMarkers.toList(),
-                    version = version
-                )
+                val request = CloudSnapshotRequest(uid = uid, version = version)
                 val result = cloudSnapshotRequests.trySend(request)
                 if (result.isFailure && version == cloudWriteVersion.get()) {
                     cloudSyncMessage = "Não foi possível enfileirar a sincronização. Os dados locais continuam salvos."
@@ -110,9 +105,11 @@ replacement = """    fun scheduleCloudSnapshot(uid: String, immediate: Boolean =
             if (request.version != cloudWriteVersion.get() || firebaseAuth.currentUser?.uid != request.uid) {
                 continue
             }
-            // Wait for the active writer to acknowledge its current Firestore Task before
-            // consuming the next (latest-only) snapshot. No parallel writer coroutines.
-            pushCloudSnapshot(request.uid, request.notes, request.markers, request.version).join()
+            // Keep the conflated queue lightweight: only copy the current notebook when
+            // this request reaches the front, never while an older write is still waiting.
+            val localNotes = notes.toList()
+            val localMarkers = savedMarkers.toList()
+            pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()
         }
     }
 
@@ -125,7 +122,9 @@ for forbidden in ("cloudSnapshotBuildJob", "cloudSnapshotBuildJob?.cancel()"):
 for required in (
     "Channel<CloudSnapshotRequest>(Channel.CONFLATED)",
     "withContext(NonCancellable) {",
-    "pushCloudSnapshot(request.uid, request.notes, request.markers, request.version).join()",
+    "val localNotes = notes.toList()",
+    "val localMarkers = savedMarkers.toList()",
+    "pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()",
     "val result = cloudSnapshotRequests.trySend(request)",
 ):
     if required not in source:
