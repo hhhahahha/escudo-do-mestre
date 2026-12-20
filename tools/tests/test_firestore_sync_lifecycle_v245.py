@@ -52,9 +52,9 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
             "EDM2.0-APK-v2.45",
             "EDM2.0-PROJETO-FONTE-v2.45",
             "path: EDM2.0-PROJETO-FONTE-v2.45.zip",
-            "printf '::add-mask::%s\\\\n' \"$STORE_PASSWORD\"",
-            "printf '::add-mask::%s\\\\n' \"$KEY_ALIAS\"",
-            "printf '::add-mask::%s\\\\n' \"$KEY_PASSWORD\"",
+            "printf '::add-mask::%s\\n' \"$STORE_PASSWORD\"",
+            "printf '::add-mask::%s\\n' \"$KEY_ALIAS\"",
+            "printf '::add-mask::%s\\n' \"$KEY_PASSWORD\"",
         ):
             self.assertIn(token, workflow)
 
