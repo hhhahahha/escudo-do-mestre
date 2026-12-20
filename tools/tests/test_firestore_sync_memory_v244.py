@@ -65,7 +65,7 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
             "CLOUD_SYNC_DELETES_PER_CYCLE = 10",
             "notesCollection.orderBy(FieldPath.documentId()).limit(1)",
             "notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)",
-            "deleteIds.take(CLOUD_SYNC_DELETES_PER_CYCLE)",
+            "val deleteIds = staleRemoteIds.take(CLOUD_SYNC_DELETES_PER_CYCLE)",
             "versionCode = 149",
             'versionName = "2.46"',
             "EDM2.0-APK-v2.46",
