@@ -1216,7 +1216,6 @@ jobs:
           grep -Fq 'uma bandeira de seda no valor mínimo de 100 PO' "$SPELLS" || { echo "::error::Componente do Campo de Duelo ausente"; exit 1; }
           grep -Fq 'subtrai 1d6 de todas as próprias rolagens de dano' "$SPELLS" || { echo "::error::Efeito do Solo Sepulcral ausente"; exit 1; }
           grep -Fq '10d12 de dano psíquico' "$SPELLS" || { echo "::error::Dano de Visão das Eras Passageiras ausente"; exit 1; }
-          set +x
           grep -Fq 'englishName: String? = null' "$SPELLS"
           grep -Fq '"55-hex" to ("Hex" to "Danação")' "$SPELLS"
           grep -Fq 'A esfera não pode saltar novamente, a menos que a magia seja conjurada com um espaço de 2º círculo ou superior' "$SPELLS" || { echo "::error::Limite de saltos de Orbe Cromático 2024 ausente"; exit 1; }
@@ -1300,6 +1299,7 @@ jobs:
           if 'Os pontos de vida atuais e máximos aumentam em 5 adicionais por nível do espaço acima do 2º.' not in aid_block:
               raise SystemExit("Progressão de Auxílio 2014 ausente.")
           PY
+          set +x
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
