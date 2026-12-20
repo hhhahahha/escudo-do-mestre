@@ -1349,6 +1349,8 @@ jobs:
           grep -Fq 'spell.englishName?.contains(search, true) == true' "$SPELLS"
           grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
           set +x
+          set -E
+          trap 'status=$?; echo "::error::Falha no CI em linha ${LINENO}: ${BASH_COMMAND} (código ${status})"; exit "$status"' ERR
           # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
           set -x
           for spell_id in \
