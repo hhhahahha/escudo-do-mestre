@@ -153,66 +153,51 @@ jobs:
             exit 1
           fi
           echo "Checkpoint: v2.43 streamed per-note persistence assertions passed."
-          test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-write-memory-v244.py.zlib.b64" || { echo "::error::Patch de memória Firestore v2.44 ausente"; exit 1; }
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.44.txt" || { echo "::error::Nota de versão v2.44 ausente"; exit 1; }
-          grep -Fq 'fix-firestore-write-memory-v244.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch Firestore v2.44 não integrado"; exit 1; }
-          for required in 'private suspend fun <T> Task<T>.awaitFirestoreTask()' 'private class CloudLimitedByteArrayOutputStream' 'private fun serializeCloudNoteBounded(' 'private const val CLOUD_NOTE_MAX_JSON_BYTES = 350_000' 'private const val CLOUD_NOTE_IMAGE_BUDGET_CHARS = 160_000' 'private fun noteForCloud(context: Context, note: Note): Note?' 'cloudSyncMutex.lock()' 'notesCollection.document(note.id).set(payload).awaitFirestoreTask()' 'staleRemoteIds.chunked(40)' 'notesCollection.limit(1).get()' 'orderBy(FieldPath.documentId()).limit(2)' 'startAfter(lastRemoteDocument).limit(2)' 'CLOUD_IMAGE_MAX_SIDE = 768' 'CLOUD_IMAGE_MAX_BYTES = 24_000'; do
-            grep -Fq "$required" "$MAIN" || { echo "::error::Proteção Firestore v2.44 ausente: $required"; exit 1; }
+          # The historical v2.44/v2.45 overlays are applied only as migration inputs; v2.46 removes their runtime code and SDK.
+          test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-write-memory-v244.py.zlib.b64" || { echo "::error::Patch histórico v2.44 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-sync-coalescing-v245.py" || { echo "::error::Patch histórico v2.45 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/disable-firestore-auto-sync-v246.py.zlib.b64" || { echo "::error::Patch local-only v2.46 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.46.txt" || { echo "::error::Nota v2.46 ausente"; exit 1; }
+          for required in 'fix-firestore-write-memory-v244.py.zlib.b64' 'fix-firestore-sync-coalescing-v245.py' 'disable-firestore-auto-sync-v246.py.zlib.b64'; do
+            grep -Fq "$required" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Etapa histórica/local-only ausente: $required"; exit 1; }
           done
-          python3 - "$MAIN" <<'PYFIRESTORE244'
+          python3 - "$MAIN" "$GRADLE" <<'PYLOCALONLYWORKFLOW246'
           from pathlib import Path
           import sys
-          source = Path(sys.argv[1]).read_text(encoding="utf-8")
-          start = source.index("    fun pushCloudSnapshot(")
-          end = source.index("    fun scheduleCloudSnapshot(", start)
-          writer = source[start:end]
-          for forbidden in (
-              "val payloads =",
-              "payloads.forEach",
-              "batch.set(notesCollection.document",
-              "gson.toJson(cloudNote)",
-              "json.toByteArray(Charsets.UTF_8).size",
-          ):
-              if forbidden in writer:
-                  raise SystemExit(f"Escrita Firestore voltou a acumular payloads grandes: {forbidden}")
-          for required in (
-              "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
-              "serializeCloudNoteBounded(it, gson)",
-              "cloudSyncMutex.lock()",
-              "staleRemoteIds.chunked(40)",
-          ):
-              if required not in writer:
-                  raise SystemExit(f"Sincronização Firestore v2.44 incompleta: {required}")
-          print("Checkpoint: Firestore serializado e limitado por nota.")
-          
-          PYFIRESTORE244
-          test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-sync-coalescing-v245.py" || { echo "::error::Patch de fila Firestore v2.45 ausente"; exit 1; }
-          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.45.txt" || { echo "::error::Nota v2.45 ausente"; exit 1; }
-          grep -Fq 'fix-firestore-sync-coalescing-v245.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch Firestore v2.45 não integrado"; exit 1; }
-          for required in 'private data class CloudSnapshotRequest(' 'Channel<CloudSnapshotRequest>(Channel.CONFLATED)' 'withContext(NonCancellable) {' 'val result = cloudSnapshotRequests.trySend(request)' 'val latestCloudNotes = rememberUpdatedState(notes)' 'val latestCloudMarkers = rememberUpdatedState(savedMarkers)' 'val localNotes = latestCloudNotes.value.toList()' 'val localMarkers = latestCloudMarkers.value.toList()' 'pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()'; do
-            grep -Fq "$required" "$MAIN" || { echo "::error::Fila limitada Firestore v2.45 ausente: $required"; exit 1; }
-          done
-          grep -Fq 'import kotlinx.coroutines.NonCancellable' "$MAIN" || { echo "::error::Import NonCancellable ausente"; exit 1; }
-          grep -Fq 'import kotlinx.coroutines.channels.Channel' "$MAIN" || { echo "::error::Import Channel ausente"; exit 1; }
-          if grep -Fq 'cloudSnapshotBuildJob?.cancel()' "$MAIN"; then
-            echo "::error::Cancelamento de uma coroutine com Task Firestore ativa ainda pode abandonar uma mutação."
-            exit 1
-          fi
-          echo "Checkpoint: Firestore v2.45 mantém backpressure e conflates snapshots."
+          main = Path(sys.argv[1]).read_text(encoding="utf-8")
+          gradle = Path(sys.argv[2]).read_text(encoding="utf-8")
+          required = (
+              "FirebaseAuth.getInstance(activeFirebaseApp)",
+              "activeFirebaseUid = auth.currentUser?.uid",
+              "NoteStorage.writeNotes(",
+              "NoteStorage.readNotes(",
+              "fun saveProfileLocally(",
+              'ActivityResultContracts.CreateDocument("application/zip")',
+              "ActivityResultContracts.OpenDocument()",
+              "Perfil e notas salvos neste aparelho",
+          )
+          forbidden = (
+              "FirebaseFirestore", "profileFirestore", "cloudSyncMessage",
+              "cloudReadyUserId", "cloudSnapshotRequests", "pushCloudSnapshot(",
+              "scheduleCloudSnapshot(", "syncProfileToCloud(", "profileCloudReadyUid",
+              "awaitFirestoreTask", "FieldPath", "Channel<", "NonCancellable", "Mutex",
+          )
+          missing = [token for token in required if token not in main]
+          present = [token for token in forbidden if token in main]
+          if missing:
+              raise SystemExit("Modo local-only perdeu recursos locais: " + ", ".join(missing))
+          if present:
+              raise SystemExit("Código de sincronização Firestore permaneceu no APK: " + ", ".join(present))
+          if "com.google.firebase:firebase-firestore" in gradle:
+              raise SystemExit("Dependência firebase-firestore permaneceu no APK.")
+          print("Checkpoint: v2.46 local-only; autosync e SDK Firestore removidos, armazenamento local preservado.")
+          PYLOCALONLYWORKFLOW246
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
           grep -Fq 'fun flushBeforeBackground()' "$MAIN" || { echo "::error::Checkpoint local antes de segundo plano ausente"; exit 1; }
-          grep -Fq 'scheduleCloudSnapshot(uid, immediate = true)' "$MAIN" || { echo "::error::Sincronização imediata ao sair ausente"; exit 1; }
-          grep -Fq 'delay(700)' "$MAIN" || { echo "::error::Debounce de nuvem v2.36 ausente"; exit 1; }
           grep -Fq 'fun saveProfileLocally(' "$MAIN" || { echo "::error::Salvamento local de perfil ausente"; exit 1; }
-          grep -Fq 'fun syncProfileToCloud(' "$MAIN" || { echo "::error::Sincronização do perfil ausente"; exit 1; }
-          grep -Fq 'Perfil salvo automaticamente na nuvem.' "$MAIN" || { echo "::error::Retorno da sincronização automática do perfil ausente"; exit 1; }
-          grep -Fq 'profilePrefs.getLong("updated_at", 0L)' "$MAIN" || { echo "::error::Conflito entre cópia local e cópia da nuvem não é verificado"; exit 1; }
-          grep -Fq 'private fun mergeNoteSnapshots(localNotes: List<Note>, cloudNotes: List<Note>)' "$MAIN" || { echo "::error::Mesclagem local/nuvem de notas ausente"; exit 1; }
           grep -Fq 'val updatedAt: Long = 0L' "$MAIN" || { echo "::error::Versão de edição por nota ausente"; exit 1; }
-          grep -Fq 'updatedAt = maxOf(cloudNote.updatedAt, documentUpdatedAt)' "$MAIN" || { echo "::error::Timestamp do documento remoto não é carregado"; exit 1; }
-          grep -Fq 'val mergedNotes = mergeNoteSnapshots(notes.toList(), cloudNotes)' "$MAIN" || { echo "::error::Carregamento da nuvem ainda substitui notas locais"; exit 1; }
           grep -Fq 'val saved = updated.copy(updatedAt = System.currentTimeMillis())' "$MAIN" || { echo "::error::Autosave do editor não marca a versão da nota"; exit 1; }
           grep -Fq 'checkpointFinished.await(1500, java.util.concurrent.TimeUnit.MILLISECONDS)' "$MAIN" || { echo "::error::Checkpoint final do onStop não é confirmado"; exit 1; }
           grep -Fq 'delay(450)' "$MAIN" || { echo "::error::Debounce de autosave das caixinhas não foi reduzido"; exit 1; }
@@ -2060,12 +2045,6 @@ jobs:
           grep -Fq 'val maxKb = minOf(4 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 4MB ausente"; exit 1; }
           grep -Fq 'object : LruCache<String, Bitmap>(1 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 1MB"; exit 1; }
           grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Limpeza de caches sob pressão de memória ausente"; exit 1; }
-          grep -Fq 'Channel<CloudSnapshotRequest>(Channel.CONFLATED)' "$MAIN" || { echo "::error::Fila coalescida de snapshots Firestore ausente"; exit 1; }
-          grep -Fq 'val latestCloudNotes = rememberUpdatedState(notes)' "$MAIN" || { echo "::error::A fila não acompanha a coleção atual de notas após troca de conta"; exit 1; }
-          grep -Fq 'val latestCloudMarkers = rememberUpdatedState(savedMarkers)' "$MAIN" || { echo "::error::A fila não acompanha os marcadores atuais após troca de conta"; exit 1; }
-          grep -Fq 'pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()' "$MAIN" || { echo "::error::Worker Firestore não aguarda a gravação atual antes da próxima"; exit 1; }
-          if grep -Fq 'cloudSnapshotBuildJob?.cancel()' "$MAIN"; then
-            echo "::error::Writer Firestore ainda pode ser cancelado enquanto sua mutação está pendente."
             exit 1
           fi
           grep -Fq 'decodeSampledProfileImage' "$MAIN" || { echo "::error::Decodificação amostrada de fotos de perfil ausente"; exit 1; }
@@ -2170,11 +2149,11 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 148' "$GRADLE" || {
+          grep -Fq 'versionCode = 149' "$GRADLE" || {
             echo "::error::versionCode 148 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.45"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.46"' "$GRADLE" || {
             echo "::error::versionName 2.45 nao encontrado."
             exit 1
           }
@@ -2291,7 +2270,10 @@ jobs:
           grep -Fq 'private fun QuickRibbonEdgeRail' "$MAIN"
           grep -Fq 'private fun DiceShortcutDrawerDialog' "$MAIN"
           grep -Fq 'com.google.firebase:firebase-auth' "$GRADLE"
-          grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"
+          if grep -Fq 'com.google.firebase:firebase-firestore' "$GRADLE"; then
+            echo "::error::SDK Firestore não deve fazer parte do APK local-only v2.46."
+            exit 1
+          fi
 
           # Validar todos os XMLs e as classes aceitas por RemoteViews.
           python3 - "$PROJECT_DIR/app/src/main" <<'PY'
@@ -2397,18 +2379,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.45.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.46.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.45
+          name: EDM2.0-APK-v2.46
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.45
-          path: EDM2.0-PROJETO-FONTE-v2.45.zip
+          name: EDM2.0-PROJETO-FONTE-v2.46
+          path: EDM2.0-PROJETO-FONTE-v2.46.zip
           if-no-files-found: error
