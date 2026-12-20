@@ -1,0 +1,12 @@
+EDM2.0 v2.46 — sincronização incremental Firestore e redução de pressão de memória
+
+- Substitui o reenvio de todas as notas a cada autosave por sincronização diferencial: só envia notas cujo updatedAt ou posição mudou.
+- Mantém em memória apenas ID, timestamp e posição das notas já confirmadas na nuvem; não mantém cópias adicionais dos corpos das notas.
+- Remove a segunda varredura completa da coleção remota em cada gravação. Os IDs e versões são reaproveitados da leitura paginada feita na entrada da conta.
+- A leitura inicial da nuvem passa a buscar um documento por página, reduzindo o pico de snapshots e strings JSON simultâneas.
+- Cada ciclo envia no máximo duas notas e remove no máximo dez documentos obsoletos. Ciclos seguintes continuam com atraso, sempre aguardando a confirmação de cada gravação.
+- Metadados dos marcadores só são gravados quando o JSON realmente muda.
+- Conflitos locais/remotos com timestamps iguais e conteúdo diferente recebem uma nova revisão local, evitando que uma alteração válida seja ignorada pela comparação incremental.
+- Notas e imagens originais permanecem no armazenamento local; notas acima dos limites seguros continuam preservadas e são identificadas como não sincronizadas.
+- versionCode 149 / versionName 2.46.
+- A CI valida os limites, a sincronização diferencial, paginação, compilação e assinatura. O teste prolongado offline/reconexão ainda precisa ser feito no aparelho.
