@@ -30,7 +30,7 @@ if "val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel
     anchor = "    val cloudWriteVersion = remember { AtomicLong(0L) }\n"
     if source.count(anchor) != 1:
         raise SystemExit("Versão de sincronização não encontrada.")
-    source = source.replace(anchor, anchor + "    val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }\n", 1)
+    source = source.replace(anchor, anchor + "    val cloudSnapshotRequests = remember { Channel<CloudSnapshotRequest>(Channel.CONFLATED) }\n    val latestCloudNotes = rememberUpdatedState(notes)\n    val latestCloudMarkers = rememberUpdatedState(savedMarkers)\n", 1)
 
 old_cancel = "        cloudSnapshotBuildJob?.cancel()\n"
 count = source.count(old_cancel)
@@ -107,8 +107,8 @@ replacement = """    fun scheduleCloudSnapshot(uid: String, immediate: Boolean =
             }
             // Keep the conflated queue lightweight: only copy the current notebook when
             // this request reaches the front, never while an older write is still waiting.
-            val localNotes = notes.toList()
-            val localMarkers = savedMarkers.toList()
+            val localNotes = latestCloudNotes.value.toList()
+            val localMarkers = latestCloudMarkers.value.toList()
             pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()
         }
     }
@@ -121,9 +121,11 @@ for forbidden in ("cloudSnapshotBuildJob", "cloudSnapshotBuildJob?.cancel()"):
         raise SystemExit(f"Estado/cancelamento antigo permaneceu: {forbidden}")
 for required in (
     "Channel<CloudSnapshotRequest>(Channel.CONFLATED)",
+    "val latestCloudNotes = rememberUpdatedState(notes)",
+    "val latestCloudMarkers = rememberUpdatedState(savedMarkers)",
     "withContext(NonCancellable) {",
-    "val localNotes = notes.toList()",
-    "val localMarkers = savedMarkers.toList()",
+    "val localNotes = latestCloudNotes.value.toList()",
+    "val localMarkers = latestCloudMarkers.value.toList()",
     "pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()",
     "val result = cloudSnapshotRequests.trySend(request)",
 ):
