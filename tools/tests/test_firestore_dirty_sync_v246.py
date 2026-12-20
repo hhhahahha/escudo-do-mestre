@@ -52,7 +52,7 @@ class FirestoreDirtySyncV246Tests(unittest.TestCase):
             "cloudRemoteNoteStamps[note.id] = CloudNoteSyncStamp(syncUpdatedAt, index)",
             "cloudRemoteMarkersJson",
             "delay(1_200)",
-            "cloudSnapshotRequests.trySend(CloudSnapshotRequest(uid = uid, version = nextVersion))",
+            "if (firebaseAuth.currentUser?.uid == uid) scheduleCloudSnapshot(uid)",
             "notesCollection.orderBy(FieldPath.documentId()).limit(1)",
             "notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)",
             "local.updatedAt == cloud.updatedAt && local.copy(updatedAt = cloud.updatedAt) != cloud",
