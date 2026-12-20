@@ -536,6 +536,9 @@ namespace = {"__name__": "__main__", "__file__": script_name}
 exec(compile(payload, script_name, "exec"), namespace)
 PYV246
 
+# Queue the next bounded cycle directly; local Kotlin functions cannot forward-reference.
+python3 "$OVERLAY_DIR/fix-firestore-sync-continuation-v246.py" "$MAIN"
+
 if [ ! -s "$PROJECT_DIR/SRD_ATTRIBUTION.txt" ]; then
   cp "$OVERLAY_DIR/SRD_ATTRIBUTION.txt" "$PROJECT_DIR/SRD_ATTRIBUTION.txt"
 fi
