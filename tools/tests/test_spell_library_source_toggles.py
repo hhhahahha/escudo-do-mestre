@@ -238,16 +238,17 @@ class SpellLibrarySourceToggleTests(unittest.TestCase):
             with self.subTest(alias=alias):
                 self.assertEqual(aliases.get(alias), identity)
 
-    def test_v244_build_increments_android_version_and_artifact_names(self):
-        self.assertIn("versionCode = 147", self.apply)
-        self.assertIn('versionName = "2.44"', self.apply)
+    def test_v245_build_increments_android_version_and_artifact_names(self):
+        self.assertIn("versionCode = 148", self.apply)
+        self.assertIn('versionName = "2.45"', self.apply)
         self.assertIn('release-notes-v2.43.txt', self.apply)
         self.assertIn('release-notes-v2.44.txt', self.apply)
+        self.assertIn('release-notes-v2.45.txt', self.apply)
         workflow = (ROOT / ".github" / "workflows" / "android.yml").read_text(encoding="utf-8")
         self.assertIn("versionCode = 147", workflow)
         self.assertIn('versionName = "2.44"', workflow)
-        self.assertIn("EDM2.0-APK-v2.44", workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.44", workflow)
+        self.assertIn("EDM2.0-APK-v2.45", workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.45", workflow)
         self.assertNotIn("versionCode = 146", self.apply)
         self.assertNotIn('versionName = "2.43"', self.apply)
 
