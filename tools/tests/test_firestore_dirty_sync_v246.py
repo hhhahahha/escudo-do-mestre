@@ -49,6 +49,8 @@ class FirestoreDirtySyncV246Tests(unittest.TestCase):
         self.assertIn("cloudSnapshotRequests.trySend(nextRequest)", continuation)
         self.assertIn("cloudWriteVersion.get()", continuation)
         self.assertIn("source = source.replace(old, new, 1)", continuation)
+        self.assertIn("writer = source[start:end]", continuation)
+        self.assertIn('if "scheduleCloudSnapshot(uid)" in writer', continuation)
 
     def test_patch_skips_unchanged_notes_and_limits_each_sync_cycle(self):
         patch = patch_source()
