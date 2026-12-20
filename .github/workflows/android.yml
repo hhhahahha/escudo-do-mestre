@@ -1300,6 +1300,7 @@ jobs:
               raise SystemExit("Progressão de Auxílio 2014 ausente.")
           PY
           set +x
+          set -x
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
@@ -1347,6 +1348,7 @@ jobs:
           grep -Fq 'o mensageiro aparece no sonho e pode conversar' "$SPELLS"
           grep -Fq 'spell.englishName?.contains(search, true) == true' "$SPELLS"
           grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
+          set +x
           # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
           for spell_id in \
             "supp-ddb-astralflood" \
