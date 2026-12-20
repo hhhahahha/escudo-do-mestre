@@ -15,9 +15,10 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
         self.assertIn("fix-firestore-sync-coalescing-v245.py", apply)
         self.assertLess(apply.index("fix-firestore-write-memory-v244.py.zlib.b64"),
                         apply.index("fix-firestore-sync-coalescing-v245.py"))
-        self.assertIn("versionCode = 148", apply)
-        self.assertIn('versionName = "2.45"', apply)
+        self.assertIn("versionCode = 149", apply)
+        self.assertIn('versionName = "2.46"', apply)
         self.assertIn("release-notes-v2.45.txt", apply)
+        self.assertIn("release-notes-v2.46.txt", apply)
 
     def test_patch_uses_non_cancellable_writes_and_a_conflated_worker(self):
         patch = PATCH.read_text(encoding="utf-8")
@@ -47,11 +48,11 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
             "val latestCloudMarkers = rememberUpdatedState(savedMarkers)",
             "val localNotes = latestCloudNotes.value.toList()",
             "val localMarkers = latestCloudMarkers.value.toList()",
-            "versionCode = 148",
-            'versionName = "2.45"',
-            "EDM2.0-APK-v2.45",
-            "EDM2.0-PROJETO-FONTE-v2.45",
-            "path: EDM2.0-PROJETO-FONTE-v2.45.zip",
+            "versionCode = 149",
+            'versionName = "2.46"',
+            "EDM2.0-APK-v2.46",
+            "EDM2.0-PROJETO-FONTE-v2.46",
+            "path: EDM2.0-PROJETO-FONTE-v2.46.zip",
             "printf '::add-mask::%s\\n' \"$STORE_PASSWORD\"",
             "printf '::add-mask::%s\\n' \"$KEY_ALIAS\"",
             "printf '::add-mask::%s\\n' \"$KEY_PASSWORD\"",
