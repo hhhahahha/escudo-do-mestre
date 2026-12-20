@@ -1192,7 +1192,6 @@ jobs:
               f"{len(up_ids)} progressões individualizadas e {len(xge_placeholders)} placeholders XGE cobertos."
           )
           PY
-          set -x
           # As 15 D&D Beyond Drops já trazem mecânicas individuais diretamente nos registros.
           for spell_id in supp-ddb-astralflood supp-ddb-bolsterfromdeath supp-ddb-buzzingbee supp-ddb-chillingfog supp-ddb-conjuretools supp-ddb-conjurevermin supp-ddb-feigninterest supp-ddb-insidiousrhythm supp-ddb-leomundsbelaborment supp-ddb-pinkyswear supp-ddb-quickclothier supp-ddb-searingorb supp-ddb-stickstosnakes supp-ddb-tortoiseshell supp-ddb-voidstar; do
             grep -Fq "s(\"$spell_id\"" "$SPELLS" || { echo "::error::Registro D&D Beyond Drops ausente: $spell_id"; exit 1; }
@@ -1299,8 +1298,6 @@ jobs:
           if 'Os pontos de vida atuais e máximos aumentam em 5 adicionais por nível do espaço acima do 2º.' not in aid_block:
               raise SystemExit("Progressão de Auxílio 2014 ausente.")
           PY
-          set +x
-          set -x
           grep -Fq '"55-escuridao" to ("Darkness" to "Escuridão")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-visao-no-escuro" to ("Darkvision" to "Visão no Escuro")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
           grep -Fq '"55-luz-do-dia" to ("Daylight" to "Luz do Dia")' "$SPELLS" || { echo "::error::Nome canônico PT-BR 5.5e ausente ou incorreto"; exit 1; }
@@ -1348,11 +1345,9 @@ jobs:
           grep -Fq 'o mensageiro aparece no sonho e pode conversar' "$SPELLS"
           grep -Fq 'spell.englishName?.contains(search, true) == true' "$SPELLS"
           grep -Fq 'ddbDrops2026SpellBatch(edition)' "$SPELLS"
-          set +x
           set -E
           trap 'status=$?; echo "::error::Falha no CI em linha ${LINENO}: ${BASH_COMMAND} (código ${status})"; exit "$status"' ERR
           # Garantir que as 15 entradas D&D Beyond Drops da 5.5e continuam no catálogo.
-          set -x
           for spell_id in \
             "supp-ddb-astralflood" \
             "supp-ddb-buzzingbee" \
@@ -2052,8 +2047,6 @@ jobs:
           grep -Fq 'val maxKb = minOf(4 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 4MB ausente"; exit 1; }
           grep -Fq 'object : LruCache<String, Bitmap>(1 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 1MB"; exit 1; }
           grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Limpeza de caches sob pressão de memória ausente"; exit 1; }
-            exit 1
-          fi
           grep -Fq 'decodeSampledProfileImage' "$MAIN" || { echo "::error::Decodificação amostrada de fotos de perfil ausente"; exit 1; }
           grep -Fq 'Executors.newSingleThreadExecutor' "$MAIN" || { echo "::error::Decodificação de imagens ainda permite concorrência excessiva"; exit 1; }
           grep -Fq 'coerceIn(72, 1024)' "$MAIN" || { echo "::error::Limite de decodificação inline de 1024px ausente"; exit 1; }
