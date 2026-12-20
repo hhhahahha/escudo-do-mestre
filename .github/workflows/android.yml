@@ -208,7 +208,7 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-dirty-sync-v246.py.zlib.b64" || { echo "::error::Patch incremental Firestore v2.46 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.46.txt" || { echo "::error::Nota v2.46 ausente"; exit 1; }
           grep -Fq 'fix-firestore-dirty-sync-v246.py.zlib.b64' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch Firestore v2.46 não integrado"; exit 1; }
-          for required in 'CLOUD_SYNC_NOTES_PER_CYCLE = 2' 'CLOUD_SYNC_DELETES_PER_CYCLE = 10' 'private data class CloudNoteSyncStamp(' 'val notesForThisCycle = pendingNotes.take(CLOUD_SYNC_NOTES_PER_CYCLE)' 'cloudRemoteNoteStamps.putAll(cloudLoad.second)' 'remote.position != indexed.index' 'if (markersJson != cloudRemoteMarkersJson)' 'delay(1_200)' 'notesCollection.orderBy(FieldPath.documentId()).limit(1)' 'notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)'; do
+          for required in 'CLOUD_SYNC_NOTES_PER_CYCLE = 2' 'CLOUD_SYNC_DELETES_PER_CYCLE = 10' 'private data class CloudNoteSyncStamp(' 'val notesForThisCycle = pendingNotes.take(CLOUD_SYNC_NOTES_PER_CYCLE)' 'cloudRemoteNoteStamps.putAll(cloudLoad.second)' 'remote.position != indexed.index' 'if (markersJson != cloudRemoteMarkersJson)' 'delay(1_200)' 'cloudSnapshotRequests.trySend(CloudSnapshotRequest(uid = uid, version = nextVersion))' 'notesCollection.orderBy(FieldPath.documentId()).limit(1)' 'notesCollection.orderBy(FieldPath.documentId()).startAfter(lastRemoteDocument).limit(1)'; do
             grep -Fq "$required" "$MAIN" || { echo "::error::Sincronização incremental Firestore v2.46 incompleta: $required"; exit 1; }
           done
           python3 - "$MAIN" <<'PYFIRESTORE246'
