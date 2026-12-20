@@ -53,20 +53,21 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
         ):
             self.assertIn(token, patch)
 
-    def test_workflow_checks_firestore_memory_guards_and_v244_artifacts(self):
+    def test_workflow_keeps_v244_patch_only_as_historical_input(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         for token in (
             "fix-firestore-write-memory-v244.py.zlib.b64",
-            "CloudLimitedByteArrayOutputStream",
-            "CLOUD_NOTE_MAX_JSON_BYTES = 350_000",
-            "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
-            "staleRemoteIds.chunked(40)",
-            "versionCode = 148",
-            'versionName = "2.45"',
-            "EDM2.0-APK-v2.45",
-            "EDM2.0-PROJETO-FONTE-v2.45",
+            "disable-firestore-auto-sync-v246.py.zlib.b64",
+            "NoteStorage.writeNotes(",
+            "FirebaseAuth.getInstance(activeFirebaseApp)",
+            "versionCode = 149",
+            'versionName = "2.46"',
+            "EDM2.0-APK-v2.46",
+            "EDM2.0-PROJETO-FONTE-v2.46",
+            "firebase-firestore",
         ):
             self.assertIn(token, workflow)
+        self.assertNotIn("notesCollection.document(note.id).set(payload).awaitFirestoreTask()", workflow)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)
