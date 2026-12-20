@@ -2060,7 +2060,14 @@ jobs:
           grep -Fq 'val maxKb = minOf(4 * 1024' "$MAIN" || { echo "::error::Cache de imagens de capa de 4MB ausente"; exit 1; }
           grep -Fq 'object : LruCache<String, Bitmap>(1 * 1024)' "$MAIN" || { echo "::error::Caches de miniaturas não foram limitados a 1MB"; exit 1; }
           grep -Fq 'TRIM_MEMORY_RUNNING_LOW' "$MAIN" || { echo "::error::Limpeza de caches sob pressão de memória ausente"; exit 1; }
-          grep -Fq 'cloudSnapshotBuildJob' "$MAIN" || { echo "::error::Cancelamento de snapshots de nuvem obsoletos ausente"; exit 1; }
+          grep -Fq 'Channel<CloudSnapshotRequest>(Channel.CONFLATED)' "$MAIN" || { echo "::error::Fila coalescida de snapshots Firestore ausente"; exit 1; }
+          grep -Fq 'val latestCloudNotes = rememberUpdatedState(notes)' "$MAIN" || { echo "::error::A fila não acompanha a coleção atual de notas após troca de conta"; exit 1; }
+          grep -Fq 'val latestCloudMarkers = rememberUpdatedState(savedMarkers)' "$MAIN" || { echo "::error::A fila não acompanha os marcadores atuais após troca de conta"; exit 1; }
+          grep -Fq 'pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()' "$MAIN" || { echo "::error::Worker Firestore não aguarda a gravação atual antes da próxima"; exit 1; }
+          if grep -Fq 'cloudSnapshotBuildJob?.cancel()' "$MAIN"; then
+            echo "::error::Writer Firestore ainda pode ser cancelado enquanto sua mutação está pendente."
+            exit 1
+          fi
           grep -Fq 'decodeSampledProfileImage' "$MAIN" || { echo "::error::Decodificação amostrada de fotos de perfil ausente"; exit 1; }
           grep -Fq 'Executors.newSingleThreadExecutor' "$MAIN" || { echo "::error::Decodificação de imagens ainda permite concorrência excessiva"; exit 1; }
           grep -Fq 'coerceIn(72, 1024)' "$MAIN" || { echo "::error::Limite de decodificação inline de 1024px ausente"; exit 1; }
