@@ -189,7 +189,7 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-sync-coalescing-v245.py" || { echo "::error::Patch de fila Firestore v2.45 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.45.txt" || { echo "::error::Nota v2.45 ausente"; exit 1; }
           grep -Fq 'fix-firestore-sync-coalescing-v245.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch Firestore v2.45 não integrado"; exit 1; }
-          for required in 'private data class CloudSnapshotRequest(' 'Channel<CloudSnapshotRequest>(Channel.CONFLATED)' 'withContext(NonCancellable) {' 'val result = cloudSnapshotRequests.trySend(request)' 'pushCloudSnapshot(request.uid, request.notes, request.markers, request.version).join()'; do
+          for required in 'private data class CloudSnapshotRequest(' 'Channel<CloudSnapshotRequest>(Channel.CONFLATED)' 'withContext(NonCancellable) {' 'val result = cloudSnapshotRequests.trySend(request)' 'val localNotes = notes.toList()' 'val localMarkers = savedMarkers.toList()' 'pushCloudSnapshot(request.uid, localNotes, localMarkers, request.version).join()'; do
             grep -Fq "$required" "$MAIN" || { echo "::error::Fila limitada Firestore v2.45 ausente: $required"; exit 1; }
           done
           grep -Fq 'import kotlinx.coroutines.NonCancellable' "$MAIN" || { echo "::error::Import NonCancellable ausente"; exit 1; }
