@@ -1,0 +1,10 @@
+EDM2.0 v2.43 — persistência local por nota e correção de OutOfMemoryError
+
+- Corrige a causa confirmada pelo Android na v2.42: Gson.toJson(notesSnapshot) criava uma única String JSON para o caderno inteiro durante o salvamento, provocando OutOfMemoryError dentro de StringWriter/StringBuffer.
+- Substitui o JSON monolítico do SharedPreferences por arquivos JSON individuais, um por nota, gravados diretamente em Writer. O índice de IDs e a geração ativa ficam em SharedPreferences.
+- Cada nota é gravada com AtomicFile. Uma nova geração só vira ativa depois que todas as notas foram gravadas; se ocorrer erro ou interrupção, a geração anterior continua apontada e os dados antigos permanecem disponíveis.
+- A migração lê o formato antigo e só remove a chave JSON monolítica depois de concluir e confirmar os arquivos individuais. Notas, páginas, caixinhas, capas e referências de imagens são preservadas.
+- Atualiza autosave normal, checkpoint ao sair, checkpoint periódico, troca/remoção de conta, mesclagem local/nuvem, widgets e seletor de notas para usar o novo armazenamento.
+- O backup ZIP também passa a gerar seu manifesto com Writer, sem construir uma segunda String gigante com o backup inteiro.
+- Versão Android: versionName 2.43 / versionCode 146, instalável por cima da v2.42 sem desinstalar.
+- A confirmação final depende de repetir no aparelho o cenário que gerou o OutOfMemoryError e verificar que o salvamento termina sem fechar o aplicativo.
