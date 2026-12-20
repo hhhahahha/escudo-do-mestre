@@ -179,7 +179,7 @@ jobs:
               "notesCollection.document(note.id).set(payload).awaitFirestoreTask()",
               "serializeCloudNoteBounded(it, gson)",
               "cloudSyncMutex.lock()",
-              "deleteIds.take(CLOUD_SYNC_DELETES_PER_CYCLE)",
+              "val deleteIds = staleRemoteIds.take(CLOUD_SYNC_DELETES_PER_CYCLE)",
           ):
               if required not in writer:
                   raise SystemExit(f"Sincronização Firestore limitada/incremental incompleta: {required}")
