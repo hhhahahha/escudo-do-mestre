@@ -85,18 +85,18 @@ if end < 0:
     raise SystemExit("Ponto de inserção do worker não encontrado.")
 replacement = """    fun scheduleCloudSnapshot(uid: String, immediate: Boolean = false) {
         val version = cloudWriteVersion.incrementAndGet()
-        val request = CloudSnapshotRequest(
-            uid = uid,
-            notes = notes.toList(),
-            markers = savedMarkers.toList(),
-            version = version
-        )
         // Cancel only the debounce timer. The active Firestore Task must finish before
         // the writer can release its mutex; queued snapshots are conflated to the latest.
         cloudWriteJob?.cancel()
         cloudWriteJob = appScope.launch {
             if (!immediate) delay(700)
             if (version == cloudWriteVersion.get() && firebaseAuth.currentUser?.uid == uid) {
+                val request = CloudSnapshotRequest(
+                    uid = uid,
+                    notes = notes.toList(),
+                    markers = savedMarkers.toList(),
+                    version = version
+                )
                 val result = cloudSnapshotRequests.trySend(request)
                 if (result.isFailure && version == cloudWriteVersion.get()) {
                     cloudSyncMessage = "Não foi possível enfileirar a sincronização. Os dados locais continuam salvos."
