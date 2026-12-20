@@ -225,6 +225,7 @@ jobs:
               "notesCollection.orderBy(FieldPath.documentId()).limit(2)",
               "staleRemoteIds.chunked(40)",
               "for ((index, note) in localNotes.withIndex())",
+              "scheduleCloudSnapshot(uid)",
           ):
               if forbidden in writer:
                   raise SystemExit(f"Writer Firestore voltou a varrer/enviar todo o caderno: {forbidden}")
