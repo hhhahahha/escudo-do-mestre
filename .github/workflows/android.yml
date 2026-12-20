@@ -2390,5 +2390,5 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: EDM2.0-PROJETO-FONTE-v2.45
-          path: EDM2.0-PROJETO-FONTE-v2.44.zip
+          path: EDM2.0-PROJETO-FONTE-v2.45.zip
           if-no-files-found: error
