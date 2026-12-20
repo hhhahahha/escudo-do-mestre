@@ -41,6 +41,7 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
             'versionName = "2.45"',
             "EDM2.0-APK-v2.45",
             "EDM2.0-PROJETO-FONTE-v2.45",
+            "path: EDM2.0-PROJETO-FONTE-v2.45.zip",
         ):
             self.assertIn(token, workflow)
 
