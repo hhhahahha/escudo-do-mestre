@@ -81,7 +81,7 @@ class SpellCoverageAndReprintDedupTests(unittest.TestCase):
                 self.assertEqual(self.source.count(f'"supp-xge-{slug}" to ('), 1)
                 self.assertIn(f'"supp-xge-{slug}"', self.source)
         merge = self.source.split("private fun List<LibrarySpell>.withSeparatedEepcReprints", 1)[1]
-        self.assertIn('spell.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs', merge)
+        self.assertIn('it.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs', merge)
 
 
 if __name__ == "__main__":
