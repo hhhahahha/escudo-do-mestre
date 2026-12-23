@@ -37,26 +37,25 @@ class FirestoreSyncLifecycleV245Tests(unittest.TestCase):
         self.assertNotIn("notes: List<Note>", patch)
         self.assertNotIn("markers: List<String>", patch)
 
-    def test_workflow_checks_runtime_guards_and_v245_artifacts(self):
+    def test_workflow_checks_local_only_v246_after_historical_patches(self):
         workflow = WORKFLOW.read_text(encoding="utf-8")
         for token in (
             "fix-firestore-sync-coalescing-v245.py",
-            "Channel<CloudSnapshotRequest>(Channel.CONFLATED)",
-            "withContext(NonCancellable) {",
-            "val latestCloudNotes = rememberUpdatedState(notes)",
-            "val latestCloudMarkers = rememberUpdatedState(savedMarkers)",
-            "val localNotes = latestCloudNotes.value.toList()",
-            "val localMarkers = latestCloudMarkers.value.toList()",
-            "versionCode = 148",
-            'versionName = "2.45"',
-            "EDM2.0-APK-v2.45",
-            "EDM2.0-PROJETO-FONTE-v2.45",
-            "path: EDM2.0-PROJETO-FONTE-v2.45.zip",
-            "printf '::add-mask::%s\\n' \"$STORE_PASSWORD\"",
-            "printf '::add-mask::%s\\n' \"$KEY_ALIAS\"",
-            "printf '::add-mask::%s\\n' \"$KEY_PASSWORD\"",
+            "disable-firestore-auto-sync-v246.py.zlib.b64",
+            "FirebaseAuth.getInstance(activeFirebaseApp)",
+            "NoteStorage.writeNotes(",
+            "Perfil e notas salvos neste aparelho",
+            "versionCode = 150",
+            'versionName = "2.47"',
+            "EDM2.0-APK-v2.47",
+            "EDM2.0-PROJETO-FONTE-v2.47",
+            "path: EDM2.0-PROJETO-FONTE-v2.47.zip",
+            "firebase-firestore",
+            "Modo local-only perdeu recursos locais",
         ):
             self.assertIn(token, workflow)
+        self.assertNotIn("Channel<CloudSnapshotRequest>(Channel.CONFLATED)", workflow)
+        self.assertNotIn("Perfil salvo automaticamente na nuvem.", workflow)
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

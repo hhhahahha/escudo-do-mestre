@@ -1,0 +1,9 @@
+EDM2.0 v2.47 — Duplicar nota
+
+- Adiciona “Duplicar nota” ao menu de três pontos da nota aberta.
+- Adiciona “Duplicar nota” ao menu de três pontos exibido após segurar uma nota na lista.
+- A partir do editor, a cópia é aberta imediatamente para continuar a edição; a nota original é salva primeiro.
+- Preserva conteúdo, páginas, imagens, caixas de texto, magias coletadas, marcadores, relações, papel e aparência da nota.
+- Gera novos identificadores para a nota, páginas, blocos e caixas; as referências dos blocos para suas caixas são remapeadas.
+- A cópia inicia ativa e desafixada, com título “Cópia de …”; o histórico de rolagens permanece separado por nota.
+- Não altera a sincronização local-only nem o armazenamento por nota.
