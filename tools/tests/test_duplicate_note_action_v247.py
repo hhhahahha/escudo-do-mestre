@@ -63,7 +63,7 @@ class DuplicateNoteV247Tests(unittest.TestCase):
         self.assertIn("onDuplicateNote = { source -> duplicateNote(source) }", self.patch)
 
     def test_copy_is_saved_with_original_in_one_persistence_checkpoint(self):
-        start = self.patch.index("fun duplicateNote(source: Note, openCopy: Boolean = false)")
+        start = self.patch.rindex("fun duplicateNote(source: Note, openCopy: Boolean = false)")
         end = self.patch.index("fun deleteNotes(ids: Set<String>)", start)
         duplicate = self.patch[start:end]
         self.assertIn("notes[originalIndex] = savedOriginal", duplicate)
