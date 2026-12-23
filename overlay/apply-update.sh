@@ -606,3 +606,9 @@ PYLOCALONLY246
 if ! grep -Fq "EDM2.0 v2.46" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.46.txt" >> "$NOTES"
 fi
+
+# v2.47: duplicate notes from both the open editor and the long-press selection menu.
+python3 "$OVERLAY_DIR/duplicate-note-action-v247.py" "$MAIN" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.47" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.47.txt" >> "$NOTES"
+fi
