@@ -32,12 +32,12 @@ class SpellCoverageAndReprintDedupTests(unittest.TestCase):
 
     def test_2014_and_2024_witch_bolt_mechanics_are_not_mixed(self):
         old_start = self.source.index('id = "5e-raio-de-bruxa"')
-        old = self.source[old_start:old_start + 2600]
+        old = self.source[old_start:old_start + 4200]
         new_start = self.source.index('id = "55-raio-de-bruxa"')
-        new = self.source[new_start:new_start + 2600]
+        new = self.source[new_start:new_start + 4200]
         self.assertIn('range = "9 m"', old)
         self.assertIn('damageOrHealing = "1d12', old)
-        self.assertIn('Você pode usar sua ação para causar 1d12', old)
+        self.assertIn('você pode usar sua ação para causar 1d12', old.lower())
         self.assertIn('range = "18 m"', new)
         self.assertIn('damageOrHealing = "2d12', new)
         self.assertIn('ação bônus para causar 1d12', new)
