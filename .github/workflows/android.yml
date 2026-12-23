@@ -815,9 +815,17 @@ jobs:
           grep -Fq '"Artífice" to librarySpellSlugSet("catapult catnap")' "$SPELLS" || { echo "::error::Classe Artífice de Sesta Mágica XGE ausente"; exit 1; }
           grep -Fq 'source = preferredEdition?.source ?: group.map { it.source }.distinct().joinToString("; ")' "$SPELLS" || { echo "::error::Fontes de magias consolidadas não são preservadas"; exit 1; }
           # Controlar Chamas is identical in EEPC/XGE: collapse its duplicate card but retain both sources.
-          grep -Fq 'private val identicalEepcXgeReprintSlugs = setOf("controlflames")' "$SPELLS" || { echo "::error::Exceção de reimpressão idêntica de Controlar Chamas ausente"; exit 1; }
-          grep -Fq 'eepcXgeSlug != null && eepcXgeSlug in identicalEepcXgeReprintSlugs ->' "$SPELLS" || { echo "::error::Deduplicação EEPC/XGE de Controlar Chamas ausente"; exit 1; }
+          grep -Fq 'private val identicalEepcXgeReprintSlugs = setOf(' "$SPELLS" || { echo "::error::Lista de reimpressões idênticas EEPC/XGE ausente"; exit 1; }
+          for identical_reprint in controlflames dustdevil skywrite snillocssnowballswarm; do
+            grep -Fq "\"$identical_reprint\"" "$SPELLS" || { echo "::error::Reimpressão idêntica EEPC/XGE sem deduplicação: $identical_reprint"; exit 1; }
+          done
+          grep -Fq 'eepcXgeSlug != null && eepcXgeSlug in identicalEepcXgeReprintSlugs ->' "$SPELLS" || { echo "::error::Chave de deduplicação EEPC/XGE ausente"; exit 1; }
+          grep -Fq 'spell.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs' "$SPELLS" || { echo "::error::Reimpressões idênticas ainda são duplicadas na separação EEPC/XGE"; exit 1; }
+          grep -Fq "Elemental Evil Player's Companion (EEPC); Xanathar's Guide to Everything (XGE)" "$SPELLS" || { echo "::error::Atribuição das duas fontes no registro mesclado ausente"; exit 1; }
           grep -Fq '"supp-xge-controlflames",' "$SPELLS" || { echo "::error::Registro XGE de Controlar Chamas ausente"; exit 1; }
+          for missing_spell in 'Witch Bolt' 'Crown of Madness' 'Talho Mental'; do
+            grep -Fq "$missing_spell" "$SPELLS" || { echo "::error::Magia PHB ou tradução ausente: $missing_spell"; exit 1; }
+          done
           grep -Fq '"supp-au-enervation" to "O dano necrótico inicial aumenta em 1d8 por espaço acima do 5º."' "$SPELLS" || { echo "::error::Progressão de Drenar Vitalidade AU ausente"; exit 1; }
           grep -Fq '"supp-au-negativeenergyflood" to "O dano necrótico aumenta em 1d10 por espaço acima do 5º; os pontos de vida temporários concedidos a mortos-vivos não aumentam."' "$SPELLS" || { echo "::error::Progressão de Inundação de Energia Negativa AU ausente"; exit 1; }
           # Garantir que variantes com IDs alternativos mantenham alias pesquisável e chave única.
