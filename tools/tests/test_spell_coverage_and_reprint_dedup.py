@@ -17,14 +17,14 @@ class SpellCoverageAndReprintDedupTests(unittest.TestCase):
         expected = {
             "5e-raio-de-bruxa": ("Raio de Bruxa", "Witch Bolt", "Player's Handbook (2014)", "1d12"),
             "5e-coroa-da-loucura": ("Coroa da Loucura", "Crown of Madness", "Player's Handbook (2014)", "humanoide"),
-            "55-raio-de-bruxa": ("Raio de Bruxa", "Witch Bolt", "Player's Handbook (2024)", "2d12"),
-            "55-coroa-da-loucura": ("Coroa da Loucura", "Crown of Madness", "Player's Handbook (2024)", "não Humanoide"),
+            "55-raio-de-bruxa": ("Raio de Bruxa", "Witch Bolt", "Player's Handbook (2024), p. 343", "2d12"),
+            "55-coroa-da-loucura": ("Coroa da Loucura", "Crown of Madness", "Player's Handbook (2024), p. 259", "não Humanoide"),
         }
         for spell_id, (name, english, source, rule_marker) in expected.items():
             with self.subTest(spell_id=spell_id):
                 self.assertEqual(self.source.count(f'id = "{spell_id}"'), 1)
                 start = self.source.index(f'id = "{spell_id}"')
-                entry = self.source[start:start + 2600]
+                entry = self.source[start:start + 4200]
                 self.assertIn(f'name = "{name}"', entry)
                 self.assertIn(f'englishName = "{english}"', entry)
                 self.assertIn(f'source = "{source}"', entry)
@@ -46,17 +46,19 @@ class SpellCoverageAndReprintDedupTests(unittest.TestCase):
         self.assertIn('"55-farpas-mentais" to ("Mind Sliver" to "Talho Mental")', self.source)
         self.assertIn('"supp-tce-mindsliver" to ("Mind Sliver" to "Farpas Mentais")', self.source)
         alias_section = self.source.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
-        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
         for alias in ("talhomental", "farpasmentais", "lasquemental"):
             with self.subTest(alias=alias):
-                self.assertEqual(aliases.get(alias), "mindsliver")
+                self.assertIn(f'"{alias}" to "mindsliver"', alias_section)
 
     def test_witch_bolt_and_crown_of_madness_translation_aliases_are_searchable(self):
         alias_section = self.source.split("private val spellIdentityAliases = mapOf(", 1)[1].split("\n)", 1)[0]
-        aliases = dict(re.findall(r'"([^"]+)"\\s+to\\s+"([^"]+)"', alias_section))
-        self.assertEqual(aliases.get("raiodebruxa"), "witchbolt")
-        self.assertEqual(aliases.get("raiodabruxa"), "witchbolt")
-        self.assertEqual(aliases.get("coroadaloucura"), "crownofmadness")
+        for alias, identity in (
+            ("raiodebruxa", "witchbolt"),
+            ("raiodabruxa", "witchbolt"),
+            ("coroadaloucura", "crownofmadness"),
+        ):
+            with self.subTest(alias=alias):
+                self.assertIn(f'"{alias}" to "{identity}"', alias_section)
 
     def test_identical_eepc_xge_reprints_share_one_card_and_keep_both_sources(self):
         start = self.source.index("private val identicalEepcXgeReprintSlugs")
@@ -70,7 +72,7 @@ class SpellCoverageAndReprintDedupTests(unittest.TestCase):
         end = self.source.index("private fun auditedCoreSpellAdditions", start)
         merge = self.source[start:end]
         self.assertIn('Elemental Evil Player\'s Companion (EEPC); Xanathar\'s Guide to Everything (XGE)', merge)
-        self.assertIn('spell.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs', merge)
+        self.assertIn('it.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs', merge)
         self.assertIn('return normalizedXge + eepcEntries', merge)
 
     def test_reprint_entries_requested_in_screenshots_are_present_once_as_xge_cards(self):
