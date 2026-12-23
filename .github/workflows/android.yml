@@ -158,6 +158,9 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-firestore-sync-coalescing-v245.py" || { echo "::error::Patch histórico v2.45 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/disable-firestore-auto-sync-v246.py.zlib.b64" || { echo "::error::Patch local-only v2.46 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.46.txt" || { echo "::error::Nota v2.46 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/duplicate-note-action-v247.py" || { echo "::error::Patch de duplicação de notas v2.47 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.47.txt" || { echo "::error::Nota v2.47 ausente"; exit 1; }
+          grep -Fq 'duplicate-note-action-v247.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de duplicação não integrado"; exit 1; }
           for required in 'fix-firestore-write-memory-v244.py.zlib.b64' 'fix-firestore-sync-coalescing-v245.py' 'disable-firestore-auto-sync-v246.py.zlib.b64'; do
             grep -Fq "$required" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Etapa histórica/local-only ausente: $required"; exit 1; }
           done
@@ -192,6 +195,17 @@ jobs:
               raise SystemExit("Dependência firebase-firestore permaneceu no APK.")
           print("Checkpoint: v2.46 local-only; autosync e SDK Firestore removidos, armazenamento local preservado.")
           PYLOCALONLYWORKFLOW246
+          for duplicate_marker in \
+            'private fun Note.createDuplicateSnapshot(' \
+            'fun duplicateNote(source: Note, openCopy: Boolean = false)' \
+            'onDuplicate = { current -> duplicateNote(current, openCopy = true) }' \
+            'onDuplicateNote = { source -> duplicateNote(source) }' \
+            'text = { Text("Duplicar nota", fontSize = 12.sp) }' \
+            'selectedNotes.singleOrNull()?.let(onDuplicateNote)' \
+            'boxIds[oldId] ?: oldId'; do
+            grep -Fq "$duplicate_marker" "$MAIN" || { echo "::error::Duplicação de notas incompleta: $duplicate_marker"; exit 1; }
+          done
+          echo "Checkpoint: v2.47 duplicate note actions and fresh internal IDs applied."
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -2157,12 +2171,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 149' "$GRADLE" || {
-            echo "::error::versionCode 148 nao encontrado."
+          grep -Fq 'versionCode = 150' "$GRADLE" || {
+            echo "::error::versionCode 150 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.46"' "$GRADLE" || {
-            echo "::error::versionName 2.45 nao encontrado."
+          grep -Fq 'versionName = "2.47"' "$GRADLE" || {
+            echo "::error::versionName 2.47 nao encontrado."
             exit 1
           }
 
@@ -2387,18 +2401,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.46.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.47.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.46
+          name: EDM2.0-APK-v2.47
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.46
-          path: EDM2.0-PROJETO-FONTE-v2.46.zip
+          name: EDM2.0-PROJETO-FONTE-v2.47
+          path: EDM2.0-PROJETO-FONTE-v2.47.zip
           if-no-files-found: error
