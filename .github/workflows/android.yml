@@ -820,7 +820,7 @@ jobs:
             grep -Fq "\"$identical_reprint\"" "$SPELLS" || { echo "::error::Reimpressão idêntica EEPC/XGE sem deduplicação: $identical_reprint"; exit 1; }
           done
           grep -Fq 'eepcXgeSlug != null && eepcXgeSlug in identicalEepcXgeReprintSlugs ->' "$SPELLS" || { echo "::error::Chave de deduplicação EEPC/XGE ausente"; exit 1; }
-          grep -Fq 'spell.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs' "$SPELLS" || { echo "::error::Reimpressões idênticas ainda são duplicadas na separação EEPC/XGE"; exit 1; }
+          grep -Fq 'it.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs' "$SPELLS" || { echo "::error::Reimpressões idênticas ainda são duplicadas na separação EEPC/XGE"; exit 1; }
           grep -Fq "Elemental Evil Player's Companion (EEPC); Xanathar's Guide to Everything (XGE)" "$SPELLS" || { echo "::error::Atribuição das duas fontes no registro mesclado ausente"; exit 1; }
           grep -Fq '"supp-xge-controlflames",' "$SPELLS" || { echo "::error::Registro XGE de Controlar Chamas ausente"; exit 1; }
           for missing_spell in 'Witch Bolt' 'Crown of Madness' 'Talho Mental'; do
