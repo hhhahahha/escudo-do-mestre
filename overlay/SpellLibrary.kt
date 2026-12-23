@@ -232,6 +232,14 @@ private val spellIdentityAliases = mapOf(
     "aparencia" to "seeming",
     "raioguiador" to "guidingbolt",
     "raioguia" to "guidingbolt",
+    "raiodebruxa" to "witchbolt",
+    "raiodabruxa" to "witchbolt",
+    "raiobruxa" to "witchbolt",
+    "coroadaloucura" to "crownofmadness",
+    "coroaloucura" to "crownofmadness",
+    "talhomental" to "mindsliver",
+    "farpasmentais" to "mindsliver",
+    "lasquemental" to "mindsliver",
     "raioardente" to "scorchingray",
     "raioescaldante" to "scorchingray",
     "despedacar" to "shatter",
@@ -543,9 +551,14 @@ private val independentSpellVariantIds = setOf(
     "supp-scc-witherandbloom", "supp-au-witherandbloom"
 )
 
-// Control Flames has identical rules in EEPC and XGE. Keep both source attributions
-// in the merged entry instead of showing the same spell twice in the library/picker.
-private val identicalEepcXgeReprintSlugs = setOf("controlflames")
+// These EEPC/XGE reprints have identical mechanics. Keep both source attributions
+// on one card instead of showing the same spell twice in the library/picker.
+private val identicalEepcXgeReprintSlugs = setOf(
+    "controlflames",
+    "dustdevil",
+    "skywrite",
+    "snillocssnowballswarm"
+)
 
 private fun spellDeduplicationKey(spell: LibrarySpell): String {
     val origin = if (spell.custom) "custom:" else "official:"
@@ -1122,6 +1135,11 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-tce-intellectfortress" to ("Intellect Fortress" to "Fortaleza Intelectual"),
     "supp-tce-lightninglure" to ("Lightning Lure" to "Isca Relampejante"),
     "supp-tce-mindsliver" to ("Mind Sliver" to "Farpas Mentais"),
+    "55-farpas-mentais" to ("Mind Sliver" to "Talho Mental"),
+    "5e-raio-de-bruxa" to ("Witch Bolt" to "Raio de Bruxa"),
+    "55-raio-de-bruxa" to ("Witch Bolt" to "Raio de Bruxa"),
+    "5e-coroa-da-loucura" to ("Crown of Madness" to "Coroa da Loucura"),
+    "55-coroa-da-loucura" to ("Crown of Madness" to "Coroa da Loucura"),
     "supp-tce-spiritshroud" to ("Spirit Shroud" to "Sudário Espiritual"),
     "supp-tce-summonaberration" to ("Summon Aberration" to "Invocar Aberração"),
     "supp-tce-summonbeast" to ("Summon Beast" to "Invocar Fera"),
@@ -4876,11 +4894,20 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
     val xgeEntries = eepcAndXgeReprintedSpellIds.mapNotNull(indexed::get)
     val normalizedXge = map { spell ->
         if (spell.id in eepcAndXgeReprintedSpellIds) {
-            spell.copy(source = "Xanathar's Guide to Everything (XGE)")
+            val slug = spell.id.removePrefix("supp-xge-")
+            val source = if (slug in identicalEepcXgeReprintSlugs) {
+                "Elemental Evil Player's Companion (EEPC); Xanathar's Guide to Everything (XGE)"
+            } else {
+                "Xanathar's Guide to Everything (XGE)"
+            }
+            spell.copy(source = source)
         } else spell
     }
     val eepcEntries = xgeEntries
-        .filterNot { it.id == "supp-xge-abidalzimshorridwilting" }
+        .filterNot {
+            it.id == "supp-xge-abidalzimshorridwilting" ||
+                it.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs
+        }
         .map { spell ->
             // Use errata oficial do EEPC: a ficha ativa reflete o texto corrigido, não a primeira impressão de 2015.
             // As divergências da primeira impressão ficam registradas em SPELL_AUDIT.md.
@@ -4901,6 +4928,42 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
 
 private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = when (edition) {
     "5e" -> listOf(
+        LibrarySpell(
+            id = "5e-raio-de-bruxa",
+            name = "Raio de Bruxa",
+            level = 1,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (um galho de uma árvore atingida por um raio)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Feiticeiro, Bruxo, Mago",
+            description = "Um feixe de energia azul crepitante atinge uma criatura e forma um arco de eletricidade contínuo entre você e o alvo.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d12 de dano elétrico no acerto; 1d12 automático em turnos posteriores",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura no alcance. Em um acerto, o alvo sofre 1d12 de dano elétrico. Em cada um dos seus turnos posteriores, enquanto mantiver a Concentração, você pode usar sua ação para causar 1d12 de dano elétrico ao alvo automaticamente. A magia termina se você usar sua ação para qualquer outra coisa, se o alvo sair do alcance ou se tiver cobertura total.",
+            higherLevels = "O dano inicial aumenta em 1d12 por nível do espaço acima do 1º.",
+            englishName = "Witch Bolt"
+        ),
+        LibrarySpell(
+            id = "5e-coroa-da-loucura",
+            name = "Coroa da Loucura",
+            level = 2,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bardo, Bruxo, Feiticeiro, Mago",
+            description = "Uma coroa retorcida de ferro denteado surge na cabeça de um humanoide enfeitiçado, enquanto a loucura brilha em seus olhos.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Um humanoide que você possa ver no alcance",
+            savingThrow = "Sabedoria; em falha, o alvo fica Enfeitiçado.",
+            mechanics = "Escolha um humanoide que você possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você e uma coroa retorcida de ferro denteado surge em sua cabeça. Antes de se mover em cada um de seus turnos, o alvo deve usar sua ação para realizar um ataque corpo a corpo contra uma criatura diferente dele, escolhida mentalmente por você. Se não houver criatura ao alcance ou você não escolher uma, ele age normalmente. Em seus turnos posteriores, você deve usar sua ação para manter o controle; caso contrário, a magia termina. O alvo repete o teste de resistência de Sabedoria ao final de cada turno, encerrando a magia em caso de sucesso.",
+            englishName = "Crown of Madness"
+        ),
         LibrarySpell(
             id = "5e-levitacao",
             name = "Levitação",
@@ -4953,6 +5016,42 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
         )
     )
     "5.5e" -> listOf(
+        LibrarySpell(
+            id = "55-raio-de-bruxa",
+            name = "Raio de Bruxa",
+            level = 1,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S, M (um pequeno galho atingido por um raio)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Feiticeiro, Bruxo, Mago",
+            description = "Um feixe de energia crepitante forma um arco elétrico contínuo entre você e uma criatura no alcance.",
+            source = "Player's Handbook (2024), p. 343",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "2d12 de dano elétrico no acerto; 1d12 automático em turnos posteriores",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura no alcance. Em um acerto, o alvo sofre 2d12 de dano elétrico. Em cada um dos seus turnos posteriores, você pode usar uma ação bônus para causar 1d12 de dano elétrico ao alvo automaticamente, mesmo que o ataque inicial tenha errado. A magia termina se o alvo sair do alcance ou tiver cobertura total.",
+            higherLevels = "O dano inicial aumenta em 1d12 por nível do espaço acima do 1º.",
+            englishName = "Witch Bolt"
+        ),
+        LibrarySpell(
+            id = "55-coroa-da-loucura",
+            name = "Coroa da Loucura",
+            level = 2,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bardo, Feiticeiro, Bruxo, Mago",
+            description = "Uma coroa espectral surge sobre uma criatura Enfeitiçada, que é compelida a atacar uma criatura escolhida por você.",
+            source = "Player's Handbook (2024), p. 259",
+            areaOfEffect = "Uma criatura que você possa ver no alcance",
+            savingThrow = "Sabedoria; sucesso: a criatura não é afetada se não for Humanoide.",
+            mechanics = "Escolha uma criatura que você possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; se falhar, fica Enfeitiçado pela duração. Uma criatura não Humanoide tem sucesso automaticamente. Uma coroa espectral aparece em sua cabeça, e antes de se mover em cada um de seus turnos ela deve usar sua ação para realizar um ataque corpo a corpo contra uma criatura diferente dela, escolhida mentalmente por você. Ela age normalmente se você não escolher uma criatura ou se nenhuma estiver ao alcance. O alvo repete o teste de resistência no final de cada turno, encerrando a magia em caso de sucesso. Em seus turnos posteriores, você deve usar a ação Magia para manter o controle; caso contrário, a magia termina.",
+            englishName = "Crown of Madness"
+        ),
         LibrarySpell(
             id = "55-jallarzis-storm-of-radiance",
             name = "Tempestade Radiante de Jallarzi",
