@@ -227,7 +227,7 @@ jobs:
             grep -Fq "$spell_entry" "$SPELLS" || { echo "::error::Fome de Hadar não foi incluída nas duas edições: $spell_entry"; exit 1; }
           done
           echo "Checkpoint: v2.49 recognizes Encontrar Familiar and includes Fome de Hadar in both editions."
-          for spell_alias in '"chicotedeespinhos" to "thornwhip"' '"rajadamistica" to "eldritchblast"' '"raiomistico" to "eldritchblast"' '"globosdeluz" to "dancinglights"' '"luzesdancantes" to "dancinglights"' '"produzirchamas" to "produceflame"' '"criarchamas" to "produceflame"' '"consertar" to "mending"' '"reparar" to "mending"' '"ataquecerteiro" to "truestrike"' '"golpecerteiro" to "truestrike"' '"jatovenenoso" to "poisonspray"' '"rajadadeveneno" to "poisonspray"' '"artedruidica" to "druidcraft"' '"druidismo" to "druidcraft"'; do
+          for spell_alias in '"chicotedeespinhos" to "thornwhip"' '"rajadamistica" to "eldritchblast"' '"raiomistico" to "eldritchblast"' '"globosdeluz" to "dancinglights"' '"luzesdancantes" to "dancinglights"' '"produzirchamas" to "produceflame"' '"criarchamas" to "produceflame"' '"consertar" to "mending"' '"reparar" to "mending"' '"ataquecerteiro" to "truestrike"' '"golpecerteiro" to "truestrike"' '"jatovenenoso" to "poisonspray"' '"rajadadeveneno" to "poisonspray"' '"artedruidica" to "druidcraft"' '"druidismo" to "druidcraft"' '"vinculotelepatico" to "telepathicbond"' '"vinculotelepaticoderary" to "telepathicbond"'; do
             grep -Fq "$spell_alias" "$SPELLS" || { echo "::error::Alias de truque v2.50 ausente: $spell_alias"; exit 1; }
           done
           for spell_entry in '5e-chicote-de-espinhos' '55-chicote-de-espinhos' 'Thorn Whip'; do
