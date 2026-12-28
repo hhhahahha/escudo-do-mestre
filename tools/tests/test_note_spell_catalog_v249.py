@@ -41,12 +41,14 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
             'range = "45 m"',
             'duration = "Concentração, até 1 minuto"',
             'classes = "Bruxo"',
-            'areaOfEffect = "Esfera de 6 m de raio"',
             'englishName = "Hunger of Hadar"',
         ):
             with self.subTest(token=token):
                 self.assertIn(token, core_five_e)
                 self.assertIn(token, core_five_five)
+
+        self.assertIn('areaOfEffect = "Esfera de 6 m de raio"', core_five_e)
+        self.assertIn('areaOfEffect = "Esfera de Escuridão de 6 m de raio"', core_five_five)
 
     def test_edition_specific_upcasting_is_preserved(self):
         self.assertIn(
