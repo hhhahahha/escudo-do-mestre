@@ -60,7 +60,7 @@ class NoteSpellAliasesV248Tests(unittest.TestCase):
             '"praga" to "blight"',
             '"raiodaenfermidade" to "rayofsickness"',
             '"enervacao" to "enervation"',
-            "Aliases de magia ausentes do catálogo",
+            "Aliases de magias ausentes do catálogo",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.patch)
