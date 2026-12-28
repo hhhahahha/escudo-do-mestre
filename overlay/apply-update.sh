@@ -618,3 +618,9 @@ python3 "$OVERLAY_DIR/fix-note-spell-aliases-v248.py" "$SPELLS" "$GRADLE"
 if ! grep -Fq "EDM2.0 v2.48" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.48.txt" >> "$NOTES"
 fi
+
+# v2.49: add the missing spell to both editions and recognize the Portuguese familiar names.
+python3 "$OVERLAY_DIR/fix-note-spell-catalog-v249.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.49" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.49.txt" >> "$NOTES"
+fi
