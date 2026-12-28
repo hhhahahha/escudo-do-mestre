@@ -22,6 +22,8 @@ REQUIRED_ALIASES = (
     '"rajadadeveneno" to "poisonspray"',
     '"artedruidica" to "druidcraft"',
     '"druidismo" to "druidcraft"',
+    '"vinculotelepatico" to "telepathicbond"',
+    '"vinculotelepaticoderary" to "telepathicbond"',
 )
 
 REQUIRED_CANONICAL = (
