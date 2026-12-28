@@ -60,10 +60,10 @@ class FirestoreSyncMemoryV244Tests(unittest.TestCase):
             "disable-firestore-auto-sync-v246.py.zlib.b64",
             "NoteStorage.writeNotes(",
             "FirebaseAuth.getInstance(activeFirebaseApp)",
-            "versionCode = 152",
-            'versionName = "2.49"',
-            "EDM2.0-APK-v2.49",
-            "EDM2.0-PROJETO-FONTE-v2.49",
+            "versionCode = 153",
+            'versionName = "2.50"',
+            "EDM2.0-APK-v2.50",
+            "EDM2.0-PROJETO-FONTE-v2.50",
             "firebase-firestore",
         ):
             self.assertIn(token, workflow)
