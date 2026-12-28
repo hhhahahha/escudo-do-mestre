@@ -1,0 +1,8 @@
+EDM2.0 v2.50 — reconhecimento e catálogo de truques
+
+- Adiciona Chicote de Espinhos ao catálogo 5e (Player's Handbook 2014) e 5.5e (Player's Handbook 2024), com fichas separadas por edição.
+- Mantém alcance de 9 m, ataque mágico corpo a corpo, dano perfurante e puxão de até 3 m contra criaturas Grandes ou menores.
+- Reconhece nomes alternativos usados entre edições: Rajada Mística/Raio Místico, Ataque Certeiro/Golpe Certeiro, Globos de Luz/Luzes Dançantes, Consertar/Reparar e outros.
+- A busca e o reconhecimento das notas passam a tratar esses nomes como a mesma magia, sem reescrever o texto original das notas.
+- Não combina fichas de edições diferentes nem altera progressões, componentes ou efeitos de outras magias.
+- versionCode 153 / versionName 2.50.
