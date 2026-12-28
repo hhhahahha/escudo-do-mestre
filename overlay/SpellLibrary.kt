@@ -1320,7 +1320,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-raio-escaldante" to ("Scorching Ray" to "Raio Ardente"),
     "55-santuario-privado" to ("Mordenkainen's Private Sanctum" to "Santuário Particular"),
     "55-bau-secreto" to ("Secret Chest" to "Baú Secreto"),
-    "55-druidismo" to ("Druidcraft" to "Arte Druídica"),
+    "55-druidismo" to ("Druidcraft" to "Druidismo"),
     "55-prece-cura" to ("Prayer of Healing" to "Oração de Cura"),
     "55-vinculo-protetor" to ("Warding Bond" to "Vínculo de Proteção"),
     "55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos"),
