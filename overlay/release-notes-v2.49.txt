@@ -1,0 +1,8 @@
+EDM2.0 v2.49 — correção do reconhecimento e catálogo de magias
+
+- Adiciona Fome de Hadar ao catálogo de 5e (Player's Handbook 2014), com a progressão de dano da edição.
+- Adiciona Fome de Hadar ao catálogo de 5.5e (Player's Handbook 2024), preservando a progressão própria da edição.
+- Reconhece Encontrar Familiar e Convocar Familiar como nomes da mesma magia nas notas e na busca da biblioteca.
+- Mantém Find Familiar como identidade em inglês para evitar registros duplicados.
+- O texto das notas existentes não é reescrito; apenas o reconhecimento das magias muda.
+- versionCode 152 / versionName 2.49.
