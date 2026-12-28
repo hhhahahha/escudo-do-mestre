@@ -167,6 +167,9 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-spell-catalog-v249.py" || { echo "::error::Patch de catálogo de magias v2.49 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.49.txt" || { echo "::error::Nota v2.49 ausente"; exit 1; }
           grep -Fq 'fix-note-spell-catalog-v249.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de catálogo v2.49 não integrado"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-spell-aliases-v250.py" || { echo "::error::Patch de aliases de truques v2.50 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.50.txt" || { echo "::error::Nota v2.50 ausente"; exit 1; }
+          grep -Fq 'fix-note-spell-aliases-v250.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de aliases v2.50 não integrado"; exit 1; }
           for required in 'fix-firestore-write-memory-v244.py.zlib.b64' 'fix-firestore-sync-coalescing-v245.py' 'disable-firestore-auto-sync-v246.py.zlib.b64'; do
             grep -Fq "$required" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Etapa histórica/local-only ausente: $required"; exit 1; }
           done
@@ -224,6 +227,13 @@ jobs:
             grep -Fq "$spell_entry" "$SPELLS" || { echo "::error::Fome de Hadar não foi incluída nas duas edições: $spell_entry"; exit 1; }
           done
           echo "Checkpoint: v2.49 recognizes Encontrar Familiar and includes Fome de Hadar in both editions."
+          for spell_alias in '"chicotedeespinhos" to "thornwhip"' '"rajadamistica" to "eldritchblast"' '"raiomistico" to "eldritchblast"' '"globosdeluz" to "dancinglights"' '"luzesdancantes" to "dancinglights"' '"produzirchamas" to "produceflame"' '"criarchamas" to "produceflame"' '"consertar" to "mending"' '"reparar" to "mending"' '"ataquecerteiro" to "truestrike"' '"golpecerteiro" to "truestrike"' '"jatovenenoso" to "poisonspray"' '"rajadadeveneno" to "poisonspray"' '"artedruidica" to "druidcraft"' '"druidismo" to "druidcraft"'; do
+            grep -Fq "$spell_alias" "$SPELLS" || { echo "::error::Alias de truque v2.50 ausente: $spell_alias"; exit 1; }
+          done
+          for spell_entry in '5e-chicote-de-espinhos' '55-chicote-de-espinhos' 'Thorn Whip'; do
+            grep -Fq "$spell_entry" "$SPELLS" || { echo "::error::Chicote de Espinhos ausente em uma edição: $spell_entry"; exit 1; }
+          done
+          echo "Checkpoint: v2.50 adds Thorn Whip to 5e/5.5e and validates cross-edition cantrip aliases."
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -2191,11 +2201,11 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 152' "$GRADLE" || {
+          grep -Fq 'versionCode = 153' "$GRADLE" || {
             echo "::error::versionCode 151 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.49"' "$GRADLE" || {
+          grep -Fq 'versionName = "2.50"' "$GRADLE" || {
             echo "::error::versionName 2.48 nao encontrado."
             exit 1
           }
@@ -2421,18 +2431,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.49.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.50.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.49
+          name: EDM2.0-APK-v2.50
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.49
-          path: EDM2.0-PROJETO-FONTE-v2.49.zip
+          name: EDM2.0-PROJETO-FONTE-v2.50
+          path: EDM2.0-PROJETO-FONTE-v2.50.zip
           if-no-files-found: error
