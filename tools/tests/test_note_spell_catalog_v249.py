@@ -73,7 +73,7 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
             with self.subTest(token=token):
                 self.assertIn(token, self.patch)
 
-    def test_overlay_and_release_notes_include_v249_after_v248(self):
+    def test_v249_and_v250_overlay_order_and_current_release(self):
         self.assertIn('fix-note-spell-aliases-v248.py" "$SPELLS" "$GRADLE"', self.apply)
         self.assertIn('fix-note-spell-catalog-v249.py" "$SPELLS" "$GRADLE"', self.apply)
         self.assertLess(
@@ -83,10 +83,11 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
         self.assertIn("EDM2.0 v2.49", self.notes)
         self.assertIn("não é reescrito", self.notes)
         self.assertIn("fix-note-spell-catalog-v249.py", self.workflow)
-        self.assertIn("versionCode = 152", self.workflow)
-        self.assertIn('versionName = "2.49"', self.workflow)
-        self.assertIn("EDM2.0-APK-v2.49", self.workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.49", self.workflow)
+        self.assertIn("fix-note-spell-aliases-v250.py", self.workflow)
+        self.assertIn("versionCode = 153", self.workflow)
+        self.assertIn('versionName = "2.50"', self.workflow)
+        self.assertIn("EDM2.0-APK-v2.50", self.workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.50", self.workflow)
 
 
 if __name__ == "__main__":
