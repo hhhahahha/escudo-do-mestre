@@ -84,10 +84,11 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
         self.assertIn("não é reescrito", self.notes)
         self.assertIn("fix-note-spell-catalog-v249.py", self.workflow)
         self.assertIn("fix-note-spell-aliases-v250.py", self.workflow)
-        self.assertIn("versionCode = 153", self.workflow)
-        self.assertIn('versionName = "2.50"', self.workflow)
-        self.assertIn("EDM2.0-APK-v2.50", self.workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.50", self.workflow)
+        self.assertIn("fix-note-spell-coleric-smite-v251.py", self.workflow)
+        self.assertIn("versionCode = 154", self.workflow)
+        self.assertIn('versionName = "2.51"', self.workflow)
+        self.assertIn("EDM2.0-APK-v2.51", self.workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.51", self.workflow)
 
 
 if __name__ == "__main__":
