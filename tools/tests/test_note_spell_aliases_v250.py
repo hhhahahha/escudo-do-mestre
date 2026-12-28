@@ -91,6 +91,7 @@ class NoteSpellAliasesV250Tests(unittest.TestCase):
             '"5e-ataque-certeiro" to ("True Strike" to "Ataque Certeiro")',
             '"5e-consertar" to ("Mending" to "Consertar")',
             '"55-consertar" to ("Mending" to "Reparar")',
+            '"55-druidismo" to ("Druidcraft" to "Druidismo")',
         ):
             with self.subTest(token=token):
                 self.assertIn(token, canonical)
