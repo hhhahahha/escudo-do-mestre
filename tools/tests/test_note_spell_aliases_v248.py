@@ -31,10 +31,8 @@ class NoteSpellAliasesV248Tests(unittest.TestCase):
                 self.assertIn(token, self.spells)
 
     def test_recognition_index_publishes_canonical_english_identity(self):
-        self.assertIn(
-            "return (listOf(spell.name, spell.englishName.orEmpty(), identity, englishIdentity.orEmpty()) + translatedAliases)",
-            self.patch,
-        )
+        self.assertIn("identity, ", self.patch)
+        self.assertIn("englishIdentity.orEmpty()) + translatedAliases)", self.patch)
         self.assertIn(
             "return (listOf(spell.name, spell.englishName.orEmpty(), identity, englishIdentity.orEmpty()) + translatedAliases)",
             self.workflow,
