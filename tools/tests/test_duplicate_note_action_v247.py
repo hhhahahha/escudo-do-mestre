@@ -82,10 +82,10 @@ class DuplicateNoteV247Tests(unittest.TestCase):
             "private fun Note.createDuplicateSnapshot(",
             "fun duplicateNote(source: Note, openCopy: Boolean = false)",
             "Duplicar nota",
-            "versionCode = 153",
-            'versionName = "2.50"',
-            "EDM2.0-APK-v2.50",
-            "EDM2.0-PROJETO-FONTE-v2.50",
+            "versionCode = 154",
+            'versionName = "2.51"',
+            "EDM2.0-APK-v2.51",
+            "EDM2.0-PROJETO-FONTE-v2.51",
         ):
             with self.subTest(marker=marker):
                 self.assertIn(marker, self.workflow)
