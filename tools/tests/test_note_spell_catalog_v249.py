@@ -23,8 +23,8 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
     def test_both_familiar_names_resolve_to_the_same_canonical_identity(self):
         self.assertIn('"encontrarfamiliar" to "findfamiliar"', self.spells)
         self.assertIn('"convocarfamiliar" to "findfamiliar"', self.spells)
-        self.assertIn('"5e-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")', self.spells)
-        self.assertIn('"55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar")', self.spells)
+        self.assertIn('"5e-encontrar-familiar" to ("Find Familiar" to "Encontrar Familiar")', self.spells)
+        self.assertIn('"55-encontrar-familiar" to ("Find Familiar" to "Encontrar Familiar")', self.spells)
 
     def test_hunger_of_hadar_exists_in_both_editions(self):
         start = self.spells.index("private fun auditedCoreSpellAdditions(")
