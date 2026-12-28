@@ -98,12 +98,13 @@ class LocalOnlyV246Tests(unittest.TestCase):
             "NoteStorage.writeNotes(",
             "ActivityResultContracts.CreateDocument",
             "if grep -Fq 'com.google.firebase:firebase-firestore' \"$GRADLE\"",
-            "versionCode = 150",
-            'versionName = "2.47"',
-            "EDM2.0-APK-v2.47",
-            "EDM2.0-PROJETO-FONTE-v2.47",
-            "path: EDM2.0-PROJETO-FONTE-v2.47.zip",
+            "versionCode = 151",
+            'versionName = "2.48"',
+            "EDM2.0-APK-v2.48",
+            "EDM2.0-PROJETO-FONTE-v2.48",
+            "path: EDM2.0-PROJETO-FONTE-v2.48.zip",
             "duplicate-note-action-v247.py",
+            "fix-note-spell-aliases-v248.py",
             "private fun Note.createDuplicateSnapshot(",
         ):
             self.assertIn(token, workflow)
