@@ -631,3 +631,10 @@ if ! grep -Fq "EDM2.0 v2.50" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.50.txt" >> "$NOTES"
 fi
 
+# v2.51: add the 2024 Wrathful Smite version and recognize Golpe Colérico in both editions.
+python3 "$OVERLAY_DIR/fix-note-spell-coleric-smite-v251.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.51" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.51.txt" >> "$NOTES"
+fi
+
+
