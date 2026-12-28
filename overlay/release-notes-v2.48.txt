@@ -1,0 +1,9 @@
+EDM2.0 v2.48 — reconhecimento de traduções alternativas nas notas
+
+- Reconhece "Raio da Enfermidade" como Raio Nauseante (Ray of Sickness).
+- Reconhece "Praga" como Malogro (Blight).
+- Reconhece "Enervação" como Drenar Vitalidade (Enervation).
+- O texto original da nota não é alterado. Apenas o reconhecimento exato da magia muda, removendo a marcação amarela de sugestão.
+- O índice de reconhecimento passa a incluir também a identidade canônica em inglês de cada magia, evitando que traduções alternativas fiquem sem correspondência quando o registro não armazena um campo de nome original.
+- Mantém as diferenças de edição/fonte existentes; não altera círculo, regras, componentes ou conteúdo das fichas.
+- versionCode 151 / versionName 2.48.
