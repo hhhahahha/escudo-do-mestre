@@ -66,7 +66,7 @@ class NoteSpellAliasesV248Tests(unittest.TestCase):
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.patch)
-        self.assertIn("new canonical spell identities", self.patch.lower())
+        self.assertIn("englishIdentity.orEmpty()", self.patch)
 
     def test_release_notes_preserve_note_text_and_spell_rules(self):
         self.assertIn("EDM2.0 v2.48", self.notes)
