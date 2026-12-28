@@ -525,7 +525,10 @@ private val spellIdentityAliases = mapOf(
     "tempestadedefogomagico" to "spellfirestorm",
     "viboradesylune" to "sylunesviper",
     "afastamento" to "wardaway",
-    "servohomunculo" to "homunculusservant"
+    "servohomunculo" to "homunculusservant",
+    "encontrarfamiliar" to "findfamiliar",
+    "convocarfamiliar" to "findfamiliar",
+    "fomedahadar" to "hungerofhadar"
 )
 
 private fun spellIdentityKey(spell: LibrarySpell): String {
@@ -1011,6 +1014,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
     "55-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
     "55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary"),
+    "5e-fome-de-hadar" to ("Hunger of Hadar" to "Fome de Hadar"),
+    "55-fome-de-hadar" to ("Hunger of Hadar" to "Fome de Hadar"),
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
     "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
@@ -4932,6 +4937,25 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
 private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = when (edition) {
     "5e" -> listOf(
         LibrarySpell(
+            id = "5e-fome-de-hadar",
+            name = "Fome de Hadar",
+            level = 3,
+            school = "Conjuração",
+            castingTime = "1 ação",
+            range = "45 m",
+            components = "V, S, M (um tentáculo de polvo em conserva)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bruxo",
+            description = "Você abre uma passagem para a escuridão entre as estrelas, criando uma esfera de trevas e frio sobrenatural tomada por horrores desconhecidos.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Esfera de 6 m de raio",
+            damageOrHealing = "2d6 de dano frio ao iniciar o turno; 2d6 de dano ácido ao terminar o turno após falha no teste de Destreza.",
+            savingThrow = "Destreza; falha: 2d6 de dano ácido.",
+            mechanics = "A esfera é terreno difícil, produz sussurros e ruídos estranhos audíveis a até 9 m, e não pode ser iluminada por nenhuma luz. Criaturas totalmente dentro dela ficam Cegas. Uma criatura que comece o turno na área sofre 2d6 de dano frio. Uma criatura que termine o turno na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano ácido.",
+            higherLevels = "Ambos os tipos de dano aumentam em 1d6 por nível do espaço acima do 3º.",
+            englishName = "Hunger of Hadar"
+        ),
+        LibrarySpell(
             id = "5e-raio-de-bruxa",
             name = "Raio de Bruxa",
             level = 1,
@@ -5019,6 +5043,25 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
         )
     )
     "5.5e" -> listOf(
+        LibrarySpell(
+            id = "55-fome-de-hadar",
+            name = "Fome de Hadar",
+            level = 3,
+            school = "Conjuração",
+            castingTime = "1 ação",
+            range = "45 m",
+            components = "V, S, M (um tentáculo em conserva)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bruxo",
+            description = "Você abre uma passagem para o Reino Distante. Uma esfera de escuridão sobrenatural surge no ponto escolhido e permanece enquanto você mantiver a concentração.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Esfera de Escuridão de 6 m de raio",
+            damageOrHealing = "2d6 de dano frio ao iniciar o turno; 2d6 de dano ácido ao terminar o turno após falha no teste de Destreza.",
+            savingThrow = "Destreza; falha: 2d6 de dano ácido.",
+            mechanics = "A esfera é terreno difícil, produz sussurros e ruídos estranhos audíveis a até 9 m, e não pode ser iluminada por nenhuma luz, mágica ou não. Criaturas totalmente dentro dela ficam Cegas. Uma criatura que comece o turno na área sofre 2d6 de dano frio. Uma criatura que termine o turno na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano ácido.",
+            higherLevels = "À sua escolha, o dano frio ou o dano ácido aumenta em 1d6 por nível do espaço acima do 3º.",
+            englishName = "Hunger of Hadar"
+        ),
         LibrarySpell(
             id = "55-raio-de-bruxa",
             name = "Raio de Bruxa",
