@@ -1,0 +1,9 @@
+EDM2.0 v2.51 — correção de Golpe Colérico
+
+- Adiciona Wrathful Smite ao catálogo 5.5e (Player's Handbook 2024), mantendo a ficha 5e (2014) separada.
+- Reconhece “Golpe Colérico” e “Destruição Colérica” como nomes da mesma magia nas duas edições.
+- Preserva as regras de 2014: evocação, concentração, dano psíquico e teste de Sabedoria.
+- Inclui as regras de 2024: necromancia, ação bônus após acertar, dano necrótico e repetição do teste de Sabedoria ao final dos turnos do alvo; sem concentração.
+- Verifica também as demais magias da lista de Paladino mostrada na nota, incluindo Golpe Trovejante.
+- Não reescreve o texto das notas existentes.
+- versionCode 154 / versionName 2.51.
