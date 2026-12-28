@@ -4,6 +4,8 @@ from collections import Counter
 from pathlib import Path
 import re
 import unittest
+import importlib.util
+import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
 SPELLS = ROOT / "overlay" / "SpellLibrary.kt"
@@ -125,6 +127,34 @@ class NoteSpellAliasesV250Tests(unittest.TestCase):
         keys = re.findall(r'^\s*"([^"]+)"\s+to\s+"[^"]+"', self.alias_block, re.MULTILINE)
         duplicates = sorted(key for key, count in Counter(keys).items() if count > 1)
         self.assertEqual(duplicates, [])
+
+
+    def test_identical_legacy_alias_duplicates_are_removed_but_conflicts_fail(self):
+        spec = importlib.util.spec_from_file_location("spell_alias_v250", PATCH)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        with tempfile.TemporaryDirectory() as tmp:
+            catalog = Path(tmp) / "SpellLibrary.kt"
+            catalog.write_text(
+                'private val spellIdentityAliases = mapOf(\n'
+                '    "teletransporte" to "teleport",\n'
+                '    "teletransporte" to "teleport",\n'
+                ')\n\nprivate fun spellIdentityKey(spell: LibrarySpell): String = ""\n',
+                encoding="utf-8",
+            )
+            module.deduplicate_alias_map(catalog)
+            cleaned = catalog.read_text(encoding="utf-8")
+            self.assertEqual(cleaned.count('"teletransporte" to "teleport"'), 1)
+
+            catalog.write_text(
+                'private val spellIdentityAliases = mapOf(\n'
+                '    "teletransporte" to "teleport",\n'
+                '    "teletransporte" to "teleportationcircle",\n'
+                ')\n\nprivate fun spellIdentityKey(spell: LibrarySpell): String = ""\n',
+                encoding="utf-8",
+            )
+            with self.assertRaises(SystemExit):
+                module.deduplicate_alias_map(catalog)
 
 
 if __name__ == "__main__":
