@@ -46,9 +46,9 @@ class NoteImageMemoryV242Tests(unittest.TestCase):
             "releaseCoverImageView(imageView)",
             "cover_image_layout_listener",
             "cover_image_pending_layout",
-            "versionCode = 152",
-            'versionName = "2.49"',
-            "EDM2.0-APK-v2.49",
+            "versionCode = 153",
+            'versionName = "2.50"',
+            "EDM2.0-APK-v2.50",
         ):
             self.assertIn(token, workflow)
 
