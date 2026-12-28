@@ -612,3 +612,9 @@ python3 "$OVERLAY_DIR/duplicate-note-action-v247.py" "$MAIN" "$GRADLE"
 if ! grep -Fq "EDM2.0 v2.47" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.47.txt" >> "$NOTES"
 fi
+
+# v2.48: recognize the original/alternate Portuguese names used in spell lists.
+python3 "$OVERLAY_DIR/fix-note-spell-aliases-v248.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.48" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.48.txt" >> "$NOTES"
+fi
