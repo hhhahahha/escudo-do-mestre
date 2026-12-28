@@ -111,14 +111,19 @@ class NoteSpellAliasesV250Tests(unittest.TestCase):
             self.apply.index("fix-note-spell-catalog-v249.py"),
             self.apply.index("fix-note-spell-aliases-v250.py"),
         )
+        self.assertIn('fix-note-spell-coleric-smite-v251.py" "$SPELLS" "$GRADLE"', self.apply)
+        self.assertLess(
+            self.apply.index("fix-note-spell-aliases-v250.py"),
+            self.apply.index("fix-note-spell-coleric-smite-v251.py"),
+        )
         self.assertIn("EDM2.0 v2.50", self.notes)
         self.assertIn("sem reescrever o texto original", self.notes.lower())
         for token in (
             "fix-note-spell-aliases-v250.py",
-            "versionCode = 153",
-            'versionName = "2.50"',
-            "EDM2.0-APK-v2.50",
-            "EDM2.0-PROJETO-FONTE-v2.50",
+            "versionCode = 154",
+            'versionName = "2.51"',
+            "EDM2.0-APK-v2.51",
+            "EDM2.0-PROJETO-FONTE-v2.51",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.workflow)
