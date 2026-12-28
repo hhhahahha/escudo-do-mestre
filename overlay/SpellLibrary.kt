@@ -117,6 +117,8 @@ private val spellIdentityAliases = mapOf(
     "auradavida" to "auraoflife",
     "lendasehistorias" to "legendlore",
     "vinculotelepatica" to "telepathicbond",
+    "vinculotelepatico" to "telepathicbond",
+   "vinculotelepat icoderary" to "telepathicbond",
     "ligacaotelepatica" to "telepathicbond",
     "esferaresiliente" to "otilukesresilientsphere",
     "esferaresilientedeotiluke" to "otilukesresilientsphere",
