@@ -528,7 +528,22 @@ private val spellIdentityAliases = mapOf(
     "servohomunculo" to "homunculusservant",
     "encontrarfamiliar" to "findfamiliar",
     "convocarfamiliar" to "findfamiliar",
-    "fomedahadar" to "hungerofhadar"
+    "fomedahadar" to "hungerofhadar",
+    "chicotedeespinhos" to "thornwhip",
+    "rajadamistica" to "eldritchblast",
+    "raiomistico" to "eldritchblast",
+    "globosdeluz" to "dancinglights",
+    "luzesdancantes" to "dancinglights",
+    "produzirchamas" to "produceflame",
+    "criarchamas" to "produceflame",
+    "consertar" to "mending",
+    "reparar" to "mending",
+    "ataquecerteiro" to "truestrike",
+    "golpecerteiro" to "truestrike",
+    "jatovenenoso" to "poisonspray",
+    "rajadadeveneno" to "poisonspray",
+    "artedruidica" to "druidcraft",
+    "druidismo" to "druidcraft"
 )
 
 private fun spellIdentityKey(spell: LibrarySpell): String {
@@ -1628,6 +1643,20 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-forca-fantasmagorica" to ("Phantasmal Force" to "Força Fantasmagórica"),
     "5e-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
     "55-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
+    "5e-chicote-de-espinhos" to ("Thorn Whip" to "Chicote de Espinhos"),
+    "55-chicote-de-espinhos" to ("Thorn Whip" to "Chicote de Espinhos"),
+    "5e-rajada-mistica" to ("Eldritch Blast" to "Rajada Mística"),
+    "55-rajada-mistica" to ("Eldritch Blast" to "Raio Místico"),
+    "55-luzes-dancantes" to ("Dancing Lights" to "Luzes Dançantes"),
+    "5e-produzir-chamas" to ("Produce Flame" to "Criar Chamas"),
+    "55-produzir-chamas" to ("Produce Flame" to "Criar Chamas"),
+    "5e-consertar" to ("Mending" to "Consertar"),
+    "55-consertar" to ("Mending" to "Reparar"),
+    "5e-ataque-certeiro" to ("True Strike" to "Ataque Certeiro"),
+    "5e-jato-venenoso" to ("Poison Spray" to "Rajada de Veneno"),
+    "55-jato-venenoso" to ("Poison Spray" to "Rajada de Veneno"),
+    "55-prestidigitacao" to ("Prestidigitation" to "Prestidigitação Arcana"),
+    "55-bordao-magico" to ("Shillelagh" to "Bordão Místico"),
 )
 
 private val explicitRitualSpellIds = setOf(
@@ -4956,6 +4985,25 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             englishName = "Hunger of Hadar"
         ),
         LibrarySpell(
+            id = "5e-chicote-de-espinhos",
+            name = "Chicote de Espinhos",
+            level = 0,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (caule de uma planta com espinhos)",
+            duration = "Instantânea",
+            classes = "Druida, Artífice",
+            description = "Você cria um chicote semelhante a uma vinha, coberto de espinhos, e o lança contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2014); Tasha's Cauldron of Everything",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d6 de dano perfurante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17.",
+            attack = "Ataque mágico corpo a corpo",
+            mechanics = "Faça um ataque mágico corpo a corpo contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 1d6 de dano perfurante. Se for Grande ou menor, você o puxa até 3 m em sua direção.",
+            higherLevels = "O dano aumenta em 1d6 ao atingir os níveis 5 (2d6), 11 (3d6) e 17 (4d6).",
+            englishName = "Thorn Whip"
+        ),
+        LibrarySpell(
             id = "5e-raio-de-bruxa",
             name = "Raio de Bruxa",
             level = 1,
@@ -5061,6 +5109,25 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             mechanics = "A esfera é terreno difícil, produz sussurros e ruídos estranhos audíveis a até 9 m, e não pode ser iluminada por nenhuma luz, mágica ou não. Criaturas totalmente dentro dela ficam Cegas. Uma criatura que comece o turno na área sofre 2d6 de dano frio. Uma criatura que termine o turno na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano ácido.",
             higherLevels = "À sua escolha, o dano frio ou o dano ácido aumenta em 1d6 por nível do espaço acima do 3º.",
             englishName = "Hunger of Hadar"
+        ),
+        LibrarySpell(
+            id = "55-chicote-de-espinhos",
+            name = "Chicote de Espinhos",
+            level = 0,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (caule de uma planta espinhosa)",
+            duration = "Instantânea",
+            classes = "Druida",
+            description = "Você cria um chicote semelhante a uma vinha, coberto de espinhos, e o lança contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2024), p. 333",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d6 de dano perfurante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17.",
+            attack = "Ataque mágico corpo a corpo",
+            mechanics = "Faça um ataque mágico corpo a corpo contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 1d6 de dano perfurante. Se for Grande ou menor, você o puxa até 3 m em sua direção.",
+            higherLevels = "O dano aumenta em 1d6 ao atingir os níveis 5 (2d6), 11 (3d6) e 17 (4d6).",
+            englishName = "Thorn Whip"
         ),
         LibrarySpell(
             id = "55-raio-de-bruxa",
