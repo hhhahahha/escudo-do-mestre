@@ -59,7 +59,7 @@ class ColericSmiteV251Tests(unittest.TestCase):
             'classes = "Paladino"',
             'damageOrHealing = "1d6 de dano necrótico adicional."',
             'savingThrow = "Sabedoria; falha: o alvo fica Amedrontado."',
-            'source = "Player\\'s Handbook (2024), p. 343"',
+            "source = \"Player's Handbook (2024), p. 343\"",
             'higherLevels = "O dano necrótico aumenta em 1d6 por nível do espaço acima do 1º."',
             'englishName = "Wrathful Smite"',
         ):
