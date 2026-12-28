@@ -419,7 +419,6 @@ private val spellIdentityAliases = mapOf(
     "laminadechamaverde" to "greenflameblade",
     "fortalezaintelectual" to "intellectfortress",
     "iscarelampejante" to "lightninglure",
-    "farpasmentais" to "mindsliver",
     "sudarioespiritual" to "spiritshroud",
     "invocaraberracao" to "summonaberration",
     "invocarfera" to "summonbeast",
