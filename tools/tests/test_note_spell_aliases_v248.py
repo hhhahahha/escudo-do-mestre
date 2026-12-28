@@ -59,9 +59,9 @@ class NoteSpellAliasesV248Tests(unittest.TestCase):
 
     def test_build_validates_all_three_aliases_in_the_generated_catalog(self):
         for token in (
-            "'praga' to 'blight'",
-            "'raiodaenfermidade' to 'rayofsickness'",
-            "'enervacao' to 'enervation'",
+            "'"praga" to "blight"'",
+            "'"raiodaenfermidade" to "rayofsickness"'",
+            "'"enervacao" to "enervation"'",
             "Aliases de magia ausentes do catálogo",
         ):
             with self.subTest(token=token):
