@@ -624,3 +624,10 @@ python3 "$OVERLAY_DIR/fix-note-spell-catalog-v249.py" "$SPELLS" "$GRADLE"
 if ! grep -Fq "EDM2.0 v2.49" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.49.txt" >> "$NOTES"
 fi
+
+# v2.50: add Thorn Whip to both editions and recognize alternate Portuguese cantrip names.
+python3 "$OVERLAY_DIR/fix-note-spell-aliases-v250.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.50" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.50.txt" >> "$NOTES"
+fi
+
