@@ -74,6 +74,8 @@ class NoteSpellAliasesV250Tests(unittest.TestCase):
             "rajadadeveneno": "poisonspray",
             "artedruidica": "druidcraft",
             "druidismo": "druidcraft",
+            "vinculotelepatico": "telepathicbond",
+            "vinculotelepaticoderary": "telepathicbond",
         }
         for note_name, identity in expected.items():
             with self.subTest(note_name=note_name):
