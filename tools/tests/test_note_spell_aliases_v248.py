@@ -66,6 +66,11 @@ class NoteSpellAliasesV248Tests(unittest.TestCase):
             self.apply.index("fix-note-spell-coleric-smite-v251.py"),
             self.apply.index("fix-note-share-title-only-v252.py"),
         )
+        self.assertIn('fix-note-share-title-only-v252.py" "$PROJECT_DIR"', self.apply)
+        self.assertLess(
+            self.apply.index("fix-note-spell-coleric-smite-v251.py"),
+            self.apply.index("fix-note-share-title-only-v252.py"),
+        )
         for token in (
             "versionCode = 155",
             'versionName = "2.52"',
