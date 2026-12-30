@@ -86,6 +86,7 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
         self.assertIn("fix-note-spell-aliases-v250.py", self.workflow)
         self.assertIn("fix-note-spell-coleric-smite-v251.py", self.workflow)
         self.assertIn("fix-note-share-title-only-v252.py", self.workflow)
+        self.assertIn("fix-note-share-title-only-v252.py", self.workflow)
         self.assertIn("versionCode = 155", self.workflow)
         self.assertIn('versionName = "2.52"', self.workflow)
         self.assertIn("EDM2.0-APK-v2.52", self.workflow)
