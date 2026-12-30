@@ -49,7 +49,7 @@ class NoteShareTitleOnlyV252Tests(unittest.TestCase):
     def test_complete_share_remains_default_and_keeps_image_attachments(self):
         patched = MODULE.patch_main_activity(BASE_SHARE_SOURCE)
         self.assertIn('boxesTitleOnly: Boolean = false', patched)
-        self.assertIn('if (box.text.isNotBlank()) append("\\n").append(box.text)', patched)
+        self.assertIn('if (!boxesTitleOnly && box.text.isNotBlank()) append("\\n").append(box.text)', patched)
         self.assertIn('collectNoteShareImages(note).forEach { image ->', patched)
         self.assertIn('Intent.ACTION_SEND_MULTIPLE', patched)
         self.assertIn('Intent.EXTRA_STREAM', patched)
