@@ -637,4 +637,11 @@ if ! grep -Fq "EDM2.0 v2.51" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.51.txt" >> "$NOTES"
 fi
 
+# v2.52: offer plain-text sharing with only the titles of inline boxes.
+python3 "$OVERLAY_DIR/fix-note-share-title-only-v252.py" "$PROJECT_DIR"
+if ! grep -Fq "EDM2.0 v2.52" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.52.txt" >> "$NOTES"
+fi
+
+
 
