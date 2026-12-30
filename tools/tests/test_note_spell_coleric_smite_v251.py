@@ -103,10 +103,11 @@ class ColericSmiteV251Tests(unittest.TestCase):
         )
         self.assertIn("EDM2.0 v2.51", self.notes)
         self.assertIn("fix-note-spell-coleric-smite-v251.py", self.workflow)
-        self.assertIn("versionCode = 154", self.workflow)
-        self.assertIn('versionName = "2.51"', self.workflow)
-        self.assertIn("EDM2.0-APK-v2.51", self.workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.51", self.workflow)
+        self.assertIn("fix-note-share-title-only-v252.py", self.workflow)
+        self.assertIn("versionCode = 155", self.workflow)
+        self.assertIn('versionName = "2.52"', self.workflow)
+        self.assertIn("EDM2.0-APK-v2.52", self.workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.52", self.workflow)
 
 
 if __name__ == "__main__":
