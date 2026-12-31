@@ -87,10 +87,10 @@ class NoteSpellCatalogV249Tests(unittest.TestCase):
         self.assertIn("fix-note-spell-coleric-smite-v251.py", self.workflow)
         self.assertIn("fix-note-share-title-only-v252.py", self.workflow)
         self.assertIn("fix-note-share-title-only-v252.py", self.workflow)
-        self.assertIn("versionCode = 156", self.workflow)
-        self.assertIn('versionName = "2.53"', self.workflow)
-        self.assertIn("EDM2.0-APK-v2.53", self.workflow)
-        self.assertIn("EDM2.0-PROJETO-FONTE-v2.53", self.workflow)
+        self.assertIn("versionCode = 157", self.workflow)
+        self.assertIn('versionName = "2.54"', self.workflow)
+        self.assertIn("EDM2.0-APK-v2.54", self.workflow)
+        self.assertIn("EDM2.0-PROJETO-FONTE-v2.54", self.workflow)
 
 
 if __name__ == "__main__":
