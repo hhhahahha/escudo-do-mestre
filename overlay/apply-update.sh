@@ -649,6 +649,13 @@ if ! grep -Fq "EDM2.0 v2.53" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.53.txt" >> "$NOTES"
 fi
 
+# v2.54: decode the main note cover at display resolution instead of the old 768px thumbnail cap.
+python3 "$OVERLAY_DIR/fix-note-cover-image-quality-v254.py" "$PROJECT_DIR"
+if ! grep -Fq "EDM2.0 v2.54" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.54.txt" >> "$NOTES"
+fi
+
+
 
 
 
