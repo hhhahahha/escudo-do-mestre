@@ -50,7 +50,7 @@ class NotePersistenceV243Tests(unittest.TestCase):
             "NoteStorage.kt.zlib.b64", "fix-note-persistence-v243.py.zlib.b64",
             "gson.toJson(note, writer)", "AtomicFile(target)",
             "NoteStorage.writeNotes(", "NoteStorage.",
-            "versionCode = 155", 'versionName = "2.52"', "EDM2.0-APK-v2.52"
+            "versionCode = 156", 'versionName = "2.53"', "EDM2.0-APK-v2.53"
         ):
             self.assertIn(token, workflow)
 
