@@ -56,6 +56,10 @@ class MissingSpellEntriesV253Tests(unittest.TestCase):
         self.assertIn('"definhar" to "blight"', self.alias_block)
         self.assertIn('"5e-malogro" to ("Blight" to "Malogro")', self.canonical_block)
         self.assertIn('"55-malogro" to ("Blight" to "Malogro")', self.canonical_block)
+        self.assertIn('id = "5e-malogro"', self.spells)
+        self.assertIn('id = "55-malogro"', self.spells)
+        self.assertIn("A magia não afeta mortos-vivos nem constructos", self.record("5e-malogro"))
+        self.assertIn("falha automaticamente", self.record("55-malogro"))
         self.assertNotIn('id = "5e-definhar"', self.spells)
         self.assertNotIn('id = "55-definhar"', self.spells)
 
