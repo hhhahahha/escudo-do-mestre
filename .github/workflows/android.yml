@@ -176,6 +176,9 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-share-title-only-v252.py" || { echo "::error::Patch de compartilhamento só com títulos v2.52 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.52.txt" || { echo "::error::Nota v2.52 ausente"; exit 1; }
           grep -Fq 'fix-note-share-title-only-v252.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de compartilhamento v2.52 não integrado"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-spell-missing-entries-v253.py" || { echo "::error::Patch das magias ausentes v2.53 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.53.txt" || { echo "::error::Nota v2.53 ausente"; exit 1; }
+          grep -Fq 'fix-note-spell-missing-entries-v253.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das magias ausentes v2.53 não integrado"; exit 1; }
           for required in 'fix-firestore-write-memory-v244.py.zlib.b64' 'fix-firestore-sync-coalescing-v245.py' 'disable-firestore-auto-sync-v246.py.zlib.b64'; do
             grep -Fq "$required" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Etapa histórica/local-only ausente: $required"; exit 1; }
           done
@@ -251,6 +254,13 @@ jobs:
           grep -Fq 'launchNoteShareWithOtherApps(context, notes, boxesTitleOnly = selected == 1)' "$MAIN" || { echo "::error::Seletor de modo não está conectado ao compartilhamento"; exit 1; }
           grep -Fq 'if (!boxesTitleOnly) {' "$MAIN" || { echo "::error::Modo somente títulos ainda não está filtrando anexos"; exit 1; }
           echo "Checkpoint: v2.52 offers complete sharing or plain-text sharing of inline-box titles only."
+          for spell_alias in '"raiodadoenca" to "rayofsickness"' '"repousogentil" to "gentlerepose"' '"repousotranquilo" to "gentlerepose"' '"definhar" to "blight"'; do
+            grep -Fq "$spell_alias" "$SPELLS" || { echo "::error::Alias da magia ausente na v2.53: $spell_alias"; exit 1; }
+          done
+          for spell_entry in '5e-raio-da-doenca' '55-raio-da-doenca' '5e-repouso-gentil' '55-repouso-gentil'; do
+            grep -Fq "id = \"$spell_entry\"" "$SPELLS" || { echo "::error::Ficha da magia ausente na v2.53: $spell_entry"; exit 1; }
+          done
+          echo "Checkpoint: v2.53 restores Ray of Sickness/Gentle Repose in both editions and recognizes Definhar."
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -2218,12 +2228,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 155' "$GRADLE" || {
-            echo "::error::versionCode 155 nao encontrado."
+          grep -Fq 'versionCode = 156' "$GRADLE" || {
+            echo "::error::versionCode 156 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.52"' "$GRADLE" || {
-            echo "::error::versionName 2.52 nao encontrado."
+          grep -Fq 'versionName = "2.53"' "$GRADLE" || {
+            echo "::error::versionName 2.53 nao encontrado."
             exit 1
           }
 
@@ -2448,18 +2458,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.52.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.53.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.52
+          name: EDM2.0-APK-v2.53
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.52
-          path: EDM2.0-PROJETO-FONTE-v2.52.zip
+          name: EDM2.0-PROJETO-FONTE-v2.53
+          path: EDM2.0-PROJETO-FONTE-v2.53.zip
           if-no-files-found: error
