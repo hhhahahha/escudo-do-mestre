@@ -4,5 +4,5 @@ EDM2.0 v2.53 — correção de magias sem reconhecimento
 - Adiciona Gentle Repose / Repouso Gentil nas duas edições, com componentes, classes e ritual separados por edição.
 - Reconhece “Raio da Doença” como nome alternativo de Ray of Sickness.
 - Reconhece “Repouso Gentil” e “Repouso Tranquilo” como nomes de Gentle Repose.
-- Reconhece “Definhar” como nome alternativo de Blight/Malogro, sem criar registro duplicado.
+- Adiciona Blight/Malogro ao catálogo 2014 e 2024 com as regras de cada edição e reconhece “Definhar” como nome alternativo, sem criar registro duplicado.
 - versionCode 156 / versionName 2.53.
