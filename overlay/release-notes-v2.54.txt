@@ -1,0 +1,9 @@
+EDM2.0 v2.54 — qualidade das imagens de capa
+
+- Corrige a perda de nitidez da imagem principal dentro do editor de notas.
+- A causa era o limite de decodificação de 768 px aplicado também à imagem grande da página/capa.
+- A imagem principal agora pode ser decodificada até 2048 px, limitada pelo tamanho real da visualização e pela resolução do arquivo.
+- Mantém as miniaturas da lista de notas em até 512 px e a galeria em até 384 px para preservar o uso de memória.
+- As chaves do cache continuam separadas por resolução, impedindo que uma miniatura de baixa resolução seja reutilizada como imagem principal.
+- Não recomprime nem altera o arquivo original da imagem; a mudança é na resolução do bitmap exibido.
+- versionCode 157 / versionName 2.54.
