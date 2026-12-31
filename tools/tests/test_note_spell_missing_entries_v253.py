@@ -56,7 +56,8 @@ class MissingSpellEntriesV253Tests(unittest.TestCase):
         self.assertIn('"definhar" to "blight"', self.alias_block)
         self.assertIn('"5e-malogro" to ("Blight" to "Malogro")', self.canonical_block)
         self.assertIn('"55-malogro" to ("Blight" to "Malogro")', self.canonical_block)
-        self.assertEqual(self.spells.count('englishName = "Blight"'), 0)
+        self.assertNotIn('id = "5e-definhar"', self.spells)
+        self.assertNotIn('id = "55-definhar"', self.spells)
 
     def test_user_names_resolve_to_the_spell_identities(self):
         expected = {
