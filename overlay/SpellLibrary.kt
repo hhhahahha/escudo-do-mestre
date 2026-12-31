@@ -5032,6 +5032,24 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             ritual = true
         ),
         LibrarySpell(
+            id = "5e-malogro",
+            name = "Malogro",
+            level = 4,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Druida, Feiticeiro, Bruxo, Mago",
+            description = "Energia necromântica percorre uma criatura visível dentro do alcance, drenando sua umidade e vitalidade.",
+            source = "Player's Handbook (2014)",
+            damageOrHealing = "8d8 de dano necrótico; metade em sucesso no teste de resistência.",
+            savingThrow = "Constituição; sucesso: metade do dano.",
+            mechanics = "O alvo faz um teste de resistência de Constituição. Em falha, sofre 8d8 de dano necrótico; em sucesso, sofre metade. A magia não afeta mortos-vivos nem constructos. Uma criatura do tipo Planta ou uma planta mágica faz o teste com Desvantagem, e a magia causa dano máximo a ela. Uma planta não mágica que não seja criatura murcha e morre sem teste.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º.",
+            englishName = "Blight"
+        ),
+        LibrarySpell(
             id = "5e-chicote-de-espinhos",
             name = "Chicote de Espinhos",
             level = 0,
@@ -5190,6 +5208,24 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
             mechanics = "Durante a duração, o alvo não se decompõe e não pode se tornar um morto-vivo. Os dias sob o efeito desta magia não contam para o limite de tempo de magias que devolvem a vida ao alvo, como Reviver os Mortos.",
             englishName = "Gentle Repose",
             ritual = true
+        ),
+        LibrarySpell(
+            id = "55-malogro",
+            name = "Malogro",
+            level = 4,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Druida, Feiticeiro, Bruxo, Mago",
+            description = "Energia necromântica atinge uma criatura visível dentro do alcance e causa dano necrótico.",
+            source = "Player's Handbook (2024)",
+            damageOrHealing = "8d8 de dano necrótico; metade em sucesso no teste de resistência.",
+            savingThrow = "Constituição; criaturas do tipo Planta falham automaticamente; sucesso normal: metade do dano.",
+            mechanics = "O alvo faz um teste de resistência de Constituição, sofrendo 8d8 de dano necrótico em falha ou metade em sucesso. Uma criatura do tipo Planta falha automaticamente. Como alternativa, você pode atingir uma planta não mágica que não seja criatura; ela não faz teste, apenas murcha e morre.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º.",
+            englishName = "Blight"
         ),
         LibrarySpell(
             id = "55-chicote-de-espinhos",
