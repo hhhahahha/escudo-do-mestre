@@ -86,7 +86,8 @@ class MissingSpellEntriesV253Tests(unittest.TestCase):
         self.assertIn('fix-note-spell-missing-entries-v253.py" "$SPELLS" "$GRADLE"', self.apply)
         self.assertLess(self.apply.index("fix-note-share-title-only-v252.py"), self.apply.index("fix-note-spell-missing-entries-v253.py"))
         self.assertIn("EDM2.0 v2.53", self.notes)
-        for token in ("fix-note-spell-missing-entries-v253.py","versionCode = 156",'versionName = "2.53"',"EDM2.0-APK-v2.53","EDM2.0-PROJETO-FONTE-v2.53"):
+        self.assertIn("fix-note-cover-image-quality-v254.py", self.workflow)
+        for token in ("fix-note-spell-missing-entries-v253.py","versionCode = 157",'versionName = "2.54"',"EDM2.0-APK-v2.54","EDM2.0-PROJETO-FONTE-v2.54"):
             with self.subTest(token=token):
                 self.assertIn(token, self.workflow)
 
