@@ -130,10 +130,10 @@ class NoteSpellAliasesV250Tests(unittest.TestCase):
         self.assertIn("sem reescrever o texto original", self.notes.lower())
         for token in (
             "fix-note-spell-aliases-v250.py",
-            "versionCode = 156",
-            'versionName = "2.53"',
-            "EDM2.0-APK-v2.53",
-            "EDM2.0-PROJETO-FONTE-v2.53",
+            "versionCode = 157",
+            'versionName = "2.54"',
+            "EDM2.0-APK-v2.54",
+            "EDM2.0-PROJETO-FONTE-v2.54",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.workflow)
