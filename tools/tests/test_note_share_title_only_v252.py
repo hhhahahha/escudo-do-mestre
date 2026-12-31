@@ -79,13 +79,14 @@ class NoteShareTitleOnlyV252Tests(unittest.TestCase):
             self.apply.index("fix-note-spell-coleric-smite-v251.py"),
             self.apply.index("fix-note-share-title-only-v252.py"),
         )
-        self.assertIn("EDM2.0 v2.52", self.notes)
+        self.assertIn("EDM2.0 v2.53", self.notes)
+        self.assertIn("fix-note-spell-missing-entries-v253.py", self.workflow)
         for token in (
             "fix-note-share-title-only-v252.py",
-            "versionCode = 155",
-            'versionName = "2.52"',
-            "EDM2.0-APK-v2.52",
-            "EDM2.0-PROJETO-FONTE-v2.52",
+            "versionCode = 156",
+            'versionName = "2.53"',
+            "EDM2.0-APK-v2.53",
+            "EDM2.0-PROJETO-FONTE-v2.53",
         ):
             with self.subTest(token=token):
                 self.assertIn(token, self.workflow)
