@@ -179,6 +179,9 @@ jobs:
           test -s "$GITHUB_WORKSPACE/overlay/fix-note-spell-missing-entries-v253.py" || { echo "::error::Patch das magias ausentes v2.53 ausente"; exit 1; }
           test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.53.txt" || { echo "::error::Nota v2.53 ausente"; exit 1; }
           grep -Fq 'fix-note-spell-missing-entries-v253.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch das magias ausentes v2.53 não integrado"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/fix-note-cover-image-quality-v254.py" || { echo "::error::Patch de qualidade de capa v2.54 ausente"; exit 1; }
+          test -s "$GITHUB_WORKSPACE/overlay/release-notes-v2.54.txt" || { echo "::error::Nota v2.54 ausente"; exit 1; }
+          grep -Fq 'fix-note-cover-image-quality-v254.py' "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Patch de qualidade de capa v2.54 não integrado"; exit 1; }
           for required in 'fix-firestore-write-memory-v244.py.zlib.b64' 'fix-firestore-sync-coalescing-v245.py' 'disable-firestore-auto-sync-v246.py.zlib.b64'; do
             grep -Fq "$required" "$GITHUB_WORKSPACE/overlay/apply-update.sh" || { echo "::error::Etapa histórica/local-only ausente: $required"; exit 1; }
           done
@@ -264,6 +267,12 @@ jobs:
             grep -Fq "id = \"$spell_entry\"" "$SPELLS" || { echo "::error::Ficha de Blight/Definhar ausente na v2.53: $spell_entry"; exit 1; }
           done
           echo "Checkpoint: v2.53 restores Ray of Sickness/Gentle Repose in both editions and recognizes Definhar."
+          grep -Fq 'private fun loadCoverBitmapAsync(context: Context, view: ImageView, source: String, maxDecodeSide: Int = 2048)' "$MAIN" || { echo "::error::Carregador da imagem de capa ainda está limitado a 768 px"; exit 1; }
+          grep -Fq 'val safeMaxDecodeSide = maxDecodeSide.coerceIn(256, 2048)' "$MAIN" || { echo "::error::Limite de decodificação da capa não foi ampliado"; exit 1; }
+          grep -Fq 'maxDecodeSide: Int = 2048' "$MAIN" || { echo "::error::Componente principal de imagem continua em baixa resolução"; exit 1; }
+          grep -Fq 'maxDecodeSide = 512' "$MAIN" || { echo "::error::Limite das miniaturas da lista não foi preservado"; exit 1; }
+          grep -Fq 'maxDecodeSide = 384' "$MAIN" || { echo "::error::Limite das miniaturas da galeria não foi preservado"; exit 1; }
+          echo "Checkpoint: v2.54 decodes note covers at up to 2048 px while keeping thumbnail budgets."
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
           grep -Fq 'AppLifecycleSaveRegistry.flushAll()' "$MAIN" || { echo "::error::onStop não chama os salvadores registrados"; exit 1; }
@@ -2231,12 +2240,12 @@ jobs:
           test -s "$GRADLE" || { echo "::error::Gradle não foi encontrado"; exit 1; }
           grep -Fq 'isMinifyEnabled = false' "$GRADLE" || { echo "::error::Minificação global R8 deve permanecer desativada até a migração modular ser validada no app"; exit 1; }
 
-          grep -Fq 'versionCode = 156' "$GRADLE" || {
-            echo "::error::versionCode 156 nao encontrado."
+          grep -Fq 'versionCode = 157' "$GRADLE" || {
+            echo "::error::versionCode 157 nao encontrado."
             exit 1
           }
-          grep -Fq 'versionName = "2.53"' "$GRADLE" || {
-            echo "::error::versionName 2.53 nao encontrado."
+          grep -Fq 'versionName = "2.54"' "$GRADLE" || {
+            echo "::error::versionName 2.54 nao encontrado."
             exit 1
           }
 
@@ -2461,18 +2470,18 @@ jobs:
           cd "$PROJECT_DIR"
           rm -rf .kotlin
           rm -f android.yml
-          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.53.zip" . \
+          zip -qr "$GITHUB_WORKSPACE/EDM2.0-PROJETO-FONTE-v2.54.zip" . \
             -x 'app/build/*' 'app/build/**' '.gradle/*' '.gradle/**' '.kotlin/*' '.kotlin/**' 'local.properties' 'android.yml'
       - name: Salvar APK
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-APK-v2.53
+          name: EDM2.0-APK-v2.54
           path: ${{ runner.temp }}/edm20/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
 
       - name: Salvar projeto-fonte
         uses: actions/upload-artifact@v4
         with:
-          name: EDM2.0-PROJETO-FONTE-v2.53
-          path: EDM2.0-PROJETO-FONTE-v2.53.zip
+          name: EDM2.0-PROJETO-FONTE-v2.54
+          path: EDM2.0-PROJETO-FONTE-v2.54.zip
           if-no-files-found: error
