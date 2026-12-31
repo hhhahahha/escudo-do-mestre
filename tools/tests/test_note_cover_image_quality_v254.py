@@ -30,6 +30,7 @@ private fun PaperBackgroundImageLayer(
     uri: String,
     maxDecodeSide: Int = 768
 ) {}
+private data class PaperToneChoice(val id: String, val label: String, val color: Color)
 private fun NoteCard() {
     CoverImage(uri = "x", maxDecodeSide = 512)
     CoverImage(uri = "x", maxDecodeSide = 384)
