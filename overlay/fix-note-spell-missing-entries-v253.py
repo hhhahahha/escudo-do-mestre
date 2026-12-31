@@ -22,6 +22,8 @@ REQUIRED_FIELDS = (
     'id = "55-raio-da-doenca"',
     'id = "5e-repouso-gentil"',
     'id = "55-repouso-gentil"',
+    'id = "5e-malogro"',
+    'id = "55-malogro"',
     'englishName = "Ray of Sickness"',
     'englishName = "Gentle Repose"',
     'ritual = true',
@@ -99,6 +101,15 @@ def validate_catalog(path: Path) -> None:
         raise SystemExit("Registro canônico 2014 de Blight/Malogro foi removido.")
     if '"55-malogro" to ("Blight" to "Malogro")' not in canonical:
         raise SystemExit("Registro canônico 2024 de Blight/Malogro foi removido.")
+
+    blight14 = extract_record(source, "5e-malogro")
+    blight24 = extract_record(source, "55-malogro")
+    if "A magia não afeta mortos-vivos nem constructos" not in blight14:
+        raise SystemExit("A regra de Blight 2014 sobre mortos-vivos e constructos está ausente.")
+    if "faz o teste com Desvantagem" not in blight14 or "dano máximo" not in blight14:
+        raise SystemExit("A regra de Blight 2014 para plantas mágicas está incompleta.")
+    if "falha automaticamente" not in blight24:
+        raise SystemExit("A regra de Blight 2024 para criaturas Planta está ausente.")
 
     alias_keys = re.findall(r'^\s*"([^"]+)"\s+to\s+"[^"]+"', aliases, re.MULTILINE)
     duplicate_aliases = sorted(k for k, n in Counter(alias_keys).items() if n > 1)
