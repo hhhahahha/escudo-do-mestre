@@ -260,6 +260,9 @@ jobs:
           for spell_entry in '5e-raio-da-doenca' '55-raio-da-doenca' '5e-repouso-gentil' '55-repouso-gentil'; do
             grep -Fq "id = \"$spell_entry\"" "$SPELLS" || { echo "::error::Ficha da magia ausente na v2.53: $spell_entry"; exit 1; }
           done
+          for spell_entry in '5e-malogro' '55-malogro'; do
+            grep -Fq "id = \"$spell_entry\"" "$SPELLS" || { echo "::error::Ficha de Blight/Definhar ausente na v2.53: $spell_entry"; exit 1; }
+          done
           echo "Checkpoint: v2.53 restores Ray of Sickness/Gentle Repose in both editions and recognizes Definhar."
           grep -Fq 'private object AppLifecycleSaveRegistry' "$MAIN" || { echo "::error::Registro de salvamento do ciclo de vida ausente"; exit 1; }
           grep -Fq 'override fun onStop()' "$MAIN" || { echo "::error::Flush do Android onStop ausente"; exit 1; }
