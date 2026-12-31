@@ -1,0 +1,13 @@
+EDM2.0 v2.46 — modo local, sem sincronização automática Firestore
+
+- Remove do aplicativo a sincronização automática de notas, páginas, imagens, marcadores e perfil pelo Firestore.
+- Remove o worker de snapshots, a fila de gravações, a leitura/mesclagem remota e o envio automático do perfil.
+- Remove a dependência firebase-firestore do APK para impedir que o SDK retome o envio automático de mutações antigas enquanto esta versão estiver instalada.
+- Preserva o armazenamento local por nota com NoteStorage/AtomicFile, autosave, checkpoint ao sair, salvamento de marcadores, capas, páginas, caixas e imagens.
+- Mantém exportação e restauração manual de backup ZIP. O usuário escolhe onde guardar o arquivo, inclusive serviços de nuvem, sem sincronização automática em segundo plano.
+- Mantém Firebase Authentication opcional somente para separar perfis e cadernos locais por conta; autenticar não envia notas ou perfil ao Firestore.
+- Preserva suporte de leitura/compartilhamento para imagens embutidas no formato legado cloud-cover: encontradas em notas já existentes.
+- Não apaga o cache persistente antigo do Firestore nem tenta descartar mutações pendentes. Essa limpeza exigiria uma cópia de segurança e uma ação separada, porque pode haver operações que nunca chegaram ao servidor.
+- versionCode 149 / versionName 2.46.
+- A CI valida que o SDK Firestore, as rotas de leitura/escrita automática e os estados de sincronização não aparecem no APK final, além de validar compilação e assinatura.
+- O teste no aparelho deve confirmar abertura das notas existentes, autosave, fechamento/reabertura, criação e restauração de backup e ausência de tráfego de sincronização automática.

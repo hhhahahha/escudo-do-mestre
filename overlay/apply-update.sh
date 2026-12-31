@@ -587,3 +587,75 @@ fi
 # v2.45 keeps each Firestore Task acknowledged before the next mutation can be queued.
 sed -i -E 's/versionCode = [0-9]+/versionCode = 148/' "$GRADLE"
 sed -i -E 's/versionName = "[^"]+"/versionName = "2.45"/' "$GRADLE"
+
+# v2.46: retire Firestore automatic reads/writes and remove its SDK from the APK.
+# Keep Firebase Auth only for local profile separation; local notes and ZIP backup remain.
+python3 - "$OVERLAY_DIR/disable-firestore-auto-sync-v246.py.zlib.b64" "$MAIN" "$GRADLE" <<'PYLOCALONLY246'
+from pathlib import Path
+import base64
+import sys
+import zlib
+
+payload = zlib.decompress(base64.b64decode(Path(sys.argv[1]).read_text(encoding="ascii").strip(), validate=True))
+script_name = "disable-firestore-auto-sync-v246.py"
+sys.argv = [script_name, sys.argv[2], sys.argv[3]]
+namespace = {"__name__": "__main__", "__file__": script_name}
+exec(compile(payload, script_name, "exec"), namespace)
+PYLOCALONLY246
+
+if ! grep -Fq "EDM2.0 v2.46" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.46.txt" >> "$NOTES"
+fi
+
+# v2.47: duplicate notes from both the open editor and the long-press selection menu.
+python3 "$OVERLAY_DIR/duplicate-note-action-v247.py" "$MAIN" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.47" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.47.txt" >> "$NOTES"
+fi
+
+# v2.48: recognize the original/alternate Portuguese names used in spell lists.
+python3 "$OVERLAY_DIR/fix-note-spell-aliases-v248.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.48" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.48.txt" >> "$NOTES"
+fi
+
+# v2.49: add the missing spell to both editions and recognize the Portuguese familiar names.
+python3 "$OVERLAY_DIR/fix-note-spell-catalog-v249.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.49" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.49.txt" >> "$NOTES"
+fi
+
+# v2.50: add Thorn Whip to both editions and recognize alternate Portuguese cantrip names.
+python3 "$OVERLAY_DIR/fix-note-spell-aliases-v250.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.50" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.50.txt" >> "$NOTES"
+fi
+
+# v2.51: add the 2024 Wrathful Smite version and recognize Golpe Colérico in both editions.
+python3 "$OVERLAY_DIR/fix-note-spell-coleric-smite-v251.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.51" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.51.txt" >> "$NOTES"
+fi
+
+# v2.52: offer plain-text sharing with only the titles of inline boxes.
+python3 "$OVERLAY_DIR/fix-note-share-title-only-v252.py" "$PROJECT_DIR"
+if ! grep -Fq "EDM2.0 v2.52" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.52.txt" >> "$NOTES"
+fi
+
+# v2.53: restore missing Ray of Sickness and Gentle Repose entries; recognize Definhar.
+python3 "$OVERLAY_DIR/fix-note-spell-missing-entries-v253.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.53" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.53.txt" >> "$NOTES"
+fi
+
+# v2.54: decode the main note cover at display resolution instead of the old 768px thumbnail cap.
+python3 "$OVERLAY_DIR/fix-note-cover-image-quality-v254.py" "$PROJECT_DIR"
+if ! grep -Fq "EDM2.0 v2.54" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.54.txt" >> "$NOTES"
+fi
+
+
+
+
+

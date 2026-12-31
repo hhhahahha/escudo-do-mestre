@@ -117,6 +117,8 @@ private val spellIdentityAliases = mapOf(
     "auradavida" to "auraoflife",
     "lendasehistorias" to "legendlore",
     "vinculotelepatica" to "telepathicbond",
+    "vinculotelepatico" to "telepathicbond",
+    "vinculotelepaticoderary" to "telepathicbond",
     "ligacaotelepatica" to "telepathicbond",
     "esferaresiliente" to "otilukesresilientsphere",
     "esferaresilientedeotiluke" to "otilukesresilientsphere",
@@ -126,6 +128,8 @@ private val spellIdentityAliases = mapOf(
     "palavraderegresso" to "wordofrecall",
     "golpetrovejante" to "thunderoussmite",
     "destruicaoestrondosa" to "thunderoussmite",
+    "golpecolerico" to "wrathfulsmite",
+    "destruicaocolerica" to "wrathfulsmite",
     "dominarbesta" to "dominatebeast",
     "dominarfera" to "dominatebeast",
     "golpebanidor" to "banishingsmite",
@@ -207,7 +211,9 @@ private val spellIdentityAliases = mapOf(
     "invocarrelampago" to "calllightning",
     "convocarrelampagos" to "calllightning",
     "murchar" to "blight",
+    "definhar" to "blight",
     "malogro" to "blight",
+    "praga" to "blight",
     "guardiaodafe" to "guardianoffaith",
     "defensordafe" to "guardianoffaith",
     "caofieldemordenkainen" to "faithfulhound",
@@ -232,6 +238,14 @@ private val spellIdentityAliases = mapOf(
     "aparencia" to "seeming",
     "raioguiador" to "guidingbolt",
     "raioguia" to "guidingbolt",
+    "raiodebruxa" to "witchbolt",
+    "raiodabruxa" to "witchbolt",
+    "raiobruxa" to "witchbolt",
+    "coroadaloucura" to "crownofmadness",
+    "coroaloucura" to "crownofmadness",
+    "talhomental" to "mindsliver",
+    "farpasmentais" to "mindsliver",
+    "lasquemental" to "mindsliver",
     "raioardente" to "scorchingray",
     "raioescaldante" to "scorchingray",
     "despedacar" to "shatter",
@@ -284,6 +298,10 @@ private val spellIdentityAliases = mapOf(
     "rogarmaldicao" to "bestowcurse",
     "raionauseante" to "rayofsickness",
     "raiodeenjoo" to "rayofsickness",
+    "raiodaenfermidade" to "rayofsickness",
+    "raiodadoenca" to "rayofsickness",
+    "repousogentil" to "gentlerepose",
+    "repousotranquilo" to "gentlerepose",
     "maosmagicas" to "magehand",
     "maomagica" to "magehand",
     "passonebuloso" to "mistystep",
@@ -333,6 +351,7 @@ private val spellIdentityAliases = mapOf(
     "flageloelemental" to "elementalbane",
     "inimigosportodaparte" to "enemiesabound",
     "drenarvitalidade" to "enervation",
+    "enervacao" to "enervation",
     "terraemerupcao" to "eruptingearth",
     "passodistante" to "farstep",
     "encontrarmontariasuperior" to "findgreatersteed",
@@ -408,7 +427,6 @@ private val spellIdentityAliases = mapOf(
     "laminadechamaverde" to "greenflameblade",
     "fortalezaintelectual" to "intellectfortress",
     "iscarelampejante" to "lightninglure",
-    "farpasmentais" to "mindsliver",
     "sudarioespiritual" to "spiritshroud",
     "invocaraberracao" to "summonaberration",
     "invocarfera" to "summonbeast",
@@ -514,7 +532,25 @@ private val spellIdentityAliases = mapOf(
     "tempestadedefogomagico" to "spellfirestorm",
     "viboradesylune" to "sylunesviper",
     "afastamento" to "wardaway",
-    "servohomunculo" to "homunculusservant"
+    "servohomunculo" to "homunculusservant",
+    "encontrarfamiliar" to "findfamiliar",
+    "convocarfamiliar" to "findfamiliar",
+    "fomedahadar" to "hungerofhadar",
+    "chicotedeespinhos" to "thornwhip",
+    "rajadamistica" to "eldritchblast",
+    "raiomistico" to "eldritchblast",
+    "globosdeluz" to "dancinglights",
+    "luzesdancantes" to "dancinglights",
+    "produzirchamas" to "produceflame",
+    "criarchamas" to "produceflame",
+    "consertar" to "mending",
+    "reparar" to "mending",
+    "ataquecerteiro" to "truestrike",
+    "golpecerteiro" to "truestrike",
+    "jatovenenoso" to "poisonspray",
+    "rajadadeveneno" to "poisonspray",
+    "artedruidica" to "druidcraft",
+    "druidismo" to "druidcraft"
 )
 
 private fun spellIdentityKey(spell: LibrarySpell): String {
@@ -543,9 +579,14 @@ private val independentSpellVariantIds = setOf(
     "supp-scc-witherandbloom", "supp-au-witherandbloom"
 )
 
-// Control Flames has identical rules in EEPC and XGE. Keep both source attributions
-// in the merged entry instead of showing the same spell twice in the library/picker.
-private val identicalEepcXgeReprintSlugs = setOf("controlflames")
+// These EEPC/XGE reprints have identical mechanics. Keep both source attributions
+// on one card instead of showing the same spell twice in the library/picker.
+private val identicalEepcXgeReprintSlugs = setOf(
+    "controlflames",
+    "dustdevil",
+    "skywrite",
+    "snillocssnowballswarm"
+)
 
 private fun spellDeduplicationKey(spell: LibrarySpell): String {
     val origin = if (spell.custom) "custom:" else "official:"
@@ -995,6 +1036,8 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
     "55-tentaculos-negros" to ("Evard's Black Tentacles" to "Tentáculos Negros"),
     "55-vinculo-telepatico" to ("Telepathic Bond" to "Vínculo Telepático de Rary"),
+    "5e-fome-de-hadar" to ("Hunger of Hadar" to "Fome de Hadar"),
+    "55-fome-de-hadar" to ("Hunger of Hadar" to "Fome de Hadar"),
     // Player's Handbook (2014).
     "5e-auxilio" to ("Aid" to "Auxílio"),
     "55-srd-limpar-a-mente" to ("Mind Blank" to "Limpar a Mente"),
@@ -1122,6 +1165,11 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "supp-tce-intellectfortress" to ("Intellect Fortress" to "Fortaleza Intelectual"),
     "supp-tce-lightninglure" to ("Lightning Lure" to "Isca Relampejante"),
     "supp-tce-mindsliver" to ("Mind Sliver" to "Farpas Mentais"),
+    "55-farpas-mentais" to ("Mind Sliver" to "Talho Mental"),
+    "5e-raio-de-bruxa" to ("Witch Bolt" to "Raio de Bruxa"),
+    "55-raio-de-bruxa" to ("Witch Bolt" to "Raio de Bruxa"),
+    "5e-coroa-da-loucura" to ("Crown of Madness" to "Coroa da Loucura"),
+    "55-coroa-da-loucura" to ("Crown of Madness" to "Coroa da Loucura"),
     "supp-tce-spiritshroud" to ("Spirit Shroud" to "Sudário Espiritual"),
     "supp-tce-summonaberration" to ("Summon Aberration" to "Invocar Aberração"),
     "supp-tce-summonbeast" to ("Summon Beast" to "Invocar Fera"),
@@ -1180,7 +1228,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-sem-rastros" to ("Pass without Trace" to "Passo Sem Rastro"),
     "5e-pele-de-pedra" to ("Stoneskin" to "Pele-Rocha"),
     "5e-encontrar-montaria" to ("Find Steed" to "Convocar Montaria"),
-    "5e-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar"),
+    "5e-encontrar-familiar" to ("Find Familiar" to "Encontrar Familiar"),
     "5e-raio-guiador" to ("Guiding Bolt" to "Raio Guia"),
     "5e-casca-arvore" to ("Barkskin" to "Pele-Casca"),
     "5e-truque-corda" to ("Rope Trick" to "Corda Extradimensional"),
@@ -1199,6 +1247,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "5e-golpe-cauterizante" to ("Searing Smite" to "Destruição Cauterizante"),
     "5e-golpe-trovejante" to ("Thunderous Smite" to "Destruição Estrondosa"),
     "5e-golpe-colerico" to ("Wrathful Smite" to "Destruição Colérica"),
+    "55-golpe-colerico" to ("Wrathful Smite" to "Destruição Colérica"),
     "5e-aura-vitalidade" to ("Aura of Vitality" to "Aura de Vitalidade"),
     "5e-golpe-cegante" to ("Blinding Smite" to "Destruição Cegante"),
     "5e-manto-cruzado" to ("Crusader's Mantle" to "Manto do Cruzado"),
@@ -1280,7 +1329,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-raio-escaldante" to ("Scorching Ray" to "Raio Ardente"),
     "55-santuario-privado" to ("Mordenkainen's Private Sanctum" to "Santuário Particular"),
     "55-bau-secreto" to ("Secret Chest" to "Baú Secreto"),
-    "55-druidismo" to ("Druidcraft" to "Arte Druídica"),
+    "55-druidismo" to ("Druidcraft" to "Druidismo"),
     "55-prece-cura" to ("Prayer of Healing" to "Oração de Cura"),
     "55-vinculo-protetor" to ("Warding Bond" to "Vínculo de Proteção"),
     "55-poupar-moribundos" to ("Spare the Dying" to "Acudir os Moribundos"),
@@ -1370,7 +1419,7 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-emaranhar" to ("Entangle" to "Emaranhar"),
     "55-medo" to ("Fear" to "Medo"),
     "55-queda-suave" to ("Feather Fall" to "Queda Suave"),
-    "55-encontrar-familiar" to ("Find Familiar" to "Convocar Familiar"),
+    "55-encontrar-familiar" to ("Find Familiar" to "Encontrar Familiar"),
     "55-raio-de-fogo" to ("Fire Bolt" to "Raio de Fogo"),
     "55-fogo-das-fadas" to ("Faerie Fire" to "Fogo das Fadas"),
     "55-fogo-fadas" to ("Faerie Fire" to "Fogo das Fadas"),
@@ -1602,6 +1651,24 @@ private val canonicalPtBrSpellNames: Map<String, Pair<String, String>> = mapOf(
     "55-forca-fantasmagorica" to ("Phantasmal Force" to "Força Fantasmagórica"),
     "5e-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
     "55-palavra-de-poder-curar" to ("Power Word Heal" to "Palavra de Poder: Curar"),
+    "5e-chicote-de-espinhos" to ("Thorn Whip" to "Chicote de Espinhos"),
+    "55-chicote-de-espinhos" to ("Thorn Whip" to "Chicote de Espinhos"),
+    "5e-rajada-mistica" to ("Eldritch Blast" to "Rajada Mística"),
+    "55-rajada-mistica" to ("Eldritch Blast" to "Raio Místico"),
+    "55-luzes-dancantes" to ("Dancing Lights" to "Luzes Dançantes"),
+    "5e-produzir-chamas" to ("Produce Flame" to "Criar Chamas"),
+    "55-produzir-chamas" to ("Produce Flame" to "Criar Chamas"),
+    "5e-consertar" to ("Mending" to "Consertar"),
+    "55-consertar" to ("Mending" to "Reparar"),
+    "5e-ataque-certeiro" to ("True Strike" to "Ataque Certeiro"),
+    "5e-jato-venenoso" to ("Poison Spray" to "Rajada de Veneno"),
+    "55-jato-venenoso" to ("Poison Spray" to "Rajada de Veneno"),
+    "55-prestidigitacao" to ("Prestidigitation" to "Prestidigitação Arcana"),
+    "55-bordao-magico" to ("Shillelagh" to "Bordão Místico"),
+    "5e-raio-da-doenca" to ("Ray of Sickness" to "Raio da Enfermidade"),
+    "55-raio-da-doenca" to ("Ray of Sickness" to "Raio da Enfermidade"),
+    "5e-repouso-gentil" to ("Gentle Repose" to "Repouso Gentil"),
+    "55-repouso-gentil" to ("Gentle Repose" to "Repouso Gentil"),
 )
 
 private val explicitRitualSpellIds = setOf(
@@ -4876,11 +4943,20 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
     val xgeEntries = eepcAndXgeReprintedSpellIds.mapNotNull(indexed::get)
     val normalizedXge = map { spell ->
         if (spell.id in eepcAndXgeReprintedSpellIds) {
-            spell.copy(source = "Xanathar's Guide to Everything (XGE)")
+            val slug = spell.id.removePrefix("supp-xge-")
+            val source = if (slug in identicalEepcXgeReprintSlugs) {
+                "Elemental Evil Player's Companion (EEPC); Xanathar's Guide to Everything (XGE)"
+            } else {
+                "Xanathar's Guide to Everything (XGE)"
+            }
+            spell.copy(source = source)
         } else spell
     }
     val eepcEntries = xgeEntries
-        .filterNot { it.id == "supp-xge-abidalzimshorridwilting" }
+        .filterNot {
+            it.id == "supp-xge-abidalzimshorridwilting" ||
+                it.id.removePrefix("supp-xge-") in identicalEepcXgeReprintSlugs
+        }
         .map { spell ->
             // Use errata oficial do EEPC: a ficha ativa reflete o texto corrigido, não a primeira impressão de 2015.
             // As divergências da primeira impressão ficam registradas em SPELL_AUDIT.md.
@@ -4901,6 +4977,133 @@ private fun List<LibrarySpell>.withSeparatedEepcReprints(): List<LibrarySpell> {
 
 private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = when (edition) {
     "5e" -> listOf(
+        LibrarySpell(
+            id = "5e-fome-de-hadar",
+            name = "Fome de Hadar",
+            level = 3,
+            school = "Conjuração",
+            castingTime = "1 ação",
+            range = "45 m",
+            components = "V, S, M (um tentáculo de polvo em conserva)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bruxo",
+            description = "Você abre uma passagem para a escuridão entre as estrelas, criando uma esfera de trevas e frio sobrenatural tomada por horrores desconhecidos.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Esfera de 6 m de raio",
+            damageOrHealing = "2d6 de dano frio ao iniciar o turno; 2d6 de dano ácido ao terminar o turno após falha no teste de Destreza.",
+            savingThrow = "Destreza; falha: 2d6 de dano ácido.",
+            mechanics = "A esfera é terreno difícil, produz sussurros e ruídos estranhos audíveis a até 9 m, e não pode ser iluminada por nenhuma luz. Criaturas totalmente dentro dela ficam Cegas. Uma criatura que comece o turno na área sofre 2d6 de dano frio. Uma criatura que termine o turno na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano ácido.",
+            higherLevels = "Ambos os tipos de dano aumentam em 1d6 por nível do espaço acima do 3º.",
+            englishName = "Hunger of Hadar"
+        ),
+        LibrarySpell(
+            id = "5e-raio-da-doenca",
+            name = "Raio da Enfermidade",
+            level = 1,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Feiticeiro, Mago",
+            description = "Você dispara um raio esverdeado contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2014)",
+            damageOrHealing = "2d8 de dano de veneno.",
+            savingThrow = "Constituição; falha: o alvo fica Envenenado até o final do seu próximo turno.",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra o alvo. Em um acerto, ele sofre 2d8 de dano de veneno e deve realizar um teste de resistência de Constituição. Em caso de falha, fica Envenenado até o final do seu próximo turno.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 1º.",
+            englishName = "Ray of Sickness"
+        ),
+        LibrarySpell(
+            id = "5e-repouso-gentil",
+            name = "Repouso Gentil",
+            level = 2,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "Toque",
+            components = "V, S, M (uma pitada de sal e uma moeda de cobre sobre cada olho do cadáver; os componentes permanecem durante a magia)",
+            duration = "10 dias",
+            classes = "Clérigo, Mago",
+            description = "Você toca um cadáver ou outros restos mortais. O alvo fica protegido contra decomposição e não pode se tornar um morto-vivo durante a duração.",
+            source = "Player's Handbook (2014)",
+            mechanics = "Durante a duração, o alvo não se decompõe e não pode se tornar um morto-vivo. Os dias sob o efeito desta magia não contam para o limite de tempo de magias que devolvem a vida ao alvo, como Reviver os Mortos.",
+            englishName = "Gentle Repose",
+            ritual = true
+        ),
+        LibrarySpell(
+            id = "5e-malogro",
+            name = "Malogro",
+            level = 4,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Druida, Feiticeiro, Bruxo, Mago",
+            description = "Energia necromântica percorre uma criatura visível dentro do alcance, drenando sua umidade e vitalidade.",
+            source = "Player's Handbook (2014)",
+            damageOrHealing = "8d8 de dano necrótico; metade em sucesso no teste de resistência.",
+            savingThrow = "Constituição; sucesso: metade do dano.",
+            mechanics = "O alvo faz um teste de resistência de Constituição. Em falha, sofre 8d8 de dano necrótico; em sucesso, sofre metade. A magia não afeta mortos-vivos nem constructos. Uma criatura do tipo Planta ou uma planta mágica faz o teste com Desvantagem, e a magia causa dano máximo a ela. Uma planta não mágica que não seja criatura murcha e morre sem teste.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º.",
+            englishName = "Blight"
+        ),
+        LibrarySpell(
+            id = "5e-chicote-de-espinhos",
+            name = "Chicote de Espinhos",
+            level = 0,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (caule de uma planta com espinhos)",
+            duration = "Instantânea",
+            classes = "Druida, Artífice",
+            description = "Você cria um chicote semelhante a uma vinha, coberto de espinhos, e o lança contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2014); Tasha's Cauldron of Everything",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d6 de dano perfurante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17.",
+            attack = "Ataque mágico corpo a corpo",
+            mechanics = "Faça um ataque mágico corpo a corpo contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 1d6 de dano perfurante. Se for Grande ou menor, você o puxa até 3 m em sua direção.",
+            higherLevels = "O dano aumenta em 1d6 ao atingir os níveis 5 (2d6), 11 (3d6) e 17 (4d6).",
+            englishName = "Thorn Whip"
+        ),
+        LibrarySpell(
+            id = "5e-raio-de-bruxa",
+            name = "Raio de Bruxa",
+            level = 1,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (um galho de uma árvore atingida por um raio)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Feiticeiro, Bruxo, Mago",
+            description = "Um feixe de energia azul crepitante atinge uma criatura e forma um arco de eletricidade contínuo entre você e o alvo.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d12 de dano elétrico no acerto; 1d12 automático em turnos posteriores",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura no alcance. Em um acerto, o alvo sofre 1d12 de dano elétrico. Em cada um dos seus turnos posteriores, enquanto mantiver a Concentração, você pode usar sua ação para causar 1d12 de dano elétrico ao alvo automaticamente. A magia termina se você usar sua ação para qualquer outra coisa, se o alvo sair do alcance ou se tiver cobertura total.",
+            higherLevels = "O dano inicial aumenta em 1d12 por nível do espaço acima do 1º.",
+            englishName = "Witch Bolt"
+        ),
+        LibrarySpell(
+            id = "5e-coroa-da-loucura",
+            name = "Coroa da Loucura",
+            level = 2,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bardo, Bruxo, Feiticeiro, Mago",
+            description = "Uma coroa retorcida de ferro denteado surge na cabeça de um humanoide enfeitiçado, enquanto a loucura brilha em seus olhos.",
+            source = "Player's Handbook (2014)",
+            areaOfEffect = "Um humanoide que você possa ver no alcance",
+            savingThrow = "Sabedoria; em falha, o alvo fica Enfeitiçado.",
+            mechanics = "Escolha um humanoide que você possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; em falha, fica Enfeitiçado por você e uma coroa retorcida de ferro denteado surge em sua cabeça. Antes de se mover em cada um de seus turnos, o alvo deve usar sua ação para realizar um ataque corpo a corpo contra uma criatura diferente dele, escolhida mentalmente por você. Se não houver criatura ao alcance ou você não escolher uma, ele age normalmente. Em seus turnos posteriores, você deve usar sua ação para manter o controle; caso contrário, a magia termina. O alvo repete o teste de resistência de Sabedoria ao final de cada turno, encerrando a magia em caso de sucesso.",
+            englishName = "Crown of Madness"
+        ),
         LibrarySpell(
             id = "5e-levitacao",
             name = "Levitação",
@@ -4953,6 +5156,150 @@ private fun auditedCoreSpellAdditions(edition: String): List<LibrarySpell> = whe
         )
     )
     "5.5e" -> listOf(
+        LibrarySpell(
+            id = "55-fome-de-hadar",
+            name = "Fome de Hadar",
+            level = 3,
+            school = "Conjuração",
+            castingTime = "1 ação",
+            range = "45 m",
+            components = "V, S, M (um tentáculo em conserva)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bruxo",
+            description = "Você abre uma passagem para o Reino Distante. Uma esfera de escuridão sobrenatural surge no ponto escolhido e permanece enquanto você mantiver a concentração.",
+            source = "Player's Handbook (2024)",
+            areaOfEffect = "Esfera de Escuridão de 6 m de raio",
+            damageOrHealing = "2d6 de dano frio ao iniciar o turno; 2d6 de dano ácido ao terminar o turno após falha no teste de Destreza.",
+            savingThrow = "Destreza; falha: 2d6 de dano ácido.",
+            mechanics = "A esfera é terreno difícil, produz sussurros e ruídos estranhos audíveis a até 9 m, e não pode ser iluminada por nenhuma luz, mágica ou não. Criaturas totalmente dentro dela ficam Cegas. Uma criatura que comece o turno na área sofre 2d6 de dano frio. Uma criatura que termine o turno na área faz um teste de resistência de Destreza; em falha, sofre 2d6 de dano ácido.",
+            higherLevels = "À sua escolha, o dano frio ou o dano ácido aumenta em 1d6 por nível do espaço acima do 3º.",
+            englishName = "Hunger of Hadar"
+        ),
+        LibrarySpell(
+            id = "55-raio-da-doenca",
+            name = "Raio da Enfermidade",
+            level = 1,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Feiticeiro, Mago",
+            description = "Você dispara um raio esverdeado contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2024)",
+            damageOrHealing = "2d8 de dano de veneno.",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra o alvo. Em um acerto, ele sofre 2d8 de dano de veneno e fica Envenenado até o final do seu próximo turno. Não há teste de resistência para evitar a condição.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 1º.",
+            englishName = "Ray of Sickness"
+        ),
+        LibrarySpell(
+            id = "55-repouso-gentil",
+            name = "Repouso Gentil",
+            level = 2,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "Toque",
+            components = "V, S, M (duas moedas de cobre, consumidas pela magia)",
+            duration = "10 dias",
+            classes = "Clérigo, Paladino, Mago",
+            description = "Você toca um cadáver ou outros restos mortais. O alvo fica protegido contra decomposição e não pode se tornar um morto-vivo durante a duração.",
+            source = "Player's Handbook (2024)",
+            mechanics = "Durante a duração, o alvo não se decompõe e não pode se tornar um morto-vivo. Os dias sob o efeito desta magia não contam para o limite de tempo de magias que devolvem a vida ao alvo, como Reviver os Mortos.",
+            englishName = "Gentle Repose",
+            ritual = true
+        ),
+        LibrarySpell(
+            id = "55-malogro",
+            name = "Malogro",
+            level = 4,
+            school = "Necromancia",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S",
+            duration = "Instantânea",
+            classes = "Druida, Feiticeiro, Bruxo, Mago",
+            description = "Energia necromântica atinge uma criatura visível dentro do alcance e causa dano necrótico.",
+            source = "Player's Handbook (2024)",
+            damageOrHealing = "8d8 de dano necrótico; metade em sucesso no teste de resistência.",
+            savingThrow = "Constituição; criaturas do tipo Planta falham automaticamente; sucesso normal: metade do dano.",
+            mechanics = "O alvo faz um teste de resistência de Constituição, sofrendo 8d8 de dano necrótico em falha ou metade em sucesso. Uma criatura do tipo Planta falha automaticamente. Como alternativa, você pode atingir uma planta não mágica que não seja criatura; ela não faz teste, apenas murcha e morre.",
+            higherLevels = "O dano aumenta em 1d8 por nível do espaço acima do 4º.",
+            englishName = "Blight"
+        ),
+        LibrarySpell(
+            id = "55-chicote-de-espinhos",
+            name = "Chicote de Espinhos",
+            level = 0,
+            school = "Transmutação",
+            castingTime = "1 ação",
+            range = "9 m",
+            components = "V, S, M (caule de uma planta espinhosa)",
+            duration = "Instantânea",
+            classes = "Druida",
+            description = "Você cria um chicote semelhante a uma vinha, coberto de espinhos, e o lança contra uma criatura dentro do alcance.",
+            source = "Player's Handbook (2024), p. 333",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "1d6 de dano perfurante; 2d6 no nível 5, 3d6 no nível 11 e 4d6 no nível 17.",
+            attack = "Ataque mágico corpo a corpo",
+            mechanics = "Faça um ataque mágico corpo a corpo contra uma criatura dentro do alcance. Em um acerto, o alvo sofre 1d6 de dano perfurante. Se for Grande ou menor, você o puxa até 3 m em sua direção.",
+            higherLevels = "O dano aumenta em 1d6 ao atingir os níveis 5 (2d6), 11 (3d6) e 17 (4d6).",
+            englishName = "Thorn Whip"
+        ),
+        LibrarySpell(
+            id = "55-golpe-colerico",
+            name = "Destruição Colérica",
+            level = 1,
+            school = "Necromancia",
+            castingTime = "Ação Bônus, imediatamente após acertar uma criatura com uma arma corpo a corpo ou um Ataque Desarmado",
+            range = "Pessoal",
+            components = "V",
+            duration = "1 minuto",
+            classes = "Paladino",
+            description = "O alvo sofre dano necrótico adicional e pode ficar Amedrontado pelo poder do golpe.",
+            source = "Player's Handbook (2024), p. 343",
+            damageOrHealing = "1d6 de dano necrótico adicional.",
+            savingThrow = "Sabedoria; falha: o alvo fica Amedrontado.",
+            mechanics = "A conjuração ocorre como ação bônus imediatamente depois de acertar o alvo com uma arma corpo a corpo ou um Ataque Desarmado. O ataque causa 1d6 de dano necrótico adicional. O alvo faz um teste de resistência de Sabedoria; em falha, fica Amedrontado até o fim da magia. Ao final de cada um dos turnos dele, repete o teste, encerrando o efeito sobre si em caso de sucesso.",
+            higherLevels = "O dano necrótico aumenta em 1d6 por nível do espaço acima do 1º.",
+            englishName = "Wrathful Smite"
+        ),
+        LibrarySpell(
+            id = "55-raio-de-bruxa",
+            name = "Raio de Bruxa",
+            level = 1,
+            school = "Evocação",
+            castingTime = "1 ação",
+            range = "18 m",
+            components = "V, S, M (um pequeno galho atingido por um raio)",
+            duration = "Concentração, até 1 minuto",
+            classes = "Feiticeiro, Bruxo, Mago",
+            description = "Um feixe de energia crepitante forma um arco elétrico contínuo entre você e uma criatura no alcance.",
+            source = "Player's Handbook (2024), p. 343",
+            areaOfEffect = "Uma criatura no alcance",
+            damageOrHealing = "2d12 de dano elétrico no acerto; 1d12 automático em turnos posteriores",
+            attack = "Ataque mágico à distância",
+            mechanics = "Faça um ataque mágico à distância contra uma criatura no alcance. Em um acerto, o alvo sofre 2d12 de dano elétrico. Em cada um dos seus turnos posteriores, você pode usar uma ação bônus para causar 1d12 de dano elétrico ao alvo automaticamente, mesmo que o ataque inicial tenha errado. A magia termina se o alvo sair do alcance ou tiver cobertura total.",
+            higherLevels = "O dano inicial aumenta em 1d12 por nível do espaço acima do 1º.",
+            englishName = "Witch Bolt"
+        ),
+        LibrarySpell(
+            id = "55-coroa-da-loucura",
+            name = "Coroa da Loucura",
+            level = 2,
+            school = "Encantamento",
+            castingTime = "1 ação",
+            range = "36 m",
+            components = "V, S",
+            duration = "Concentração, até 1 minuto",
+            classes = "Bardo, Feiticeiro, Bruxo, Mago",
+            description = "Uma coroa espectral surge sobre uma criatura Enfeitiçada, que é compelida a atacar uma criatura escolhida por você.",
+            source = "Player's Handbook (2024), p. 259",
+            areaOfEffect = "Uma criatura que você possa ver no alcance",
+            savingThrow = "Sabedoria; sucesso: a criatura não é afetada se não for Humanoide.",
+            mechanics = "Escolha uma criatura que você possa ver no alcance. O alvo faz um teste de resistência de Sabedoria; se falhar, fica Enfeitiçado pela duração. Uma criatura não Humanoide tem sucesso automaticamente. Uma coroa espectral aparece em sua cabeça, e antes de se mover em cada um de seus turnos ela deve usar sua ação para realizar um ataque corpo a corpo contra uma criatura diferente dela, escolhida mentalmente por você. Ela age normalmente se você não escolher uma criatura ou se nenhuma estiver ao alcance. O alvo repete o teste de resistência no final de cada turno, encerrando a magia em caso de sucesso. Em seus turnos posteriores, você deve usar a ação Magia para manter o controle; caso contrário, a magia termina.",
+            englishName = "Crown of Madness"
+        ),
         LibrarySpell(
             id = "55-jallarzis-storm-of-radiance",
             name = "Tempestade Radiante de Jallarzi",

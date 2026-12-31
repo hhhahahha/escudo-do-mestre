@@ -1,0 +1,8 @@
+EDM2.0 v2.52 — compartilhamento com títulos das caixinhas
+
+- Ao compartilhar uma nota ou várias notas, apresenta duas opções: conteúdo completo (modo atual, com texto e imagens) ou somente títulos das caixinhas (texto simples).
+- No modo somente títulos, mantém o título da nota, marcadores e texto que está fora das caixinhas; dentro de cada caixinha, envia apenas o título.
+- O modo somente títulos não inclui o texto interno, imagens ou anexos das caixinhas e envia como text/plain.
+- O compartilhamento completo continua preservando o comportamento anterior, incluindo imagens e anexos.
+- Inclui opção de cancelar antes de abrir a folha nativa de compartilhamento do Android.
+- versionCode 155 / versionName 2.52.
