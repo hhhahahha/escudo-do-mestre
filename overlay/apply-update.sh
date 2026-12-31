@@ -643,5 +643,12 @@ if ! grep -Fq "EDM2.0 v2.52" "$NOTES"; then
   cat "$OVERLAY_DIR/release-notes-v2.52.txt" >> "$NOTES"
 fi
 
+# v2.53: restore missing Ray of Sickness and Gentle Repose entries; recognize Definhar.
+python3 "$OVERLAY_DIR/fix-note-spell-missing-entries-v253.py" "$SPELLS" "$GRADLE"
+if ! grep -Fq "EDM2.0 v2.53" "$NOTES"; then
+  cat "$OVERLAY_DIR/release-notes-v2.53.txt" >> "$NOTES"
+fi
+
+
 
 
