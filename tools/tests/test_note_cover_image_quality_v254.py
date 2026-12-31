@@ -25,6 +25,7 @@ private fun CoverImage(
     fitInside: Boolean = false,
     maxDecodeSide: Int = 768
 ) {}
+/** Draws the selected photo across the note page, behind its content, never as the cover image. */
 private fun PaperBackgroundImageLayer(
     uri: String,
     maxDecodeSide: Int = 768
